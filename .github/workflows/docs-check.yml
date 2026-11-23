@@ -1,0 +1,35 @@
+name: Documentation checks
+
+on:
+  push:
+    paths:
+      - "apps/docs/content/docs/**"
+      - "apps/agent/contracts/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/docs-check.yml"
+  pull_request:
+    paths:
+      - "apps/docs/content/docs/**"
+      - "apps/agent/contracts/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/docs-check.yml"
+
+jobs:
+  offline-gates:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Static MDX and contract checks
+        run: python scripts/validate_docs.py
+
+# TODO(P0): add Next.js build/typecheck once npm dependency install and lockfile are verified.
+
