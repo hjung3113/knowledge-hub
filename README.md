@@ -1,0 +1,54 @@
+# Knowledge Hub
+
+> **Draft / bootstrap (2026-11-24)** — Personal & team knowledge, UI design-system documentation, and evidence-based AI documentation workflows.
+
+This repository is the **documentation/publishing layer**, not a replacement for the existing product repository or AFFiNE.
+
+## Responsibilities
+
+| System | Source of truth | What lives here |
+| --- | --- | --- |
+| Existing platform + Storybook | UI code, component props, stories, tests | Links and verified summaries only |
+| AFFiNE (self-hosted) | Working notes, whiteboards, discussions, decisions-in-progress | Approved summaries / ADR references |
+| Knowledge Hub / Fumadocs | Reviewed guides, architecture, SDK and design-system docs | Versioned MDX and publication workflow |
+| AI documentation agent (planned) | No independent source of truth | Evidence collection, drafts, validation, proposed PRs |
+
+**Policy:** No bidirectional sync; no unsupervised overwrite of published docs. Model agreement is not evidence.
+
+## Repository status
+
+- `apps/docs/`: Fumadocs/Next.js documentation portal scaffold.
+- `apps/agent/`: documentation agent interface **specification**; provider calls and GitHub write-back are not implemented yet.
+- `docs/`: architecture, contracts, integration boundaries, roadmap.
+- `.github/workflows/`: lightweight offline document checks.
+
+This is a P0 draft: pages are illustrative, not evidence that any platform component or integration has been verified.
+
+## Local preview (when the app scaffold is present)
+
+```bash
+cd apps/docs
+npm install
+npm run dev
+# http://localhost:3000/docs
+```
+
+Node.js 22+, Next.js 16 and Tailwind CSS 4 are the target baseline. A lockfile and verified build are required before production deployment.
+
+## Start here
+
+1. [System design](docs/architecture.md)
+2. [Contracts and evidence rules](docs/contracts.md)
+3. [Integration and security plan](docs/integrations.md)
+4. [Implementation roadmap](docs/roadmap.md)
+5. [Working rules for coding agents](AGENTS.md)
+
+### Guiding constraints
+
+- Do not send company-confidential source code, logs, credentials, or workspace data to external model APIs without explicit classification and permission.
+- Keep `@ap/ui` / `@ap/components` and Storybook in their **existing** repository.
+- Default AFFiNE MCP integration is read-only; writing is out of initial scope.
+- Every generated factual claim must carry a resolvable source locator and version.
+- AI-assisted changes become Git pull requests for human approval, not direct changes to protected documentation.
+
+License and deployment policy remain **undecided**; this private repository has no license grant.
