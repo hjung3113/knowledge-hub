@@ -1,0 +1,30 @@
+# credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# JavaScript / Next
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+apps/docs/.source/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# local state and runs
+.cache/
+data/
+runs/
+logs/
+.coverage
+.DS_Store
+
