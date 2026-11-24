@@ -28,7 +28,7 @@ Read `README.md`, `docs/architecture.md`, `docs/contracts.md`, and `docs/roadmap
 
 ## Scope constraints
 
-P0: Fumadocs scaffold, offline contracts and validation, diagram and static-export spike, and slice research. P1: one verified feature atlas, five verified Storybook components and a daily post-merge docs batch with a platform-side trigger.
+P0: Fumadocs scaffold, offline contracts and validation, diagram and static-export spike, and slice research. P1: one verified feature atlas, five verified Storybook components and a daily post-merge docs batch pulled by a scheduled workflow in this repository ([ADR-0004](docs/decisions/0004-daily-sync-trigger.md)).
 
 The daily batch and spare-credit job are planned and disabled in P0. The credit job follows the first verified doc-sync run. Not MVP: multi-tenant auth, autonomous AFFiNE writes, RAG, vector DB or complex queue/worker infrastructure. P0 makes no edits in source repos.
 

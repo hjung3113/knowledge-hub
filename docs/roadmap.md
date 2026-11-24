@@ -11,7 +11,7 @@ Priority is measured by verified documentation quality.
 - [x] Run `npm install` in `apps/docs`, commit a lockfile and confirm `npm run build` (Next 16.4.6, Fumadocs 16.19.7, CI `docs-build` job).
 - [x] Inventory the existing Storybook version, sources, IDs and component coverage. [Source inventory](sources.md)
 - [x] Decide the source for work tracking (D5). The Hub links platform issues and milestones. The platform keeps its existing operation.
-- [x] Decide external-model source classification (D3). Committed platform content is `public`. In-house menus and company data stay excluded. Calls remain disabled.
+- [x] Decide external-model source classification (D3). Committed platform content is `public`. In-house menus and company data stay excluded. The owner allowed calls only for allowlisted sources classified `public` on 2026-11-25. No key is configured.
 - [x] ADR-0003 and v0.3 design alignment. Record the pinned platform, Storybook, API and DB evidence, including the missing OpenAPI source.
 - [x] Catalog node, edge, evidence and sensitivity schemas, source bundle, review verdict and usage journal schemas, validator and pinned offline fixtures ([contracts](contracts.md)). Negative fixtures cover fabricated Story IDs, nonexistent endpoints and tables, unresolved refs, revision mismatches and unsupported verified relationships. Fabricated props are not covered yet (see Deferred).
 - [x] MDX component allowlist, frontmatter contract (`status`, `source_revision`, `verified_at`), repository Markdown link and anchor checks, CI on `docs/**`.
@@ -19,7 +19,7 @@ Priority is measured by verified documentation quality.
 - [ ] Define portal navigation for the Epic §1 entry points, tokens, and basic SourceRef and revision components. The spike added only the two diagram wrappers.
 - [x] Research and recommend a `platform-api` feature for the P1 slice (D7): **Finding**, screen `/flow/findings` with three endpoints, runner-up Task. [Slice research](research/p1-slice-candidates.md)
 - [ ] Configure a protected Cloudflare Pages preview with Cloudflare Access email allowlisting before serving internal docs (D4). Waiting on the owner's account setup.
-- [ ] Check least-privilege and trust separation for the proposed cross-repo App or workflow dispatch with an offline spike. Live platform trigger and verification are P1 (D2).
+- [x] Choose the least-privilege trigger and check its trust separation offline: a pull-based scheduled workflow in this repository ([ADR-0004](decisions/0004-daily-sync-trigger.md)), with `scripts/check_workflows.py` enforcing triggers, per-job permissions, secrets and action pins on synthetic and real workflows. The live run is P1 (D2).
 
 Exit gate — The local preview and offline checks pass, the diagram spike checks static export, and product claims have reviewable evidence. Protected preview waits on owner setup and access checks.
 
@@ -30,9 +30,9 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 - [ ] Choose and document five real Storybook components, verifying props, states and Story IDs.
 - [ ] Link platform issues and milestones directly (D5), with feature-level Issue, PR and ADR references.
 - [ ] Export source bundles with Git revision, code, Story IDs, hashes and classification. Run schema checks and resolve pinned refs before the first provider call.
-- [ ] Add the least-privilege platform-side trigger (workflow or GitHub App) and verify dispatch. Batch merged `main` changes once daily with one rolling Hub docs PR per day (D2).
+- [ ] Add the pull-based sync workflow of [ADR-0004](decisions/0004-daily-sync-trigger.md) and verify a scheduled and a manual run. Batch merged `main` changes once daily with one rolling Hub docs PR per day (D2). Needs the owner to allow the workflow token to open pull requests.
 - [ ] Prove at least one real sync with impact analysis, structured MDX proposals, checks, and automatic creation or update of a linked docs PR. Skip unaffected runs without model cost. Recheck the merged SHA range, refresh the same day's PR on additional merges, suppress duplicate calls and discard superseded proposals.
-- [ ] Enable the first gated provider call only after owner enablement and source checks. Implement Claude structured drafting, the usage journal, and independent OpenAI evidence review that reports missing evidence.
+- [ ] Make the first gated provider call only after the owner adds the two keys as repository secrets and the source checks pass; keep development spend under USD 20 in the usage journal. Implement Claude structured drafting, the usage journal, and independent OpenAI evidence review that reports missing evidence.
 - [ ] Implement deterministic JSON-to-MDX rendering with approved components. Require pinned SourceRefs, docs CI/build/link checks, human approval, and protected preview and publication. Verify no unapproved model inputs or direct writes to protected branches.
 - [ ] Verify mobile alternative navigation, light/dark readability and diagram detail views.
 - [ ] Implement the planned spare-credit recurring job after the first verified doc-sync run (D6). Scheduling and enablement depend on collectors, validators, the usage journal and owner approval.
@@ -60,6 +60,8 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | --- | --- | --- |
 | Official AFFiNE read-only MCP `tools/list` test, connector and meeting/decision-to-ADR proposals | AFFiNE is optional and the core atlas uses Git evidence | An approved collaboration-only source is needed and a workspace-scoped read-only credential is available |
 | AFFiNE write experiment, unrestricted writes or two-way sync | Reviewed Git PRs govern publication and source ownership | A separately approved use case requires a scoped write, with verified version and permissions. Two-way sync and unrestricted writes would require a new ownership decision |
+| Platform-side trigger (`repository_dispatch` workflow or GitHub App) | Pull meets D2 without a platform change or a cross-repo credential ([ADR-0004](decisions/0004-daily-sync-trigger.md)) | The platform repository becomes private, docs must follow a merge within minutes, or measured schedule ticks prove unreliable |
+| Hub-only GitHub App token for the docs PR | The workflow token is enough; branch protection and required checks are unavailable on the current plan | Required status checks or a bot identity are needed |
 | GitHub Projects access and board | D5 uses existing issues and milestones without a Hub board | The platform owner demonstrates a need for GitHub Projects |
 | OpenAPI/Scalar views and OpenAPI normalization | No OpenAPI file was found in the pinned source | A verified OpenAPI snapshot is available |
 | Collecting from repositories other than `analytics-platform` | D8 sets the product source for P0 and P1; other local projects (for example the data loader the platform consumes from) are noted as dependencies only ([sources](sources.md#source-scope)) | The owner widens the scope and approves the data classification of the added repository |

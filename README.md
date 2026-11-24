@@ -40,15 +40,16 @@ Node.js 22.23.3 or newer, Next.js 16 and Tailwind CSS 4 are the target baseline.
 
 1. [System design](docs/architecture.md)
 2. [Visual Developer Atlas scope and owner decisions](docs/decisions/0003-visual-developer-atlas-scope.md)
-3. [Contracts and evidence rules](docs/contracts.md)
-4. [Integration and security plan](docs/integrations.md)
-5. [Source inventory](docs/sources.md)
-6. [Implementation roadmap](docs/roadmap.md)
-7. [Working rules for coding agents](AGENTS.md)
+3. [Daily sync trigger and trust separation](docs/decisions/0004-daily-sync-trigger.md)
+4. [Contracts and evidence rules](docs/contracts.md)
+5. [Integration and security plan](docs/integrations.md)
+6. [Source inventory](docs/sources.md)
+7. [Implementation roadmap](docs/roadmap.md)
+8. [Working rules for coding agents](AGENTS.md)
 
 ### Guiding constraints
 
-- Do not send company-confidential source code, logs, credentials, or workspace data to external model APIs without explicit classification and permission.
+- External model APIs may receive only allowlisted sources classified `public`. Company-confidential source code, logs, credentials and workspace data stay excluded.
 - Keep `@ap/ui` / `@ap/components` and Storybook in their **existing** repository.
 - Default AFFiNE MCP integration is read-only; writing is out of initial scope.
 - Every generated factual claim must carry a resolvable source locator and version.

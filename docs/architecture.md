@@ -41,7 +41,7 @@ flowchart TD
     SITE --> LINKS["Pinned source, Storybook and GitHub work links"]
 ~~~
 
-D2 calls for one batch per day after merges to `main`, covering the previous day's merged SHA range, with one rolling docs PR per batch day. The same day's updates refresh that PR against the latest merged SHA. Key runs by source repository and batch date, record the SHA range and bundle hash, and skip duplicate or irrelevant inputs before provider calls. Serialize updates and discard superseded proposals. Platform-side triggering is P1 work.
+D2 calls for one batch per day after merges to `main`, covering the previous day's merged SHA range, with one rolling docs PR per batch day. The same day's updates refresh that PR against the latest merged SHA. Key runs by source repository and batch date, record the SHA range and bundle hash, and skip duplicate or irrelevant inputs before provider calls. Serialize updates and discard superseded proposals. The trigger is a scheduled workflow in this repository that pulls the platform's public `main`; nothing runs on the platform side ([ADR-0004](decisions/0004-daily-sync-trigger.md)).
 
 ## 4. Design choices
 
@@ -90,8 +90,8 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 
 - Separate read-only inspection of source changes from trusted generation with model keys and docs PR write access. Recheck repository allowlist, merged SHA range and event metadata through the GitHub API before processing cross-repo events.
 - Run trusted base-branch tooling and parse source snapshots as untrusted data. Never execute untrusted PR scripts, builds or dependencies in a privileged workflow. Unauthorized fork events cannot invoke model or write credentials.
-- Use short-lived, least-privilege credentials with repository-scoped installations. Keep read-only collection distinct from Hub PR writes. Verify cross-repo permissions and dispatch before enabling sync.
-- External providers may receive only allowlisted `public` or `externally_approved` sources. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded and default-denied. Provider calls are disabled in P0.
+- Use short-lived, least-privilege credentials. The sync workflow splits into `inspect` (read-only, no secrets, reads the platform as data), `draft` (model keys, no write token) and `publish` (write token, no model keys); [`check_workflows.py`](../scripts/check_workflows.py) enforces the split in CI ([ADR-0004](decisions/0004-daily-sync-trigger.md)). No job holds a model key and a write token together.
+- External providers may receive only allowlisted sources classified `public`. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded and default-denied. Provider calls are disabled in P0. At the start of P1 the owner allowed enabling them behind the per-bundle gate.
 - Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify Cloudflare Access before serving internal material (D4).
 
 ## 9. Spare-credit recurring job
@@ -99,7 +99,7 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 **Planned (D6). Implementation and enablement are pending.**
 
 - After the first verified doc-sync run, use scheduled GitHub Actions for bounded evidence reviews against the current SHA, drift or stale reports, and catalog coverage gaps. Submit changes as proposals through the same docs PR checks and human approval. No always-on service is needed.
-- Restrict input to allowlisted sources classified `public` or `externally_approved` (D3). Require working collectors, validators, a usage journal and owner enablement of `EXTERNAL_LLM_ENABLED`.
+- Restrict input to allowlisted sources classified `public` (D3). Require working collectors, validators, a usage journal and `EXTERNAL_LLM_ENABLED=true`.
 - Credits renew on each billing date and expire. Read per-cycle limits from `MONTHLY_ANTHROPIC_BUDGET_USD` (200) and `MONTHLY_OPENAI_BUDGET_USD` (100). Use the journal as the record of spend across doc-sync and scheduled runs. Stop before a call would exceed the provider's remaining budget and bound retries. Record provider, model, tokens, estimated cost, result and failure reason without sensitive source content.
 - The billing dates and API visibility of unused credit are unverified.
 
@@ -108,7 +108,7 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 | Phase | Target |
 | --- | --- |
 | P0 | Verify the scaffold and source inventory. Align scope, implement offline contracts and MDX gates, test LikeC4/Mermaid and static export, and research the P1 feature. Protected preview awaits owner setup (D4) |
-| P1 | Verify one feature trace with reverse links, a sequence, partial ERD and five real Storybook examples. Add the platform trigger and prove a daily docs PR from merged SHAs under CI and human review (D2, D7) |
+| P1 | Verify one feature trace with reverse links, a sequence, partial ERD and five real Storybook examples. Add the pull-based daily sync and prove a daily docs PR from merged SHAs under CI and human review (D2, D7) |
 | P2 | Expand catalog and collection, improve impact and drift reporting, and connect onboarding, runbooks, evidence search and usage reporting |
 | P3 | Consider advanced views, broader tracing and optional integrations when evidence of need exists |
 

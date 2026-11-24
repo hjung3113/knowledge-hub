@@ -1,6 +1,6 @@
 # ADR-0003: Visual Developer Atlas v0.3 scope and owner decisions D1–D8
 
-Status: Accepted (scope and owner decisions D1–D8, 2026-11-25) · Date: 2026-11-25
+Status: Accepted (scope and owner decisions D1–D8, 2026-11-25; P1-start decisions on D2, D3, D4 and D6 added the same day) · Date: 2026-11-25
 
 ## Context
 
@@ -12,6 +12,9 @@ arrive as validated, linked docs PRs.
 
 The current Epic body incorporates the owner decisions recorded on 2026-11-25 in
 [Epic #2 comment 7135514829](https://github.com/hjung3113/knowledge-hub/issues/2#issuecomment-7135514829).
+The decisions the owner gave at the start of P1 are recorded in
+[Epic #2 comment 7139041987](https://github.com/hjung3113/knowledge-hub/issues/2#issuecomment-7139041987) and in
+[P1-start decisions](#p1-start-decisions-2026-11-25) below.
 
 ## Decision
 
@@ -59,9 +62,9 @@ All answered 2026-11-25 in the comment linked above. The comment records D1 insi
 | ID | Topic | Decision | Status |
 | --- | --- | --- | --- |
 | D1 | Source of truth | Platform docs stay sourced in the platform repo; Hub owns atlas artifacts + onboarding and publishes/links platform docs pinned by SHA | Accepted |
-| D2 | Sync cadence | One daily batch after merges to `main`, one rolling docs PR per day; platform-side trigger in P1 | Accepted |
-| D3 | External-LLM classification | Committed content of `analytics-platform` is `public`; in-house menus and company data excluded | Accepted |
-| D4 | Hosting and auth | Cloudflare Pages static deployment + Cloudflare Access (email allowlist) | Accepted |
+| D2 | Sync cadence | One daily batch after merges to `main`, one rolling docs PR per day; least-privilege trigger, pull-based ([ADR-0004](0004-daily-sync-trigger.md)) | Accepted |
+| D3 | External-LLM classification | Committed content of `analytics-platform` is `public`; in-house menus and company data excluded; calls may be enabled for those sources | Accepted |
+| D4 | Hosting and auth | Cloudflare Pages static deployment + Cloudflare Access (email allowlist) | Accepted; setup deferred to the owner |
 | D5 | Board | No Hub board; link GitHub issues and milestones | Accepted |
 | D6 | API credit | Anthropic USD 200 + OpenAI USD 100 per billing cycle, use-or-lose; budgets match; spare-credit recurring job designed | Accepted |
 | D7 | P1 vertical slice | The `platform-api` feature recommended by the slice research: **Finding** | Accepted |
@@ -85,21 +88,25 @@ The options were a run per source PR or a post-merge batch. At about 1,200 merge
 **one daily batch after merges to `main`** and one rolling docs PR per day. In Epic §4's flowchart, the trigger
 represents the previous day's merge range. Its trust rules still apply, including separate read-only inspection and
 trusted generation, GitHub API revalidation of the allowlist and revision, and short-lived least-privilege tokens.
-The platform-side trigger (workflow or GitHub App) starts in P1. P0 adds nothing to the platform repository.
+P0 adds nothing to the platform repository. At the start of P1 the owner allowed a platform-side trigger and asked
+for the least-privilege design; [ADR-0004](0004-daily-sync-trigger.md) compares the options and chooses a pull-based
+scheduled workflow in the Hub, so nothing is added to the platform repository in P1 either.
 
 ### D3 — external-LLM classification
 
 The options were to classify committed content as `public` or leave it `unknown` and default-denied. The owner
 classified committed `analytics-platform` content as `public`. In-house menus and company data outside the repo
-remain excluded and default-denied under [contracts](../contracts.md) §1. P0 has no provider calls and
-`EXTERNAL_LLM_ENABLED` stays `false`. P1 calls still require owner enablement and allowlist checks.
+remain excluded and default-denied under [contracts](../contracts.md) §1. P0 has no provider calls. At the start
+of P1 the owner allowed `EXTERNAL_LLM_ENABLED=true` for allowlisted sources classified `public`; every call still
+passes the per-bundle allowlist and classification gate first.
 
 ### D4 — hosting and auth
 
 The owner considered Tailscale for owner-only access and chose **Cloudflare Pages static deployment with
 Cloudflare Access** so email-allowlisted colleagues can use the portal. The owner sets up the account. The P0
 diagram-spike PR checks static export for the protected preview and P1 publication. The plan assumes no server
-search endpoint or application-side server auth.
+search endpoint or application-side server auth. At the start of P1 the owner deferred the Cloudflare work: the
+owner sets up the account, and the P1 work does not touch Pages or Access.
 
 ### D5 — board
 
@@ -115,6 +122,26 @@ date and expire. P0 records the budgets and designs the spare-credit job. P1 pro
 work on the recurring job follows the first verified sync. The billing dates and API visibility of unused credit
 are unverified. [Spare-credit recurring job design](../architecture.md#9-spare-credit-recurring-job)
 
+### P1-start decisions (2026-11-25)
+
+Given by the owner to the P1 coordinator and recorded in
+[Epic #2 comment 7139041987](https://github.com/hjung3113/knowledge-hub/issues/2#issuecomment-7139041987).
+
+1. **Trigger (D2).** A platform-side trigger is allowed. Choose the least-privilege design and evaluate a pull-based
+   daily job in the Hub first: the platform repository is public, so a scheduled workflow here can read merged `main`
+   without a token or a platform change. Add a platform-side workflow or GitHub App only if pull cannot meet D2, and
+   record the comparison. Outcome: [ADR-0004](0004-daily-sync-trigger.md) chooses pull.
+2. **Provider calls (D3, D6).** External model calls may be enabled (`EXTERNAL_LLM_ENABLED=true`) for allowlisted
+   sources classified `public`, which is committed `analytics-platform` content. In-house menus and company data stay
+   excluded.
+   - No API key exists yet, neither as a repository secret nor in any environment. The owner adds
+     `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` as repository secrets. The provider path is built and tested with
+     recorded fixtures, and a job skips cleanly (no failure, one clear log line) when a key is missing. Keys are never
+     requested, printed or committed.
+   - Once the secrets exist, the first live call is allowed only after the source checks pass. Total spend during
+     development stays under USD 20 and is tracked in the usage journal. The per-cycle budgets of D6 are unchanged.
+3. **Hosting (D4).** Cloudflare Pages and Access are deferred. The owner sets up the account; P1 does not work on it.
+
 ### D7 — P1 vertical slice
 
 Options on the table: the `platform-api` features with a full FE→API→BE→DB trace (Finding, Task, permissions,
@@ -129,10 +156,12 @@ records what would change the choice. The slice itself is P1 work and has not st
 (including negative fixtures); MDX gates; a LikeC4/Mermaid diagram spike that also checks static export (D4); the P1
 slice research (D7).
 
-**Moves to P1:** the platform-side trigger and the daily batch with one rolling docs PR (D2); the first provider call,
-only on `public`/`externally_approved` sources (D3) and within the D6 budgets; the vertical slice itself (D7).
+**Moves to P1:** the pull-based daily batch with one rolling docs PR (D2, [ADR-0004](0004-daily-sync-trigger.md));
+the first provider call, only on allowlisted sources classified `public` (D3), within the D6 budgets and the USD 20
+development cap; the vertical slice itself (D7).
 
-**Waits for the owner:** Cloudflare account and Access setup (D4); enabling `EXTERNAL_LLM_ENABLED`.
+**Waits for the owner:** Cloudflare account and Access setup (D4, deferred); the two provider keys as repository
+secrets; the repository setting that lets the workflow token open pull requests (ADR-0004).
 
 **Planned after the first verified doc-sync run:** the spare-credit recurring job (D6).
 
