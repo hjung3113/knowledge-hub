@@ -1,0 +1,18 @@
+{
+  "bundle_id": "data-apis-index",
+  "target_doc_id": "data-apis",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "locators": [
+    {
+      "ref": "portal-endpoints",
+      "kind": "git",
+      "path": "packages/sdk/contract-schemas/endpoints.json"
+    },
+    {
+      "ref": "portal-db-guide",
+      "kind": "git",
+      "path": "apps/platform-api/docs/04-database-and-migrations.md"
+    }
+  ]
+}

@@ -17,6 +17,25 @@
           "external_repo": null
         }
       }
+    },
+    "docs-sync.yml": {
+      "jobs": {
+        "inspect": {
+          "permissions": {
+            "contents": "read"
+          },
+          "secrets": [],
+          "external_repo": "hjung3113/analytics-platform"
+        },
+        "publish": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          },
+          "secrets": [],
+          "external_repo": null
+        }
+      }
     }
   }
 }

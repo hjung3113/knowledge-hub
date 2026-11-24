@@ -1,14 +1,14 @@
-# AI Documentation Agent — interface-only draft
+# Documentation automation
 
-**Status:** Not executable as an AI agent yet. No external API calls, GitHub writes, job daemon, or AFFiNE integration are included in P0.
+The deterministic sync runs without provider calls. It prepares a daily docs PR for human review.
 
-## Proposed stages
-1. Collect immutable Git/Storybook sources at the merged `main` SHA of the daily batch (AFFiNE only if an approved collaboration source is added).
-2. Classify and authorize data for destination provider.
-3. Ask Claude for JSON proposal compliant with `contracts/doc_proposal.schema.json`.
-4. Ask OpenAI to challenge each claim against the same evidence bundle.
-5. Validate source refs, emit approved MDX primitives, lint/build.
-6. Create or update the day's rolling docs PR with the evidence summary; per-call usage goes to the usage journal (P1).
+## Executable stages
+
+1. `automation.sync.inspect` checks a merged platform SHA, classifies citation impact and writes an impact report. On publish, it regenerates snapshots, exports bundles, re-pins curated pages and produces a proposal for each change summary.
+2. `automation.render.render_proposal` renders structured proposals as draft MDX with allowlisted evidence components.
+3. `automation.sync.publish` validates the proposed tree, runs repository gates and creates or updates the day's docs PR when the tree changes. The local `--dry-run` prints the diff stat and PR body.
+
+Provider drafting, independent claim review and usage recording are planned. The workflow currently has no provider stage.
 
 ## Inputs/outputs
 - Input: `target_doc_id`, `source_bundle`, `sensitivity`, requested audience.

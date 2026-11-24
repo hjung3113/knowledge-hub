@@ -20,28 +20,23 @@ Use code, tests, schema and Storybook for executable behavior, and accepted plat
 
 ## 3. Target data flow
 
-This diagram describes the planned workflow. The current repository has a portal scaffold and offline checks.
+The Hub's scheduled workflow pulls the platform's public `main` twice daily. Both ticks use the date in Asia/Seoul, with one rolling docs PR for that date. The base comes from the committed snapshots, and a manual head must already be on the platform's merged history. [ADR-0004](decisions/0004-daily-sync-trigger.md)
 
 ~~~mermaid
 flowchart TD
-    MAIN["Platform main: daily merged SHA range"] --> READ["GitHub Actions: read-only inspection"]
-    SB["Pinned source and Storybook evidence"] --> READ
-    DATA["API catalog and DB schema snapshots"] --> READ
-    AFF["Optional approved AFFiNE notes"] -.-> READ
-    READ --> IMPACT["Trace Catalog and document impact analysis"]
-    IMPACT -->|No impact| SKIP["Report no changes"]
-    IMPACT -->|Relevant changes| TRUST{"Trusted workflow: source and classification gates"}
-    TRUST -->|Eligible and enabled| GEN["Structured change proposals"]
-    TRUST -->|Denied or disabled| HOLD["Deterministic checks and report"]
-    GEN --> VALID["Validate evidence, schema, diagrams, MDX, links and build"]
-    VALID -->|Fail| REPORT["Report failed claims and unresolved evidence"]
-    VALID -->|Pass| PR["Create or update the daily docs PR"]
-    PR -->|CI, human approval and merge| SITE["Fumadocs static export on Cloudflare Pages"]
-    ACCESS["Cloudflare Access email allowlist"] --> SITE
-    SITE --> LINKS["Pinned source, Storybook and GitHub work links"]
+    MAIN["Platform main and committed snapshots"] --> INSPECT["Inspect cited evidence at the merged head"]
+    INSPECT -->|All cited bytes or entries unchanged| SKIP["Skip and report"]
+    INSPECT -->|Missing citation| HOLD["Hold and report citations for manual re-pin"]
+    INSPECT -->|Changed citation| REPIN["Re-pin evidence and render a Korean change summary"]
+    REPIN --> GATES["Validate contracts, docs, workflows, tests and static build"]
+    GATES -->|Pass| PR["Create or update the daily docs PR"]
+    GATES -->|Fail| FAIL["Stop before push"]
+    PR --> REVIEW["Human review and merge"]
 ~~~
 
-D2 calls for one batch per day after merges to `main`, covering the previous day's merged SHA range, with one rolling docs PR per batch day. The same day's updates refresh that PR against the latest merged SHA. Key runs by source repository and batch date, record the SHA range and bundle hash, and skip duplicate or irrelevant inputs before provider calls. Serialize updates and discard superseded proposals. The trigger is a scheduled workflow in this repository that pulls the platform's public `main`; nothing runs on the platform side ([ADR-0004](decisions/0004-daily-sync-trigger.md)).
+On publish, inspection regenerates the Git-derived snapshots, exports bundles at head, and re-pins catalog items and MDX SourceRefs. Changed citations mark catalog evidence unknown and move affected pages to draft. The sync log records what changed and which commits touched the cited paths. A maintainer reviews the curated prose against the new evidence.
+
+Publication uses a separate job that validates the proposed tree and applies it to the day's branch. If the tree already matches the branch tip, the publisher makes no commit and leaves the PR as it is. The workflow still needs a live schedule and manual run after merging to the default branch.
 
 ## 4. Design choices
 
@@ -80,16 +75,16 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 ## 7. Source provenance
 
 - Git evidence uses repository, commit SHA and file path, with a line range when relevant.
-- Storybook uses repository, commit SHA, Story ID and manifest revision.
+- Storybook uses repository, commit SHA, Story ID and manifest revision. The daily sync carries forward the deployed index and records its observed deployment revision separately from the batch revision. It does not re-verify Story IDs.
 - API and DB objects use a stable object ID and verified source snapshot. Issue, PR and ADR references use canonical locators. Optional AFFiNE evidence uses a workspace, document locator and revision when available.
 - Generated content carries the document ID, source revision, evidence refs and unknowns. Record provider usage separately in the usage journal.
 - Validate locators and claims before publication. Evidence gaps stay visible as explicit unknowns or block publication when required by the gate. [Contracts and evidence rules](contracts.md)
 
 ## 8. Trust and deployment boundaries
 
-- Separate read-only inspection of source changes from trusted generation with model keys and docs PR write access. Recheck repository allowlist, merged SHA range and event metadata through the GitHub API before processing cross-repo events.
+- Inspect only allowlisted repositories and require the supplied SHA to be reachable from the fetched platform `origin/main`. The publisher receives the artifact without a platform checkout.
 - Run trusted base-branch tooling and parse source snapshots as untrusted data. Never execute untrusted PR scripts, builds or dependencies in a privileged workflow. Unauthorized fork events cannot invoke model or write credentials.
-- Use short-lived, least-privilege credentials. The sync workflow splits into `inspect` (read-only, no secrets, reads the platform as data), `draft` (model keys, no write token) and `publish` (write token, no model keys); [`check_workflows.py`](../scripts/check_workflows.py) enforces the split in CI ([ADR-0004](decisions/0004-daily-sync-trigger.md)). No job holds a model key and a write token together.
+- Use short-lived, least-privilege credentials. The sync workflow runs `inspect` with read-only access and `publish` with Hub branch and PR write access. The planned `draft` stage will have provider keys and read-only repository access. The workflow uses no model call today, and [`check_workflows.py`](../scripts/check_workflows.py) checks the declared privileges in CI ([ADR-0004](decisions/0004-daily-sync-trigger.md)). No job holds a model key and a write token together.
 - External providers may receive only allowlisted `public` or `externally_approved` sources. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded and default-denied. Provider calls are disabled in P0; the owner allowed enabling them for those sources at the start of P1, behind the per-bundle gate.
 - Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify Cloudflare Access before serving internal material (D4).
 

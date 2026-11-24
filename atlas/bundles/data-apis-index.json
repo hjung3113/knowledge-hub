@@ -1,0 +1,29 @@
+{
+  "bundle_id": "data-apis-index",
+  "target_doc_id": "data-apis",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "collected_at": "2026-11-25T00:00:00Z",
+  "sources": [
+    {
+      "ref": "portal-endpoints",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "packages/sdk/contract-schemas/endpoints.json",
+      "content_hash": "sha256:2aa650f478c9d7eff597ca0d400cdaa7fc2b2c6bdc506f20546ad74c08baad3c",
+      "path": "packages/sdk/contract-schemas/endpoints.json"
+    },
+    {
+      "ref": "portal-db-guide",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/docs/04-database-and-migrations.md",
+      "content_hash": "sha256:8c89dca8aa880f18d26a26156f78fa3b60a9aedf612eae69eb31178cd6ff464e",
+      "path": "apps/platform-api/docs/04-database-and-migrations.md"
+    }
+  ]
+}
