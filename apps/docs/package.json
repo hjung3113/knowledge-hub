@@ -12,7 +12,7 @@
     "prebuild": "npm run check:mdx && npm run likec4:gen",
     "build": "next build",
     "check:mdx": "node scripts/check-mdx.mjs",
-    "test": "node --test scripts/check-mdx.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "likec4:gen": "likec4 codegen react ../../atlas/models/sample --outfile components/atlas/sample.generated.js"
   },
