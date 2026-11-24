@@ -1,0 +1,17 @@
+{
+  "snapshot": {
+    "kind": "db_views",
+    "repository": "hjung3113/analytics-platform",
+    "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+    "locator": "apps/platform-api/migrations",
+    "extraction": "CREATE [OR REPLACE] [MATERIALIZED] VIEW and DROP [MATERIALIZED] VIEW across apps/platform-api/migrations/*.sql",
+    "entry_count": 1
+  },
+  "views": [
+    {
+      "schema": "core",
+      "view": "entity_links_app",
+      "locator": "apps/platform-api/migrations/0064_canonical_read_boundary.sql#L21"
+    }
+  ]
+}

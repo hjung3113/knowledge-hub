@@ -19,7 +19,7 @@
 No source-based claim without an actual locator, no fabricated Props/routes, no auto-publish, no external transmission of restricted/unknown material. See `docs/contracts.md` and `AGENTS.md`.
 
 
-## Offline validation
+## Offline collectors and validation
 
 From the repository root, install the pinned [development dependencies](../../requirements-dev.txt) into a Python 3.13 environment, then run:
 
@@ -29,7 +29,12 @@ python scripts/validate_docs.py
 python -m unittest discover -s tests -v
 ~~~
 
-Pass `--bundle` and `--snapshots` to check another input set. Add `--proposal`, `--verdict`, `--catalog` and `--journal` as needed. The validator reads the usage journal one JSON Lines entry at a time and reports source locators that require review separately from validation errors. See the [contracts and evidence rules](../../docs/contracts.md).
+Deterministic snapshot collection and source-bundle export live in `automation/collectors/`:
+
+- `python -m automation.collectors.snapshot` collects `git-tree.json`, `routes.json`, `db-views.json`, `endpoints.json`, `db-tables.json`, and (when given a raw index) `storybook-index.json` using read-only `git` plumbing at a pinned 40-hex SHA.
+- `python -m automation.collectors.bundle` exports a `source_bundle` from a reviewed spec conforming to [`contracts/bundle_spec.schema.json`](contracts/bundle_spec.schema.json), computes SHA-256 hashes, applies repository classification from [`automation/policy/sources.json`](../../automation/policy/sources.json), and validates the result against the committed snapshots. Pass `--check` to recompute an existing bundle against the checkout and fail on any hash or locator drift.
+
+With no arguments, `validate_contracts.py` validates both the frozen test fixtures and every real atlas set matching `atlas/catalog/<name>.json` + `atlas/bundles/<name>.json` against `atlas/snapshots/<repo name>/`. Pass `--bundle` and `--snapshots` to check another input set. Add `--proposal`, `--verdict`, `--catalog` and `--journal` as needed. The validator reads the usage journal one JSON Lines entry at a time and reports source locators that require review separately from validation errors. See the [contracts and evidence rules](../../docs/contracts.md).
 
 `validate_docs.py` checks the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors. Run `npm run check:mdx` in `apps/docs` to check allowed MDX syntax, frontmatter and local content links. The Node gate runs before every portal build.
 
