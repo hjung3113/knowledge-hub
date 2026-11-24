@@ -24,7 +24,7 @@ Read `README.md`, `docs/architecture.md`, `docs/contracts.md`, and `docs/roadmap
 - Default AFFiNE MCP read-only; never assume write operations are available.
 - No public docs deployment until route-level access control, audience tagging, and leak checks are verified.
 - Avoid unexpected long-running background workflows. Bound retries, budget and resource use.
-- The prototype has no enabled model calls or agent-driven GitHub writes.
+- Model calls are off by default. Keep provider keys in the read-only draft job and run the source and budget checks before every call. Keep repository writes in the scoped publish job.
 
 ## Scope constraints
 

@@ -15,6 +15,7 @@ from automation.collectors.bundle import export_bundle, load_policy, vc
 from automation.collectors.snapshot import collect_snapshots
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import ATLAS, checked_relative, input_hash, validate_impact, write_json
+from automation.sync.evidence import snapshot_directory, write_excerpts
 from automation.sync.inputs import analyze_source, changed_paths, git, range_commits
 from automation.sync.pages import DOCS, change_summary, index_refs, repin_page, sync_log_navigation
 
@@ -169,7 +170,7 @@ def write_summary(out, impact):
     if impact["storybook"]["carried_forward"]:
         lines.extend(["", f"Storybook index carried forward from {impact['storybook']['observed_revision'][:7]}. "
                       "Story IDs were not re-verified at head."])
-    lines.extend(["", "no model call", ""])
+    lines.extend(["", "no model call during inspection", ""])
     (out / "summary.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -245,6 +246,10 @@ def inspect(repo, repository, head, root, out, batch_date):
         result.mkdir()
         if decision == "publish":
             prepare_tree(root, result, snapshots, relative_snapshots, specs, impact, repo, policy, components)
+            shutil.copytree(base_dir, snapshot_directory(result, impact, "old"))
+            for document in documents:
+                if document["decision"] == "review":
+                    write_excerpts(result, document, before, after, base_blobs, head_blobs)
         write_json(result / "impact.json", impact)
         write_summary(result, impact)
         result.rename(out)

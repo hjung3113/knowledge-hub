@@ -14,7 +14,7 @@ A new developer should be able to understand the platform without a verbal walkt
 | GitHub Issues and Milestones (D5) | Product work and its current status. GitHub Projects is optional if needed | Link to issues and milestones. The Hub has no board and the platform keeps its existing `.planning` and `board.py` operation |
 | Knowledge Hub (D1) | Official atlas MDX, C4 models, trace catalog, flows, ERDs and onboarding guidance | Review and publish via Git. Public repositories receive only approved one-way mirrors or summaries |
 | AFFiNE (optional) | Collaboration notes and whiteboards. Platform document snapshots are copies | Use Git for the original documents. Consider read-only access to approved discussion evidence if a need arises |
-| Documentation automation (planned) | Evidence collection, proposals, validation and a separate usage journal | Propose changes on a docs PR for human review |
+| Documentation automation | Evidence collection, proposals, validation and a separate usage journal | Propose changes on a docs PR for human review |
 
 Use code, tests, schema and Storybook for executable behavior, and accepted platform ADRs and contracts for design intent. Cite Git originals at a SHA. Label inference and surface unresolved contradictions during review. [Source inventory](sources.md)
 
@@ -28,9 +28,11 @@ flowchart TD
     INSPECT -->|All cited bytes or entries unchanged| SKIP["Skip and report"]
     INSPECT -->|Missing citation| HOLD["Hold and report citations for manual re-pin"]
     INSPECT -->|Changed citation| REPIN["Re-pin evidence and render a Korean change summary"]
-    REPIN --> GATES["Validate contracts, docs, workflows, tests and static build"]
+    REPIN --> DRAFT["Check sources and budget, then draft and review when enabled"]
+    DRAFT --> JOURNAL["Persist provider usage on sync-journal"]
+    JOURNAL --> GATES["Render model JSON and validate contracts, docs, workflows, tests and static build"]
     GATES -->|Pass| PR["Create or update the daily docs PR"]
-    GATES -->|Fail| FAIL["Stop before push"]
+    GATES -->|Fail| FAIL["Keep the journal and stop before docs push"]
     PR --> REVIEW["Human review and merge"]
 ~~~
 
@@ -84,8 +86,8 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 
 - Inspect only allowlisted repositories and require the supplied SHA to be reachable from the fetched platform `origin/main`. The publisher receives the artifact without a platform checkout.
 - Run trusted base-branch tooling and parse source snapshots as untrusted data. Never execute untrusted PR scripts, builds or dependencies in a privileged workflow. Unauthorized fork events cannot invoke model or write credentials.
-- Use short-lived, least-privilege credentials. The sync workflow runs `inspect` with read-only access and `publish` with Hub branch and PR write access. The planned `draft` stage will have provider keys and read-only repository access. The workflow uses no model call today, and [`check_workflows.py`](../scripts/check_workflows.py) checks the declared privileges in CI ([ADR-0004](decisions/0004-daily-sync-trigger.md)). No job holds a model key and a write token together.
-- External providers may receive only allowlisted `public` or `externally_approved` sources. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded and default-denied. Provider calls are disabled in P0; the owner allowed enabling them for those sources at the start of P1, behind the per-bundle gate.
+- Use short-lived, least-privilege credentials. `inspect` reads merged platform Git as data. `draft` holds the provider keys and Hub read access, validates the inspected evidence and checks the Git usage journal. `publish` holds Hub branch and PR write access, persists usage before documentation gates, and renders the validated model JSON. [Workflow policy gate](../scripts/check_workflows.py) · [ADR-0004](decisions/0004-daily-sync-trigger.md)
+- External calls are off by default. When enabled, the draft job may transmit allowlisted `public` or `externally_approved` evidence. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded. The first live provider call remains pending.
 - Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify Cloudflare Access before serving internal material (D4).
 
 ## 9. Spare-credit recurring job
@@ -94,7 +96,7 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 
 - After the first verified doc-sync run, use scheduled GitHub Actions for bounded evidence reviews against the current SHA, drift or stale reports, and catalog coverage gaps. Submit changes as proposals through the same docs PR checks and human approval. No always-on service is needed.
 - Restrict input to allowlisted sources classified `public` or `externally_approved` (D3). Require working collectors, validators, a usage journal and `EXTERNAL_LLM_ENABLED=true`.
-- Credits renew on each billing date and expire. Read per-cycle limits from `MONTHLY_ANTHROPIC_BUDGET_USD` (200) and `MONTHLY_OPENAI_BUDGET_USD` (100). Use the journal as the record of spend across doc-sync and scheduled runs. Stop before a call would exceed the provider's remaining budget and bound retries. Record provider, model, tokens, estimated cost, result and failure reason without sensitive source content.
+- Credits renew on each billing date and expire. Read per-cycle limits from `MONTHLY_ANTHROPIC_BUDGET_USD` (200) and `MONTHLY_OPENAI_BUDGET_USD` (100). Use the daily sync journal on `sync-journal` as the record of spend across doc-sync and future scheduled runs. Calendar months are the default while provider billing dates remain unverified. Stop before a call would exceed the provider's remaining budget and bound retries. Record provider, model, tokens, estimated cost, result and failure reason without sensitive source content.
 - The billing dates and API visibility of unused credit are unverified.
 
 ## 10. Acceptance sequence

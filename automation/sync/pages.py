@@ -177,18 +177,17 @@ def repin_page(text, refs, repository, base, head, batch_date):
     return text[:opening.end()] + matter + closing[0] + patches(body, edits)
 
 
-def change_summary(tree, impact, document, bundle, run_dir):
+def document_slug(doc_id):
+    slug = doc_id.replace("/", "-")
+    if len(slug) > 150:
+        slug = f"{slug[:137]}-{hashlib.sha256(doc_id.encode()).hexdigest()[:12]}"
+    return slug
+
+
+def summary_proposal(impact, document, bundle):
     batch = impact["batch_date"]
-    # Flatten paths for the portal slug while keeping same-date reruns stable.
-    doc_slug = document["doc_id"].replace("/", "-")
-    if len(doc_slug) > 150:
-        digest = hashlib.sha256(doc_slug.encode()).hexdigest()[:12]
-        doc_slug = f"{doc_slug[:137]}-{digest}"
-    slug = f"{batch}-{doc_slug}"
-    relative = LOG / f"{slug}.mdx"
-    artifact = run_dir / "proposals" / slug
-    if artifact.exists():
-        raise ValueError("sync-log slugs collide")
+    doc_slug = document_slug(document["doc_id"])
+    relative = LOG / f"{batch}-{doc_slug}.mdx"
     claims = []
     for source in document["sources"]:
         if source["classification"] != "changed":
@@ -213,6 +212,15 @@ def change_summary(tree, impact, document, bundle, run_dir):
     if impact["storybook"]["carried_forward"]:
         proposal["unknowns"].append("Storybook 배포 인덱스의 Story ID는 새 리비전에서 다시 검증하지 않았습니다.")
     proposal_bundle = dict(bundle, target_doc_id=proposal["doc_id"])
+    return relative, proposal, proposal_bundle
+
+
+def change_summary(tree, impact, document, bundle, run_dir):
+    relative, proposal, proposal_bundle = summary_proposal(impact, document, bundle)
+    slug = relative.stem
+    artifact = run_dir / "proposals" / slug
+    if artifact.exists():
+        raise ValueError("sync-log slugs collide")
     page = tree / DOCS / relative
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(render_proposal(proposal, proposal_bundle), encoding="utf-8")

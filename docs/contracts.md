@@ -41,7 +41,7 @@ A [proposal](../apps/agent/contracts/doc_proposal.schema.json) names its input b
 6. Every proposal has `review_required: true` and `status: draft`. Publication approval is a separate human decision.
 7. Validation records false or missing claims. Drafts preserve unresolved questions in `unknowns`.
 
-`automation.render.render_proposal` validates proposal and bundle structure, checks claim refs, and escapes text, headings and attributes as inert content. Git and Storybook refs use `SourceRef`. Other snapshot evidence renders its locator in inline code and adds a Git SourceRef when the snapshot identifies the defining file and lines. Claims are marked inferred by default. Matching human or deterministic verdicts can mark claims verified. Model verdicts can mark a claim unknown or blocked. Identical inputs produce identical draft MDX.
+`automation.render.render_proposal` validates proposal and bundle structure, checks claim refs, and escapes text, headings and attributes as inert content. Git and Storybook refs use `SourceRef`. Other snapshot evidence renders its locator in inline code and adds a Git SourceRef when the snapshot identifies the defining file and lines. Claims are marked inferred by default. Matching human or deterministic verdicts can mark claims verified. In sync model sections, an agreeing verdict renders as inferred, a revision request or unknown verdict renders as unknown, and a blocked verdict renders as blocked. Identical inputs produce identical draft MDX.
 
 ## 3. Review verdict
 
@@ -68,19 +68,25 @@ Model and deterministic verdicts are recommendations. A `verified` verdict from 
 
 The [impact schema](../apps/agent/contracts/sync_impact.schema.json) describes the batch date, allowlisted repository, base and head, commits, merged PR numbers, changed paths, and per-document decisions with old and new locators and SHA-256 hashes. The input hash covers base, head and each source's head hash. A missing source has no new locator or hash. When present, the component-props snapshot is regenerated from its extraction spec using the pinned TypeScript parser. The Storybook record states whether the index was carried forward and preserves the observed deployment revision.
 
-`skip` and `hold` produce only `impact.json` and `summary.md`. `publish` also produces proposal/bundle pairs and a `tree/` overlay. The publisher accepts regular JSON files under `atlas/snapshots/`, `atlas/specs/`, `atlas/bundles/` and `atlas/catalog/`, plus MDX and `meta.json` files under `apps/docs/content/docs/`. Symlinks and path escapes are rejected. The impact report can request removal of a prior snapshot that is absent from the regenerated set. All publication gates run before any push.
+`skip` and `hold` produce only `impact.json` and `summary.md`. `publish` also produces proposal/bundle pairs and a `tree/` overlay. The publisher accepts regular JSON files under `atlas/snapshots/`, `atlas/specs/`, `atlas/bundles/` and `atlas/catalog/`, plus MDX and `meta.json` files under `apps/docs/content/docs/`. Symlinks and path escapes are rejected. The impact report can request removal of a prior snapshot that is absent from the regenerated set. All publication gates run before a docs-branch push.
+
+Inspect also exports the base snapshots and `excerpts/<doc slug>.json` for review documents. The draft stage checks impact and bundle schemas, repository policy, snapshot coordinates, and the hashes of the cited bytes before transmission. It enforces provider enablement, credentials and per-call budgets, checks for an existing result by input hash, and submits changed evidence to Claude. OpenAI independently reviews the resulting claims when its key is available. Evidence text is untrusted. Unchanged sources contribute locators only.
+
+The draft job uploads `draft/status.json`, a metadata-only `draft/journal.jsonl` when there are records, and validated `draft/<doc slug>/proposal.json`, `verdicts.json` and `missing-evidence.json` when available. Each model verdict addresses exactly one claim and binds to the proposal hash with a model reviewer and no approval. Publish validates the JSON again and renders the model sections itself. It stores accepted JSON at `atlas/proposals/<batch date>-<doc slug>.json`, with adjacent `.review.json` (verdicts and missing evidence) and `.receipt.json` (full input hash) files. The PR body lists review outcomes, usage and missing evidence.
 
 ## 5. Usage journal
 
 The [usage journal schema](../apps/agent/contracts/usage_journal.schema.json) validates one JSON Lines entry at a time. A `doc_sync_batch` records the merged `main` SHA and batch date for the daily post-merge run. Optional `base_revision` and `pr_numbers` describe the batch input. `credit_use` and `manual` use the same entry format.
 
-Each entry records identifiers, token counts, estimated USD, optional provider-reported totals, result hash, sensitivity and outcome. A failed entry requires an enumerated failure reason. Store prompt text, source excerpts and credentials outside this journal. The proposal schema has no usage field.
+Each entry records identifiers, token counts, estimated USD, optional provider-reported totals, result hash, sensitivity and outcome. A failed entry requires an enumerated failure reason. The journal excludes prompts, excerpts and credentials. Input totals include cached and cache-write input. The proposal schema has no usage field.
+
+Publish appends journal entries by job ID to `journal/<YYYY-MM>.jsonl` on the `sync-journal` branch before documentation gates, including when a later gate rejects the batch. The first journal commit is parentless. Duplicates with the same contents are no-ops and conflicting entries fail closed. Usage is bucketed by recorded date in Asia/Seoul, with the batch date as the fallback for older entries. Draft reads the branch without write access. A remembered job without a reusable, hash-matched result is reported and makes no repeat call for that input.
 
 ## 6. MVP limitation
 
 The offline validator checks the contracts, resolves evidence references, and checks `git` (blob path, line-range bounds and order, and whole-file SHA-256), `storybook`, `endpoint`, `db_table`, `db_view`, `route` and `component_prop` sources against committed snapshots. `npm run check:mdx` enforces frontmatter, allowed MDX syntax and local content links using the build parser and schema. `validate_docs.py` checks the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors. A successful offline check attests to contract and snapshot consistency. Claim meaning, `document` URLs, `affine` locators and `git` line-range byte hashes (checked against a checkout via `python -m automation.collectors.bundle --check`) still need review or checkout verification. The CLI lists source locators it could not check offline.
 
-Snapshot collection, bundle export, impact analysis, rendering and publication gates run offline. Branch and PR updates were exercised against a local Git remote and simulated GitHub CLI. Live scheduling, provider calls and journal writers remain open.
+Snapshot collection, bundle export, impact analysis, rendering and publication gates run offline. Branch and PR updates were exercised against a local Git remote and simulated GitHub CLI. Synthetic SDK replay and append-only journal publication are exercised locally. Live scheduling, provider calls and GitHub writes remain unverified.
 
 ## 7. Trace catalog
 

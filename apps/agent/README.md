@@ -1,14 +1,14 @@
 # Documentation automation
 
-The deterministic sync runs without provider calls. It prepares a daily docs PR for human review.
+The daily sync prepares a docs PR for human review. Model calls are off by default.
 
 ## Executable stages
 
-1. `automation.sync.inspect` checks a merged platform SHA, classifies citation impact and writes an impact report. On publish, it regenerates snapshots, exports bundles, re-pins curated pages and produces a proposal for each change summary.
-2. `automation.render.render_proposal` renders structured proposals as draft MDX with allowlisted evidence components.
-3. `automation.sync.publish` validates the proposed tree, runs repository gates and creates or updates the day's docs PR when the tree changes. The local `--dry-run` prints the diff stat and PR body.
+1. `automation.sync.inspect` checks a merged platform SHA, analyzes impact, and exports head and base snapshots, bundles, cited excerpts and the deterministic docs tree.
+2. `automation.sync.draft` checks policy, budgets and prior results, drafts structured Claude proposals, and reviews evidence with OpenAI when configured. It writes status, journal entries and structured outputs under `draft/`.
+3. `automation.sync.publish` appends usage to the journal branch, revalidates the structured output, renders using allowlisted evidence components, and opens or refreshes the daily docs PR after the repository gates. A local `--dry-run` prints the diff stat and PR body without a commit, push or PR update.
 
-Provider drafting, independent claim review and usage recording are planned. The workflow currently has no provider stage.
+The SDK tests use synthetic HTTP fixtures. Install [pinned provider dependencies](../../requirements-providers.txt) with `--require-hashes` for replay tests. The first live call awaits owner-provided repository secrets and enablement.
 
 ## Inputs/outputs
 - Input: `target_doc_id`, `source_bundle`, `sensitivity`, requested audience.

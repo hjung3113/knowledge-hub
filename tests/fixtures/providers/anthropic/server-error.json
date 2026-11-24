@@ -1,0 +1,86 @@
+{
+  "synthetic": true,
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "fallbacks": "default",
+          "max_tokens": 8192,
+          "output_config": {
+            "effort": "medium",
+            "format": {
+              "type": "json_schema"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "api_error",
+            "message": "synthetic provider error"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "fallbacks": "default",
+          "max_tokens": 8192,
+          "output_config": {
+            "effort": "medium",
+            "format": {
+              "type": "json_schema"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "api_error",
+            "message": "synthetic provider error"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "fallbacks": "default",
+          "max_tokens": 8192,
+          "output_config": {
+            "effort": "medium",
+            "format": {
+              "type": "json_schema"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "api_error",
+            "message": "synthetic provider error"
+          }
+        }
+      }
+    }
+  ]
+}

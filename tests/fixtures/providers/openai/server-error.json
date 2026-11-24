@@ -1,0 +1,89 @@
+{
+  "synthetic": true,
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.2-sol",
+          "store": false,
+          "max_output_tokens": 8192,
+          "text": {
+            "format": {
+              "type": "json_schema",
+              "name": "evidence_review",
+              "strict": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "api_error",
+            "message": "synthetic provider error"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.2-sol",
+          "store": false,
+          "max_output_tokens": 8192,
+          "text": {
+            "format": {
+              "type": "json_schema",
+              "name": "evidence_review",
+              "strict": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "api_error",
+            "message": "synthetic provider error"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.2-sol",
+          "store": false,
+          "max_output_tokens": 8192,
+          "text": {
+            "format": {
+              "type": "json_schema",
+              "name": "evidence_review",
+              "strict": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "api_error",
+            "message": "synthetic provider error"
+          }
+        }
+      }
+    }
+  ]
+}

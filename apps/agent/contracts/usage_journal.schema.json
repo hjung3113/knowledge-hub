@@ -22,7 +22,7 @@
     "outcome"
   ],
   "properties": {
-    "job_id": {"type": "string", "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*(?![\\s\\S])"},
+    "job_id": {"type": "string", "maxLength": 190, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*(?![\\s\\S])"},
     "job_kind": {"enum": ["doc_sync_batch", "credit_use", "manual"]},
     "source_repository": {
       "type": "string",
@@ -33,6 +33,7 @@
     "base_revision": {"type": "string", "pattern": "^[a-fA-F0-9]{40}(?![\\s\\S])"},
     "pr_numbers": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
     "batch_date": {"type": "string", "format": "date"},
+    "recorded_at": {"type": "string", "format": "date-time"},
     "doc_id": {
       "type": "string",
       "maxLength": 200,
@@ -43,6 +44,7 @@
     "input_tokens": {"type": "integer", "minimum": 0},
     "output_tokens": {"type": "integer", "minimum": 0},
     "cached_tokens": {"type": "integer", "minimum": 0},
+    "cache_write_tokens": {"type": "integer", "minimum": 0},
     "estimated_usd": {"type": "number", "minimum": 0},
     "provider_reported_usage": {
       "type": "object",

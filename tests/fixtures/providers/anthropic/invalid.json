@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "fallbacks": "default",
+          "max_tokens": 8192,
+          "output_config": {
+            "effort": "medium",
+            "format": {
+              "type": "json_schema"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "msg_fixture",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "synthetic",
+              "signature": "fixture"
+            },
+            {
+              "type": "text",
+              "text": "{\"status\":\"published\"}",
+              "citations": null
+            }
+          ],
+          "usage": {
+            "input_tokens": 800,
+            "cache_read_input_tokens": 200,
+            "cache_creation_input_tokens": 100,
+            "output_tokens": 150
+          }
+        }
+      }
+    }
+  ]
+}

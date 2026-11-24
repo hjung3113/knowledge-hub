@@ -3,7 +3,6 @@
 import argparse
 import os
 import re
-import stat
 import subprocess
 import sys
 import tempfile
@@ -11,8 +10,12 @@ from datetime import date
 from pathlib import Path
 
 from automation.collectors.bundle import load_policy, vc
-from automation.render import one_line
-from automation.sync.artifacts import checked_relative, managed_directory, validate_impact
+from automation.render import escape_text, one_line
+from automation.sync.artifacts import check_location, checked_relative, managed_directory, validate_impact
+from automation.sync.draft import MESSAGES
+from automation.sync.journal import amount
+from automation.sync.publish_journal import append_to_branch
+from automation.sync.publish_models import model_files, pending_journal
 
 
 BOT = "github-actions[bot]"
@@ -52,23 +55,6 @@ class Runner:
         return [name for name, _, _ in GATES]
 
 
-def check_location(path, *, allow_missing=False, directory=False):
-    for parent in (*reversed(path.parents), path):
-        try:
-            mode = parent.lstat().st_mode
-        except FileNotFoundError:
-            if allow_missing:
-                return
-            raise
-        if stat.S_ISLNK(mode):
-            raise ValueError(f"symlink refused: {parent}")
-        if parent != path or directory:
-            if not stat.S_ISDIR(mode):
-                raise ValueError(f"expected directory: {parent}")
-        elif not stat.S_ISREG(mode):
-            raise ValueError(f"expected regular file: {path}")
-
-
 def artifact_files(run_dir):
     check_location(run_dir, directory=True)
     for directory, dirs, names in os.walk(run_dir, followlinks=False):
@@ -95,6 +81,8 @@ def artifact_files(run_dir):
             path = Path(directory) / name
             check_location(path)
             relative = checked_relative(path.relative_to(tree).as_posix())
+            if relative.parts[:2] == ("atlas", "proposals"):
+                raise ValueError("model proposals are admitted only from validated draft JSON")
             data = path.read_bytes()
             if relative.suffix == ".json":
                 vc.parse_json(data.decode("utf-8"))
@@ -176,7 +164,7 @@ def stage_tree(runner, root, main_ref, prior, files, removals):
         runner.git("add", "--", relative.as_posix())
 
 
-def pr_body(impact, gates):
+def pr_body(impact, gates, journal=(), outcomes=None, missing=()):
     repository = impact["repository"]
     url = f"https://github.com/{repository}"
     base, head = impact["base"], impact["head"]
@@ -187,10 +175,20 @@ def pr_body(impact, gates):
         f"- Base [{base[:7]}]({url}/commit/{base})",
         f"- Head [{head[:7]}]({url}/commit/{head})",
         f"- Merged PRs in range: {prs}",
-        "- Model usage: no model call",
-        "",
-        "### Document impact",
     ]
+    usage = {}
+    for entry in journal:
+        totals = usage.setdefault(entry["provider"], [0, 0, 0, 0])
+        totals[0] += entry["input_tokens"]
+        totals[1] += entry["output_tokens"]
+        totals[2] += entry["cached_tokens"]
+        totals[3] += amount(entry["estimated_usd"])
+    if not usage:
+        lines.append("- Model usage: no model call")
+    for provider, (input_tokens, output_tokens, cached, usd) in sorted(usage.items()):
+        lines.append(f"- {escape_text(provider)} usage: {input_tokens} input ({cached} cache reads), "
+                     f"{output_tokens} output, estimated USD {usd:.8f}")
+    lines.extend(["", "### Document impact"])
     for doc in impact["documents"]:
         lines.append(f"- `{doc['doc_id']}` — **{doc['decision']}**")
         for source in doc["sources"]:
@@ -199,6 +197,14 @@ def pr_body(impact, gates):
                 # Use a delimiter longer than any run in the untrusted locator.
                 ticks = "`" * (1 + max(map(len, re.findall(r"`+", locator)), default=0))
                 lines.append(f"  - `{source['ref']}` changed → {ticks} {locator} {ticks}")
+    if outcomes:
+        lines.extend(["", "### Model drafting and review"])
+        for doc_id, outcome in sorted(outcomes.items()):
+            detail = ", ".join(f"{stage}: {MESSAGES.get(result, result)}" for stage, result in outcome.items())
+            lines.append(f"- `{doc_id}` — {escape_text(detail)}")
+    if missing:
+        lines.extend(["", "### Missing evidence"])
+        lines.extend(f"- `{doc_id}` — {escape_text(item)}" for doc_id, item in missing)
     lines.extend([
         "", "### Reviewer checks",
         "- Review the new source ranges, draft page claims and any catalog items marked unknown.",
@@ -239,8 +245,22 @@ def update_pr(runner, repository, default, branch, title, body):
                       "--comment", f"Superseded by {url}.")
 
 
+def persist_usage(run_dir, runner):
+    check_location(run_dir / "impact.json")
+    impact = vc.read_json(run_dir / "impact.json")
+    validate_impact(impact)
+    journal = pending_journal(run_dir, impact)
+    append_to_branch(runner, journal)
+
+
 def publish(run_dir, root, *, dry_run=False, runner=None):
-    impact, files, removals = artifact_files(run_dir.absolute())
+    run_dir = run_dir.absolute()
+    root = root.resolve()
+    runner = runner or Runner(root)
+    if not dry_run:
+        persist_usage(run_dir, runner)
+    impact, files, removals = artifact_files(run_dir)
+    journal = pending_journal(run_dir, impact)
     if impact["decision"] != "publish":
         print(f"Nothing to publish: {impact['decision']}")
         return
@@ -255,8 +275,7 @@ def publish(run_dir, root, *, dry_run=False, runner=None):
     repository = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO)
     if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", repository):
         raise ValueError("invalid Hub repository")
-    root = root.resolve()
-    runner = runner or Runner(root)
+    outcomes, missing = model_files(run_dir, root, impact, journal, files)
     main_ref, prior = checkout_batch(runner, branch, default)
     stage_tree(runner, root, main_ref, prior, files, removals)
     gates = runner.gates()
@@ -264,9 +283,10 @@ def publish(run_dir, root, *, dry_run=False, runner=None):
     if not diff and not dry_run:
         print("Batch branch already matches the proposed tree.")
         return
-    body = pr_body(impact, gates)
+    body = pr_body(impact, gates, journal.values(), outcomes, missing)
     if dry_run:
         print((diff or "(empty diff)\n") + "\n" + body)
+        return
     if not diff:
         return
     title = f"docs: sync {batch}"
@@ -281,11 +301,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--hub-root", type=Path, required=True)
-    parser.add_argument("--dry-run", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true")
+    mode.add_argument("--journal-only", action="store_true")
     args = parser.parse_args()
     try:
-        publish(args.run_dir, args.hub_root, dry_run=args.dry_run)
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        if args.journal_only:
+            persist_usage(args.run_dir.absolute(), Runner(args.hub_root.resolve()))
+        else:
+            publish(args.run_dir, args.hub_root, dry_run=args.dry_run)
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         detail = getattr(exc, "stderr", None) or str(exc)
         print(f"publish failed: {one_line(detail).strip()}", file=sys.stderr)
         return 2

@@ -1,6 +1,7 @@
 """Shared impact schema validation and artifact path policy."""
 
 import re
+import stat
 from pathlib import Path
 
 from automation.collectors.bundle import canonical_entry_hash
@@ -64,7 +65,7 @@ def validate_impact(impact):
 
 def managed_directory(relative):
     parts = relative.parts
-    roots = [ATLAS / name for name in ("snapshots", "specs", "bundles", "catalog")] + [CONTENT]
+    roots = [ATLAS / name for name in ("snapshots", "specs", "bundles", "catalog", "proposals")] + [CONTENT]
     return bool(parts) and valid_segments(relative) and any(
         relative.is_relative_to(root) or root.is_relative_to(relative) for root in roots
     )
@@ -81,7 +82,7 @@ def managed_path(relative):
     if not valid_segments(relative):
         return False
     if relative.is_relative_to(ATLAS):
-        return (len(relative.parts) >= 3 and relative.parts[1] in {"snapshots", "specs", "bundles", "catalog"}
+        return (len(relative.parts) >= 3 and relative.parts[1] in {"snapshots", "specs", "bundles", "catalog", "proposals"}
                 and relative.suffix == ".json")
     return relative.is_relative_to(CONTENT) and (
         relative.suffix == ".mdx" or relative.name == "meta.json"
@@ -93,3 +94,20 @@ def checked_relative(value):
     if value != relative.as_posix() or not managed_path(relative):
         raise ValueError(f"unmanaged artifact path: {value!r}")
     return relative
+
+
+def check_location(path, *, allow_missing=False, directory=False):
+    for parent in (*reversed(path.parents), path):
+        try:
+            mode = parent.lstat().st_mode
+        except FileNotFoundError:
+            if allow_missing:
+                return
+            raise
+        if stat.S_ISLNK(mode):
+            raise ValueError(f"symlink refused: {parent}")
+        if parent != path or directory:
+            if not stat.S_ISDIR(mode):
+                raise ValueError(f"expected directory: {parent}")
+        elif not stat.S_ISREG(mode):
+            raise ValueError(f"expected regular file: {path}")
