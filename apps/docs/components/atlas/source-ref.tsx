@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { z } from 'zod';
 import type { sourceRefSchema } from '@/lib/atlas-schema.mjs';
 import { EvidenceStatus } from './evidence-status';
@@ -37,7 +38,11 @@ export function SourceRef(source: SourceRefProps) {
   return (
     <span className="hub-source not-prose">
       <a className="hub-source-link hub-link" href={href} rel="noreferrer" title={title}>
-        <span>{label}</span>
+        <span className="hub-source-label">
+          {label.split('/').map((segment, index) => (
+            <Fragment key={index}>{index > 0 ? <>/<wbr /></> : null}{segment}</Fragment>
+          ))}
+        </span>
         {revisionLabel ? <span>{revisionLabel}</span> : null}
       </a>
       {source.status ? <EvidenceStatus status={source.status} /> : null}

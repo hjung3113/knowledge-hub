@@ -14,16 +14,18 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 
 ## 시스템 컨텍스트
 
-<LikeC4 model="platform" viewId="platform_context" label="시스템 컨텍스트" />
+<LikeC4 model="platform" viewId="platform_context" label="시스템 컨텍스트">
 
 ### 요소와 근거
 
 - <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `Analytics Platform` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-web/src/menus.ts" lines="L135-L147" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/server.ts" lines="L747-L765" />
 - <TraceLayer layer="untraced" /> <EvidenceStatus status="unknown" /> `사내 분석 서버` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md" lines="L6-L9" />
 
+</LikeC4>
+
 ## 컨테이너
 
-<LikeC4 model="platform" viewId="platform_containers" label="컨테이너" />
+<LikeC4 model="platform" viewId="platform_containers" label="컨테이너" frame="tall">
 
 ### 요소와 근거
 
@@ -34,16 +36,21 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 - <TraceLayer layer="external" /> <EvidenceStatus status="verified" /> `Storybook` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path=".github/workflows/pages.yml" lines="L42-L53" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path=".github/workflows/pages.yml" lines="L102-L119" />
 - <TraceLayer layer="untraced" /> <EvidenceStatus status="unknown" /> `사내 분석 서버` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md" lines="L6-L9" />
 
+</LikeC4>
+
 ## Finding 컴포넌트
 
-<LikeC4 model="platform" viewId="finding_components" label="Finding 컴포넌트" />
+확대 버튼으로 요소 이름을 읽고 도식을 끌어 호출 경로를 따라갈 수 있습니다. 도식의 요소를 선택하면 전체 화면에서 살펴볼 수 있습니다.
 
-### 요소와 근거
+### 화면에서 API까지
+
+<LikeC4 model="platform" viewId="finding_frontend" label="화면에서 API까지" frame="dense">
+
+**요소와 근거**
 
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `platform-web` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-web/src/menus.ts" lines="L135-L147" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `Finding` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/index.ts" lines="L24-L41" />
 - <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/server.ts" lines="L747-L765" />
-- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `/flow/findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/index.ts" lines="L24-L41" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FeatureFindings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/pages/FeatureFindings.tsx" lines="L11-L20" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FindingsScreen` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx" lines="L211-L232" />
@@ -55,6 +62,20 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useFindingDetailController` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts" lines="L137-L153" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useFindingStatusMutation` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts" lines="L23-L31" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FindingOwnerField` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx" lines="L81-L91" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L88-L129" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /findings/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L131-L155" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `PATCH /findings/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L229-L265" />
+
+</LikeC4>
+
+### API에서 데이터베이스까지
+
+<LikeC4 model="platform" viewId="finding_api_database" label="API에서 데이터베이스까지" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/server.ts" lines="L747-L765" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
 - <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L88-L129" />
 - <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /findings/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L131-L155" />
 - <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `PATCH /findings/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L229-L265" />
@@ -95,8 +116,4 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 - <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listEvidenceHighlightsByFinding` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L346-L370" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/evidence.ts" lines="L331-L350" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo.ts" lines="L301-L316" />
 - <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `finding.evidence_highlights` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
 
-ADR-0095는 실제 분석 핸들러를 사내 데이터 서버에 둡니다. 고정 리비전에서 사내 구현과 호출 경로는 확인할 수 없어 미추적으로 표시했습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md" lines="L6-L9" />
-
-목록 SQL의 조건문과 결합 지점은 확인했습니다. 요청 값과 권한 범위에 따라 달라지는 실제 실행 SQL은 미추적입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L123-L156" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L158-L186" />
-
-[Finding 추적표](/docs/features/finding/) · [상태 변경 시퀀스](/docs/flows/finding-status-change/) · [부분 ERD](/docs/data-apis/finding-erd/)
+</LikeC4>

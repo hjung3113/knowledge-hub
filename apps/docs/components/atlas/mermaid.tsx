@@ -1,12 +1,69 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useDiagramTheme } from './use-diagram-theme';
+
+const palettes = {
+  light: { text: '#18181b', surface: '#f4f4f5', accent: '#e4e4e7', line: '#52525b' },
+  dark: { text: '#f4f4f5', surface: '#27272a', accent: '#3f3f46', line: '#a1a1aa' },
+};
+
+const overviewThreshold = 0.6;
+const zoomStep = 1.25;
+const minZoom = 0.125;
+const maxZoom = 4;
+
+type Diagram = { svg: string; width: number; height: number };
+
+function readDiagram(svg: string): Diagram {
+  const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+  const [, , width, height] = root.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number) ?? [];
+  if (root.localName !== 'svg' || !Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+    throw new Error('Mermaid returned an SVG without a usable viewBox');
+  }
+  return { svg, width, height };
+}
+
+function renderSource(chart: string, theme: keyof typeof palettes) {
+  const { text, surface, accent, line } = palettes[theme];
+  const variables = {
+    darkMode: theme === 'dark',
+    primaryColor: surface, primaryTextColor: text, primaryBorderColor: line,
+    secondaryColor: accent, secondaryTextColor: text,
+    tertiaryColor: accent, tertiaryTextColor: text,
+    mainBkg: surface, textColor: text, nodeTextColor: text, nodeBorder: line, lineColor: line,
+    actorBkg: surface, actorTextColor: text, actorBorder: line, actorLineColor: line,
+    signalTextColor: text, signalColor: line,
+    labelBoxBkgColor: accent, labelBoxBorderColor: line, labelTextColor: text, loopTextColor: text,
+    noteBkgColor: accent, noteTextColor: text, noteBorderColor: line,
+    edgeLabelBackground: accent, erEdgeLabelBackground: accent,
+  };
+
+  // Keep the palette and sizing with each render when multiple diagrams update together.
+  return [
+    '---', 'config:', '  theme: base',
+    `  themeVariables: ${JSON.stringify(variables)}`,
+    '  sequence: { useMaxWidth: false }',
+    '  er: { useMaxWidth: false }',
+    '---', chart,
+  ].join('\n');
+}
 
 export function Mermaid({ chart }: { chart: string }) {
   const id = `mermaid-${useId().replace(/[^\w-]/g, '')}`;
+  const label = chart.match(/^\s*accTitle\s*:\s*(.+)$/m)?.[1].trim() ?? 'Mermaid 도식';
   const theme = useDiagramTheme();
-  const [result, setResult] = useState<{ svg: string } | { error: true }>();
+  const [result, setResult] = useState<Diagram | { error: true }>();
+  const [overviewWidth, setOverviewWidth] = useState<number>();
+  const [zoom, setZoom] = useState(1);
+  const overview = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  const detail = useRef<HTMLDivElement>(null);
+  const diagram = result && 'svg' in result ? result : undefined;
+  const hasDiagram = Boolean(diagram);
+  const reducedOverview = diagram && overviewWidth !== undefined && overviewWidth / diagram.width < overviewThreshold;
 
   useEffect(() => {
     if (!theme) return;
@@ -15,17 +72,15 @@ export function Mermaid({ chart }: { chart: string }) {
     async function render() {
       try {
         const { default: mermaid } = await import('mermaid');
-        if (!active) return;
+        if (!active || !theme) return;
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'strict',
           fontFamily: 'sans-serif',
           htmlLabels: false,
         });
-        // Per-diagram configuration stays with the render when both charts update together.
-        const source = `---\nconfig:\n  theme: ${theme === 'dark' ? 'dark' : 'default'}\n---\n${chart}`;
-        const { svg } = await mermaid.render(`${id}-${theme}`, source);
-        if (active) setResult({ svg });
+        const { svg } = await mermaid.render(`${id}-${theme}`, renderSource(chart, theme));
+        if (active) setResult(readDiagram(svg));
       } catch {
         if (active) setResult({ error: true });
       }
@@ -35,17 +90,80 @@ export function Mermaid({ chart }: { chart: string }) {
     return () => { active = false; };
   }, [chart, id, theme]);
 
+  useEffect(() => {
+    const frame = overview.current;
+    if (!frame) return;
+    setOverviewWidth(frame.clientWidth);
+    const observer = new ResizeObserver(([entry]) => setOverviewWidth(entry.contentRect.width));
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [hasDiagram]);
+
+  function openDetail() {
+    setZoom(1);
+    dialog.current?.showModal();
+    close.current?.focus();
+    detail.current?.scrollTo(0, 0);
+  }
+
+  function fitDetail() {
+    if (!diagram || !detail.current) return;
+    const { clientWidth, clientHeight } = detail.current;
+    if (!clientWidth || !clientHeight) return;
+    setZoom(Math.min(1, clientWidth / diagram.width, clientHeight / diagram.height));
+    detail.current.scrollTo(0, 0);
+  }
+
   return (
-    <div className="not-prose overflow-x-auto rounded-lg border bg-fd-card p-4">
-      {result && 'svg' in result ? (
-        <div className="[&>svg]:mx-auto [&>svg]:min-w-72" dangerouslySetInnerHTML={{ __html: result.svg }} />
+    <div className="hub-mermaid not-prose">
+      {diagram ? (
+        <>
+          <div className="hub-mermaid-actions">
+            <button type="button" ref={opener} aria-haspopup="dialog" aria-controls={id}
+              onClick={openDetail} className="hub-diagram-button">
+              크게 보기
+            </button>
+          </div>
+          <div className="hub-mermaid-overview" role="region" aria-label={label} tabIndex={0}
+            aria-describedby={reducedOverview ? `${id}-overview-note` : undefined}>
+            <div ref={overview}>
+              <div className="hub-mermaid-art" style={{ inlineSize: diagram.width }}
+                dangerouslySetInnerHTML={{ __html: diagram.svg }} />
+            </div>
+          </div>
+          {reducedOverview && (
+            <p id={`${id}-overview-note`} className="hub-mermaid-note">축소된 도식입니다. ‘크게 보기’로 원래 크기를 확인하세요.</p>
+          )}
+          <dialog id={id} ref={dialog} aria-labelledby={`${id}-title`} className="hub-mermaid-dialog"
+            onClose={() => opener.current?.focus()}>
+            <div className="hub-mermaid-actions">
+              <h2 id={`${id}-title`}>{label}</h2>
+              <div className="hub-mermaid-zoom">
+                <button type="button" onClick={() => setZoom((scale) => Math.max(minZoom, scale / zoomStep))}
+                  disabled={zoom <= minZoom} className="hub-diagram-button">축소</button>
+                <button type="button" onClick={() => setZoom((scale) => Math.min(maxZoom, scale * zoomStep))}
+                  disabled={zoom >= maxZoom} className="hub-diagram-button">확대</button>
+                <button type="button" onClick={fitDetail} className="hub-diagram-button">화면에 맞춤</button>
+              </div>
+              <button type="button" ref={close} onClick={() => dialog.current?.close()} className="hub-diagram-button">
+                닫기
+              </button>
+            </div>
+            <div ref={detail} className="hub-mermaid-scroll" role="region" aria-label={label} tabIndex={0}>
+              {/* An image keeps the same rendering in a separate SVG ID namespace. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img alt={label} src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(diagram.svg)}`}
+                style={{ inlineSize: diagram.width * zoom, blockSize: diagram.height * zoom }} />
+            </div>
+          </dialog>
+        </>
       ) : (
-        <p role="status" className="text-fd-muted-foreground">
+        <p role="status" className="p-4 text-fd-muted-foreground">
           {result ? '도식을 표시할 수 없습니다.' : '도식을 불러오는 중입니다.'}
         </p>
       )}
       <noscript>
-        <p className="text-fd-muted-foreground">도식을 보려면 자바스크립트를 켜 주세요.</p>
+        <p className="p-4 text-fd-muted-foreground">도식을 보려면 자바스크립트를 켜 주세요.</p>
       </noscript>
     </div>
   );
