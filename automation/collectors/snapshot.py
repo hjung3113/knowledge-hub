@@ -148,7 +148,7 @@ def build_db_views_snapshot(blobs: dict[str, TreeBlob], repository: str, revisio
         and not blobs[p].is_symlink
     )
     migration_pairs = [(p, blobs[p].data.decode("utf-8", errors="replace")) for p in sql_files]
-    views = extract_views(migration_pairs)
+    views, unresolved = extract_views(migration_pairs)
     return {
         "snapshot": {
             "kind": "db_views",
@@ -159,6 +159,7 @@ def build_db_views_snapshot(blobs: dict[str, TreeBlob], repository: str, revisio
             "entry_count": len(views),
         },
         "views": views,
+        **({"unresolved": unresolved} if unresolved else {}),
     }
 
 
@@ -270,6 +271,7 @@ def build_component_props_snapshot(
             "props_type": item["props_type"],
             "export_line": item["export_line"],
             "inherited": item["inherited"],
+            **({"variants": item["variants"]} if "variants" in item else {}),
         })
         for prop in sorted(item["props"], key=lambda p: p["name"]):
             prop_entry: dict[str, object] = {
@@ -284,6 +286,8 @@ def build_component_props_snapshot(
                 prop_entry["default"] = prop["default"]
             if "jsdoc" in prop:
                 prop_entry["jsdoc"] = prop["jsdoc"]
+            if "variants" in prop:
+                prop_entry["variants"] = prop["variants"]
             props.append(prop_entry)
 
     repo_root = Path(__file__).resolve().parents[2]

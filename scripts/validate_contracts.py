@@ -73,6 +73,7 @@ class ValidationResult:
 class Snapshot:
     repository: str
     revision: str
+    locator: str
     entries: dict[tuple[str, ...], dict]
 
 
@@ -113,9 +114,13 @@ def read_json(path: Path):
     return parse_json(path.read_text(encoding="utf-8"))
 
 
-def proposal_hash(proposal: dict) -> str:
-    canonical = json.dumps(proposal, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+def canonical_json_hash(value: dict) -> str:
+    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
     return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def proposal_hash(proposal: dict) -> str:
+    return canonical_json_hash(proposal)
 
 
 def repository_key(repository: str) -> str:
@@ -180,6 +185,32 @@ def validate_journal(path: Path, validator: Draft202012Validator, result: Valida
         result.issues.append("journal: could not read JSON Lines file")
 
 
+def _validate_unresolved_view_changes(entries: object) -> None:
+    if not isinstance(entries, list):
+        raise ValueError("invalid unresolved view changes")
+    for change in entries:
+        if (
+            not isinstance(change, dict)
+            or not isinstance(change.get("file"), str)
+            or not change["file"]
+            or type(change.get("line")) is not int
+            or change["line"] < 1
+            or change.get("kind") not in ("rename", "set_schema", "dynamic_alter")
+        ):
+            raise ValueError("invalid unresolved view change")
+        for field in ("source", "target"):
+            if field not in change:
+                continue
+            name = change[field]
+            if (
+                not isinstance(name, dict)
+                or not name
+                or any(key not in ("schema", "view") or not isinstance(value, str) or not value
+                       for key, value in name.items())
+            ):
+                raise ValueError("invalid unresolved view name")
+
+
 def read_snapshot(directory: Path, kind: str) -> Snapshot:
     filename, expected_kind, entries_key, keys, _ = SNAPSHOT_TYPES[kind]
     data = read_json(directory / filename)
@@ -195,6 +226,8 @@ def read_snapshot(directory: Path, kind: str) -> Snapshot:
         or header["entry_count"] != len(entries)
     ):
         raise ValueError("invalid snapshot header or entry count")
+    if kind == "db_view" and "unresolved" in data:
+        _validate_unresolved_view_changes(data["unresolved"])
     indexed: dict[tuple[str, ...], dict] = {}
     for entry in entries:
         identifier = tuple(entry[key] for key in keys)
@@ -202,13 +235,30 @@ def read_snapshot(directory: Path, kind: str) -> Snapshot:
             raise ValueError("invalid snapshot identifier")
         if identifier in indexed:
             raise ValueError("duplicate snapshot identifiers")
+        if kind not in ("git", "storybook", "endpoint") and not isinstance(entry.get("locator"), str):
+            raise ValueError("invalid snapshot entry locator")
         indexed[identifier] = entry
-    return Snapshot(header["repository"], header["revision"], indexed)
+    return Snapshot(header["repository"], header["revision"], header["locator"], indexed)
+
+
+def snapshot_evidence(kind: str, snapshot: Snapshot, entry: dict) -> tuple[str, str]:
+    """Return the display locator and canonical hash of a non-Git snapshot entry."""
+    locator = snapshot.locator if kind in ("storybook", "endpoint") else entry["locator"]
+    return locator, canonical_json_hash(entry)
+
+
+def git_display_locator(source: dict) -> str:
+    locator = source["path"]
+    if "start_line" in source:
+        locator += f"#L{int(source['start_line'])}"
+    if "end_line" in source:
+        locator += f"-L{int(source['end_line'])}"
+    return locator
 
 
 def _validate_git_source(
     source: dict, label: str, filename: str, entry: dict,
-    revision_matches: bool, result: ValidationResult,
+    result: ValidationResult,
 ) -> bool:
     if entry.get("is_symlink"):
         result.issues.append(f"{label}: git path is a symlink, not a regular file blob")
@@ -229,7 +279,28 @@ def _validate_git_source(
         if not isinstance(sha, str) or source["content_hash"].lower() != sha.lower():
             result.issues.append(f"{label}: content_hash does not match {filename}")
             return False
-    return revision_matches
+    if source["locator"] != git_display_locator(source):
+        result.issues.append(f"{label}: locator drift from structured git path and lines")
+        return False
+    return True
+
+
+def _validate_typed_source(
+    source: dict, label: str, filename: str, snapshot: Snapshot, entry: dict,
+    result: ValidationResult,
+) -> bool:
+    try:
+        locator, content_hash = snapshot_evidence(source["kind"], snapshot, entry)
+    except ValueError:
+        result.issues.append(f"{label}: could not hash entry from {filename}")
+        return False
+    locator_matches = source["locator"] == locator
+    hash_matches = source["content_hash"].lower() == content_hash
+    if not locator_matches:
+        result.issues.append(f"{label}: locator drift from {filename}")
+    if not hash_matches:
+        result.issues.append(f"{label}: content_hash does not match {filename}")
+    return locator_matches and hash_matches
 
 
 def validate_sources(bundle: dict, directory: Path, result: ValidationResult) -> tuple[set[str], dict[str, tuple[str, str]]]:
@@ -271,10 +342,12 @@ def validate_sources(bundle: dict, directory: Path, result: ValidationResult) ->
             entry = snapshot.entries.get(identifier)
             if entry is None:
                 result.issues.append(f"{label}: {kind} ID absent from {filename}")
-            elif kind == "git":
-                if _validate_git_source(source, label, filename, entry, revision_matches, result):
-                    checked[ref] = (source_repository, source["revision"])
-            elif revision_matches:
+                continue
+            if kind == "git":
+                valid = _validate_git_source(source, label, filename, entry, result)
+            else:
+                valid = _validate_typed_source(source, label, filename, snapshot, entry, result)
+            if valid and revision_matches:
                 checked[ref] = (source_repository, source["revision"])
     return refs, checked
 

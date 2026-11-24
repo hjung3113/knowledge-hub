@@ -20,6 +20,8 @@ Finding 화면에서는 `FeatureDetailDrawer` 래퍼가 `FeatureDetailParts`를 
 
 아래 표는 `DetailDrawer.tsx`의 `DetailDrawerProps` 타입 선언을 고정 커밋에서 구문 트리로 추출한 결과입니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L32-L62" status="verified" />. `DetailDrawer` 함수 시그니처 자체는 구조 분해 기본값을 두지 않으며, 내부 `DetailContent`에서 `titleLines = 1`, `tabs = []`, `onListLeave = onClose` 기본값을 적용합니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L62-L98" status="verified" />.
 
+`missing`을 생략하거나 `false`로 지정하면 `tabs`가 필요하고, `missing: true`이면 `id`가 필요하며 `tabs`와 `title`은 전달할 수 없습니다.
+
 <PropsTable component="DetailDrawer" />
 
 ## 상태와 스토리

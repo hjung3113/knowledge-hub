@@ -1,6 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+interface ComponentPropVariant {
+  label: string;
+  status: 'required' | 'optional' | 'forbidden';
+  line: number | null;
+}
+
 export interface ComponentPropEntry {
   component: string;
   prop: string;
@@ -10,6 +16,7 @@ export interface ComponentPropEntry {
   locator: string;
   default?: string;
   jsdoc?: string;
+  variants?: ComponentPropVariant[];
 }
 
 export interface ComponentMetaEntry {
@@ -20,6 +27,7 @@ export interface ComponentMetaEntry {
   props_type: string;
   export_line: number;
   inherited: string[];
+  variants?: { label: string; line: number }[];
 }
 
 export interface ComponentPropsSnapshot {
