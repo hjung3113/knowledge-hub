@@ -40,11 +40,12 @@ Node.js 22.23.3 or newer, Next.js 16 and Tailwind CSS 4 are the target baseline.
 
 1. [System design](docs/architecture.md)
 2. [Visual Developer Atlas scope and owner decisions](docs/decisions/0003-visual-developer-atlas-scope.md)
-3. [Contracts and evidence rules](docs/contracts.md)
-4. [Integration and security plan](docs/integrations.md)
-5. [Source inventory](docs/sources.md)
-6. [Implementation roadmap](docs/roadmap.md)
-7. [Working rules for coding agents](AGENTS.md)
+3. [Daily sync trigger and trust separation](docs/decisions/0004-daily-sync-trigger.md)
+4. [Contracts and evidence rules](docs/contracts.md)
+5. [Integration and security plan](docs/integrations.md)
+6. [Source inventory](docs/sources.md)
+7. [Implementation roadmap](docs/roadmap.md)
+8. [Working rules for coding agents](AGENTS.md)
 
 ### Guiding constraints
 

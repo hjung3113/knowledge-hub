@@ -1,0 +1,9 @@
+name: Untrusted expression in run
+on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - run: echo "${{ github.event.pull_request.title }}"

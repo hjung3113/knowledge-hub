@@ -1,0 +1,13 @@
+name: Privileged step continue-on-error
+on: workflow_dispatch
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Risky step
+        continue-on-error: true
+        run: echo "publish"

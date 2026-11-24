@@ -1,0 +1,10 @@
+name: Privileged pull_request trigger
+on: pull_request
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
