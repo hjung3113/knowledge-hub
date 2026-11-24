@@ -42,7 +42,7 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Unit tests
         run: python -m unittest discover -s tests -v
-      - name: Static MDX and repository link checks
+      - name: Content file set and repository link checks
         run: python scripts/validate_docs.py
       - name: Offline contract and snapshot checks
         run: python scripts/validate_contracts.py
@@ -65,6 +65,8 @@ jobs:
           cache: npm
           cache-dependency-path: apps/docs/package-lock.json
       - run: npm ci
+      - run: npm test
+      - run: npm run check:mdx
       - name: Build (generates MDX sources and Next types)
         run: npm run build
       - name: Typecheck

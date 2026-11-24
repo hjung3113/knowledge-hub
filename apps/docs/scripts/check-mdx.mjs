@@ -1,0 +1,217 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createProcessor } from '@mdx-js/mdx';
+import { Parser } from 'acorn';
+import acornJsx from 'acorn-jsx';
+import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
+import { applyMdxPreset } from 'fumadocs-mdx/config';
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import { mdxFromMarkdown } from 'mdast-util-mdx';
+import { mdxjsEsm } from 'micromark-extension-mdxjs-esm';
+import { frontmatterSchema } from '../lib/frontmatter-schema.mjs';
+
+// Match the parse step of Fumadocs' default MDX compiler. Do not run transforms.
+const parser = createProcessor({ ...await applyMdxPreset()('bundler'), format: 'mdx' });
+// The loader also parses code frontmatter before it reaches the MDX compiler.
+const codeFrontmatterOptions = {
+  extensions: [mdxjsEsm({
+    acorn: Parser.extend(acornJsx()),
+    acornOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+    addResult: true,
+  })],
+  mdastExtensions: [mdxFromMarkdown()],
+};
+const defaultRoot = fileURLToPath(new URL('../content/docs', import.meta.url));
+const allowlistFile = new URL('../mdx-allowlist.json', import.meta.url);
+
+function readAllowlist() {
+  const names = JSON.parse(readFileSync(allowlistFile, 'utf8'));
+  if (!Array.isArray(names) || !names.every((name) => typeof name === 'string' && name.length > 0)
+    || new Set(names).size !== names.length) {
+    throw new Error('expected an array of distinct tag names');
+  }
+  return new Set(names);
+}
+
+function* contentFiles(root, issue) {
+  for (const entry of readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const file = path.join(root, entry.name);
+    if (entry.isDirectory()) yield* contentFiles(file, issue);
+    else if (entry.isFile()) yield file;
+    else issue(file, 'unsupported content entry');
+  }
+}
+
+function targetExists(url, page, root, files) {
+  let target;
+  try {
+    target = decodeURIComponent(url.split(/[?#]/, 1)[0]);
+  } catch {
+    return false;
+  }
+  if (!target || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) return true;
+
+  const isDocsRoute = target === '/docs' || target.startsWith('/docs/');
+  if (target.startsWith('/') && !isDocsRoute) return true;
+  const base = isDocsRoute
+    ? path.resolve(root, target.slice('/docs'.length).replace(/^\/+/, ''))
+    : path.resolve(path.dirname(page), target);
+  const relative = path.relative(root, base);
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) return false;
+
+  if (isDocsRoute) {
+    return (base !== root && files.has(`${base}.mdx`)) || files.has(path.join(base, 'index.mdx'));
+  }
+  const { dir, name } = path.parse(base);
+  return files.has(base) || files.has(path.join(dir, `${name}.mdx`)) || files.has(path.join(base, 'index.mdx'));
+}
+
+function checkPage(source, allowlist, issue, checkTarget) {
+  let parsed;
+  try {
+    parsed = frontmatter(source);
+  } catch {
+    issue('invalid YAML frontmatter');
+    return;
+  }
+
+  const { data, content, matter } = parsed;
+  const validated = frontmatterSchema.safeParse(data);
+  if (!validated.success) {
+    for (const error of validated.error.issues) {
+      issue(`frontmatter ${error.path.join('.') || '<root>'}: ${error.message}`);
+    }
+  }
+
+  function checkUrl(value, node, local = true) {
+    const normalized = value.trim().replace(/[\x00-\x20\x7f]/g, '').toLowerCase();
+    if (/^(?:javascript:|vbscript:|data:text\/html)/.test(normalized)) {
+      issue('forbidden URL scheme', node);
+    } else if (local && !checkTarget(value.trim())) {
+      issue(`missing local link target: ${value}`, node);
+    }
+  }
+
+  const lineOffset = matter.split('\n').length - 1;
+  let tree;
+  try {
+    // Fumadocs pads the stripped frontmatter to preserve source line numbers.
+    tree = parser.parse('\n'.repeat(lineOffset) + content);
+  } catch (error) {
+    issue(`MDX parse error at ${error.line ?? '?'}:${error.column ?? '?'}: ${error.reason ?? error.message}`);
+    return;
+  }
+  function visit(node) {
+    switch (node.type) {
+      case 'mdxjsEsm':
+        issue('MDX import/export is forbidden', node);
+        break;
+      case 'mdxFlowExpression':
+      case 'mdxTextExpression':
+        issue('MDX expressions are forbidden', node);
+        break;
+      case 'html':
+        issue('raw HTML is forbidden', node);
+        break;
+      case 'mdxJsxFlowElement':
+      case 'mdxJsxTextElement':
+        if (node.name === null) issue('MDX fragments are forbidden', node);
+        else if (!allowlist.has(node.name)) issue(`MDX tag ${node.name} is not allowlisted`, node);
+        for (const attribute of node.attributes) {
+          if (attribute.type !== 'mdxJsxAttribute' || typeof attribute.value !== 'string') {
+            issue('MDX requires plain string literal attributes', attribute);
+            continue;
+          }
+          const name = attribute.name.toLowerCase();
+          if (name.startsWith('on')) issue('MDX event handler attributes are forbidden', attribute);
+          checkUrl(attribute.value, attribute, name === 'href' || name === 'src');
+        }
+        break;
+      case 'link':
+      case 'image':
+      case 'definition':
+        checkUrl(node.url, node);
+        break;
+    }
+    for (const child of node.children ?? []) visit(child);
+  }
+  visit(tree);
+
+  if (/^export const frontmatter\b/m.test(content) && !tree.children.some((node) => node.type === 'mdxjsEsm')) {
+    try {
+      const prepass = fromMarkdown(content, codeFrontmatterOptions);
+      for (const node of prepass.children) {
+        if (node.type === 'mdxjsEsm' && node.data?.estree?.body.some((statement) =>
+          statement.type === 'ExportNamedDeclaration'
+          && statement.declaration?.declarations?.[0]?.id.name === 'frontmatter'
+        )) {
+          issue(`MDX code frontmatter is forbidden at line ${lineOffset + node.position.start.line}`);
+        }
+      }
+    } catch {
+      issue('could not parse MDX code frontmatter');
+    }
+  }
+}
+
+export function checkContent(root = defaultRoot) {
+  root = path.resolve(root);
+  const issues = [];
+  function issue(file, message, node) {
+    const start = node?.position?.start;
+    const location = start ? `:${start.line}:${start.column}` : '';
+    const line = `${path.relative(root, file) || '.'}${location}: ${message}`;
+    issues.push(line.replace(/[\r\n\u0085\u2028\u2029]/g, ' '));
+  }
+
+  let allowlist;
+  try {
+    allowlist = readAllowlist();
+  } catch {
+    issue(root, 'invalid MDX allowlist');
+    return issues;
+  }
+
+  let files;
+  try {
+    files = new Set(contentFiles(root, issue));
+  } catch {
+    issue(root, 'could not list content files');
+    return issues;
+  }
+  let pageCount = 0;
+  for (const file of files) {
+    const isPage = file.endsWith('.mdx');
+    if (!isPage && path.basename(file) !== 'meta.json') {
+      issue(file, 'unsupported content file');
+      continue;
+    }
+    let source;
+    try {
+      source = readFileSync(file, 'utf8');
+    } catch {
+      issue(file, 'could not read content file');
+      continue;
+    }
+    if (isPage) {
+      pageCount++;
+      checkPage(source, allowlist, (message, node) => issue(file, message, node), (url) => targetExists(url, file, root, files));
+    } else {
+      try {
+        JSON.parse(source);
+      } catch {
+        issue(file, 'invalid navigation JSON');
+      }
+    }
+  }
+  if (!pageCount) issue(root, 'no MDX pages found');
+  return issues;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const issues = checkContent();
+  for (const issue of issues) console.error(issue);
+  if (issues.length) process.exitCode = 1;
+  else console.log('MDX, frontmatter and content links passed.');
+}

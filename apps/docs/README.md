@@ -22,9 +22,10 @@ The search box is disabled on purpose. There is no backend index or source-groun
 - Published MDX lives at `content/docs/**/*.mdx`.
 - `content/docs/meta.json` controls root navigation.
 - Component demos remain in the source repository's Storybook.
-- Every page needs `status: draft`, `sample`, `reviewed` or `verified`. A verified page needs `source_repository`, a full Git `source_revision` and a calendar date in `verified_at` (`YYYY-MM-DD`). Draft and sample pages omit `verified_at`. Use single-line scalar frontmatter fields and quote an all-numeric SHA.
+- Every page needs `status: draft`, `sample`, `reviewed` or `verified`. A verified page needs `source_repository`, a full Git `source_revision` and a calendar date in `verified_at` (`YYYY-MM-DD`). Draft and sample pages omit `verified_at`. Quote an all-numeric SHA so YAML reads it as a string.
 - To allow an MDX component, register it in [the MDX component provider](components/mdx.tsx) if Fumadocs does not already provide it. Add its tag name as one entry in [the allowlist](mdx-allowlist.json). Use quoted string attributes in MDX.
-- Run `python scripts/validate_docs.py` from the repository root to check MDX and local links before building.
+- Run `npm run check:mdx` to check allowed MDX syntax, frontmatter and local content links with the build parser and schema. This gate runs before every `npm run build` and `npm run dev`. Run `npm test` to test the gate.
+- Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors.
 
 ## Deployment restriction
 

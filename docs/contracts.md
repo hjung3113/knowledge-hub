@@ -4,7 +4,7 @@ The [contract schemas](../apps/agent/contracts/) use JSON Schema Draft 2020-12. 
 
 ## 1. Source bundle (collector output)
 
-The [source bundle schema](../apps/agent/contracts/source_bundle.schema.json) requires a `bundle_id`, `target_doc_id`, primary `repository`, full 40-hex Git `revision`, `collected_at` timestamp and `sources`. Every source has a unique `ref`, source repository and revision, locator, classification and `sha256:<64 hex>` content hash. Sources in the primary repository share the bundle revision.
+The [source bundle schema](../apps/agent/contracts/source_bundle.schema.json) requires a `bundle_id`, `target_doc_id`, primary `repository`, full 40-hex Git `revision`, `collected_at` timestamp and `sources`. Every source has a unique `ref`, source repository and revision, locator, classification and `sha256:<64 hex>` content hash. Sources in the primary repository share the bundle revision. Repository comparisons use a lowercase GitHub `owner/name` key.
 
 | Source kind | Required locator fields |
 | --- | --- |
@@ -33,20 +33,22 @@ A [proposal](../apps/agent/contracts/doc_proposal.schema.json) names its input b
 
 ## 3. Review verdict
 
-A [verdict](../apps/agent/contracts/review_verdict.schema.json) addresses one claim by `doc_id`, `bundle_id`, `source_revision`, and zero-based `section_index` and `claim_index`. Review against the same proposal order. If claims are reordered or rewritten, regenerate the verdicts.
+A [verdict](../apps/agent/contracts/review_verdict.schema.json) addresses one claim by `doc_id`, `bundle_id`, `source_revision`, zero-based `section_index` and `claim_index`, and `proposal_hash`. The hash binds the verdict to the entire proposal, so any change to the proposal requires a new verdict.
+
+Compute `proposal_hash` as `sha256:<64 hex>` over the UTF-8 encoding of the parsed proposal serialized as canonical JSON. Sort object keys recursively, preserve array order, omit whitespace between tokens, and leave non-ASCII characters unescaped. File formatting, object key order and equivalent string escapes have no effect. To print the hash, run `python scripts/validate_contracts.py --print-proposal-hash <file>`.
 
 - `verified` requires nonempty `source_refs` and means the reviewer found that the cited source supports the claim.
 - `needs_revision` records false or contradictory text. Add a suggested correction and evidence when available.
 - `unknown` records incomplete evidence that requires owner review.
 - `blocked` records a security, evidence or validation blocker.
 
-A model or deterministic reviewer may record a recommendation. Only a human verifier can supply `approval: { "approved": true }` on a `verified` verdict. The validator also requires the addressed proposal when approval is supplied. A per-claim approval does not replace PR approval.
+Model and deterministic verdicts are recommendations. A `verified` verdict from a self-declared `human` reviewer may include `approval: { "approved": true }`. The validator requires the addressed proposal when approval is supplied and checks the hash whenever it has both the proposal and verdict. Reviewer `kind` and `id` are self-declared, so passing verdicts are structurally valid only. Approval takes effect through authenticated human review in the docs PR.
 
 ## 4. Document publishing
 
 1. Collect the source bundle, classify sources, and hash the collected material before drafting.
 2. Validate schemas, revisions, bundle IDs and source references.
-3. Generate MDX using allowlisted static components, then check links and metadata offline and run the Next.js build.
+3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates and repository links and anchors. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
 4. Submit a PR showing the source revision and review notes.
 5. Merge after human review and publish the approved static export.
 
@@ -58,7 +60,7 @@ Each entry records identifiers, token counts, estimated USD, optional provider-r
 
 ## 6. MVP limitation
 
-The offline validator checks the five contracts, resolves evidence references, and checks Storybook, endpoint and table IDs against the committed snapshots. The MDX checks enforce metadata, allowed syntax and local links. A successful offline check attests to contract and snapshot consistency. Claim meaning, Git paths, document URLs and AFFiNE locators still need review. The CLI lists source locators it could not check offline.
+The offline validator checks the five contracts, resolves evidence references, and checks Storybook, endpoint and table IDs against the committed snapshots. `npm run check:mdx` enforces frontmatter, allowed MDX syntax and local content links using the build parser and schema. `validate_docs.py` checks the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors. A successful offline check attests to contract and snapshot consistency. Claim meaning, Git paths, document URLs and AFFiNE locators still need review. The CLI lists source locators it could not check offline.
 
 Collectors, provider calls, the JSON-to-MDX renderer, journal writers and PR automation are future execution steps. The journal format and validation already run offline.
 
@@ -66,7 +68,7 @@ Collectors, provider calls, the JSON-to-MDX renderer, journal writers and PR aut
 
 A [trace catalog](../apps/agent/contracts/trace_catalog.schema.json) names its bundle, repository and revision. Node and edge IDs are unique across the catalog. Each item has a status, evidence refs, revision, sensitivity, verification timestamp or null, and a description. Nodes identify their owning repository and optional team. Edges name existing `from` and `to` nodes.
 
-`verified` requires a timestamp and at least one evidence reference checked against a matching snapshot. Neither endpoint of a verified edge may be blocked. `unknown` and `blocked` require a reason so that gaps such as dynamic SQL or in-house handlers remain visible. `inferred` records a candidate relationship.
+`verified` requires a timestamp and at least one snapshot-checked evidence reference with the same repository and revision as the item. A node uses its `owner.repository`. An edge uses the catalog's top-level `repository`. Neither endpoint of a verified edge may be blocked. `unknown` and `blocked` require a reason so that gaps such as dynamic SQL or in-house handlers remain visible. `inferred` records a candidate relationship.
 
 | Epic node kind | Schema ID |
 | --- | --- |
