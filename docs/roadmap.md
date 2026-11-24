@@ -61,6 +61,7 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | AFFiNE write experiment, unrestricted writes or two-way sync | Reviewed Git PRs govern publication and source ownership | A separately approved use case requires a scoped write, with verified version and permissions. Two-way sync and unrestricted writes would require a new ownership decision |
 | GitHub Projects access and board | D5 uses existing issues and milestones without a Hub board | The platform owner demonstrates a need for GitHub Projects |
 | OpenAPI/Scalar views and OpenAPI normalization | No OpenAPI file was found in the pinned source | A verified OpenAPI snapshot is available |
+| Collecting from repositories other than `analytics-platform` | D8 sets the product source for P0 and P1; other local projects (for example the data loader the platform consumes from) are noted as dependencies only ([sources](sources.md#source-scope)) | The owner widens the scope and approves the data classification of the added repository |
 | Vector DB or RAG | Static evidence and direct collection come first | A measured retrieval gap remains after improving search |
 | Separate worker/API, queue, DB, multi-agent orchestration, event bus or always-on scheduler | Scheduled Actions are the initial design | A verified P1 run and sustained workload show Actions are insufficient |
 | Unattended publishing | Approval is the current publication gate | A separate ADR approves narrowly scoped deterministic changes |
