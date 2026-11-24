@@ -75,6 +75,8 @@ class Snapshot:
     revision: str
     locator: str
     entries: dict[tuple[str, ...], dict]
+    unresolved_view_changes: tuple[dict, ...] = ()
+    observed_revision: str | None = None
 
 
 def may_send_to_external_provider(bundle: dict) -> bool:
@@ -238,7 +240,15 @@ def read_snapshot(directory: Path, kind: str) -> Snapshot:
         if kind not in ("git", "storybook", "endpoint") and not isinstance(entry.get("locator"), str):
             raise ValueError("invalid snapshot entry locator")
         indexed[identifier] = entry
-    return Snapshot(header["repository"], header["revision"], header["locator"], indexed)
+    unresolved = tuple(data.get("unresolved", ())) if kind == "db_view" else ()
+    observed = None
+    if kind == "storybook":
+        observed = header.get("observed_revision", header["revision"])
+        if not isinstance(observed, str) or not re.fullmatch(r"[a-fA-F0-9]{40}", observed):
+            raise ValueError("invalid Storybook observed revision")
+        if header.get("story_ids_reverified") is True and observed.lower() != header["revision"].lower():
+            raise ValueError("Storybook re-verification disagrees with observed revision")
+    return Snapshot(header["repository"], header["revision"], header["locator"], indexed, unresolved, observed)
 
 
 def snapshot_evidence(kind: str, snapshot: Snapshot, entry: dict) -> tuple[str, str]:
@@ -300,7 +310,12 @@ def _validate_typed_source(
         result.issues.append(f"{label}: locator drift from {filename}")
     if not hash_matches:
         result.issues.append(f"{label}: content_hash does not match {filename}")
-    return locator_matches and hash_matches
+    observed_matches = source.get("observed_revision", source["revision"]) == (
+        snapshot.observed_revision or snapshot.revision
+    )
+    if not observed_matches:
+        result.issues.append(f"{label}: observed revision does not match {filename}")
+    return locator_matches and hash_matches and observed_matches
 
 
 def validate_sources(bundle: dict, directory: Path, result: ValidationResult) -> tuple[set[str], dict[str, tuple[str, str]]]:
@@ -348,7 +363,7 @@ def validate_sources(bundle: dict, directory: Path, result: ValidationResult) ->
             else:
                 valid = _validate_typed_source(source, label, filename, snapshot, entry, result)
             if valid and revision_matches:
-                checked[ref] = (source_repository, source["revision"])
+                checked[ref] = (source_repository, snapshot.observed_revision or source["revision"])
     return refs, checked
 
 

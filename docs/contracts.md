@@ -25,11 +25,15 @@ Source-bundle export (`python -m automation.collectors.bundle`) reads a reviewed
 
 The offline validator compares a typed reference's hash and display locator to the same values used by the exporter. Storybook and endpoint locators come from the snapshot header. Table, view and route locators come from the matched entry. A Git display locator must match its structured path and optional line range.
 
+Storybook snapshots record the batch in `revision` and the observed deployment in `observed_revision` when carried forward. Bundles and impact locators carry the observed SHA when it differs from the batch. Storybook `SourceRef` uses `rev` for the observed SHA and `batchRev` for a different batch SHA. The validators check both coordinates against the snapshot for current pages. Story links and verification badges refer to the observed deployment, and current pages and catalog items whose verification depends on it retain their verification dates until another deployment is observed.
+
 In `db-views.json`, a view renamed or moved to a different schema is listed under its new key, with a locator pointing to the name-changing migration statement. If the collector cannot resolve a name change, it adds an optional top-level `unresolved` array.
 
 - Each item has `file` (repository-relative migration path), `line` (1-based statement line), and `kind` (`rename`, `set_schema` or `dynamic_alter`). A dynamic entry points to the enclosing `DO` statement.
 - Optional `source` and `target` objects contain the readable `schema` and/or `view` parts of the old and new keys. Consumers can use these hints to identify evidence that needs review.
 - `snapshot.entry_count` counts active entries in `views`. The collector omits `unresolved` when it finds no unresolved changes. Dynamic SQL detection looks for recognizable view rename or schema move text inside `DO` blocks. It cannot infer DDL assembled without those clues.
+
+Sync treats a retired view key as missing evidence and holds for a manual re-pin. It also holds when an unresolved statement is new relative to the committed base snapshot and names a cited view or could affect it because the source name is unknown. Sync compares the entire unresolved entry, including the migration path, line, kind and any source and target names. The source's `hold_reason` and the batch summary identify the migration path and line.
 
 Reviewed collection specs live in `atlas/specs/<name>.json`. Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Standalone `atlas/bundles/<name>.json` bundles without a catalog are also discovered and validated for schema and snapshot consistency. Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
 
@@ -78,6 +82,8 @@ The [impact schema](../apps/agent/contracts/sync_impact.schema.json) describes t
 
 `skip` and `hold` produce only `impact.json` and `summary.md`. `publish` also produces proposal/bundle pairs and a `tree/` overlay. The publisher accepts regular JSON files under `atlas/snapshots/`, `atlas/specs/`, `atlas/bundles/` and `atlas/catalog/`, plus MDX and `meta.json` files under `apps/docs/content/docs/`. Symlinks and path escapes are rejected. The impact report can request removal of a prior snapshot that is absent from the regenerated set. All publication gates run before any push.
 
+The `docs-sync/*` branches are reserved for the workflow. After every non-dry inspection, the publisher reconciles open PRs from this repository's `docs-sync/YYYY-MM-DD` branches to the default branch. It refreshes and reconciles a PR opened by a maintainer from the compare link the same way it handles a PR opened by the bot. It reads each proposal's source SHA from the committed Git snapshot at the PR head and compares it with the inspection SHA using the platform commit graph exported by the read-only inspect job. A newer `skip` or `hold` closes superseded proposals with the decision, both SHAs and the reason in a comment. The batch branches remain available. An inspection at an ancestor of an open proposal exits successfully with a summary and leaves the newer proposal intact. Dry-run inspection produces reports without invoking the publisher.
+
 Published pages under `apps/docs/content/docs/decisions-operations/sync-log/` retain the source revision and line ranges of the batch that created them. If a later batch has the same date and document, its new log page includes the head SHA in the slug. The offline docs validator checks the format of historical `SourceRef` locators, the repository allowlist, and consistency with any page-level revision. Historical references are exempt from current snapshot revision and locator membership checks and from bundle membership checks.
 
 Git paths that cannot be decoded as UTF-8 are excluded from citable snapshots. In `impact.json`, `uncitable_paths` lists these paths at head as escaped bytes. Changed paths and per-commit paths record those bytes in `uncitable_old_path` or `uncitable_new_path`.
@@ -99,6 +105,8 @@ Snapshot collection, bundle export, impact analysis, rendering and publication g
 A [trace catalog](../apps/agent/contracts/trace_catalog.schema.json) names its bundle, repository and revision. Node and edge IDs are unique across the catalog. Each item has a status, evidence refs, revision, sensitivity, verification timestamp or null, and a description. Nodes identify their owning repository and optional team. Edges name existing `from` and `to` nodes.
 
 `verified` requires a timestamp and at least one snapshot-checked evidence reference with the same repository and revision as the item. A node uses its `owner.repository`. An edge uses the catalog's top-level `repository`. Neither endpoint of a verified edge may be blocked. `unknown` and `blocked` require a reason so that gaps such as dynamic SQL or in-house handlers remain visible. `inferred` records a candidate relationship.
+
+The catalog's top-level revision tracks the batch. A verified item supported by carried-forward Storybook evidence retains its observed revision and verification timestamp while that evidence remains applicable.
 
 | Epic node kind | Schema ID |
 | --- | --- |

@@ -22,7 +22,7 @@ against `.github/workflow-policy.json` in CI.
 | --- | --- | --- | --- | --- |
 | `inspect` | `contents: read` | none | yes, as data | Resolves the merged SHA range, regenerates snapshots, runs impact analysis, exports source bundles |
 | `draft` | `contents: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Source allowlist and `public` classification gate, budget check, provider calls, proposal and verdict validation |
-| `publish` | `contents: write`, `pull-requests: write` | none | no | Re-validates the artifacts, renders MDX, updates the day's branch and docs PR |
+| `publish` | `contents: write`, `pull-requests: write` | none | no | Uses the exported commit graph to reconcile open docs PRs and updates the day's branch after the publication gates |
 
 Rules that hold across the jobs:
 
@@ -36,8 +36,9 @@ Rules that hold across the jobs:
   the merged range with what the docs were last verified against.
 - No job holds a model key and a write token together. `draft` cannot write to the repository; `publish` cannot call a
   provider and treats the `draft` artifacts as untrusted input that must pass every gate again.
-- `publish` writes only to `docs-sync/<batch date>` (the rolling docs PR branch) and to `sync-journal` (the
-  append-only usage journal). It never pushes to `main` and never force-pushes.
+- The `docs-sync/*` branches are reserved for the workflow. `publish` writes only to `docs-sync/<batch date>`
+  (the rolling docs PR branch) and to `sync-journal` (the append-only usage journal). It never pushes to `main`
+  and never force-pushes.
 - The batch key is the source repository plus the batch date. A run whose base, head and bundle hashes equal the
   previous run's stops before any provider call. Runs are serialized with a workflow-level `concurrency` group.
 - A missing provider key, `EXTERNAL_LLM_ENABLED` other than `true`, or an exhausted budget ends `draft` successfully
@@ -45,6 +46,8 @@ Rules that hold across the jobs:
 
 Several schedule ticks per day map to the same batch date, which is how later merges on the same day refresh the
 same docs PR. Unchanged or unaffected ticks cost no model call.
+After a newer `skip` or `hold`, the publisher closes superseded proposals and keeps their branches. The inspect job
+exports only the Git commit objects needed for the publisher to compare source revisions. [Sync artifact contract](../contracts.md#daily-sync-artifact)
 
 ## Options compared
 
@@ -83,7 +86,8 @@ public repository's secrets. C is the heaviest setup. **Pull meets D2, so no pla
 
 - **Owner action before the first live run:** turn on "Allow GitHub Actions to create and approve pull requests" in
   the Hub's Actions settings. Until then `publish` pushes the `docs-sync/<date>` branch, cannot open the PR, and
-  reports that with a compare link in the run summary instead of failing silently.
+  prints a compare link in the run summary. If a maintainer opens the PR from that link, the workflow refreshes
+  and reconciles it the same way it handles a PR opened by the bot.
 - CI on the bot's docs PR waits for a maintainer to approve the run. `publish` also runs every gate itself before it
   pushes, so an unapproved CI run does not mean an unchecked branch. Approval and merge stay human decisions.
 - `main` cannot be protected by GitHub on the current plan. "No push to `main`" is enforced by the publisher's own

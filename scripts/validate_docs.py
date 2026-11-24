@@ -295,7 +295,7 @@ def source_key(source: dict) -> tuple:
     identity = source.get("story_id") if source["kind"] == "storybook" else (
         source["path"], source.get("start_line"), source.get("end_line", source.get("start_line"))
     )
-    return source["kind"], repository_key(source["repository"]), source["revision"], identity
+    return source["kind"], repository_key(source["repository"]), source["revision"], identity, source.get("observed_revision")
 
 
 class SourceResolver:
@@ -321,7 +321,11 @@ class SourceResolver:
         rev = attrs.get("rev", "")
         if re.fullmatch(r"[0-9a-fA-F]{40}", rev) is None:
             raise ValueError("invalid SourceRef revision")
-        if page.get("source_revision") is not None and page["source_revision"] != rev:
+        batch = attrs.get("batchRev", rev) if kind == "storybook" else rev
+        if "batchRev" in attrs and (kind != "storybook" or batch.lower() == rev.lower()
+                                    or re.fullmatch(r"[0-9a-fA-F]{40}", batch) is None):
+            raise ValueError("invalid Storybook batch revision")
+        if page.get("source_revision") is not None and page["source_revision"] != batch:
             raise ValueError("SourceRef revision differs from page source_revision")
         if kind == "git":
             path = attrs.get("path", "")
@@ -342,9 +346,11 @@ class SourceResolver:
         if cache_key not in self.snapshots:
             self.snapshots[cache_key] = read_snapshot(self.atlas / "snapshots" / repo.split("/")[1], kind)
         snapshot = self.snapshots[cache_key]
-        if repository_key(snapshot.repository) != repo or snapshot.revision != rev:
+        if kind == "storybook" and snapshot.observed_revision != rev:
+            raise ValueError("Storybook SourceRef does not match the snapshot's observed revision")
+        if repository_key(snapshot.repository) != repo or snapshot.revision != batch:
             raise ValueError("SourceRef revision or repository does not match the snapshot")
-        source = {"kind": kind, "repository": repo, "revision": rev}
+        source = {"kind": kind, "repository": repo, "revision": batch}
         if kind == "git":
             entry = snapshot.entries.get((path,))
             if entry is None or entry.get("is_symlink"):
@@ -358,6 +364,8 @@ class SourceResolver:
             if (story_id,) not in snapshot.entries:
                 raise ValueError(f"SourceRef Story ID is missing from the snapshot: {story_id}")
             source["story_id"] = story_id
+            if rev != batch:
+                source["observed_revision"] = rev
         if bundled:
             if self.finding_keys is None:
                 self.finding_keys = {

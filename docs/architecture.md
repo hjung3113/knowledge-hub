@@ -29,6 +29,8 @@ flowchart TD
     INSPECT -->|Missing citation| HOLD["Hold and report citations for manual re-pin"]
     INSPECT -->|Changed citation| REPIN["Re-pin evidence and render a Korean change summary"]
     REPIN --> GATES["Validate contracts, docs, workflows, tests and static build"]
+    SKIP --> RECONCILE["Close superseded proposals"]
+    HOLD --> RECONCILE
     GATES -->|Pass| PR["Create or update the daily docs PR"]
     GATES -->|Fail| FAIL["Stop before push"]
     PR --> REVIEW["Human review and merge"]
@@ -36,7 +38,7 @@ flowchart TD
 
 On publish, inspection regenerates the Git-derived snapshots, exports bundles at head, and re-pins catalog items and MDX SourceRefs. Changed citations mark catalog evidence unknown and move affected pages to draft. The sync log records what changed and which commits touched the cited paths. A maintainer reviews the curated prose against the new evidence.
 
-Publication uses a separate job that validates the proposed tree and applies it to the day's branch. If the tree already matches the branch tip, the publisher makes no commit and leaves the PR as it is. The workflow still needs a live schedule and manual run after merging to the default branch.
+The publication job uses source SHAs to reconcile open PRs from this repository's daily sync branches to the default branch. It validates any proposed tree and applies it to the day's branch. A matching branch tip needs no new commit. A newer skip or hold closes superseded proposals and keeps their branches. The workflow still needs a live schedule and manual run after merging to the default branch.
 
 ## 4. Design choices
 

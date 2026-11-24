@@ -114,6 +114,8 @@ def _expected_source_fields(
 
     out["locator"] = derived_locator
     out["content_hash"] = content_hash
+    if snap.observed_revision and snap.observed_revision != src_rev:
+        out["observed_revision"] = snap.observed_revision
     for extra in ("path", "start_line", "end_line", "story_id", "endpoint_id", "schema", "table", "view", "method", "component", "prop"):
         if extra in loc:
             out[extra] = loc[extra]

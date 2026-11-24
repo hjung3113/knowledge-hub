@@ -9,7 +9,7 @@ import { getComponentProps, getStorybookEntries } from '../lib/component-snapsho
 const frontmatter = 'title: Page\nstatus: draft\n';
 const page = (body = '', header = frontmatter) => `---\n${header}---\n${body}`;
 
-function checkFiles(files) {
+function checkFiles(files, storybookSnapshot) {
   const root = mkdtempSync(path.join(tmpdir(), 'kh-mdx-'));
   try {
     for (const [name, content] of Object.entries(files)) {
@@ -17,11 +17,22 @@ function checkFiles(files) {
       mkdirSync(path.dirname(file), { recursive: true });
       writeFileSync(file, content);
     }
-    return checkContent(root);
+    return checkContent(root, undefined, storybookSnapshot);
   } finally {
     rmSync(root, { recursive: true });
   }
 }
+
+test('checks verified Storybook refs against the observed revision', () => {
+  const batch = 'a'.repeat(40);
+  const observed = 'b'.repeat(40);
+  const snapshot = { revision: batch, observed_revision: observed };
+  const ref = (rev, batchRev = '') =>
+    `<SourceRef kind="storybook" storyId="test--default" rev="${rev}" status="verified" ${batchRev} />`;
+  const pinned = `batchRev="${batch}"`;
+  assert.deepEqual(checkFiles({ 'index.mdx': page(ref(observed, pinned)) }, snapshot), []);
+  assert.match(checkFiles({ 'index.mdx': page(ref(batch)) }, snapshot).join('\n'), /observed revision/);
+});
 
 function assertIssue(files, pattern) {
   const issues = checkFiles(files);
