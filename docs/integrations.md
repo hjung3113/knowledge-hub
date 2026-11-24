@@ -32,6 +32,7 @@ Official: https://getaffineapp.com/mcp
 - Base route is `/docs`. Search stays disabled: the decided deployment is a static export (D4; nothing is deployed yet), so there is no server search endpoint. A static index is a later option.
 - Use Fumadocs UI components as the initial visual grammar; later map to compatible `@ap/ui` design tokens, without directly importing a browser-only package into SSR.
 - Dependencies are pinned by `apps/docs/package-lock.json`; CI `docs-build` runs `npm ci`, build and typecheck.
+- LikeC4 (`likec4` 1.61.1, generated React component loaded client-side) and Mermaid (`mermaid` 12.3.0 through the Fumadocs remark integration) render inside the portal; sample pages under `/docs/atlas-samples/`. Models live in `atlas/models/`. Node 22.23.3 or newer is required by the LikeC4 generator.
 
 Official: https://www.fumadocs.dev/docs/next/manual-installation
 
@@ -58,11 +59,11 @@ Split personal vs team vs public publication audience. No cross-workspace docume
 
 | Integration | Implemented in this draft? |
 | --- | --- |
-| Fumadocs MDX shell | Yes; lockfile committed, build and typecheck in CI |
+| Fumadocs MDX shell | Yes; lockfile committed, static export (`out/`), build and typecheck in CI |
 | Offline doc checking | Yes; MDX gates, repository link checks, contract schemas and snapshot checks ([contracts](contracts.md)) |
 | Storybook source collector | No; inventory done ([sources.md](sources.md)), collector not built |
 | AFFiNE read-only MCP | No; optional and deferred |
 | Claude/OpenAI document jobs | No; classification decided (D3), calls disabled, keys not configured |
 | GitHub documentation PR bot | No; daily batch planned for P1 (D2) |
-| Auth / deployment | No; Cloudflare Pages + Access chosen (D4), owner setup pending |
+| Auth / deployment | No; Cloudflare Pages + Access chosen (D4), static export verified locally, owner setup pending |
 

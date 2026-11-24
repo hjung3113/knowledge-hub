@@ -1,0 +1,41 @@
+specification {
+  element person {
+    style {
+      shape person
+    }
+  }
+  element system
+  element service
+  element database {
+    style {
+      shape storage
+    }
+  }
+}
+
+model {
+  reader = person 'Reader'
+  sample = system 'Sample system' {
+    web = service 'Web app'
+    api = service 'API'
+    database = database 'Database'
+  }
+
+  reader -> sample.web 'Opens'
+  sample.web -> sample.api 'Requests data'
+  sample.api -> sample.database 'Reads data'
+}
+
+views {
+  view index {
+    title 'Sample overview'
+    description 'Hand-written sample. It does not represent the platform architecture.'
+    include *
+  }
+
+  view services of sample {
+    title 'Sample services'
+    description 'Hand-written sample. It does not represent the platform architecture.'
+    include *
+  }
+}
