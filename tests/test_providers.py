@@ -27,6 +27,7 @@ from automation.sync.journal import (
     Budget, amount, branch_entries, cycle_start, journal_history, local_entries, now, remote_journal_tip,
 )
 from automation.sync.publish import persist_usage, publish
+from automation.sync.publish_journal import append_to_branch, write_commit
 from automation.sync.reserve import main as reserve_main
 
 
@@ -247,6 +248,33 @@ class DraftTests(unittest.TestCase):
             monthly = f"MONTHLY_{provider.upper()}_BUDGET_USD"
             with patch.dict(os.environ, {"DEV_SPEND_CAP_USD": "off", monthly: str(entry["estimated_usd"])}, clear=True):
                 self.assertFalse(Budget(fresh, history).allows(provider, amount("0.000001"), now().date()))
+
+    def usage_handoff(self, provider):
+        path = self.run / "draft/journal.jsonl"
+        entries = list(local_entries(path).values())
+        entry, = (item for item in entries if item["provider"] == provider)
+        runner = sync_fixture.FakeGitHubRunner(self.hub, self.gh)
+        return path, entries, entry, runner
+
+    def review_usage(self, *, cached):
+        fixtures = self.path / "review-usage"
+        shutil.copytree(FIXTURES, fixtures)
+        path = fixtures / "openai/success.json"
+        data = vc.read_json(path)
+        usage = data["exchanges"][-1]["response"]["body"]["usage"]
+        usage.update(output_tokens=100, total_tokens=1100)
+        usage["input_tokens_details"]["cached_tokens"] = cached
+        write_json(path, data)
+        with patch(f"{__name__}.FIXTURES", fixtures):
+            self.run_draft()
+
+    def assert_settlement_rejected(self, path, entries, runner):
+        refs = sync_fixture.git(self.remote, "show-ref")
+        path.write_text("".join(json.dumps(entry) + "\n" for entry in entries), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "journal entry does not match a durable reservation"):
+            persist_usage(self.run, runner)
+        self.assertEqual(sync_fixture.git(self.remote, "show-ref"), refs)
+        self.assert_charged(self.hub, ["anthropic", "openai"])
 
     def test_full_run_publish_dry_run_and_local_reuse(self):
         result = self.run_draft()
@@ -578,6 +606,105 @@ class DraftTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "journal entry does not match a durable reservation"):
                 persist_usage(self.run, runner, draft_dir=handoff)
             self.assertEqual(sync_fixture.git(self.remote, "show-ref"), refs)
+
+    def test_review_settlement_must_price_reported_usage(self):
+        self.review_usage(cached=0)
+        path, entries, review, runner = self.usage_handoff("openai")
+        self.assertEqual((review["input_tokens"], review["output_tokens"]), (1000, 100))
+        self.assertEqual(review["estimated_usd"], 0.003)
+        review["estimated_usd"] = 0
+        self.assert_settlement_rejected(path, entries, runner)
+        review["estimated_usd"] = 0.003
+        path.write_text("".join(json.dumps(entry) + "\n" for entry in entries), encoding="utf-8")
+        persist_usage(self.run, runner)
+        self.assertEqual(self.remote_history()[review["job_id"]], review)
+
+    def test_review_settlement_prices_cache_reads_separately(self):
+        self.review_usage(cached=300)
+        path, entries, review, runner = self.usage_handoff("openai")
+        self.assertEqual(review["estimated_usd"], 0.00243)
+        for incorrect in (0.0024, 0.003):
+            review["estimated_usd"] = incorrect
+            self.assert_settlement_rejected(path, entries, runner)
+        review["estimated_usd"] = 0.00243
+        path.write_text("".join(json.dumps(entry) + "\n" for entry in entries), encoding="utf-8")
+        persist_usage(self.run, runner)
+        self.assertEqual(self.remote_history()[review["job_id"]], review)
+
+    def test_fallback_settlement_retains_reservation_when_usage_is_folded(self):
+        self.run_draft(replay=Replay(self.fixture.head, anthropic="fallback"))
+        path, entries, draft_entry, runner = self.usage_handoff("anthropic")
+        reservation = self.remote_history()[draft_entry["job_id"]]
+        self.assertEqual(draft_entry["model"], "claude-opus-4-8")
+        generated = draft_entry["estimated_usd"]
+        draft_entry["estimated_usd"] = 0
+        self.assert_settlement_rejected(path, entries, runner)
+        self.assertEqual(generated, reservation["estimated_usd"])
+        draft_entry["estimated_usd"] = generated
+        path.write_text("".join(json.dumps(entry) + "\n" for entry in entries), encoding="utf-8")
+        persist_usage(self.run, runner)
+        self.assertEqual(self.remote_history()[draft_entry["job_id"]], draft_entry)
+
+    def test_draft_settlement_prices_cache_writes_at_the_input_tier(self):
+        fixtures = self.path / "tiered-usage"
+        shutil.copytree(FIXTURES, fixtures)
+        path = fixtures / "anthropic/success.json"
+        data = json.loads(path.read_text().replace("claude-opus-5-5", "claude-haiku-5-5"))
+        del data["exchanges"][0]["request"]["body"]["fallbacks"]
+        usage = data["exchanges"][-1]["response"]["body"]["usage"]
+        usage.update(input_tokens=99_900, cache_read_input_tokens=200, cache_creation_input_tokens=1_000)
+        write_json(path, data)
+        with patch(f"{__name__}.FIXTURES", fixtures):
+            self.run_draft(settings=dict(SETTINGS, ANTHROPIC_MODEL="claude-haiku-5-5"))
+        path, entries, entry, runner = self.usage_handoff("anthropic")
+        self.assertEqual(entry["input_tokens"], 101_100)
+        self.assertEqual(entry["estimated_usd"], 0.05096)
+        entry["estimated_usd"] = 0.010192
+        self.assert_settlement_rejected(path, entries, runner)
+        entry["estimated_usd"] = 0.05096
+        path.write_text("".join(json.dumps(item) + "\n" for item in entries), encoding="utf-8")
+        persist_usage(self.run, runner)
+        self.assertEqual(self.remote_history()[entry["job_id"]], entry)
+
+    def test_legacy_settlement_without_call_usage_must_cover_reservation(self):
+        self.run_draft()
+        path, entries, review, runner = self.usage_handoff("openai")
+        reservation = self.remote_history()[review["job_id"]]
+        review.pop("usage_scope", None)
+        self.assert_settlement_rejected(path, entries, runner)
+        review["estimated_usd"] = reservation["estimated_usd"]
+        path.write_text("".join(json.dumps(entry) + "\n" for entry in entries), encoding="utf-8")
+        persist_usage(self.run, runner)
+        self.assertEqual(self.remote_history()[review["job_id"]], review)
+
+    def test_mismatching_remote_settlement_keeps_both_budgets_charged(self):
+        self.review_usage(cached=0)
+        _, _, review, runner = self.usage_handoff("openai")
+        tip = remote_journal_tip(self.hub)
+        files = branch_entries(self.hub, commit=tip)
+        journal_path, = files
+        commit = write_commit(self.hub, tip, files, {journal_path: [dict(review, estimated_usd=0)]}, {})
+        runner.git("push", "origin", f"{commit}:refs/heads/sync-journal")
+        self.assert_charged(self.hub, ["anthropic", "openai"])
+        persist_usage(self.run, runner)
+        self.assertEqual(self.remote_history()[review["job_id"]], review)
+
+    def test_journal_append_rejects_mismatching_settlement(self):
+        self.run_draft()
+        _, _, review, runner = self.usage_handoff("openai")
+        refs = sync_fixture.git(self.remote, "show-ref")
+        tip = remote_journal_tip(self.hub)
+        with self.assertRaisesRegex(ValueError, "conflicting usage for a recorded job ID"):
+            append_to_branch(runner, {review["job_id"]: dict(review, estimated_usd=0)}, {}, parent=tip)
+        self.assertEqual(sync_fixture.git(self.remote, "show-ref"), refs)
+
+    def test_local_reuse_rejects_mismatching_settlement(self):
+        self.run_draft()
+        path, entries, review, _ = self.usage_handoff("openai")
+        review["estimated_usd"] = 0
+        path.write_text("".join(json.dumps(entry) + "\n" for entry in entries), encoding="utf-8")
+        self.assertEqual(self.run_draft(prepare=False).get("reason"), "reservation_unconfirmed")
+        self.assertEqual(self.replay.calls, ["anthropic", "openai"])
 
     def test_failed_draft_without_status_renders_failure(self):
         self.checkout()

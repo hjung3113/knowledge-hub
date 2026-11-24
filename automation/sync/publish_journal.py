@@ -8,7 +8,9 @@ import tempfile
 
 from automation.collectors.snapshot import dump_json
 from automation.sync.artifacts import JOURNAL_RESULTS, managed_path
-from automation.sync.journal import JOURNAL_BRANCH, branch_entries, entry_json, read_ref_json, settles, usage_date
+from automation.sync.journal import (
+    JOURNAL_BRANCH, branch_entries, entry_json, read_prices, read_ref_json, settles, usage_date,
+)
 
 
 def append_to_branch(runner, pending, results, *, parent):
@@ -16,12 +18,13 @@ def append_to_branch(runner, pending, results, *, parent):
         return
     files = branch_entries(runner.root, commit=parent) if parent else {}
     existing = {key: entry for _, entries in files.values() for key, entry in entries.items()}
+    prices = read_prices(runner.root)
     additions = defaultdict(list)
     for key, entry in pending.items():
         if key in existing:
             if existing[key] == entry:
                 continue
-            if not settles(existing[key], entry):
+            if not settles(existing[key], entry, prices):
                 raise ValueError("conflicting usage for a recorded job ID")
         additions[f"journal/{usage_date(entry).isoformat()[:7]}.jsonl"].append(entry)
     new_results = {}

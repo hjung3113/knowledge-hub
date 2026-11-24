@@ -21,7 +21,7 @@ from automation.sync.evidence import (
 from automation.sync.inputs import git
 from automation.sync.journal import (
     Budget, amount, cycle_start, find_entry, job_id, journal_entry, journal_history, local_entries, now,
-    read_ref_json, remote_journal_tip, reservation_owner, result_path, settles, usage_date, write_entry,
+    read_ref_json, remote_journal_tip, reservation_owner, result_path, settles, usage_cost, usage_date, write_entry,
 )
 from automation.sync.model_output import bind_review, validate_proposal, validate_review
 from automation.sync.pages import document_slug
@@ -168,12 +168,12 @@ class DraftRun:
         self.tip = remote_journal_tip(root)
         self.remote = journal_history(root, self.tip)
         self.entries = self.remote.copy()
+        self.budget = Budget(root, self.entries)
         for key, entry in self.local.items():
             prior = self.remote.get(key)
-            if prior is None or (prior != entry and not settles(prior, entry)):
+            if prior is None or (prior != entry and not settles(prior, entry, self.budget.prices)):
                 raise ValueError("conflicting usage journal entries")
             self.entries[key] = entry
-        self.budget = Budget(root, self.entries)
         self.limit, self.max_bytes = limits()
         self.client_factory = client_factory
         self.refs = batch_refs(root)
@@ -247,20 +247,23 @@ class DraftRun:
         except Exception:
             # The request may have reached the provider even if the SDK could not parse its response.
             result = Result(model, failure="validation_failed")
-        cost = reserve if not result.usage or not any(
+        single_call = len(result.usage) == 1 and result.usage[0].model == result.model == model and any(
             usage.input_tokens + usage.output_tokens + usage.cached_tokens + usage.cache_write_tokens
             for usage in result.usage
-        ) else 0
+        )
+        cost = 0
         reason = None
         try:
             for usage in result.usage:
-                cost += self.budget.cost(provider, usage)
+                cost += usage_cost(self.budget.prices, provider, usage)
             if result.model not in self.budget.prices[provider]:
                 raise KeyError("unpriced answering model")
         except KeyError:
-            cost = max(cost, reserve)
+            single_call = False
             result = replace(result, model="unpriced-model", value=None, failure="budget_exceeded")
             reason = "no_price"
+        if not single_call:
+            cost = max(cost, reserve)
         value = output_hash = None
         if result.value is not None:
             try:
@@ -275,6 +278,8 @@ class DraftRun:
         if value is not None:
             save(value)
         entry = journal_entry(self.impact, doc, provider, result, sensitivity, cost, output_hash)
+        if single_call:
+            entry["usage_scope"] = "single_call"
         for field in ("recorded_at", "reservation_owner", "inspection_digest"):
             entry[field] = reservation[field]
         self.keep(entry)

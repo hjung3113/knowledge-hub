@@ -19,7 +19,7 @@ from automation.sync.draft import MESSAGES
 from automation.sync.evidence import manifest_digest, read_impact, verify_manifest
 from automation.sync.hub_git import hub_git
 from automation.sync.inputs import git as platform_git
-from automation.sync.journal import amount, branch_entries, journal_history, remote_journal_tip, settles
+from automation.sync.journal import amount, branch_entries, journal_history, read_prices, remote_journal_tip, settles
 from automation.sync.publish_journal import append_to_branch
 from automation.sync.publish_models import journal_results, model_files, pending_journal
 
@@ -349,10 +349,11 @@ def persist_usage(run_dir, runner, *, draft_dir=None):
         return {}, pending
     parent = remote_journal_tip(runner.root)
     history = journal_history(runner.root, parent)
+    prices = read_prices(runner.root)
     for key, entry in pending.items():
         prior = history.get(key)
         if not prior or not prior.get("reservation_owner") or prior.get("inspection_digest") != digest or (
-            entry != prior and not settles(prior, entry)
+            entry != prior and not settles(prior, entry, prices)
         ):
             raise ValueError("journal entry does not match a durable reservation for the inspected batch")
     results = journal_results(run_dir, draft_dir, runner.root, impact, pending)

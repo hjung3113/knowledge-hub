@@ -43,7 +43,9 @@ Rules that hold across the jobs:
   pushes or branch creation. See the [usage journal contract](../contracts.md#5-usage-journal).
 - The batch key is the source repository plus the batch date. Provider jobs use the document ID, full input hash
   and stage across batch dates. Only the attempt that reserved a job can call it. Unsettled reservations count
-  toward both budgets and prevent repeat requests. Runs are serialized with a workflow-level `concurrency` group.
+  toward both budgets and prevent repeat requests. A settlement replaces its reservation only after the amount
+  matches the pinned price for reconstructable usage or covers the reserve when usage cannot be reconstructed.
+  Runs are serialized with a workflow-level `concurrency` group.
 - A missing provider key, `EXTERNAL_LLM_ENABLED` other than `true`, or an exhausted budget ends `draft` successfully
   with one clear log line; the run still reports the impact analysis.
 

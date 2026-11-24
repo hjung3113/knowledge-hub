@@ -40,6 +40,23 @@ def amount(value):
     return number
 
 
+def read_prices(root):
+    return vc.read_json(root / "automation/policy/pricing.json")
+
+
+def usage_cost(prices, provider, usage):
+    rates = prices[provider][usage.model]
+    total_input = usage.input_tokens + usage.cached_tokens + usage.cache_write_tokens
+    if total_input > 100_000 and "over_100k" in rates:
+        rates = rates["over_100k"]
+    return sum(
+        amount(rates.get(rate, 0)) * tokens for rate, tokens in (
+            ("input", usage.input_tokens), ("cache_read", usage.cached_tokens),
+            ("cache_write", usage.cache_write_tokens), ("output", usage.output_tokens),
+        )
+    ) / 1_000_000
+
+
 def usage_date(entry):
     if stamp := entry.get("recorded_at"):
         return datetime.fromisoformat(stamp).astimezone(KST).date()
@@ -85,7 +102,7 @@ def reservation_owner():
     return owner if re.fullmatch(r"[0-9]+:[0-9]+", owner) else None
 
 
-def settles(reserved, entry):
+def _matches_reservation(reserved, entry):
     identity = (
         "job_id", "job_kind", "doc_id", "source_repository", "source_revision", "base_revision",
         "batch_date", "pr_numbers", "recorded_at", "provider", "sensitivity", "reservation_owner",
@@ -99,14 +116,35 @@ def settles(reserved, entry):
         and entry["outcome"] in {"succeeded", "failed"}
         and all(reserved.get(key) == entry.get(key) for key in identity)
         and entry["model"] in models
-        and (
-            entry["input_tokens"] + entry["output_tokens"] > 0
-            or amount(entry["estimated_usd"]) >= amount(reserved["estimated_usd"])
-        )
     )
 
 
-def entries_from(text, *, history=False):
+def settles(reserved, entry, prices):
+    if not _matches_reservation(reserved, entry):
+        return False
+    cached = entry["cached_tokens"]
+    written = entry.get("cache_write_tokens", 0)
+    uncached = entry["input_tokens"] - cached - written
+    if uncached < 0:
+        return False
+    claimed = amount(entry["estimated_usd"])
+    model = entry["model"]
+    if (
+        entry.get("usage_scope") != "single_call" or model == "unpriced-model" or model != reserved["model"]
+        or entry["input_tokens"] + entry["output_tokens"] == 0
+    ):
+        return claimed >= amount(reserved["estimated_usd"])
+    usage = Usage(model, uncached, entry["output_tokens"], cached, written)
+    try:
+        expected = usage_cost(prices, entry["provider"], usage)
+    except KeyError:
+        return False
+    # Match the JSON number produced by journal_entry without a tolerance.
+    return claimed == Decimal(str(float(expected)))
+
+
+def entries_from(text, *, history_prices=None):
+    history = history_prices is not None
     entries = {}
     for line in text.splitlines():
         if line.strip():
@@ -115,8 +153,14 @@ def entries_from(text, *, history=False):
             prior = entries.get(entry["job_id"])
             if history and prior is None and entry.get("reservation_owner") and entry["outcome"] != "reserved":
                 raise ValueError("journal settlement has no preceding reservation")
-            if prior is not None and not (history and settles(prior, entry)):
-                raise ValueError("duplicate journal job ID")
+            if prior is not None:
+                if not history:
+                    raise ValueError("duplicate journal job ID")
+                if not settles(prior, entry, history_prices):
+                    if not _matches_reservation(prior, entry):
+                        raise ValueError("duplicate journal job ID")
+                    # Keep the reservation active when historical usage fails the check.
+                    continue
             entries[entry["job_id"]] = entry
     return entries
 
@@ -166,6 +210,7 @@ def branch_entries(root, ref=JOURNAL_REF, *, commit=None):
         commit = git(root, "rev-parse", "--verify", ref).strip()
     files = {}
     seen = set()
+    prices = read_prices(root)
     for line in git(root, "ls-tree", "-r", "-z", commit).split("\0"):
         if not line:
             continue
@@ -176,7 +221,7 @@ def branch_entries(root, ref=JOURNAL_REF, *, commit=None):
         if not JOURNAL_PATH.fullmatch(path) or not metadata.startswith("100644 blob "):
             raise ValueError("invalid journal branch path")
         text = git(root, "show", f"{commit}:{path}")
-        entries = entries_from(text, history=True)
+        entries = entries_from(text, history_prices=prices)
         if seen.intersection(entries) or any(usage_date(entry).isoformat()[:7] != path[8:15]
                                               for entry in entries.values()):
             raise ValueError("duplicate or misfiled journal entry")
@@ -226,7 +271,7 @@ def billing_day(provider):
 
 class Budget:
     def __init__(self, root, entries):
-        self.prices = vc.read_json(root / "automation/policy/pricing.json")
+        self.prices = read_prices(root)
         self.entries = entries
         cap = os.environ.get("DEV_SPEND_CAP_USD") or "20"
         self.cap = Decimal("Infinity") if cap == "off" else amount(cap)
@@ -236,26 +281,14 @@ class Budget:
         }
         self.days = {provider: billing_day(provider) for provider in BUDGETS}
 
-    def cost(self, provider, usage):
-        rates = self.prices[provider][usage.model]
-        total_input = usage.input_tokens + usage.cached_tokens + usage.cache_write_tokens
-        if total_input > 100_000 and "over_100k" in rates:
-            rates = rates["over_100k"]
-        return sum(
-            amount(rates.get(rate, 0)) * tokens for rate, tokens in (
-                ("input", usage.input_tokens), ("cache_read", usage.cached_tokens),
-                ("cache_write", usage.cache_write_tokens), ("output", usage.output_tokens),
-            )
-        ) / 1_000_000
-
     def per_attempt(self, provider, model, text_bytes):
         # A byte-per-token estimate plus protocol and structured-output overhead.
         # Full price on input, plus the maximum 5-minute cache write premium.
         tokens = text_bytes + 2048
 
         def full_cost(name, input_tokens):
-            uncached = self.cost(provider, Usage(name, input_tokens, OUTPUT_TOKENS))
-            cached = self.cost(provider, Usage(name, 0, OUTPUT_TOKENS, cache_write_tokens=input_tokens))
+            uncached = usage_cost(self.prices, provider, Usage(name, input_tokens, OUTPUT_TOKENS))
+            cached = usage_cost(self.prices, provider, Usage(name, 0, OUTPUT_TOKENS, cache_write_tokens=input_tokens))
             return max(uncached, cached)
 
         primary = full_cost(model, tokens)
