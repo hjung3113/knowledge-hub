@@ -1,0 +1,52 @@
+{
+  "workflows": {
+    "daily-sync.yml": {
+      "jobs": {
+        "inspect": {
+          "permissions": {
+            "contents": "read"
+          },
+          "secrets": [],
+          "external_repo": "hjung3113/analytics-platform"
+        },
+        "draft": {
+          "permissions": {
+            "contents": "read"
+          },
+          "secrets": [
+            "ANTHROPIC_API_KEY",
+            "OPENAI_API_KEY"
+          ],
+          "external_repo": null
+        },
+        "publish": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write",
+            "actions": "write"
+          },
+          "secrets": [],
+          "external_repo": null
+        }
+      }
+    },
+    "docs-check.yml": {
+      "jobs": {
+        "offline-gates": {
+          "permissions": {
+            "contents": "read"
+          },
+          "secrets": [],
+          "external_repo": null
+        },
+        "docs-build": {
+          "permissions": {
+            "contents": "read"
+          },
+          "secrets": [],
+          "external_repo": null
+        }
+      }
+    }
+  }
+}
