@@ -83,6 +83,7 @@ test('accepts atlas components with valid literal attributes', () => {
     '<Revision status="sample" />',
     `<Revision status="verified" source_repository="owner/name" source_revision="${rev}" verified_at="2026-11-25" />`,
     '<PropsTable component="DetailDrawer" />',
+    '<LikeC4 model="platform" viewId="finding_frontend" label="Finding 화면" frame="dense" />',
     '<StoryList title="떠 있는 표면/DetailDrawer" />',
   ].join('\n\n');
   assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
@@ -121,6 +122,7 @@ test('rejects missing, malformed and nonliteral atlas attributes', () => {
     ['<SourceRef kind="document" url={"https://github.com/owner/name"} />', /plain string literal/],
     ['<EvidenceStatus status={"verified"} />', /plain string literal/],
     ['<EvidenceStatus status="sample" />', /EvidenceStatus status/],
+    ['<LikeC4 viewId="services" label="샘플" frame="arbitrary" />', /LikeC4 frame/],
     ['<EvidenceStatus status="verified" status="unknown" />', /duplicate status|MDX parse error/],
     ['<EvidenceStatus />', /EvidenceStatus status/],
     ['<TraceLayer layer="worker" />', /TraceLayer layer/],
