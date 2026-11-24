@@ -13,7 +13,7 @@ npm run dev
 
 Recommended environment: Node.js >= 22.
 
-**Verification status:** sources are committed but npm installation/Next build was not executed in the initial setup environment (no npm registry access). Before deploying, install, verify `npm run build` / `npm run typecheck` and commit the generated `package-lock.json`. Dependencies use the current Fumadocs UI alias and initial rolling Fumadocs packages until that lockfile exists.
+**Verification status:** `npm ci`, `npm run build` and `npm run typecheck` pass with the committed `package-lock.json` (Next 16.4.6, Fumadocs 16.19.7). Run `build` before `typecheck`: the build generates the `.source` MDX module and Next route types.
 
 The search box is disabled on purpose. There is no backend index or source-grounded Q&A yet. Adding a decorative search UI that returns empty results would mislead users.
 
