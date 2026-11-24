@@ -154,6 +154,52 @@ class InspectTests(unittest.TestCase):
         impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
         self.assertEqual(impact["decision"], "skip")
 
+    def test_changed_format_argument_in_recorded_view_change_holds(self):
+        folder = self.cite_view()
+        path = f"{folder}/0002_dynamic.sql"
+        sql = "DO $$ BEGIN EXECUTE format('ALTER VIEW core.%I RENAME TO moved', '{}'); END $$;\n"
+        write(self.repo, path, sql.format("unrelated"))
+        self.base = commit(self.repo, "record unresolved view change")
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("view", [dict(ref="view", kind="db_view", schema="core", view="cited")])
+        write(self.repo, path, sql.format("cited"))
+        head = commit(self.repo, "change unresolved view argument")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
+        self.assertEqual(impact["decision"], "hold")
+        self.assertEqual(impact["documents"][0]["sources"][0]["hold_reason"],
+                         f"Unresolved view change at {path}#L1")
+
+    def test_legacy_unresolved_view_change_matches_pinned_base(self):
+        self.cite_view_with_recorded_unresolved_change()
+        path = self.hub / SNAPSHOTS / "db-views.json"
+        snapshot = vc.read_json(path)
+        snapshot["unresolved"][0].pop("content_hash", None)
+        write_json(path, snapshot)
+        write(self.repo, "unrelated.txt", "unrelated synthetic change\n")
+        head = commit(self.repo, "change an unrelated file")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
+        self.assertEqual(impact["decision"], "skip")
+
+    def test_legacy_unresolved_view_change_holds_without_pinned_base_match(self):
+        folder = self.cite_view()
+        path = f"{folder}/0002_dynamic.sql"
+        snapshot_path = self.hub / SNAPSHOTS / "db-views.json"
+        snapshot = vc.read_json(snapshot_path)
+        snapshot["unresolved"] = [
+            dict(file=path, line=1, kind="dynamic_alter", source=dict(schema="core", view="cited"),
+                 target=dict(schema="core", view="moved")),
+        ]
+        write_json(snapshot_path, snapshot)
+        write(self.repo, path, "DO $$ BEGIN EXECUTE 'ALTER VIEW core.cited RENAME TO moved'; END $$;\n")
+        head = commit(self.repo, "add DDL missing from the pinned base")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
+        self.assertEqual(impact["decision"], "hold")
+        self.assertEqual(impact["documents"][0]["sources"][0]["hold_reason"],
+                         f"Unresolved view change at {path}#L1")
+
     def test_new_unresolved_view_change_holds_with_its_own_location(self):
         folder = self.cite_view_with_recorded_unresolved_change()
         path = f"{folder}/0003_dynamic.sql"
@@ -564,6 +610,13 @@ import json, os, subprocess, sys
 from pathlib import Path
 file = Path(os.environ["FAKE_GH_STATE"])
 state = json.loads(file.read_text())
+if sys.argv[1] == "api":
+    prefix = "repos/example/hub/git/ref/heads/"
+    assert sys.argv[2].startswith(prefix) and sys.argv[3:] == ["--jq", ".object.sha"]
+    branch = sys.argv[2].removeprefix(prefix)
+    sys.exit(subprocess.run(
+        ["git", "--git-dir", os.environ["FAKE_GH_REMOTE"], "rev-parse", "--verify", "refs/heads/" + branch],
+    ).returncode)
 verb = sys.argv[2]
 state["calls"].append(sys.argv[1:])
 if verb == "list":
@@ -627,8 +680,8 @@ class PublishTests(unittest.TestCase):
         install_fake_github(self)
         self.make_artifact("b")
 
-    def make_artifact(self, letter, *, decision="publish"):
-        old = dict(ref="source", kind="git", revision=self.revisions["a"], repository=REPOSITORY,
+    def make_artifact(self, letter, *, decision="publish", base="a"):
+        old = dict(ref="source", kind="git", revision=self.revisions[base], repository=REPOSITORY,
                    content_hash="sha256:" + "a" * 64, locator="src/a.ts#L2", path="src/a.ts", start_line=2)
         head = self.revisions[letter]
         new = dict(old, revision=head, content_hash=old["content_hash"] if decision == "skip" else "sha256:" + letter * 64)
@@ -660,7 +713,9 @@ class PublishTests(unittest.TestCase):
         return path
 
     def run_publish(self, path, **kwargs):
-        with contextlib.redirect_stdout(io.StringIO()) as output:
+        inspected_hub = os.environ.get("HUB_INSPECT_SHA", git(path, "rev-parse", "HEAD"))
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": inspected_hub}), \
+                contextlib.redirect_stdout(io.StringIO()) as output:
             publish(self.run, path, platform=self.platform,
                     runner=FakeGitHubRunner(path, self.gh, fail_gate=kwargs.pop("fail_gate", False)), **kwargs)
         return output.getvalue()
@@ -685,6 +740,80 @@ class PublishTests(unittest.TestCase):
 
     def test_publish_then_hold_closes_superseded_pr(self):
         self.assert_nonpublish_closes_superseded_pr("hold")
+
+    def advance_default_to_b(self, *, match_proposal=False):
+        self.write_platform_snapshot(self.seed, "b")
+        if match_proposal:
+            write(self.seed, DOCS / "test.mdx", "---\ntitle: Update b\nstatus: draft\n---\n")
+        hub_sha = commit(self.seed, "separately re-pin the default branch to B")
+        git(self.seed, "push", str(self.remote), "main")
+        return hub_sha
+
+    def assert_same_revision_closes_proposal(self, decision):
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        hub_sha = self.advance_default_to_b(match_proposal=decision == "publish")
+        self.make_artifact("b", decision=decision, base="b")
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": hub_sha}):
+            self.run_publish(self.clone("reconcile"))
+        state = vc.read_json(self.state)
+        self.assertEqual(state["prs"], [])
+        self.assertEqual(state["calls"][-1][:3], ["pr", "close", "20"])
+        comment = state["calls"][-1][-1]
+        for value in (decision, self.revisions["b"], {
+            "skip": "Cited evidence is unchanged",
+            "hold": "features/test/source: cited evidence is missing",
+            "publish": "The projected tree matches the Hub default branch.",
+        }[decision]):
+            self.assertIn(value, comment)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_same_revision_skip_closes_open_proposal(self):
+        self.assert_same_revision_closes_proposal("skip")
+
+    def test_same_revision_hold_closes_open_proposal(self):
+        self.assert_same_revision_closes_proposal("hold")
+
+    def test_same_revision_matching_default_tree_closes_open_proposal(self):
+        self.assert_same_revision_closes_proposal("publish")
+
+    def test_default_advance_after_checkout_blocks_closure(self):
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        inspected = self.clone("inspected")
+        hub_sha = git(inspected, "rev-parse", "HEAD")
+        self.advance_default_to_b()
+        self.make_artifact("c", decision="skip")
+        prior = vc.read_json(self.state)["prs"]
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": hub_sha}):
+            with self.assertRaisesRegex(ValueError, "Hub default branch advanced after inspection"):
+                self.run_publish(inspected)
+        self.assertEqual(vc.read_json(self.state)["prs"], prior)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_missing_inspected_hub_sha_blocks_closure(self):
+        self.run_publish(self.clone())
+        prior = vc.read_json(self.state)["prs"]
+        tip = self.remote_tip()
+        self.make_artifact("c", decision="skip")
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": ""}):
+            with self.assertRaisesRegex(ValueError, "HUB_INSPECT_SHA is required"):
+                self.run_publish(self.clone("no-inspection-sha"))
+        self.assertEqual(vc.read_json(self.state)["prs"], prior)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_skip_at_older_revision_keeps_newer_proposal(self):
+        self.make_artifact("c")
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        hub_sha = self.advance_default_to_b()
+        prior = vc.read_json(self.state)["prs"]
+        self.make_artifact("b", decision="skip", base="b")
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": hub_sha}):
+            output = self.run_publish(self.clone("older-skip"))
+        self.assertIn("Kept the newer proposal", output)
+        self.assertEqual(vc.read_json(self.state)["prs"], prior)
+        self.assertEqual(self.remote_tip(), tip)
 
     def open_maintainer_proposal(self):
         write_json(self.state, {"calls": [], "prs": [], "refuse": True})

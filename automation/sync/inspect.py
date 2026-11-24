@@ -17,7 +17,7 @@ from automation.collectors.snapshot import collect_snapshots
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import ATLAS, checked_relative, input_hash, validate_impact, write_json
 from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
-from automation.sync.inputs import analyze_source, changed_paths, git, range_commits
+from automation.sync.inputs import analyze_source, changed_paths, git, range_commits, with_legacy_view_hashes
 from automation.sync.pages import DOCS, LOG, change_summary, index_refs, repin_page, sync_log_navigation
 
 
@@ -229,6 +229,10 @@ def inspect(repo, repository, head, root, out, batch_date):
     uncitable_paths = set()
     head_blobs = read_tree_blobs(repo, head, uncitable_paths=uncitable_paths)
     base_blobs = head_blobs if base == head else read_tree_blobs(repo, base)
+    if views := before.get("db_view"):
+        views["unresolved_view_changes"] = with_legacy_view_hashes(
+            views["unresolved_view_changes"], base_blobs, repository, base,
+        )
     components = component_spec(root, base_headers, repository, base, head, head_blobs, renames)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".sync-", dir=out.parent) as work:

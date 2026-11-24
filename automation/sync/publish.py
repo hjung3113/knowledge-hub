@@ -8,6 +8,7 @@ import sys
 import tempfile
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 from automation.collectors._git import SHA_RE
 from automation.collectors.bundle import load_policy, vc
@@ -371,8 +372,14 @@ def nonpublish_reason(impact):
     return "\n".join(bounded_lines((one_line(source) for source in sources), len(sources), 8_000, "missing sources"))
 
 
-def close_superseded(runner, repository, proposals, impact, reason):
+def close_superseded(runner, repository, proposals, impact, reason, *, default, inspected_hub):
     for pr, revision in proposals:
+        if not inspected_hub:
+            raise ValueError("HUB_INSPECT_SHA is required to close a proposal")
+        head = runner.gh("api", f"repos/{repository}/git/ref/heads/{quote(default, safe='')}",
+                         "--jq", ".object.sha").stdout.strip()
+        if head != inspected_hub:
+            raise ValueError("Hub default branch advanced after inspection; run the batch again")
         runner.gh("pr", "close", str(pr["number"]), "--repo", repository, "--comment",
                   f"Superseded by `{impact['decision']}` at platform SHA `{impact['head']}` "
                   f"(proposal SHA `{revision}`).\n\n{reason}")
@@ -413,9 +420,9 @@ def publish(run_dir, root, *, draft_dir=None, platform=None, dry_run=False, runn
     repository = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO)
     if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", repository):
         raise ValueError("invalid Hub repository")
-    if expected := os.environ.get("HUB_INSPECT_SHA"):
-        if runner.git("rev-parse", f"refs/remotes/origin/{default}").stdout.strip() != expected:
-            raise ValueError("Hub default branch advanced after inspection; run the batch again")
+    inspected_hub = os.environ.get("HUB_INSPECT_SHA")
+    if inspected_hub and runner.git("rev-parse", f"refs/remotes/origin/{default}").stdout.strip() != inspected_hub:
+        raise ValueError("Hub default branch advanced after inspection; run the batch again")
     snapshot_path = ATLAS / "snapshots" / impact["repository"].split("/")[1] / "git-tree.json"
     if impact["decision"] == "publish" and (
         snapshot_path not in files or snapshot_revision(files[snapshot_path].decode("utf-8"), impact["repository"]) != impact["head"]
@@ -429,8 +436,10 @@ def publish(run_dir, root, *, draft_dir=None, platform=None, dry_run=False, runn
             return
     superseded = [(pr, revision) for pr, revision in proposals
                   if revision != impact["head"] and is_ancestor(platform, revision, impact["head"])]
+    same_revision = [(pr, revision) for pr, revision in proposals if revision == impact["head"]]
     if impact["decision"] != "publish":
-        close_superseded(runner, repository, superseded, impact, nonpublish_reason(impact))
+        close_superseded(runner, repository, superseded + same_revision, impact, nonpublish_reason(impact),
+                         default=default, inspected_hub=inspected_hub)
         return
     active = next(((pr, revision) for pr, revision in proposals if pr["headRefName"] == branch), None)
     if active and active[1] != impact["head"] and active not in superseded:
@@ -447,7 +456,9 @@ def publish(run_dir, root, *, draft_dir=None, platform=None, dry_run=False, runn
         runner.git(*BOT_CONFIG, "commit", "-m", title)
     comparison = runner.git("diff", "--quiet", main_ref, "HEAD", "--", check=False)
     if comparison.returncode == 0:
-        close_superseded(runner, repository, superseded, impact, "The projected tree matches the Hub default branch.")
+        close_superseded(runner, repository, superseded + same_revision, impact,
+                         "The projected tree matches the Hub default branch.",
+                         default=default, inspected_hub=inspected_hub)
         return
     if comparison.returncode != 1:
         raise ValueError("could not compare the batch tree against the default branch")
@@ -457,7 +468,8 @@ def publish(run_dir, root, *, draft_dir=None, platform=None, dry_run=False, runn
         replaced = [(pr, revision) for pr, revision in proposals if pr["headRefName"] != branch and (
             (pr, revision) in superseded or revision == impact["head"] and pr["headRefName"] < branch
         )]
-        close_superseded(runner, repository, replaced, impact, f"Replacement proposal: {url}.")
+        close_superseded(runner, repository, replaced, impact, f"Replacement proposal: {url}.",
+                         default=default, inspected_hub=inspected_hub)
 
 
 def main():

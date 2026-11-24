@@ -200,6 +200,11 @@ def _validate_unresolved_view_changes(entries: object) -> None:
             or change.get("kind") not in ("rename", "set_schema", "dynamic_alter")
         ):
             raise ValueError("invalid unresolved view change")
+        if "content_hash" in change and (
+            not isinstance(change["content_hash"], str)
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", change["content_hash"])
+        ):
+            raise ValueError("invalid unresolved view content hash")
         for field in ("source", "target"):
             if field not in change:
                 continue
