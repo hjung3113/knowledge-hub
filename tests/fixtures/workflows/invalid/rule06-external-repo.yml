@@ -1,0 +1,14 @@
+name: Privileged job referencing external repo
+on: workflow_dispatch
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: hjung3113/analytics-platform
+          persist-credentials: false
+      - run: git clone https://github.com/hjung3113/analytics-platform.git

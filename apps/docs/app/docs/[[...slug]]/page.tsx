@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { source } from '@/lib/source';
 import { getMDXComponents } from '@/components/mdx';
+import { Revision } from '@/components/atlas/revision';
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -23,13 +24,14 @@ export default async function Page({ params }: Props) {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
 
-  const MdxContent = page.data.body;
+  const { body: MdxContent, status, source_repository, source_revision, verified_at } = page.data;
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       {page.data.description ? (
         <DocsDescription>{page.data.description}</DocsDescription>
       ) : null}
+      <Revision {...{ status, source_repository, source_revision, verified_at }} />
       <DocsBody>
         <MdxContent components={getMDXComponents()} />
       </DocsBody>

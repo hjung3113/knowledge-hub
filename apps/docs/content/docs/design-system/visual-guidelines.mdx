@@ -42,9 +42,7 @@ status: draft
 
 ## AI 문서화에 적용할 고정 블록
 
-향후 허용된 MDX 블록만 렌더링: `Callout`, `Tabs`, `Steps`, `Cards`, `CodeBlock`, `Mermaid`, `StoryPreview`(실제 검증 후 도입), `SourceEvidence`(별도 구현).
-
-**중요:** 위 목록은 목표 컴포넌트 계약이며 전부 구현되어 있지 않습니다. 현재 포털은 Fumadocs의 기본 Markdown/MDX 표현만 사용합니다.
+포털은 허용 목록에 있는 MDX 컴포넌트만 사용합니다. 개별 근거는 `SourceRef`로 연결하고, `EvidenceStatus`와 `TraceLayer`로 상태와 계층을 표시합니다. 문서 상단에는 `Revision`이 문서 상태와 출처 정보를 표시합니다. 실제 Storybook 프리뷰는 검증 후 도입할 예정입니다.
 
 ## P1 시각 품질 점검
 

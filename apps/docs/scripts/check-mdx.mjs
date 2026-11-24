@@ -10,6 +10,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { mdxFromMarkdown } from 'mdast-util-mdx';
 import { mdxjsEsm } from 'micromark-extension-mdxjs-esm';
 import { frontmatterSchema } from '../lib/frontmatter-schema.mjs';
+import { atlasAttributes } from '../lib/atlas-schema.mjs';
 
 // Match the parse step of Fumadocs' default MDX compiler. Do not run transforms.
 const parser = createProcessor({ ...await applyMdxPreset()('bundler'), format: 'mdx' });
@@ -134,9 +135,11 @@ function checkPage(source, allowlist, issue, checkTarget) {
         issue('raw HTML is forbidden', node);
         break;
       case 'mdxJsxFlowElement':
-      case 'mdxJsxTextElement':
+      case 'mdxJsxTextElement': {
         if (node.name === null) issue('MDX fragments are forbidden', node);
         else if (!allowlist.has(node.name)) issue(`MDX tag ${node.name} is not allowlisted`, node);
+        const schema = atlasAttributes.get(node.name);
+        const attributes = new Map();
         for (const attribute of node.attributes) {
           if (attribute.type !== 'mdxJsxAttribute' || typeof attribute.value !== 'string') {
             issue('MDX requires plain string literal attributes', attribute);
@@ -145,8 +148,21 @@ function checkPage(source, allowlist, issue, checkTarget) {
           const name = attribute.name.toLowerCase();
           if (name.startsWith('on')) issue('MDX event handler attributes are forbidden', attribute);
           checkUrl(attribute.value, attribute, name === 'href' || name === 'src');
+          if (schema) {
+            if (attributes.has(attribute.name)) issue(`${node.name}: duplicate ${attribute.name} attribute`, attribute);
+            attributes.set(attribute.name, attribute.value);
+          }
+        }
+        if (schema) {
+          const result = schema.safeParse(Object.fromEntries(attributes));
+          if (!result.success) {
+            for (const error of result.error.issues) {
+              issue(`${node.name} ${error.path.join('.') || 'attributes'}: ${error.message}`, node);
+            }
+          }
         }
         break;
+      }
       case 'link':
       case 'image':
       case 'definition':

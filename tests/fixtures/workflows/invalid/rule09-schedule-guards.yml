@@ -1,0 +1,14 @@
+name: Scheduled workflow missing concurrency and timeout
+on:
+  schedule:
+    - cron: "0 3 * * *"
+concurrency:
+  group: daily
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4

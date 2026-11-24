@@ -7,7 +7,7 @@ Keep existing `@ap/ui`, `@ap/components` and Stories in the source repository. D
 1. The platform runs **Storybook 10.6.7** (`@storybook/react-vite`, `@storybook/addon-docs`) in `tooling/storybook`. It has no `@storybook/addon-mcp` and no component manifest; do not plan on Storybook 11 features until the platform upgrades.
 2. Props tables are generated in Storybook from SDK TypeScript (`react-docgen-typescript`). Knowledge Hub links to those pages instead of re-rendering props.
 3. For unattended CI: validate Story IDs against the deployed `index.json` (v5) and read source from a Git snapshot at a pinned SHA. No live dev server.
-4. Link to the deployed Storybook build (`https://hjung3113.github.io/analytics-platform/storybook/`); the URL includes the Story ID.
+4. Storybook SourceRefs link to the deployed build by Story ID and show the separate source SHA used for verification. The deployed URL follows the live build.
 
 ## AFFiNE self-hosted
 
@@ -30,7 +30,7 @@ Official: https://getaffineapp.com/mcp
 - Use standalone Next.js application under `apps/docs`, not a migration of the existing React/Vite app.
 - Build static, versioned content from MDX files within `apps/docs/content/docs`.
 - Base route is `/docs`. Search stays disabled: the decided deployment is a static export (D4; nothing is deployed yet), so there is no server search endpoint. A static index is a later option.
-- Use Fumadocs UI components as the initial visual grammar; later map to compatible `@ap/ui` design tokens, without directly importing a browser-only package into SSR.
+- Use the Fumadocs neutral theme with Hub-owned evidence and trace tokens. Mapping compatible `@ap/ui` design tokens depends on an owner decision about a shared look.
 - Dependencies are pinned by `apps/docs/package-lock.json`; CI `docs-build` runs `npm ci`, build and typecheck.
 - LikeC4 (`likec4` 1.61.1, generated React component loaded client-side) and Mermaid (`mermaid` 12.3.0 through the Fumadocs remark integration) render inside the portal; sample pages under `/docs/atlas-samples/`. Models live in `atlas/models/`. Node 22.23.3 or newer is required by the LikeC4 generator.
 
@@ -38,14 +38,14 @@ Official: https://www.fumadocs.dev/docs/next/manual-installation
 
 ## GitHub & publishing
 
-Sync runs as one daily batch after merges to the platform's `main`, with one rolling docs PR per day in this repository (D2). The platform-side trigger (workflow or GitHub App) is P1 work; nothing is added to the platform repository in P0. The connector reads only allowlisted repositories at merged SHAs. Agent PR writes are constrained to documentation paths on an unprotected feature branch. User approval and standard checks gate merge. A cross-repo dispatch is re-verified through the GitHub API (repository allowlist, merged SHA range) before any privileged step, with rate limits and idempotency per batch date.
+Sync runs as one daily batch after merges to the platform's `main`, with one rolling docs PR per day in this repository (D2). The trigger is a scheduled workflow in this repository that pulls the platform's public `main` anonymously; nothing is added to the platform repository ([ADR-0004](decisions/0004-daily-sync-trigger.md) compares this with a platform-side dispatch and a GitHub App). The collector reads only allowlisted repositories at merged SHAs and never runs platform code. The publishing job writes only to the day's `docs-sync/<date>` branch and the `sync-journal` branch, and its changes are constrained to documentation and atlas paths. User approval and standard checks gate merge. A manually supplied revision is accepted only if it is on the platform's `main`, with idempotency per batch date. `scripts/check_workflows.py` checks every workflow's triggers, permissions, secrets and action pins against `.github/workflow-policy.json`.
 
 ## Model routing
 
 - Claude: multi-file code or design comprehension, structured first draft.
 - OpenAI: independent evidence challenge, inconsistencies, taxonomy, rewrite quality.
 - Never use multi-model agreement as a fact proof.
-- Default `EXTERNAL_LLM_ENABLED=false`. Committed `analytics-platform` content is classified `public` (D3); in-house menus and company data stay denied. Actual external calls still require the owner to enable them and the per-bundle classification gate to pass.
+- Default `EXTERNAL_LLM_ENABLED=false`. Committed `analytics-platform` content is classified `public` (D3); in-house menus and company data stay denied. The owner allowed enabling calls for those sources at the start of P1; each call still needs `EXTERNAL_LLM_ENABLED=true`, a configured key and a passing per-bundle classification gate. Development spend stays under USD 20.
 - Budgets per billing cycle: Anthropic USD 200, OpenAI USD 100 (D6); the usage journal is the record of spend.
 - Internal/restricted content must stay with on-prem/offline processing, not be redacted after upload.
 
@@ -63,7 +63,7 @@ Split personal vs team vs public publication audience. No cross-workspace docume
 | Offline doc checking | Yes; MDX gates, repository link checks, contract schemas and snapshot checks ([contracts](contracts.md)) |
 | Storybook source collector | No; inventory done ([sources.md](sources.md)), collector not built |
 | AFFiNE read-only MCP | No; optional and deferred |
-| Claude/OpenAI document jobs | No; classification decided (D3), calls disabled, keys not configured |
-| GitHub documentation PR bot | No; daily batch planned for P1 (D2) |
+| Claude/OpenAI document jobs | No; classification decided (D3), enablement allowed for `public` sources, keys not configured |
+| GitHub documentation PR bot | No; pull-based daily batch designed (ADR-0004), workflow not built |
 | Auth / deployment | No; Cloudflare Pages + Access chosen (D4), static export verified locally, owner setup pending |
 
