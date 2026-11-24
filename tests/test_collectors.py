@@ -18,7 +18,7 @@ from automation.collectors.snapshot import collect_snapshots  # noqa: E402
 from validate_contracts import may_send_to_external_provider  # noqa: E402
 
 
-def _init_temp_repo(repo_dir: Path) -> str:
+def _init_temp_repo(repo_dir: Path, *, with_view_changes: bool = False) -> str:
     def git(*args: str, input_bytes: bytes | None = None) -> str:
         proc = subprocess.run(
             ["git", "-C", str(repo_dir), *args],
@@ -78,6 +78,30 @@ def _init_temp_repo(repo_dir: Path) -> str:
             {"id": "home.notices", "menuId": "home", "permission": "notice:view"},
         ]),
     }
+    if with_view_changes:
+        files.update({
+            "apps/platform-api/migrations/0003_rename.sql": (
+                'ALTER VIEW IF EXISTS "core".entity_links_app RENAME TO "Links v2";\n'
+                'CREATE MATERIALIZED VIEW core.summary AS SELECT 1;\n'
+                'ALTER MATERIALIZED VIEW core.summary RENAME TO "Summary";\n'
+            ),
+            "apps/platform-api/migrations/0004_move.sql": (
+                '-- ALTER VIEW core."Links v2" SET SCHEMA ignored;\n'
+                'ALTER VIEW core."Links v2" SET SCHEMA "Read Models";\n'
+                'ALTER MATERIALIZED VIEW IF EXISTS core."Summary" SET SCHEMA reporting;\n'
+                'ALTER VIEW "Read Models"."Links v2" RENAME COLUMN id TO item_id;\n'
+            ),
+            "apps/platform-api/migrations/0005_unresolved.sql": (
+                'ALTER VIEW IF EXISTS core.missing RENAME TO stray;\n'
+                "DO LANGUAGE plpgsql $changes$ BEGIN\n"
+                "  EXECUTE format('ALTER VIEW core.%I RENAME TO %I', old_view, new_view);\n"
+                "  EXECUTE 'ALTER MATERIALIZED VIEW reporting.\"Summary\" SET SCHEMA ' || target_schema;\n"
+                "  EXECUTE 'ALTER VIEW ' || quote_ident(old_view) || ' RENAME TO known_target';\n"
+                "  -- EXECUTE 'ALTER VIEW core.fake RENAME TO another_fake';\n"
+                "END $changes$;\n"
+                "SELECT 'ALTER VIEW core.fake RENAME TO another_fake';\n"
+            ),
+        })
     for rel, content in files.items():
         target = repo_dir / rel
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -114,7 +138,7 @@ class SnapshotAndBundleTests(unittest.TestCase):
             tmp_path = Path(tmp)
             repo_dir = tmp_path / "repo"
             repo_dir.mkdir()
-            sha = _init_temp_repo(repo_dir)
+            sha = _init_temp_repo(repo_dir, with_view_changes=True)
             raw_sb = tmp_path / "sb.raw.json"
             _write_raw_storybook(raw_sb)
 
@@ -154,11 +178,26 @@ class SnapshotAndBundleTests(unittest.TestCase):
             views = json.loads((out_a / "db-views.json").read_text())
             self.assertEqual(
                 views["views"],
-                [{
-                    "schema": "core",
-                    "view": "entity_links_app",
-                    "locator": "apps/platform-api/migrations/0001_init.sql#L3",
-                }],
+                [
+                    {"schema": "Read Models", "view": "Links v2",
+                     "locator": "apps/platform-api/migrations/0004_move.sql#L2"},
+                    {"schema": "reporting", "view": "Summary",
+                     "locator": "apps/platform-api/migrations/0004_move.sql#L3"},
+                ],
+            )
+            self.assertEqual(
+                views.get("unresolved"),
+                [
+                    {"file": "apps/platform-api/migrations/0005_unresolved.sql", "line": 1,
+                     "kind": "rename", "source": {"schema": "core", "view": "missing"},
+                     "target": {"schema": "core", "view": "stray"}},
+                    {"file": "apps/platform-api/migrations/0005_unresolved.sql", "line": 2,
+                     "kind": "dynamic_alter", "source": {"schema": "core"}},
+                    {"file": "apps/platform-api/migrations/0005_unresolved.sql", "line": 2,
+                     "kind": "dynamic_alter", "source": {"schema": "reporting", "view": "Summary"}},
+                    {"file": "apps/platform-api/migrations/0005_unresolved.sql", "line": 2,
+                     "kind": "dynamic_alter", "target": {"view": "known_target"}},
+                ],
             )
 
             routes = json.loads((out_a / "routes.json").read_text())

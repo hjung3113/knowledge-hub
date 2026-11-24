@@ -141,7 +141,7 @@ class ContractChecksTests(unittest.TestCase):
                 "revision": rev,
                 "locator": "apps/platform-api/src/modules/findings/routes.ts#L88-L129",
                 "classification": "public",
-                "content_hash": "sha256:" + "1" * 64,
+                "content_hash": "sha256:4e67eaaa681a01a7a2a60dfc4435d945d77ab6464942eb842cbd3eb428855dda",
                 "method": "GET",
                 "path": "/findings",
             },
@@ -152,7 +152,7 @@ class ContractChecksTests(unittest.TestCase):
                 "revision": rev,
                 "locator": "apps/platform-api/migrations/0064_canonical_read_boundary.sql#L21",
                 "classification": "public",
-                "content_hash": "sha256:" + "2" * 64,
+                "content_hash": "sha256:18ef2009ac07f8e851b464f747f03768f7993caf3b92d3187b0c48a1c619b78a",
                 "schema": "core",
                 "view": "entity_links_app",
             },
@@ -192,6 +192,29 @@ class ContractChecksTests(unittest.TestCase):
                     cpath.write_text(json.dumps(test_cat))
                     result = validate_contracts(bpath, catalog=cpath)
                     self.assertEqual(result.issues, [])
+
+                    source = next(item for item in bundle["sources"] if item["ref"] == ref)
+                    fields = {
+                        "git": {"locator": "locator drift from structured git path and lines"},
+                        "route": {"locator": "locator drift from routes.json",
+                                  "content_hash": "content_hash does not match routes.json"},
+                        "db_view": {"locator": "locator drift from db-views.json",
+                                    "content_hash": "content_hash does not match db-views.json"},
+                    }
+                    for field, reason in fields[source["kind"]].items():
+                        with self.subTest(field=field):
+                            value = "wrong.sql#L1" if field == "locator" else "sha256:" + "f" * 64
+                            tampered = dict(bundle, sources=[
+                                dict(item, **{field: value}) if item["ref"] == ref else item
+                                for item in bundle["sources"]
+                            ])
+                            bpath.write_text(json.dumps(tampered))
+                            issues = validate_contracts(bpath, catalog=cpath).issues
+                            self.assertIn(f"bundle source {ref}: {reason}", issues)
+                            self.assertIn(
+                                "catalog item inferred-edge: verified status requires evidence resolved offline at the item's repository and revision",
+                                issues,
+                            )
 
     def test_verified_edge_rejects_invalid_git_route_view_and_missing_snapshots(self):
         invalid_cases = [

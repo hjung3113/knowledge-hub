@@ -147,7 +147,7 @@ def build_db_views_snapshot(blobs: dict[str, TreeBlob], repository: str, revisio
         and not blobs[p].is_symlink
     )
     migration_pairs = [(p, blobs[p].data.decode("utf-8", errors="replace")) for p in sql_files]
-    views = extract_views(migration_pairs)
+    views, unresolved = extract_views(migration_pairs)
     return {
         "snapshot": {
             "kind": "db_views",
@@ -158,6 +158,7 @@ def build_db_views_snapshot(blobs: dict[str, TreeBlob], repository: str, revisio
             "entry_count": len(views),
         },
         "views": views,
+        **({"unresolved": unresolved} if unresolved else {}),
     }
 
 
