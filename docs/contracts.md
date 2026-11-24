@@ -32,7 +32,7 @@ In `db-views.json`, a view renamed or moved to a different schema is listed unde
 - Optional `source` and `target` objects contain the readable `schema` and/or `view` parts of the old and new keys. Consumers can use these hints to identify evidence that needs review.
 - `snapshot.entry_count` counts active entries in `views`. The collector omits `unresolved` when it finds no unresolved changes. Dynamic SQL detection looks for recognizable view rename or schema move text inside `DO` blocks. It cannot infer DDL assembled without those clues.
 
-Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Standalone `atlas/bundles/<name>.json` bundles without a catalog are also discovered and validated for schema and snapshot consistency. Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
+Reviewed collection specs live in `atlas/specs/<name>.json`. Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Standalone `atlas/bundles/<name>.json` bundles without a catalog are also discovered and validated for schema and snapshot consistency. Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
 
 The classification gate admits a validated bundle only when every source is `public` or `externally_approved`, and denies `internal_only`, `restricted` and `unknown`. Under the 2026-11-25 owner decision only allowlisted sources classified `public` may be sent. No source is classified `externally_approved`, and classifying one needs a new owner decision. The current product source is `hjung3113/analytics-platform`. Its committed content is classified `public` under the 2026-11-25 owner decision. In-house menus and company data stay outside that classification.
 
@@ -67,7 +67,7 @@ Model and deterministic verdicts are recommendations. A `verified` verdict from 
 
 1. Collect the source bundle, classify sources, and hash the collected material before drafting.
 2. Validate schemas, revisions, bundle IDs and source references.
-3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates and repository links and anchors. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
+3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates, repository links and anchors, and `SourceRef` resolution against committed snapshots. The Finding pages require exact locator matches in the Finding bundle. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
 4. Submit a PR showing the source revision and review notes.
 5. Merge after human review and publish the approved static export.
 

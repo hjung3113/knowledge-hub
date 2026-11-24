@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline P0 checks for the docs file set, proposal schema and repository links."""
+"""Offline checks for the docs file set, proposal schema, links and evidence."""
 from __future__ import annotations
 
 import html
@@ -9,6 +9,9 @@ import sys
 import unicodedata
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+import yaml
+from validate_contracts import read_json, read_snapshot, repository_key
 
 ROOT = Path(__file__).resolve().parents[1]
 MDX_ROOT = ROOT / "apps/docs/content/docs"
@@ -32,6 +35,14 @@ LINK_DEFINITION = re.compile(
 )
 ATX_HEADING = re.compile(r"^ {0,3}#{1,6}(?:[ \t]+|$)(.*)$")
 SETEXT_UNDERLINE = re.compile(r"^ {0,3}(?:=+|-+)[ \t]*$")
+FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", re.S)
+SOURCE_TOKEN = re.compile(
+    INLINE_CODE.pattern + r"""|<(?P<tag>[A-Za-z][\w.:-]*)(?=[\s/>])(?P<attrs>(?:"[^"]*"|'[^']*'|[^"'<>])*)>"""
+)
+SOURCE_ATTRIBUTE = re.compile(r"""\s+([A-Za-z][\w-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+SOURCE_LINES = re.compile(r"L([1-9][0-9]*)(?:-L([1-9][0-9]*))?")
+FINDING_PAGES = {"system-atlas/platform.mdx", "flows/finding-status-change.mdx", "data-apis/finding-erd.mdx"}
+STORYBOOK_REPOSITORY = "hjung3113/analytics-platform"
 
 
 def strip_fences(text: str) -> str:
@@ -253,7 +264,120 @@ def is_hidden(relative: Path) -> bool:
     return any(part.startswith(".") for part in relative.parts)
 
 
-def validate(root: Path = MDX_ROOT, schema: Path = SCHEMA, anchor: Path | None = None) -> list[str]:
+def source_attributes(raw: str) -> dict[str, str]:
+    attrs = {}
+    offset = 0
+    while match := SOURCE_ATTRIBUTE.match(raw, offset):
+        name, double, single = match.groups()
+        if name in attrs:
+            raise ValueError(f"duplicate SourceRef attribute: {name}")
+        attrs[name] = html.unescape(double if double is not None else single)
+        offset = match.end()
+    if raw[offset:].strip() not in {"", "/"}:
+        raise ValueError("SourceRef requires quoted literal attributes")
+    return attrs
+
+
+def source_tags(text: str):
+    offset = 0
+    while token := SOURCE_TOKEN.search(text, offset):
+        offset = token.end()
+        if escaped(text, token.start()):
+            continue
+        if token["tag"] == "SourceRef":
+            yield token
+        elif token["tag"] is None and (closer := code_span_end(text, token)):
+            offset = closer.end()
+
+
+def source_key(source: dict) -> tuple:
+    identity = source.get("story_id") if source["kind"] == "storybook" else (
+        source["path"], source.get("start_line"), source.get("end_line", source.get("start_line"))
+    )
+    return source["kind"], repository_key(source["repository"]), source["revision"], identity
+
+
+class SourceResolver:
+    def __init__(self, root: Path):
+        self.atlas = root / "atlas"
+        self.repositories = {
+            repository_key(repo) for repo in read_json(root / "automation/policy/sources.json")["repositories"]
+        }
+        self.snapshots = {}
+        self.finding_keys = None
+
+    def check(self, attrs: dict, page: dict, bundled: bool) -> None:
+        kind = attrs.get("kind")
+        if kind == "document":
+            return
+        if kind not in {"git", "storybook"}:
+            raise ValueError("unknown SourceRef kind")
+        repo = repository_key(attrs.get("repo", "")) if kind == "git" else STORYBOOK_REPOSITORY
+        if repo not in self.repositories:
+            raise ValueError(f"SourceRef repository is not allowlisted: {repo}")
+        rev = attrs.get("rev")
+        if page.get("source_revision") is not None and page["source_revision"] != rev:
+            raise ValueError("SourceRef revision differs from page source_revision")
+        cache_key = (repo, kind)
+        if cache_key not in self.snapshots:
+            self.snapshots[cache_key] = read_snapshot(self.atlas / "snapshots" / repo.split("/")[1], kind)
+        snapshot = self.snapshots[cache_key]
+        if repository_key(snapshot.repository) != repo or snapshot.revision != rev:
+            raise ValueError("SourceRef revision or repository does not match the snapshot")
+        source = {"kind": kind, "repository": repo, "revision": rev}
+        if kind == "git":
+            path = attrs.get("path")
+            entry = snapshot.entries.get((path,))
+            if entry is None or entry.get("is_symlink"):
+                raise ValueError(f"SourceRef git path is not a regular blob in the snapshot: {path}")
+            source["path"] = path
+            if "lines" in attrs:
+                match = SOURCE_LINES.fullmatch(attrs["lines"])
+                if match is None:
+                    raise ValueError("invalid SourceRef line range")
+                start = int(match[1])
+                end = int(match[2] or match[1])
+                if not start <= end <= (entry.get("line_count") or 0):
+                    raise ValueError("SourceRef line range is outside the git blob")
+                source.update(start_line=start, end_line=end)
+        else:
+            story_id = attrs.get("storyId")
+            if (story_id,) not in snapshot.entries:
+                raise ValueError(f"SourceRef Story ID is missing from the snapshot: {story_id}")
+            source["story_id"] = story_id
+        if bundled:
+            if self.finding_keys is None:
+                self.finding_keys = {
+                    source_key(item) for item in read_json(self.atlas / "bundles/finding.json")["sources"]
+                    if item["kind"] in {"git", "storybook"}
+                }
+            if source_key(source) not in self.finding_keys:
+                raise ValueError("SourceRef is missing from the Finding bundle")
+
+    def validate_page(self, path: Path, label: Path) -> list[str]:
+        text = path.read_text(encoding="utf-8")
+        frontmatter = FRONTMATTER.match(text)
+        page = yaml.safe_load(frontmatter[1]) if frontmatter else {}
+        if not isinstance(page, dict):
+            raise ValueError("expected a frontmatter mapping")
+        body = text
+        if frontmatter:
+            body = "\n" * text[:frontmatter.end()].count("\n") + text[frontmatter.end():]
+        body = strip_fences(body)
+        bundled = label.parts[:2] == ("features", "finding") or label.as_posix() in FINDING_PAGES
+        issues = []
+        for tag in source_tags(body):
+            try:
+                self.check(source_attributes(tag["attrs"]), page, bundled)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                issues.append(f"{label}:{body.count(chr(10), 0, tag.start()) + 1}: {exc}")
+        return issues
+
+
+def validate(
+    root: Path = MDX_ROOT, schema: Path = SCHEMA, anchor: Path | None = None,
+    *, evidence_root: Path = ROOT,
+) -> list[str]:
     if anchor is None:
         anchor = ROOT if root == MDX_ROOT else root.parent
     link = symlinked_path(root, anchor)
@@ -264,6 +388,10 @@ def validate(root: Path = MDX_ROOT, schema: Path = SCHEMA, anchor: Path | None =
 
     issues = []
     page_count = 0
+    try:
+        resolver = SourceResolver(evidence_root)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return [f"invalid source repository allowlist: {exc}"]
     for entry in sorted(root.rglob("*")):
         label = entry.relative_to(root)
         if is_hidden(label) or (entry.is_dir() and not entry.is_symlink()):
@@ -277,6 +405,10 @@ def validate(root: Path = MDX_ROOT, schema: Path = SCHEMA, anchor: Path | None =
                 issues.append(f"{label}: invalid navigation JSON: {exc}")
         elif entry.name.endswith(".mdx"):
             page_count += 1
+            try:
+                issues.extend(resolver.validate_page(entry, label))
+            except (OSError, ValueError, yaml.YAMLError) as exc:
+                issues.append(f"{label}: could not read page evidence: {exc}")
         else:
             issues.append(f"{label}: unsupported content file")
     if not page_count:
@@ -300,4 +432,4 @@ if __name__ == "__main__":
         for error in errors:
             print(f"- {error}")
         sys.exit(1)
-    print("Documentation checks passed (offline P0 gates only).")
+    print("Documentation checks passed (offline content, links and source evidence).")

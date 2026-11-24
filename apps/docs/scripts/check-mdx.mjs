@@ -27,6 +27,10 @@ const appDir = fileURLToPath(new URL('..', import.meta.url));
 const defaultRoot = path.join(appDir, 'content/docs');
 const allowlistFile = new URL('../mdx-allowlist.json', import.meta.url);
 
+export function parseMdxBody(content, lineOffset) {
+  return parser.parse('\n'.repeat(lineOffset) + content);
+}
+
 function readAllowlist() {
   const names = JSON.parse(readFileSync(allowlistFile, 'utf8'));
   if (!Array.isArray(names) || !names.every((name) => typeof name === 'string' && name.length > 0)
@@ -117,7 +121,7 @@ function checkPage(source, allowlist, issue, checkTarget) {
   let tree;
   try {
     // Fumadocs pads the stripped frontmatter to preserve source line numbers.
-    tree = parser.parse('\n'.repeat(lineOffset) + content);
+    tree = parseMdxBody(content, lineOffset);
   } catch (error) {
     issue(`MDX parse error at ${error.line ?? '?'}:${error.column ?? '?'}: ${error.reason ?? error.message}`);
     return;

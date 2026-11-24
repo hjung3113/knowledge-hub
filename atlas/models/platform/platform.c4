@@ -1,0 +1,669 @@
+specification {
+  element system
+  element container
+  element component
+  element store { style { shape storage } }
+  element object { style { shape storage } }
+  element external
+}
+
+model {
+  platform = system 'Analytics Platform' {
+    metadata {
+      catalogId 'platform'
+      evidenceStatus 'verified'
+    }
+    link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-web/src/menus.ts#L135-L147
+    platform_web = container 'platform-web' {
+      metadata {
+        catalogId 'platform_web'
+        evidenceStatus 'verified'
+      }
+      link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-web/src/menus.ts#L135-L147
+      finding = component 'Finding' {
+        metadata {
+          catalogId 'finding'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/platform/findings/src/index.ts#L24-L41
+        finding_screen_route = component '/flow/findings' {
+          metadata {
+            catalogId 'finding_screen_route'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/platform/findings/src/index.ts#L24-L41
+        }
+        feature_findings = component 'FeatureFindings' {
+          metadata {
+            catalogId 'feature_findings'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/platform/findings/src/pages/FeatureFindings.tsx#L11-L20
+        }
+        findings_screen = component 'FindingsScreen' {
+          metadata {
+            catalogId 'findings_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L211-L232
+        }
+        use_findings_pages = component 'useFindingsPages' {
+          metadata {
+            catalogId 'use_findings_pages'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/hooks/useFindingsList.ts#L68-L82
+        }
+        list_shell = component 'ListShell' {
+          metadata {
+            catalogId 'list_shell'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L353-L365
+        }
+        finding_drawer = component 'FindingDetailDrawer' {
+          metadata {
+            catalogId 'finding_drawer'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/platform/findings/src/pages/FindingDrawer.tsx#L8-L13
+        }
+        feature_detail_drawer = component 'FeatureDetailDrawer' {
+          metadata {
+            catalogId 'feature_detail_drawer'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx#L1-L20
+        }
+        detail_drawer = component 'DetailDrawer' {
+          metadata {
+            catalogId 'detail_drawer'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx#L1-L20
+        }
+        finding_detail_parts = component 'useFindingDetailParts' {
+          metadata {
+            catalogId 'finding_detail_parts'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L92-L101
+        }
+        use_finding_detail = component 'useFindingDetail' {
+          metadata {
+            catalogId 'use_finding_detail'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts#L8-L20
+        }
+        full_finding_detail = component 'FullFindingDetail' {
+          metadata {
+            catalogId 'full_finding_detail'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx#L55-L81
+        }
+        detail_controller = component 'useFindingDetailController' {
+          metadata {
+            catalogId 'detail_controller'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts#L137-L153
+        }
+        status_mutation = component 'useFindingStatusMutation' {
+          metadata {
+            catalogId 'status_mutation'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts#L23-L31
+        }
+        owner_field = component 'FindingOwnerField' {
+          metadata {
+            catalogId 'owner_field'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx#L81-L91
+        }
+      }
+    }
+    platform_api = container 'platform-api' {
+      metadata {
+        catalogId 'platform_api'
+        evidenceStatus 'verified'
+      }
+      link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/server.ts#L747-L765
+      list_operation = component 'GET /findings' {
+        metadata {
+          catalogId 'list_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L88-L129
+      }
+      list_handler = component 'GET /findings handler' {
+        metadata {
+          catalogId 'list_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L88-L129
+      }
+      detail_operation = component 'GET /findings/:id' {
+        metadata {
+          catalogId 'detail_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L131-L155
+      }
+      detail_handler = component 'GET /findings/:id handler' {
+        metadata {
+          catalogId 'detail_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L131-L155
+      }
+      patch_operation = component 'PATCH /findings/:id' {
+        metadata {
+          catalogId 'patch_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L229-L265
+      }
+      patch_handler = component 'PATCH /findings/:id handler' {
+        metadata {
+          catalogId 'patch_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L229-L265
+      }
+      finding_service = component 'createFindingsService' {
+        metadata {
+          catalogId 'finding_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/service.ts#L20-L37
+      }
+      list_findings = component 'listFindings' {
+        metadata {
+          catalogId 'list_findings'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L100-L126
+      }
+      get_finding = component 'getFinding' {
+        metadata {
+          catalogId 'get_finding'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L65-L81
+      }
+      patch_finding = component 'patchFinding' {
+        metadata {
+          catalogId 'patch_finding'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L168-L190
+      }
+      list_findings_by_workspace = component 'listFindingsByWorkspace' {
+        metadata {
+          catalogId 'list_findings_by_workspace'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L158-L186
+      }
+      count_list_rows = component 'countListRows' {
+        metadata {
+          catalogId 'count_list_rows'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L158-L186
+      }
+      execution_predicate = component 'findingExecutionPredicate' {
+        metadata {
+          catalogId 'execution_predicate'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/recovery-read.ts#L11-L13
+      }
+      find_by_id = component 'findFindingById' {
+        metadata {
+          catalogId 'find_by_id'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82
+      }
+      find_source_link = component 'findCreatedFindingSourceLink' {
+        metadata {
+          catalogId 'find_source_link'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L207-L231
+      }
+      lock_finding = component 'lockFindingById' {
+        metadata {
+          catalogId 'lock_finding'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L123-L139
+      }
+      update_status = component 'updateFindingStatus' {
+        metadata {
+          catalogId 'update_status'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L194-L245
+      }
+      insert_comment = component 'insertFindingComment' {
+        metadata {
+          catalogId 'insert_comment'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L194-L245
+      }
+      validate_owner = component 'validateOwner' {
+        metadata {
+          catalogId 'validate_owner'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L214-L232
+      }
+      find_owner_team = component 'findResponsibilityTeam' {
+        metadata {
+          catalogId 'find_owner_team'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/responsibility-read-projections.ts#L6-L13
+      }
+      lock_owner_actor = component 'lockWorkspaceActor' {
+        metadata {
+          catalogId 'lock_owner_actor'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/auth/actor-lookup.ts#L64-L82
+      }
+      update_owner = component 'updateFindingOwner' {
+        metadata {
+          catalogId 'update_owner'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L364-L381
+      }
+      lock_recovery = component 'lockRecoveryCommand' {
+        metadata {
+          catalogId 'lock_recovery'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/recovery-command-lock.ts#L4-L9
+      }
+      idempotency = component 'runIdempotent' {
+        metadata {
+          catalogId 'idempotency'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L144-L175
+      }
+      audit = component 'auditService.record' {
+        metadata {
+          catalogId 'audit'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/audit/audit-service.ts#L43-L61
+      }
+      owner_recovery = component 'RecoveryRecorder' {
+        metadata {
+          catalogId 'owner_recovery'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/recorder.ts#L52-L68
+      }
+      outcome_recovery = component 'OutcomeRecoveryRecorder' {
+        metadata {
+          catalogId 'outcome_recovery'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/surveys/recovery-presentation.ts#L36-L105
+      }
+      finding_auth = component 'Finding authorization' {
+        metadata {
+          catalogId 'finding_auth'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/authorization.ts#L18-L98
+      }
+      list_system_candidates = component 'listPrimaryManagedSystemIds' {
+        metadata {
+          catalogId 'list_system_candidates'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L188-L198
+      }
+      permission_check = component 'CheckService.checkCapability' {
+        metadata {
+          catalogId 'permission_check'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/permissions/check-service.ts#L171-L194
+      }
+      highlight_query = component 'listEvidenceHighlightsByFinding' {
+        metadata {
+          catalogId 'highlight_query'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L346-L370
+      }
+      dynamic_sql = component '런타임 SQL 조합 (미추적)' {
+        metadata {
+          catalogId 'dynamic_sql'
+          evidenceStatus 'unknown'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L123-L156
+      }
+    }
+    postgresql = store 'PostgreSQL' {
+      metadata {
+        catalogId 'postgresql'
+        evidenceStatus 'verified'
+      }
+      link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/client.ts#L51-L70
+      findings = object 'finding.findings' {
+        metadata {
+          catalogId 'findings'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L15-L92
+      }
+      finding_comments = object 'finding.finding_comments' {
+        metadata {
+          catalogId 'finding_comments'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L94-L132
+      }
+      evidence_highlights = object 'finding.evidence_highlights' {
+        metadata {
+          catalogId 'evidence_highlights'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L134-L184
+      }
+      audit_log = object 'core.audit_log' {
+        metadata {
+          catalogId 'audit_log'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L249-L255
+      }
+      idempotency_keys = object 'core.idempotency_keys' {
+        metadata {
+          catalogId 'idempotency_keys'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L591-L602
+      }
+      entity_links_app = object 'core.entity_links_app' {
+        metadata {
+          catalogId 'entity_links_app'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0064_canonical_read_boundary.sql#L20-L35
+      }
+      workspaces = object 'core.workspaces' {
+        metadata {
+          catalogId 'workspaces'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L50-L55
+      }
+      actors = object 'core.actors' {
+        metadata {
+          catalogId 'actors'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L97-L105
+      }
+      teams = object 'core.teams' {
+        metadata {
+          catalogId 'teams'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L373-L381
+      }
+      managed_systems = object 'core.managed_systems' {
+        metadata {
+          catalogId 'managed_systems'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L401-L412
+      }
+      analytics_areas = object 'core.analytics_areas' {
+        metadata {
+          catalogId 'analytics_areas'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L459-L469
+      }
+      entity_links = object 'core.entity_links' {
+        metadata {
+          catalogId 'entity_links'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L493-L505
+      }
+      milestones = object 'task.milestones' {
+        metadata {
+          catalogId 'milestones'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L19-L26
+      }
+      excerpt_approvals = object 'survey.survey_response_excerpt_approvals' {
+        metadata {
+          catalogId 'excerpt_approvals'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L195-L203
+      }
+      recovery_identities = object 'dashboard.recovery_identities' {
+        metadata {
+          catalogId 'recovery_identities'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L17-L22
+      }
+      recovery_history = object 'dashboard.recovery_history' {
+        metadata {
+          catalogId 'recovery_history'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L47-L53
+      }
+      outcome_identities = object 'survey.outcome_recovery_identities' {
+        metadata {
+          catalogId 'outcome_identities'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey-recovery.ts#L17-L24
+      }
+      outcome_history = object 'survey.outcome_recovery_history' {
+        metadata {
+          catalogId 'outcome_history'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey-recovery.ts#L54-L60
+      }
+      permission_grants = object 'permission.permission_grants' {
+        metadata {
+          catalogId 'permission_grants'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/permission.ts#L60-L72
+      }
+      permission_denies = object 'permission.permission_denies' {
+        metadata {
+          catalogId 'permission_denies'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/permission.ts#L111-L125
+      }
+    }
+    storybook = external 'Storybook' {
+      metadata {
+        catalogId 'storybook'
+        evidenceStatus 'verified'
+      }
+      link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/.github/workflows/pages.yml#L42-L53
+    }
+  }
+  analytics = external '사내 분석 서버 (미추적)' {
+    metadata {
+      catalogId 'analytics'
+      evidenceStatus 'unknown'
+    }
+    link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md#L6-L9
+  }
+
+  platform.platform_web -> platform.platform_api '호출'
+  platform.platform_api -> platform.postgresql '의존'
+  platform.platform_web.finding.finding_screen_route -> platform.platform_web.finding.feature_findings '렌더링'
+  platform.platform_web.finding.feature_findings -> platform.platform_web.finding.findings_screen '렌더링'
+  platform.platform_web.finding.feature_findings -> platform.platform_web.finding.finding_drawer '렌더링'
+  platform.platform_web.finding.findings_screen -> platform.platform_web.finding.list_shell '렌더링'
+  platform.platform_web.finding.findings_screen -> platform.platform_web.finding.use_findings_pages '호출'
+  platform.platform_web.finding.finding_drawer -> platform.platform_web.finding.finding_detail_parts '호출'
+  platform.platform_web.finding.finding_drawer -> platform.platform_web.finding.feature_detail_drawer '렌더링'
+  platform.platform_web.finding.feature_detail_drawer -> platform.platform_web.finding.detail_drawer '렌더링'
+  platform.platform_web.finding.finding_detail_parts -> platform.platform_web.finding.use_finding_detail '호출'
+  platform.platform_web.finding.finding_detail_parts -> platform.platform_web.finding.full_finding_detail '렌더링'
+  platform.platform_web.finding.full_finding_detail -> platform.platform_web.finding.detail_controller '호출'
+  platform.platform_web.finding.full_finding_detail -> platform.platform_web.finding.owner_field '렌더링'
+  platform.platform_web.finding.detail_controller -> platform.platform_web.finding.status_mutation '호출'
+  platform.platform_web.finding.use_findings_pages -> platform.platform_api.list_operation '호출'
+  platform.platform_api.list_handler -> platform.platform_api.list_operation '구현'
+  platform.platform_api.list_handler -> platform.platform_api.list_findings '호출'
+  platform.platform_web.finding.use_finding_detail -> platform.platform_api.detail_operation '호출'
+  platform.platform_api.detail_handler -> platform.platform_api.detail_operation '구현'
+  platform.platform_api.detail_handler -> platform.platform_api.get_finding '호출'
+  platform.platform_web.finding.status_mutation -> platform.platform_api.patch_operation '호출'
+  platform.platform_api.patch_handler -> platform.platform_api.patch_operation '구현'
+  platform.platform_api.patch_handler -> platform.platform_api.patch_finding '호출'
+  platform.platform_web.finding.owner_field -> platform.platform_api.patch_operation '호출'
+  platform.platform_api.list_findings -> platform.platform_api.list_findings_by_workspace '호출'
+  platform.platform_api.list_findings -> platform.platform_api.count_list_rows '호출'
+  platform.platform_api.list_findings -> platform.platform_api.finding_auth '호출'
+  platform.platform_api.finding_auth -> platform.platform_api.list_system_candidates '호출'
+  platform.platform_api.finding_auth -> platform.platform_api.permission_check '호출'
+  platform.platform_api.get_finding -> platform.platform_api.find_by_id '호출'
+  platform.platform_api.get_finding -> platform.platform_api.finding_auth '호출'
+  platform.platform_api.get_finding -> platform.platform_api.find_source_link '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.lock_recovery '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.idempotency '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.lock_finding '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.find_by_id '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.finding_auth '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.owner_recovery '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.outcome_recovery '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.validate_owner '호출'
+  platform.platform_api.validate_owner -> platform.platform_api.find_owner_team '호출'
+  platform.platform_api.validate_owner -> platform.platform_api.lock_owner_actor '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.update_owner '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.find_source_link '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.update_status '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.insert_comment '호출'
+  platform.platform_api.patch_finding -> platform.platform_api.audit '호출'
+  platform.platform_api.list_findings_by_workspace -> platform.postgresql.findings '읽기'
+  platform.platform_api.list_findings_by_workspace -> platform.platform_api.execution_predicate '의존'
+  platform.platform_api.list_findings_by_workspace -> platform.platform_api.dynamic_sql '실행 SQL 미추적'
+  platform.platform_api.count_list_rows -> platform.postgresql.findings '읽기'
+  platform.platform_api.count_list_rows -> platform.platform_api.execution_predicate '의존'
+  platform.platform_api.count_list_rows -> platform.platform_api.dynamic_sql '실행 SQL 미추적'
+  platform.platform_api.execution_predicate -> platform.postgresql.entity_links_app '읽기'
+  platform.platform_api.list_system_candidates -> platform.postgresql.findings '읽기'
+  platform.platform_api.permission_check -> platform.postgresql.permission_grants '읽기'
+  platform.platform_api.permission_check -> platform.postgresql.permission_denies '읽기'
+  platform.platform_api.find_by_id -> platform.postgresql.findings '읽기'
+  platform.platform_api.find_source_link -> platform.postgresql.entity_links_app '읽기'
+  platform.platform_api.lock_finding -> platform.postgresql.findings '읽기'
+  platform.platform_api.update_status -> platform.postgresql.findings '쓰기'
+  platform.platform_api.insert_comment -> platform.postgresql.finding_comments '쓰기'
+  platform.platform_api.update_owner -> platform.postgresql.findings '쓰기'
+  platform.platform_api.find_owner_team -> platform.postgresql.teams '읽기'
+  platform.platform_api.lock_owner_actor -> platform.postgresql.actors '읽기'
+  platform.platform_api.audit -> platform.postgresql.audit_log '쓰기'
+  platform.platform_api.idempotency -> platform.postgresql.idempotency_keys '읽기'
+  platform.platform_api.idempotency -> platform.postgresql.idempotency_keys '쓰기'
+  platform.platform_api.owner_recovery -> platform.postgresql.recovery_identities '읽기'
+  platform.platform_api.owner_recovery -> platform.postgresql.recovery_identities '쓰기'
+  platform.platform_api.owner_recovery -> platform.postgresql.recovery_history '쓰기'
+  platform.platform_api.outcome_recovery -> platform.postgresql.outcome_identities '읽기'
+  platform.platform_api.outcome_recovery -> platform.postgresql.outcome_identities '쓰기'
+  platform.platform_api.outcome_recovery -> platform.postgresql.outcome_history '쓰기'
+  platform.platform_api.highlight_query -> platform.postgresql.evidence_highlights '읽기'
+  platform.postgresql.entity_links_app -> platform.postgresql.entity_links '읽기'
+}
+
+views {
+  view platform_context {
+    title '시스템 컨텍스트'
+    include platform
+    include analytics
+  }
+  view platform_containers {
+    title '컨테이너'
+    include platform.platform_web
+    include platform.platform_api
+    include platform.postgresql
+    include platform.storybook
+    include analytics
+  }
+  view finding_components {
+    title 'Finding 컴포넌트'
+    include platform.platform_web.finding.finding_screen_route
+    include platform.platform_web.finding.feature_findings
+    include platform.platform_web.finding.findings_screen
+    include platform.platform_web.finding.use_findings_pages
+    include platform.platform_web.finding.finding_drawer
+    include platform.platform_web.finding.finding_detail_parts
+    include platform.platform_web.finding.use_finding_detail
+    include platform.platform_web.finding.full_finding_detail
+    include platform.platform_web.finding.detail_controller
+    include platform.platform_web.finding.status_mutation
+    include platform.platform_web.finding.owner_field
+    include platform.platform_api.list_operation
+    include platform.platform_api.detail_operation
+    include platform.platform_api.patch_operation
+    include platform.platform_api.list_handler
+    include platform.platform_api.detail_handler
+    include platform.platform_api.patch_handler
+    include platform.platform_api.list_findings
+    include platform.platform_api.get_finding
+    include platform.platform_api.patch_finding
+    include platform.platform_api.list_findings_by_workspace
+    include platform.platform_api.count_list_rows
+    include platform.platform_api.find_by_id
+    include platform.platform_api.find_source_link
+    include platform.platform_api.lock_finding
+    include platform.platform_api.update_status
+    include platform.platform_api.insert_comment
+    include platform.platform_api.update_owner
+    include platform.platform_api.finding_auth
+    include platform.platform_api.list_system_candidates
+    include platform.platform_api.permission_check
+    include platform.postgresql.permission_grants
+    include platform.postgresql.permission_denies
+    include platform.platform_api.lock_recovery
+    include platform.platform_api.validate_owner
+    include platform.platform_api.find_owner_team
+    include platform.platform_api.lock_owner_actor
+    include platform.postgresql.teams
+    include platform.postgresql.actors
+    include platform.platform_api.idempotency
+    include platform.platform_api.audit
+    include platform.platform_api.dynamic_sql
+    include platform.platform_api.execution_predicate
+    include platform.postgresql.findings
+    include platform.postgresql.finding_comments
+    include platform.postgresql.entity_links_app
+    include platform.postgresql.idempotency_keys
+    include platform.postgresql.audit_log
+    include platform.platform_api.highlight_query
+    include platform.postgresql.evidence_highlights
+  }
+}

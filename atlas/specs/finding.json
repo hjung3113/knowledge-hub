@@ -1,0 +1,858 @@
+{
+  "bundle_id": "finding-p1",
+  "target_doc_id": "features/finding",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "locators": [
+    {
+      "ref": "web-route",
+      "kind": "git",
+      "path": "platform/findings/src/index.ts",
+      "start_line": 24,
+      "end_line": 41
+    },
+    {
+      "ref": "web-page",
+      "kind": "git",
+      "path": "platform/findings/src/pages/FeatureFindings.tsx",
+      "start_line": 11,
+      "end_line": 20
+    },
+    {
+      "ref": "web-screen",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
+      "start_line": 211,
+      "end_line": 232
+    },
+    {
+      "ref": "web-list",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/hooks/useFindingsList.ts",
+      "start_line": 68,
+      "end_line": 82
+    },
+    {
+      "ref": "web-detail",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts",
+      "start_line": 8,
+      "end_line": 20
+    },
+    {
+      "ref": "web-status",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts",
+      "start_line": 23,
+      "end_line": 31
+    },
+    {
+      "ref": "list-handler",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 88,
+      "end_line": 129
+    },
+    {
+      "ref": "patch-transaction",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 168,
+      "end_line": 190
+    },
+    {
+      "ref": "list-repo",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo-read.ts",
+      "start_line": 158,
+      "end_line": 186
+    },
+    {
+      "ref": "status-repo",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo.ts",
+      "start_line": 194,
+      "end_line": 245
+    },
+    {
+      "ref": "findings-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/finding.ts",
+      "start_line": 15,
+      "end_line": 92
+    },
+    {
+      "ref": "links-view",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0064_canonical_read_boundary.sql",
+      "start_line": 20,
+      "end_line": 35
+    },
+    {
+      "ref": "rail-test",
+      "kind": "git",
+      "path": "apps/platform-e2e/tests/features-findings.spec.ts",
+      "start_line": 1,
+      "end_line": 25
+    },
+    {
+      "ref": "bridge-drawer",
+      "kind": "git",
+      "path": "packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx",
+      "start_line": 1,
+      "end_line": 20
+    },
+    {
+      "ref": "list-story-code",
+      "kind": "git",
+      "path": "tooling/storybook/src/shell/Shells.stories.tsx",
+      "start_line": 17,
+      "end_line": 41
+    },
+    {
+      "ref": "detail-handler",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 131,
+      "end_line": 155
+    },
+    {
+      "ref": "patch-handler",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 229,
+      "end_line": 265
+    },
+    {
+      "ref": "source-repo",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo-read.ts",
+      "start_line": 207,
+      "end_line": 231
+    },
+    {
+      "ref": "comments-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/finding.ts",
+      "start_line": 94,
+      "end_line": 132
+    },
+    {
+      "ref": "highlights-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/finding.ts",
+      "start_line": 134,
+      "end_line": 184
+    },
+    {
+      "ref": "analytics-adr",
+      "kind": "git",
+      "path": "docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md",
+      "start_line": 6,
+      "end_line": 9
+    },
+    {
+      "ref": "web-controller",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts",
+      "start_line": 137,
+      "end_line": 153
+    },
+    {
+      "ref": "web-owner",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx",
+      "start_line": 81,
+      "end_line": 91
+    },
+    {
+      "ref": "list-service",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 127,
+      "end_line": 165
+    },
+    {
+      "ref": "detail-service",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 65,
+      "end_line": 81
+    },
+    {
+      "ref": "detail-repo",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo-read.ts",
+      "start_line": 66,
+      "end_line": 82
+    },
+    {
+      "ref": "patch-auth",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 199,
+      "end_line": 212
+    },
+    {
+      "ref": "owner-service",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 233,
+      "end_line": 256
+    },
+    {
+      "ref": "patch-owner-return",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 257,
+      "end_line": 272
+    },
+    {
+      "ref": "status-service",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 300,
+      "end_line": 329
+    },
+    {
+      "ref": "status-audit",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 331,
+      "end_line": 347
+    },
+    {
+      "ref": "lock-row",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo.ts",
+      "start_line": 123,
+      "end_line": 139
+    },
+    {
+      "ref": "owner-repo",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo.ts",
+      "start_line": 364,
+      "end_line": 381
+    },
+    {
+      "ref": "api-contract",
+      "kind": "git",
+      "path": "docs/architecture/platform-api/api/findings.md",
+      "start_line": 8,
+      "end_line": 20
+    },
+    {
+      "ref": "web-drawer",
+      "kind": "git",
+      "path": "platform/findings/src/pages/FindingDrawer.tsx",
+      "start_line": 8,
+      "end_line": 13
+    },
+    {
+      "ref": "web-parts-query",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
+      "start_line": 92,
+      "end_line": 101
+    },
+    {
+      "ref": "web-parts-render",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
+      "start_line": 151,
+      "end_line": 164
+    },
+    {
+      "ref": "same-status",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 287,
+      "end_line": 298
+    },
+    {
+      "ref": "status-contract",
+      "kind": "git",
+      "path": "docs/architecture/platform-api/api/findings.md",
+      "start_line": 40,
+      "end_line": 44
+    },
+    {
+      "ref": "audit-insert",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+      "start_line": 43,
+      "end_line": 61
+    },
+    {
+      "ref": "audit-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 249,
+      "end_line": 255
+    },
+    {
+      "ref": "cache-insert",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts",
+      "start_line": 128,
+      "end_line": 141
+    },
+    {
+      "ref": "cache-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 591,
+      "end_line": 602
+    },
+    {
+      "ref": "web-owner-field",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx",
+      "start_line": 150,
+      "end_line": 170
+    },
+    {
+      "ref": "web-full-detail",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx",
+      "start_line": 55,
+      "end_line": 81
+    },
+    {
+      "ref": "cache-run",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts",
+      "start_line": 144,
+      "end_line": 175
+    },
+    {
+      "ref": "web-register",
+      "kind": "git",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 135,
+      "end_line": 147
+    },
+    {
+      "ref": "web-list-shell",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
+      "start_line": 353,
+      "end_line": 365
+    },
+    {
+      "ref": "web-evidence-links",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/hooks/useFindingEvidenceVocs.ts",
+      "start_line": 73,
+      "end_line": 108
+    },
+    {
+      "ref": "api-register",
+      "kind": "git",
+      "path": "apps/platform-api/src/server.ts",
+      "start_line": 747,
+      "end_line": 765
+    },
+    {
+      "ref": "api-compose",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/service.ts",
+      "start_line": 20,
+      "end_line": 37
+    },
+    {
+      "ref": "postgres-client",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/client.ts",
+      "start_line": 51,
+      "end_line": 70
+    },
+    {
+      "ref": "storybook-build",
+      "kind": "git",
+      "path": ".github/workflows/pages.yml",
+      "start_line": 42,
+      "end_line": 53
+    },
+    {
+      "ref": "storybook-deploy",
+      "kind": "git",
+      "path": ".github/workflows/pages.yml",
+      "start_line": 102,
+      "end_line": 119
+    },
+    {
+      "ref": "list-auth",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 100,
+      "end_line": 126
+    },
+    {
+      "ref": "auth-boundary",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/authorization.ts",
+      "start_line": 18,
+      "end_line": 98
+    },
+    {
+      "ref": "list-scope",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/list-scope.ts",
+      "start_line": 13,
+      "end_line": 35
+    },
+    {
+      "ref": "list-system-candidates",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo-read.ts",
+      "start_line": 188,
+      "end_line": 198
+    },
+    {
+      "ref": "finding-capabilities",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/service-shared.ts",
+      "start_line": 59,
+      "end_line": 91
+    },
+    {
+      "ref": "permission-decision",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 171,
+      "end_line": 194
+    },
+    {
+      "ref": "permission-loader",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 330,
+      "end_line": 363
+    },
+    {
+      "ref": "list-predicates",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo-read.ts",
+      "start_line": 123,
+      "end_line": 156
+    },
+    {
+      "ref": "list-recovery-predicate",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/recovery-read.ts",
+      "start_line": 11,
+      "end_line": 13
+    },
+    {
+      "ref": "execution-predicate",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/execution-predicate.ts",
+      "start_line": 3,
+      "end_line": 11
+    },
+    {
+      "ref": "status-check",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 274,
+      "end_line": 313
+    },
+    {
+      "ref": "patch-finish",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 349,
+      "end_line": 373
+    },
+    {
+      "ref": "before-replay",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 361,
+      "end_line": 369
+    },
+    {
+      "ref": "http-error-status",
+      "kind": "git",
+      "path": "apps/platform-api/src/lib/errors.ts",
+      "start_line": 10,
+      "end_line": 15
+    },
+    {
+      "ref": "owner-validate-call",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 214,
+      "end_line": 232
+    },
+    {
+      "ref": "owner-validate",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/responsibility.ts",
+      "start_line": 19,
+      "end_line": 52
+    },
+    {
+      "ref": "owner-actor",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/auth/actor-lookup.ts",
+      "start_line": 64,
+      "end_line": 82
+    },
+    {
+      "ref": "owner-team",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/core/responsibility-read-projections.ts",
+      "start_line": 6,
+      "end_line": 13
+    },
+    {
+      "ref": "lock-recovery",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/recovery-command-lock.ts",
+      "start_line": 4,
+      "end_line": 9
+    },
+    {
+      "ref": "cache-lookup",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts",
+      "start_line": 87,
+      "end_line": 107
+    },
+    {
+      "ref": "recovery-capture",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/dashboard/recorder.ts",
+      "start_line": 52,
+      "end_line": 68
+    },
+    {
+      "ref": "recovery-finish",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/dashboard/recorder.ts",
+      "start_line": 69,
+      "end_line": 129
+    },
+    {
+      "ref": "survey-recovery",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/surveys/recovery-presentation.ts",
+      "start_line": 36,
+      "end_line": 105
+    },
+    {
+      "ref": "highlight-handler",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 346,
+      "end_line": 370
+    },
+    {
+      "ref": "highlight-service",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/evidence.ts",
+      "start_line": 331,
+      "end_line": 350
+    },
+    {
+      "ref": "highlight-repo",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo.ts",
+      "start_line": 301,
+      "end_line": 316
+    },
+    {
+      "ref": "web-test",
+      "kind": "git",
+      "path": "platform/findings/src/pages/FeatureFindings.test.tsx",
+      "start_line": 127,
+      "end_line": 151
+    },
+    {
+      "ref": "read-test",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts",
+      "start_line": 449,
+      "end_line": 513
+    },
+    {
+      "ref": "replay-test",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts",
+      "start_line": 428,
+      "end_line": 447
+    },
+    {
+      "ref": "owner-test",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/__tests__/create-finding.integration.test.ts",
+      "start_line": 452,
+      "end_line": 494
+    },
+    {
+      "ref": "status-test",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/__tests__/progress-comments.integration.test.ts",
+      "start_line": 383,
+      "end_line": 431
+    },
+    {
+      "ref": "link-adr",
+      "kind": "git",
+      "path": "docs/adr/history/feedbackops/0024-finding-as-entity-link-target-and-provider-registry.md",
+      "start_line": 23,
+      "end_line": 30
+    },
+    {
+      "ref": "comments-adr",
+      "kind": "git",
+      "path": "docs/adr/history/feedbackops/0049-finding-task-progress-notes.md",
+      "start_line": 27,
+      "end_line": 54
+    },
+    {
+      "ref": "list-story",
+      "kind": "storybook",
+      "story_id": "셸·패널-셸--list"
+    },
+    {
+      "ref": "list-route",
+      "kind": "route",
+      "method": "GET",
+      "path": "/findings"
+    },
+    {
+      "ref": "detail-route",
+      "kind": "route",
+      "method": "GET",
+      "path": "/findings/:id"
+    },
+    {
+      "ref": "patch-route",
+      "kind": "route",
+      "method": "PATCH",
+      "path": "/findings/:id"
+    },
+    {
+      "ref": "entity-links-app-view",
+      "kind": "db_view",
+      "schema": "core",
+      "view": "entity_links_app"
+    },
+    {
+      "ref": "workspaces-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 50,
+      "end_line": 55
+    },
+    {
+      "ref": "actors-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 97,
+      "end_line": 105
+    },
+    {
+      "ref": "teams-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 373,
+      "end_line": 381
+    },
+    {
+      "ref": "managed-systems-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 401,
+      "end_line": 412
+    },
+    {
+      "ref": "analytics-areas-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 459,
+      "end_line": 469
+    },
+    {
+      "ref": "entity-links-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 493,
+      "end_line": 505
+    },
+    {
+      "ref": "milestones-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/task.ts",
+      "start_line": 19,
+      "end_line": 26
+    },
+    {
+      "ref": "excerpt-approvals-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 195,
+      "end_line": 203
+    },
+    {
+      "ref": "recovery-identities-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/dashboard.ts",
+      "start_line": 17,
+      "end_line": 22
+    },
+    {
+      "ref": "recovery-history-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/dashboard.ts",
+      "start_line": 47,
+      "end_line": 53
+    },
+    {
+      "ref": "outcome-identities-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
+      "start_line": 17,
+      "end_line": 24
+    },
+    {
+      "ref": "outcome-history-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
+      "start_line": 54,
+      "end_line": 60
+    },
+    {
+      "ref": "permission-grants-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 60,
+      "end_line": 72
+    },
+    {
+      "ref": "permission-denies-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 111,
+      "end_line": 125
+    },
+    {
+      "ref": "findings-table",
+      "kind": "db_table",
+      "schema": "finding",
+      "table": "findings"
+    },
+    {
+      "ref": "finding-comments-table",
+      "kind": "db_table",
+      "schema": "finding",
+      "table": "finding_comments"
+    },
+    {
+      "ref": "evidence-highlights-table",
+      "kind": "db_table",
+      "schema": "finding",
+      "table": "evidence_highlights"
+    },
+    {
+      "ref": "audit-log-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "audit_log"
+    },
+    {
+      "ref": "idempotency-keys-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "idempotency_keys"
+    },
+    {
+      "ref": "workspaces-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "workspaces"
+    },
+    {
+      "ref": "actors-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "actors"
+    },
+    {
+      "ref": "teams-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "teams"
+    },
+    {
+      "ref": "managed-systems-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "managed_systems"
+    },
+    {
+      "ref": "analytics-areas-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "analytics_areas"
+    },
+    {
+      "ref": "entity-links-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "entity_links"
+    },
+    {
+      "ref": "milestones-table",
+      "kind": "db_table",
+      "schema": "task",
+      "table": "milestones"
+    },
+    {
+      "ref": "excerpt-approvals-table",
+      "kind": "db_table",
+      "schema": "survey",
+      "table": "survey_response_excerpt_approvals"
+    },
+    {
+      "ref": "recovery-identities-table",
+      "kind": "db_table",
+      "schema": "dashboard",
+      "table": "recovery_identities"
+    },
+    {
+      "ref": "recovery-history-table",
+      "kind": "db_table",
+      "schema": "dashboard",
+      "table": "recovery_history"
+    },
+    {
+      "ref": "outcome-identities-table",
+      "kind": "db_table",
+      "schema": "survey",
+      "table": "outcome_recovery_identities"
+    },
+    {
+      "ref": "outcome-history-table",
+      "kind": "db_table",
+      "schema": "survey",
+      "table": "outcome_recovery_history"
+    },
+    {
+      "ref": "permission-grants-table",
+      "kind": "db_table",
+      "schema": "permission",
+      "table": "permission_grants"
+    },
+    {
+      "ref": "permission-denies-table",
+      "kind": "db_table",
+      "schema": "permission",
+      "table": "permission_denies"
+    }
+  ]
+}
