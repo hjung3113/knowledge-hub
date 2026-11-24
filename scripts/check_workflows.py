@@ -7,6 +7,7 @@ import json
 import math
 import re
 import sys
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -98,18 +99,12 @@ GITHUB_OWNED_OWNERS = frozenset({"actions", "github"})
 SHA40_RE = re.compile(r"^[0-9a-fA-F]{40}$")
 VERSION_TAG_RE = re.compile(r"^v[0-9]+(?:\.[0-9]+)*(?:-[0-9A-Za-z.-]+)?$")
 
-SECRET_DOT_RE = re.compile(r"(?<![A-Za-z0-9_./-])secrets\.([A-Za-z_][A-Za-z0-9_]*)")
-SECRET_BRACKET_RE = re.compile(r"\bsecrets\[['\"]([A-Za-z_][A-Za-z0-9_]*)['\"]\]")
-
-EXPR_BLOCK_RE = re.compile(r"\$\{\{(.*?)\}\}", re.DOTALL)
-UNTRUSTED_EXPR_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("github.event.*", re.compile(r"\bgithub\.event(?:\.[A-Za-z0-9_]+|\[)")),
-    ("inputs.*", re.compile(r"\binputs(?:\.[A-Za-z0-9_-]+|\[)")),
-    ("github.head_ref", re.compile(r"\bgithub\.head_ref\b")),
-    ("github.ref_name", re.compile(r"\bgithub\.ref_name\b")),
-    ("steps.*.outputs.*", re.compile(r"\bsteps\.[A-Za-z0-9_-]+\.outputs(?:\.[A-Za-z0-9_-]+|\[)")),
-    ("needs.*.outputs.*", re.compile(r"\bneeds\.[A-Za-z0-9_-]+\.outputs(?:\.[A-Za-z0-9_-]+|\[)")),
-)
+EXPR_STRING = r"(?>'(?:[^']|'')*'|" r'"(?:[^"]|"")*")'
+EXPR_NAME = r"[A-Za-z_][A-Za-z0-9_-]*"
+EXPR_NAME_RE = re.compile(EXPR_NAME)
+EXPR_BLOCK_RE = re.compile(rf"""\$\{{\{{((?:{EXPR_STRING}|(?!\}}\}})[^'"])*)\}}\}}""")
+EXPR_STRING_RE = re.compile(EXPR_STRING)
+EXPR_TOKEN_RE = re.compile(rf"{EXPR_STRING}|{EXPR_NAME}|[^\s]")
 
 THIS_REPO_EXPR_RE = re.compile(r"^\$\{\{\s*github\.repository\s*\}\}$")
 THIS_REPO_VAR_RE = re.compile(r"^(?:\$\{\{\s*github\.repository\s*\}\}|\$\{?GITHUB_REPOSITORY\}?)$")
@@ -326,18 +321,75 @@ def _iter_strings(value: Any):
             yield from _iter_strings(item)
 
 
-def _find_declared_secrets(obj: Any) -> set[str]:
+def _expression_paths(expression: str) -> Iterator[tuple[tuple[str, ...], bool]]:
+    """Yield normalized context paths and whether each path has an unresolved selector."""
+    tokens = EXPR_TOKEN_RE.findall(expression)
+    for index, root in enumerate(tokens):
+        if not EXPR_NAME_RE.fullmatch(root) or (index and tokens[index - 1] == "."):
+            continue
+        cursor = index + 1
+        if tokens[cursor:cursor + 1] == ["("]:
+            continue  # Function name. The arguments are still scanned for context references.
+
+        segments = [root.lower()]
+        unresolved = False
+        while cursor < len(tokens):
+            selector = tokens[cursor]
+            key = tokens[cursor + 1] if cursor + 1 < len(tokens) else ""
+            if selector == "." and EXPR_NAME_RE.fullmatch(key):
+                segments.append(key.lower())
+                cursor += 2
+            elif selector == "[" and EXPR_STRING_RE.fullmatch(key) and tokens[cursor + 2:cursor + 3] == ["]"]:
+                quote = key[0]
+                segments.append(key[1:-1].replace(quote * 2, quote).lower())
+                cursor += 3
+            else:
+                unresolved = selector == "[" or (selector == "." and key == "*")
+                break
+        yield tuple(segments), unresolved
+
+
+def _embedded_expression_paths(text: str) -> Iterator[tuple[tuple[str, ...], bool]]:
+    for block in EXPR_BLOCK_RE.finditer(text):
+        yield from _expression_paths(block.group(1))
+
+
+def _job_conditions(job: dict[Any, Any]) -> Iterator[Any]:
+    # GitHub also evaluates job and step conditions without expression delimiters.
+    yield job.get("if")
+    steps = job.get("steps")
+    if isinstance(steps, list):
+        for step in steps:
+            if isinstance(step, dict):
+                yield step.get("if")
+
+
+def _check_context_paths(
+    obj: dict[Any, Any], filename: str, target: str, violations: list[Violation], *, job_scope: bool = False,
+) -> tuple[set[str], bool]:
+    paths = {path for text in _iter_strings(obj) for path in _embedded_expression_paths(text)}
+    if job_scope:
+        for condition in _job_conditions(obj):
+            if isinstance(condition, str) and "${{" not in condition:
+                paths.update(_expression_paths(condition))
+
     declared: set[str] = set()
-    for text in _iter_strings(obj):
-        for match in SECRET_DOT_RE.finditer(text):
-            name = match.group(1)
-            if name.upper() != "GITHUB_TOKEN":
-                declared.add(name)
-        for match in SECRET_BRACKET_RE.finditer(text):
-            name = match.group(1)
-            if name.upper() != "GITHUB_TOKEN":
-                declared.add(name)
-    return declared
+    unresolved_secret = False
+    for path, unresolved in sorted(paths):
+        root = path[0]
+        if unresolved:
+            rule = "WF-SECRETS" if root == "secrets" else "WF-EXPR-PATH"
+            violations.append(Violation(
+                filename, target, rule,
+                f"cannot resolve selector in '{root}' context; use a property name or a quoted literal key",
+            ))
+            unresolved_secret |= root == "secrets"
+        elif path == ("secrets",):
+            violations.append(Violation(filename, target, "WF-SECRETS", "referencing the whole secrets context is forbidden"))
+            unresolved_secret = True
+        elif root == "secrets" and path[1] != "github_token":
+            declared.add(path[1].upper())
+    return declared, unresolved_secret
 
 
 def _is_continue_on_error_enabled(value: Any) -> bool:
@@ -515,20 +567,21 @@ def _check_uses_ref(ref: Any, filename: str, job_id: str, violations: list[Viola
 
 
 def _check_untrusted_run_exprs(run_text: str, filename: str, job_id: str, violations: list[Violation]) -> None:
-    reported: set[str] = set()
-    for block in EXPR_BLOCK_RE.finditer(run_text):
-        expr = block.group(1)
-        for label, pattern in UNTRUSTED_EXPR_PATTERNS:
-            if pattern.search(expr) and label not in reported:
-                reported.add(label)
-                violations.append(
-                    Violation(
-                        filename,
-                        job_id,
-                        "WF-EXPR-IN-RUN",
-                        f"untrusted expression '{label}' used directly in 'run'; pass it through 'env:'",
-                    )
-                )
+    labels: set[str] = set()
+    for path, unresolved in _embedded_expression_paths(run_text):
+        if unresolved:
+            continue  # The scope-wide path check already rejects this selector.
+        if path[0] == "github" and path[1:2] in (("event",), ("head_ref",), ("ref_name",)):
+            labels.add(".".join(path[:2]))
+        elif path[0] == "inputs":
+            labels.add("inputs")
+        elif path[0] in ("steps", "needs") and path[2:3] == ("outputs",):
+            labels.add(f"{path[0]}.*.outputs")
+    for label in sorted(labels):
+        violations.append(Violation(
+            filename, job_id, "WF-EXPR-IN-RUN",
+            f"untrusted expression '{label}' used directly in 'run'; pass it through 'env:'",
+        ))
 
 
 def check_workflow(
@@ -560,7 +613,7 @@ def check_workflow(
 
     # Workflow-level secret leaks (outside jobs, e.g. workflow env).
     non_job_section = {k: v for k, v in workflow.items() if k != "jobs"}
-    wf_declared_secrets = _find_declared_secrets(non_job_section)
+    wf_declared_secrets, _ = _check_context_paths(non_job_section, filename, "workflow", violations)
     if wf_declared_secrets:
         violations.append(
             Violation(
@@ -637,9 +690,9 @@ def check_workflow(
                 violations.append(
                     Violation(filename, job_id, "WF-SECRETS", "'secrets: inherit' is forbidden")
                 )
-        declared_secrets = _find_declared_secrets(job)
+        declared_secrets, unresolved_secret = _check_context_paths(job, filename, job_id, violations, job_scope=True)
         if job_policy is not None:
-            allowed_secrets = set(job_policy["secrets"])
+            allowed_secrets = {name.upper() for name in job_policy["secrets"]}
             disallowed = sorted(declared_secrets - allowed_secrets)
             if disallowed:
                 violations.append(
@@ -658,14 +711,18 @@ def check_workflow(
             else ([] if not job_write_all else ["write-all"])
         )
         has_write = bool(write_scopes)
-        has_secrets = bool(declared_secrets) or secrets_inherit
+        has_secrets = bool(declared_secrets) or secrets_inherit or unresolved_secret
         is_privileged = has_write or has_secrets
         if is_privileged:
             privileged_jobs.append(job_id)
 
         # Rule 4: no declared secret + any write permission
         if has_write and has_secrets:
-            secret_desc = sorted(declared_secrets) if declared_secrets else ["inherit"]
+            secret_desc = sorted(declared_secrets)
+            if secrets_inherit:
+                secret_desc.append("inherit")
+            if unresolved_secret:
+                secret_desc.append("unresolved secrets context")
             violations.append(
                 Violation(
                     filename,

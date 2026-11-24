@@ -21,7 +21,7 @@ against `.github/workflow-policy.json` in CI.
 | Job | Token permissions | Secrets | Reads the platform repo | Does |
 | --- | --- | --- | --- | --- |
 | `inspect` | `contents: read` | none | yes, as data | Resolves the merged SHA range, regenerates snapshots, runs impact analysis, exports source bundles |
-| `draft` | `contents: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Classification gate, budget check, provider calls, proposal and verdict validation |
+| `draft` | `contents: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Source allowlist and `public` classification gate, budget check, provider calls, proposal and verdict validation |
 | `publish` | `contents: write`, `pull-requests: write` | none | no | Re-validates the artifacts, renders MDX, updates the day's branch and docs PR |
 
 Rules that hold across the jobs:
@@ -91,9 +91,12 @@ public repository's secrets. C is the heaviest setup. **Pull meets D2, so no pla
 - Schedule ticks can be late or dropped. A dropped tick is recovered by the next one because the range always starts
   at the last verified revision. A day with no successful tick has no docs PR for that date; the next day's batch
   covers the whole range.
-- The workflow check is static. It reads the workflow files, not the scripts they call, so it cannot see a
-  repository script that fetches another repository or a secret built by string expression. Review of the sync
-  scripts covers that; the check keeps the declared privileges and the workflow text from drifting apart.
+- The workflow checker treats case-insensitive dot access and quoted bracket access as equivalent. It rejects
+  non-literal context indexes, wildcard filters and references to the whole `secrets` context. Direct `run:`
+  interpolation of GitHub event and branch inputs, workflow inputs, and step and job outputs is forbidden. Pass
+  those values through `env:` and read them as shell variables.
+- The workflow check is static and reads only the workflow files. Review the scripts they call for behavior such
+  as fetching another repository.
 - Unknown until measured: the Actions compute a daily run uses on a private repository, and how often ticks are
   delayed or dropped.
 
