@@ -2,14 +2,14 @@
 
 ## Purpose and sources of truth
 
-This is a multi-project documentation **publication repository**. The existing product repo owns code and Storybook; AFFiNE owns discussions/whiteboards; approved MDX here owns **published docs only**. Do not fork/reimplement Storybook or create a second UI library.
+The Knowledge Hub owns the Visual Developer Atlas (C4 models, trace catalog, flows and ERDs) and onboarding guidance. `hjung3113/analytics-platform` owns product code, Storybook and platform docs, including contracts, ADRs and guides. Publish or link these docs pinned by SHA. AFFiNE is an optional source of collaboration notes and whiteboards. Do not fork/reimplement Storybook or create a second UI library. [ADR-0003](docs/decisions/0003-visual-developer-atlas-scope.md)
 
 Read `README.md`, `docs/architecture.md`, `docs/contracts.md`, and `docs/roadmap.md` before changing the architecture.
 
 ## Work process
 
 1. Discover actual capabilities and versions before installing SDKs. No speculative component prop, route, source revision, API method, or Story ID.
-2. Create or update a source bundle with immutable locators (repo + SHA + file/line, Story ID + version, AFFiNE document locator).
+2. Create or update a source bundle with immutable locators (repo + SHA + file/line, Story ID + version, and an AFFiNE document locator when approved and relevant).
 3. Separate `verified`, `inferred`, `unknown` statements. Verifiable claims need real source references.
 4. Generate structured JSON satisfying `apps/agent/contracts/doc_proposal.schema.json`; render only allowlisted MDX components, **never arbitrary LLM-authored executable JSX**.
 5. Validate frontmatter, locators, internal links, schema, tests and Next.js build before proposing publication.
@@ -28,6 +28,7 @@ Read `README.md`, `docs/architecture.md`, `docs/contracts.md`, and `docs/roadmap
 
 ## Scope constraints
 
-MVP: Fumadocs docs shell + fixed document contract + offline validation → manually reviewed 5-component pilot.
-Not MVP: multi-tenant auth, autonomous Affine writes, RAG, vector DB, recurring sweeps, complex queue/worker infra, code edits in source repos.
+P0: Fumadocs scaffold, offline contracts and validation, diagram and static-export spike, and slice research. P1: one verified feature atlas, five verified Storybook components and a daily post-merge docs batch with a platform-side trigger.
+
+The daily batch and spare-credit job are planned and disabled in P0. The credit job follows the first verified doc-sync run. Not MVP: multi-tenant auth, autonomous AFFiNE writes, RAG, vector DB or complex queue/worker infrastructure. P0 makes no edits in source repos.
 

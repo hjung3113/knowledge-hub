@@ -3,7 +3,7 @@
 Status: Accepted for draft scaffold · Date: 2026-11-24
 
 ## Context
-One multi-project portal must publish stable documentation while AFFiNE discussions and Storybook change frequently.
+One multi-project portal must publish stable documentation while AFFiNE discussions and Storybook change frequently. (Scope since 2026-11-25: the only product source is `hjung3113/analytics-platform`, and AFFiNE is optional; see [ADR-0003](0003-visual-developer-atlas-scope.md).)
 
 ## Decision
 - Existing source repo + Storybook owns executable behavior and component contract.

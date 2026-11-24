@@ -26,7 +26,7 @@ The search box is disabled on purpose. There is no backend index or source-groun
 
 ## Deployment restriction
 
-This scaffold has **no authentication/authorization**. Do not host private company docs publicly. Add verified auth at ingress and audience separation before team deployment. Docker/proxy topology comes after the P0 build and access-control gate.
+This scaffold has **no authentication/authorization**. Do not host private company docs publicly. The decided target is a static export on Cloudflare Pages behind Cloudflare Access with an email allowlist ([ADR-0003](../../docs/decisions/0003-visual-developer-atlas-scope.md) D4). Nothing is deployed until the owner has set up the account and Access is verified.
 
 Reference: https://www.fumadocs.dev/docs/next/manual-installation
 

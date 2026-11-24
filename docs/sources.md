@@ -88,6 +88,6 @@ Source: operator notes of 2026-11-23/24, not re-verified for this inventory.
 
 `hjung3113/analytics-platform` is the only product source inventoried and the only one in scope. Another local project, `context_recognized_parser`, loads the data the platform consumes; it is noted here as a data dependency of the platform, not as a collection source. Collecting from any other repository is not implemented and needs an owner decision on scope and on the data classification of that repository first.
 
-## Open decision
+## External-model classification (D3)
 
-External model processing of `analytics-platform`: the repository is public, so its committed contents could be classified `public`. Real menus and company data are built in-house outside this repository (platform `AGENTS.md`), so they are not covered by that classification. The owner has not confirmed this classification; until then it stays `unknown` (default denied) under [contracts](contracts.md) §1.
+The owner classified committed `analytics-platform` content as `public`. In-house menus and company data outside the repository are excluded and remain default-denied. `EXTERNAL_LLM_ENABLED` stays `false` and P0 has no provider calls. [ADR-0003, D3](decisions/0003-visual-developer-atlas-scope.md#d3--external-llm-classification)

@@ -8,9 +8,10 @@ This repository is the **documentation/publishing layer**, not a replacement for
 
 | System | Source of truth | What lives here |
 | --- | --- | --- |
-| Existing platform + Storybook | UI code, component props, stories, tests | Links and verified summaries only |
-| AFFiNE (self-hosted) | Working notes, whiteboards, discussions, decisions-in-progress | Approved summaries / ADR references |
-| Knowledge Hub / Fumadocs | Reviewed guides, architecture, SDK and design-system docs | Versioned MDX and publication workflow |
+| `hjung3113/analytics-platform` + Storybook | Product code, props, stories, tests, platform contracts, ADRs and guides | Verified Storybook references and SHA-pinned platform docs or links |
+| GitHub Issues and Milestones | Product work and status | Direct links. GitHub Projects is optional if needed |
+| AFFiNE (optional) | Working notes, whiteboards and discussions | Approved collaboration evidence if needed |
+| Knowledge Hub / Fumadocs | Atlas artifacts (C4 models, trace catalog, flows and ERDs) and onboarding guidance | Versioned MDX and reviewed publication workflow |
 | AI documentation agent (planned) | No independent source of truth | Evidence collection, drafts, validation, proposed PRs |
 
 **Policy:** No bidirectional sync; no unsupervised overwrite of published docs. Model agreement is not evidence.
@@ -38,11 +39,12 @@ Node.js 22.23.3 or newer, Next.js 16 and Tailwind CSS 4 are the target baseline.
 ## Start here
 
 1. [System design](docs/architecture.md)
-2. [Contracts and evidence rules](docs/contracts.md)
-3. [Integration and security plan](docs/integrations.md)
-4. [Source inventory](docs/sources.md)
-5. [Implementation roadmap](docs/roadmap.md)
-6. [Working rules for coding agents](AGENTS.md)
+2. [Visual Developer Atlas scope and owner decisions](docs/decisions/0003-visual-developer-atlas-scope.md)
+3. [Contracts and evidence rules](docs/contracts.md)
+4. [Integration and security plan](docs/integrations.md)
+5. [Source inventory](docs/sources.md)
+6. [Implementation roadmap](docs/roadmap.md)
+7. [Working rules for coding agents](AGENTS.md)
 
 ### Guiding constraints
 
@@ -52,4 +54,4 @@ Node.js 22.23.3 or newer, Next.js 16 and Tailwind CSS 4 are the target baseline.
 - Every generated factual claim must carry a resolvable source locator and version.
 - AI-assisted changes become Git pull requests for human approval, not direct changes to protected documentation.
 
-License and deployment policy remain **undecided**; this private repository has no license grant.
+Deployment target is decided ([ADR-0003](docs/decisions/0003-visual-developer-atlas-scope.md) D4): a static export on Cloudflare Pages behind Cloudflare Access with an email allowlist. Nothing is deployed yet; the owner's account setup and the Access check come first. The license remains **undecided**; this private repository has no license grant.

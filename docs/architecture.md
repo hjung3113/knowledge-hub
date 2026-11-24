@@ -1,90 +1,115 @@
-# Architecture — Knowledge Hub (Draft v0.2)
+# Architecture — Visual Developer Atlas
 
-Status: **proposal** · Updated: 2026-11-24 · Audience: implementers.
+Status: **Draft v0.3** · Updated: 2026-11-25 · Audience: implementers.
 
-## 1. Problem and objective
+## 1. Objective
 
-Maintain readable, versioned documentation across personal projects and a reusable React UI platform without duplicating the component catalog or turning discussion notes into unreviewed "facts".
-
-The primary output is a **curated documentation portal**. AI assists in drafting, source checking, consistency review and change proposals; it is not a knowledge authority.
+A new developer should be able to understand the platform without a verbal walkthrough and follow a feature visually from frontend to API, backend logic and SQL/DB, then find its tests, operational guidance and design decisions. Merged product changes should drive validated, linked documentation PRs through the daily sync (D2). [ADR-0003](decisions/0003-visual-developer-atlas-scope.md) records the accepted scope and decisions.
 
 ## 2. System boundaries
 
-| Product | Owns | Does NOT own |
+| System | Owns | Hub use |
 | --- | --- | --- |
-| Existing platform repo | source code, tokens, React SDK, Storybook, tested examples, and its written docs: contracts, ADRs, designs, guides, user manual, glossary (Korean) | multi-project portal |
-| AFFiNE self-hosted | today: a one-way snapshot of the platform docs plus an open-issue board ([sources](sources.md#affine-self-hosted)); intended: evolving notes and whiteboards | executable component contract, published docs, source of truth for anything it mirrors |
-| Knowledge Hub (this repo) | approved MDX, IA/navigation, doc provenance, publishing | product source code, team editing service |
-| AI documentation agent (planned) | job orchestration, evidence-based proposals, cost journal | unrestricted code writes or source of truth |
+| `hjung3113/analytics-platform` (D8) | Product code, tests, Storybook and Korean platform docs, including contracts, ADRs and guides (D1) | Verify against immutable evidence and publish or link platform docs pinned by SHA |
+| GitHub Issues and Milestones (D5) | Product work and its current status. GitHub Projects is optional if needed | Link to issues and milestones. The Hub has no board and the platform keeps its existing `.planning` and `board.py` operation |
+| Knowledge Hub (D1) | Official atlas MDX, C4 models, trace catalog, flows, ERDs and onboarding guidance | Review and publish via Git. Public repositories receive only approved one-way mirrors or summaries |
+| AFFiNE (optional) | Collaboration notes and whiteboards. Platform document snapshots are copies | Use Git for the original documents. Consider read-only access to approved discussion evidence if a need arises |
+| Documentation automation (planned) | Evidence collection, proposals, validation and a separate usage journal | Propose changes on a docs PR for human review |
 
-**Authority order for factual claims:** code + tests + current Storybook > accepted ADR and contract docs in the source repo > AFFiNE notes > model inference. AFFiNE copies of repo documents are never cited; cite the repo file at a SHA. Inference is labelled; disagreement is a review blocker.
+Use code, tests, schema and Storybook for executable behavior, and accepted platform ADRs and contracts for design intent. Cite Git originals at a SHA. Label inference and surface unresolved contradictions during review. [Source inventory](sources.md)
 
-## 3. Data flow
+## 3. Target data flow
+
+This diagram describes the planned workflow. The current repository has a portal scaffold and offline checks.
 
 ~~~mermaid
 flowchart TD
-    GH[Approved GitHub repositories] --> COL[Source collectors]
-    SB[Storybook stories / manifest] --> COL
-    AF[AFFiNE read-only MCP] --> COL
-    COL --> CLASS[Classification and allowlist]
-    CLASS --> NORM[Snapshot + source locators]
-    NORM --> DRAFT[Claude: structured documentation draft]
-    DRAFT --> CHECK[OpenAI: independent evidence review]
-    CHECK --> GATE[Schema / source refs / link / build checks]
-    GATE -->|pass| PR[Documentation PR]
-    GATE -->|fail| HOLD[Unverified claims / remediation]
-    PR -->|human review + merge| MDX[Versioned MDX in Git]
-    MDX --> SITE[Fumadocs publication]
+    MAIN["Platform main: daily merged SHA range"] --> READ["GitHub Actions: read-only inspection"]
+    SB["Pinned source and Storybook evidence"] --> READ
+    DATA["API catalog and DB schema snapshots"] --> READ
+    AFF["Optional approved AFFiNE notes"] -.-> READ
+    READ --> IMPACT["Trace Catalog and document impact analysis"]
+    IMPACT -->|No impact| SKIP["Report no changes"]
+    IMPACT -->|Relevant changes| TRUST{"Trusted workflow: source and classification gates"}
+    TRUST -->|Eligible and enabled| GEN["Structured change proposals"]
+    TRUST -->|Denied or disabled| HOLD["Deterministic checks and report"]
+    GEN --> VALID["Validate evidence, schema, diagrams, MDX, links and build"]
+    VALID -->|Fail| REPORT["Report failed claims and unresolved evidence"]
+    VALID -->|Pass| PR["Create or update the daily docs PR"]
+    PR -->|CI, human approval and merge| SITE["Fumadocs static export on Cloudflare Pages"]
+    ACCESS["Cloudflare Access email allowlist"] --> SITE
+    SITE --> LINKS["Pinned source, Storybook and GitHub work links"]
 ~~~
 
-The diagram describes the **target workflow**, not functionality already implemented. The first commit contains the portal shell, sample pages, contracts and offline checks; model/connector execution is deferred.
+D2 calls for one batch per day after merges to `main`, covering the previous day's merged SHA range, with one rolling docs PR per batch day. The same day's updates refresh that PR against the latest merged SHA. Key runs by source repository and batch date, record the SHA range and bundle hash, and skip duplicate or irrelevant inputs before provider calls. Serialize updates and discard superseded proposals. Platform-side triggering is P1 work.
 
-## 4. Important design choices
+## 4. Design choices
 
-1. **Separate operational and publishing planes.** AFFiNE is for fluid collaboration. Docs are stable releases managed in Git.
-2. **No automatic two-way sync.** A source edit may generate a proposal; it must not overwrite both systems.
-3. **No duplicate Storybook.** Link/preview stories from the existing repository; publish explanatory patterns and usage guides here.
-4. **One repository for the hub initially.** Node/Next for docs; Python worker/API only after source and review contracts are proven.
-5. **No vector DB in P0/P1.** Fetch direct indexed sources first. Add RAG only after a measurable retrieval gap.
-6. **No independent AI-designed UI for every page.** Enforce a small visual grammar of MDX components and design tokens.
-7. **Keep source docs reviewable.** Human-approved PR is the only publication transition.
+- Host one Fumadocs portal. Render LikeC4 inside it at build time or on the client, and integrate Mermaid, ERDs and API views in the portal. Use the existing Storybook build for verified links or previews. A separate visualization server is out of scope.
+- Store the catalog as JSON in Git and build a static index as needed. Graph and vector databases are out of scope for the initial design.
+- Use shared tokens and allowlisted MDX components. Render structured proposals deterministically. Human approval and a merged docs PR are the only publication path.
+- Deploy a static export to Cloudflare Pages behind Cloudflare Access with an email allowlist (D4). The owner sets up the account, and the diagram spike checks static export. The design assumes no search endpoint or server-side auth in the portal.
+- Keep OpenAPI/Scalar rendering contingent on a verified OpenAPI source. The pinned source snapshot currently supplies the platform endpoint catalog.
 
 ## 5. Page and navigation model
 
-- `/docs` — product and documentation portal overview
-- `/docs/getting-started` — user and contributor onboarding
-- `/docs/design-system` — foundations, components, patterns, charts, layouts, accessibility
-- `/docs/architecture` — system and extension guides
-- Future: `guides/` (end users), `sdk/` (developers), `decisions/` (approved ADR), `examples/` (composition recipes), `changelog/`.
+| Entry point | Current route or planned entry | Target content |
+| --- | --- | --- |
+| Overview | Existing `/docs` | Platform map, onboarding links, work links and evidence status |
+| System Atlas | Planned. `/docs/architecture` is the current architecture overview | LikeC4 system, container, component and deployment views |
+| Features & Screens | Planned | Feature index, UI/Storybook previews, forward and reverse traces |
+| Data & APIs | Planned | DB objects and usages, ERDs and API contracts |
+| Flows & UML | Planned | Sequence, state and activity diagrams with failure paths |
+| Design System | Existing `/docs/design-system`, `/docs/design-system/component-docs`, `/docs/design-system/visual-guidelines` | Tokens, components, charts, layouts, patterns and Storybook references |
+| Developer Guide | Existing onboarding route `/docs/getting-started`. Broader guide planned | Local setup, extension, tests, deploy and domain terms |
+| Decisions & Operations | Planned | ADRs, runbooks, recovery and releases |
+| Projects | Planned | Platform issues and milestones plus feature-level Issue/PR links (D5) |
+| Search | Planned. Search is disabled in the scaffold | Access-scoped search across docs, features and catalog evidence |
 
-Each page should lead with purpose / intended user / when to use, not a wall of autogenerated API text. Stable component demo links belong to Storybook.
+Start from an overview and progressively expose details, with a legend and source links at each node. Verify light/dark readability and keyboard access. Provide a mobile list/detail alternative and use labels and shapes alongside color for status.
 
-## 6. Source provenance
+## 6. Trace Catalog
 
-A proposal is built from immutable source evidence:
+The Feature Traceability Catalog indexes evidence-backed nodes and relationships. Schemas under `apps/agent/contracts/` are planned in the contracts PR.
 
-- Git: `repository`, `commit_sha`, `path`, optional `start_line/end_line`
-- Storybook: `repository`, `commit_sha`, `story_id`; optional manifest + addon version
-- AFFiNE: `workspace_id`, `document_id`, `locator`, revision when available
-- Generated content: `doc_id`, `source_refs`, `unknowns`, `provider_usage`
+- Nodes cover systems, services, modules, features, screens/routes, components/stories, API operations, handlers/use cases, DB schemas/tables/views/columns/stored procedures, domain concepts, flows, tests, ADRs, runbooks, documents and issues/PRs/releases.
+- Edges include `contains`, `implements`, `renders`, `calls`, `reads`, `writes`, `depends_on`, `produces`, `consumes`, `documented_by`, `tested_by`, `decided_by`, `tracked_by` and `changed_by`.
+- Each node and edge needs a stable ID, kind and description, owning repository or party, evidence refs, source revision or hash, sensitivity, `verified_at` for the verification timestamp, and status: `verified`, `inferred`, `unknown` or `blocked`. A verified relationship requires supporting evidence.
+- Dynamic SQL, dynamically registered routes, reflection and inaccessible processes may leave untraced segments. Record partial coverage at the gap. Full traces are limited to evidence-backed `platform-api` paths.
+- The P1 slice (D7) links feature screen → component → API → handler/service → SQL/DB and supports reverse lookup from an API or DB object to the calling screen. Show source revision, supporting tests, decisions and operating context beside the trace.
 
-Locators must resolve at review time. A logical claim that lacks a source ref is either deleted, labelled unverified, or blocks publication.
+## 7. Source provenance
 
-## 7. Trust / deployment boundaries
+- Git evidence uses repository, commit SHA and file path, with a line range when relevant.
+- Storybook uses repository, commit SHA, Story ID and manifest revision.
+- API and DB objects use a stable object ID and verified source snapshot. Issue, PR and ADR references use canonical locators. Optional AFFiNE evidence uses a workspace, document locator and revision when available.
+- Generated content carries the document ID, source revision, evidence refs and unknowns. Record provider usage separately in the usage journal.
+- Validate locators and claims before publication. Evidence gaps stay visible as explicit unknowns or block publication when required by the gate. [Contracts and evidence rules](contracts.md)
 
-- **External providers:** only sources explicitly approved for public/external processing. Private repo status does not grant that approval.
-- **Internal only:** source-restricted pages must not appear on an unauthenticated public site, even if hidden from sidebar. Split deployment targets or enforce server/ingress authentication.
-- **Agent credentials:** separate read-only collector tokens and short-lived PR-write credential; no Git admin access.
-- **MCP:** inspect runtime tools/list rather than assuming read/write capability.
-- **Docs preview:** local `localhost:3000/docs` for now; search and write operations intentionally disabled.
-- **Cost:** app-side quotas plus provider-side billing notifications; do not assume monthly included credits are refundable or transferable.
+## 8. Trust and deployment boundaries
 
-## 8. Acceptance sequence
+- Separate read-only inspection of source changes from trusted generation with model keys and docs PR write access. Recheck repository allowlist, merged SHA range and event metadata through the GitHub API before processing cross-repo events.
+- Run trusted base-branch tooling and parse source snapshots as untrusted data. Never execute untrusted PR scripts, builds or dependencies in a privileged workflow. Unauthorized fork events cannot invoke model or write credentials.
+- Use short-lived, least-privilege credentials with repository-scoped installations. Keep read-only collection distinct from Hub PR writes. Verify cross-repo permissions and dispatch before enabling sync.
+- External providers may receive only allowlisted `public` or `externally_approved` sources. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded and default-denied. Provider calls are disabled in P0.
+- Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify Cloudflare Access before serving internal material (D4).
 
-P0 = working docs preview + offline checks + sources/version matrix.
-P1 = five real Storybook components documented with linked immutable evidence; false prop name injected into source proposal must fail review.
-P2 = diff-triggered doc drift reports and AFFiNE-approved ADR draft.
-P3 = citation-grounded cross-source Q&A and optional richer document previews.
+## 9. Spare-credit recurring job
 
-See [contracts](contracts.md), [integrations](integrations.md) and [roadmap](roadmap.md).
+**Planned (D6). Implementation and enablement are pending.**
 
+- After the first verified doc-sync run, use scheduled GitHub Actions for bounded evidence reviews against the current SHA, drift or stale reports, and catalog coverage gaps. Submit changes as proposals through the same docs PR checks and human approval. No always-on service is needed.
+- Restrict input to allowlisted sources classified `public` or `externally_approved` (D3). Require working collectors, validators, a usage journal and owner enablement of `EXTERNAL_LLM_ENABLED`.
+- Credits renew on each billing date and expire. Read per-cycle limits from `MONTHLY_ANTHROPIC_BUDGET_USD` (200) and `MONTHLY_OPENAI_BUDGET_USD` (100). Use the journal as the record of spend across doc-sync and scheduled runs. Stop before a call would exceed the provider's remaining budget and bound retries. Record provider, model, tokens, estimated cost, result and failure reason without sensitive source content.
+- The billing dates and API visibility of unused credit are unverified.
+
+## 10. Acceptance sequence
+
+| Phase | Target |
+| --- | --- |
+| P0 | Verify the scaffold and source inventory. Align scope, implement offline contracts and MDX gates, test LikeC4/Mermaid and static export, and research the P1 feature. Protected preview awaits owner setup (D4) |
+| P1 | Verify one feature trace with reverse links, a sequence, partial ERD and five real Storybook examples. Add the platform trigger and prove a daily docs PR from merged SHAs under CI and human review (D2, D7) |
+| P2 | Expand catalog and collection, improve impact and drift reporting, and connect onboarding, runbooks, evidence search and usage reporting |
+| P3 | Consider advanced views, broader tracing and optional integrations when evidence of need exists |
+
+See the [roadmap](roadmap.md) for phase gates and deferred work.
