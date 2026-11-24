@@ -4,6 +4,8 @@ from __future__ import annotations
 import re
 from bisect import bisect_left
 
+from automation.collectors._git import content_hash
+
 _IDENT = r'(?:"((?:[^"]|"")+)"|([A-Za-z_][A-Za-z0-9_$]*))'
 _QUALIFIED = rf"{_IDENT}(?:\s*\.\s*{_IDENT})?"
 _ALTER_VIEW = r"\bALTER\s+(?:MATERIALIZED\s+)?VIEW\s+(?:IF\s+EXISTS\s+)?"
@@ -23,6 +25,7 @@ ALTER_VIEW_RE = re.compile(
 )
 ALTER_TARGET_RE = re.compile(rf"\s*{_IDENT}\s*(?=;|$)")
 DO_RE = re.compile(rf"(?:^|(?<=;))\s*(?P<do>DO\b)(?:\s+LANGUAGE\s+{_IDENT})?\s*", re.IGNORECASE)
+DO_LANGUAGE_RE = re.compile(rf"\s*LANGUAGE\s+{_IDENT}\s*", re.IGNORECASE)
 DYNAMIC_CHANGE_RE = re.compile(
     rf"{_ALTER_VIEW}(?P<source>[^;]*?)"
     r"(?:(?P<rename>\bRENAME\b(?!\s+COLUMN\b)(?:\s+TO\b)?)|\bSET\s+SCHEMA\b)",
@@ -32,9 +35,19 @@ DYNAMIC_SCHEMA_RE = re.compile(rf"{_IDENT}\s*\.")
 DYNAMIC_TARGET_RE = re.compile(rf"\s*{_IDENT}(?=\s*(?:[';]|$))")
 QUALIFIED_RE = re.compile(_QUALIFIED)
 QUOTED_IDENT_RE = re.compile(r'"(?:[^"]|"")*"')
+DOLLAR_TAG_RE = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)?\$")
+STATEMENT_BOUNDARY_RE = re.compile(rf"{QUOTED_IDENT_RE.pattern}|;")
+SQL_WHITESPACE = " \t\n\r\f\v"
+WHITESPACE_RUN_RE = re.compile(r"[ \t\n\r\f\v]+")
 
 
-def _mask_sql(sql: str, *, preserve_strings: bool = False) -> tuple[str, dict[int, str]]:
+def _ends_identifier(sql: str, offset: int) -> bool:
+    return offset > 0 and (sql[offset - 1].isalnum() or sql[offset - 1] in "_$" or ord(sql[offset - 1]) >= 128)
+
+
+def _mask_sql(
+    sql: str, *, preserve_strings: bool = False, literal_ends: dict[int, int] | None = None,
+) -> tuple[str, dict[int, str]]:
     """Mask comments and optionally strings, preserving offsets and string bodies."""
     out: list[str] = []
     bodies: dict[int, str] = {}
@@ -44,11 +57,13 @@ def _mask_sql(sql: str, *, preserve_strings: bool = False) -> tuple[str, dict[in
         ch = sql[i]
         if ch == '"' and (quoted := QUOTED_IDENT_RE.match(sql, i)):
             out.append(quoted.group())
+            if literal_ends is not None:
+                literal_ends[i] = quoted.end()
             i = quoted.end()
             continue
         # -- line comment
         if ch == "-" and i + 1 < n and sql[i + 1] == "-":
-            while i < n and sql[i] != "\n":
+            while i < n and sql[i] not in "\r\n":
                 out.append(" ")
                 i += 1
             continue
@@ -67,15 +82,18 @@ def _mask_sql(sql: str, *, preserve_strings: bool = False) -> tuple[str, dict[in
                     out.extend("  ")
                     i += 2
                 else:
-                    out.append("\n" if sql[i] == "\n" else " ")
+                    out.append(sql[i] if sql[i] in "\r\n" else " ")
                     i += 1
             continue
         # 'single-quoted string'
         if ch == "'":
             start = i
+            escaped = i > 0 and sql[i - 1] in "eE" and not _ends_identifier(sql, i - 1)
             i += 1
             while i < n:
-                if sql[i] == "'" and i + 1 < n and sql[i + 1] == "'":
+                if escaped and sql[i] == "\\" and i + 1 < n:
+                    i += 2
+                elif sql[i] == "'" and i + 1 < n and sql[i + 1] == "'":
                     i += 2
                 elif sql[i] == "'":
                     i += 1
@@ -84,23 +102,53 @@ def _mask_sql(sql: str, *, preserve_strings: bool = False) -> tuple[str, dict[in
                     break
                 else:
                     i += 1
-            out.extend(c if preserve_strings or c == "\n" else " " for c in sql[start:i])
+            if literal_ends is not None:
+                literal_ends[start] = i
+            out.extend(c if preserve_strings or c in "\r\n" else " " for c in sql[start:i])
             continue
         # $tag$...$tag$ dollar-quoted string
-        if ch == "$":
-            tag_match = re.match(r"\$([A-Za-z_][A-Za-z0-9_]*)?\$", sql[i:])
+        if ch == "$" and not _ends_identifier(sql, i):
+            tag_match = DOLLAR_TAG_RE.match(sql, i)
             if tag_match:
                 tag = tag_match.group(0)
                 end = sql.find(tag, i + len(tag))
                 stop = end + len(tag) if end != -1 else n
                 if end != -1 and not preserve_strings:
                     bodies[i] = sql[i + len(tag):end]
-                out.extend(c if preserve_strings or c == "\n" else " " for c in sql[i:stop])
+                if literal_ends is not None:
+                    literal_ends[i] = stop
+                out.extend(c if preserve_strings or c in "\r\n" else " " for c in sql[i:stop])
                 i = stop
                 continue
         out.append(ch)
         i += 1
     return "".join(out), bodies
+
+
+def _statement_end(masked: str, start: int) -> int:
+    return next((match.start() for match in STATEMENT_BOUNDARY_RE.finditer(masked, start) if match[0] == ";"),
+                len(masked))
+
+
+def _normalize_sql(sql: str) -> str:
+    literals: dict[int, int] = {}
+    masked, _ = _mask_sql(sql, preserve_strings=True, literal_ends=literals)
+    parts: list[str] = []
+    cursor = 0
+    previous_string = False
+    for start, end in literals.items():
+        gap = masked[cursor:start]
+        is_string = sql[start] == "'"
+        if previous_string and is_string and not gap.strip(SQL_WHITESPACE):
+            # Newlines and comment boundaries can affect literal concatenation.
+            parts.append(sql[cursor:start])
+        else:
+            parts.append(WHITESPACE_RUN_RE.sub(" ", gap))
+        parts.append(sql[start:end])
+        cursor = end
+        previous_string = is_string
+    parts.append(WHITESPACE_RUN_RE.sub(" ", masked[cursor:]))
+    return "".join(parts).strip(SQL_WHITESPACE)
 
 
 def _identifier(quoted: str | None, bare: str | None) -> str:
@@ -117,17 +165,40 @@ def _extract_qualified_name(match: re.Match[str]) -> tuple[str, str]:
     return "public", first
 
 
-def _dynamic_changes(masked: str, bodies: dict[int, str], path: str) -> list[dict]:
+def _is_plpgsql(prefix: str, suffix: str) -> bool:
+    for option in (prefix, suffix):
+        if option.strip(SQL_WHITESPACE):
+            language = DO_LANGUAGE_RE.fullmatch(option)
+            if not language or _identifier(*language.groups()) != "plpgsql":
+                return False
+    return True
+
+
+def _dynamic_changes(raw_sql: str, masked: str, bodies: dict[int, str], path: str) -> list[dict]:
     changes: list[dict] = []
     offsets = list(bodies)
     for block in DO_RE.finditer(masked):
         index = bisect_left(offsets, block.end("do"))
         if index == len(offsets) or offsets[index] >= block.end():
             continue
-        body, _ = _mask_sql(bodies[offsets[index]], preserve_strings=True)
-        line = masked.count("\n", 0, block.start("do")) + 1
-        for match in DYNAMIC_CHANGE_RE.finditer(body):
-            change = {"file": path, "line": line, "kind": "dynamic_alter"}
+        body_start = offsets[index]
+        raw_body = bodies[body_start]
+        body, _ = _mask_sql(raw_body, preserve_strings=True)
+        matches = list(DYNAMIC_CHANGE_RE.finditer(body))
+        if not matches:
+            continue
+        start = block.start("do")
+        end = _statement_end(masked, start)
+        statement = raw_sql[start:end]
+        if tag := DOLLAR_TAG_RE.match(raw_sql, body_start):
+            body_end = tag.end() + len(raw_body)
+            if _is_plpgsql(masked[block.end("do"):body_start], masked[body_end + len(tag[0]):end]):
+                # Normalize the procedural code while preserving its literals and identifiers.
+                statement = raw_sql[start:tag.end()] + _normalize_sql(raw_body) + raw_sql[body_end:end]
+        digest = content_hash(_normalize_sql(statement).encode("utf-8"))
+        line = masked.count("\n", 0, start) + 1
+        for match in matches:
+            change = {"file": path, "line": line, "kind": "dynamic_alter", "content_hash": digest}
             source_text = match["source"].strip()
             source_match = QUALIFIED_RE.fullmatch(source_text)
             if source_match:
@@ -198,21 +269,21 @@ def extract_views(migration_files: list[tuple[str, str]]) -> tuple[list[dict[str
                     "source": {"schema": schema, "view": view},
                 }
                 target_match = ALTER_TARGET_RE.match(masked, match.end())
-                if target_match is None:
-                    unresolved.append(change)
-                    continue
-                name = _identifier(*target_match.groups())
-                target = (schema, name) if rename else (name, view)
-                if source not in active or (target != source and target in active):
+                if target_match:
+                    name = _identifier(*target_match.groups())
+                    target = (schema, name) if rename else (name, view)
+                    if source in active and (target == source or target not in active):
+                        del active[source]
+                        active[target] = {
+                            "schema": target[0],
+                            "view": target[1],
+                            "locator": f"{path}#L{line}",
+                        }
+                        continue
                     change["target"] = {"schema": target[0], "view": target[1]}
-                    unresolved.append(change)
-                    continue
-                del active[source]
-                active[target] = {
-                    "schema": target[0],
-                    "view": target[1],
-                    "locator": f"{path}#L{line}",
-                }
-        unresolved.extend(_dynamic_changes(masked, bodies, path))
+                statement = raw_sql[pos:_statement_end(masked, pos)]
+                change["content_hash"] = content_hash(_normalize_sql(statement).encode("utf-8"))
+                unresolved.append(change)
+        unresolved.extend(_dynamic_changes(raw_sql, masked, bodies, path))
     unresolved.sort(key=lambda change: (change["file"], change["line"]))
     return [active[key] for key in sorted(active)], unresolved

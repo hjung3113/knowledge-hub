@@ -28,6 +28,7 @@ The offline validator compares a typed reference's hash and display locator to t
 In `db-views.json`, a view renamed or moved to a different schema is listed under its new key, with a locator pointing to the name-changing migration statement. If the collector cannot resolve a name change, it adds an optional top-level `unresolved` array.
 
 - Each item has `file` (repository-relative migration path), `line` (1-based statement line), and `kind` (`rename`, `set_schema` or `dynamic_alter`). A dynamic entry points to the enclosing `DO` statement.
+- New entries include a `content_hash` (`sha256:` followed by 64 lowercase hex digits) of the entire `ALTER` or enclosing `DO` statement. The collector masks SQL comments, collapses whitespace runs and omits the outer statement terminator. It applies the same normalization within dollar-quoted PL/pgSQL `DO` bodies and preserves strings, quoted identifiers and whitespace that can affect literal concatenation. Earlier snapshots may omit the hash.
 - Optional `source` and `target` objects contain the readable `schema` and/or `view` parts of the old and new keys. Consumers can use these hints to identify evidence that needs review.
 - `snapshot.entry_count` counts active entries in `views`. The collector omits `unresolved` when it finds no unresolved changes. Dynamic SQL detection looks for recognizable view rename or schema move text inside `DO` blocks. It cannot infer DDL assembled without those clues.
 
