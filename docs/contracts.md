@@ -15,7 +15,7 @@ The [source bundle schema](../apps/agent/contracts/source_bundle.schema.json) re
 | `document` | `url` for an ADR, issue or PR |
 | `affine` | `workspace_id` and `document_id` |
 
-A validated bundle is eligible for external processing only when every source is `public` or `externally_approved`. The classification gate denies `internal_only`, `restricted` and `unknown`. The current product source is `hjung3113/analytics-platform`. Its committed content is classified `public` under the 2026-11-25 owner decision. In-house menus and company data stay outside that classification.
+The classification gate admits a validated bundle only when every source is `public` or `externally_approved`, and denies `internal_only`, `restricted` and `unknown`. Under the 2026-11-25 owner decision only allowlisted sources classified `public` may be sent. No source is classified `externally_approved`, and classifying one needs a new owner decision. The current product source is `hjung3113/analytics-platform`. Its committed content is classified `public` under the 2026-11-25 owner decision. In-house menus and company data stay outside that classification.
 
 ## 2. Doc proposal (model output)
 
