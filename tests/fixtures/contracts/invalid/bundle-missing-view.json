@@ -1,0 +1,20 @@
+{
+  "bundle_id": "fixture-bundle",
+  "target_doc_id": "fixtures/snapshot-ids",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "collected_at": "2026-11-25T00:00:00Z",
+  "sources": [
+    {
+      "ref": "view-missing",
+      "kind": "db_view",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "locator": "apps/platform-api/migrations/0064_canonical_read_boundary.sql#L21",
+      "classification": "public",
+      "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "schema": "core",
+      "view": "missing_view"
+    }
+  ]
+}

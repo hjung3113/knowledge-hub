@@ -1,0 +1,119 @@
+{
+  "snapshot": {
+    "kind": "api_routes",
+    "repository": "hjung3113/analytics-platform",
+    "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+    "locator": "apps/platform-api/src/modules",
+    "extraction": "Fastify route registrations (app.route and method shorthand) across apps/platform-api/src/modules/** (trimmed subset for unit tests)",
+    "entry_count": 13,
+    "parsed_registrations": 13,
+    "unparsed_registrations": 0
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/evidence-highlights",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 34,
+      "end_line": 57,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L34-L57"
+    },
+    {
+      "method": "GET",
+      "path": "/evidence-highlights/:id",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 58,
+      "end_line": 86,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L58-L86"
+    },
+    {
+      "method": "GET",
+      "path": "/findings",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 88,
+      "end_line": 129,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L88-L129"
+    },
+    {
+      "method": "GET",
+      "path": "/findings/:id",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 131,
+      "end_line": 155,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L131-L155"
+    },
+    {
+      "method": "GET",
+      "path": "/findings/:id/comments",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 157,
+      "end_line": 188,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L157-L188"
+    },
+    {
+      "method": "GET",
+      "path": "/findings/:id/evidence-highlights",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 346,
+      "end_line": 370,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L346-L370"
+    },
+    {
+      "method": "PATCH",
+      "path": "/findings/:id",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 229,
+      "end_line": 267,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L229-L267"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/comments",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 190,
+      "end_line": 227,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L190-L227"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/evidence-highlights",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 308,
+      "end_line": 344,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L308-L344"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/link-evidence",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 372,
+      "end_line": 405,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L372-L405"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/link-task",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 407,
+      "end_line": 445,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L407-L445"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/request-task",
+      "file": "apps/platform-api/src/modules/task-requests/routes.ts",
+      "start_line": 132,
+      "end_line": 175,
+      "locator": "apps/platform-api/src/modules/task-requests/routes.ts#L132-L175"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/survey-evidence",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 269,
+      "end_line": 307,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L269-L307"
+    }
+  ],
+  "unparsed": []
+}

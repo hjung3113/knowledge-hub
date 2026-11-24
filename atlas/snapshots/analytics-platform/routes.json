@@ -1,0 +1,1807 @@
+{
+  "snapshot": {
+    "kind": "api_routes",
+    "repository": "hjung3113/analytics-platform",
+    "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+    "locator": "apps/platform-api/src/modules",
+    "extraction": "Fastify route registrations (app.route and method shorthand) across apps/platform-api/src/modules/**",
+    "entry_count": 224,
+    "parsed_registrations": 206,
+    "unparsed_registrations": 0
+  },
+  "routes": [
+    {
+      "method": "DELETE",
+      "path": "/saved-views/:id",
+      "file": "apps/platform-api/src/modules/saved-views/routes.ts",
+      "start_line": 67,
+      "end_line": 72,
+      "locator": "apps/platform-api/src/modules/saved-views/routes.ts#L67-L72"
+    },
+    {
+      "method": "DELETE",
+      "path": "/survey-responses/:id/approved-excerpts/:approved_excerpt_id",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 387,
+      "end_line": 401,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L387-L401"
+    },
+    {
+      "method": "DELETE",
+      "path": "/surveys/:id/questions/:question_id",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 494,
+      "end_line": 520,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L494-L520"
+    },
+    {
+      "method": "DELETE",
+      "path": "/voc-clusters/:id/vocs/:voc_id",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 232,
+      "end_line": 264,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L232-L264"
+    },
+    {
+      "method": "DELETE",
+      "path": "/vocs/:id/no-follow-up",
+      "file": "apps/platform-api/src/modules/voc/routes/no-follow-up.ts",
+      "start_line": 12,
+      "end_line": 52,
+      "locator": "apps/platform-api/src/modules/voc/routes/no-follow-up.ts#L12-L52"
+    },
+    {
+      "method": "GET",
+      "path": "/actors",
+      "file": "apps/platform-api/src/modules/auth/list-actors-routes.ts",
+      "start_line": 64,
+      "end_line": 99,
+      "locator": "apps/platform-api/src/modules/auth/list-actors-routes.ts#L64-L99"
+    },
+    {
+      "method": "GET",
+      "path": "/actors/resolve",
+      "file": "apps/platform-api/src/modules/auth/list-actors-routes.ts",
+      "start_line": 101,
+      "end_line": 138,
+      "locator": "apps/platform-api/src/modules/auth/list-actors-routes.ts#L101-L138"
+    },
+    {
+      "method": "GET",
+      "path": "/analytics-areas",
+      "file": "apps/platform-api/src/modules/analytics-areas/routes.ts",
+      "start_line": 144,
+      "end_line": 166,
+      "locator": "apps/platform-api/src/modules/analytics-areas/routes.ts#L144-L166"
+    },
+    {
+      "method": "GET",
+      "path": "/api-tokens",
+      "file": "apps/platform-api/src/modules/api-tokens/routes.ts",
+      "start_line": 76,
+      "end_line": 83,
+      "locator": "apps/platform-api/src/modules/api-tokens/routes.ts#L76-L83"
+    },
+    {
+      "method": "GET",
+      "path": "/api-tokens/service",
+      "file": "apps/platform-api/src/modules/api-tokens/routes.ts",
+      "start_line": 116,
+      "end_line": 123,
+      "locator": "apps/platform-api/src/modules/api-tokens/routes.ts#L116-L123"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/log-knowledge/imports/:jobId/report.csv",
+      "file": "apps/platform-api/src/modules/log-knowledge/import-routes.ts",
+      "start_line": 229,
+      "end_line": 259,
+      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L229-L259"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/annotations",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 254,
+      "end_line": 254,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L254-L254"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/bootstrap",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 122,
+      "end_line": 134,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L122-L134"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/notices",
+      "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
+      "start_line": 51,
+      "end_line": 56,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L51-L56"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/preferences",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 211,
+      "end_line": 215,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L211-L215"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/scopes/:scopeId/check",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 107,
+      "end_line": 120,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L107-L120"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/session-state",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 137,
+      "end_line": 140,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L137-L140"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/usage-summary",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 187,
+      "end_line": 191,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L187-L191"
+    },
+    {
+      "method": "GET",
+      "path": "/attachments/:id/download",
+      "file": "apps/platform-api/src/modules/attachments/routes.ts",
+      "start_line": 182,
+      "end_line": 219,
+      "locator": "apps/platform-api/src/modules/attachments/routes.ts#L182-L219"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/callback",
+      "file": "apps/platform-api/src/modules/auth/routes.ts",
+      "start_line": 77,
+      "end_line": 124,
+      "locator": "apps/platform-api/src/modules/auth/routes.ts#L77-L124"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/login",
+      "file": "apps/platform-api/src/modules/auth/routes.ts",
+      "start_line": 34,
+      "end_line": 67,
+      "locator": "apps/platform-api/src/modules/auth/routes.ts#L34-L67"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/mock-login",
+      "file": "apps/platform-api/src/modules/auth/routes.ts",
+      "start_line": 130,
+      "end_line": 151,
+      "locator": "apps/platform-api/src/modules/auth/routes.ts#L130-L151"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/analytics-areas",
+      "file": "apps/platform-api/src/modules/dashboard/routes.ts",
+      "start_line": 57,
+      "end_line": 84,
+      "locator": "apps/platform-api/src/modules/dashboard/routes.ts#L57-L84"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/recovery-history",
+      "file": "apps/platform-api/src/modules/dashboard/routes.ts",
+      "start_line": 43,
+      "end_line": 56,
+      "locator": "apps/platform-api/src/modules/dashboard/routes.ts#L43-L56"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/recovery-items",
+      "file": "apps/platform-api/src/modules/dashboard/routes.ts",
+      "start_line": 102,
+      "end_line": 129,
+      "locator": "apps/platform-api/src/modules/dashboard/routes.ts#L102-L129"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/recovery-items/:id",
+      "file": "apps/platform-api/src/modules/dashboard/routes.ts",
+      "start_line": 130,
+      "end_line": 152,
+      "locator": "apps/platform-api/src/modules/dashboard/routes.ts#L130-L152"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard/summary",
+      "file": "apps/platform-api/src/modules/dashboard/routes.ts",
+      "start_line": 86,
+      "end_line": 101,
+      "locator": "apps/platform-api/src/modules/dashboard/routes.ts#L86-L101"
+    },
+    {
+      "method": "GET",
+      "path": "/entity-links",
+      "file": "apps/platform-api/src/modules/entity-links/routes.ts",
+      "start_line": 69,
+      "end_line": 133,
+      "locator": "apps/platform-api/src/modules/entity-links/routes.ts#L69-L133"
+    },
+    {
+      "method": "GET",
+      "path": "/evidence-highlights",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 34,
+      "end_line": 57,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L34-L57"
+    },
+    {
+      "method": "GET",
+      "path": "/evidence-highlights/:id",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 58,
+      "end_line": 86,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L58-L86"
+    },
+    {
+      "method": "GET",
+      "path": "/findings",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 88,
+      "end_line": 129,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L88-L129"
+    },
+    {
+      "method": "GET",
+      "path": "/findings/:id",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 131,
+      "end_line": 155,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L131-L155"
+    },
+    {
+      "method": "GET",
+      "path": "/findings/:id/comments",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 157,
+      "end_line": 188,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L157-L188"
+    },
+    {
+      "method": "GET",
+      "path": "/findings/:id/evidence-highlights",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 346,
+      "end_line": 370,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L346-L370"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "file": "apps/platform-api/src/modules/core/health/routes.ts",
+      "start_line": 38,
+      "end_line": 51,
+      "locator": "apps/platform-api/src/modules/core/health/routes.ts#L38-L51"
+    },
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "file": "apps/platform-api/src/modules/core/health/routes.ts",
+      "start_line": 60,
+      "end_line": 70,
+      "locator": "apps/platform-api/src/modules/core/health/routes.ts#L60-L70"
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "file": "apps/platform-api/src/modules/core/health/routes.ts",
+      "start_line": 81,
+      "end_line": 120,
+      "locator": "apps/platform-api/src/modules/core/health/routes.ts#L81-L120"
+    },
+    {
+      "method": "GET",
+      "path": "/managed-systems",
+      "file": "apps/platform-api/src/modules/managed-systems/routes.ts",
+      "start_line": 208,
+      "end_line": 230,
+      "locator": "apps/platform-api/src/modules/managed-systems/routes.ts#L208-L230"
+    },
+    {
+      "method": "GET",
+      "path": "/managed-systems/default-candidates",
+      "file": "apps/platform-api/src/modules/managed-systems/routes.ts",
+      "start_line": 169,
+      "end_line": 187,
+      "locator": "apps/platform-api/src/modules/managed-systems/routes.ts#L169-L187"
+    },
+    {
+      "method": "GET",
+      "path": "/managed-systems/default-diagnostics",
+      "file": "apps/platform-api/src/modules/managed-systems/routes.ts",
+      "start_line": 154,
+      "end_line": 167,
+      "locator": "apps/platform-api/src/modules/managed-systems/routes.ts#L154-L167"
+    },
+    {
+      "method": "GET",
+      "path": "/managed-systems/space-links",
+      "file": "apps/platform-api/src/modules/managed-systems/routes.ts",
+      "start_line": 191,
+      "end_line": 205,
+      "locator": "apps/platform-api/src/modules/managed-systems/routes.ts#L191-L205"
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "file": "apps/platform-api/src/modules/auth/routes.ts",
+      "start_line": 239,
+      "end_line": 265,
+      "locator": "apps/platform-api/src/modules/auth/routes.ts#L239-L265"
+    },
+    {
+      "method": "GET",
+      "path": "/me/answerable-surveys",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 133,
+      "end_line": 145,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L133-L145"
+    },
+    {
+      "method": "GET",
+      "path": "/me/permissions/check",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 198,
+      "end_line": 259,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L198-L259"
+    },
+    {
+      "method": "GET",
+      "path": "/me/permissions/declared-capabilities",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 163,
+      "end_line": 178,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L163-L178"
+    },
+    {
+      "method": "GET",
+      "path": "/me/permissions/scope",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 264,
+      "end_line": 289,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L264-L289"
+    },
+    {
+      "method": "GET",
+      "path": "/me/survey-responses",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 120,
+      "end_line": 132,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L120-L132"
+    },
+    {
+      "method": "GET",
+      "path": "/milestones",
+      "file": "apps/platform-api/src/modules/milestones/routes.ts",
+      "start_line": 66,
+      "end_line": 90,
+      "locator": "apps/platform-api/src/modules/milestones/routes.ts#L66-L90"
+    },
+    {
+      "method": "GET",
+      "path": "/milestones/:id",
+      "file": "apps/platform-api/src/modules/milestones/routes.ts",
+      "start_line": 92,
+      "end_line": 116,
+      "locator": "apps/platform-api/src/modules/milestones/routes.ts#L92-L116"
+    },
+    {
+      "method": "GET",
+      "path": "/nav/counts",
+      "file": "apps/platform-api/src/modules/nav/routes.ts",
+      "start_line": 27,
+      "end_line": 46,
+      "locator": "apps/platform-api/src/modules/nav/routes.ts#L27-L46"
+    },
+    {
+      "method": "GET",
+      "path": "/nav/resolve",
+      "file": "apps/platform-api/src/modules/nav/routes.ts",
+      "start_line": 48,
+      "end_line": 76,
+      "locator": "apps/platform-api/src/modules/nav/routes.ts#L48-L76"
+    },
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "file": "apps/platform-api/src/modules/notifications/routes.ts",
+      "start_line": 30,
+      "end_line": 62,
+      "locator": "apps/platform-api/src/modules/notifications/routes.ts#L30-L62"
+    },
+    {
+      "method": "GET",
+      "path": "/permission-groups",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 92,
+      "end_line": 101,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L92-L101"
+    },
+    {
+      "method": "GET",
+      "path": "/permission-groups/:id",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 102,
+      "end_line": 111,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L102-L111"
+    },
+    {
+      "method": "GET",
+      "path": "/permission-requests",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 532,
+      "end_line": 569,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L532-L569"
+    },
+    {
+      "method": "GET",
+      "path": "/permission-requests/:id",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 480,
+      "end_line": 497,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L480-L497"
+    },
+    {
+      "method": "GET",
+      "path": "/permission-requests/mine",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 503,
+      "end_line": 526,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L503-L526"
+    },
+    {
+      "method": "GET",
+      "path": "/permission-requests/scope-candidates",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 180,
+      "end_line": 190,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L180-L190"
+    },
+    {
+      "method": "GET",
+      "path": "/permissions/denies",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 698,
+      "end_line": 711,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L698-L711"
+    },
+    {
+      "method": "GET",
+      "path": "/permissions/grant-options",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 613,
+      "end_line": 636,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L613-L636"
+    },
+    {
+      "method": "GET",
+      "path": "/permissions/grants",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 698,
+      "end_line": 711,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L698-L711"
+    },
+    {
+      "method": "GET",
+      "path": "/permissions/requests",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 574,
+      "end_line": 611,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L574-L611"
+    },
+    {
+      "method": "GET",
+      "path": "/permissions/requests/:id",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 480,
+      "end_line": 497,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L480-L497"
+    },
+    {
+      "method": "GET",
+      "path": "/saved-views",
+      "file": "apps/platform-api/src/modules/saved-views/routes.ts",
+      "start_line": 37,
+      "end_line": 41,
+      "locator": "apps/platform-api/src/modules/saved-views/routes.ts#L37-L41"
+    },
+    {
+      "method": "GET",
+      "path": "/saved-views/:id",
+      "file": "apps/platform-api/src/modules/saved-views/routes.ts",
+      "start_line": 49,
+      "end_line": 53,
+      "locator": "apps/platform-api/src/modules/saved-views/routes.ts#L49-L53"
+    },
+    {
+      "method": "GET",
+      "path": "/survey-responses/:id/outcome-follow-up/presentation",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 283,
+      "end_line": 298,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L283-L298"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 146,
+      "end_line": 159,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L146-L159"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/:id",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 205,
+      "end_line": 209,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L205-L209"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/:id/copy-source",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 193,
+      "end_line": 204,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L193-L204"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/:id/evidence-candidates",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 215,
+      "end_line": 227,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L215-L227"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/:id/form",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 210,
+      "end_line": 214,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L210-L214"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/:id/outcome-follow-up",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 322,
+      "end_line": 335,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L322-L335"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/:id/outcome-follow-up/history",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 261,
+      "end_line": 282,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L261-L282"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/:id/outcome-follow-up/recovery-items",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 238,
+      "end_line": 260,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L238-L260"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/:id/results",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 228,
+      "end_line": 237,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L228-L237"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/copy-sources",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 170,
+      "end_line": 192,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L170-L192"
+    },
+    {
+      "method": "GET",
+      "path": "/surveys/templates",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 160,
+      "end_line": 169,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L160-L169"
+    },
+    {
+      "method": "GET",
+      "path": "/task-requests",
+      "file": "apps/platform-api/src/modules/task-requests/routes.ts",
+      "start_line": 72,
+      "end_line": 105,
+      "locator": "apps/platform-api/src/modules/task-requests/routes.ts#L72-L105"
+    },
+    {
+      "method": "GET",
+      "path": "/task-requests/:id",
+      "file": "apps/platform-api/src/modules/task-requests/routes.ts",
+      "start_line": 107,
+      "end_line": 130,
+      "locator": "apps/platform-api/src/modules/task-requests/routes.ts#L107-L130"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 80,
+      "end_line": 104,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L80-L104"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/:id",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 198,
+      "end_line": 222,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L198-L222"
+    },
+    {
+      "method": "GET",
+      "path": "/tasks/:id/comments",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 224,
+      "end_line": 255,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L224-L255"
+    },
+    {
+      "method": "GET",
+      "path": "/voc-cluster-suggestions",
+      "file": "apps/platform-api/src/modules/voc/cluster-suggestions/routes.ts",
+      "start_line": 32,
+      "end_line": 53,
+      "locator": "apps/platform-api/src/modules/voc/cluster-suggestions/routes.ts#L32-L53"
+    },
+    {
+      "method": "GET",
+      "path": "/voc-clusters",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 73,
+      "end_line": 99,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L73-L99"
+    },
+    {
+      "method": "GET",
+      "path": "/voc-clusters/:id",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 101,
+      "end_line": 125,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L101-L125"
+    },
+    {
+      "method": "GET",
+      "path": "/voc-clusters/:id/candidate-peers",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 127,
+      "end_line": 160,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L127-L160"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs",
+      "file": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 300,
+      "end_line": 325,
+      "locator": "apps/platform-api/src/modules/voc/routes/crud.ts#L300-L325"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/:id",
+      "file": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 354,
+      "end_line": 391,
+      "locator": "apps/platform-api/src/modules/voc/routes/crud.ts#L354-L391"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/:id/conversation",
+      "file": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 394,
+      "end_line": 428,
+      "locator": "apps/platform-api/src/modules/voc/routes/crud.ts#L394-L428"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/:id/owner-candidates",
+      "file": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 327,
+      "end_line": 351,
+      "locator": "apps/platform-api/src/modules/voc/routes/crud.ts#L327-L351"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/:id/public-update-candidates",
+      "file": "apps/platform-api/src/modules/voc/routes/public-updates.ts",
+      "start_line": 19,
+      "end_line": 43,
+      "locator": "apps/platform-api/src/modules/voc/routes/public-updates.ts#L19-L43"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/:id/recommendations",
+      "file": "apps/platform-api/src/modules/voc/recommendations/routes.ts",
+      "start_line": 47,
+      "end_line": 63,
+      "locator": "apps/platform-api/src/modules/voc/recommendations/routes.ts#L47-L63"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/create-targets",
+      "file": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 112,
+      "end_line": 126,
+      "locator": "apps/platform-api/src/modules/voc/routes/crud.ts#L112-L126"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/pre-submit-peers",
+      "file": "apps/platform-api/src/modules/voc/pre-submit-peers/routes.ts",
+      "start_line": 24,
+      "end_line": 47,
+      "locator": "apps/platform-api/src/modules/voc/pre-submit-peers/routes.ts#L24-L47"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/public",
+      "file": "apps/platform-api/src/modules/voc/routes/public-read.ts",
+      "start_line": 19,
+      "end_line": 43,
+      "locator": "apps/platform-api/src/modules/voc/routes/public-read.ts#L19-L43"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/public/:id",
+      "file": "apps/platform-api/src/modules/voc/routes/public-read.ts",
+      "start_line": 45,
+      "end_line": 69,
+      "locator": "apps/platform-api/src/modules/voc/routes/public-read.ts#L45-L69"
+    },
+    {
+      "method": "GET",
+      "path": "/vocs/similarity-preview/availability",
+      "file": "apps/platform-api/src/modules/voc/similarity-preview/routes.ts",
+      "start_line": 17,
+      "end_line": 25,
+      "locator": "apps/platform-api/src/modules/voc/similarity-preview/routes.ts#L17-L25"
+    },
+    {
+      "method": "GET",
+      "path": "/workspace/settings",
+      "file": "apps/platform-api/src/modules/workspace-settings/routes.ts",
+      "start_line": 51,
+      "end_line": 61,
+      "locator": "apps/platform-api/src/modules/workspace-settings/routes.ts#L51-L61"
+    },
+    {
+      "method": "PATCH",
+      "path": "/analytics-areas/:id",
+      "file": "apps/platform-api/src/modules/analytics-areas/routes.ts",
+      "start_line": 76,
+      "end_line": 117,
+      "locator": "apps/platform-api/src/modules/analytics-areas/routes.ts#L76-L117"
+    },
+    {
+      "method": "PATCH",
+      "path": "/dashboard/recovery-items/:id/presentation",
+      "file": "apps/platform-api/src/modules/dashboard/routes.ts",
+      "start_line": 25,
+      "end_line": 42,
+      "locator": "apps/platform-api/src/modules/dashboard/routes.ts#L25-L42"
+    },
+    {
+      "method": "PATCH",
+      "path": "/entity-links/:id",
+      "file": "apps/platform-api/src/modules/entity-links/routes.ts",
+      "start_line": 135,
+      "end_line": 169,
+      "locator": "apps/platform-api/src/modules/entity-links/routes.ts#L135-L169"
+    },
+    {
+      "method": "PATCH",
+      "path": "/findings/:id",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 229,
+      "end_line": 267,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L229-L267"
+    },
+    {
+      "method": "PATCH",
+      "path": "/managed-systems/:id",
+      "file": "apps/platform-api/src/modules/managed-systems/routes.ts",
+      "start_line": 87,
+      "end_line": 126,
+      "locator": "apps/platform-api/src/modules/managed-systems/routes.ts#L87-L126"
+    },
+    {
+      "method": "PATCH",
+      "path": "/milestones/:id",
+      "file": "apps/platform-api/src/modules/milestones/routes.ts",
+      "start_line": 118,
+      "end_line": 162,
+      "locator": "apps/platform-api/src/modules/milestones/routes.ts#L118-L162"
+    },
+    {
+      "method": "PATCH",
+      "path": "/permission-groups/:id",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 118,
+      "end_line": 131,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L118-L131"
+    },
+    {
+      "method": "PATCH",
+      "path": "/permission-requests/:id",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 392,
+      "end_line": 432,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L392-L432"
+    },
+    {
+      "method": "PATCH",
+      "path": "/saved-views/:id",
+      "file": "apps/platform-api/src/modules/saved-views/routes.ts",
+      "start_line": 55,
+      "end_line": 65,
+      "locator": "apps/platform-api/src/modules/saved-views/routes.ts#L55-L65"
+    },
+    {
+      "method": "PATCH",
+      "path": "/survey-responses/:id/outcome-follow-up/presentation",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 299,
+      "end_line": 321,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L299-L321"
+    },
+    {
+      "method": "PATCH",
+      "path": "/surveys/:id",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 457,
+      "end_line": 470,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L457-L470"
+    },
+    {
+      "method": "PATCH",
+      "path": "/surveys/:id/questions/:question_id",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 494,
+      "end_line": 520,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L494-L520"
+    },
+    {
+      "method": "PATCH",
+      "path": "/surveys/:id/questions/reorder",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 471,
+      "end_line": 488,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L471-L488"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tasks/:id",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 106,
+      "end_line": 150,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L106-L150"
+    },
+    {
+      "method": "PATCH",
+      "path": "/voc-clusters/:id",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 162,
+      "end_line": 195,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L162-L195"
+    },
+    {
+      "method": "PATCH",
+      "path": "/vocs/:id",
+      "file": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 130,
+      "end_line": 210,
+      "locator": "apps/platform-api/src/modules/voc/routes/crud.ts#L130-L210"
+    },
+    {
+      "method": "PATCH",
+      "path": "/vocs/:id/description",
+      "file": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 218,
+      "end_line": 289,
+      "locator": "apps/platform-api/src/modules/voc/routes/crud.ts#L218-L289"
+    },
+    {
+      "method": "PATCH",
+      "path": "/workspace/settings",
+      "file": "apps/platform-api/src/modules/workspace-settings/routes.ts",
+      "start_line": 63,
+      "end_line": 83,
+      "locator": "apps/platform-api/src/modules/workspace-settings/routes.ts#L63-L83"
+    },
+    {
+      "method": "POST",
+      "path": "/",
+      "file": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
+      "start_line": 60,
+      "end_line": 90,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L60-L90"
+    },
+    {
+      "method": "POST",
+      "path": "/analytics-areas",
+      "file": "apps/platform-api/src/modules/analytics-areas/routes.ts",
+      "start_line": 51,
+      "end_line": 74,
+      "locator": "apps/platform-api/src/modules/analytics-areas/routes.ts#L51-L74"
+    },
+    {
+      "method": "POST",
+      "path": "/analytics-areas/:id/archive",
+      "file": "apps/platform-api/src/modules/analytics-areas/routes.ts",
+      "start_line": 119,
+      "end_line": 142,
+      "locator": "apps/platform-api/src/modules/analytics-areas/routes.ts#L119-L142"
+    },
+    {
+      "method": "POST",
+      "path": "/api-tokens",
+      "file": "apps/platform-api/src/modules/api-tokens/routes.ts",
+      "start_line": 57,
+      "end_line": 74,
+      "locator": "apps/platform-api/src/modules/api-tokens/routes.ts#L57-L74"
+    },
+    {
+      "method": "POST",
+      "path": "/api-tokens/:id/revoke",
+      "file": "apps/platform-api/src/modules/api-tokens/routes.ts",
+      "start_line": 85,
+      "end_line": 94,
+      "locator": "apps/platform-api/src/modules/api-tokens/routes.ts#L85-L94"
+    },
+    {
+      "method": "POST",
+      "path": "/api-tokens/service",
+      "file": "apps/platform-api/src/modules/api-tokens/routes.ts",
+      "start_line": 96,
+      "end_line": 114,
+      "locator": "apps/platform-api/src/modules/api-tokens/routes.ts#L96-L114"
+    },
+    {
+      "method": "POST",
+      "path": "/api-tokens/service/:id/revoke",
+      "file": "apps/platform-api/src/modules/api-tokens/routes.ts",
+      "start_line": 125,
+      "end_line": 134,
+      "locator": "apps/platform-api/src/modules/api-tokens/routes.ts#L125-L134"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/log-explorer/export",
+      "file": "apps/platform-api/src/modules/log-explorer/export-routes.ts",
+      "start_line": 56,
+      "end_line": 84,
+      "locator": "apps/platform-api/src/modules/log-explorer/export-routes.ts#L56-L84"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/log-knowledge/imports",
+      "file": "apps/platform-api/src/modules/log-knowledge/import-routes.ts",
+      "start_line": 85,
+      "end_line": 187,
+      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L85-L187"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/log-knowledge/imports/:jobId/apply",
+      "file": "apps/platform-api/src/modules/log-knowledge/import-routes.ts",
+      "start_line": 189,
+      "end_line": 226,
+      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L189-L226"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/menu-action",
+      "file": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
+      "start_line": 127,
+      "end_line": 135,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L127-L135"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/access-directory/search",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 167,
+      "end_line": 172,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L167-L172"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/annotations",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 255,
+      "end_line": 255,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L255-L255"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/annotations/delete",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 256,
+      "end_line": 256,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L256-L256"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/audit-trail/search",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 143,
+      "end_line": 148,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L143-L148"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/client-errors",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 201,
+      "end_line": 207,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L201-L207"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/entity",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 158,
+      "end_line": 165,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L158-L165"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/entity/audit",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 150,
+      "end_line": 155,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L150-L155"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/files",
+      "file": "apps/platform-api/src/modules/platform-port/files-routes.ts",
+      "start_line": 150,
+      "end_line": 249,
+      "locator": "apps/platform-api/src/modules/platform-port/files-routes.ts#L150-L249"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/notices/delete",
+      "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
+      "start_line": 62,
+      "end_line": 74,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L62-L74"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/notices/save",
+      "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
+      "start_line": 62,
+      "end_line": 74,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L62-L74"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/people/lookup",
+      "file": "apps/platform-api/src/modules/platform-saved-views/routes.ts",
+      "start_line": 71,
+      "end_line": 78,
+      "locator": "apps/platform-api/src/modules/platform-saved-views/routes.ts#L71-L78"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/preferences/import",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 237,
+      "end_line": 239,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L237-L239"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/preferences/patch",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 234,
+      "end_line": 236,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L234-L236"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/saved-views/commands",
+      "file": "apps/platform-api/src/modules/platform-saved-views/routes.ts",
+      "start_line": 63,
+      "end_line": 69,
+      "locator": "apps/platform-api/src/modules/platform-saved-views/routes.ts#L63-L69"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/usage-events",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 179,
+      "end_line": 185,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L179-L185"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/usage-next-screens",
+      "file": "apps/platform-api/src/modules/platform-port/routes.ts",
+      "start_line": 194,
+      "end_line": 199,
+      "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L194-L199"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-catalog/report",
+      "file": "apps/platform-api/src/modules/log-rules/report-route.ts",
+      "start_line": 42,
+      "end_line": 73,
+      "locator": "apps/platform-api/src/modules/log-rules/report-route.ts#L42-L73"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/claim",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 79,
+      "end_line": 84,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L79-L84"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/requests/:id/attempts/:attemptNo/diagnostics",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 102,
+      "end_line": 109,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L102-L109"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/requests/:id/attempts/:attemptNo/opinions",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 94,
+      "end_line": 101,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L94-L101"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/requests/:id/fail",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 91,
+      "end_line": 93,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L91-L93"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/requests/:id/heartbeat",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 85,
+      "end_line": 87,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L85-L87"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/requests/:id/result",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 88,
+      "end_line": 90,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L88-L90"
+    },
+    {
+      "method": "POST",
+      "path": "/attachments",
+      "file": "apps/platform-api/src/modules/attachments/routes.ts",
+      "start_line": 62,
+      "end_line": 98,
+      "locator": "apps/platform-api/src/modules/attachments/routes.ts#L62-L98"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "file": "apps/platform-api/src/modules/auth/routes.ts",
+      "start_line": 217,
+      "end_line": 234,
+      "locator": "apps/platform-api/src/modules/auth/routes.ts#L217-L234"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/mock-login",
+      "file": "apps/platform-api/src/modules/auth/routes.ts",
+      "start_line": 172,
+      "end_line": 214,
+      "locator": "apps/platform-api/src/modules/auth/routes.ts#L172-L214"
+    },
+    {
+      "method": "POST",
+      "path": "/entity-links",
+      "file": "apps/platform-api/src/modules/entity-links/routes.ts",
+      "start_line": 34,
+      "end_line": 67,
+      "locator": "apps/platform-api/src/modules/entity-links/routes.ts#L34-L67"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/comments",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 190,
+      "end_line": 227,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L190-L227"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/evidence-highlights",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 308,
+      "end_line": 344,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L308-L344"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/link-evidence",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 372,
+      "end_line": 405,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L372-L405"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/link-task",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 407,
+      "end_line": 445,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L407-L445"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/request-task",
+      "file": "apps/platform-api/src/modules/task-requests/routes.ts",
+      "start_line": 132,
+      "end_line": 175,
+      "locator": "apps/platform-api/src/modules/task-requests/routes.ts#L132-L175"
+    },
+    {
+      "method": "POST",
+      "path": "/findings/:id/survey-evidence",
+      "file": "apps/platform-api/src/modules/findings/routes.ts",
+      "start_line": 269,
+      "end_line": 307,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L269-L307"
+    },
+    {
+      "method": "POST",
+      "path": "/managed-systems",
+      "file": "apps/platform-api/src/modules/managed-systems/routes.ts",
+      "start_line": 61,
+      "end_line": 84,
+      "locator": "apps/platform-api/src/modules/managed-systems/routes.ts#L61-L84"
+    },
+    {
+      "method": "POST",
+      "path": "/managed-systems/:id/archive",
+      "file": "apps/platform-api/src/modules/managed-systems/routes.ts",
+      "start_line": 129,
+      "end_line": 152,
+      "locator": "apps/platform-api/src/modules/managed-systems/routes.ts#L129-L152"
+    },
+    {
+      "method": "POST",
+      "path": "/milestones",
+      "file": "apps/platform-api/src/modules/milestones/routes.ts",
+      "start_line": 31,
+      "end_line": 64,
+      "locator": "apps/platform-api/src/modules/milestones/routes.ts#L31-L64"
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/:id/archive",
+      "file": "apps/platform-api/src/modules/notifications/routes.ts",
+      "start_line": 94,
+      "end_line": 122,
+      "locator": "apps/platform-api/src/modules/notifications/routes.ts#L94-L122"
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/:id/read",
+      "file": "apps/platform-api/src/modules/notifications/routes.ts",
+      "start_line": 64,
+      "end_line": 92,
+      "locator": "apps/platform-api/src/modules/notifications/routes.ts#L64-L92"
+    },
+    {
+      "method": "POST",
+      "path": "/permission-groups",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 118,
+      "end_line": 131,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L118-L131"
+    },
+    {
+      "method": "POST",
+      "path": "/permission-groups/:id/archive",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 118,
+      "end_line": 131,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L118-L131"
+    },
+    {
+      "method": "POST",
+      "path": "/permission-requests",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 291,
+      "end_line": 329,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L291-L329"
+    },
+    {
+      "method": "POST",
+      "path": "/permission-requests/:id/cancel",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 434,
+      "end_line": 474,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L434-L474"
+    },
+    {
+      "method": "POST",
+      "path": "/permission-requests/:id/submit-more-info",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 350,
+      "end_line": 390,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L350-L390"
+    },
+    {
+      "method": "POST",
+      "path": "/permission-requests/batch",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 331,
+      "end_line": 348,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L331-L348"
+    },
+    {
+      "method": "POST",
+      "path": "/permission-requests/batch/:batch_id/submit-more-info",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 146,
+      "end_line": 159,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L146-L159"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/denies/:id/revoke",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 736,
+      "end_line": 770,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L736-L770"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/grants",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 638,
+      "end_line": 659,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L638-L659"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/grants/:id/revoke",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 736,
+      "end_line": 770,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L736-L770"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/grants/batch",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 660,
+      "end_line": 681,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L660-L681"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/requests/:id/approve",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 818,
+      "end_line": 852,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L818-L852"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/requests/:id/deny",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 818,
+      "end_line": 852,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L818-L852"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/requests/:id/need-more-info",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 818,
+      "end_line": 852,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L818-L852"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/requests/:id/reject",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 818,
+      "end_line": 852,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L818-L852"
+    },
+    {
+      "method": "POST",
+      "path": "/permissions/requests/batch/:batch_id/decide",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 132,
+      "end_line": 145,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L132-L145"
+    },
+    {
+      "method": "POST",
+      "path": "/saved-views",
+      "file": "apps/platform-api/src/modules/saved-views/routes.ts",
+      "start_line": 43,
+      "end_line": 47,
+      "locator": "apps/platform-api/src/modules/saved-views/routes.ts#L43-L47"
+    },
+    {
+      "method": "POST",
+      "path": "/survey-responses/:id/approved-excerpts",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 415,
+      "end_line": 427,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L415-L427"
+    },
+    {
+      "method": "POST",
+      "path": "/survey-responses/:id/create-finding",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 336,
+      "end_line": 357,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L336-L357"
+    },
+    {
+      "method": "POST",
+      "path": "/survey-responses/:id/evidence-excerpt-candidates",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 402,
+      "end_line": 414,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L402-L414"
+    },
+    {
+      "method": "POST",
+      "path": "/survey-responses/:id/mark-no-follow-up",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 362,
+      "end_line": 384,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L362-L384"
+    },
+    {
+      "method": "POST",
+      "path": "/survey-responses/:id/reopen-follow-up",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 362,
+      "end_line": 384,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L362-L384"
+    },
+    {
+      "method": "POST",
+      "path": "/surveys",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 446,
+      "end_line": 456,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L446-L456"
+    },
+    {
+      "method": "POST",
+      "path": "/surveys/:id/close",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 525,
+      "end_line": 540,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L525-L540"
+    },
+    {
+      "method": "POST",
+      "path": "/surveys/:id/open",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 525,
+      "end_line": 540,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L525-L540"
+    },
+    {
+      "method": "POST",
+      "path": "/surveys/:id/questions",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 494,
+      "end_line": 520,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L494-L520"
+    },
+    {
+      "method": "POST",
+      "path": "/surveys/:id/responses",
+      "file": "apps/platform-api/src/modules/surveys/routes.ts",
+      "start_line": 428,
+      "end_line": 445,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L428-L445"
+    },
+    {
+      "method": "POST",
+      "path": "/task-requests/:id/approve",
+      "file": "apps/platform-api/src/modules/task-requests/routes.ts",
+      "start_line": 177,
+      "end_line": 220,
+      "locator": "apps/platform-api/src/modules/task-requests/routes.ts#L177-L220"
+    },
+    {
+      "method": "POST",
+      "path": "/task-requests/:id/convert",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 296,
+      "end_line": 338,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L296-L338"
+    },
+    {
+      "method": "POST",
+      "path": "/task-requests/:id/link-task",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 340,
+      "end_line": 382,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L340-L382"
+    },
+    {
+      "method": "POST",
+      "path": "/task-requests/:id/reject",
+      "file": "apps/platform-api/src/modules/task-requests/routes.ts",
+      "start_line": 222,
+      "end_line": 261,
+      "locator": "apps/platform-api/src/modules/task-requests/routes.ts#L222-L261"
+    },
+    {
+      "method": "POST",
+      "path": "/task-requests/:id/request-more-evidence",
+      "file": "apps/platform-api/src/modules/task-requests/routes.ts",
+      "start_line": 263,
+      "end_line": 306,
+      "locator": "apps/platform-api/src/modules/task-requests/routes.ts#L263-L306"
+    },
+    {
+      "method": "POST",
+      "path": "/task-requests/:id/reviewer",
+      "file": "apps/platform-api/src/modules/task-requests/routes.ts",
+      "start_line": 33,
+      "end_line": 70,
+      "locator": "apps/platform-api/src/modules/task-requests/routes.ts#L33-L70"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/:id/comments",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 257,
+      "end_line": 294,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L257-L294"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/:id/milestone",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 152,
+      "end_line": 196,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L152-L196"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/:id/responsibility",
+      "file": "apps/platform-api/src/modules/tasks/routes.ts",
+      "start_line": 36,
+      "end_line": 78,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L36-L78"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-cluster-suggestions/:id/confirm",
+      "file": "apps/platform-api/src/modules/voc/cluster-suggestions/routes.ts",
+      "start_line": 55,
+      "end_line": 91,
+      "locator": "apps/platform-api/src/modules/voc/cluster-suggestions/routes.ts#L55-L91"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-cluster-suggestions/:id/discard",
+      "file": "apps/platform-api/src/modules/voc/cluster-suggestions/routes.ts",
+      "start_line": 55,
+      "end_line": 91,
+      "locator": "apps/platform-api/src/modules/voc/cluster-suggestions/routes.ts#L55-L91"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-cluster-suggestions/:id/restore",
+      "file": "apps/platform-api/src/modules/voc/cluster-suggestions/routes.ts",
+      "start_line": 55,
+      "end_line": 91,
+      "locator": "apps/platform-api/src/modules/voc/cluster-suggestions/routes.ts#L55-L91"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-clusters",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 45,
+      "end_line": 71,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L45-L71"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-clusters/:id/apply-public-update-candidate",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 431,
+      "end_line": 464,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L431-L464"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-clusters/:id/create-finding",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 266,
+      "end_line": 308,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L266-L308"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-clusters/:id/link-finding",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 310,
+      "end_line": 351,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L310-L351"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-clusters/:id/public-update-candidate",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 396,
+      "end_line": 429,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L396-L429"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-clusters/:id/request-task",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 466,
+      "end_line": 508,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L466-L508"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-clusters/:id/unlink-finding",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 353,
+      "end_line": 394,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L353-L394"
+    },
+    {
+      "method": "POST",
+      "path": "/voc-clusters/:id/vocs",
+      "file": "apps/platform-api/src/modules/voc-clusters/routes.ts",
+      "start_line": 197,
+      "end_line": 230,
+      "locator": "apps/platform-api/src/modules/voc-clusters/routes.ts#L197-L230"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs",
+      "file": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 33,
+      "end_line": 108,
+      "locator": "apps/platform-api/src/modules/voc/routes/crud.ts#L33-L108"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/apply-public-update-candidate",
+      "file": "apps/platform-api/src/modules/voc/routes/public-updates.ts",
+      "start_line": 45,
+      "end_line": 89,
+      "locator": "apps/platform-api/src/modules/voc/routes/public-updates.ts#L45-L89"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/create-finding",
+      "file": "apps/platform-api/src/modules/voc/routes/conversion.ts",
+      "start_line": 24,
+      "end_line": 64,
+      "locator": "apps/platform-api/src/modules/voc/routes/conversion.ts#L24-L64"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/internal-comments",
+      "file": "apps/platform-api/src/modules/voc/routes/conversation.ts",
+      "start_line": 119,
+      "end_line": 160,
+      "locator": "apps/platform-api/src/modules/voc/routes/conversation.ts#L119-L160"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/no-follow-up",
+      "file": "apps/platform-api/src/modules/voc/routes/no-follow-up.ts",
+      "start_line": 12,
+      "end_line": 52,
+      "locator": "apps/platform-api/src/modules/voc/routes/no-follow-up.ts#L12-L52"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/public-updates",
+      "file": "apps/platform-api/src/modules/voc/routes/conversation.ts",
+      "start_line": 26,
+      "end_line": 70,
+      "locator": "apps/platform-api/src/modules/voc/routes/conversation.ts#L26-L70"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/recommendations/:candidate_id/confirm",
+      "file": "apps/platform-api/src/modules/voc/recommendations/routes.ts",
+      "start_line": 66,
+      "end_line": 87,
+      "locator": "apps/platform-api/src/modules/voc/recommendations/routes.ts#L66-L87"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/recommendations/:candidate_id/dismiss",
+      "file": "apps/platform-api/src/modules/voc/recommendations/routes.ts",
+      "start_line": 66,
+      "end_line": 87,
+      "locator": "apps/platform-api/src/modules/voc/recommendations/routes.ts#L66-L87"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/reporter-replies",
+      "file": "apps/platform-api/src/modules/voc/routes/conversation.ts",
+      "start_line": 74,
+      "end_line": 115,
+      "locator": "apps/platform-api/src/modules/voc/routes/conversation.ts#L74-L115"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/:id/request-task",
+      "file": "apps/platform-api/src/modules/voc/routes/conversion.ts",
+      "start_line": 66,
+      "end_line": 106,
+      "locator": "apps/platform-api/src/modules/voc/routes/conversion.ts#L66-L106"
+    },
+    {
+      "method": "POST",
+      "path": "/vocs/similarity-preview",
+      "file": "apps/platform-api/src/modules/voc/similarity-preview/routes.ts",
+      "start_line": 26,
+      "end_line": 59,
+      "locator": "apps/platform-api/src/modules/voc/similarity-preview/routes.ts#L26-L59"
+    },
+    {
+      "method": "PUT",
+      "path": "/permission-groups/:id/shares",
+      "file": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 118,
+      "end_line": 131,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L118-L131"
+    }
+  ],
+  "unparsed": []
+}
