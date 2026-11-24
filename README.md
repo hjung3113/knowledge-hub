@@ -23,7 +23,10 @@ This repository is the **documentation/publishing layer**, not a replacement for
 - `docs/`: architecture, contracts, integration boundaries, roadmap.
 - `.github/workflows/`: lightweight offline document checks.
 
-This is a P0 draft: pages are illustrative, not evidence that any platform component or integration has been verified.
+The portal includes the Finding atlas and five verified Storybook component reference pages (pinned to `hjung3113/analytics-platform` at `5f443aeff4ab5bba800ba19374b51366f81b370d`), alongside illustrative sample pages under [`apps/docs/content/docs/atlas-samples/`](apps/docs/content/docs/atlas-samples/). The portal has no public deployment yet.
+
+- **Finding atlas:** [Analytics Platform atlas](apps/docs/content/docs/system-atlas/platform.mdx), [Finding trace](apps/docs/content/docs/features/finding/index.mdx), [Finding status change flow](apps/docs/content/docs/flows/finding-status-change.mdx), and [Finding partial ERD](apps/docs/content/docs/data-apis/finding-erd.mdx)
+- **Component references:** [`Callout`](apps/docs/content/docs/design-system/components/callout.mdx), [`DetailDrawer`](apps/docs/content/docs/design-system/components/detail-drawer.mdx), [`DetailPanelSectionNav`](apps/docs/content/docs/design-system/components/detail-panel-section-nav.mdx), [`ObjectRow`](apps/docs/content/docs/design-system/components/object-row.mdx), and [`PermissionBlockedPanel`](apps/docs/content/docs/design-system/components/permission-blocked-panel.mdx)
 
 ## Local preview (when the app scaffold is present)
 

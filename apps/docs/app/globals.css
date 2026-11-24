@@ -227,6 +227,15 @@
   color: var(--hub-evidence-unknown-fg);
 }
 
+/* In the wide table layout a prop name and a per-variant condition stay on one line;
+   the stacked layout below 1024px wraps them inside its own cell. */
+@media (min-width: 1024px) {
+  .hub-props-name .hub-code,
+  .hub-prop-variant {
+    white-space: nowrap;
+  }
+}
+
 .hub-props-table {
   inline-size: 100%;
   border-collapse: collapse;
@@ -254,7 +263,7 @@
   border-bottom: 0;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   .hub-props-table thead {
     display: none;
   }
