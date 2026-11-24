@@ -54,6 +54,12 @@ export const sourceRefSchema = z.discriminatedUnion('kind', [
 
 export const atlasAttributes = new Map([
   ['EvidenceStatus', z.strictObject({ status: evidenceStatus })],
+  ['LikeC4', z.strictObject({
+    label: z.string().trim().min(1),
+    model: z.enum(['sample', 'platform']).optional(),
+    viewId: z.string().trim().min(1),
+    frame: z.enum(['tall', 'dense']).optional(),
+  })],
   ['PropsTable', z.strictObject({ component: z.string().trim().min(1) })],
   ['Revision', revisionSchema],
   ['SourceRef', sourceRefSchema],

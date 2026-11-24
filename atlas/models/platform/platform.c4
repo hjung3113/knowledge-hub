@@ -1,4 +1,12 @@
 specification {
+  // Trace layer hues follow the portal legend.
+  color trace-frontend #075985
+  color trace-api #5b21b6
+  color trace-backend #1e40af
+  color trace-database #115e59
+  color trace-external #9d174d
+  color trace-untraced #3f3f46
+
   element system
   element container
   element component
@@ -9,24 +17,28 @@ specification {
 
 model {
   platform = system 'Analytics Platform' {
+    style { color trace-backend; shape rectangle; border dashed; opacity 100% }
     metadata {
       catalogId 'platform'
       evidenceStatus 'verified'
     }
     link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-web/src/menus.ts#L135-L147
     platform_web = container 'platform-web' {
+      style { color trace-frontend; shape browser; border solid; opacity 100% }
       metadata {
         catalogId 'platform_web'
         evidenceStatus 'verified'
       }
       link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-web/src/menus.ts#L135-L147
       finding = component 'Finding' {
+        style { color trace-frontend; shape browser; border solid; opacity 100% }
         metadata {
           catalogId 'finding'
           evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/platform/findings/src/index.ts#L24-L41
         finding_screen_route = component '/flow/findings' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'finding_screen_route'
             evidenceStatus 'verified'
@@ -34,6 +46,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/platform/findings/src/index.ts#L24-L41
         }
         feature_findings = component 'FeatureFindings' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'feature_findings'
             evidenceStatus 'verified'
@@ -41,6 +54,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/platform/findings/src/pages/FeatureFindings.tsx#L11-L20
         }
         findings_screen = component 'FindingsScreen' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'findings_screen'
             evidenceStatus 'verified'
@@ -48,6 +62,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L211-L232
         }
         use_findings_pages = component 'useFindingsPages' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'use_findings_pages'
             evidenceStatus 'verified'
@@ -55,6 +70,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/hooks/useFindingsList.ts#L68-L82
         }
         list_shell = component 'ListShell' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'list_shell'
             evidenceStatus 'verified'
@@ -62,6 +78,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L353-L365
         }
         finding_drawer = component 'FindingDetailDrawer' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'finding_drawer'
             evidenceStatus 'verified'
@@ -69,6 +86,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/platform/findings/src/pages/FindingDrawer.tsx#L8-L13
         }
         feature_detail_drawer = component 'FeatureDetailDrawer' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'feature_detail_drawer'
             evidenceStatus 'verified'
@@ -76,6 +94,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx#L1-L20
         }
         detail_drawer = component 'DetailDrawer' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'detail_drawer'
             evidenceStatus 'verified'
@@ -83,6 +102,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx#L1-L20
         }
         finding_detail_parts = component 'useFindingDetailParts' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'finding_detail_parts'
             evidenceStatus 'verified'
@@ -90,6 +110,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L92-L101
         }
         use_finding_detail = component 'useFindingDetail' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'use_finding_detail'
             evidenceStatus 'verified'
@@ -97,6 +118,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts#L8-L20
         }
         full_finding_detail = component 'FullFindingDetail' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'full_finding_detail'
             evidenceStatus 'verified'
@@ -104,6 +126,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx#L55-L81
         }
         detail_controller = component 'useFindingDetailController' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'detail_controller'
             evidenceStatus 'verified'
@@ -111,6 +134,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts#L137-L153
         }
         status_mutation = component 'useFindingStatusMutation' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'status_mutation'
             evidenceStatus 'verified'
@@ -118,6 +142,7 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts#L23-L31
         }
         owner_field = component 'FindingOwnerField' {
+          style { color trace-frontend; shape browser }
           metadata {
             catalogId 'owner_field'
             evidenceStatus 'verified'
@@ -127,12 +152,14 @@ model {
       }
     }
     platform_api = container 'platform-api' {
+      style { color trace-api; shape component; border dotted; opacity 100% }
       metadata {
         catalogId 'platform_api'
         evidenceStatus 'verified'
       }
       link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/server.ts#L747-L765
       list_operation = component 'GET /findings' {
+        style { color trace-api; shape component }
         metadata {
           catalogId 'list_operation'
           evidenceStatus 'verified'
@@ -140,6 +167,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L88-L129
       }
       list_handler = component 'GET /findings handler' {
+        style { color trace-api; shape component }
         metadata {
           catalogId 'list_handler'
           evidenceStatus 'verified'
@@ -147,6 +175,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L88-L129
       }
       detail_operation = component 'GET /findings/:id' {
+        style { color trace-api; shape component }
         metadata {
           catalogId 'detail_operation'
           evidenceStatus 'verified'
@@ -154,6 +183,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L131-L155
       }
       detail_handler = component 'GET /findings/:id handler' {
+        style { color trace-api; shape component }
         metadata {
           catalogId 'detail_handler'
           evidenceStatus 'verified'
@@ -161,6 +191,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L131-L155
       }
       patch_operation = component 'PATCH /findings/:id' {
+        style { color trace-api; shape component }
         metadata {
           catalogId 'patch_operation'
           evidenceStatus 'verified'
@@ -168,6 +199,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L229-L265
       }
       patch_handler = component 'PATCH /findings/:id handler' {
+        style { color trace-api; shape component }
         metadata {
           catalogId 'patch_handler'
           evidenceStatus 'verified'
@@ -175,6 +207,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L229-L265
       }
       finding_service = component 'createFindingsService' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'finding_service'
           evidenceStatus 'verified'
@@ -182,6 +215,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/service.ts#L20-L37
       }
       list_findings = component 'listFindings' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'list_findings'
           evidenceStatus 'verified'
@@ -189,6 +223,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L100-L126
       }
       get_finding = component 'getFinding' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'get_finding'
           evidenceStatus 'verified'
@@ -196,6 +231,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L65-L81
       }
       patch_finding = component 'patchFinding' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'patch_finding'
           evidenceStatus 'verified'
@@ -203,6 +239,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L168-L190
       }
       list_findings_by_workspace = component 'listFindingsByWorkspace' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'list_findings_by_workspace'
           evidenceStatus 'verified'
@@ -210,6 +247,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L158-L186
       }
       count_list_rows = component 'countListRows' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'count_list_rows'
           evidenceStatus 'verified'
@@ -217,6 +255,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L158-L186
       }
       execution_predicate = component 'findingExecutionPredicate' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'execution_predicate'
           evidenceStatus 'verified'
@@ -224,6 +263,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/recovery-read.ts#L11-L13
       }
       find_by_id = component 'findFindingById' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'find_by_id'
           evidenceStatus 'verified'
@@ -231,6 +271,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82
       }
       find_source_link = component 'findCreatedFindingSourceLink' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'find_source_link'
           evidenceStatus 'verified'
@@ -238,6 +279,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L207-L231
       }
       lock_finding = component 'lockFindingById' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'lock_finding'
           evidenceStatus 'verified'
@@ -245,6 +287,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L123-L139
       }
       update_status = component 'updateFindingStatus' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'update_status'
           evidenceStatus 'verified'
@@ -252,6 +295,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L194-L245
       }
       insert_comment = component 'insertFindingComment' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'insert_comment'
           evidenceStatus 'verified'
@@ -259,6 +303,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L194-L245
       }
       validate_owner = component 'validateOwner' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'validate_owner'
           evidenceStatus 'verified'
@@ -266,6 +311,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L214-L232
       }
       find_owner_team = component 'findResponsibilityTeam' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'find_owner_team'
           evidenceStatus 'verified'
@@ -273,6 +319,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/responsibility-read-projections.ts#L6-L13
       }
       lock_owner_actor = component 'lockWorkspaceActor' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'lock_owner_actor'
           evidenceStatus 'verified'
@@ -280,6 +327,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/auth/actor-lookup.ts#L64-L82
       }
       update_owner = component 'updateFindingOwner' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'update_owner'
           evidenceStatus 'verified'
@@ -287,6 +335,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L364-L381
       }
       lock_recovery = component 'lockRecoveryCommand' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'lock_recovery'
           evidenceStatus 'verified'
@@ -294,6 +343,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/recovery-command-lock.ts#L4-L9
       }
       idempotency = component 'runIdempotent' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'idempotency'
           evidenceStatus 'verified'
@@ -301,6 +351,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L144-L175
       }
       audit = component 'auditService.record' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'audit'
           evidenceStatus 'verified'
@@ -308,6 +359,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/audit/audit-service.ts#L43-L61
       }
       owner_recovery = component 'RecoveryRecorder' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'owner_recovery'
           evidenceStatus 'verified'
@@ -315,6 +367,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/recorder.ts#L52-L68
       }
       outcome_recovery = component 'OutcomeRecoveryRecorder' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'outcome_recovery'
           evidenceStatus 'verified'
@@ -322,6 +375,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/surveys/recovery-presentation.ts#L36-L105
       }
       finding_auth = component 'Finding authorization' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'finding_auth'
           evidenceStatus 'verified'
@@ -329,6 +383,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/authorization.ts#L18-L98
       }
       list_system_candidates = component 'listPrimaryManagedSystemIds' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'list_system_candidates'
           evidenceStatus 'verified'
@@ -336,6 +391,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L188-L198
       }
       permission_check = component 'CheckService.checkCapability' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permission_check'
           evidenceStatus 'verified'
@@ -343,6 +399,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/permissions/check-service.ts#L171-L194
       }
       highlight_query = component 'listEvidenceHighlightsByFinding' {
+        style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'highlight_query'
           evidenceStatus 'verified'
@@ -350,6 +407,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L346-L370
       }
       dynamic_sql = component '런타임 SQL 조합 (미추적)' {
+        style { color trace-untraced; shape bucket }
         metadata {
           catalogId 'dynamic_sql'
           evidenceStatus 'unknown'
@@ -358,12 +416,14 @@ model {
       }
     }
     postgresql = store 'PostgreSQL' {
+      style { color trace-database; shape storage; border solid; opacity 100% }
       metadata {
         catalogId 'postgresql'
         evidenceStatus 'verified'
       }
       link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/client.ts#L51-L70
       findings = object 'finding.findings' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'findings'
           evidenceStatus 'verified'
@@ -371,6 +431,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L15-L92
       }
       finding_comments = object 'finding.finding_comments' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'finding_comments'
           evidenceStatus 'verified'
@@ -378,6 +439,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L94-L132
       }
       evidence_highlights = object 'finding.evidence_highlights' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'evidence_highlights'
           evidenceStatus 'verified'
@@ -385,6 +447,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L134-L184
       }
       audit_log = object 'core.audit_log' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'audit_log'
           evidenceStatus 'verified'
@@ -392,6 +455,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L249-L255
       }
       idempotency_keys = object 'core.idempotency_keys' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'idempotency_keys'
           evidenceStatus 'verified'
@@ -399,6 +463,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L591-L602
       }
       entity_links_app = object 'core.entity_links_app' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'entity_links_app'
           evidenceStatus 'verified'
@@ -406,6 +471,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0064_canonical_read_boundary.sql#L20-L35
       }
       workspaces = object 'core.workspaces' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'workspaces'
           evidenceStatus 'verified'
@@ -413,6 +479,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L50-L55
       }
       actors = object 'core.actors' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'actors'
           evidenceStatus 'verified'
@@ -420,6 +487,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L97-L105
       }
       teams = object 'core.teams' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'teams'
           evidenceStatus 'verified'
@@ -427,6 +495,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L373-L381
       }
       managed_systems = object 'core.managed_systems' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'managed_systems'
           evidenceStatus 'verified'
@@ -434,6 +503,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L401-L412
       }
       analytics_areas = object 'core.analytics_areas' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'analytics_areas'
           evidenceStatus 'verified'
@@ -441,6 +511,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L459-L469
       }
       entity_links = object 'core.entity_links' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'entity_links'
           evidenceStatus 'verified'
@@ -448,6 +519,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/core.ts#L493-L505
       }
       milestones = object 'task.milestones' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'milestones'
           evidenceStatus 'verified'
@@ -455,6 +527,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L19-L26
       }
       excerpt_approvals = object 'survey.survey_response_excerpt_approvals' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'excerpt_approvals'
           evidenceStatus 'verified'
@@ -462,6 +535,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L195-L203
       }
       recovery_identities = object 'dashboard.recovery_identities' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'recovery_identities'
           evidenceStatus 'verified'
@@ -469,6 +543,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L17-L22
       }
       recovery_history = object 'dashboard.recovery_history' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'recovery_history'
           evidenceStatus 'verified'
@@ -476,6 +551,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L47-L53
       }
       outcome_identities = object 'survey.outcome_recovery_identities' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'outcome_identities'
           evidenceStatus 'verified'
@@ -483,6 +559,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey-recovery.ts#L17-L24
       }
       outcome_history = object 'survey.outcome_recovery_history' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'outcome_history'
           evidenceStatus 'verified'
@@ -490,6 +567,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey-recovery.ts#L54-L60
       }
       permission_grants = object 'permission.permission_grants' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'permission_grants'
           evidenceStatus 'verified'
@@ -497,6 +575,7 @@ model {
         link https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/permission.ts#L60-L72
       }
       permission_denies = object 'permission.permission_denies' {
+        style { color trace-database; shape storage }
         metadata {
           catalogId 'permission_denies'
           evidenceStatus 'verified'
@@ -505,6 +584,7 @@ model {
       }
     }
     storybook = external 'Storybook' {
+      style { color trace-external; shape document }
       metadata {
         catalogId 'storybook'
         evidenceStatus 'verified'
@@ -513,6 +593,7 @@ model {
     }
   }
   analytics = external '사내 분석 서버 (미추적)' {
+    style { color trace-untraced; shape bucket }
     metadata {
       catalogId 'analytics'
       evidenceStatus 'unknown'
@@ -604,17 +685,28 @@ views {
     title '시스템 컨텍스트'
     include platform
     include analytics
+    style analytics { padding xs }
   }
   view platform_containers {
     title '컨테이너'
+    autoLayout TopBottom 35 25
+    style * { size sm; textSize xl }
     include platform.platform_web
     include platform.platform_api
     include platform.postgresql
     include platform.storybook
     include analytics
+    style analytics { size md; textSize md; padding xs }
   }
-  view finding_components {
-    title 'Finding 컴포넌트'
+  view finding_frontend {
+    title 'Finding 화면에서 API까지'
+    autoLayout TopBottom 35 25
+    style * { size sm; textSize lg; padding xs }
+    style platform.platform_web.finding.finding_drawer,
+      platform.platform_web.finding.finding_detail_parts,
+      platform.platform_api.patch_operation { textSize md }
+    style platform.platform_web.finding.detail_controller,
+      platform.platform_web.finding.status_mutation { size md; textSize md }
     include platform.platform_web.finding.finding_screen_route
     include platform.platform_web.finding.feature_findings
     include platform.platform_web.finding.findings_screen
@@ -626,6 +718,24 @@ views {
     include platform.platform_web.finding.detail_controller
     include platform.platform_web.finding.status_mutation
     include platform.platform_web.finding.owner_field
+    include platform.platform_api.list_operation
+    include platform.platform_api.detail_operation
+    include platform.platform_api.patch_operation
+  }
+  view finding_api_database {
+    title 'Finding API에서 데이터베이스까지'
+    autoLayout LeftRight 35 25
+    style * { size sm; textSize sm; padding xs }
+    // Keep long identifiers and the Korean bucket label on one line.
+    style platform.platform_api.dynamic_sql,
+      platform.platform_api.patch_handler,
+      platform.platform_api.highlight_query,
+      platform.platform_api.find_source_link,
+      platform.platform_api.list_system_candidates,
+      platform.platform_api.permission_check,
+      platform.postgresql.permission_grants,
+      platform.postgresql.permission_denies,
+      platform.postgresql.evidence_highlights { size md }
     include platform.platform_api.list_operation
     include platform.platform_api.detail_operation
     include platform.platform_api.patch_operation
