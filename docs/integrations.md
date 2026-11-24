@@ -7,7 +7,7 @@ Keep existing `@ap/ui`, `@ap/components` and Stories in the source repository. D
 1. The platform runs **Storybook 10.6.7** (`@storybook/react-vite`, `@storybook/addon-docs`) in `tooling/storybook`. It has no `@storybook/addon-mcp` and no component manifest; do not plan on Storybook 11 features until the platform upgrades.
 2. Props tables are generated in Storybook from SDK TypeScript (`react-docgen-typescript`). Knowledge Hub links to those pages instead of re-rendering props.
 3. For unattended CI: validate Story IDs against the deployed `index.json` (v5) and read source from a Git snapshot at a pinned SHA. No live dev server.
-4. Link to the deployed Storybook build (`https://hjung3113.github.io/analytics-platform/storybook/`); the URL includes the Story ID.
+4. Storybook SourceRefs link to the deployed build by Story ID and show the separate source SHA used for verification. The deployed URL follows the live build.
 
 ## AFFiNE self-hosted
 
@@ -30,7 +30,7 @@ Official: https://getaffineapp.com/mcp
 - Use standalone Next.js application under `apps/docs`, not a migration of the existing React/Vite app.
 - Build static, versioned content from MDX files within `apps/docs/content/docs`.
 - Base route is `/docs`. Search stays disabled: the decided deployment is a static export (D4; nothing is deployed yet), so there is no server search endpoint. A static index is a later option.
-- Use Fumadocs UI components as the initial visual grammar; later map to compatible `@ap/ui` design tokens, without directly importing a browser-only package into SSR.
+- Use the Fumadocs neutral theme with Hub-owned evidence and trace tokens. Mapping compatible `@ap/ui` design tokens depends on an owner decision about a shared look.
 - Dependencies are pinned by `apps/docs/package-lock.json`; CI `docs-build` runs `npm ci`, build and typecheck.
 - LikeC4 (`likec4` 1.61.1, generated React component loaded client-side) and Mermaid (`mermaid` 12.3.0 through the Fumadocs remark integration) render inside the portal; sample pages under `/docs/atlas-samples/`. Models live in `atlas/models/`. Node 22.23.3 or newer is required by the LikeC4 generator.
 

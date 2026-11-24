@@ -36,6 +36,8 @@ test('validates title, status and provenance using the shared schema', () => {
     ['title: Page\n', /frontmatter status/],
     ['title: Page\nstatus: verified\n' + metadata, /frontmatter source_revision.*Required/],
     ['title: Page\nstatus: verified\n' + metadata + 'source_revision: bad\n', /frontmatter source_revision/],
+    ['title: Page\nstatus: reviewed\nsource_repository: malformed\n', /frontmatter source_repository/],
+    ['title: Page\nstatus: reviewed\nsource_revision: ' + revision + '\n', /frontmatter source_repository.*Required/],
     ["title: Page\nstatus: reviewed\nverified_at: '2026-02-29'\n", /frontmatter verified_at/],
     ['title: Page\nstatus: draft\n' + metadata, /frontmatter verified_at.*Forbidden/],
     ['title: Page\nstatus: sample\n' + metadata, /frontmatter verified_at.*Forbidden/],
@@ -62,6 +64,68 @@ test('accepts string attributes and actual code spans and blocks', () => {
     '\n- sample\n  ```mdx\n  {sample}\n  ```',
   ].join('\n\n');
   assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
+});
+
+test('accepts atlas components with valid literal attributes', () => {
+  const rev = '5f443aeff4ab5bba800ba19374b51366f81b370d';
+  const git = `kind="git" repo="owner/name" rev="${rev}" path="docs/path with spaces.md"`;
+  const body = [
+    '<EvidenceStatus status="blocked" />',
+    '<TraceLayer layer="untraced" />',
+    `<SourceRef ${git} lines="L24-L41" status="verified" />`,
+    `<SourceRef ${git} lines="L24" />`,
+    `<SourceRef ${git} />`,
+    `<SourceRef kind="storybook" storyId="기초-색--docs" rev="${rev}" />`,
+    `<SourceRef kind="storybook" storyId="폼-button--default" rev="${rev}" />`,
+    '<SourceRef kind="document" url="https://github.com/owner/name/issues/2" label="Issue" />',
+    '<SourceRef kind="document" url="https://github.com/owner/name/milestones" />',
+    '<Revision status="sample" />',
+    `<Revision status="verified" source_repository="owner/name" source_revision="${rev}" verified_at="2026-11-25" />`,
+  ].join('\n\n');
+  assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
+});
+
+test('rejects missing, malformed and nonliteral atlas attributes', () => {
+  const rev = '5f443aeff4ab5bba800ba19374b51366f81b370d';
+  const git = `kind="git" repo="owner/name" rev="${rev}" path="docs/page.md"`;
+  const cases = [
+    [`<SourceRef ${git.replace(rev, '1234567')} />`, /SourceRef rev.*40-hex/],
+    [`<SourceRef ${git.replace(rev, 'z'.repeat(40))} />`, /SourceRef rev.*40-hex/],
+    [`<SourceRef ${git.replace('owner/name', 'owner/name/other')} />`, /SourceRef repo.*owner\/name/],
+    [`<SourceRef ${git.replace('docs/page.md', '../page.md')} />`, /SourceRef path/],
+    [`<SourceRef ${git} lines="24-41" />`, /SourceRef lines/],
+    [`<SourceRef ${git} lines="L0" />`, /SourceRef lines/],
+    [`<SourceRef ${git} lines="L41-L24" />`, /SourceRef lines/],
+    [`<SourceRef ${git} lines="L9007199254740993-L9007199254740992" />`, /SourceRef lines/],
+    ['<SourceRef kind="affine" />', /SourceRef kind/],
+    ['<SourceRef />', /SourceRef kind/],
+    [`<SourceRef ${git} status="draft" />`, /SourceRef status/],
+    [`<SourceRef kind="git" repo="owner/name" rev="${rev}" />`, /SourceRef path/],
+    [`<SourceRef kind="storybook" rev="${rev}" />`, /SourceRef storyId/],
+    ['<SourceRef kind="storybook" storyId="book--docs" />', /SourceRef rev/],
+    ['<SourceRef kind="storybook" storyId="book--docs" rev="abcdef0" />', /SourceRef rev/],
+    ['<SourceRef kind="document" />', /SourceRef url/],
+    ['<SourceRef kind="document" url="http://github.com/owner/name" />', /SourceRef url/],
+    ['<SourceRef kind="document" url="https://github.com.example/owner/name" />', /SourceRef url/],
+    ['<SourceRef kind="document" url="https://github.com@other.example/owner/name" />', /SourceRef url/],
+    ['<SourceRef kind="document" url="https://github.com/owner/name" rev="short" />', /SourceRef attributes.*rev/],
+    ['<SourceRef kind="document" url={"https://github.com/owner/name"} />', /plain string literal/],
+    ['<EvidenceStatus status={"verified"} />', /plain string literal/],
+    ['<EvidenceStatus status="sample" />', /EvidenceStatus status/],
+    ['<EvidenceStatus status="verified" status="unknown" />', /duplicate status|MDX parse error/],
+    ['<EvidenceStatus />', /EvidenceStatus status/],
+    ['<TraceLayer layer="worker" />', /TraceLayer layer/],
+    ['<TraceLayer />', /TraceLayer layer/],
+    ['<Revision status="blocked" />', /Revision status/],
+    ['<Revision />', /Revision status/],
+    ['<Revision status="verified" />', /Revision source_revision.*Required/],
+    ['<Revision status="reviewed" source_repository="owner/name" source_revision="123" />', /Revision source_revision/],
+    ['<Revision status="reviewed" source_repository="wrong" />', /Revision source_repository/],
+    ['<Revision status="draft" verified_at="2026-11-25" />', /Revision verified_at.*Forbidden/],
+  ];
+  for (const [body, expected] of cases) {
+    assertIssue({ 'index.mdx': page(body) }, expected);
+  }
 });
 
 test('rejects disallowed JSX, attributes, expressions and ESM', () => {

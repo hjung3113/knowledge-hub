@@ -20,14 +20,25 @@ The search box is disabled on purpose. There is no backend index or source-groun
 ## Content
 
 - Published MDX lives at `content/docs/**/*.mdx`.
-- `content/docs/meta.json` controls root navigation.
+- `content/docs/meta.json` orders the nine top-level sections. Add child entries by filename stem or folder name in the section's `meta.json` `pages` array. Each section's `index.mdx` supplies its landing page.
 - Component demos remain in the source repository's Storybook.
-- Every page needs `status: draft`, `sample`, `reviewed` or `verified`. A verified page needs `source_repository`, a full Git `source_revision` and a calendar date in `verified_at` (`YYYY-MM-DD`). Draft and sample pages omit `verified_at`. Quote an all-numeric SHA so YAML reads it as a string.
+- Every page displays its `status: draft`, `sample`, `reviewed` or `verified`. With a revision it also displays the `source_repository` (`owner/name`), a link to the full Git `source_revision` and the `verified_at` calendar date (`YYYY-MM-DD`) when present. Verified pages require all three fields. Draft and sample pages omit `verified_at`. Quote an all-numeric SHA so YAML reads it as a string.
 - To allow an MDX component, register it in [the MDX component provider](components/mdx.tsx) if Fumadocs does not already provide it. Add its tag name as one entry in [the allowlist](mdx-allowlist.json). Use quoted string attributes in MDX. `LikeC4` and `Mermaid` are registered this way; Mermaid diagrams are written as fenced `mermaid` blocks.
-- Run `npm run check:mdx` to check allowed MDX syntax, frontmatter and local content links with the build parser and schema. This gate runs before every `npm run build` and `npm run dev`. Run `npm test` to test the gate.
+- Run `npm run check:mdx` to check allowed MDX syntax, atlas attributes, frontmatter and local content links with the build parser and schema. This gate runs before every `npm run build` and `npm run dev`. Run `npm test` to test the gate.
 - Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors.
 - The atlas samples live at `/docs/atlas-samples/likec4/` and `/docs/atlas-samples/mermaid/`. Both contain hand-written examples. LikeC4 reads `../../atlas/models/sample/` during generation, and the Mermaid source is in the sample MDX.
 - `npm run dev` and `npm run build` generate the LikeC4 views automatically. Run `npm run likec4:gen` after editing the sample model during an existing dev session.
+
+### Atlas components
+
+| Component | Quoted MDX attributes |
+| --- | --- |
+| `EvidenceStatus` | `status` accepts `verified`, `inferred`, `unknown` or `blocked`. |
+| `TraceLayer` | `layer` accepts `frontend`, `api`, `backend`, `database`, `external` or `untraced`. |
+| `SourceRef` | With `kind="git"`, supply `repo` (`owner/name`), `rev` (40-hex SHA) and repository-relative `path`. Optionally supply `lines` in `L24` or `L24-L41` form. With `kind="storybook"`, supply `storyId` and `rev` (40-hex verification SHA). With `kind="document"`, supply a GitHub HTTPS `url` and optional `label`. All three kinds accept an optional evidence `status`. |
+| `Revision` | Uses the page provenance field names and rules above. The layout already supplies it for each page. |
+
+The live legend is at `/docs/design-system/tokens/`. Storybook links use the deployed build and display the source SHA used to verify the reference. The offline MDX gate checks the locator format. Verify the source and claim before publishing.
 
 ## Static export
 
