@@ -47,6 +47,7 @@ export const sourceRefSchema = z.discriminatedUnion('kind', [
     kind: z.literal('storybook'),
     storyId: z.string().regex(/^[^\s/?#\\\x00-\x1f\x7f]+$/, 'Expected a Story ID'),
     rev: revision,
+    batchRev: revision.optional(),
     status,
   }),
   z.strictObject({ kind: z.literal('document'), url: githubUrl, label: z.string().trim().min(1).optional(), status }),

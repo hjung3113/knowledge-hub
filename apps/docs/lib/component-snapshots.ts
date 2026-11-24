@@ -55,6 +55,7 @@ export interface StorybookIndexSnapshot {
     kind: string;
     repository: string;
     revision: string;
+    observed_revision?: string;
     locator: string;
     entry_count: number;
   };

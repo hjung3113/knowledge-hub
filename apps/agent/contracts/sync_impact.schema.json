@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/knowledge-hub/sync-impact.schema.json",
+  "title": "Deterministic Documentation Sync Impact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["batch_date", "repository", "base", "head", "decision", "input_hash", "pr_numbers", "commits", "changed_paths", "documents", "remove_paths", "storybook"],
+  "properties": {
+    "batch_date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "repository": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?![\\s\\S])"
+    },
+    "base": {"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"},
+    "head": {"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"},
+    "decision": {"enum": ["skip", "hold", "publish"]},
+    "input_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"},
+    "pr_numbers": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+    "commits": {"type": "array", "items": {"$ref": "#/$defs/commit"}},
+    "changed_paths": {"type": "array", "items": {"$ref": "#/$defs/change"}},
+    "uncitable_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
+    "remove_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "storybook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["carried_forward", "observed_revision", "reverified"],
+      "properties": {
+        "carried_forward": {"type": "boolean"},
+        "observed_revision": {"anyOf": [{"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"}, {"type": "null"}]},
+        "reverified": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "old_path", "new_path"],
+      "properties": {
+        "status": {"type": "string", "pattern": "^[ADMTUR][0-9]*(?![\\s\\S])"},
+        "old_path": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "new_path": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "uncitable_old_path": {"type": "string", "description": "Printable representation of a non-UTF-8 old path"},
+        "uncitable_new_path": {"type": "string", "description": "Printable representation of a non-UTF-8 new path"}
+      }
+    },
+    "commit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha", "subject", "pr_numbers", "paths"],
+      "properties": {
+        "sha": {"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"},
+        "subject": {"type": "string"},
+        "pr_numbers": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "paths": {"type": "array", "items": {"$ref": "#/$defs/change"}}
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc_id", "decision", "sources"],
+      "properties": {
+        "doc_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*(?:/[a-z0-9][a-z0-9_-]*)*(?![\\s\\S])"},
+        "decision": {"enum": ["unaffected", "review", "hold"]},
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "kind", "classification", "old", "new"],
+      "properties": {
+        "ref": {"type": "string", "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"},
+        "kind": {"type": "string", "minLength": 1},
+        "classification": {"enum": ["unchanged", "moved", "changed", "missing"]},
+        "hold_reason": {"type": "string", "minLength": 1},
+        "old": {"$ref": "#/$defs/locator"},
+        "new": {"anyOf": [{"$ref": "#/$defs/locator"}, {"type": "null"}]}
+      }
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "kind", "repository", "revision", "content_hash", "locator"],
+      "properties": {
+        "ref": {"type": "string", "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"},
+        "kind": {"type": "string", "minLength": 1},
+        "repository": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?![\\s\\S])"
+        },
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"},
+        "observed_revision": {"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"},
+        "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"},
+        "locator": {"type": "string", "minLength": 1},
+        "path": {"type": "string"},
+        "story_id": {"type": "string"},
+        "endpoint_id": {"type": "string"},
+        "schema": {"type": "string"},
+        "table": {"type": "string"},
+        "view": {"type": "string"},
+        "method": {"type": "string"},
+        "url": {"type": "string"},
+        "workspace_id": {"type": "string"},
+        "document_id": {"type": "string"},
+        "start_line": {"type": "integer", "minimum": 1},
+        "end_line": {"type": "integer", "minimum": 1},
+        "component": {"type": "string"},
+        "prop": {"type": "string"}
+      }
+    }
+  }
+}

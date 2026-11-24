@@ -1,0 +1,1010 @@
+"""Deterministic sync, inert rendering and local-only publishing fixtures."""
+
+import contextlib
+import html
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
+
+from automation.collectors.bundle import vc
+from automation.collectors.snapshot import collect_snapshots
+from automation.render import one_line, render_proposal
+from automation.sync.artifacts import input_hash, write_json
+from automation.sync.inspect import inspect
+from automation.sync.pages import DOCS, index_refs
+from automation.sync.publish import Runner, pr_body, publish
+from scripts.validate_docs import validate
+
+
+ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY = "hjung3113/analytics-platform"
+BATCH = "2026-11-25"
+SNAPSHOTS = Path("atlas/snapshots/analytics-platform")
+POLICY = Path("automation/policy/sources.json")
+
+
+def git(root, *args):
+    return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def commit(root, message):
+    git(root, "add", "-A")
+    git(root, "-c", "user.name=Sync Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-m", message)
+    return git(root, "rev-parse", "HEAD")
+
+
+def write(root, path, text):
+    target = root / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    return target
+
+
+def policy(root):
+    write_json(root / POLICY, {"default_classification": "unknown", "repositories": {REPOSITORY: "public"}})
+
+
+def locator(ref, path, first=None, last=None):
+    result = dict(ref=ref, kind="git", path=path)
+    if first is not None:
+        result["start_line"] = first
+    if last is not None:
+        result["end_line"] = last
+    return result
+
+
+class InspectTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name).resolve()
+        self.repo = self.path / "platform"
+        self.repo.mkdir()
+        git(self.repo, "init", "-b", "main")
+        self.hub = self.path / "hub"
+        policy(self.hub)
+        write(self.repo, "rename.ts", "prefix\nmove me\n" + "keep this line across the rename\n" * 30)
+        write(self.repo, "edited.ts", "prefix\nedit me\nstay\ngone\nend\n")
+        write(self.repo, "unchanged.ts", "stay\n")
+        self.endpoint = "packages/sdk/contract-schemas/endpoints.json"
+        write_json(self.repo / self.endpoint, [{"id": "find", "menuId": "menu", "permission": "read"}])
+        self.base = commit(self.repo, "base")
+        raw = self.path / "stories.json"
+        write_json(raw, {"entries": {"test--default": {"id": "test--default", "type": "story", "title": "Test"}}})
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS,
+                          storybook_index=raw, storybook_fetched_at="2026-11-24T00:00:00Z", storybook_deployment="1")
+        write(self.hub, DOCS / "decisions-operations/index.mdx", "---\ntitle: 운영\nstatus: draft\n---\n")
+        (self.repo / "rename.ts").rename(self.repo / "moved.ts")
+        moved = self.repo / "moved.ts"
+        moved.write_text("insert at start\n" + moved.read_text())
+        write(self.repo, "edited.ts", "prefix\nnew version\nstay\nend\n")
+        write_json(self.repo / self.endpoint, [{"id": "find", "menuId": "menu", "permission": "write"}])
+        self.head = commit(self.repo, "change evidence (#5)")
+
+        git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
+
+    def spec(self, name, locators):
+        write_json(self.hub / f"atlas/specs/{name}.json", {
+            "bundle_id": name, "target_doc_id": f"features/{name}", "repository": REPOSITORY,
+            "revision": self.base, "locators": locators,
+        })
+
+    def cite_view(self):
+        folder = "apps/platform-api/migrations"
+        write(self.repo, f"{folder}/0001_create.sql", "CREATE VIEW core.cited AS SELECT 1;\n")
+        self.base = commit(self.repo, "create cited view")
+        (self.hub / SNAPSHOTS / "storybook-index.json").unlink()
+        (self.hub / SNAPSHOTS / "storybook-index.raw.json").unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("view", [dict(ref="view", kind="db_view", schema="core", view="cited")])
+        return folder
+
+    def test_later_view_rename_or_schema_move_holds_missing_citation(self):
+        folder = self.cite_view()
+        for clause in ("RENAME TO renamed", "SET SCHEMA moved"):
+            with self.subTest(clause=clause):
+                write(self.repo, f"{folder}/0002_change.sql", f"ALTER VIEW core.cited {clause};\n")
+                head = commit(self.repo, clause)
+                git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+                impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
+                self.assertEqual(impact["decision"], "hold")
+                self.assertEqual(impact["documents"][0]["sources"][0]["classification"], "missing")
+
+    def test_unresolved_view_migration_holds_with_location(self):
+        folder = self.cite_view()
+        path = f"{folder}/0002_dynamic.sql"
+        for name in ("other.unrelated", "other.cited", "%I"):
+            with self.subTest(name=name):
+                write(self.repo, path, f"-- synthetic fixture\nDO $$ BEGIN EXECUTE 'ALTER VIEW {name} RENAME TO moved'; END $$;\n")
+                head = commit(self.repo, f"dynamic change for {name}")
+                git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+                out = self.path / head
+                impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+                if name == "other.unrelated":
+                    self.assertEqual(impact["decision"], "skip")
+                else:
+                    self.assertEqual(impact["decision"], "hold")
+                    self.assertIn(f"{path}#L2", impact["documents"][0]["sources"][0]["hold_reason"])
+                    self.assertIn("Unresolved view change at", (out / "summary.md").read_text())
+
+    def cite_view_with_recorded_unresolved_change(self):
+        folder = self.cite_view()
+        write(self.repo, f"{folder}/0002_dynamic.sql",
+              "DO $$ BEGIN EXECUTE 'ALTER VIEW core.cited RENAME TO moved'; END $$;\n")
+        self.base = commit(self.repo, "record the unresolved change in the base snapshot")
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("view", [dict(ref="view", kind="db_view", schema="core", view="cited")])
+        return folder
+
+    def test_recorded_unresolved_view_change_does_not_hold_later_batch(self):
+        self.cite_view_with_recorded_unresolved_change()
+        write(self.repo, "unrelated.txt", "unrelated synthetic change\n")
+        head = commit(self.repo, "change an unrelated file")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
+        self.assertEqual(impact["decision"], "skip")
+
+    def test_changed_format_argument_in_recorded_view_change_holds(self):
+        folder = self.cite_view()
+        path = f"{folder}/0002_dynamic.sql"
+        sql = "DO $$ BEGIN EXECUTE format('ALTER VIEW core.%I RENAME TO moved', '{}'); END $$;\n"
+        write(self.repo, path, sql.format("unrelated"))
+        self.base = commit(self.repo, "record unresolved view change")
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("view", [dict(ref="view", kind="db_view", schema="core", view="cited")])
+        write(self.repo, path, sql.format("cited"))
+        head = commit(self.repo, "change unresolved view argument")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
+        self.assertEqual(impact["decision"], "hold")
+        self.assertEqual(impact["documents"][0]["sources"][0]["hold_reason"],
+                         f"Unresolved view change at {path}#L1")
+
+    def test_legacy_unresolved_view_change_matches_pinned_base(self):
+        self.cite_view_with_recorded_unresolved_change()
+        path = self.hub / SNAPSHOTS / "db-views.json"
+        snapshot = vc.read_json(path)
+        snapshot["unresolved"][0].pop("content_hash", None)
+        write_json(path, snapshot)
+        write(self.repo, "unrelated.txt", "unrelated synthetic change\n")
+        head = commit(self.repo, "change an unrelated file")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
+        self.assertEqual(impact["decision"], "skip")
+
+    def test_legacy_unresolved_view_change_holds_without_pinned_base_match(self):
+        folder = self.cite_view()
+        path = f"{folder}/0002_dynamic.sql"
+        snapshot_path = self.hub / SNAPSHOTS / "db-views.json"
+        snapshot = vc.read_json(snapshot_path)
+        snapshot["unresolved"] = [
+            dict(file=path, line=1, kind="dynamic_alter", source=dict(schema="core", view="cited"),
+                 target=dict(schema="core", view="moved")),
+        ]
+        write_json(snapshot_path, snapshot)
+        write(self.repo, path, "DO $$ BEGIN EXECUTE 'ALTER VIEW core.cited RENAME TO moved'; END $$;\n")
+        head = commit(self.repo, "add DDL missing from the pinned base")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / head, BATCH)
+        self.assertEqual(impact["decision"], "hold")
+        self.assertEqual(impact["documents"][0]["sources"][0]["hold_reason"],
+                         f"Unresolved view change at {path}#L1")
+
+    def test_new_unresolved_view_change_holds_with_its_own_location(self):
+        folder = self.cite_view_with_recorded_unresolved_change()
+        path = f"{folder}/0003_dynamic.sql"
+        write(self.repo, path, "-- synthetic fixture\nDO $$ BEGIN EXECUTE 'ALTER VIEW core.cited RENAME TO moved'; END $$;\n")
+        head = commit(self.repo, "add another unresolved change")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / head
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "hold")
+        reason = f"Unresolved view change at {path}#L2"
+        source = impact["documents"][0]["sources"][0]
+        self.assertEqual(source["classification"], "missing")
+        self.assertEqual(source["hold_reason"], reason)
+        self.assertIn(reason, html.unescape((out / "summary.md").read_text()))
+
+    def test_publish_repin_sources_pages_catalog_and_summary_deterministically(self):
+        self.spec("stable", [locator("moved", "rename.ts", 2, 2), locator("same", "unchanged.ts", 1),
+                             dict(ref="story", kind="storybook", story_id="test--default")])
+        self.spec("review", [locator("edit", "edited.ts", 2), dict(ref="endpoint", kind="endpoint", endpoint_id="find")])
+        catalog = {"catalog_id": "review", "bundle_id": "review", "repository": REPOSITORY, "revision": self.base,
+                   "edges": [], "nodes": [{
+                       "id": "node", "kind": "document", "title": "Example", "description": "Fixture",
+                       "owner": {"repository": REPOSITORY}, "status": "verified", "evidence_refs": ["edit"],
+                       "revision": self.base, "sensitivity": "public", "verified_at": "2026-11-24T00:00:00Z",
+                   }]}
+        write_json(self.hub / "atlas/catalog/review.json", catalog)
+        opening = (f"---\r\ntitle: Test # keep\r\nstatus: verified\r\nsource_repository: {REPOSITORY}\r\n"
+                   f"source_revision: '{self.base}' # keep\r\nverified_at: '2026-11-24'\r\n---\r\n")
+        moved = f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="rename.ts" lines="L2-L2" />'
+        changed = moved.replace("rename.ts", "edited.ts").replace("L2-L2", "L2").replace(" />", ' status="verified" />')
+        story = f'<SourceRef kind="storybook" storyId="test--default" rev="{self.base}" />'
+        examples = (f"`{moved}`\r\n\r\n~~~mdx\r\n{moved}\r\n~~~\r\n\r\n"
+                    f"> ```mdx\r\n> {moved}\r\n\r\n"
+                    f"- ```mdx\r\n  {moved}\r\n\r\n")
+        stable_text = opening + examples + f"{moved}\r\n{story}\r\n"
+        stable_page = self.hub / DOCS / "features/stable/index.mdx"
+        stable_page.parent.mkdir(parents=True)
+        stable_page.write_bytes(stable_text.encode())
+        review_page = self.hub / DOCS / "features/review.mdx"
+        review_page.write_bytes((opening + changed + "\r\n").encode())
+
+        result = self.path / "result"
+        impact = inspect(self.repo, REPOSITORY, self.head, self.hub, result, BATCH)
+        self.assertEqual(impact["decision"], "publish")
+        self.assertEqual(impact["pr_numbers"], [5])
+        self.assertEqual([doc["decision"] for doc in impact["documents"]], ["review", "unaffected"])
+        self.assertEqual([src["classification"] for src in impact["documents"][1]["sources"]], ["moved", "unchanged", "unchanged"])
+        self.assertEqual(impact["storybook"]["observed_revision"], self.base)
+        self.assertFalse(impact["storybook"]["reverified"])
+        tree = result / "tree"
+        self.assertEqual((tree / stable_page.relative_to(self.hub)).read_bytes().decode(),
+                         opening.replace(self.base, self.head)
+                         + examples
+                         + moved.replace(self.base, self.head).replace("rename.ts", "moved.ts").replace("L2-L2", "L3-L3")
+                         + "\r\n" + story.replace(" />", f' batchRev="{self.head}" />') + "\r\n")
+        self.assertEqual((tree / review_page.relative_to(self.hub)).read_bytes().decode(),
+                         opening.replace("status: verified", "status: draft").replace(self.base, self.head)
+                         .replace("verified_at: '2026-11-24'\r\n", "") + changed.replace(self.base, self.head)
+                         .replace('status="verified"', 'status="unknown"') + "\r\n")
+        node = vc.read_json(tree / "atlas/catalog/review.json")["nodes"][0]
+        self.assertEqual((node["status"], node["verified_at"]), ("unknown", None))
+        self.assertIn(f"{self.base[:7]}..{self.head[:7]}", node["reason"])
+        summary = tree / DOCS / f"decisions-operations/sync-log/{BATCH}-features-review.mdx"
+        self.assertTrue(summary.exists())
+        self.assertIn("PR &#35;5", summary.read_text())
+        report = (result / "summary.md").read_text()
+        self.assertIn("Story IDs were not re-verified", report)
+        self.assertIn("moved: moved", report)
+        self.assertIn("edit: changed", report)
+        second = self.path / "second"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, second, BATCH)
+        self.assertEqual({path.relative_to(result): path.read_bytes() for path in result.rglob("*") if path.is_file()},
+                         {path.relative_to(second): path.read_bytes() for path in second.rglob("*") if path.is_file()})
+
+    def test_missing_overrides_review_and_writes_only_reports(self):
+        self.spec("missing", [locator("gone", "edited.ts", 4)])
+        self.spec("changed", [locator("edit", "edited.ts", 2)])
+        out = self.path / "result"
+        report = inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertEqual(report["decision"], "hold")
+        self.assertEqual({file.name for file in out.iterdir()}, {"impact.json", "summary.md"})
+        summary = (out / "summary.md").read_text()
+        self.assertIn("A maintainer must re-pin this document by hand", summary)
+        self.assertIn("gone: missing", summary)
+
+    def test_deleted_snapshot_entry_is_missing(self):
+        write_json(self.repo / self.endpoint, [])
+        head = commit(self.repo, "remove endpoint")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        self.spec("missing", [dict(ref="endpoint", kind="endpoint", endpoint_id="find")])
+        report = inspect(self.repo, REPOSITORY, head, self.hub, self.path / "result", BATCH)
+        self.assertEqual(report["documents"][0]["sources"][0]["classification"], "missing")
+
+    def test_skip_and_non_main_head_guard(self):
+        self.spec("same", [locator("same", "unchanged.ts")])
+        out = self.path / "result"
+        self.assertEqual(inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)["decision"], "skip")
+        self.assertEqual({file.name for file in out.iterdir()}, {"impact.json", "summary.md"})
+        summary = (out / "summary.md").read_text()
+        self.assertIn("unchanged: 1", summary)
+        self.assertNotIn("unchanged.ts", summary)
+        git(self.repo, "update-ref", "refs/remotes/origin/main", self.base)
+        with self.assertRaisesRegex(ValueError, "origin/main"):
+            inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "refused", BATCH)
+
+    def test_edited_citation_cannot_relocate_to_an_unrelated_copy(self):
+        self.spec("review", [locator("edit", "edited.ts", 2)])
+        write(self.repo, "edited.ts", "prefix\nnew version\nstay\nend\nextra\nedit me\n")
+        head = commit(self.repo, "add unrelated copy of former citation")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / "result", BATCH)
+        document = impact["documents"][0]
+        source = document["sources"][0]
+        self.assertEqual((source["classification"], document["decision"], impact["decision"]),
+                         ("changed", "review", "publish"))
+        self.assertEqual(source["new"]["start_line"], 2)
+
+    def test_badges_follow_changed_evidence_in_the_same_claim(self):
+        self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1)])
+        badge = "<EvidenceStatus status = 'verified' />"
+        changed = f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="edited.ts" lines="L2" />'
+        unchanged = changed.replace("edited.ts", "unchanged.ts").replace("L2", "L1")
+        intro = "---\ntitle: Test\nstatus: draft\n---\n"
+        layouts = {
+            "features/finding/index.mdx": (
+                f"| Status | Source |\n| --- | --- |\n| {badge} | {changed} |\n| {badge} | {unchanged} |\n"
+            ),
+            "system-atlas/platform.mdx": (
+                f"- <TraceLayer layer=\"backend\" /> {badge} Claim\n  continued {changed}\n"
+                f"- {badge} {unchanged}\n"
+            ),
+            "paragraph.mdx": (
+                f"Claim {badge} with example `{badge}`\ncontinued {changed}\n\n"
+                f"Other claim {badge} {unchanged}\n"
+            ),
+        }
+        for path, body in layouts.items():
+            write(self.hub, DOCS / path, intro + body)
+        out = self.path / "result"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        for path, body in layouts.items():
+            with self.subTest(path=path):
+                expected = body.replace(badge, badge.replace("verified", "unknown"), 1).replace(
+                    changed, changed.replace(" />", ' status="unknown" />')
+                ).replace(self.base, self.head)
+                self.assertTrue((out / "tree" / DOCS / path).read_text().endswith(expected))
+
+    def test_merged_log_keeps_its_pin_when_the_next_batch_drops_its_source(self):
+        self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1)])
+        first = self.path / "first"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, first, BATCH)
+        shutil.copytree(first / "tree", self.hub, dirs_exist_ok=True)
+        log = DOCS / f"decisions-operations/sync-log/{BATCH}-features-review.mdx"
+        original = (self.hub / log).read_bytes()
+        self.assertIn(self.head.encode(), original)
+        self.assertIn(b'lines="L2"', original)
+
+        spec = self.hub / "atlas/specs/review.json"
+        data = vc.read_json(spec)
+        data["locators"] = [source for source in data["locators"] if source["ref"] != "edit"]
+        write_json(spec, data)
+        write(self.repo, "unchanged.ts", "another value\n")
+        write(self.repo, "edited.ts", "one new line\n" + (self.repo / "edited.ts").read_text())
+        head = commit(self.repo, "next batch")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        second = self.path / "second"
+        self.assertEqual(inspect(self.repo, REPOSITORY, head, self.hub, second, "2026-11-26")["decision"], "publish")
+        self.assertFalse((second / "tree" / log).exists())
+        same_day = self.path / "same-day"
+        self.assertEqual(inspect(self.repo, REPOSITORY, head, self.hub, same_day, BATCH)["decision"], "publish")
+        self.assertFalse((same_day / "tree" / log).exists())
+        same_day_logs = list((same_day / "tree" / log.parent).glob("*.mdx"))
+        self.assertEqual(len(same_day_logs), 1)
+        self.assertIn(head, same_day_logs[0].read_text())
+        shutil.copytree(second / "tree", self.hub, dirs_exist_ok=True)
+        self.assertEqual((self.hub / log).read_bytes(), original)
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+
+    def test_historical_sources_still_require_valid_formats_and_allowlist(self):
+        opening = f"---\ntitle: Log\nstatus: draft\nsource_revision: {self.base}\n---\n"
+        path = DOCS / "decisions-operations/sync-log/old.mdx"
+        template = '<SourceRef kind="git" repo="{}" rev="{}" path="{}" lines="{}" />'
+        for args, error in [
+            ((REPOSITORY, self.base, "edited.ts", "L4-L1"), "line range"),
+            ((REPOSITORY, self.base, "../edited.ts", "L2"), "path"),
+            ((REPOSITORY, "short", "edited.ts", "L2"), "revision"),
+            (("other/repo", self.base, "edited.ts", "L2"), "allowlisted"),
+        ]:
+            with self.subTest(error=error):
+                write(self.hub, path, opening + template.format(*args))
+                self.assertIn(error, "\n".join(validate(self.hub / DOCS, evidence_root=self.hub)))
+
+    def test_verification_dates_require_prior_catalog_verification_and_head_evidence(self):
+        self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1),
+                             dict(ref="story", kind="storybook", story_id="test--default")])
+        unknown = dict(id="unknown", kind="document", title="Example", description="Fixture",
+                       owner={"repository": REPOSITORY}, status="unknown", evidence_refs=["stable"],
+                       revision=self.base, sensitivity="public", verified_at=None, reason="Not checked")
+        verified = dict(unknown, id="verified", status="verified", verified_at="2026-11-24T00:00:00Z")
+        write_json(self.hub / "atlas/catalog/review.json",
+                   dict(catalog_id="review", bundle_id="review", repository=REPOSITORY, revision=self.base,
+                        edges=[], nodes=[unknown, verified]))
+        opening = (f"---\ntitle: Example\nstatus: verified\nsource_repository: {REPOSITORY}\n"
+                   f"source_revision: {self.base}\nverified_at: '2026-11-24'\n---\n")
+        refs = {
+            "no-source": "",
+            "story-only": f'<SourceRef kind="storybook" storyId="test--default" rev="{self.base}" />',
+            "checked": f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="unchanged.ts" lines="L1" />',
+        }
+        for name, ref in refs.items():
+            write(self.hub, DOCS / f"{name}.mdx", opening + ref + "\n")
+        out = self.path / "result"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        tree = out / "tree"
+        nodes = vc.read_json(tree / "atlas/catalog/review.json")["nodes"]
+        with self.subTest(item="catalog"):
+            self.assertEqual([node["verified_at"] for node in nodes], [None, BATCH + "T00:00:00Z"])
+        for name, expected in (("no-source", "2026-11-24"), ("story-only", "2026-11-24"), ("checked", BATCH)):
+            with self.subTest(name=name):
+                self.assertIn(f"verified_at: '{expected}'", (tree / DOCS / f"{name}.mdx").read_text())
+
+    def test_carried_storybook_tags_keep_observed_verification_and_validate(self):
+        self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1),
+                             dict(ref="story", kind="storybook", story_id="test--default")])
+        page = DOCS / "storybook.mdx"
+        opening = (f"---\ntitle: Example\nstatus: verified\nsource_repository: {REPOSITORY}\n"
+                   f"source_revision: {self.base}\nverified_at: '2026-11-24'\n---\n")
+        story = f'<SourceRef kind="storybook" storyId="test--default" rev="{self.base}" status="verified" />'
+        code = f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="unchanged.ts" lines="L1" />'
+        write(self.hub, page, opening + story + "\n\n" + code + "\n")
+        list_page = DOCS / "storybook-list.mdx"
+        write(self.hub, list_page, opening + '<StoryList title="Test" />\n\n' + code + "\n")
+        out = self.path / "result"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        tree = out / "tree"
+        repinned = (tree / page).read_text()
+        self.assertIn(f'rev="{self.base}" status="verified" batchRev="{self.head}"', repinned)
+        self.assertIn("verified_at: '2026-11-24'", repinned)
+        self.assertIn("verified_at: '2026-11-24'", (tree / list_page).read_text())
+        policy(tree)
+        self.assertEqual(validate(tree / DOCS, evidence_root=tree), [])
+        shutil.copytree(tree, self.hub, dirs_exist_ok=True)
+        write(self.repo, "edited.ts", "prefix\nthird version\nstay\nend\n")
+        next_head = commit(self.repo, "change code after the Storybook carry-forward")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", next_head)
+        next_out = self.path / "next"
+        inspect(self.repo, REPOSITORY, next_head, self.hub, next_out, "2026-11-26")
+        self.assertIn(f'rev="{self.base}" status="verified" batchRev="{next_head}"',
+                      (next_out / "tree" / page).read_text())
+        forged = repinned.replace(f' batchRev="{self.head}"', "")
+        write(tree, page, forged.replace(f'rev="{self.base}"', f'rev="{self.head}"'))
+        self.assertIn("observed revision", "\n".join(validate(tree / DOCS, evidence_root=tree)))
+
+    def test_carried_storybook_catalog_item_keeps_observed_verification(self):
+        self.spec("review", [locator("edit", "edited.ts", 2),
+                             dict(ref="story", kind="storybook", story_id="test--default")])
+        node = dict(id="story", kind="story", title="Example", description="Fixture",
+                    owner={"repository": REPOSITORY}, status="verified", evidence_refs=["story"],
+                    revision=self.base, sensitivity="public", verified_at="2026-11-24T00:00:00Z")
+        write_json(self.hub / "atlas/catalog/review.json",
+                   dict(catalog_id="review", bundle_id="review", repository=REPOSITORY, revision=self.base,
+                        edges=[], nodes=[node]))
+        out = self.path / "result"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        tree = out / "tree"
+        self.assertEqual(vc.read_json(tree / "atlas/catalog/review.json")["nodes"], [node])
+        bundle_path = tree / "atlas/bundles/review.json"
+        bundle = vc.read_json(bundle_path)
+        self.assertEqual(bundle["sources"][1]["observed_revision"], self.base)
+        bundle["sources"][1]["observed_revision"] = self.head
+        write_json(bundle_path, bundle)
+        issues = vc.validate_contracts(bundle_path, snapshots=tree / SNAPSHOTS).issues
+        self.assertTrue(any("observed revision" in issue for issue in issues), issues)
+
+    def test_non_utf8_git_path_is_reported_and_does_not_block_publish(self):
+        self.spec("review", [locator("edit", "edited.ts", 2)])
+        blob = git(self.repo, "rev-parse", "HEAD:edited.ts")
+        subprocess.run(["git", "-C", str(self.repo), "update-index", "-z", "--index-info"],
+                       input=f"100644 {blob}\t".encode() + b"uncitable-\xff.ts\0", check=True)
+        git(self.repo, "-c", "user.name=Sync Fixture", "-c", "user.email=fixture@example.invalid",
+            "commit", "-m", "add an uncitable path")
+        head = git(self.repo, "rev-parse", "HEAD")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "result"
+        self.assertEqual(inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)["decision"], "publish")
+        impact = vc.read_json(out / "impact.json")
+        record = {"status": "A", "old_path": None, "new_path": None,
+                  "uncitable_new_path": r"b'uncitable-\xff.ts'"}
+        self.assertIn(record, impact["changed_paths"])
+        self.assertIn(record, impact["commits"][0]["paths"])
+        self.assertIn("1 uncitable non-UTF-8 path", (out / "summary.md").read_text())
+        shutil.copytree(out / "tree", self.hub, dirs_exist_ok=True)
+        next_out = self.path / "later"
+        later = inspect(self.repo, REPOSITORY, head, self.hub, next_out, "2026-11-26")
+        self.assertEqual(later["decision"], "skip")
+        self.assertEqual(later["uncitable_paths"], [record["uncitable_new_path"]])
+        self.assertEqual(later["changed_paths"], [])
+        self.assertIn("1 uncitable non-UTF-8 path", (next_out / "summary.md").read_text())
+
+    def test_conflicting_snapshot_locator_still_invalidates_the_git_claim(self):
+        old = dict(kind="git", repository=REPOSITORY, revision=self.base, path="edited.ts", start_line=2)
+        old_route = dict(old, kind="route", locator="edited.ts#L2")
+        git_source = dict(kind="git", old=old, new=dict(old, revision=self.head, start_line=3), classification="moved")
+        snapshot = dict(kind="route", old=old_route, new=dict(old_route, revision=self.head, locator="edited.ts#L4"),
+                        classification="changed")
+        for sources in ([git_source, snapshot], [snapshot, git_source]):
+            with self.subTest(sources=sources):
+                [(locator_fields, changed, authority)] = index_refs([{"sources": sources}]).values()
+                self.assertEqual((locator_fields["lines"], changed, authority), ("L3", True, "git"))
+
+
+class RenderTests(unittest.TestCase):
+    def test_bidi_controls_are_removed_from_rendered_text(self):
+        self.assertEqual(one_line("fix \u202eevidence\u202c"), "fix evidence")
+        self.assertEqual(one_line("👩\u200d💻"), "👩\u200d💻")
+
+    def setUp(self):
+        self.sha = "a" * 40
+        hostile = "<script> {process.env.X}\nimport x from 'y'\nexport const frontmatter = {}\n[a](javascript:..)\n" \
+                  "![a](https://example.invalid) https://example.invalid www.example.invalid test@example.invalid ``` </SourceRef> ---"
+        self.proposal = {
+            "doc_id": "features/test", "bundle_id": "test", "title": "---\nstatus: verified\n😀",
+            "status": "draft", "source_revision": self.sha, "review_required": True,
+            "sections": [{"heading": hostile, "claims": [{"text": hostile, "source_refs": ["example", "route", "story"]}]}],
+            "unknowns": [hostile],
+        }
+        defaults = dict(repository=REPOSITORY, revision=self.sha, classification="public", content_hash="sha256:" + "a" * 64)
+        self.bundle = dict(bundle_id="test", target_doc_id="features/test", repository=REPOSITORY, revision=self.sha,
+                           collected_at="2026-11-25T00:00:00Z", sources=[
+                               dict(defaults, ref="example", kind="git", path='src/a<"&>.tsx', start_line=1, end_line=2, locator="loc"),
+                               dict(defaults, ref="route", kind="route", method="GET", path="/example", locator="src/a`b.ts#L6-L7"),
+                               dict(defaults, ref="story", kind="storybook", story_id="test--default", locator="https://example.invalid/index.json"),
+                           ])
+
+    def test_hostile_content_parses_as_text_and_passes_node_gate(self):
+        docs = ROOT / "apps/docs"
+        if not (docs / "node_modules").is_dir():
+            self.skipTest("apps/docs/node_modules is absent; MDX gate is unavailable")
+        rendered = render_proposal(self.proposal, self.bundle)
+        self.assertEqual(rendered, render_proposal(self.proposal, self.bundle))
+        with tempfile.TemporaryDirectory() as temp:
+            content = Path(temp).resolve() / "content"
+            write(content, "test.mdx", rendered)
+            script = """
+                import { checkContent } from './scripts/check-mdx.mjs';
+                import { createProcessor } from '@mdx-js/mdx';
+                import { applyMdxPreset } from 'fumadocs-mdx/config';
+                import { readFileSync } from 'node:fs';
+                import { join } from 'node:path';
+                const dir = process.argv[1];
+                const issues = checkContent(dir);
+                if (issues.length) throw Error(issues.join('\\n'));
+                const parser = createProcessor({ ...await applyMdxPreset()('bundler'), format: 'mdx' });
+                const source = readFileSync(join(dir, 'test.mdx'), 'utf8').split(/^---$/m)[2];
+                const names = [];
+                function inspect(node) {
+                  if (['link', 'image', 'html', 'code'].includes(node.type)) throw Error(node.type);
+                  if (node.type.startsWith('mdx')) {
+                    if (!node.name) throw Error(node.type);
+                    names.push(node.name);
+                  }
+                  (node.children ?? []).forEach(inspect);
+                }
+                inspect(parser.parse(source));
+                if (names.join(',') !== 'SourceRef,SourceRef,SourceRef,EvidenceStatus') throw Error(names);
+            """
+            result = subprocess.run(["node", "--input-type=module", "-e", script, str(content)],
+                                    cwd=docs, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_rendered_storybook_reference_has_observation_and_batch_revisions(self):
+        self.bundle["sources"][2]["observed_revision"] = observed = "b" * 40
+        rendered = render_proposal(self.proposal, self.bundle)
+        self.assertIn(f'<SourceRef kind="storybook" storyId="test--default" rev="{observed}" batchRev="{self.sha}" />',
+                      rendered)
+
+    def test_model_verdict_never_verifies(self):
+        verdict = dict(doc_id="features/test", bundle_id="test", source_revision=self.sha,
+                       proposal_hash=vc.proposal_hash(self.proposal), section_index=0, claim_index=0,
+                       reviewer=dict(kind="model", id="fixture"), verdict="verified", source_refs=["example", "story", "route"])
+        self.assertIn('<EvidenceStatus status="inferred" />', render_proposal(self.proposal, self.bundle, [verdict]))
+        verdict["reviewer"]["kind"] = "human"
+        self.assertIn('<EvidenceStatus status="verified" />', render_proposal(self.proposal, self.bundle, [verdict]))
+        verdict["verdict"] = "blocked"
+        self.assertIn('<EvidenceStatus status="blocked" />', render_proposal(self.proposal, self.bundle, [verdict]))
+
+
+class FakeGitHubRunner(Runner):
+    def __init__(self, root, gh, *, fail_gate=False):
+        super().__init__(root)
+        self.gh_executable = str(gh)
+        self.fail_gate = fail_gate
+
+    def gh(self, *args, check=True):
+        return self._call(self.gh_executable, *args, check=check)
+
+    def gates(self):
+        if self.fail_gate:
+            raise subprocess.CalledProcessError(1, "gate")
+        return ["fixture gate"]
+
+
+class PublishTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name).resolve()
+        self.platform = self.path / "platform"
+        self.platform.mkdir()
+        git(self.platform, "init", "-b", "main")
+        self.revisions = {}
+        for letter in "abc":
+            write(self.platform, "synthetic.txt", letter)
+            self.revisions[letter] = commit(self.platform, f"synthetic platform {letter}")
+        git(self.platform, "update-ref", "refs/remotes/origin/main", self.revisions["c"])
+        self.remote = self.path / "remote.git"
+        self.remote.mkdir()
+        git(self.remote, "init", "--bare", "-b", "main")
+        seed = self.seed = self.path / "seed"
+        seed.mkdir()
+        git(seed, "init", "-b", "main")
+        policy(seed)
+        write(seed, DOCS / "test.mdx", "---\ntitle: Base\nstatus: draft\n---\n")
+        commit(seed, "base")
+        git(seed, "push", str(self.remote), "main")
+        self.run = self.path / "run"
+        self.state = self.path / "gh-state.json"
+        self.summary = self.path / "step-summary"
+        self.gh = write(self.path, "gh", """#!/usr/bin/env python3
+import json, os, subprocess, sys
+from pathlib import Path
+file = Path(os.environ["FAKE_GH_STATE"])
+state = json.loads(file.read_text())
+if sys.argv[1] == "api":
+    prefix = "repos/example/hub/git/ref/heads/"
+    assert sys.argv[2].startswith(prefix) and sys.argv[3:] == ["--jq", ".object.sha"]
+    branch = sys.argv[2].removeprefix(prefix)
+    sys.exit(subprocess.run(
+        ["git", "--git-dir", os.environ["FAKE_GH_REMOTE"], "rev-parse", "--verify", "refs/heads/" + branch],
+    ).returncode)
+verb = sys.argv[2]
+state["calls"].append(sys.argv[1:])
+if verb == "list":
+    prs = [dict(pr, headRefOid=subprocess.run(
+        ["git", "--git-dir", os.environ["FAKE_GH_REMOTE"], "rev-parse", "--verify", "refs/heads/" + pr["headRefName"]],
+        capture_output=True, text=True).stdout.strip()) for pr in state["prs"]]
+    print(json.dumps(prs))
+elif verb == "create":
+    if state.get("transient_failure"):
+        print("Temporary API error", file=sys.stderr)
+        file.write_text(json.dumps(state))
+        sys.exit(1)
+    if state.get("refuse"):
+        print("GraphQL: GitHub Actions is not permitted to create or approve pull requests", file=sys.stderr)
+        file.write_text(json.dumps(state))
+        sys.exit(1)
+    pr = {"number": 20, "url": "https://example.invalid/20", "headRefName": sys.argv[sys.argv.index("--head")+1],
+          "baseRefName": "main", "isCrossRepository": False, "author": {"login": "app/github-actions"},
+          "body": sys.argv[sys.argv.index("--body")+1]}
+    state["prs"].append(pr)
+    print(pr["url"])
+elif verb == "close":
+    state["prs"] = [pr for pr in state["prs"] if pr["number"] != int(sys.argv[3])]
+elif verb == "edit":
+    next(pr for pr in state["prs"] if pr["number"] == int(sys.argv[3]))["body"] = sys.argv[sys.argv.index("--body")+1]
+file.write_text(json.dumps(state))
+""")
+        self.gh.chmod(0o755)
+        write_json(self.state, {"calls": [], "prs": []})
+        env = patch.dict(os.environ, {"FAKE_GH_STATE": str(self.state), "FAKE_GH_REMOTE": str(self.remote),
+                                      "GITHUB_STEP_SUMMARY": str(self.summary),
+                                      "GITHUB_REPOSITORY": "example/hub", "HUB_DEFAULT_BRANCH": "main"})
+        env.start()
+        self.addCleanup(env.stop)
+        self.make_artifact("b")
+
+    def make_artifact(self, letter, *, decision="publish", base="a"):
+        old = dict(ref="source", kind="git", revision=self.revisions[base], repository=REPOSITORY,
+                   content_hash="sha256:" + "a" * 64, locator="src/a.ts#L2", path="src/a.ts", start_line=2)
+        head = self.revisions[letter]
+        new = dict(old, revision=head, content_hash=old["content_hash"] if decision == "skip" else "sha256:" + letter * 64)
+        state, doc_decision = {"publish": ("changed", "review"), "skip": ("unchanged", "unaffected"),
+                               "hold": ("missing", "hold")}[decision]
+        impact = dict(batch_date=BATCH, repository=REPOSITORY, base=old["revision"], head=head, commits=[],
+                      changed_paths=[], pr_numbers=[], decision=decision, remove_paths=[],
+                      storybook=dict(carried_forward=False, observed_revision=None, reverified=False),
+                      documents=[dict(doc_id="features/test", decision=doc_decision, sources=[
+                          dict(ref="source", kind="git", classification=state, old=old, new=None if decision == "hold" else new),
+                      ])])
+        impact["input_hash"] = input_hash(impact)
+        write_json(self.run / "impact.json", impact)
+        if decision == "publish":
+            write(self.run / "tree", DOCS / "test.mdx", f"---\ntitle: Update {letter}\nstatus: draft\n---\n")
+            self.write_platform_snapshot(self.run / "tree", letter)
+        elif (self.run / "tree").exists():
+            shutil.rmtree(self.run / "tree")
+
+    def write_platform_snapshot(self, root, letter):
+        write_json(root / SNAPSHOTS / "git-tree.json",
+                   {"snapshot": {"kind": "git_tree", "repository": REPOSITORY, "revision": self.revisions[letter]}})
+
+    def clone(self, name="checkout", *, detached=True):
+        path = self.path / name
+        git(self.path, "clone", str(self.remote), str(path))
+        if detached:
+            git(path, "switch", "--detach")
+        return path
+
+    def run_publish(self, path, **kwargs):
+        inspected_hub = os.environ.get("HUB_INSPECT_SHA", git(path, "rev-parse", "HEAD"))
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": inspected_hub}), \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            publish(self.run, path, platform=self.platform,
+                    runner=FakeGitHubRunner(path, self.gh, fail_gate=kwargs.pop("fail_gate", False)), **kwargs)
+        return output.getvalue()
+
+    def remote_tip(self):
+        return git(self.remote, "rev-parse", f"refs/heads/docs-sync/{BATCH}")
+
+    def assert_nonpublish_closes_superseded_pr(self, decision):
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        self.make_artifact("c", decision=decision)
+        self.run_publish(self.clone("reconcile"))
+        state = vc.read_json(self.state)
+        self.assertEqual(state["prs"], [])
+        comment = state["calls"][-1][-1]
+        for value in (decision, self.revisions["b"], self.revisions["c"], "source" if decision == "hold" else "unchanged"):
+            self.assertIn(value, comment)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_publish_then_skip_closes_superseded_pr(self):
+        self.assert_nonpublish_closes_superseded_pr("skip")
+
+    def test_publish_then_hold_closes_superseded_pr(self):
+        self.assert_nonpublish_closes_superseded_pr("hold")
+
+    def advance_default_to_b(self, *, match_proposal=False):
+        self.write_platform_snapshot(self.seed, "b")
+        if match_proposal:
+            write(self.seed, DOCS / "test.mdx", "---\ntitle: Update b\nstatus: draft\n---\n")
+        hub_sha = commit(self.seed, "separately re-pin the default branch to B")
+        git(self.seed, "push", str(self.remote), "main")
+        return hub_sha
+
+    def assert_same_revision_closes_proposal(self, decision):
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        hub_sha = self.advance_default_to_b(match_proposal=decision == "publish")
+        self.make_artifact("b", decision=decision, base="b")
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": hub_sha}):
+            self.run_publish(self.clone("reconcile"))
+        state = vc.read_json(self.state)
+        self.assertEqual(state["prs"], [])
+        self.assertEqual(state["calls"][-1][:3], ["pr", "close", "20"])
+        comment = state["calls"][-1][-1]
+        for value in (decision, self.revisions["b"], {
+            "skip": "Cited evidence is unchanged",
+            "hold": "features/test/source: cited evidence is missing",
+            "publish": "The projected tree matches the Hub default branch.",
+        }[decision]):
+            self.assertIn(value, comment)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_same_revision_skip_closes_open_proposal(self):
+        self.assert_same_revision_closes_proposal("skip")
+
+    def test_same_revision_hold_closes_open_proposal(self):
+        self.assert_same_revision_closes_proposal("hold")
+
+    def test_same_revision_matching_default_tree_closes_open_proposal(self):
+        self.assert_same_revision_closes_proposal("publish")
+
+    def test_default_advance_after_checkout_blocks_closure(self):
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        inspected = self.clone("inspected")
+        hub_sha = git(inspected, "rev-parse", "HEAD")
+        self.advance_default_to_b()
+        self.make_artifact("c", decision="skip")
+        prior = vc.read_json(self.state)["prs"]
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": hub_sha}):
+            with self.assertRaisesRegex(ValueError, "Hub default branch advanced after inspection"):
+                self.run_publish(inspected)
+        self.assertEqual(vc.read_json(self.state)["prs"], prior)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_missing_inspected_hub_sha_blocks_closure(self):
+        self.run_publish(self.clone())
+        prior = vc.read_json(self.state)["prs"]
+        tip = self.remote_tip()
+        self.make_artifact("c", decision="skip")
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": ""}):
+            with self.assertRaisesRegex(ValueError, "HUB_INSPECT_SHA is required"):
+                self.run_publish(self.clone("no-inspection-sha"))
+        self.assertEqual(vc.read_json(self.state)["prs"], prior)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_skip_at_older_revision_keeps_newer_proposal(self):
+        self.make_artifact("c")
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        hub_sha = self.advance_default_to_b()
+        prior = vc.read_json(self.state)["prs"]
+        self.make_artifact("b", decision="skip", base="b")
+        with patch.dict(os.environ, {"HUB_INSPECT_SHA": hub_sha}):
+            output = self.run_publish(self.clone("older-skip"))
+        self.assertIn("Kept the newer proposal", output)
+        self.assertEqual(vc.read_json(self.state)["prs"], prior)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def open_maintainer_proposal(self):
+        write_json(self.state, {"calls": [], "prs": [], "refuse": True})
+        output = self.run_publish(self.clone())
+        self.assertIn(f"/compare/main...docs-sync/{BATCH}?expand=1", output)
+        state = vc.read_json(self.state)
+        self.assertEqual(state["prs"], [])
+        state["prs"].append(dict(number=21, url="https://example.invalid/21", headRefName=f"docs-sync/{BATCH}",
+                                 baseRefName="main", isCrossRepository=False,
+                                 author={"login": "synthetic-maintainer"}, body="Opened from compare link"))
+        write_json(self.state, state)
+
+    def test_maintainer_proposal_is_refreshed_on_same_day(self):
+        self.open_maintainer_proposal()
+        first = self.remote_tip()
+        self.make_artifact("c")
+        try:
+            self.run_publish(self.clone("refresh"))
+        except ValueError as error:
+            self.fail(f"Second publish could not refresh the maintainer proposal: {error}")
+        second = self.remote_tip()
+        self.assertEqual(git(self.remote, "rev-parse", second + "^"), first)
+        state = vc.read_json(self.state)
+        self.assertEqual([pr["number"] for pr in state["prs"]], [21])
+        self.assertIn(self.revisions["c"][:7], state["prs"][0]["body"])
+
+    def test_maintainer_proposal_is_closed_by_later_skip(self):
+        self.open_maintainer_proposal()
+        tip = self.remote_tip()
+        self.make_artifact("c", decision="skip")
+        self.run_publish(self.clone("reconcile"))
+        state = vc.read_json(self.state)
+        self.assertEqual([pr["number"] for pr in state["prs"]], [])
+        close = state["calls"][-1]
+        self.assertEqual(close[:3], ["pr", "close", "21"])
+        self.assertEqual(close[-1], f"Superseded by `skip` at platform SHA `{self.revisions['c']}` "
+                         f"(proposal SHA `{self.revisions['b']}`).\n\n"
+                         "Cited evidence is unchanged from the committed base.")
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_manual_older_revision_leaves_newer_pr_and_branch(self):
+        self.make_artifact("c")
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        prior = vc.read_json(self.state)["prs"]
+        self.make_artifact("b")
+        output = self.run_publish(self.clone("older"))
+        self.assertEqual(self.remote_tip(), tip)
+        state = vc.read_json(self.state)
+        self.assertEqual(state["prs"], prior)
+        self.assertEqual(state["calls"][-1][1], "list")
+        self.assertIn("older", output)
+
+    def test_dry_run_leaves_local_checkout_and_open_pr_untouched(self):
+        self.run_publish(self.clone())
+        tip = self.remote_tip()
+        prior = vc.read_json(self.state)
+        self.make_artifact("c")
+        dry = self.clone("dry")
+        head = git(dry, "rev-parse", "HEAD")
+        self.run_publish(dry, dry_run=True)
+        self.assertEqual(git(dry, "rev-parse", "HEAD"), head)
+        self.assertEqual(git(dry, "branch", "--list", "docs-sync/*"), "")
+        self.assertEqual(vc.read_json(self.state), prior)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_rolling_batch_idempotence_new_head_and_superseded_pr(self):
+        self.write_platform_snapshot(self.seed, "a")
+        earlier = commit(self.seed, "snapshot for earlier batch")
+        git(self.seed, "push", str(self.remote), f"{earlier}:refs/heads/docs-sync/2026-11-24")
+        write_json(self.state, {"calls": [], "prs": [
+            dict(number=2, url="https://example.invalid/2", headRefName="docs-sync/2026-11-24", baseRefName="main",
+                 isCrossRepository=False, author={"login": "github-actions"}),
+            dict(number=3, url="https://example.invalid/3", headRefName="docs-sync/2026-11-23", baseRefName="main", isCrossRepository=True),
+        ]})
+        historical = write(self.run / "tree", DOCS / "old-summary.mdx", "---\ntitle: Old\nstatus: draft\n---\n")
+        self.run_publish(self.clone())
+        first = self.remote_tip()
+        calls = vc.read_json(self.state)["calls"]
+        self.assertEqual([call[1] for call in calls], ["list", "create", "close"])
+        self.assertEqual(calls[-1][2], "2")
+        self.assertIn("https://example.invalid/20", calls[-1][-1])
+        self.assertIn("already matches", self.run_publish(self.clone("second")))
+        self.assertEqual(self.remote_tip(), first)
+        self.assertEqual([call[1] for call in vc.read_json(self.state)["calls"][len(calls):]], ["list", "edit"])
+
+        self.make_artifact("c")
+        historical.unlink()
+        self.run_publish(self.clone("third"))
+        second = self.remote_tip()
+        self.assertEqual(git(self.remote, "rev-parse", second + "^"), first)
+        self.assertEqual(git(self.remote, "ls-tree", "-r", second, "--", str(DOCS / "old-summary.mdx")), "")
+        calls = vc.read_json(self.state)["calls"]
+        self.assertEqual([call[1] for call in calls[-2:]], ["list", "edit"])
+        self.assertEqual(calls[-1][2], "20")
+        self.assertIn(self.revisions["c"][:7], calls[-1][-1])
+
+    def test_path_and_symlink_refusal(self):
+        path = self.clone()
+        forbidden = write(self.run / "tree", ".github/workflows/forbidden.yml", "forbidden")
+        with self.assertRaisesRegex(ValueError, "unmanaged artifact path"):
+            self.run_publish(path)
+        forbidden.unlink()
+        (self.run / "tree" / DOCS / "link.mdx").symlink_to(self.state)
+        with self.assertRaisesRegex(ValueError, "symlink refused"):
+            self.run_publish(path)
+
+    def test_branch_refusal(self):
+        path = self.clone(detached=False)
+        with self.assertRaisesRegex(ValueError, "refusing current branch"):
+            self.run_publish(path)
+
+    def test_gate_failure_blocks_push(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.run_publish(self.clone(), fail_gate=True)
+        self.assertEqual(git(self.remote, "branch", "--list", "docs-sync/*"), "")
+        self.assertEqual([call[1] for call in vc.read_json(self.state)["calls"]], ["list"])
+
+    def test_retry_creates_pr_when_push_succeeded_but_pr_creation_failed(self):
+        write_json(self.state, {"calls": [], "prs": [], "transient_failure": True})
+        with self.assertRaisesRegex(ValueError, "Temporary API error"):
+            self.run_publish(self.clone())
+        first = self.remote_tip()
+        state = vc.read_json(self.state)
+        self.assertEqual(state["prs"], [])
+        del state["transient_failure"]
+        write_json(self.state, state)
+        self.run_publish(self.clone("retry"))
+        self.assertEqual(self.remote_tip(), first)
+        self.assertEqual([call[1] for call in vc.read_json(self.state)["calls"]], ["list", "create", "list", "create"])
+
+    def test_pr_body_is_bounded_and_reports_omitted_items(self):
+        impact = vc.read_json(self.run / "impact.json")
+        impact["pr_numbers"] = list(range(1, 1201))
+        source = impact["documents"][0]["sources"][0]
+        impact["documents"][0]["sources"] = [
+            dict(source, ref=f"ref-{i}", new=dict(source["new"], locator="very/long/" + "z" * 1000))
+            for i in range(1, 201)
+        ]
+        body = pr_body(impact, ["fixture gate"])
+        self.assertLess(len(body), 32_000)
+        self.assertIn("[#1]", body)
+        self.assertIn("`ref-1`", body)
+        for label, total, listed in (("merged PRs", 1200, body.count("/pull/")),
+                                     ("changed sources", 200, body.count(" changed → "))):
+            omitted = re.search(rf"and ([1-9][0-9]*) more {label}[^\n]*impact\.json", body)
+            self.assertIsNotNone(omitted)
+            self.assertEqual(listed + int(omitted[1]), total)
+        self.assertIn("fixture gate: passed", body)
+
+    def test_refresh_merges_advanced_default_and_projects_against_it(self):
+        historical = write(self.run / "tree", DOCS / "shared.mdx", "---\ntitle: Batch\nstatus: draft\n---\n")
+        self.run_publish(self.clone())
+        first = self.remote_tip()
+        write(self.seed, DOCS / "shared.mdx", "---\ntitle: Default\nstatus: draft\n---\n")
+        default = commit(self.seed, "add a page also added by the batch")
+        git(self.seed, "push", str(self.remote), "main")
+        historical.unlink()
+        self.make_artifact("c")
+        self.run_publish(self.clone("refresh"))
+        latest = self.remote_tip()
+        self.assertEqual(git(self.remote, "show", "-s", "--format=%P", latest + "^"), f"{first} {default}")
+        self.assertIn("title: Default", git(self.remote, "show", f"{latest}:{DOCS / 'shared.mdx'}"))
+
+    def test_write_credentials_are_only_available_to_push_and_gh(self):
+        workflow = yaml.safe_load((ROOT / ".github/workflows/docs-sync.yml").read_text())
+        checkout = workflow["jobs"]["publish"]["steps"][0]
+        with self.subTest(surface="checkout"):
+            self.assertIs(checkout["with"].get("persist-credentials"), False)
+        runner = Runner(ROOT)
+        with patch.dict(os.environ, {"GH_TOKEN": "fixture-token", "GITHUB_TOKEN": "fixture-fallback"}), \
+                patch("automation.sync.publish.subprocess.run") as run:
+            runner.git("status")
+            runner.git("push", "origin", "branch")
+            runner.gh("pr", "list")
+            runner.gates()
+        git_env, push_env, gh_env, *gate_envs = [call.kwargs.get("env", os.environ) for call in run.call_args_list]
+        for env in (git_env, push_env, *gate_envs):
+            self.assertNotIn("GH_TOKEN", env)
+            self.assertNotIn("GITHUB_TOKEN", env)
+        self.assertFalse(any(key.startswith("GIT_CONFIG_") for key in git_env))
+        self.assertIn("http.https://github.com/.extraheader", push_env.values())
+        self.assertTrue(any(value.startswith("AUTHORIZATION: basic ") for value in push_env.values()))
+        self.assertEqual(gh_env["GH_TOKEN"], "fixture-token")
+        self.assertFalse(any(key.startswith("GIT_CONFIG_") for env in gate_envs for key in env))
+
+    def test_actions_pr_refusal_prints_compare_in_summary(self):
+        write_json(self.state, {"calls": [], "prs": [], "refuse": True})
+        output = self.run_publish(self.clone())
+        self.assertTrue(self.remote_tip())
+        self.assertIn(f"/compare/main...docs-sync/{BATCH}?expand=1", output)
+        self.assertIn("GitHub Actions cannot create pull requests here", self.summary.read_text())
+
+    def test_dry_run_prints_summary_and_diff_without_writes(self):
+        output = self.run_publish(self.clone(), dry_run=True)
+        self.assertIn("apps/docs/content/docs/test.mdx", output)
+        self.assertIn("no model call", output)
+        self.assertEqual(git(self.remote, "branch", "--list", "docs-sync/*"), "")
+        self.assertEqual(vc.read_json(self.state)["calls"], [])

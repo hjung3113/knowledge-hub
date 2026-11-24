@@ -38,7 +38,9 @@ Official: https://www.fumadocs.dev/docs/next/manual-installation
 
 ## GitHub & publishing
 
-Sync runs as one daily batch after merges to the platform's `main`, with one rolling docs PR per day in this repository (D2). The trigger is a scheduled workflow in this repository that pulls the platform's public `main` anonymously; nothing is added to the platform repository ([ADR-0004](decisions/0004-daily-sync-trigger.md) compares this with a platform-side dispatch and a GitHub App). The collector reads only allowlisted repositories at merged SHAs and never runs platform code. The publishing job writes only to the day's `docs-sync/<date>` branch and the `sync-journal` branch, and its changes are constrained to documentation and atlas paths. User approval and standard checks gate merge. A manually supplied revision is accepted only if it is on the platform's `main`, with idempotency per batch date. `scripts/check_workflows.py` checks every workflow's triggers, permissions, secrets and action pins against `.github/workflow-policy.json`.
+The Hub workflow pulls the platform's public `main` anonymously at 03:10 and 15:10 Asia/Seoul. Manual runs can select a merged SHA and request inspection only. The two ticks use the same day's `docs-sync/<date>` branch and rolling PR. Inspection reads an allowlisted repository as Git data. It skips unaffected evidence, holds on missing evidence, and uploads a re-pinned tree when evidence changes. [ADR-0004](decisions/0004-daily-sync-trigger.md)
+
+The publish job validates the artifact and runs all gates before it can push. It only updates the day's branch and PR and closes superseded sync PRs. If the Actions setting blocks PR creation, the step summary contains the compare link. The owner needs to enable PR creation before the first live run. Manual and scheduled verification require the workflow on the default branch. Human approval gates merge.
 
 ## Model routing
 
@@ -61,9 +63,9 @@ Split personal vs team vs public publication audience. No cross-workspace docume
 | --- | --- |
 | Fumadocs MDX shell | Yes; lockfile committed, static export (`out/`), build and typecheck in CI |
 | Offline doc checking | Yes; MDX gates, repository link checks, contract schemas and snapshot checks ([contracts](contracts.md)) |
-| Storybook source collector | No; inventory done ([sources.md](sources.md)), collector not built |
+| Storybook source collector | Projects a captured index into an offline snapshot. Daily sync carries forward the observed deployment index. |
 | AFFiNE read-only MCP | No; optional and deferred |
 | Claude/OpenAI document jobs | No; classification decided (D3), enablement allowed for `public` sources, keys not configured |
-| GitHub documentation PR bot | No; pull-based daily batch designed (ADR-0004), workflow not built |
+| GitHub documentation PR bot | Deterministic inspect and gated publish implemented. Live schedule and GitHub PR creation await verification on the default branch. |
 | Auth / deployment | No; Cloudflare Pages + Access chosen (D4), static export verified locally, owner setup pending |
 

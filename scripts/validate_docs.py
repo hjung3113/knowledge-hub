@@ -15,6 +15,7 @@ from validate_contracts import read_json, read_snapshot, repository_key
 
 ROOT = Path(__file__).resolve().parents[1]
 MDX_ROOT = ROOT / "apps/docs/content/docs"
+SYNC_LOG = Path("decisions-operations/sync-log")
 SCHEMA = ROOT / "apps/agent/contracts/doc_proposal.schema.json"
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})([^\n]*)$")
 BLOCK_QUOTES = re.compile(r"^(?: {0,3}>[ \t]?)*")
@@ -294,7 +295,7 @@ def source_key(source: dict) -> tuple:
     identity = source.get("story_id") if source["kind"] == "storybook" else (
         source["path"], source.get("start_line"), source.get("end_line", source.get("start_line"))
     )
-    return source["kind"], repository_key(source["repository"]), source["revision"], identity
+    return source["kind"], repository_key(source["repository"]), source["revision"], identity, source.get("observed_revision")
 
 
 class SourceResolver:
@@ -306,45 +307,65 @@ class SourceResolver:
         self.snapshots = {}
         self.finding_keys = None
 
-    def check(self, attrs: dict, page: dict, bundled: bool) -> None:
+    def check(self, attrs: dict, page: dict, bundled: bool, *, historical: bool = False) -> None:
         kind = attrs.get("kind")
         if kind == "document":
+            if historical and not re.fullmatch(r"https://github\.com/[^\s\\\x00-\x1f\x7f]+", attrs.get("url", "")):
+                raise ValueError("invalid SourceRef document URL")
             return
         if kind not in {"git", "storybook"}:
             raise ValueError("unknown SourceRef kind")
         repo = repository_key(attrs.get("repo", "")) if kind == "git" else STORYBOOK_REPOSITORY
         if repo not in self.repositories:
             raise ValueError(f"SourceRef repository is not allowlisted: {repo}")
-        rev = attrs.get("rev")
-        if page.get("source_revision") is not None and page["source_revision"] != rev:
+        rev = attrs.get("rev", "")
+        if re.fullmatch(r"[0-9a-fA-F]{40}", rev) is None:
+            raise ValueError("invalid SourceRef revision")
+        batch = attrs.get("batchRev", rev) if kind == "storybook" else rev
+        if "batchRev" in attrs and (kind != "storybook" or batch.lower() == rev.lower()
+                                    or re.fullmatch(r"[0-9a-fA-F]{40}", batch) is None):
+            raise ValueError("invalid Storybook batch revision")
+        if page.get("source_revision") is not None and page["source_revision"] != batch:
             raise ValueError("SourceRef revision differs from page source_revision")
+        if kind == "git":
+            path = attrs.get("path", "")
+            if re.search(r"[\x00-\x1f\x7f]", path) or any(part in {"", ".", ".."} for part in path.split("/")):
+                raise ValueError("invalid SourceRef git path")
+            if "lines" in attrs:
+                match = SOURCE_LINES.fullmatch(attrs["lines"])
+                if match is None or int(match[1]) > int(match[2] or match[1]):
+                    raise ValueError("invalid SourceRef line range")
+                start, end = int(match[1]), int(match[2] or match[1])
+        else:
+            story_id = attrs.get("storyId", "")
+            if re.fullmatch(r"[^\s/?#\\\x00-\x1f\x7f]+", story_id) is None:
+                raise ValueError("invalid SourceRef Story ID")
+        if historical:
+            return
         cache_key = (repo, kind)
         if cache_key not in self.snapshots:
             self.snapshots[cache_key] = read_snapshot(self.atlas / "snapshots" / repo.split("/")[1], kind)
         snapshot = self.snapshots[cache_key]
-        if repository_key(snapshot.repository) != repo or snapshot.revision != rev:
+        if kind == "storybook" and snapshot.observed_revision != rev:
+            raise ValueError("Storybook SourceRef does not match the snapshot's observed revision")
+        if repository_key(snapshot.repository) != repo or snapshot.revision != batch:
             raise ValueError("SourceRef revision or repository does not match the snapshot")
-        source = {"kind": kind, "repository": repo, "revision": rev}
+        source = {"kind": kind, "repository": repo, "revision": batch}
         if kind == "git":
-            path = attrs.get("path")
             entry = snapshot.entries.get((path,))
             if entry is None or entry.get("is_symlink"):
                 raise ValueError(f"SourceRef git path is not a regular blob in the snapshot: {path}")
             source["path"] = path
             if "lines" in attrs:
-                match = SOURCE_LINES.fullmatch(attrs["lines"])
-                if match is None:
-                    raise ValueError("invalid SourceRef line range")
-                start = int(match[1])
-                end = int(match[2] or match[1])
-                if not start <= end <= (entry.get("line_count") or 0):
+                if end > (entry.get("line_count") or 0):
                     raise ValueError("SourceRef line range is outside the git blob")
                 source.update(start_line=start, end_line=end)
         else:
-            story_id = attrs.get("storyId")
             if (story_id,) not in snapshot.entries:
                 raise ValueError(f"SourceRef Story ID is missing from the snapshot: {story_id}")
             source["story_id"] = story_id
+            if rev != batch:
+                source["observed_revision"] = rev
         if bundled:
             if self.finding_keys is None:
                 self.finding_keys = {
@@ -368,7 +389,7 @@ class SourceResolver:
         issues = []
         for tag in source_tags(body):
             try:
-                self.check(source_attributes(tag["attrs"]), page, bundled)
+                self.check(source_attributes(tag["attrs"]), page, bundled, historical=label.is_relative_to(SYNC_LOG))
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 issues.append(f"{label}:{body.count(chr(10), 0, tag.start()) + 1}: {exc}")
         return issues

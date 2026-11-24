@@ -1,0 +1,103 @@
+"""Shared impact schema validation and artifact path policy."""
+
+import re
+from pathlib import Path
+
+from automation.collectors.bundle import vc
+from automation.collectors.snapshot import dump_json
+from automation.render import validate_shape
+
+ATLAS = Path("atlas")
+CONTENT = Path("apps/docs/content/docs")
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(dump_json(value), encoding="utf-8")
+
+
+def input_hash(impact):
+    hashes = sorted(
+        (doc["doc_id"], source["ref"], source["new"]["content_hash"] if source["new"] else None)
+        for doc in impact["documents"]
+        for source in doc["sources"]
+    )
+    return vc.canonical_json_hash(dict(base=impact["base"], head=impact["head"], sources=hashes))
+
+
+def validate_impact(impact):
+    validate_shape(impact, "sync_impact")
+    documents = impact["documents"]
+    ids = [doc["doc_id"] for doc in documents]
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate impact document")
+    decisions = set()
+    for doc in documents:
+        refs = [source["ref"] for source in doc["sources"]]
+        if len(set(refs)) != len(refs):
+            raise ValueError("duplicate impact source")
+        states = {source["classification"] for source in doc["sources"]}
+        decision = "hold" if "missing" in states else "review" if "changed" in states else "unaffected"
+        if decision != doc["decision"]:
+            raise ValueError("impact document decision disagrees with sources")
+        decisions.add(decision)
+        for source in doc["sources"]:
+            if "hold_reason" in source and (source["kind"], source["classification"]) != ("db_view", "missing"):
+                raise ValueError("impact view hold reason requires missing view evidence")
+            for side, revision in (("old", impact["base"]), ("new", impact["head"])):
+                locator = source[side]
+                if locator is not None and (locator["revision"] != revision
+                        or locator["repository"] != impact["repository"]
+                        or locator["ref"] != source["ref"] or locator["kind"] != source["kind"]):
+                    raise ValueError("impact source locator identity disagrees with input")
+                if locator is not None:
+                    if source["kind"] == "storybook":
+                        if locator.get("observed_revision", revision) != impact["storybook"]["observed_revision"]:
+                            raise ValueError("impact source observed revision disagrees with Storybook observation")
+                    elif "observed_revision" in locator:
+                        raise ValueError("impact observed revision requires a Storybook source")
+            before, after = source["old"], source["new"]
+            state = "missing" if after is None else (
+                "changed" if after["content_hash"] != before["content_hash"] else
+                "moved" if after["locator"] != before["locator"] else "unchanged"
+            )
+            if state != source["classification"]:
+                raise ValueError("impact source classification disagrees with locators")
+    expected = "hold" if "hold" in decisions else "publish" if "review" in decisions else "skip"
+    if impact["decision"] != expected or impact["input_hash"] != input_hash(impact):
+        raise ValueError("impact decision or input hash disagrees with inputs")
+    if expected != "publish" and impact["remove_paths"]:
+        raise ValueError("non-publish impact requests file removals")
+
+
+def managed_directory(relative):
+    parts = relative.parts
+    roots = [ATLAS / name for name in ("snapshots", "specs", "bundles", "catalog")] + [CONTENT]
+    return bool(parts) and valid_segments(relative) and any(
+        relative.is_relative_to(root) or root.is_relative_to(relative) for root in roots
+    )
+
+
+def valid_segments(relative):
+    return not relative.is_absolute() and all(
+        not part.startswith(".") and not re.search(r"[\\:\x00-\x1f\x7f]", part)
+        for part in relative.parts
+    )
+
+
+def managed_path(relative):
+    if not valid_segments(relative):
+        return False
+    if relative.is_relative_to(ATLAS):
+        return (len(relative.parts) >= 3 and relative.parts[1] in {"snapshots", "specs", "bundles", "catalog"}
+                and relative.suffix == ".json")
+    return relative.is_relative_to(CONTENT) and (
+        relative.suffix == ".mdx" or relative.name == "meta.json"
+    )
+
+
+def checked_relative(value):
+    relative = Path(value)
+    if value != relative.as_posix() or not managed_path(relative):
+        raise ValueError(f"unmanaged artifact path: {value!r}")
+    return relative

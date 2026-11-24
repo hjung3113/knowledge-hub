@@ -26,6 +26,7 @@ const codeFrontmatterOptions = {
 const appDir = fileURLToPath(new URL('..', import.meta.url));
 const defaultRoot = path.join(appDir, 'content/docs');
 const allowlistFile = new URL('../mdx-allowlist.json', import.meta.url);
+const storybookFile = new URL('../../../atlas/snapshots/analytics-platform/storybook-index.json', import.meta.url);
 
 export function parseMdxBody(content, lineOffset) {
   return parser.parse('\n'.repeat(lineOffset) + content);
@@ -91,7 +92,7 @@ function targetExists(url, page, root, files) {
   return files.has(base) || files.has(path.join(dir, `${name}.mdx`)) || files.has(path.join(base, 'index.mdx'));
 }
 
-function checkPage(source, allowlist, issue, checkTarget) {
+function checkPage(source, allowlist, issue, checkTarget, storybook) {
   let parsed;
   try {
     parsed = frontmatter(source);
@@ -163,6 +164,22 @@ function checkPage(source, allowlist, issue, checkTarget) {
             for (const error of result.error.issues) {
               issue(`${node.name} ${error.path.join('.') || 'attributes'}: ${error.message}`, node);
             }
+          } else if (node.name === 'SourceRef' && result.data.kind === 'storybook') {
+            const { rev, batchRev } = result.data;
+            if (batchRev?.toLowerCase() === rev.toLowerCase()) {
+              issue('Storybook SourceRef batch revision must differ from its observed revision', node);
+            }
+            if (data?.source_revision && (batchRev ?? rev) !== data.source_revision) {
+              issue('Storybook SourceRef batch revision differs from page source_revision', node);
+            }
+            if (storybook) {
+              if (rev !== (storybook.observed_revision ?? storybook.revision)) {
+                issue("Storybook SourceRef differs from the snapshot's observed revision", node);
+              }
+              if ((batchRev ?? rev) !== storybook.revision) {
+                issue('Storybook SourceRef batch revision differs from the snapshot', node);
+              }
+            }
           }
         }
         break;
@@ -194,7 +211,7 @@ function checkPage(source, allowlist, issue, checkTarget) {
   }
 }
 
-export function checkContent(root = defaultRoot, anchor) {
+export function checkContent(root = defaultRoot, anchor, storybook) {
   root = path.resolve(root);
   anchor = path.resolve(anchor ?? (root === defaultRoot ? appDir : path.dirname(root)));
   const issues = [];
@@ -211,6 +228,18 @@ export function checkContent(root = defaultRoot, anchor) {
   } catch {
     issue(root, 'invalid MDX allowlist');
     return issues;
+  }
+  if (root === defaultRoot && storybook === undefined) {
+    try {
+      storybook = JSON.parse(readFileSync(storybookFile, 'utf8')).snapshot;
+      if (!/^[a-f\d]{40}$/i.test(storybook.revision)
+        || !/^[a-f\d]{40}$/i.test(storybook.observed_revision ?? storybook.revision)) {
+        throw new Error('invalid Storybook revision');
+      }
+    } catch {
+      issue(root, 'invalid Storybook snapshot');
+      return issues;
+    }
   }
 
   const link = symlinkedPath(root, anchor);
@@ -242,7 +271,10 @@ export function checkContent(root = defaultRoot, anchor) {
     }
     if (isPage) {
       pageCount++;
-      checkPage(source, allowlist, (message, node) => issue(file, message, node), (url) => targetExists(url, file, root, files));
+      const currentStorybook = path.relative(root, file).split(path.sep).slice(0, 2).join('/') === 'decisions-operations/sync-log'
+        ? undefined : storybook;
+      checkPage(source, allowlist, (message, node) => issue(file, message, node),
+        (url) => targetExists(url, file, root, files), currentStorybook);
     } else {
       try {
         JSON.parse(source);

@@ -46,6 +46,9 @@ export function SourceRef(source: SourceRefProps) {
         {revisionLabel ? <span>{revisionLabel}</span> : null}
       </a>
       {source.status ? <EvidenceStatus status={source.status} /> : null}
+      {source.kind === 'storybook' && source.batchRev && source.batchRev !== source.rev
+        ? <span className="hub-snapshot-count" title={source.batchRev}>배치 {source.batchRev.slice(0, 7)}에서 재검증하지 않음</span>
+        : null}
     </span>
   );
 }

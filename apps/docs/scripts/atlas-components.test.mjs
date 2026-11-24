@@ -8,9 +8,19 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 
 const atlas = new URL('../components/atlas/', import.meta.url).href;
+const storybook = {
+  snapshot: { revision: 'a'.repeat(40), observed_revision: 'b'.repeat(40) },
+  docs: [{ id: 'test--docs' }],
+  stories: [{ id: 'test--default' }],
+};
 // Exercise the actual TSX components with the installed test runner.
 const hooks = registerHooks({
   resolve(specifier, context, next) {
+    if (context.parentURL?.startsWith(atlas) && specifier === '@/lib/component-snapshots') {
+      return { url: `data:text/javascript,${encodeURIComponent(
+        `export const getStorybookEntries = () => (${JSON.stringify(storybook)})`
+      )}`, shortCircuit: true };
+    }
     if (context.parentURL?.startsWith(atlas) && specifier.startsWith('./') && !/\.tsx?$/.test(specifier)) {
       const extension = specifier === './use-diagram-theme' ? '.ts' : '.tsx';
       return next(specifier + extension, context);
@@ -26,12 +36,31 @@ const hooks = registerHooks({
     return { format: 'module', source: outputText, shortCircuit: true };
   },
 });
-const [{ ContentTable }, { SourceRef }, { Mermaid }] = await Promise.all([
+const [{ ContentTable }, { SourceRef }, { Mermaid }, { StoryList }] = await Promise.all([
   import('../components/atlas/content-table.tsx'),
   import('../components/atlas/source-ref.tsx'),
   import('../components/atlas/mermaid.tsx'),
+  import('../components/atlas/story-list.tsx'),
 ]);
 hooks.deregister();
+
+test('StoryList and Storybook SourceRef display the observation and the separate batch', () => {
+  const { revision, observed_revision: observed } = storybook.snapshot;
+  const ref = h(SourceRef, { kind: 'storybook', storyId: 'test--default',
+    rev: observed, batchRev: revision, status: 'verified' });
+  const { window } = new JSDOM(renderToStaticMarkup(h('div', null, h(StoryList, { title: 'Test' }), ref)));
+  try {
+    const { document } = window;
+    const list = document.querySelector('section');
+    for (const link of list.querySelectorAll('a')) {
+      assert.match(link.title, /검증 기준 b{40}$/);
+    }
+    assert.match(list.textContent, /배치 a{7}에서 재검증하지 않음/);
+    assert.match(document.querySelector('div > .hub-source').textContent, /배치 a{7}에서 재검증하지 않음/);
+  } finally {
+    window.close();
+  }
+});
 
 test('evidence table links cells to real column headers and adds visual mobile labels', () => {
   const evidence = h(SourceRef, { kind: 'git', repo: 'owner/repo', rev: 'a'.repeat(40), path: 'one/two/file.ts' });

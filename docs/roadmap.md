@@ -31,10 +31,11 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 - [x] Link Finding issues, PRs, ADRs and its API contract, and list the platform milestones supplied for 2026-11-25 (D5).
 - [x] Export the pinned Finding bundle with classified and hashed Git ranges, routes, DB objects and the Storybook locator, with offline resolution.
 - [ ] Wire schema and pinned-reference checks into the sync job before its first provider call.
-- [ ] Add the pull-based sync workflow of [ADR-0004](decisions/0004-daily-sync-trigger.md) and verify a scheduled and a manual run. Batch merged `main` changes once daily with one rolling Hub docs PR per day (D2). Needs the owner to allow the workflow token to open pull requests.
-- [ ] Prove at least one real sync with impact analysis, structured MDX proposals, checks, and automatic creation or update of a linked docs PR. Skip unaffected runs without model cost. Recheck the merged SHA range, refresh the same day's PR on additional merges, suppress duplicate calls and discard superseded proposals.
+- [x] Implement the pull-based workflow of [ADR-0004](decisions/0004-daily-sync-trigger.md). Inspect merged ranges, skip unaffected batches, hold on missing evidence, re-pin changed evidence and publish the proposed tree behind the gates. Exercise same-day refresh, duplicate detection and superseded PR handling locally.
+- [ ] Verify a live scheduled run and a manual run on the default branch, including one linked docs PR (D2). The owner needs to allow the workflow token to open pull requests.
 - [ ] Make the first gated provider call only after the owner adds the two keys as repository secrets and the source checks pass; keep development spend under USD 20 in the usage journal. Implement Claude structured drafting, the usage journal, and independent OpenAI evidence review that reports missing evidence.
-- [ ] Implement deterministic JSON-to-MDX rendering with approved components. Require pinned SourceRefs, docs CI/build/link checks, human approval, and protected preview and publication. Verify no unapproved model inputs or direct writes to protected branches.
+- [x] Implement deterministic JSON-to-MDX rendering with allowlisted components, escaped text, pinned evidence and MDX checks.
+- [ ] Validate the provider-drafted proposal end to end and verify protected preview and human-approved publication.
 - [x] Verify mobile alternative navigation, light/dark readability and diagram detail views. Checked in a browser at 390 px and 1440 px in both themes on the Finding, atlas, flow, ERD, component, token and project pages; evidence tables become row cards on phones, diagrams show an overview with a full-size view, and the mobile sidebar reaches every section.
 - [ ] Implement the planned spare-credit recurring job after the first verified doc-sync run (D6). Scheduling and enablement depend on collectors, validators, the usage journal and owner approval.
 
@@ -72,6 +73,9 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | Diagram payload size | Measured on the spike: the LikeC4 page loads about 2.6 MB of extra JS (726 kB gzip) and the Mermaid page about 2.4 MB (687 kB gzip), only on pages that use them | A page-weight target is set, or pilot load times on real pages are too slow |
 | Vector DB or RAG | Static evidence and direct collection come first | A measured retrieval gap remains after improving search |
 | Separate worker/API, queue, DB, multi-agent orchestration, event bus or always-on scheduler | Scheduled Actions are the initial design | A verified P1 run and sustained workload show Actions are insufficient |
+| Automatic handling of a missing source | Sync holds and identifies the citation for manual re-pin | Repeated missing evidence warrants a deterministic replacement rule with testable identity |
+| Re-verifying Story IDs at head | The deployed index has no revision. Sync carries forward the observed deployment index. | Storybook supplies a revision-bound index that inspection can verify for the selected head |
+| Patching curated page prose | Sync re-pins evidence and adds a change summary. A human reconciles the prose during review. | A reviewed structured proposal flow can validate and attribute prose changes |
 | Unattended publishing | Approval is the current publication gate | A separate ADR approves narrowly scoped deterministic changes |
 | Duplicating components, replacing Storybook or replatforming the frontend | The platform owns executable behavior and stories | The owning team changes that boundary in a separate decision |
 
