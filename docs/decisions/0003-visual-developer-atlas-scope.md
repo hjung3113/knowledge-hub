@@ -46,7 +46,7 @@ Verification snapshot from 2026-11-24/25 for `hjung3113/analytics-platform` at
 | Area | Fact |
 | --- | --- |
 | Storybook | 10.6.7, with no MCP or component manifest. The [Story ID index](https://hjung3113.github.io/analytics-platform/storybook/index.json) was v5 with 424 entries. The latest GitHub Pages deployment at fetch time used the SHA above. See the [Storybook inventory](../sources.md#analytics-platform). |
-| API catalog | `packages/sdk/contract-schemas/endpoints.json` contains 136 endpoint entries. Transport contracts are sourced in Zod. **No OpenAPI file was found** at this SHA, so OpenAPI/Scalar views are pending. |
+| API catalog | `packages/sdk/contract-schemas/endpoints.json` contains 136 endpoint entries. It describes `POST /api/v1/menu-query` endpoints. At the pinned SHA, 95 IDs statically matched MenuDispatch declarations in `platform-api` and 41 had no static match. A non-match leaves the serving implementation undetermined from the public tree alone. The direct REST routes of `platform-api` features (Finding, Task, VOC, survey, permissions and others) are declared in Fastify route files and shared Zod schemas, not in this file ([slice research](../research/p1-slice-candidates.md) §2.1). Transport contracts are sourced in Zod. **No OpenAPI file was found** at this SHA, so OpenAPI/Scalar views are pending. |
 | DB | `apps/platform-api` uses Fastify and Drizzle. `apps/platform-api/migrations` has 142 top-level entries (141 SQL files and the `meta` directory). Under `apps/platform-api/src/db/schema` there are 158 table declarations and 18 `pgSchema` declarations naming 17 distinct Postgres schemas (`survey` is declared twice). See the [platform database guide](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/docs/04-database-and-migrations.md). |
 | Analytics server | Platform ADR-0095 decides that a FastAPI analytics server's skeleton, synthetic handlers and conformance checks belong in the public repository and that real handlers are owned in-house; the ADR itself records no implementation. At the pinned SHA no FastAPI or Python app exists in the tree (`apps/` holds only `platform-api`, `platform-e2e` and `platform-web`). Real handlers and real menus are built in-house outside the repo. Full FE→API→BE→DB tracing is possible only for `platform-api` features such as VOC, survey, Task, Finding and permissions. Record any path through the analytics server as partial coverage with untraced segments. See [platform ADR-0095](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md). |
 | Written docs | The platform owns the Korean contracts, ADRs, guides, user manual, `GLOSSARY.md` and `DESIGN.md`. See the [document inventory](../sources.md#analytics-platform-documents). |
@@ -64,7 +64,7 @@ All answered 2026-11-25 in the comment linked above. The comment records D1 insi
 | D4 | Hosting and auth | Cloudflare Pages static deployment + Cloudflare Access (email allowlist) | Accepted |
 | D5 | Board | No Hub board; link GitHub issues and milestones | Accepted |
 | D6 | API credit | Anthropic USD 200 + OpenAI USD 100 per billing cycle, use-or-lose; budgets match; spare-credit recurring job designed | Accepted |
-| D7 | P1 vertical slice | The `platform-api` feature recommended by the slice research | Accepted |
+| D7 | P1 vertical slice | The `platform-api` feature recommended by the slice research: **Finding** | Accepted |
 | D8 | Product repository | `hjung3113/analytics-platform` | Accepted |
 
 ### D8 — product repository
@@ -117,9 +117,11 @@ are unverified. [Spare-credit recurring job design](../architecture.md#9-spare-c
 
 ### D7 — P1 vertical slice
 
-Options on the table: the `platform-api` features with a full FE→API→BE→DB trace (see the facts above). Decided: the
-feature recommended with evidence in `docs/research/p1-slice-candidates.md`. The
-[P0 slice research](../roadmap.md#p0--foundation-and-spikes) is pending in a separate PR.
+Options on the table: the `platform-api` features with a full FE→API→BE→DB trace (Finding, Task, permissions,
+survey, VOC). Decided: the feature recommended with evidence in the
+[slice research](../research/p1-slice-candidates.md). That recommendation is **Finding**: screen `/flow/findings`
+with `GET /findings`, `GET /findings/:id` and `PATCH /findings/:id` traced first. Runner-up: Task. The research
+records what would change the choice. The slice itself is P1 work and has not started.
 
 ## Consequences
 
