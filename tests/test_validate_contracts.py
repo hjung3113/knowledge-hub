@@ -48,6 +48,9 @@ class ContractChecksTests(unittest.TestCase):
             "bundle-wrong-route-method.json": "route ID absent from routes.json",
             "bundle-missing-view.json": "db_view ID absent from db-views.json",
             "bundle-git-snapshot-revision.json": "snapshot revision does not match source revision",
+            "bundle-fabricated-prop.json": "component_prop ID absent from component-props.json",
+            "bundle-unknown-component.json": "component_prop ID absent from component-props.json",
+            "bundle-component-prop-snapshot-revision.json": "snapshot revision does not match source revision",
             "proposal-unresolved-ref.json": "proposal sections.0.claims.0.source_refs.0: unresolved source ref",
             "proposal-changed-claim.json": "verdict: proposal_hash does not match proposal",
             "verdict-missing-proposal-hash.json": "verdict <root>: schema violation (required)",
@@ -327,6 +330,24 @@ class ContractChecksTests(unittest.TestCase):
             count, results = validate_atlas_sets(atlas_dir)
             self.assertEqual(count, 1)
             self.assertEqual(results[0][1].issues, ["atlas finding: missing bundle"])
+
+            # Standalone bundle without a catalog is still schema- and snapshot-checked
+            (atlas_dir / "catalog/finding.json").unlink()
+            (atlas_dir / "bundles/components-pages.json").write_bytes(self.documents["bundle"].read_bytes())
+            count, results = validate_atlas_sets(atlas_dir)
+            self.assertEqual(count, 1)
+            self.assertEqual(results[0][0], "components-pages")
+            self.assertEqual(results[0][1].issues, [])
+
+            (atlas_dir / "bundles/components-pages.json").write_bytes(
+                (FIXTURES / "invalid/bundle-fabricated-prop.json").read_bytes()
+            )
+            count, results = validate_atlas_sets(atlas_dir)
+            self.assertEqual(count, 1)
+            self.assertEqual(
+                results[0][1].issues,
+                ["bundle source fabricated-prop: component_prop ID absent from component-props.json"],
+            )
 
     def test_verified_edge_rejects_blocked_endpoint(self):
         catalog = json.loads(self.documents["catalog"].read_text())

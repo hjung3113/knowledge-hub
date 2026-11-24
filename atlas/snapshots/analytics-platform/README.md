@@ -7,6 +7,7 @@ Full snapshot set for `hjung3113/analytics-platform` at pinned revision `5f443ae
 - `db-views.json` — 1 Postgres view (`core.entity_links_app`) across `apps/platform-api/migrations/*.sql`.
 - `endpoints.json` — 136 `menu-query` endpoint entries from `packages/sdk/contract-schemas/endpoints.json`.
 - `db-tables.json` — 158 Drizzle table entries from `apps/platform-api/src/db/schema/*.ts`.
+- `component-props.json` — 5 documented components and 69 declared props parsed from `atlas/specs/components.json` using the TypeScript parser only (`ts.createSourceFile`, no type-checking or code execution). Requires Node.js (`>=22.23.3`) with `apps/docs/node_modules` installed (`typescript`).
 - `storybook-index.json` + `storybook-index.raw.json` — 424 Storybook entries projected from the raw v5 index (GitHub Pages deployment `8030789776`, fetched `2026-11-24T15:04:24Z`).
 
 ## Regenerating
@@ -19,5 +20,6 @@ python -m automation.collectors.snapshot \
   --out atlas/snapshots/analytics-platform \
   --storybook-index atlas/snapshots/analytics-platform/storybook-index.raw.json \
   --storybook-fetched-at 2026-11-24T15:04:24Z \
-  --storybook-deployment 8030789776
+  --storybook-deployment 8030789776 \
+  --components-spec atlas/specs/components.json
 ```

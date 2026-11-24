@@ -77,6 +77,17 @@ def _init_temp_repo(repo_dir: Path) -> str:
         "packages/sdk/contract-schemas/endpoints.json": json.dumps([
             {"id": "home.notices", "menuId": "home", "permission": "notice:view"},
         ]),
+        "packages/sdk/ui/src/SampleCard.tsx": (
+            "import type * as React from 'react';\n"
+            "export interface SampleCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {\n"
+            "  /** Card heading text. */\n"
+            "  title: string;\n"
+            "  tone?: 'info' | 'warn';\n"
+            "}\n"
+            "export function SampleCard({ title, tone = 'info' }: SampleCardProps) {\n"
+            "  return null;\n"
+            "}\n"
+        ),
     }
     for rel, content in files.items():
         target = repo_dir / rel
@@ -117,6 +128,19 @@ class SnapshotAndBundleTests(unittest.TestCase):
             sha = _init_temp_repo(repo_dir)
             raw_sb = tmp_path / "sb.raw.json"
             _write_raw_storybook(raw_sb)
+            comp_spec = tmp_path / "components.json"
+            comp_spec.write_text(json.dumps({
+                "repository": "hjung3113/analytics-platform",
+                "revision": sha,
+                "components": [
+                    {
+                        "name": "SampleCard",
+                        "package": "@ap/ui",
+                        "source_path": "packages/sdk/ui/src/SampleCard.tsx",
+                        "props_type": "SampleCardProps",
+                    },
+                ],
+            }), encoding="utf-8")
 
             out_a = tmp_path / "snap-a"
             out_b = tmp_path / "snap-b"
@@ -129,6 +153,7 @@ class SnapshotAndBundleTests(unittest.TestCase):
                     storybook_index=raw_sb,
                     storybook_fetched_at="2026-11-25T00:00:00Z",
                     storybook_deployment="12345",
+                    components_spec=comp_spec,
                 )
 
             # Byte-identical reproducibility
@@ -138,10 +163,25 @@ class SnapshotAndBundleTests(unittest.TestCase):
                 "db-views.json",
                 "endpoints.json",
                 "db-tables.json",
+                "component-props.json",
                 "storybook-index.json",
                 "storybook-index.raw.json",
             ):
                 self.assertEqual((out_a / filename).read_bytes(), (out_b / filename).read_bytes(), filename)
+
+            comp_props = json.loads((out_a / "component-props.json").read_text())
+            self.assertEqual(comp_props["snapshot"]["kind"], "component_props")
+            self.assertEqual(comp_props["components"][0]["export_line"], 7)
+            self.assertEqual(
+                comp_props["components"][0]["inherited"],
+                ["Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>"],
+            )
+            props_by_name = {p["prop"]: p for p in comp_props["props"]}
+            self.assertEqual(props_by_name["title"]["jsdoc"], "Card heading text.")
+            self.assertFalse(props_by_name["title"]["optional"])
+            self.assertNotIn("default", props_by_name["title"])
+            self.assertEqual(props_by_name["tone"]["default"], "\"info\"")
+            self.assertTrue(props_by_name["tone"]["optional"])
 
             git_tree = json.loads((out_a / "git-tree.json").read_text())
             by_path = {e["path"]: e for e in git_tree["entries"]}
@@ -185,6 +225,19 @@ class SnapshotAndBundleTests(unittest.TestCase):
             sha = _init_temp_repo(repo_dir)
             raw_sb = tmp_path / "sb.raw.json"
             _write_raw_storybook(raw_sb)
+            comp_spec = tmp_path / "components.json"
+            comp_spec.write_text(json.dumps({
+                "repository": "hjung3113/analytics-platform",
+                "revision": sha,
+                "components": [
+                    {
+                        "name": "SampleCard",
+                        "package": "@ap/ui",
+                        "source_path": "packages/sdk/ui/src/SampleCard.tsx",
+                        "props_type": "SampleCardProps",
+                    },
+                ],
+            }), encoding="utf-8")
             snaps = tmp_path / "snaps"
             collect_snapshots(
                 repo_dir,
@@ -194,6 +247,7 @@ class SnapshotAndBundleTests(unittest.TestCase):
                 storybook_index=raw_sb,
                 storybook_fetched_at="2026-11-25T00:00:00Z",
                 storybook_deployment="12345",
+                components_spec=comp_spec,
             )
 
             spec_path = tmp_path / "spec.json"
@@ -220,6 +274,7 @@ class SnapshotAndBundleTests(unittest.TestCase):
                     {"ref": "entity-view", "kind": "db_view", "schema": "core", "view": "entity_links_app"},
                     {"ref": "ep", "kind": "endpoint", "endpoint_id": "home.notices"},
                     {"ref": "sb", "kind": "storybook", "story_id": "sample-button--docs"},
+                    {"ref": "prop", "kind": "component_prop", "component": "SampleCard", "prop": "tone"},
                 ],
             }
             spec_path.write_text(json.dumps(spec), encoding="utf-8")
