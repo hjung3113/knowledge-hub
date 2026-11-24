@@ -90,4 +90,4 @@ Source: operator notes of 2026-11-23/24, not re-verified for this inventory.
 
 ## External-model classification (D3)
 
-The owner classified committed `analytics-platform` content as `public`. In-house menus and company data outside the repository are excluded and remain default-denied. `EXTERNAL_LLM_ENABLED` stays `false` and P0 has no provider calls. [ADR-0003, D3](decisions/0003-visual-developer-atlas-scope.md#d3--external-llm-classification)
+The owner classified committed `analytics-platform` content as `public`. In-house menus and company data outside the repository are excluded and remain default-denied. P0 has no provider calls. At the start of P1 the owner allowed `EXTERNAL_LLM_ENABLED=true` for these sources; no key is configured yet. [ADR-0003, D3](decisions/0003-visual-developer-atlas-scope.md#d3--external-llm-classification)

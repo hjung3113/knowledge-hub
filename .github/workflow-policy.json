@@ -1,0 +1,22 @@
+{
+  "workflows": {
+    "docs-check.yml": {
+      "jobs": {
+        "offline-gates": {
+          "permissions": {
+            "contents": "read"
+          },
+          "secrets": [],
+          "external_repo": null
+        },
+        "docs-build": {
+          "permissions": {
+            "contents": "read"
+          },
+          "secrets": [],
+          "external_repo": null
+        }
+      }
+    }
+  }
+}

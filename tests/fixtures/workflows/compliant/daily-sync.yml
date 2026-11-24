@@ -1,0 +1,70 @@
+name: Daily docs sync (synthetic compliant fixture)
+
+on:
+  schedule:
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: daily-docs-sync
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hjung3113/analytics-platform
+          path: platform-src
+          persist-credentials: false
+      - name: Inspect platform diff
+        run: echo "inspecting platform-src"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inspect-bundle
+          path: inspect.json
+
+  draft:
+    runs-on: ubuntu-latest
+    needs: inspect
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: inspect-bundle
+      - name: Draft proposals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: echo "drafting from inspect-bundle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proposal-bundle
+          path: proposal.json
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: draft
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: proposal-bundle
+      - name: Open or update docs PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALT_TOKEN: ${{ github.token }}
+        run: echo "publishing PR"
