@@ -25,11 +25,12 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 
 ## P1 — One real feature atlas and daily docs sync
 
-- [ ] Publish a three-level LikeC4 view and trace the Finding feature (`/flow/findings`; `GET /findings`, `GET /findings/:id`, `PATCH /findings/:id`) from FE through API and backend to DB (D7). Verify DB→screen and API→screen routes, source refs and revisions.
-- [ ] Verify one sequence diagram, one partial ERD and their evidence links.
+- [x] Add the three-level LikeC4 model and Finding atlas with both PATCH branches, DB-to-screen and API-to-screen lookups, and bundled refs (D7).
+- [x] Verify the Finding status-change sequence, partial Drizzle ERD and their evidence links with offline gates.
 - [ ] Choose and document five real Storybook components, verifying props, states and Story IDs.
-- [ ] Add feature-level issue, PR and ADR references. The portal already links platform issues and milestones (D5).
-- [ ] Export source bundles with Git revision, code, Story IDs, hashes and classification. Run schema checks and resolve pinned refs before the first provider call. *(Snapshot collectors, `automation.collectors.bundle`, policy classification, and offline resolution for `git`, `route`, and `db_view` are implemented; P1 Finding bundle export and pre-provider sync wiring remain.)*
+- [x] Link Finding issues, PRs, ADRs and its API contract, and list the platform milestones supplied for 2026-11-25 (D5).
+- [x] Export the pinned Finding bundle with classified and hashed Git ranges, routes, DB objects and the Storybook locator, with offline resolution.
+- [ ] Wire schema and pinned-reference checks into the sync job before its first provider call.
 - [ ] Add the pull-based sync workflow of [ADR-0004](decisions/0004-daily-sync-trigger.md) and verify a scheduled and a manual run. Batch merged `main` changes once daily with one rolling Hub docs PR per day (D2). Needs the owner to allow the workflow token to open pull requests.
 - [ ] Prove at least one real sync with impact analysis, structured MDX proposals, checks, and automatic creation or update of a linked docs PR. Skip unaffected runs without model cost. Recheck the merged SHA range, refresh the same day's PR on additional merges, suppress duplicate calls and discard superseded proposals.
 - [ ] Make the first gated provider call only after the owner adds the two keys as repository secrets and the source checks pass; keep development spend under USD 20 in the usage journal. Implement Claude structured drafting, the usage journal, and independent OpenAI evidence review that reports missing evidence.
@@ -67,7 +68,6 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | Collecting from repositories other than `analytics-platform` | D8 sets the product source for P0 and P1; other local projects (for example the data loader the platform consumes from) are noted as dependencies only ([sources](sources.md#source-scope)) | The owner widens the scope and approves the data classification of the added repository |
 | SQL-template extractor for repository queries | Trace one feature by hand using curated catalog edges backed by line-range evidence. An extractor is unproven work | A second feature is traced or the daily sync shows that hand-maintained query edges go stale |
 | Fabricated component prop detection | No props snapshot exists; Storybook 10.6.7 publishes no component manifest | The five-component P1 pilot extracts props from SDK TypeScript at a pinned SHA |
-| Diagram syntax checks in CI | `likec4 validate --no-layout --json --max-warnings 0` works offline, but `mermaid.parse` fails in plain Node (it needs a DOM-backed sanitizer), so only LikeC4 could be gated today; the build already fails on an invalid LikeC4 model | Real (non-sample) diagrams are added: gate LikeC4 with the validate command and add a tested Mermaid parsing environment |
 | Diagram payload size | Measured on the spike: the LikeC4 page loads about 2.6 MB of extra JS (726 kB gzip) and the Mermaid page about 2.4 MB (687 kB gzip), only on pages that use them | A page-weight target is set, or pilot load times on real pages are too slow |
 | Vector DB or RAG | Static evidence and direct collection come first | A measured retrieval gap remains after improving search |
 | Separate worker/API, queue, DB, multi-agent orchestration, event bus or always-on scheduler | Scheduled Actions are the initial design | A verified P1 run and sustained workload show Actions are insufficient |

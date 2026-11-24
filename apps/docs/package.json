@@ -9,12 +9,13 @@
   "scripts": {
     "predev": "npm run check:mdx && npm run likec4:gen",
     "dev": "next dev",
-    "prebuild": "npm run check:mdx && npm run likec4:gen",
+    "prebuild": "npm run check:mdx && npm run check:diagrams && npm run likec4:gen",
     "build": "next build",
     "check:mdx": "node scripts/check-mdx.mjs",
-    "test": "node --test scripts/check-mdx.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "likec4:gen": "likec4 codegen react ../../atlas/models/sample --outfile components/atlas/sample.generated.js"
+    "likec4:gen": "likec4 codegen react ../../atlas/models/sample --outfile components/atlas/sample.generated.js && likec4 codegen react ../../atlas/models/platform --outfile components/atlas/platform.generated.js",
+    "check:diagrams": "node scripts/check-diagrams.mjs"
   },
   "dependencies": {
     "@mdx-js/mdx": "3.1.1",
@@ -26,8 +27,8 @@
     "likec4": "1.61.1",
     "mdast-util-from-markdown": "2.1.0",
     "mdast-util-mdx": "3.0.0",
-    "micromark-extension-mdxjs-esm": "3.0.0",
     "mermaid": "12.3.0",
+    "micromark-extension-mdxjs-esm": "3.0.0",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -39,6 +40,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "jsdom": "31.0.1",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.3"
   }

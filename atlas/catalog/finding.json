@@ -1,0 +1,3212 @@
+{
+  "catalog_id": "finding-p1",
+  "bundle_id": "finding-p1",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "nodes": [
+    {
+      "id": "platform",
+      "kind": "system",
+      "title": "Analytics Platform",
+      "description": "Product system containing the web and API applications.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-register",
+        "api-register"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_web",
+      "kind": "service",
+      "title": "platform-web",
+      "description": "Registers the Finding menu manifests.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-register"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_api",
+      "kind": "service",
+      "title": "platform-api",
+      "description": "Registers the Fastify Finding routes.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "api-register"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql",
+      "kind": "service",
+      "title": "PostgreSQL",
+      "description": "The API uses a Drizzle PostgreSQL connection.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "postgres-client"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "storybook",
+      "kind": "service",
+      "title": "Storybook",
+      "description": "GitHub Pages workflow builds and deploys Storybook.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "storybook-build",
+        "storybook-deploy"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "analytics",
+      "kind": "system",
+      "title": "In-house analytics server (untraced)",
+      "description": "ADR-0095 assigns real analytics handlers to the in-house service.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "unknown",
+      "evidence_refs": [
+        "analytics-adr"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": null,
+      "reason": "The ADR assigns ownership but the pinned apps tree contains no implementation to trace."
+    },
+    {
+      "id": "finding",
+      "kind": "feature",
+      "title": "Finding",
+      "description": "Finding feature registered by the platform web menu.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-route",
+        "web-register"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_screen_route",
+      "kind": "route",
+      "title": "/flow/findings",
+      "description": "Platform web route resolving the Finding page.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "feature_findings",
+      "kind": "screen",
+      "title": "FeatureFindings",
+      "description": "Mounts the Finding list and supplies the focused detail renderer.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-page"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "findings_screen",
+      "kind": "component",
+      "title": "FindingsScreen",
+      "description": "Passes list filters to the list hook.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-screen"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "use_findings_pages",
+      "kind": "component",
+      "title": "useFindingsPages",
+      "description": "Fetches paginated Finding lists.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-list"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_shell",
+      "kind": "component",
+      "title": "ListShell",
+      "description": "The Finding list uses the shared ListShell.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-list-shell"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_drawer",
+      "kind": "component",
+      "title": "FindingDetailDrawer",
+      "description": "Supplies Finding detail parts to the feature bridge drawer.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-drawer"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "feature_detail_drawer",
+      "kind": "component",
+      "title": "FeatureDetailDrawer",
+      "description": "Uses DetailDrawer to place the detail parts in the host.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "bridge-drawer"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "detail_drawer",
+      "kind": "component",
+      "title": "DetailDrawer",
+      "description": "Renders a drawer for the provided detail parts.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "bridge-drawer"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_detail_parts",
+      "kind": "component",
+      "title": "useFindingDetailParts",
+      "description": "Loads the Finding and supplies the full detail body.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-parts-query",
+        "web-parts-render"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "use_finding_detail",
+      "kind": "component",
+      "title": "useFindingDetail",
+      "description": "Fetches the focused Finding by ID.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-detail"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "full_finding_detail",
+      "kind": "component",
+      "title": "FullFindingDetail",
+      "description": "Creates the detail controller and renders the owner field.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-full-detail",
+        "web-owner-field"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "detail_controller",
+      "kind": "component",
+      "title": "useFindingDetailController",
+      "description": "Wires the status mutation to the mark-not-actionable action.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-controller"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "status_mutation",
+      "kind": "component",
+      "title": "useFindingStatusMutation",
+      "description": "Sends status updates with an idempotency key.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-status"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "owner_field",
+      "kind": "component",
+      "title": "FindingOwnerField",
+      "description": "Uses an inline mutation that sends the actor/team owner pair.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-owner"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_story",
+      "kind": "story",
+      "title": "ListShell story",
+      "description": "The Storybook List export renders a ListShell example.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "list-story-code",
+        "list-story"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_operation",
+      "kind": "api_operation",
+      "title": "GET /findings",
+      "description": "Finding REST operation registered by platform-api.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "list-route",
+        "list-handler"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_handler",
+      "kind": "handler",
+      "title": "GET /findings handler",
+      "description": "Fastify handler validates inputs and invokes the Finding service.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "list-handler"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "detail_operation",
+      "kind": "api_operation",
+      "title": "GET /findings/:id",
+      "description": "Finding REST operation registered by platform-api.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "detail-route",
+        "detail-handler"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "detail_handler",
+      "kind": "handler",
+      "title": "GET /findings/:id handler",
+      "description": "Fastify handler validates inputs and invokes the Finding service.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "detail-handler"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_operation",
+      "kind": "api_operation",
+      "title": "PATCH /findings/:id",
+      "description": "Finding REST operation registered by platform-api.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "patch-route",
+        "patch-handler"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_handler",
+      "kind": "handler",
+      "title": "PATCH /findings/:id handler",
+      "description": "Fastify handler validates inputs and invokes the Finding service.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "patch-handler"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_service",
+      "kind": "module",
+      "title": "createFindingsService",
+      "description": "Composes record handling into the registered service.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "api-compose",
+        "api-register"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings",
+      "kind": "use_case",
+      "title": "listFindings",
+      "description": "Applies the read role and scope, then reads a list page and its first-page count.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "list-auth",
+        "list-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "get_finding",
+      "kind": "use_case",
+      "title": "getFinding",
+      "description": "Reads a workspace Finding and looks up the source after read authorization.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "detail-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding",
+      "kind": "use_case",
+      "title": "patchFinding",
+      "description": "Executes assignment and status mutations in one transaction.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "patch-transaction",
+        "owner-service",
+        "status-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings_by_workspace",
+      "kind": "use_case",
+      "title": "listFindingsByWorkspace",
+      "description": "Reads the filtered page of findings.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "list-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "count_list_rows",
+      "kind": "use_case",
+      "title": "countListRows",
+      "description": "Counts findings matching the same list predicates.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "list-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "execution_predicate",
+      "kind": "use_case",
+      "title": "findingExecutionPredicate",
+      "description": "Checks for canonical active execution links.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "list-recovery-predicate",
+        "execution-predicate"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "find_by_id",
+      "kind": "use_case",
+      "title": "findFindingById",
+      "description": "Reads a Finding by workspace and ID.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "detail-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "find_source_link",
+      "kind": "use_case",
+      "title": "findCreatedFindingSourceLink",
+      "description": "Reads the latest active creation link.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "source-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "lock_finding",
+      "kind": "use_case",
+      "title": "lockFindingById",
+      "description": "Locks the matching Finding row with FOR UPDATE.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "lock-row"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "update_status",
+      "kind": "use_case",
+      "title": "updateFindingStatus",
+      "description": "Updates status and updated_at in the Finding row.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "status-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "insert_comment",
+      "kind": "use_case",
+      "title": "insertFindingComment",
+      "description": "Inserts the status-change comment in the transaction.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "status-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "validate_owner",
+      "kind": "use_case",
+      "title": "validateOwner",
+      "description": "Validates the prospective team or actor.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "owner-validate-call",
+        "owner-validate"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "find_owner_team",
+      "kind": "use_case",
+      "title": "findResponsibilityTeam",
+      "description": "Looks up the prospective team in the workspace.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "owner-team"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "lock_owner_actor",
+      "kind": "use_case",
+      "title": "lockWorkspaceActor",
+      "description": "Locks the prospective actor in the workspace.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "owner-actor"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "update_owner",
+      "kind": "use_case",
+      "title": "updateFindingOwner",
+      "description": "Updates the actor and team owner columns.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "owner-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "lock_recovery",
+      "kind": "use_case",
+      "title": "lockRecoveryCommand",
+      "description": "Acquires the workspace-level transaction advisory lock.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "lock-recovery"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "idempotency",
+      "kind": "use_case",
+      "title": "runIdempotent",
+      "description": "Looks up a cached outcome under a lock and records the outcome after a miss.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "cache-run",
+        "cache-lookup",
+        "cache-insert"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "audit",
+      "kind": "use_case",
+      "title": "auditService.record",
+      "description": "Inserts the audit event using the supplied transaction.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "audit-insert"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery",
+      "kind": "use_case",
+      "title": "RecoveryRecorder",
+      "description": "Captures and reconciles owner recovery state around a command.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "recovery-capture",
+        "recovery-finish"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "outcome_recovery",
+      "kind": "use_case",
+      "title": "OutcomeRecoveryRecorder",
+      "description": "Captures and reconciles linked survey recovery state.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "survey-recovery"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_auth",
+      "kind": "use_case",
+      "title": "Finding authorization",
+      "description": "Resolves list scope and permission decisions through the permission boundary.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "auth-boundary"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_system_candidates",
+      "kind": "use_case",
+      "title": "listPrimaryManagedSystemIds",
+      "description": "Reads the candidate primary managed system IDs for list authorization.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "list-system-candidates"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "permission_check",
+      "kind": "use_case",
+      "title": "CheckService.checkCapability",
+      "description": "Loads managed-system permission rows for applicable point checks.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "permission-decision",
+        "permission-loader"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "highlight_query",
+      "kind": "use_case",
+      "title": "listEvidenceHighlightsByFinding",
+      "description": "Queries evidence highlights via the separate highlights operation.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "highlight-handler",
+        "highlight-service",
+        "highlight-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "dynamic_sql",
+      "kind": "module",
+      "title": "Runtime SQL composition (untraced)",
+      "description": "List predicates are conditional and joined at runtime.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "unknown",
+      "evidence_refs": [
+        "list-predicates",
+        "list-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": null,
+      "reason": "The exact executed SQL and values depend on the request and resolved scope."
+    },
+    {
+      "id": "findings",
+      "kind": "db_table",
+      "title": "finding.findings",
+      "description": "Drizzle table finding.findings.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "findings-schema",
+        "findings-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_comments",
+      "kind": "db_table",
+      "title": "finding.finding_comments",
+      "description": "Drizzle table finding.finding_comments.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "comments-schema",
+        "finding-comments-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "evidence_highlights",
+      "kind": "db_table",
+      "title": "finding.evidence_highlights",
+      "description": "Drizzle table finding.evidence_highlights.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "highlights-schema",
+        "evidence-highlights-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "audit_log",
+      "kind": "db_table",
+      "title": "core.audit_log",
+      "description": "Drizzle table core.audit_log.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "audit-schema",
+        "audit-log-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "idempotency_keys",
+      "kind": "db_table",
+      "title": "core.idempotency_keys",
+      "description": "Drizzle table core.idempotency_keys.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "cache-schema",
+        "idempotency-keys-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "entity_links_app",
+      "kind": "db_view",
+      "title": "core.entity_links_app",
+      "description": "Migration-declared view core.entity_links_app.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "links-view",
+        "entity-links-app-view"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "workspaces",
+      "kind": "db_table",
+      "title": "core.workspaces",
+      "description": "Drizzle table core.workspaces.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "workspaces-schema",
+        "workspaces-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "actors",
+      "kind": "db_table",
+      "title": "core.actors",
+      "description": "Drizzle table core.actors.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "actors-schema",
+        "actors-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "teams",
+      "kind": "db_table",
+      "title": "core.teams",
+      "description": "Drizzle table core.teams.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "teams-schema",
+        "teams-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "managed_systems",
+      "kind": "db_table",
+      "title": "core.managed_systems",
+      "description": "Drizzle table core.managed_systems.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "managed-systems-schema",
+        "managed-systems-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "analytics_areas",
+      "kind": "db_table",
+      "title": "core.analytics_areas",
+      "description": "Drizzle table core.analytics_areas.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "analytics-areas-schema",
+        "analytics-areas-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "entity_links",
+      "kind": "db_table",
+      "title": "core.entity_links",
+      "description": "Drizzle table core.entity_links.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "entity-links-schema",
+        "entity-links-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "milestones",
+      "kind": "db_table",
+      "title": "task.milestones",
+      "description": "Drizzle table task.milestones.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "milestones-schema",
+        "milestones-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "excerpt_approvals",
+      "kind": "db_table",
+      "title": "survey.survey_response_excerpt_approvals",
+      "description": "Drizzle table survey.survey_response_excerpt_approvals.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "excerpt-approvals-schema",
+        "excerpt-approvals-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "recovery_identities",
+      "kind": "db_table",
+      "title": "dashboard.recovery_identities",
+      "description": "Drizzle table dashboard.recovery_identities.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "recovery-identities-schema",
+        "recovery-identities-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "recovery_history",
+      "kind": "db_table",
+      "title": "dashboard.recovery_history",
+      "description": "Drizzle table dashboard.recovery_history.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "recovery-history-schema",
+        "recovery-history-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "outcome_identities",
+      "kind": "db_table",
+      "title": "survey.outcome_recovery_identities",
+      "description": "Drizzle table survey.outcome_recovery_identities.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "outcome-identities-schema",
+        "outcome-identities-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "outcome_history",
+      "kind": "db_table",
+      "title": "survey.outcome_recovery_history",
+      "description": "Drizzle table survey.outcome_recovery_history.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "outcome-history-schema",
+        "outcome-history-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "permission_grants",
+      "kind": "db_table",
+      "title": "permission.permission_grants",
+      "description": "Drizzle table permission.permission_grants.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "permission-grants-schema",
+        "permission-grants-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "permission_denies",
+      "kind": "db_table",
+      "title": "permission.permission_denies",
+      "description": "Drizzle table permission.permission_denies.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "permission-denies-schema",
+        "permission-denies-table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_contract",
+      "kind": "document",
+      "title": "Finding API contract",
+      "description": "Finding API contract.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "api-contract"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "progress_notes_adr",
+      "kind": "adr",
+      "title": "FO ADR-0049 Finding and Task progress notes",
+      "description": "FO ADR-0049 Finding and Task progress notes.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "comments-adr"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_links_adr",
+      "kind": "adr",
+      "title": "FO ADR-0024 Finding as entity-link target",
+      "description": "FO ADR-0024 Finding as entity-link target.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "link-adr"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "dual_backend_adr",
+      "kind": "adr",
+      "title": "ADR-0095 Fastify Core and FastAPI Analytics",
+      "description": "ADR-0095 Fastify Core and FastAPI Analytics.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "analytics-adr"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "rail_test",
+      "kind": "test",
+      "title": "Finding rail Playwright test",
+      "description": "Finding rail Playwright test.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "rail-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "page_test",
+      "kind": "test",
+      "title": "Finding page focus test",
+      "description": "Finding page focus test.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "web-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "read_test",
+      "kind": "test",
+      "title": "Finding list and detail authorization test",
+      "description": "Finding list and detail authorization test.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "read-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "replay_test",
+      "kind": "test",
+      "title": "Finding replay authorization test",
+      "description": "Finding replay authorization test.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "replay-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "owner_test",
+      "kind": "test",
+      "title": "Finding owner change integration test",
+      "description": "Finding owner change integration test.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "owner-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "status_test",
+      "kind": "test",
+      "title": "Finding status change integration test",
+      "description": "Finding status change integration test.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "status-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "platform-contains-platform_web",
+      "kind": "contains",
+      "to": "platform_web",
+      "description": "Product system container.",
+      "from": "platform",
+      "status": "verified",
+      "evidence_refs": [
+        "web-register"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform-contains-platform_api",
+      "kind": "contains",
+      "to": "platform_api",
+      "description": "Product system container.",
+      "from": "platform",
+      "status": "verified",
+      "evidence_refs": [
+        "api-register"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform-contains-postgresql",
+      "kind": "contains",
+      "to": "postgresql",
+      "description": "Product system container.",
+      "from": "platform",
+      "status": "verified",
+      "evidence_refs": [
+        "postgres-client"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform-contains-storybook",
+      "kind": "contains",
+      "to": "storybook",
+      "description": "Product system container.",
+      "from": "platform",
+      "status": "verified",
+      "evidence_refs": [
+        "storybook-deploy"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_web-calls-platform_api",
+      "kind": "calls",
+      "to": "platform_api",
+      "description": "Finding hooks target the registered REST operations.",
+      "from": "platform_web",
+      "status": "verified",
+      "evidence_refs": [
+        "web-list",
+        "detail-handler",
+        "patch-handler"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_api-depends_on-postgresql",
+      "kind": "depends_on",
+      "to": "postgresql",
+      "description": "Finding service receives the PostgreSQL DB handle.",
+      "from": "platform_api",
+      "status": "verified",
+      "evidence_refs": [
+        "api-register",
+        "postgres-client"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_web-contains-finding",
+      "kind": "contains",
+      "to": "finding",
+      "description": "The web app registers the Finding manifest.",
+      "from": "platform_web",
+      "status": "verified",
+      "evidence_refs": [
+        "web-register",
+        "web-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding-contains-finding_screen_route",
+      "kind": "contains",
+      "to": "finding_screen_route",
+      "description": "The manifest defines the Finding route.",
+      "from": "finding",
+      "status": "verified",
+      "evidence_refs": [
+        "web-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_screen_route-renders-feature_findings",
+      "kind": "renders",
+      "to": "feature_findings",
+      "description": "The menu loads FeatureFindings.",
+      "from": "finding_screen_route",
+      "status": "verified",
+      "evidence_refs": [
+        "web-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "feature_findings-renders-findings_screen",
+      "kind": "renders",
+      "to": "findings_screen",
+      "description": "The page mounts FindingsScreen.",
+      "from": "feature_findings",
+      "status": "verified",
+      "evidence_refs": [
+        "web-page"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "feature_findings-renders-finding_drawer",
+      "kind": "renders",
+      "to": "finding_drawer",
+      "description": "The focused result invokes the detail renderer.",
+      "from": "feature_findings",
+      "status": "verified",
+      "evidence_refs": [
+        "web-page"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "findings_screen-renders-list_shell",
+      "kind": "renders",
+      "to": "list_shell",
+      "description": "The list is composed in ListShell.",
+      "from": "findings_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "web-list-shell"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "storybook-contains-list_story",
+      "kind": "contains",
+      "to": "list_story",
+      "description": "The deployed Storybook indexes the List story.",
+      "from": "storybook",
+      "status": "verified",
+      "evidence_refs": [
+        "list-story",
+        "storybook-deploy"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_shell-documented_by-list_story",
+      "kind": "documented_by",
+      "to": "list_story",
+      "description": "Representative ListShell Storybook example.",
+      "from": "list_shell",
+      "status": "verified",
+      "evidence_refs": [
+        "list-story-code",
+        "list-story"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "findings_screen-calls-use_findings_pages",
+      "kind": "calls",
+      "to": "use_findings_pages",
+      "description": "Requests pages for the chosen filters.",
+      "from": "findings_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "web-screen"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_drawer-calls-finding_detail_parts",
+      "kind": "calls",
+      "to": "finding_detail_parts",
+      "description": "Gets the detail body and header parts.",
+      "from": "finding_drawer",
+      "status": "verified",
+      "evidence_refs": [
+        "web-drawer"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_drawer-renders-feature_detail_drawer",
+      "kind": "renders",
+      "to": "feature_detail_drawer",
+      "description": "Renders the supplied parts in the feature drawer.",
+      "from": "finding_drawer",
+      "status": "verified",
+      "evidence_refs": [
+        "web-drawer"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "feature_detail_drawer-renders-detail_drawer",
+      "kind": "renders",
+      "to": "detail_drawer",
+      "description": "Places the parts in the shared drawer.",
+      "from": "feature_detail_drawer",
+      "status": "verified",
+      "evidence_refs": [
+        "bridge-drawer"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_detail_parts-calls-use_finding_detail",
+      "kind": "calls",
+      "to": "use_finding_detail",
+      "description": "Loads the selected Finding.",
+      "from": "finding_detail_parts",
+      "status": "verified",
+      "evidence_refs": [
+        "web-parts-query"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_detail_parts-renders-full_finding_detail",
+      "kind": "renders",
+      "to": "full_finding_detail",
+      "description": "Renders the full detail body.",
+      "from": "finding_detail_parts",
+      "status": "verified",
+      "evidence_refs": [
+        "web-parts-render"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "full_finding_detail-calls-detail_controller",
+      "kind": "calls",
+      "to": "detail_controller",
+      "description": "Creates the detail controller.",
+      "from": "full_finding_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "web-full-detail"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "full_finding_detail-renders-owner_field",
+      "kind": "renders",
+      "to": "owner_field",
+      "description": "Mounts the owner field.",
+      "from": "full_finding_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "web-owner-field"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "detail_controller-calls-status_mutation",
+      "kind": "calls",
+      "to": "status_mutation",
+      "description": "Wires the status hook.",
+      "from": "detail_controller",
+      "status": "verified",
+      "evidence_refs": [
+        "web-controller"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "use_findings_pages-calls-list_operation",
+      "kind": "calls",
+      "to": "list_operation",
+      "description": "Calls the Finding API operation.",
+      "from": "use_findings_pages",
+      "status": "verified",
+      "evidence_refs": [
+        "web-list",
+        "list-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_api-contains-list_operation",
+      "kind": "contains",
+      "to": "list_operation",
+      "description": "Registered by the Finding routes plugin.",
+      "from": "platform_api",
+      "status": "verified",
+      "evidence_refs": [
+        "api-register",
+        "list-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_handler-implements-list_operation",
+      "kind": "implements",
+      "to": "list_operation",
+      "description": "Fastify implements the declared operation.",
+      "from": "list_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "list-handler",
+        "list-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_handler-calls-list_findings",
+      "kind": "calls",
+      "to": "list_findings",
+      "description": "Calls the corresponding Finding service method.",
+      "from": "list_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "list-handler",
+        "api-compose"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_service-contains-list_findings",
+      "kind": "contains",
+      "to": "list_findings",
+      "description": "Composes the Finding record methods.",
+      "from": "finding_service",
+      "status": "verified",
+      "evidence_refs": [
+        "api-compose",
+        "list-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_operation-documented_by-finding_contract",
+      "kind": "documented_by",
+      "to": "finding_contract",
+      "description": "Listed in the Finding API contract.",
+      "from": "list_operation",
+      "status": "verified",
+      "evidence_refs": [
+        "api-contract"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "use_finding_detail-calls-detail_operation",
+      "kind": "calls",
+      "to": "detail_operation",
+      "description": "Calls the Finding API operation.",
+      "from": "use_finding_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "web-detail",
+        "detail-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_api-contains-detail_operation",
+      "kind": "contains",
+      "to": "detail_operation",
+      "description": "Registered by the Finding routes plugin.",
+      "from": "platform_api",
+      "status": "verified",
+      "evidence_refs": [
+        "api-register",
+        "detail-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "detail_handler-implements-detail_operation",
+      "kind": "implements",
+      "to": "detail_operation",
+      "description": "Fastify implements the declared operation.",
+      "from": "detail_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "detail-handler",
+        "detail-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "detail_handler-calls-get_finding",
+      "kind": "calls",
+      "to": "get_finding",
+      "description": "Calls the corresponding Finding service method.",
+      "from": "detail_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "detail-handler",
+        "api-compose"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_service-contains-get_finding",
+      "kind": "contains",
+      "to": "get_finding",
+      "description": "Composes the Finding record methods.",
+      "from": "finding_service",
+      "status": "verified",
+      "evidence_refs": [
+        "api-compose",
+        "detail-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "detail_operation-documented_by-finding_contract",
+      "kind": "documented_by",
+      "to": "finding_contract",
+      "description": "Listed in the Finding API contract.",
+      "from": "detail_operation",
+      "status": "verified",
+      "evidence_refs": [
+        "api-contract"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "status_mutation-calls-patch_operation",
+      "kind": "calls",
+      "to": "patch_operation",
+      "description": "Calls the Finding API operation.",
+      "from": "status_mutation",
+      "status": "verified",
+      "evidence_refs": [
+        "web-status",
+        "patch-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_api-contains-patch_operation",
+      "kind": "contains",
+      "to": "patch_operation",
+      "description": "Registered by the Finding routes plugin.",
+      "from": "platform_api",
+      "status": "verified",
+      "evidence_refs": [
+        "api-register",
+        "patch-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_handler-implements-patch_operation",
+      "kind": "implements",
+      "to": "patch_operation",
+      "description": "Fastify implements the declared operation.",
+      "from": "patch_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-handler",
+        "patch-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_handler-calls-patch_finding",
+      "kind": "calls",
+      "to": "patch_finding",
+      "description": "Calls the corresponding Finding service method.",
+      "from": "patch_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-handler",
+        "api-compose"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_service-contains-patch_finding",
+      "kind": "contains",
+      "to": "patch_finding",
+      "description": "Composes the Finding record methods.",
+      "from": "finding_service",
+      "status": "verified",
+      "evidence_refs": [
+        "api-compose",
+        "patch-transaction"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_operation-documented_by-finding_contract",
+      "kind": "documented_by",
+      "to": "finding_contract",
+      "description": "Listed in the Finding API contract.",
+      "from": "patch_operation",
+      "status": "verified",
+      "evidence_refs": [
+        "api-contract"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "platform_api-contains-finding_service",
+      "kind": "contains",
+      "to": "finding_service",
+      "description": "Server creates and registers the service.",
+      "from": "platform_api",
+      "status": "verified",
+      "evidence_refs": [
+        "api-register",
+        "api-compose"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "owner_field-calls-patch_operation",
+      "kind": "calls",
+      "to": "patch_operation",
+      "description": "The inline mutation sends actor/team owner keys.",
+      "from": "owner_field",
+      "status": "verified",
+      "evidence_refs": [
+        "web-owner",
+        "patch-route"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings-calls-list_findings_by_workspace",
+      "kind": "calls",
+      "to": "list_findings_by_workspace",
+      "description": "Reads a page when the resolved scope is nonempty.",
+      "from": "list_findings",
+      "status": "verified",
+      "evidence_refs": [
+        "list-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings-calls-count_list_rows",
+      "kind": "calls",
+      "to": "count_list_rows",
+      "description": "Counts matching rows on the first page.",
+      "from": "list_findings",
+      "status": "verified",
+      "evidence_refs": [
+        "list-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings-calls-finding_auth",
+      "kind": "calls",
+      "to": "finding_auth",
+      "description": "Resolves authorized managed-system scope.",
+      "from": "list_findings",
+      "status": "verified",
+      "evidence_refs": [
+        "list-auth"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_auth-calls-list_system_candidates",
+      "kind": "calls",
+      "to": "list_system_candidates",
+      "description": "Loads candidates for the non-admin list scope.",
+      "from": "finding_auth",
+      "status": "verified",
+      "evidence_refs": [
+        "list-scope"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_auth-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "Delegates applicable managed-system point checks to Permission.",
+      "from": "finding_auth",
+      "status": "verified",
+      "evidence_refs": [
+        "auth-boundary"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "get_finding-calls-find_by_id",
+      "kind": "calls",
+      "to": "find_by_id",
+      "description": "Loads the Finding in the actor workspace.",
+      "from": "get_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "detail-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "get_finding-calls-finding_auth",
+      "kind": "calls",
+      "to": "finding_auth",
+      "description": "Checks read access for the Finding.",
+      "from": "get_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "detail-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "get_finding-calls-find_source_link",
+      "kind": "calls",
+      "to": "find_source_link",
+      "description": "Reads the active creation link after authorization.",
+      "from": "get_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "detail-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-lock_recovery",
+      "kind": "calls",
+      "to": "lock_recovery",
+      "description": "Acquires recovery serialization before idempotency.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-transaction"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-idempotency",
+      "kind": "calls",
+      "to": "idempotency",
+      "description": "Runs the command with the request hash.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-transaction"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-lock_finding",
+      "kind": "calls",
+      "to": "lock_finding",
+      "description": "Locks the Finding on a cache miss.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-transaction"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-find_by_id",
+      "kind": "calls",
+      "to": "find_by_id",
+      "description": "Reloads the Finding before replay.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-finish"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-finding_auth",
+      "kind": "calls",
+      "to": "finding_auth",
+      "description": "Checks manage and read capabilities and rechecks access on replay.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-auth"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-owner_recovery",
+      "kind": "calls",
+      "to": "owner_recovery",
+      "description": "Captures and finishes dashboard recovery in the transaction.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-finish",
+        "patch-transaction",
+        "recovery-capture"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-outcome_recovery",
+      "kind": "calls",
+      "to": "outcome_recovery",
+      "description": "Captures and finishes outcome recovery in the transaction.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "patch-finish",
+        "patch-transaction",
+        "survey-recovery"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-validate_owner",
+      "kind": "calls",
+      "to": "validate_owner",
+      "description": "Validates the owner pair when owner fields are supplied.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "owner-validate-call"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "validate_owner-calls-find_owner_team",
+      "kind": "calls",
+      "to": "find_owner_team",
+      "description": "Validates a prospective team.",
+      "from": "validate_owner",
+      "status": "verified",
+      "evidence_refs": [
+        "owner-validate"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "validate_owner-calls-lock_owner_actor",
+      "kind": "calls",
+      "to": "lock_owner_actor",
+      "description": "Validates a prospective actor.",
+      "from": "validate_owner",
+      "status": "verified",
+      "evidence_refs": [
+        "owner-validate"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-update_owner",
+      "kind": "calls",
+      "to": "update_owner",
+      "description": "Updates the changed owner pair.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "owner-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-find_source_link",
+      "kind": "calls",
+      "to": "find_source_link",
+      "description": "Reads the source link on fresh status and owner-only requests.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "status-check",
+        "patch-owner-return"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-update_status",
+      "kind": "calls",
+      "to": "update_status",
+      "description": "Writes the new status for a supported transition.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "status-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-insert_comment",
+      "kind": "calls",
+      "to": "insert_comment",
+      "description": "Adds a status_change comment for an applied transition.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "status-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-calls-audit",
+      "kind": "calls",
+      "to": "audit",
+      "description": "Records assignment or status audits for actual changes.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "status-audit",
+        "owner-service"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings_by_workspace-reads-findings",
+      "kind": "reads",
+      "to": "findings",
+      "description": "Queries finding.findings.",
+      "from": "list_findings_by_workspace",
+      "status": "verified",
+      "evidence_refs": [
+        "list-repo",
+        "findings-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings_by_workspace-depends_on-execution_predicate",
+      "kind": "depends_on",
+      "to": "execution_predicate",
+      "description": "The execution filter composes the canonical-link predicate for execution=none.",
+      "from": "list_findings_by_workspace",
+      "status": "verified",
+      "evidence_refs": [
+        "list-repo",
+        "list-predicates",
+        "list-recovery-predicate",
+        "execution-predicate"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings_by_workspace-depends_on-dynamic_sql",
+      "kind": "depends_on",
+      "to": "dynamic_sql",
+      "description": "The final query varies with filters and scope.",
+      "from": "list_findings_by_workspace",
+      "status": "unknown",
+      "evidence_refs": [
+        "list-predicates",
+        "list-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": null,
+      "reason": "Static source shows the template and conditional fragments; runtime SQL and bound values were not captured."
+    },
+    {
+      "id": "count_list_rows-reads-findings",
+      "kind": "reads",
+      "to": "findings",
+      "description": "Queries finding.findings.",
+      "from": "count_list_rows",
+      "status": "verified",
+      "evidence_refs": [
+        "list-repo",
+        "findings-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "count_list_rows-depends_on-execution_predicate",
+      "kind": "depends_on",
+      "to": "execution_predicate",
+      "description": "The execution filter composes the canonical-link predicate for execution=none.",
+      "from": "count_list_rows",
+      "status": "verified",
+      "evidence_refs": [
+        "list-repo",
+        "list-predicates",
+        "list-recovery-predicate",
+        "execution-predicate"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "count_list_rows-depends_on-dynamic_sql",
+      "kind": "depends_on",
+      "to": "dynamic_sql",
+      "description": "The final query varies with filters and scope.",
+      "from": "count_list_rows",
+      "status": "unknown",
+      "evidence_refs": [
+        "list-predicates",
+        "list-repo"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": null,
+      "reason": "Static source shows the template and conditional fragments; runtime SQL and bound values were not captured."
+    },
+    {
+      "id": "execution_predicate-reads-entity_links_app",
+      "kind": "reads",
+      "to": "entity_links_app",
+      "description": "findingExecutionPredicate reads core.entity_links_app.",
+      "from": "execution_predicate",
+      "status": "verified",
+      "evidence_refs": [
+        "execution-predicate",
+        "links-view"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_system_candidates-reads-findings",
+      "kind": "reads",
+      "to": "findings",
+      "description": "listPrimaryManagedSystemIds reads finding.findings.",
+      "from": "list_system_candidates",
+      "status": "verified",
+      "evidence_refs": [
+        "list-system-candidates",
+        "findings-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "permission_check-reads-permission_grants",
+      "kind": "reads",
+      "to": "permission_grants",
+      "description": "CheckService.checkCapability reads permission.permission_grants.",
+      "from": "permission_check",
+      "status": "verified",
+      "evidence_refs": [
+        "permission-loader",
+        "permission-grants-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "permission_check-reads-permission_denies",
+      "kind": "reads",
+      "to": "permission_denies",
+      "description": "CheckService.checkCapability reads permission.permission_denies.",
+      "from": "permission_check",
+      "status": "verified",
+      "evidence_refs": [
+        "permission-loader",
+        "permission-denies-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "find_by_id-reads-findings",
+      "kind": "reads",
+      "to": "findings",
+      "description": "findFindingById reads finding.findings.",
+      "from": "find_by_id",
+      "status": "verified",
+      "evidence_refs": [
+        "detail-repo",
+        "findings-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "find_source_link-reads-entity_links_app",
+      "kind": "reads",
+      "to": "entity_links_app",
+      "description": "findCreatedFindingSourceLink reads core.entity_links_app.",
+      "from": "find_source_link",
+      "status": "verified",
+      "evidence_refs": [
+        "source-repo",
+        "links-view"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "lock_finding-reads-findings",
+      "kind": "reads",
+      "to": "findings",
+      "description": "lockFindingById reads finding.findings.",
+      "from": "lock_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "lock-row",
+        "findings-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "update_status-writes-findings",
+      "kind": "writes",
+      "to": "findings",
+      "description": "updateFindingStatus writes finding.findings.",
+      "from": "update_status",
+      "status": "verified",
+      "evidence_refs": [
+        "status-repo",
+        "findings-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "insert_comment-writes-finding_comments",
+      "kind": "writes",
+      "to": "finding_comments",
+      "description": "insertFindingComment writes finding.finding_comments.",
+      "from": "insert_comment",
+      "status": "verified",
+      "evidence_refs": [
+        "status-repo",
+        "comments-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "update_owner-writes-findings",
+      "kind": "writes",
+      "to": "findings",
+      "description": "updateFindingOwner writes finding.findings.",
+      "from": "update_owner",
+      "status": "verified",
+      "evidence_refs": [
+        "owner-repo",
+        "findings-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "find_owner_team-reads-teams",
+      "kind": "reads",
+      "to": "teams",
+      "description": "findResponsibilityTeam reads core.teams.",
+      "from": "find_owner_team",
+      "status": "verified",
+      "evidence_refs": [
+        "owner-team",
+        "teams-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "lock_owner_actor-reads-actors",
+      "kind": "reads",
+      "to": "actors",
+      "description": "lockWorkspaceActor reads core.actors.",
+      "from": "lock_owner_actor",
+      "status": "verified",
+      "evidence_refs": [
+        "owner-actor",
+        "actors-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "audit-writes-audit_log",
+      "kind": "writes",
+      "to": "audit_log",
+      "description": "auditService.record writes core.audit_log.",
+      "from": "audit",
+      "status": "verified",
+      "evidence_refs": [
+        "audit-insert",
+        "audit-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "idempotency-reads-idempotency_keys",
+      "kind": "reads",
+      "to": "idempotency_keys",
+      "description": "runIdempotent reads core.idempotency_keys.",
+      "from": "idempotency",
+      "status": "verified",
+      "evidence_refs": [
+        "cache-lookup",
+        "cache-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "idempotency-writes-idempotency_keys",
+      "kind": "writes",
+      "to": "idempotency_keys",
+      "description": "runIdempotent writes core.idempotency_keys.",
+      "from": "idempotency",
+      "status": "verified",
+      "evidence_refs": [
+        "cache-insert",
+        "cache-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery-reads-recovery_identities",
+      "kind": "reads",
+      "to": "recovery_identities",
+      "description": "RecoveryRecorder reads dashboard.recovery_identities.",
+      "from": "owner_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "recovery-finish",
+        "recovery-identities-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery-writes-recovery_identities",
+      "kind": "writes",
+      "to": "recovery_identities",
+      "description": "RecoveryRecorder writes dashboard.recovery_identities.",
+      "from": "owner_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "recovery-finish",
+        "recovery-identities-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery-writes-recovery_history",
+      "kind": "writes",
+      "to": "recovery_history",
+      "description": "RecoveryRecorder writes dashboard.recovery_history.",
+      "from": "owner_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "recovery-finish",
+        "recovery-history-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "outcome_recovery-reads-outcome_identities",
+      "kind": "reads",
+      "to": "outcome_identities",
+      "description": "OutcomeRecoveryRecorder reads survey.outcome_recovery_identities.",
+      "from": "outcome_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "survey-recovery",
+        "outcome-identities-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "outcome_recovery-writes-outcome_identities",
+      "kind": "writes",
+      "to": "outcome_identities",
+      "description": "OutcomeRecoveryRecorder writes survey.outcome_recovery_identities.",
+      "from": "outcome_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "survey-recovery",
+        "outcome-identities-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "outcome_recovery-writes-outcome_history",
+      "kind": "writes",
+      "to": "outcome_history",
+      "description": "OutcomeRecoveryRecorder writes survey.outcome_recovery_history.",
+      "from": "outcome_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "survey-recovery",
+        "outcome-history-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "highlight_query-reads-evidence_highlights",
+      "kind": "reads",
+      "to": "evidence_highlights",
+      "description": "listEvidenceHighlightsByFinding reads finding.evidence_highlights.",
+      "from": "highlight_query",
+      "status": "verified",
+      "evidence_refs": [
+        "highlight-repo",
+        "highlights-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "entity_links_app-reads-entity_links",
+      "kind": "reads",
+      "to": "entity_links",
+      "description": "core.entity_links_app reads core.entity_links.",
+      "from": "entity_links_app",
+      "status": "verified",
+      "evidence_refs": [
+        "links-view",
+        "entity-links-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-findings",
+      "kind": "contains",
+      "to": "findings",
+      "description": "Declares finding.findings in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "findings-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-finding_comments",
+      "kind": "contains",
+      "to": "finding_comments",
+      "description": "Declares finding.finding_comments in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "comments-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-evidence_highlights",
+      "kind": "contains",
+      "to": "evidence_highlights",
+      "description": "Declares finding.evidence_highlights in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "highlights-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-audit_log",
+      "kind": "contains",
+      "to": "audit_log",
+      "description": "Declares core.audit_log in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "audit-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-idempotency_keys",
+      "kind": "contains",
+      "to": "idempotency_keys",
+      "description": "Declares core.idempotency_keys in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "cache-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-entity_links_app",
+      "kind": "contains",
+      "to": "entity_links_app",
+      "description": "Declares core.entity_links_app in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "links-view"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-workspaces",
+      "kind": "contains",
+      "to": "workspaces",
+      "description": "Declares core.workspaces in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "workspaces-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-actors",
+      "kind": "contains",
+      "to": "actors",
+      "description": "Declares core.actors in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "actors-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-teams",
+      "kind": "contains",
+      "to": "teams",
+      "description": "Declares core.teams in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "teams-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-managed_systems",
+      "kind": "contains",
+      "to": "managed_systems",
+      "description": "Declares core.managed_systems in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "managed-systems-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-analytics_areas",
+      "kind": "contains",
+      "to": "analytics_areas",
+      "description": "Declares core.analytics_areas in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "analytics-areas-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-entity_links",
+      "kind": "contains",
+      "to": "entity_links",
+      "description": "Declares core.entity_links in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "entity-links-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-milestones",
+      "kind": "contains",
+      "to": "milestones",
+      "description": "Declares task.milestones in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "milestones-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-excerpt_approvals",
+      "kind": "contains",
+      "to": "excerpt_approvals",
+      "description": "Declares survey.survey_response_excerpt_approvals in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "excerpt-approvals-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-recovery_identities",
+      "kind": "contains",
+      "to": "recovery_identities",
+      "description": "Declares dashboard.recovery_identities in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "recovery-identities-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-recovery_history",
+      "kind": "contains",
+      "to": "recovery_history",
+      "description": "Declares dashboard.recovery_history in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "recovery-history-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-outcome_identities",
+      "kind": "contains",
+      "to": "outcome_identities",
+      "description": "Declares survey.outcome_recovery_identities in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "outcome-identities-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-outcome_history",
+      "kind": "contains",
+      "to": "outcome_history",
+      "description": "Declares survey.outcome_recovery_history in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "outcome-history-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-permission_grants",
+      "kind": "contains",
+      "to": "permission_grants",
+      "description": "Declares permission.permission_grants in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "permission-grants-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "postgresql-contains-permission_denies",
+      "kind": "contains",
+      "to": "permission_denies",
+      "description": "Declares permission.permission_denies in the database schema.",
+      "from": "postgresql",
+      "status": "verified",
+      "evidence_refs": [
+        "permission-denies-schema"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding-decided_by-finding_links_adr",
+      "kind": "decided_by",
+      "to": "finding_links_adr",
+      "description": "Decision is recorded in the pinned ADR.",
+      "from": "finding",
+      "status": "verified",
+      "evidence_refs": [
+        "link-adr"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "insert_comment-decided_by-progress_notes_adr",
+      "kind": "decided_by",
+      "to": "progress_notes_adr",
+      "description": "Decision is recorded in the pinned ADR.",
+      "from": "insert_comment",
+      "status": "verified",
+      "evidence_refs": [
+        "comments-adr"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "analytics-decided_by-dual_backend_adr",
+      "kind": "decided_by",
+      "to": "dual_backend_adr",
+      "description": "Decision is recorded in the pinned ADR.",
+      "from": "analytics",
+      "status": "verified",
+      "evidence_refs": [
+        "analytics-adr"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "finding_screen_route-tested_by-rail_test",
+      "kind": "tested_by",
+      "to": "rail_test",
+      "description": "Covered by assertions in the pinned test source.",
+      "from": "finding_screen_route",
+      "status": "verified",
+      "evidence_refs": [
+        "rail-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "feature_findings-tested_by-page_test",
+      "kind": "tested_by",
+      "to": "page_test",
+      "description": "Covered by assertions in the pinned test source.",
+      "from": "feature_findings",
+      "status": "verified",
+      "evidence_refs": [
+        "web-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "list_findings-tested_by-read_test",
+      "kind": "tested_by",
+      "to": "read_test",
+      "description": "Covered by assertions in the pinned test source.",
+      "from": "list_findings",
+      "status": "verified",
+      "evidence_refs": [
+        "read-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "get_finding-tested_by-read_test",
+      "kind": "tested_by",
+      "to": "read_test",
+      "description": "Covered by assertions in the pinned test source.",
+      "from": "get_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "read-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "patch_finding-tested_by-replay_test",
+      "kind": "tested_by",
+      "to": "replay_test",
+      "description": "Covered by assertions in the pinned test source.",
+      "from": "patch_finding",
+      "status": "verified",
+      "evidence_refs": [
+        "replay-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "update_status-tested_by-status_test",
+      "kind": "tested_by",
+      "to": "status_test",
+      "description": "Covered by assertions in the pinned test source.",
+      "from": "update_status",
+      "status": "verified",
+      "evidence_refs": [
+        "status-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    },
+    {
+      "id": "update_owner-tested_by-owner_test",
+      "kind": "tested_by",
+      "to": "owner_test",
+      "description": "Covered by assertions in the pinned test source.",
+      "from": "update_owner",
+      "status": "verified",
+      "evidence_refs": [
+        "owner-test"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z"
+    }
+  ]
+}

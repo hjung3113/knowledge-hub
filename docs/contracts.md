@@ -22,7 +22,7 @@ Source-bundle export (`python -m automation.collectors.bundle`) reads a reviewed
 - **`git`:** SHA-256 over the exact raw bytes of the cited line range (or single line when `end_line` is omitted), or the whole file when no line range is given.
 - **`storybook`, `endpoint`, `db_table`, `db_view`, `route`:** SHA-256 over the UTF-8 canonical JSON serialization (recursively sorted keys, compact `,` and `:` separators, unescaped UTF-8) of the matched snapshot entry.
 
-Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
+Reviewed collection specs live in `atlas/specs/<name>.json`. Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
 
 A validated bundle is eligible for external processing only when every source is `public` or `externally_approved`. The classification gate denies `internal_only`, `restricted` and `unknown`. The current product source is `hjung3113/analytics-platform`. Its committed content is classified `public` under the 2026-11-25 owner decision. In-house menus and company data stay outside that classification.
 
@@ -57,7 +57,7 @@ Model and deterministic verdicts are recommendations. A `verified` verdict from 
 
 1. Collect the source bundle, classify sources, and hash the collected material before drafting.
 2. Validate schemas, revisions, bundle IDs and source references.
-3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates and repository links and anchors. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
+3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates, repository links and anchors, and `SourceRef` resolution against committed snapshots. The Finding pages require exact locator matches in the Finding bundle. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
 4. Submit a PR showing the source revision and review notes.
 5. Merge after human review and publish the approved static export.
 
