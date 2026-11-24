@@ -8,9 +8,9 @@ Priority is measured by verified documentation quality, not API credit consumpti
 - [x] Define ownership, architecture, provenance and access boundaries.
 - [x] Create a small Fumadocs docs portal source scaffold.
 - [x] Commit JSON proposal contract and lightweight offline tests.
-- [ ] Run `npm install` in `apps/docs`, commit a lockfile and confirm `npm run build`.
+- [x] Run `npm install` in `apps/docs`, commit a lockfile and confirm `npm run build` (Next 16.4.6, Fumadocs 16.19.7; CI `docs-build` job).
 - [ ] Configure a preview URL protected by authentication **before** internal docs appear on it.
-- [ ] Inventory actual Storybook version, sources, IDs and component coverage in the existing source repository.
+- [x] Inventory actual Storybook version, sources, IDs and component coverage in the existing source repository ([sources.md](sources.md)).
 - [ ] Test official AFFiNE read-only MCP `tools/list` against the intended self-hosted workspace.
 - [ ] Decide which source repositories/documents can legally be sent to external APIs.
 

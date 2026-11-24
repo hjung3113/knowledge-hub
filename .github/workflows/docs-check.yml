@@ -3,6 +3,7 @@ name: Documentation checks
 on:
   push:
     paths:
+      - "apps/docs/**"
       - "apps/docs/content/docs/**"
       - "apps/agent/contracts/**"
       - "scripts/**"
@@ -10,6 +11,7 @@ on:
       - ".github/workflows/docs-check.yml"
   pull_request:
     paths:
+      - "apps/docs/**"
       - "apps/docs/content/docs/**"
       - "apps/agent/contracts/**"
       - "scripts/**"
@@ -31,5 +33,23 @@ jobs:
       - name: Static MDX and contract checks
         run: python scripts/validate_docs.py
 
-# TODO(P0): add Next.js build/typecheck once npm dependency install and lockfile are verified.
+  docs-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: apps/docs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/docs/package-lock.json
+      - run: npm ci
+      - name: Build (generates MDX sources and Next types)
+        run: npm run build
+      - name: Typecheck
+        run: npm run typecheck
 
