@@ -6,7 +6,7 @@ import subprocess
 from functools import lru_cache
 
 from automation.collectors._git import split_lines_keepends
-from automation.collectors.bundle import canonical_entry_hash, vc
+from automation.collectors.bundle import vc
 from automation.render import defining_git
 
 
@@ -152,8 +152,8 @@ def analyze_source(repo, loc, repository, base, head, base_blobs, head_blobs, re
         if old_entry is None:
             raise ValueError(f"invalid base {kind} source {loc['ref']}")
         new_entry = after.get(kind, {}).get("entries", {}).get(identifier)
-        old_hash = canonical_entry_hash(old_entry)
-        new_hash = canonical_entry_hash(new_entry) if new_entry is not None else None
+        old_hash = vc.canonical_json_hash(old_entry)
+        new_hash = vc.canonical_json_hash(new_entry) if new_entry is not None else None
         relocated = dict(loc)
 
     old_locator = source_locator(loc, before, old_entry)

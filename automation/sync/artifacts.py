@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from automation.collectors.bundle import canonical_entry_hash
+from automation.collectors.bundle import vc
 from automation.collectors.snapshot import dump_json
 from automation.render import validate_shape
 
@@ -22,7 +22,7 @@ def input_hash(impact):
         for doc in impact["documents"]
         for source in doc["sources"]
     )
-    return canonical_entry_hash(dict(base=impact["base"], head=impact["head"], sources=hashes))
+    return vc.canonical_json_hash(dict(base=impact["base"], head=impact["head"], sources=hashes))
 
 
 def validate_impact(impact):
