@@ -3,16 +3,16 @@
 **Status:** Not executable as an AI agent yet. No external API calls, GitHub writes, job daemon, or AFFiNE integration are included in P0.
 
 ## Proposed stages
-1. Collect immutable Git/Storybook/AFFiNE sources.
+1. Collect immutable Git/Storybook sources at the merged `main` SHA of the daily batch (AFFiNE only if an approved collaboration source is added).
 2. Classify and authorize data for destination provider.
 3. Ask Claude for JSON proposal compliant with `contracts/doc_proposal.schema.json`.
 4. Ask OpenAI to challenge each claim against the same evidence bundle.
 5. Validate source refs, emit approved MDX primitives, lint/build.
-6. Open PR with evidence summary and per-call estimated cost (P1).
+6. Create or update the day's rolling docs PR with the evidence summary; per-call usage goes to the usage journal (P1).
 
 ## Inputs/outputs
 - Input: `target_doc_id`, `source_bundle`, `sensitivity`, requested audience.
-- Output: `doc_proposal`, `review_verdicts`, `unknowns`, proposed docs path and measured usage.
+- Output: `doc_proposal`, `review_verdicts`, `unknowns` and the proposed docs path. Measured usage is written to the usage journal, not into generated content.
 - Errors: inaccessible source, provider not allowed, invalid claim, missing Story ID, budget exceeded.
 
 ## Non-negotiable

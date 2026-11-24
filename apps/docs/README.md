@@ -13,7 +13,7 @@ npm run dev
 
 Recommended environment: Node.js >= 22.
 
-Run `npm run build` before `npm run typecheck`. The build generates the `.source` MDX module, Next route types and static site in `out/`.
+Run `npm run build` before `npm run typecheck`. The build generates the `.source` MDX module and Next route types.
 
 The search box is disabled on purpose. There is no backend index or source-grounded Q&A yet. Adding a decorative search UI that returns empty results would mislead users.
 
