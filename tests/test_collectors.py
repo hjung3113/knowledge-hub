@@ -105,6 +105,13 @@ def _init_temp_repo(repo_dir: Path) -> str:
     return git("rev-parse", "HEAD")
 
 
+TS_PARSER = Path(__file__).resolve().parents[1] / "apps/docs/node_modules/typescript/lib/typescript.js"
+NEEDS_TS_PARSER = unittest.skipUnless(
+    TS_PARSER.is_file(),
+    "component-props extraction needs the pinned TypeScript parser: run `npm ci` in apps/docs",
+)
+
+
 def _write_raw_storybook(path: Path) -> None:
     raw = {
         "v": 5,
@@ -120,6 +127,7 @@ def _write_raw_storybook(path: Path) -> None:
 
 
 class SnapshotAndBundleTests(unittest.TestCase):
+    @NEEDS_TS_PARSER
     def test_snapshot_collection_is_deterministic_and_extracts_all_kinds(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -217,6 +225,7 @@ class SnapshotAndBundleTests(unittest.TestCase):
                 "apps/platform-api/src/modules/findings/routes.ts#L10-L10",
             )
 
+    @NEEDS_TS_PARSER
     def test_bundle_export_check_and_policy_classification(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
