@@ -104,7 +104,8 @@ EXPR_NAME = r"[A-Za-z_][A-Za-z0-9_-]*"
 EXPR_NAME_RE = re.compile(EXPR_NAME)
 EXPR_BLOCK_RE = re.compile(rf"""\$\{{\{{((?:{EXPR_STRING}|(?!\}}\}})[^'"])*)\}}\}}""")
 EXPR_STRING_RE = re.compile(EXPR_STRING)
-EXPR_TOKEN_RE = re.compile(rf"{EXPR_STRING}|{EXPR_NAME}|[^\s]")
+EXPR_INTEGER_RE = re.compile(r"[0-9]+")
+EXPR_TOKEN_RE = re.compile(rf"{EXPR_STRING}|{EXPR_NAME}|{EXPR_INTEGER_RE.pattern}|[^\s]")
 
 THIS_REPO_EXPR_RE = re.compile(r"^\$\{\{\s*github\.repository\s*\}\}$")
 THIS_REPO_VAR_RE = re.compile(r"^(?:\$\{\{\s*github\.repository\s*\}\}|\$\{?GITHUB_REPOSITORY\}?)$")
@@ -321,6 +322,20 @@ def _iter_strings(value: Any):
             yield from _iter_strings(item)
 
 
+def _coerces_to_number(key: str) -> bool:
+    # GitHub converts a string index to a number: empty text is 0, and decimal, exponent and 0x/0o forms parse.
+    text = key.strip()
+    if not text:
+        return True
+    for parse in (float, lambda value: int(value, 0)):
+        try:
+            parse(text)
+            return True
+        except ValueError:
+            pass
+    return False
+
+
 def _expression_paths(expression: str) -> Iterator[tuple[tuple[str, ...], bool]]:
     """Yield normalized context paths and whether each path has an unresolved selector."""
     tokens = EXPR_TOKEN_RE.findall(expression)
@@ -339,9 +354,23 @@ def _expression_paths(expression: str) -> Iterator[tuple[tuple[str, ...], bool]]
             if selector == "." and EXPR_NAME_RE.fullmatch(key):
                 segments.append(key.lower())
                 cursor += 2
-            elif selector == "[" and EXPR_STRING_RE.fullmatch(key) and tokens[cursor + 2:cursor + 3] == ["]"]:
-                quote = key[0]
-                segments.append(key[1:-1].replace(quote * 2, quote).lower())
+            elif selector == "[" and tokens[cursor + 2:cursor + 3] == ["]"]:
+                # Only the webhook payload below `github.event.<property>` holds arrays. The contexts and their
+                # fixed levels (`needs.<job>`, `steps.<id>.outputs`, `secrets`, ...) are objects, so an integer
+                # there does not name a value.
+                in_payload = segments[:2] == ["github", "event"] and len(segments) > 2
+                name = None
+                if EXPR_STRING_RE.fullmatch(key):
+                    quote = key[0]
+                    name = key[1:-1].replace(quote * 2, quote).lower()
+                if in_payload and EXPR_INTEGER_RE.fullmatch(key):
+                    segments.append(f"[{int(key)}]")
+                elif name is not None and not (in_payload and _coerces_to_number(name)):
+                    segments.append(name)
+                else:
+                    # In the payload a quoted number would read the same element as the integer index.
+                    unresolved = True
+                    break
                 cursor += 3
             else:
                 unresolved = selector == "[" or (selector == "." and key == "*")
@@ -381,7 +410,8 @@ def _check_context_paths(
             rule = "WF-SECRETS" if root == "secrets" else "WF-EXPR-PATH"
             violations.append(Violation(
                 filename, target, rule,
-                f"cannot resolve selector in '{root}' context; use a property name or a quoted literal key",
+                f"cannot resolve selector in '{root}' context; use a property name, a quoted literal object key, "
+                "or an unsigned decimal index below 'github.event.<property>'",
             ))
             unresolved_secret |= root == "secrets"
         elif path == ("secrets",):

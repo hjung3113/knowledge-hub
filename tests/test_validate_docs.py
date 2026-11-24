@@ -190,6 +190,21 @@ class DocumentationChecksTests(unittest.TestCase):
             ])
 
 
+    def test_home_doc_map_introduces_the_verified_platform_atlas(self):
+        docs = Path(__file__).resolve().parents[1] / "apps/docs/content/docs"
+        entry = [
+            line for line in (docs / "index.mdx").read_text(encoding="utf-8").splitlines()
+            if line.startswith("- [시스템 아틀라스](/docs/system-atlas)")
+        ]
+        self.assertEqual(len(entry), 1)
+        # The map line names the real atlas; the fictional LikeC4 sample is introduced on the section page.
+        self.assertIn("검증된 Analytics Platform 아틀라스", entry[0])
+        self.assertNotIn("샘플", entry[0])
+        section = (docs / "system-atlas/index.mdx").read_text(encoding="utf-8")
+        self.assertIn("(/docs/system-atlas/platform", section)
+        self.assertIn("[LikeC4 샘플](/docs/atlas-samples/likec4)", section)
+
+
 if __name__ == "__main__":
     unittest.main()
 

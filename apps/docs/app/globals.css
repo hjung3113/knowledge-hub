@@ -263,20 +263,32 @@
   border-bottom: 0;
 }
 
+.hub-props-label { display: none; }
+
 @media (max-width: 1023px) {
+  .hub-props-table {
+    position: relative;
+  }
+
+  /* Visually hidden, not removed: the cells still reference these headers. */
   .hub-props-table thead {
-    display: none;
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .hub-props-table,
   .hub-props-table tbody,
-  .hub-props-table tr,
+  .hub-props-table tbody tr,
   .hub-props-table td {
     display: block;
     inline-size: 100%;
   }
 
-  .hub-props-table tr {
+  .hub-props-table tbody tr {
     padding: 0.625rem 0.75rem;
     border-bottom: 1px solid var(--color-fd-border);
   }
@@ -293,8 +305,8 @@
     border-bottom: 0;
   }
 
-  .hub-props-table td::before {
-    content: attr(data-label);
+  .hub-props-label {
+    display: block;
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--color-fd-muted-foreground);
