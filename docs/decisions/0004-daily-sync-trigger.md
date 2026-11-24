@@ -22,7 +22,7 @@ against `.github/workflow-policy.json` in CI.
 | --- | --- | --- | --- | --- |
 | `inspect` | `contents: read` | none | yes, as data | Resolves the merged SHA range, regenerates snapshots, runs impact analysis, exports source bundles |
 | `draft` | `contents: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Classification gate, budget check, provider calls, proposal and verdict validation |
-| `publish` | `contents: write`, `pull-requests: write`, `actions: write` | none | no | Re-validates the artifacts, renders MDX, updates the day's branch and docs PR |
+| `publish` | `contents: write`, `pull-requests: write` | none | no | Re-validates the artifacts, renders MDX, updates the day's branch and docs PR |
 
 Rules that hold across the jobs:
 
