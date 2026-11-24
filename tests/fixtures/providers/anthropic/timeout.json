@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "fallbacks": "default",
+          "max_tokens": 16000,
+          "output_config": {
+            "effort": "medium",
+            "format": {
+              "type": "json_schema"
+            }
+          }
+        }
+      },
+      "error": "timeout"
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "fallbacks": "default",
+          "max_tokens": 16000,
+          "output_config": {
+            "effort": "medium",
+            "format": {
+              "type": "json_schema"
+            }
+          }
+        }
+      },
+      "error": "timeout"
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "fallbacks": "default",
+          "max_tokens": 16000,
+          "output_config": {
+            "effort": "medium",
+            "format": {
+              "type": "json_schema"
+            }
+          }
+        }
+      },
+      "error": "timeout"
+    }
+  ]
+}

@@ -1,10 +1,8 @@
 """Validate a sync artifact and update its rolling documentation pull request."""
 
 import argparse
-import base64
 import os
 import re
-import stat
 import subprocess
 import sys
 import tempfile
@@ -14,9 +12,17 @@ from urllib.parse import quote
 
 from automation.collectors._git import SHA_RE
 from automation.collectors.bundle import load_policy, vc
-from automation.render import one_line
-from automation.sync.artifacts import ATLAS, checked_relative, managed_directory, validate_impact
+from automation.render import escape_text, one_line
+from automation.sync.artifacts import (
+    ATLAS, JOURNAL_RESULTS, check_location, checked_relative, managed_directory, validate_impact,
+)
+from automation.sync.draft import MESSAGES
+from automation.sync.evidence import manifest_digest, read_impact, verify_manifest
+from automation.sync.hub_git import hub_git
 from automation.sync.inputs import git as platform_git
+from automation.sync.journal import amount, branch_entries, journal_history, read_prices, remote_journal_tip, settles
+from automation.sync.publish_journal import append_to_branch
+from automation.sync.publish_models import journal_results, model_files, pending_journal
 
 
 BOT = "github-actions[bot]"
@@ -42,14 +48,7 @@ class Runner:
         self.root = root
 
     def git(self, *args, check=True):
-        env = self.without_tokens()
-        if args[0] == "push" and (token := os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")):
-            index = int(env.get("GIT_CONFIG_COUNT", "0"))
-            credentials = base64.b64encode(f"x-access-token:{token}".encode()).decode("ascii")
-            env["GIT_CONFIG_COUNT"] = str(index + 1)
-            env[f"GIT_CONFIG_KEY_{index}"] = "http.https://github.com/.extraheader"
-            env[f"GIT_CONFIG_VALUE_{index}"] = f"AUTHORIZATION: basic {credentials}"
-        return self._call("git", "--literal-pathspecs", "-c", "core.hooksPath=/dev/null", *args, check=check, env=env)
+        return hub_git(self.root, *args, check=check)
 
     def gh(self, *args, check=True):
         return self._call("gh", *args, check=check, env=os.environ.copy())
@@ -68,23 +67,6 @@ class Runner:
             print(f"Running gate: {name}", flush=True)
             subprocess.run(command, cwd=self.root / directory, env=env, check=True)
         return [name for name, _, _ in GATES]
-
-
-def check_location(path, *, allow_missing=False, directory=False):
-    for parent in (*reversed(path.parents), path):
-        try:
-            mode = parent.lstat().st_mode
-        except FileNotFoundError:
-            if allow_missing:
-                return
-            raise
-        if stat.S_ISLNK(mode):
-            raise ValueError(f"symlink refused: {parent}")
-        if parent != path or directory:
-            if not stat.S_ISDIR(mode):
-                raise ValueError(f"expected directory: {parent}")
-        elif not stat.S_ISREG(mode):
-            raise ValueError(f"expected regular file: {path}")
 
 
 def artifact_files(run_dir):
@@ -107,12 +89,14 @@ def artifact_files(run_dir):
     for directory, dirs, names in os.walk(tree, followlinks=False):
         for name in sorted(dirs):
             relative = (Path(directory) / name).relative_to(tree)
-            if not managed_directory(relative):
+            if relative == JOURNAL_RESULTS.parent or not managed_directory(relative):
                 raise ValueError(f"unmanaged artifact path: {relative.as_posix()!r}")
         for name in sorted(names):
             path = Path(directory) / name
             check_location(path)
             relative = checked_relative(path.relative_to(tree).as_posix())
+            if relative.parts[:2] == ("atlas", "proposals"):
+                raise ValueError("model proposals are admitted only from validated draft JSON")
             data = path.read_bytes()
             if relative.suffix == ".json":
                 vc.parse_json(data.decode("utf-8"))
@@ -199,7 +183,7 @@ def stage_tree(runner, root, main_ref, prior, files, removals):
         runner.git("add", "--", relative.as_posix())
 
 
-def bounded_lines(entries, total, limit, label):
+def bounded_lines(entries, total, limit, label, artifact="impact.json"):
     lines = []
     for line in entries:
         limit -= len(line.encode("utf-8")) + 1
@@ -207,7 +191,7 @@ def bounded_lines(entries, total, limit, label):
             break
         lines.append(line)
     if omitted := total - len(lines):
-        lines.append(f"- … and {omitted} more {label}. See `impact.json` in the run artifact.")
+        lines.append(f"- … and {omitted} more {label}. See `{artifact}` in the run artifact.")
     return lines
 
 
@@ -221,19 +205,32 @@ def changed_source_lines(documents):
                 yield f"- `{source['ref']}` in `{doc['doc_id']}` changed → {ticks} {locator} {ticks}"
 
 
-def pr_body(impact, gates):
+def pr_body(impact, gates, journal=(), outcomes=None, missing=()):
     repository = impact["repository"]
     url = f"https://github.com/{repository}"
     base, head = impact["base"], impact["head"]
     prs = impact["pr_numbers"]
     documents = impact["documents"]
     changed = sum(source["classification"] == "changed" for doc in documents for source in doc["sources"])
+    usage_lines = []
+    usage = {}
+    for entry in journal:
+        totals = usage.setdefault(entry["provider"], [0, 0, 0, 0])
+        totals[0] += entry["input_tokens"]
+        totals[1] += entry["output_tokens"]
+        totals[2] += entry["cached_tokens"]
+        totals[3] += amount(entry["estimated_usd"])
+    if not usage:
+        usage_lines.append("- Model usage: no model call")
+    for provider, (input_tokens, output_tokens, cached, usd) in sorted(usage.items()):
+        usage_lines.append(f"- {escape_text(provider)} usage: {input_tokens} input ({cached} cache reads), "
+                     f"{output_tokens} output, estimated USD {usd:.8f}")
     lines = [
         f"## Docs sync · {impact['batch_date']}",
         "",
         f"- Base [{base[:7]}]({url}/commit/{base})",
         f"- Head [{head[:7]}]({url}/commit/{head})",
-        "- Model usage: no model call",
+        *usage_lines,
         "",
         "### Merged PRs in range",
         *(bounded_lines((f"- [#{pr}]({url}/pull/{pr})" for pr in prs), len(prs), 6_000, "merged PRs")
@@ -246,6 +243,18 @@ def pr_body(impact, gates):
     if changed:
         lines.extend(["", "### Changed sources",
                       *bounded_lines(changed_source_lines(documents), changed, 14_000, "changed sources")])
+    if outcomes:
+        lines.extend(["", "### Model drafting and review"])
+        details = (
+            (doc_id, ", ".join(f"{stage}: {MESSAGES.get(result, result)}" for stage, result in outcome.items()))
+            for doc_id, outcome in sorted(outcomes.items())
+        )
+        lines.extend(bounded_lines((f"- `{doc_id}` — {escape_text(detail)}" for doc_id, detail in details),
+                                   len(outcomes), 4_000, "model outcomes", "draft/status.json"))
+    if missing:
+        lines.extend(["", "### Missing evidence"])
+        lines.extend(bounded_lines((f"- `{doc_id}` — {escape_text(item)}" for doc_id, item in missing),
+                                   len(missing), 8_000, "missing evidence items", "draft"))
     lines.extend([
         "", "### Reviewer checks",
         "- Review the new source ranges, draft page claims and any catalog items marked unknown.",
@@ -330,6 +339,29 @@ def update_pr(runner, repository, default, branch, title, body, active):
     return url
 
 
+def persist_usage(run_dir, runner, *, draft_dir=None):
+    impact = read_impact(run_dir)
+    digest = manifest_digest(impact)
+    if (expected := os.environ.get("SYNC_INSPECT_DIGEST")) is not None:
+        verify_manifest(impact, expected)
+    draft_dir = draft_dir if draft_dir is not None else run_dir / "draft"
+    pending = pending_journal(draft_dir, impact)
+    if not pending:
+        return {}, pending
+    parent = remote_journal_tip(runner.root)
+    history = journal_history(runner.root, parent)
+    prices = read_prices(runner.root)
+    for key, entry in pending.items():
+        prior = history.get(key)
+        if not prior or not prior.get("reservation_owner") or prior.get("inspection_digest") != digest or (
+            entry != prior and not settles(prior, entry, prices)
+        ):
+            raise ValueError("journal entry does not match a durable reservation for the inspected batch")
+    results = journal_results(run_dir, draft_dir, runner.root, impact, pending)
+    append_to_branch(runner, pending, results, parent=parent)
+    return history, pending
+
+
 def nonpublish_reason(impact):
     if impact["decision"] == "skip":
         return "Cited evidence is unchanged from the committed base."
@@ -353,11 +385,27 @@ def close_superseded(runner, repository, proposals, impact, reason, *, default, 
                   f"(proposal SHA `{revision}`).\n\n{reason}")
 
 
-def publish(run_dir, root, *, platform=None, dry_run=False, runner=None):
-    impact, files, removals = artifact_files(run_dir.absolute())
+def publish(run_dir, root, *, draft_dir=None, platform=None, dry_run=False, runner=None):
+    run_dir = run_dir.absolute()
+    root = root.resolve()
+    runner = runner or Runner(root)
+    draft_dir = draft_dir.absolute() if draft_dir is not None else run_dir / "draft"
+    # Read and persist the handoff once before reconciliation or publication gates.
+    if dry_run:
+        history, journal = {}, pending_journal(draft_dir, read_impact(run_dir))
+    else:
+        history, journal = persist_usage(run_dir, runner, draft_dir=draft_dir)
+    impact, files, removals = artifact_files(run_dir)
+    outcomes, missing = {}, []
+    if impact["decision"] == "publish":
+        if not history:
+            history = {key: entry for _, entries in branch_entries(root).values() for key, entry in entries.items()}
+        outcomes, missing = model_files(run_dir, draft_dir, root, impact, history | journal, files,
+                                        job_failed=os.environ.get("HUB_DRAFT_RESULT") in {"failure", "cancelled"})
     if dry_run:
         print("\n".join([f"Dry run: {impact['decision']}", *(f"Update {path}" for path in sorted(files)),
-                         *(f"Remove {path}" for path in sorted(removals)), "\n" + pr_body(impact, ())]))
+                         *(f"Remove {path}" for path in sorted(removals)),
+                         "\n" + pr_body(impact, (), journal.values(), outcomes, missing)]))
         return
     if platform is None:
         raise ValueError("a local platform commit graph is required for reconciliation")
@@ -372,8 +420,6 @@ def publish(run_dir, root, *, platform=None, dry_run=False, runner=None):
     repository = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO)
     if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", repository):
         raise ValueError("invalid Hub repository")
-    root = root.resolve()
-    runner = runner or Runner(root)
     inspected_hub = os.environ.get("HUB_INSPECT_SHA")
     if inspected_hub and runner.git("rev-parse", f"refs/remotes/origin/{default}").stdout.strip() != inspected_hub:
         raise ValueError("Hub default branch advanced after inspection; run the batch again")
@@ -404,7 +450,7 @@ def publish(run_dir, root, *, platform=None, dry_run=False, runner=None):
     diff = runner.git("diff", "--cached", "--stat").stdout
     if not diff:
         print("Batch branch already matches the proposed tree.")
-    body = pr_body(impact, gates)
+    body = pr_body(impact, gates, journal.values(), outcomes, missing)
     title = f"docs: sync {batch}"
     if diff:
         runner.git(*BOT_CONFIG, "commit", "-m", title)
@@ -430,11 +476,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--hub-root", type=Path, required=True)
+    parser.add_argument("--draft-dir", type=Path, help="Directory containing the separate draft handoff")
     parser.add_argument("--platform-repo", type=Path, help="Local platform commit graph required for reconciliation")
-    parser.add_argument("--dry-run", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true")
+    mode.add_argument("--journal-only", action="store_true")
     args = parser.parse_args()
     try:
-        publish(args.run_dir, args.hub_root, platform=args.platform_repo, dry_run=args.dry_run)
+        if args.journal_only:
+            persist_usage(args.run_dir.absolute(), Runner(args.hub_root.resolve()), draft_dir=args.draft_dir)
+        else:
+            publish(args.run_dir, args.hub_root, draft_dir=args.draft_dir,
+                    platform=args.platform_repo, dry_run=args.dry_run)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         detail = getattr(exc, "stderr", None) or str(exc)
         print(f"publish failed: {one_line(detail).strip()}", file=sys.stderr)

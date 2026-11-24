@@ -22,7 +22,7 @@
     "outcome"
   ],
   "properties": {
-    "job_id": {"type": "string", "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*(?![\\s\\S])"},
+    "job_id": {"type": "string", "maxLength": 190, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*(?![\\s\\S])"},
     "job_kind": {"enum": ["doc_sync_batch", "credit_use", "manual"]},
     "source_repository": {
       "type": "string",
@@ -33,6 +33,9 @@
     "base_revision": {"type": "string", "pattern": "^[a-fA-F0-9]{40}(?![\\s\\S])"},
     "pr_numbers": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
     "batch_date": {"type": "string", "format": "date"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "reservation_owner": {"type": "string", "pattern": "^[0-9]+:[0-9]+(?![\\s\\S])"},
+    "inspection_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"},
     "doc_id": {
       "type": "string",
       "maxLength": 200,
@@ -43,6 +46,8 @@
     "input_tokens": {"type": "integer", "minimum": 0},
     "output_tokens": {"type": "integer", "minimum": 0},
     "cached_tokens": {"type": "integer", "minimum": 0},
+    "cache_write_tokens": {"type": "integer", "minimum": 0},
+    "usage_scope": {"const": "single_call"},
     "estimated_usd": {"type": "number", "minimum": 0},
     "provider_reported_usage": {
       "type": "object",
@@ -62,7 +67,7 @@
     "sensitivity": {
       "enum": ["public", "externally_approved", "internal_only", "restricted", "unknown"]
     },
-    "outcome": {"enum": ["succeeded", "failed", "skipped"]},
+    "outcome": {"enum": ["succeeded", "failed", "skipped", "reserved"]},
     "failure_reason_code": {
       "enum": [
         "provider_error",
@@ -74,19 +79,36 @@
       ]
     }
   },
+  "dependentRequired": {
+    "reservation_owner": ["inspection_digest", "recorded_at"],
+    "inspection_digest": ["reservation_owner"]
+  },
   "allOf": [
     {
       "if": {"properties": {"outcome": {"const": "failed"}}, "required": ["outcome"]},
       "then": {"required": ["failure_reason_code"]}
     },
     {
-      "if": {"properties": {"outcome": {"enum": ["succeeded", "skipped"]}}, "required": ["outcome"]},
+      "if": {"properties": {"outcome": {"enum": ["succeeded", "skipped", "reserved"]}}, "required": ["outcome"]},
       "then": {"not": {"required": ["failure_reason_code"]}}
     },
     {
       "if": {"properties": {"outcome": {"const": "succeeded"}}, "required": ["outcome"]},
       "then": {
         "properties": {"result_hash": {"type": "string", "pattern": "^sha256:[a-fA-F0-9]{64}(?![\\s\\S])"}}
+      }
+    },
+    {
+      "if": {"properties": {"outcome": {"const": "reserved"}}, "required": ["outcome"]},
+      "then": {
+        "properties": {
+          "result_hash": {"type": "null"},
+          "estimated_usd": {"exclusiveMinimum": 0},
+          "input_tokens": {"const": 0},
+          "output_tokens": {"const": 0},
+          "cached_tokens": {"const": 0},
+          "cache_write_tokens": {"const": 0}
+        }
       }
     }
   ]

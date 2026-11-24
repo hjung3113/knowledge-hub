@@ -138,3 +138,32 @@ def render_proposal(proposal, bundle, verdicts=None) -> str:
     if proposal["unknowns"]:
         lines.extend(["", "## 미확인", *("- " + escape_text(item) for item in proposal["unknowns"])])
     return "\n".join(lines) + "\n"
+
+
+def render_model_sections(proposal, bundle, verdicts, missing, draft_model, review_model, reason):
+    """Render model prose and review notes with no verified status."""
+    sources = {item["ref"]: item for item in bundle["sources"]}
+    lines = ["", "## 모델 초안", f"- 작성 모델: {escape_text(draft_model)}"]
+    if review_model:
+        lines.append(f"- 근거 검토 모델: {escape_text(review_model)}")
+    else:
+        lines.append(f"- 독립 검토 없음 ({escape_text(reason)})")
+    reviews = {(item["section_index"], item["claim_index"]): item for item in verdicts}
+    for section_index, section in enumerate(proposal["sections"]):
+        lines.extend(["", "### " + escape_text(section["heading"])])
+        for claim_index, claim in enumerate(section["claims"]):
+            verdict = reviews.get((section_index, claim_index))
+            kind = verdict["verdict"] if verdict else None
+            state = {"blocked": "blocked", "unknown": "unknown", "needs_revision": "unknown"}.get(kind, "inferred")
+            refs = " ".join(render_source(sources[ref]) for ref in claim["source_refs"])
+            lines.append(f'- {escape_text(claim["text"])} {refs} <EvidenceStatus status="{state}" />')
+            if verdict is None:
+                lines.append("  - 독립 검토를 거치지 않은 주장입니다.")
+            else:
+                if note := verdict.get("note"):
+                    lines.append(f"  - 검토 의견: {escape_text(note)}")
+                if correction := verdict.get("suggested_correction"):
+                    lines.append(f"  - 수정 제안: {escape_text(correction)}")
+    if proposal["unknowns"] or missing:
+        lines.extend(["", "### 미확인", *("- " + escape_text(item) for item in proposal["unknowns"] + missing)])
+    return "\n".join(lines) + "\n"

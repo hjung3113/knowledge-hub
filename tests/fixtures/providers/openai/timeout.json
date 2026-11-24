@@ -1,0 +1,62 @@
+{
+  "synthetic": true,
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.2-sol",
+          "store": false,
+          "max_output_tokens": 16000,
+          "text": {
+            "format": {
+              "type": "json_schema",
+              "name": "evidence_review",
+              "strict": true
+            }
+          }
+        }
+      },
+      "error": "timeout"
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.2-sol",
+          "store": false,
+          "max_output_tokens": 16000,
+          "text": {
+            "format": {
+              "type": "json_schema",
+              "name": "evidence_review",
+              "strict": true
+            }
+          }
+        }
+      },
+      "error": "timeout"
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.2-sol",
+          "store": false,
+          "max_output_tokens": 16000,
+          "text": {
+            "format": {
+              "type": "json_schema",
+              "name": "evidence_review",
+              "strict": true
+            }
+          }
+        }
+      },
+      "error": "timeout"
+    }
+  ]
+}

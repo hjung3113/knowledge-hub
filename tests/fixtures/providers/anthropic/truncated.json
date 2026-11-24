@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "body": {
+          "model": "claude-opus-5-5",
+          "fallbacks": "default",
+          "max_tokens": 16000,
+          "output_config": {
+            "effort": "medium",
+            "format": {
+              "type": "json_schema"
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "msg_fixture",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-opus-5-5",
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "stop_details": null,
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "synthetic",
+              "signature": "fixture"
+            },
+            {
+              "type": "text",
+              "text": "{\"doc_id\": \"features/review\", \"bundle_id\": \"review\", \"title\": \"근거 변경 검토\", \"status\": \"draft\", \"source_revision\": \"__SOURCE_REVISION__\", \"sections\": [{\"heading\": \"API 동작\", \"claims\": [{\"text\": \"편집 근거가 변경되었습니다.\", \"source_refs\": [\"edit\"]}, {\"text\": \"추가 근거를 확인해야 합니다.\", \"source_refs\": [\"edit\"]}]}], \"unknowns\": [\"배포 상태를 확인할 수 없습니다.\"], \"review_required\": true}",
+              "citations": null
+            }
+          ],
+          "usage": {
+            "input_tokens": 800,
+            "cache_read_input_tokens": 200,
+            "cache_creation_input_tokens": 100,
+            "output_tokens": 150
+          }
+        }
+      }
+    }
+  ]
+}

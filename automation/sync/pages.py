@@ -247,22 +247,18 @@ def repin_page(text, refs, repository, base, head, batch_date):
     return text[:opening.end()] + matter + closing[0] + patches(body, edits)
 
 
-def change_summary(root, tree, impact, document, bundle, run_dir):
+def document_slug(doc_id):
+    slug = doc_id.replace("/", "-")
+    if len(slug) > 150:
+        slug = f"{slug[:137]}-{hashlib.sha256(doc_id.encode()).hexdigest()[:12]}"
+    return slug
+
+
+def summary_proposal(impact, document, bundle, *, historical=False):
     batch = impact["batch_date"]
-    # Flatten paths for the portal slug while keeping same-date reruns stable.
-    doc_slug = document["doc_id"].replace("/", "-")
-    if len(doc_slug) > 150:
-        digest = hashlib.sha256(doc_slug.encode()).hexdigest()[:12]
-        doc_slug = f"{doc_slug[:137]}-{digest}"
-    slug = f"{batch}-{doc_slug}"
-    relative = LOG / f"{slug}.mdx"
-    if (root / DOCS / relative).exists():
-        # A second batch on the same date can follow a merged sync PR.
-        slug = f"{slug}-{impact['head']}"
-        relative = LOG / f"{slug}.mdx"
-    artifact = run_dir / "proposals" / slug
-    if artifact.exists() or (root / DOCS / relative).exists():
-        raise ValueError("sync-log slugs collide")
+    doc_slug = document_slug(document["doc_id"])
+    suffix = f"-{impact['head']}" if historical else ""
+    relative = LOG / f"{batch}-{doc_slug}{suffix}.mdx"
     claims = []
     for source in document["sources"]:
         if source["classification"] != "changed":
@@ -288,6 +284,18 @@ def change_summary(root, tree, impact, document, bundle, run_dir):
         observed = impact["storybook"]["observed_revision"][:7]
         proposal["unknowns"].append(f"Storybook 배포 관측 {observed} · 배치 {impact['head'][:7]}에서 재검증하지 않음")
     proposal_bundle = dict(bundle, target_doc_id=proposal["doc_id"])
+    return relative, proposal, proposal_bundle
+
+
+def change_summary(root, tree, impact, document, bundle, run_dir):
+    relative, proposal, proposal_bundle = summary_proposal(impact, document, bundle)
+    if (root / DOCS / relative).exists():
+        # A second batch on the same date can follow a merged sync PR.
+        relative, proposal, proposal_bundle = summary_proposal(impact, document, bundle, historical=True)
+    slug = relative.stem
+    artifact = run_dir / "proposals" / slug
+    if artifact.exists() or (root / DOCS / relative).exists():
+        raise ValueError("sync-log slugs collide")
     page = tree / DOCS / relative
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(render_proposal(proposal, proposal_bundle), encoding="utf-8")

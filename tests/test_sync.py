@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -198,6 +199,42 @@ class InspectTests(unittest.TestCase):
         self.assertEqual(impact["decision"], "hold")
         self.assertEqual(impact["documents"][0]["sources"][0]["hold_reason"],
                          f"Unresolved view change at {path}#L1")
+
+    def pre_send_check_carries_recorded_view_change(self, *, legacy):
+        from automation.sync.evidence import Evidence, bundles_in
+
+        self.cite_view_with_recorded_unresolved_change()
+        self.spec("view", [dict(ref="view", kind="db_view", schema="core", view="cited"),
+                           locator("code", "unchanged.ts", 1)])
+        snapshot_path = self.hub / SNAPSHOTS / "db-views.json"
+        snapshot = vc.read_json(snapshot_path)
+        recorded = snapshot["unresolved"][0]["content_hash"]
+        if legacy:
+            del snapshot["unresolved"][0]["content_hash"]
+            write_json(snapshot_path, snapshot)
+        write(self.repo, "unchanged.ts", "changed\n")
+        head = commit(self.repo, "change cited code next to the recorded view change")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / head
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "publish")
+        doc = impact["documents"][0]
+        bundle = bundles_in(out, impact)[doc["doc_id"]]
+        # The draft job has no platform checkout: it reads the hash the inspection verified.
+        self.assertEqual(Evidence(out, self.hub, impact).validate_bundle(doc, bundle), "public")
+        base = out / "base" / SNAPSHOTS / "db-views.json"
+        self.assertEqual(vc.read_json(base)["unresolved"][0]["content_hash"], recorded)
+        changed = vc.read_json(base)
+        changed["unresolved"][0]["content_hash"] = "sha256:" + "0" * 64
+        write_json(base, changed)
+        with self.assertRaisesRegex(ValueError, "unresolved view change"):
+            Evidence(out, self.hub, impact).validate_bundle(doc, bundle)
+
+    def test_pre_send_check_carries_a_recorded_view_change(self):
+        self.pre_send_check_carries_recorded_view_change(legacy=False)
+
+    def test_pre_send_check_carries_a_legacy_view_change_verified_by_inspection(self):
+        self.pre_send_check_carries_recorded_view_change(legacy=True)
 
     def test_new_unresolved_view_change_holds_with_its_own_location(self):
         folder = self.cite_view_with_recorded_unresolved_change()
@@ -593,7 +630,7 @@ class FakeGitHubRunner(Runner):
         self.fail_gate = fail_gate
 
     def gh(self, *args, check=True):
-        return self._call(self.gh_executable, *args, check=check)
+        return self._call(sys.executable, self.gh_executable, *args, check=check)
 
     def gates(self):
         if self.fail_gate:
@@ -601,33 +638,10 @@ class FakeGitHubRunner(Runner):
         return ["fixture gate"]
 
 
-class PublishTests(unittest.TestCase):
-    def setUp(self):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.path = Path(temp.name).resolve()
-        self.platform = self.path / "platform"
-        self.platform.mkdir()
-        git(self.platform, "init", "-b", "main")
-        self.revisions = {}
-        for letter in "abc":
-            write(self.platform, "synthetic.txt", letter)
-            self.revisions[letter] = commit(self.platform, f"synthetic platform {letter}")
-        git(self.platform, "update-ref", "refs/remotes/origin/main", self.revisions["c"])
-        self.remote = self.path / "remote.git"
-        self.remote.mkdir()
-        git(self.remote, "init", "--bare", "-b", "main")
-        seed = self.seed = self.path / "seed"
-        seed.mkdir()
-        git(seed, "init", "-b", "main")
-        policy(seed)
-        write(seed, DOCS / "test.mdx", "---\ntitle: Base\nstatus: draft\n---\n")
-        commit(seed, "base")
-        git(seed, "push", str(self.remote), "main")
-        self.run = self.path / "run"
-        self.state = self.path / "gh-state.json"
-        self.summary = self.path / "step-summary"
-        self.gh = write(self.path, "gh", """#!/usr/bin/env python3
+def install_fake_github(self):
+    self.state = self.path / "gh-state.json"
+    self.summary = self.path / "step-summary"
+    self.gh = write(self.path, "gh", """#!/usr/bin/env python3
 import json, os, subprocess, sys
 from pathlib import Path
 file = Path(os.environ["FAKE_GH_STATE"])
@@ -666,13 +680,40 @@ elif verb == "edit":
     next(pr for pr in state["prs"] if pr["number"] == int(sys.argv[3]))["body"] = sys.argv[sys.argv.index("--body")+1]
 file.write_text(json.dumps(state))
 """)
-        self.gh.chmod(0o755)
-        write_json(self.state, {"calls": [], "prs": []})
-        env = patch.dict(os.environ, {"FAKE_GH_STATE": str(self.state), "FAKE_GH_REMOTE": str(self.remote),
-                                      "GITHUB_STEP_SUMMARY": str(self.summary),
-                                      "GITHUB_REPOSITORY": "example/hub", "HUB_DEFAULT_BRANCH": "main"})
-        env.start()
-        self.addCleanup(env.stop)
+    self.gh.chmod(0o755)
+    write_json(self.state, {"calls": [], "prs": []})
+    env = patch.dict(os.environ, {"FAKE_GH_STATE": str(self.state), "FAKE_GH_REMOTE": str(self.remote),
+                                  "GITHUB_STEP_SUMMARY": str(self.summary),
+                                  "GITHUB_REPOSITORY": "example/hub", "HUB_DEFAULT_BRANCH": "main"})
+    env.start()
+    self.addCleanup(env.stop)
+
+
+class PublishTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name).resolve()
+        self.platform = self.path / "platform"
+        self.platform.mkdir()
+        git(self.platform, "init", "-b", "main")
+        self.revisions = {}
+        for letter in "abc":
+            write(self.platform, "synthetic.txt", letter)
+            self.revisions[letter] = commit(self.platform, f"synthetic platform {letter}")
+        git(self.platform, "update-ref", "refs/remotes/origin/main", self.revisions["c"])
+        self.remote = self.path / "remote.git"
+        self.remote.mkdir()
+        git(self.remote, "init", "--bare", "-b", "main")
+        seed = self.seed = self.path / "seed"
+        seed.mkdir()
+        git(seed, "init", "-b", "main")
+        policy(seed)
+        write(seed, DOCS / "test.mdx", "---\ntitle: Base\nstatus: draft\n---\n")
+        commit(seed, "base")
+        git(seed, "push", str(self.remote), "main")
+        self.run = self.path / "run"
+        install_fake_github(self)
         self.make_artifact("b")
 
     def make_artifact(self, letter, *, decision="publish", base="a"):

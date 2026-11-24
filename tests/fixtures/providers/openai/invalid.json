@@ -1,0 +1,68 @@
+{
+  "synthetic": true,
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.2-sol",
+          "store": false,
+          "max_output_tokens": 16000,
+          "text": {
+            "format": {
+              "type": "json_schema",
+              "name": "evidence_review",
+              "strict": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "resp_fixture",
+          "object": "response",
+          "created_at": 1795564800,
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": null,
+          "model": "gpt-6.2-sol",
+          "parallel_tool_calls": false,
+          "temperature": 1,
+          "tool_choice": "auto",
+          "tools": [],
+          "top_p": 1,
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_fixture",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"verdicts\":[]}",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "input_tokens": 1000,
+            "input_tokens_details": {
+              "cached_tokens": 300
+            },
+            "output_tokens": 200,
+            "output_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "total_tokens": 1200
+          }
+        }
+      }
+    }
+  ]
+}

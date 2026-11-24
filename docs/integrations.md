@@ -40,16 +40,17 @@ Official: https://www.fumadocs.dev/docs/next/manual-installation
 
 The Hub workflow pulls the platform's public `main` anonymously at 03:10 and 15:10 Asia/Seoul. Manual runs can select a merged SHA and request inspection only. The two ticks use the same day's `docs-sync/<date>` branch and rolling PR. Inspection reads an allowlisted repository as Git data. It skips unaffected evidence, holds on missing evidence, and uploads a re-pinned tree when evidence changes. [ADR-0004](decisions/0004-daily-sync-trigger.md)
 
-The publish job validates the artifact and runs all gates before it can push. It only updates the day's branch and PR and closes superseded sync PRs. If the Actions setting blocks PR creation, the step summary contains the compare link. The owner needs to enable PR creation before the first live run. Manual and scheduled verification require the workflow on the default branch. Human approval gates merge.
+The publish job validates the artifact and runs all gates before it can push. It appends usage to `sync-journal` before publication gates, updates the day's branch and PR, and closes superseded sync PRs. If the Actions setting blocks PR creation, the step summary contains the compare link. The owner needs to enable PR creation before the first live run. Manual and scheduled verification require the workflow on the default branch. Human approval gates merge.
 
 ## Model routing
 
-- Claude: multi-file code or design comprehension, structured first draft.
-- OpenAI: independent evidence challenge, inconsistencies, taxonomy, rewrite quality.
-- Never use multi-model agreement as a fact proof.
-- Default `EXTERNAL_LLM_ENABLED=false`. Committed `analytics-platform` content is classified `public` (D3); in-house menus and company data stay denied. The owner allowed enabling calls for those sources at the start of P1; each call still needs `EXTERNAL_LLM_ENABLED=true`, a configured key and a passing per-bundle classification gate. Development spend stays under USD 20.
-- Budgets per billing cycle: Anthropic USD 200, OpenAI USD 100 (D6); the usage journal is the record of spend.
-- Internal/restricted content must stay with on-prem/offline processing, not be redacted after upload.
+- Claude defaults to `claude-opus-5-5` (`ANTHROPIC_MODEL`). Messages uses structured drafting, medium effort, a stable system prompt and a server-side fallback on the Opus 5 family. The journal names the answering model and prices the reported fallback iterations.
+- OpenAI defaults to `gpt-6.2-sol` (`OPENAI_MODEL`). Responses challenges the proposal claim by claim using strict structured output with `store=false`. The final page labels the independent review and preserves evidence gaps for the human reviewer.
+- `EXTERNAL_LLM_ENABLED=false` by default. Calls require `true` and approved, cited source bytes. Committed platform content is classified `public` (D3). In-house menus and company data stay denied.
+- A missing Anthropic key skips the stage. A missing OpenAI key allows the Claude draft with every claim marked as lacking independent review. Model usage may be zero when the stage skips or reuses a prior result.
+- The [price table](../automation/policy/pricing.json) supplies per-model rates and source dates. An unpriced requested model is refused. Budgets default to USD 200 Anthropic and USD 100 OpenAI per calendar month. Actual provider billing dates are unverified. Set `ANTHROPIC_BILLING_CYCLE_DAY` or `OPENAI_BILLING_CYCLE_DAY` to a confirmed day from 1 to 31. Short months use their last day.
+- The USD 20 all-time development cap is `DEV_SPEND_CAP_USD`. An owner can remove this cap explicitly with `off` after development. Both monthly limits still apply. Per-call checks reserve input, output, possible cache writes, and the documented Claude fallback. SDK retries are disabled. Attempts without usage retain the reserved cost.
+- Defaults are up to three new calls per stage per run and 300,000 bytes of serialized evidence per document. `SYNC_MAX_DOCS_PER_RUN` can lower the per-stage limit. Oversized inputs are reported without trimming. The first live run and billing reconciliation await the owner's repository secrets and enablement. A manual run can opt into `record_provider_fixtures` to capture sanitized exchanges in a separate private artifact.
 
 ## Access control before deploying to a team
 
@@ -65,7 +66,7 @@ Split personal vs team vs public publication audience. No cross-workspace docume
 | Offline doc checking | Yes; MDX gates, repository link checks, contract schemas and snapshot checks ([contracts](contracts.md)) |
 | Storybook source collector | Projects a captured index into an offline snapshot. Daily sync carries forward the observed deployment index. |
 | AFFiNE read-only MCP | No; optional and deferred |
-| Claude/OpenAI document jobs | No; classification decided (D3), enablement allowed for `public` sources, keys not configured |
+| Claude/OpenAI document jobs | Implemented with synthetic SDK replay and an append-only usage journal. Off by default. First live call and billing verification pending |
 | GitHub documentation PR bot | Deterministic inspect and gated publish implemented. Live schedule and GitHub PR creation await verification on the default branch. |
 | Auth / deployment | No; Cloudflare Pages + Access chosen (D4), static export verified locally, owner setup pending |
 

@@ -13,9 +13,10 @@ import yaml
 
 from automation.collectors._git import read_tree_blobs, verify_commit_exists
 from automation.collectors.bundle import export_bundle, load_policy, vc
-from automation.collectors.snapshot import collect_snapshots
+from automation.collectors.snapshot import collect_snapshots, dump_json
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import ATLAS, checked_relative, input_hash, validate_impact, write_json
+from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
 from automation.sync.inputs import analyze_source, changed_paths, git, range_commits, with_legacy_view_hashes
 from automation.sync.pages import DOCS, LOG, change_summary, index_refs, repin_page, sync_log_navigation
 
@@ -192,7 +193,7 @@ def write_summary(out, impact):
     if impact["storybook"]["carried_forward"]:
         lines.extend(["", f"Storybook index carried forward from {impact['storybook']['observed_revision'][:7]}. "
                       "Story IDs were not re-verified at head."])
-    lines.extend(["", "no model call", ""])
+    lines.extend(["", "no model call during inspection", ""])
     (out / "summary.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -276,6 +277,18 @@ def inspect(repo, repository, head, root, out, batch_date):
         result.mkdir()
         if decision == "publish":
             prepare_tree(root, result, snapshots, relative_snapshots, specs, impact, repo, policy, components)
+            old_snapshots = snapshot_directory(result, impact, "old")
+            shutil.copytree(base_dir, old_snapshots)
+            if views := before.get("db_view"):
+                # The pre-send check has no platform checkout. Give it the legacy hashes verified at the base.
+                recorded = old_snapshots / vc.SNAPSHOT_TYPES["db_view"][0]
+                data = vc.read_json(recorded)
+                unresolved = list(views["unresolved_view_changes"])
+                if data.get("unresolved", []) != unresolved:
+                    recorded.write_text(dump_json(dict(data, unresolved=unresolved)), encoding="utf-8")
+            for document in documents:
+                if document["decision"] == "review":
+                    write_excerpts(result, document, before, after, base_blobs, head_blobs)
         write_json(result / "impact.json", impact)
         write_summary(result, impact)
         result.rename(out)
@@ -288,9 +301,13 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     for name in ("repository", "head", "batch-date"):
         parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--github-output", type=Path, help="Emit the inspect manifest digest as a job output")
     args = parser.parse_args()
     try:
         impact = inspect(args.repo_dir, args.repository, args.head, args.hub_root, args.out, args.batch_date)
+        if args.github_output:
+            with args.github_output.open("a", encoding="utf-8") as output:
+                print(f"manifest_digest={manifest_digest(impact)}", file=output)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError, yaml.YAMLError) as exc:
         print(f"inspect failed: {one_line(str(exc))}", file=sys.stderr)
         return 2
