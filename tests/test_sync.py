@@ -200,6 +200,42 @@ class InspectTests(unittest.TestCase):
         self.assertEqual(impact["documents"][0]["sources"][0]["hold_reason"],
                          f"Unresolved view change at {path}#L1")
 
+    def pre_send_check_carries_recorded_view_change(self, *, legacy):
+        from automation.sync.evidence import Evidence, bundles_in
+
+        self.cite_view_with_recorded_unresolved_change()
+        self.spec("view", [dict(ref="view", kind="db_view", schema="core", view="cited"),
+                           locator("code", "unchanged.ts", 1)])
+        snapshot_path = self.hub / SNAPSHOTS / "db-views.json"
+        snapshot = vc.read_json(snapshot_path)
+        recorded = snapshot["unresolved"][0]["content_hash"]
+        if legacy:
+            del snapshot["unresolved"][0]["content_hash"]
+            write_json(snapshot_path, snapshot)
+        write(self.repo, "unchanged.ts", "changed\n")
+        head = commit(self.repo, "change cited code next to the recorded view change")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / head
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "publish")
+        doc = impact["documents"][0]
+        bundle = bundles_in(out, impact)[doc["doc_id"]]
+        # The draft job has no platform checkout: it reads the hash the inspection verified.
+        self.assertEqual(Evidence(out, self.hub, impact).validate_bundle(doc, bundle), "public")
+        base = out / "base" / SNAPSHOTS / "db-views.json"
+        self.assertEqual(vc.read_json(base)["unresolved"][0]["content_hash"], recorded)
+        changed = vc.read_json(base)
+        changed["unresolved"][0]["content_hash"] = "sha256:" + "0" * 64
+        write_json(base, changed)
+        with self.assertRaisesRegex(ValueError, "unresolved view change"):
+            Evidence(out, self.hub, impact).validate_bundle(doc, bundle)
+
+    def test_pre_send_check_carries_a_recorded_view_change(self):
+        self.pre_send_check_carries_recorded_view_change(legacy=False)
+
+    def test_pre_send_check_carries_a_legacy_view_change_verified_by_inspection(self):
+        self.pre_send_check_carries_recorded_view_change(legacy=True)
+
     def test_new_unresolved_view_change_holds_with_its_own_location(self):
         folder = self.cite_view_with_recorded_unresolved_change()
         path = f"{folder}/0003_dynamic.sql"

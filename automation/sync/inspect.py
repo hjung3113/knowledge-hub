@@ -13,7 +13,7 @@ import yaml
 
 from automation.collectors._git import read_tree_blobs, verify_commit_exists
 from automation.collectors.bundle import export_bundle, load_policy, vc
-from automation.collectors.snapshot import collect_snapshots
+from automation.collectors.snapshot import collect_snapshots, dump_json
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import ATLAS, checked_relative, input_hash, validate_impact, write_json
 from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
@@ -277,7 +277,15 @@ def inspect(repo, repository, head, root, out, batch_date):
         result.mkdir()
         if decision == "publish":
             prepare_tree(root, result, snapshots, relative_snapshots, specs, impact, repo, policy, components)
-            shutil.copytree(base_dir, snapshot_directory(result, impact, "old"))
+            old_snapshots = snapshot_directory(result, impact, "old")
+            shutil.copytree(base_dir, old_snapshots)
+            if views := before.get("db_view"):
+                # The pre-send check has no platform checkout. Give it the legacy hashes verified at the base.
+                recorded = old_snapshots / vc.SNAPSHOT_TYPES["db_view"][0]
+                data = vc.read_json(recorded)
+                unresolved = list(views["unresolved_view_changes"])
+                if data.get("unresolved", []) != unresolved:
+                    recorded.write_text(dump_json(dict(data, unresolved=unresolved)), encoding="utf-8")
             for document in documents:
                 if document["decision"] == "review":
                     write_excerpts(result, document, before, after, base_blobs, head_blobs)
