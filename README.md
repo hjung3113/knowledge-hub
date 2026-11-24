@@ -28,20 +28,21 @@ This is a P0 draft: pages are illustrative, not evidence that any platform compo
 
 ```bash
 cd apps/docs
-npm install
+npm ci
 npm run dev
 # http://localhost:3000/docs
 ```
 
-Node.js 22+, Next.js 16 and Tailwind CSS 4 are the target baseline. A lockfile and verified build are required before production deployment.
+Node.js 22+, Next.js 16 and Tailwind CSS 4 are the target baseline. Dependencies are pinned in `apps/docs/package-lock.json`; CI runs `npm ci`, build and typecheck.
 
 ## Start here
 
 1. [System design](docs/architecture.md)
 2. [Contracts and evidence rules](docs/contracts.md)
 3. [Integration and security plan](docs/integrations.md)
-4. [Implementation roadmap](docs/roadmap.md)
-5. [Working rules for coding agents](AGENTS.md)
+4. [Source inventory](docs/sources.md)
+5. [Implementation roadmap](docs/roadmap.md)
+6. [Working rules for coding agents](AGENTS.md)
 
 ### Guiding constraints
 

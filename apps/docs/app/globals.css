@@ -2,6 +2,7 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
-/* Platform design token mapping belongs here once the real SDK is verified.
-   Avoid copying component CSS or undocumented tokens from another repo. */
+/* Platform tokens live in analytics-platform `packages/sdk/ui/src/styles/` and
+   `packages/sdk/ui/src/theme/theme-tokens.json` (docs/sources.md). Map them here only
+   after the owner decides the portal should share the platform look; do not copy component CSS. */
 

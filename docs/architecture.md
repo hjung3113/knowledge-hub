@@ -12,12 +12,12 @@ The primary output is a **curated documentation portal**. AI assists in drafting
 
 | Product | Owns | Does NOT own |
 | --- | --- | --- |
-| Existing platform repo | source code, tokens, React SDK, Storybook, tested examples | team notes, multi-project portal |
-| AFFiNE self-hosted | evolving notes, decisions under discussion, whiteboards | executable component contract, published docs |
+| Existing platform repo | source code, tokens, React SDK, Storybook, tested examples, and its written docs: contracts, ADRs, designs, guides, user manual, glossary (Korean) | multi-project portal |
+| AFFiNE self-hosted | today: a one-way snapshot of the platform docs plus an open-issue board ([sources](sources.md#affine-self-hosted)); intended: evolving notes and whiteboards | executable component contract, published docs, source of truth for anything it mirrors |
 | Knowledge Hub (this repo) | approved MDX, IA/navigation, doc provenance, publishing | product source code, team editing service |
 | AI documentation agent (planned) | job orchestration, evidence-based proposals, cost journal | unrestricted code writes or source of truth |
 
-**Authority order for factual claims:** code + tests + current Storybook > signed-off ADR > AFFiNE notes > model inference. Inference is labelled; disagreement is a review blocker.
+**Authority order for factual claims:** code + tests + current Storybook > accepted ADR and contract docs in the source repo > AFFiNE notes > model inference. AFFiNE copies of repo documents are never cited; cite the repo file at a SHA. Inference is labelled; disagreement is a review blocker.
 
 ## 3. Data flow
 

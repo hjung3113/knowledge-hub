@@ -2,27 +2,26 @@
 
 ## Existing React UI platform + Storybook
 
-Keep existing `@ap/ui`, `@ap/components` and Stories in the source repository. Do not migrate or duplicate them here.
+Keep existing `@ap/ui`, `@ap/components` and Stories in the source repository. Do not migrate or duplicate them here. Inventory: [sources.md](sources.md).
 
-1. Inspect **actual** Storybook version and source paths (not inferred from old documents).
-2. If on Storybook 11 and compatible: prefer official Skills for shell-capable coding agents. For remote tool invocation, consider `@storybook/addon-mcp`; its MCP endpoint is served by the running Storybook dev server and documentation tools require the component manifest.
-3. For unattended CI: prefer Git snapshots and an exported manifest over a live development server.
-4. Validate each Story ID against an actual manifest and link to a stable deployed Storybook build, if permitted.
-
-Official: https://storybook.js.org/docs/11/ai/reference/mcp-server
+1. The platform runs **Storybook 10.6.7** (`@storybook/react-vite`, `@storybook/addon-docs`) in `tooling/storybook`. It has no `@storybook/addon-mcp` and no component manifest; do not plan on Storybook 11 features until the platform upgrades.
+2. Props tables are generated in Storybook from SDK TypeScript (`react-docgen-typescript`). Knowledge Hub links to those pages instead of re-rendering props.
+3. For unattended CI: validate Story IDs against the deployed `index.json` (v5) and read source from a Git snapshot at a pinned SHA. No live dev server.
+4. Link to the deployed Storybook build (`https://hjung3113.github.io/analytics-platform/storybook/`); the URL includes the Story ID.
 
 ## AFFiNE self-hosted
 
-The official AFFiNE MCP endpoint is workspace-scoped and read-only by default:
+Current state ([sources](sources.md#affine-self-hosted)): version 0.27.4 pinned on the desktop host, reached over Tailscale; the workspace holds a one-way snapshot of the platform docs and an issue board. Access today is the community `affine-mcp-server` 3.15.0 over stdio with admin credentials kept on the desktop host.
 
-~~~text
-POST {AFFINE_BASE_URL}/api/workspaces/{workspace-id}/mcp
-Authorization: Bearer <workspace-scoped-credential>
-~~~
+Implications:
 
-Initial tools: `doc_search` and `read_document`. Search includes Edgeless canvas text, but do not assume it exports whiteboard geometry, images, arbitrary blocks, or full layout.
+1. Repo documents mirrored in AFFiNE are copies. A collector reads them from Git at a SHA, not from AFFiNE.
+2. AFFiNE is a source only for material that exists nowhere else (notes, whiteboards, the issue board if it diverges from GitHub).
+3. The official workspace MCP endpoint (`POST {AFFINE_BASE_URL}/api/workspaces/{workspace-id}/mcp`, `doc_search` and `read_document`) is documented upstream but untested on 0.27.4. Test `tools/list` before designing on it.
+4. The current access path uses admin credentials. A collector needs a read-only, workspace-scoped credential first; do not reuse the importer's.
+5. Do not upgrade AFFiNE for MCP features without checking the community server still syncs.
 
-**Do not use write credentials in P0/P1.** Official `create_document`/`update_document` availability is build-dependent (development/canary as of 2026-10-26). Community GraphQL-based write bridges are optional experiments with separate compatibility/security reviews.
+**Do not use write credentials in P0/P1.**
 
 Official: https://getaffineapp.com/mcp
 
@@ -32,7 +31,7 @@ Official: https://getaffineapp.com/mcp
 - Build static, versioned content from MDX files within `apps/docs/content/docs`.
 - Base route is `/docs`. The initial scaffold disables search until an actual index and server endpoint exist.
 - Use Fumadocs UI components as the initial visual grammar; later map to compatible `@ap/ui` design tokens, without directly importing a browser-only package into SSR.
-- Test the pinned dependencies/build before public deployment (no lockfile in P0).
+- Dependencies are pinned by `apps/docs/package-lock.json`; CI `docs-build` runs `npm ci`, build and typecheck.
 
 Official: https://www.fumadocs.dev/docs/next/manual-installation
 
@@ -58,9 +57,9 @@ Split personal vs team vs public publication audience. No cross-workspace docume
 
 | Integration | Implemented in this draft? |
 | --- | --- |
-| Fumadocs MDX shell | Source files added, dependency build still needs verification |
+| Fumadocs MDX shell | Yes; lockfile committed, build and typecheck in CI |
 | Offline doc checking | Yes |
-| Storybook source collector | No; source repo/version inspection needed |
+| Storybook source collector | No; inventory done ([sources.md](sources.md)), collector not built |
 | AFFiNE read-only MCP | No; workspace endpoint/credentials not configured |
 | Claude/OpenAI document jobs | No; keys and approval policy not configured |
 | GitHub documentation PR bot | No |
