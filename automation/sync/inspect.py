@@ -16,7 +16,7 @@ from automation.collectors.bundle import export_bundle, load_policy, vc
 from automation.collectors.snapshot import collect_snapshots
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import ATLAS, checked_relative, input_hash, validate_impact, write_json
-from automation.sync.evidence import snapshot_directory, write_excerpts
+from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
 from automation.sync.inputs import analyze_source, changed_paths, git, range_commits
 from automation.sync.pages import DOCS, LOG, change_summary, index_refs, repin_page, sync_log_navigation
 
@@ -289,9 +289,13 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     for name in ("repository", "head", "batch-date"):
         parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--github-output", type=Path, help="Emit the inspect manifest digest as a job output")
     args = parser.parse_args()
     try:
         impact = inspect(args.repo_dir, args.repository, args.head, args.hub_root, args.out, args.batch_date)
+        if args.github_output:
+            with args.github_output.open("a", encoding="utf-8") as output:
+                print(f"manifest_digest={manifest_digest(impact)}", file=output)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError, yaml.YAMLError) as exc:
         print(f"inspect failed: {one_line(str(exc))}", file=sys.stderr)
         return 2

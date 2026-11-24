@@ -12,15 +12,18 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from automation.collectors.bundle import vc
+from automation.collectors._git import SHA_RE
 from automation.providers import HTTP_RETRIES, OUTPUT_TOKENS, Usage
 from automation.providers.anthropic_client import FALLBACK_MODELS
 from automation.render import validate_shape
 from automation.sync.artifacts import JOURNAL_RESULTS, check_location, managed_path
+from automation.sync.hub_git import hub_git
 from automation.sync.inputs import git
 from automation.sync.pages import document_slug
 
 JOURNAL_BRANCH = "sync-journal"
 JOURNAL_REF = f"refs/remotes/origin/{JOURNAL_BRANCH}"
+REMOTE_JOURNAL_REF = f"refs/heads/{JOURNAL_BRANCH}"
 KST = ZoneInfo("Asia/Seoul")
 JOURNAL_PATH = re.compile(r"journal/\d{4}-(?:0[1-9]|1[0-2])\.jsonl")
 BUDGETS = {"anthropic": 200, "openai": 100}
@@ -77,13 +80,42 @@ def entry_json(entry):
     return json.dumps(entry, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
 
 
-def entries_from(text):
+def reservation_owner():
+    owner = f"{os.environ.get('GITHUB_RUN_ID', '')}:{os.environ.get('GITHUB_RUN_ATTEMPT', '')}"
+    return owner if re.fullmatch(r"[0-9]+:[0-9]+", owner) else None
+
+
+def settles(reserved, entry):
+    identity = (
+        "job_id", "job_kind", "doc_id", "source_repository", "source_revision", "base_revision",
+        "batch_date", "pr_numbers", "recorded_at", "provider", "sensitivity", "reservation_owner",
+        "inspection_digest",
+    )
+    models = {reserved["model"], "unpriced-model"}
+    if reserved["provider"] == "anthropic" and reserved["model"] in FALLBACK_MODELS:
+        models.update(("claude-opus-4-8", "claude-opus-5"))
+    return (
+        reserved["outcome"] == "reserved" and bool(reserved.get("reservation_owner"))
+        and entry["outcome"] in {"succeeded", "failed"}
+        and all(reserved.get(key) == entry.get(key) for key in identity)
+        and entry["model"] in models
+        and (
+            entry["input_tokens"] + entry["output_tokens"] > 0
+            or amount(entry["estimated_usd"]) >= amount(reserved["estimated_usd"])
+        )
+    )
+
+
+def entries_from(text, *, history=False):
     entries = {}
     for line in text.splitlines():
         if line.strip():
             entry = vc.parse_json(line)
             validate_shape(entry, "usage_journal")
-            if entry["job_id"] in entries:
+            prior = entries.get(entry["job_id"])
+            if history and prior is None and entry.get("reservation_owner") and entry["outcome"] != "reserved":
+                raise ValueError("journal settlement has no preceding reservation")
+            if prior is not None and not (history and settles(prior, entry)):
                 raise ValueError("duplicate journal job ID")
             entries[entry["job_id"]] = entry
     return entries
@@ -144,13 +176,34 @@ def branch_entries(root, ref=JOURNAL_REF, *, commit=None):
         if not JOURNAL_PATH.fullmatch(path) or not metadata.startswith("100644 blob "):
             raise ValueError("invalid journal branch path")
         text = git(root, "show", f"{commit}:{path}")
-        entries = entries_from(text)
+        entries = entries_from(text, history=True)
         if seen.intersection(entries) or any(usage_date(entry).isoformat()[:7] != path[8:15]
                                               for entry in entries.values()):
             raise ValueError("duplicate or misfiled journal entry")
         seen.update(entries)
         files[path] = text, entries
     return files
+
+
+def remote_journal_tip(root):
+    result = hub_git(root, "ls-remote", "--exit-code", "origin", REMOTE_JOURNAL_REF, check=False)
+    if result.returncode == 2:
+        return None
+    fields = result.stdout.strip().split("\t")
+    if result.returncode or len(fields) != 2 or not SHA_RE.fullmatch(fields[0]) or fields[1] != REMOTE_JOURNAL_REF:
+        raise ValueError("remote usage journal could not be read")
+    oid = fields[0]
+    if hub_git(root, "cat-file", "-e", f"{oid}^{{commit}}", check=False).returncode:
+        hub_git(root, "fetch", "--no-tags", "origin", REMOTE_JOURNAL_REF)
+        if hub_git(root, "cat-file", "-e", f"{oid}^{{commit}}", check=False).returncode:
+            raise ValueError("remote usage journal changed during read")
+    return oid
+
+
+def journal_history(root, tip):
+    if tip is None:
+        return {}
+    return {key: entry for _, entries in branch_entries(root, commit=tip).values() for key, entry in entries.items()}
 
 
 def cycle_start(today, day):

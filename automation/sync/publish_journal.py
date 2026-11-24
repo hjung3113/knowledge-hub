@@ -8,22 +8,21 @@ import tempfile
 
 from automation.collectors.snapshot import dump_json
 from automation.sync.artifacts import JOURNAL_RESULTS, managed_path
-from automation.sync.journal import JOURNAL_BRANCH, JOURNAL_REF, branch_entries, entry_json, read_ref_json, usage_date
+from automation.sync.journal import JOURNAL_BRANCH, branch_entries, entry_json, read_ref_json, settles, usage_date
 
 
-def append_to_branch(runner, pending, results):
+def append_to_branch(runner, pending, results, *, parent):
     if not pending and not results:
         return
-    tip = runner.git("rev-parse", "--verify", JOURNAL_REF, check=False)
-    parent = tip.stdout.strip() if tip.returncode == 0 else None
     files = branch_entries(runner.root, commit=parent) if parent else {}
     existing = {key: entry for _, entries in files.values() for key, entry in entries.items()}
     additions = defaultdict(list)
     for key, entry in pending.items():
         if key in existing:
-            if existing[key] != entry:
+            if existing[key] == entry:
+                continue
+            if not settles(existing[key], entry):
                 raise ValueError("conflicting usage for a recorded job ID")
-            continue
         additions[f"journal/{usage_date(entry).isoformat()[:7]}.jsonl"].append(entry)
     new_results = {}
     for path, value in results.items():
@@ -41,7 +40,7 @@ def append_to_branch(runner, pending, results):
     # rerun can get the updated ref via the authenticated checkout.
     push = runner.git("push", "origin", f"{commit}:refs/heads/{JOURNAL_BRANCH}", check=False)
     if push.returncode:
-        raise ValueError("usage journal push failed; the draft artifact is required to retry publication")
+        raise ValueError("usage journal push failed; the remote journal was not updated by this job")
 
 
 def write_commit(root, parent, files, additions, results):

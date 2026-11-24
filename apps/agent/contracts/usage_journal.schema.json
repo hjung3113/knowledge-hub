@@ -34,6 +34,8 @@
     "pr_numbers": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
     "batch_date": {"type": "string", "format": "date"},
     "recorded_at": {"type": "string", "format": "date-time"},
+    "reservation_owner": {"type": "string", "pattern": "^[0-9]+:[0-9]+(?![\\s\\S])"},
+    "inspection_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"},
     "doc_id": {
       "type": "string",
       "maxLength": 200,
@@ -75,6 +77,10 @@
         "source_unavailable"
       ]
     }
+  },
+  "dependentRequired": {
+    "reservation_owner": ["inspection_digest", "recorded_at"],
+    "inspection_digest": ["reservation_owner"]
   },
   "allOf": [
     {

@@ -15,14 +15,16 @@ repository. A workflow or GitHub App on the platform side is added only if pull 
 Use a **scheduled workflow in `hjung3113/knowledge-hub`** (`schedule` plus `workflow_dispatch`) that pulls the
 platform's merged `main`. Nothing is added to the platform repository: no workflow, no secret, no App installation.
 
-The workflow has three jobs with separate privileges. `scripts/check_workflows.py` enforces the split statically
+The workflow has five jobs with separate privileges. `scripts/check_workflows.py` enforces the split statically
 against `.github/workflow-policy.json` in CI.
 
 | Job | Token permissions | Secrets | Reads the platform repo | Does |
 | --- | --- | --- | --- | --- |
-| `inspect` | `contents: read` | none | yes, as data | Resolves the merged SHA range, regenerates snapshots, runs impact analysis, exports source bundles |
-| `draft` | `contents: read`, `pull-requests: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Finds open batch branches, applies the source allowlist, `public` classification and budget gates, calls providers, validates proposals and verdicts |
-| `publish` | `contents: write`, `pull-requests: write` | none | no | Persists usage, uses the exported commit graph to reconcile open docs PRs, re-validates the artifacts, renders MDX and updates the day's branch after the publication gates |
+| `inspect` | `contents: read` | none | yes, as data | Resolves the merged SHA range, regenerates snapshots, exports source bundles and emits an independent evidence digest |
+| `key-check` | none | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Emits key-presence flags without checking out code or making requests |
+| `reserve` | `contents: write` | none | no | Checks inspected evidence and both budgets, then pushes the draft and review reservations to `sync-journal` |
+| `draft` | `contents: read`, `pull-requests: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Finds open batch branches and checks inspected evidence and the fresh remote reservation before each request. Validates proposals and verdicts |
+| `publish` | `contents: write`, `pull-requests: write` | none | no | Validates the separate handoff against inspection and reservations, appends settlements, reconciles open proposals using the commit graph, and gates the proposed docs tree |
 
 Rules that hold across the jobs:
 
@@ -36,12 +38,12 @@ Rules that hold across the jobs:
   the merged range with what the docs were last verified against.
 - No job holds a model key and a write token together. `draft` cannot write to the repository; `publish` cannot call a
   provider and treats the `draft` artifacts as untrusted input that must pass every gate again.
-- The `docs-sync/*` branches are reserved for the workflow. `publish` writes only to `docs-sync/<batch date>`
-  (the rolling docs PR branch) and to `sync-journal` (the append-only usage journal). It never pushes to `main`
-  and never force-pushes.
+- The `docs-sync/*` branches are reserved for the workflow. `reserve` writes to `sync-journal` only. `publish`
+  writes to `sync-journal` and `docs-sync/<batch date>` (the rolling docs PR branch). Both use ordinary fast-forward
+  pushes or branch creation. See the [usage journal contract](../contracts.md#5-usage-journal).
 - The batch key is the source repository plus the batch date. Provider jobs use the document ID, full input hash
-  and stage across batch dates. Recorded jobs make no repeat call for that input. Runs are serialized with a
-  workflow-level `concurrency` group.
+  and stage across batch dates. Only the attempt that reserved a job can call it. Unsettled reservations count
+  toward both budgets and prevent repeat requests. Runs are serialized with a workflow-level `concurrency` group.
 - A missing provider key, `EXTERNAL_LLM_ENABLED` other than `true`, or an exhausted budget ends `draft` successfully
   with one clear log line; the run still reports the impact analysis.
 

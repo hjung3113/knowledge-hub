@@ -6,8 +6,8 @@ import json
 from automation.collectors._git import split_lines_keepends
 from automation.collectors.bundle import load_policy, vc
 from automation.render import validate_shape
-from automation.sync.artifacts import ATLAS, check_location, write_json
-from automation.sync.inputs import source_locator
+from automation.sync.artifacts import ATLAS, check_location, validate_impact, write_json
+from automation.sync.inputs import unresolved_view_change
 from automation.sync.pages import document_slug
 
 ALLOWED = {"public", "externally_approved"}
@@ -23,6 +23,25 @@ def canonical_json(value):
 
 def digest(text):
     return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def read_impact(run_dir):
+    path = run_dir / "impact.json"
+    check_location(path)
+    impact = vc.read_json(path)
+    validate_impact(impact)
+    return impact
+
+
+def manifest_digest(impact):
+    # Impact is the manifest: every excerpt's repository, revision, path or
+    # typed locator, line range and byte hash are recorded on both sides.
+    return vc.canonical_json_hash(impact)
+
+
+def verify_manifest(impact, expected):
+    if not expected or manifest_digest(impact) != expected:
+        raise ValueError("inspect manifest digest does not match")
 
 
 def snapshot_directory(run_dir, impact, side):
@@ -94,23 +113,21 @@ class Evidence:
             directory = snapshot_directory(self.run_dir, self.impact, side)
             path = directory / vc.SNAPSHOT_TYPES[kind][0]
             check_location(path)
-            header = vc.read_json(path)["snapshot"]
             snapshot = vc.read_snapshot(directory, kind)
             revision = self.impact["head" if side == "new" else "base"]
             if snapshot.repository.lower() != self.impact["repository"].lower() or snapshot.revision != revision:
                 raise ValueError("snapshot does not match impact")
-            self.snapshots[key] = header, snapshot
-        header, snapshot = self.snapshots[key]
+            self.snapshots[key] = snapshot
+        snapshot = self.snapshots[key]
         entry = snapshot.entries[source_key(locator)]
-        expected_locator = source_locator(locator, {kind: header}, entry)
-        if expected_locator != locator["locator"]:
-            raise ValueError("snapshot locator drift")
+        result = vc.ValidationResult()
+        filename = vc.SNAPSHOT_TYPES[kind][0]
         if kind == "git":
-            result = vc.ValidationResult()
-            if not vc._validate_git_source(locator, "source", "git-tree.json", entry, True, result):
-                raise ValueError("invalid Git snapshot source")
-        elif digest(canonical_json(entry)) != locator["content_hash"]:
-            raise ValueError("snapshot hash drift")
+            valid = vc._validate_git_source(locator, "source", filename, entry, result)
+        else:
+            valid = vc._validate_typed_source(locator, "source", filename, snapshot, entry, result)
+        if not valid:
+            raise ValueError("snapshot evidence drift")
 
     def validate_bundle(self, doc, bundle):
         if bundle["revision"] != self.impact["head"] or bundle["repository"] != self.impact["repository"]:
@@ -129,6 +146,11 @@ class Evidence:
                 raise ValueError("bundle source does not match impact")
             self.snapshot_entry(change["old"], "old")
             self.snapshot_entry(change["new"], "new")
+            if source["kind"] == "db_view" and unresolved_view_change(
+                source, self.snapshots["new", "db_view"].unresolved_view_changes,
+                self.snapshots["old", "db_view"].unresolved_view_changes,
+            ):
+                raise ValueError("unresolved view change")
         return sensitivity
 
     def payload(self, doc, bundle):

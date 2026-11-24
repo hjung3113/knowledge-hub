@@ -8,17 +8,20 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 from automation.collectors.bundle import vc
 from automation.providers import Result
 from automation.providers import anthropic_client, openai_client
 from automation.providers.transport import Exchange, provider_client
-from automation.sync.artifacts import ATLAS, check_location, validate_impact, write_json
-from automation.sync.evidence import Evidence, SourceDenied, bundles_in, canonical_json
+from automation.sync.artifacts import ATLAS, check_location, write_json
+from automation.sync.evidence import (
+    Evidence, SourceDenied, bundles_in, canonical_json, manifest_digest, read_impact, verify_manifest,
+)
 from automation.sync.inputs import git
 from automation.sync.journal import (
-    JOURNAL_REF, Budget, branch_entries, find_entry, journal_entry, local_entries, now, read_ref_json,
-    result_path, write_entry,
+    Budget, amount, cycle_start, find_entry, job_id, journal_entry, journal_history, local_entries, now,
+    read_ref_json, remote_journal_tip, reservation_owner, result_path, settles, usage_date, write_entry,
 )
 from automation.sync.model_output import bind_review, validate_proposal, validate_review
 from automation.sync.pages import document_slug
@@ -27,10 +30,12 @@ PROVIDERS = {
     "draft": ("anthropic", anthropic_client.DEFAULT_MODEL, anthropic_client.draft_proposal),
     "review": ("openai", openai_client.DEFAULT_MODEL, openai_client.review_claims),
 }
+MAX_PROPOSAL_BYTES = 128_000
 REASONS = {
     "disabled", "anthropic_key_missing", "openai_key_missing", "no_publish", "source_denied",
     "source_unavailable", "input_too_large", "doc_limit", "budget_exceeded", "no_price", "already_attempted",
     "provider_error", "timeout", "validation_failed", "draft_unavailable", "draft_failed", "draft_skipped",
+    "reservation_unconfirmed",
 }
 MESSAGES = {
     "disabled": "EXTERNAL_LLM_ENABLED is not true",
@@ -44,6 +49,7 @@ MESSAGES = {
     "budget_exceeded": "budget exceeded",
     "no_price": "no price entry, budget cannot be enforced",
     "already_attempted": "job already journaled and no reusable output is available",
+    "reservation_unconfirmed": "remote usage reservation could not be confirmed",
     "provider_error": "provider error or refusal",
     "timeout": "provider request timed out",
     "validation_failed": "model output failed validation or was incomplete",
@@ -63,6 +69,46 @@ def status(out, state, *, reason=None, documents=None):
 
 def counted_bytes(*values):
     return sum(len(value.encode("utf-8")) for value in values)
+
+
+def limits():
+    limit = int(os.environ.get("SYNC_MAX_DOCS_PER_RUN") or 3)
+    max_bytes = int(os.environ.get("SYNC_MAX_INPUT_BYTES") or 300000)
+    if limit < 0 or max_bytes < 0:
+        raise ValueError("invalid draft limits")
+    return min(limit, 3), max_bytes
+
+
+def call_estimate(root, budget, stage, data, *, review_upper_bound=False):
+    provider, default_model, _ = PROVIDERS[stage]
+    model = os.environ.get(f"{provider.upper()}_MODEL") or default_model
+    system = (root / "apps/agent/prompts" / f"{stage}.md").read_text(encoding="utf-8")
+    if model not in budget.prices[provider]:
+        return model, system, None
+    wire = anthropic_client.proposal_schema() if stage == "draft" else openai_client.REVIEW_SCHEMA
+    size = counted_bytes(system, data, canonical_json(wire))
+    if review_upper_bound:
+        size += len(',"untrusted_proposal":') + MAX_PROPOSAL_BYTES
+    return model, system, budget.reserve(provider, model, size)
+
+
+def checked_payload(run_dir, root, impact, expected, doc, bundle):
+    verify_manifest(read_impact(run_dir), expected)
+    evidence = Evidence(run_dir, root, impact)
+    sensitivity = evidence.validate_bundle(doc, bundle)
+    return evidence.payload(doc, bundle), sensitivity
+
+
+def trusted_manifest(root, impact, platform):
+    expected = os.environ.get("SYNC_INSPECT_DIGEST")
+    if not expected and platform is not None:
+        from automation.sync.inspect import inspect
+        with tempfile.TemporaryDirectory(prefix="verify-sync-") as work:
+            pinned = inspect(platform, impact["repository"], impact["head"], root,
+                             Path(work) / "inspect", impact["batch_date"])
+        expected = manifest_digest(pinned)
+    verify_manifest(impact, expected)
+    return expected
 
 
 def artifact_names(impact, doc):
@@ -112,76 +158,109 @@ def reusable(entry, value):
 
 
 class DraftRun:
-    def __init__(self, run_dir, root, impact, keys, client_factory, limit):
+    def __init__(self, run_dir, root, impact, expected, keys, client_factory):
+        self.run_dir, self.expected = run_dir, expected
         self.root, self.impact, self.keys = root, impact, keys
+        self.owner = reservation_owner()
         self.out = run_dir / "draft"
         self.journal = self.out / "journal.jsonl"
         self.local = local_entries(self.journal)
-        self.entries = {}
-        for _, entries in branch_entries(root).values():
-            self.entries.update(entries)
+        self.tip = remote_journal_tip(root)
+        self.remote = journal_history(root, self.tip)
+        self.entries = self.remote.copy()
         for key, entry in self.local.items():
-            if key in self.entries and self.entries[key] != entry:
+            prior = self.remote.get(key)
+            if prior is None or (prior != entry and not settles(prior, entry)):
                 raise ValueError("conflicting usage journal entries")
             self.entries[key] = entry
         self.budget = Budget(root, self.entries)
+        self.limit, self.max_bytes = limits()
         self.client_factory = client_factory
         self.refs = batch_refs(root)
-        self.remaining = dict.fromkeys(PROVIDERS, limit)
-        self.system = {
-            stage: (root / "apps/agent/prompts" / f"{stage}.md").read_text(encoding="utf-8")
-            for stage in PROVIDERS
-        }
 
     def keep(self, entry):
         key = entry["job_id"]
         write_entry(self.journal, self.local, entry)
         self.local[key] = self.entries[key] = entry
 
-    def run_call(self, stage, doc, payload, sensitivity, validator, save):
-        if self.remaining[stage] == 0:
-            return None, "doc_limit"
-        provider, default_model, adapter = PROVIDERS[stage]
-        model = os.environ.get(f"{provider.upper()}_MODEL") or default_model
+    def existing_entry(self, doc, stage):
+        entry = find_entry(self.entries, self.impact, doc, stage)
+        if entry and entry["outcome"] == "reserved" and self.owner and (
+            entry.get("reservation_owner") == self.owner and entry["job_id"] not in self.local
+        ):
+            return None
+        return entry
+
+    def run_call(self, stage, doc, bundle, validator, save, *, proposal=None):
+        provider, _, adapter = PROVIDERS[stage]
+        try:
+            payload, sensitivity = checked_payload(self.run_dir, self.root, self.impact, self.expected, doc, bundle)
+        except (OSError, ValueError, KeyError, TypeError):
+            return None, "source_unavailable"
+        raw = canonical_json(payload)
+        if counted_bytes(raw) > self.max_bytes:
+            return None, "input_too_large"
+        if proposal is not None:
+            if counted_bytes(canonical_json(proposal)) > MAX_PROPOSAL_BYTES:
+                return None, "input_too_large"
+            payload["untrusted_proposal"] = proposal
         data = canonical_json(payload)
+        model, system, estimate = call_estimate(self.root, self.budget, stage, data)
+        if estimate is None:
+            return None, "no_price"
+        key = job_id(self.impact, doc, stage)
+        reservation = self.remote.get(key)
+        if reservation is None:
+            allocated = sum(entry["provider"] == provider and entry.get("reservation_owner") == self.owner
+                            for entry in self.remote.values()) if self.owner else 0
+            if allocated >= self.limit:
+                return None, "doc_limit"
+            bound = estimate
+            if stage == "review":
+                _, _, bound = call_estimate(self.root, self.budget, stage, raw, review_upper_bound=True)
+            reason = ("reservation_unconfirmed" if self.budget.allows(provider, bound, now().date())
+                      else "budget_exceeded")
+            return None, reason
+        reserve = amount(reservation["estimated_usd"])
+        billing_day = self.budget.days[provider]
+        if (
+            reservation["outcome"] != "reserved" or reservation.get("reservation_owner") != self.owner
+            or not self.owner or reservation.get("inspection_digest") != self.expected
+            or reservation["provider"] != provider or reservation["model"] != model
+            or reservation["sensitivity"] != sensitivity or amount(float(estimate)) > reserve
+        ):
+            return None, "reservation_unconfirmed"
+        self.keep(reservation)
+        try:
+            confirmed = journal_history(self.root, remote_journal_tip(self.root))
+            if find_entry(confirmed, self.impact, doc, stage) != reservation or (
+                cycle_start(usage_date(reservation), billing_day) != cycle_start(now().date(), billing_day)
+            ):
+                return None, "reservation_unconfirmed"
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+            return None, "reservation_unconfirmed"
+        observation = Exchange()
+        try:
+            with self.client_factory(provider, self.keys[stage], tuple(filter(None, self.keys.values())),
+                                     observation) as client:
+                result = adapter(client, model=model, system=system, data=data)
+        except Exception:
+            # The request may have reached the provider even if the SDK could not parse its response.
+            result = Result(model, failure="validation_failed")
+        cost = reserve if not result.usage or not any(
+            usage.input_tokens + usage.output_tokens + usage.cached_tokens + usage.cache_write_tokens
+            for usage in result.usage
+        ) else 0
         reason = None
-        if model not in self.budget.prices[provider]:
-            # Model values supplied through configuration must never appear in stdout.
-            model = "unpriced-model"
+        try:
+            for usage in result.usage:
+                cost += self.budget.cost(provider, usage)
+            if result.model not in self.budget.prices[provider]:
+                raise KeyError("unpriced answering model")
+        except KeyError:
+            cost = max(cost, reserve)
+            result = replace(result, model="unpriced-model", value=None, failure="budget_exceeded")
             reason = "no_price"
-        else:
-            wire = (anthropic_client.proposal_schema() if stage == "draft" else openai_client.REVIEW_SCHEMA)
-            reserve = self.budget.reserve(provider, model, counted_bytes(self.system[stage], data,
-                                                                         canonical_json(wire)))
-            if not self.budget.allows(provider, reserve, now().date()):
-                reason = "budget_exceeded"
-        cost = 0
-        reservation = None
-        if reason:
-            result = Result(model, failure="budget_exceeded")
-        else:
-            reservation = journal_entry(self.impact, doc, provider, Result(model), sensitivity, reserve, None)
-            reservation["outcome"] = "reserved"
-            self.keep(reservation)
-            self.remaining[stage] -= 1
-            observation = Exchange()
-            try:
-                with self.client_factory(provider, self.keys[stage], tuple(filter(None, self.keys.values())),
-                                         observation) as client:
-                    result = adapter(client, model=model, system=self.system[stage], data=data)
-            except Exception:
-                # SDK exceptions may contain request metadata. Keep the durable reservation.
-                return None, "validation_failed"
-            cost = reserve if not result.usage else 0
-            try:
-                for usage in result.usage:
-                    cost += self.budget.cost(provider, usage)
-                if result.model not in self.budget.prices[provider]:
-                    raise KeyError("unpriced answering model")
-            except KeyError:
-                cost = max(cost, reserve)
-                result = replace(result, model="unpriced-model", value=None, failure="budget_exceeded")
-                reason = "no_price"
         value = output_hash = None
         if result.value is not None:
             try:
@@ -196,24 +275,24 @@ class DraftRun:
         if value is not None:
             save(value)
         entry = journal_entry(self.impact, doc, provider, result, sensitivity, cost, output_hash)
-        if reservation:
-            entry["recorded_at"] = reservation["recorded_at"]
+        for field in ("recorded_at", "reservation_owner", "inspection_digest"):
+            entry[field] = reservation[field]
         self.keep(entry)
         return value, reason or result.failure
 
-    def document(self, doc, bundle, payload, sensitivity):
+    def document(self, doc, bundle):
         target = self.out / document_slug(doc["doc_id"])
         check_location(target, allow_missing=True, directory=True)
         proposal_file = target / "proposal.json"
         verdict_file, missing_file = target / "verdicts.json", target / "missing-evidence.json"
-        entry = find_entry(self.entries, self.impact, doc, "draft")
-        review_entry = find_entry(self.entries, self.impact, doc, "review")
+        entry = self.existing_entry(doc, "draft")
+        review_entry = self.existing_entry(doc, "review")
         # Materialize candidates once so the review can come from a different
         # copy of the same proposal, such as a later publication of its verdicts.
         committed = list(read_batch_results(self.root, self.refs, self.impact, doc))
         local_proposal = proposal = read_optional(proposal_file)
         if not reusable(entry, proposal):
-            cached = read_ref_json(self.root, JOURNAL_REF, result_path(self.impact, doc, "draft"))
+            cached = read_ref_json(self.root, self.tip, result_path(self.impact, doc, "draft")) if self.tip else None
             proposal = next((value for value in (cached, *(item[0] for item in committed))
                              if reusable(entry, value)), None)
         if reusable(entry, proposal):
@@ -228,7 +307,7 @@ class DraftRun:
             def validated(result):
                 validate_proposal(result.value, bundle)
                 return result.value
-            proposal, reason = self.run_call("draft", doc, payload, sensitivity, validated,
+            proposal, reason = self.run_call("draft", doc, bundle, validated,
                                              lambda value: write_json(proposal_file, value))
             if reason:
                 return {"draft": reason, "review": "draft_unavailable"}
@@ -236,7 +315,7 @@ class DraftRun:
         local_review = review = ({"verdicts": verdicts, "missing_evidence": missing}
                                  if verdicts is not None and missing is not None else None)
         if not reusable(review_entry, review):
-            cached = read_ref_json(self.root, JOURNAL_REF, result_path(self.impact, doc, "review"))
+            cached = read_ref_json(self.root, self.tip, result_path(self.impact, doc, "review")) if self.tip else None
             review = next((value for value in (cached, *(item[1] for item in committed))
                            if reusable(review_entry, value)), None)
 
@@ -254,16 +333,16 @@ class DraftRun:
             return {"draft": "succeeded", "review": "openai_key_missing"}
         else:
             review, reason = self.run_call(
-                "review", doc, dict(payload, untrusted_proposal=proposal), sensitivity,
+                "review", doc, bundle,
                 lambda result: bind_review(result.value, proposal, result.model),
-                save_review,
+                save_review, proposal=proposal,
             )
             if reason:
                 return {"draft": "succeeded", "review": reason}
         return {"draft": "succeeded", "review": "succeeded"}
 
 
-def draft(run_dir, root, *, client_factory=provider_client):
+def draft(run_dir, root, *, platform=None, client_factory=provider_client):
     out = run_dir / "draft"
     check_location(out, allow_missing=True, directory=True)
     if os.environ.get("EXTERNAL_LLM_ENABLED") != "true":
@@ -274,53 +353,44 @@ def draft(run_dir, root, *, client_factory=provider_client):
 
     out.mkdir(parents=True, exist_ok=True)
     try:
-        check_location(run_dir / "impact.json")
-        impact = vc.read_json(run_dir / "impact.json")
-        validate_impact(impact)
+        impact = read_impact(run_dir)
         if impact["decision"] != "publish":
             return status(out, "skipped", reason="no_publish")
         bundles = bundles_in(run_dir, impact)
         evidence = Evidence(run_dir, root, impact)
+        expected = trusted_manifest(root, impact, platform)
         keys = {"draft": key, "review": os.environ.get("OPENAI_API_KEY")}
-        limit = int(os.environ.get("SYNC_MAX_DOCS_PER_RUN") or 3)
-        max_bytes = int(os.environ.get("SYNC_MAX_INPUT_BYTES") or 300000)
-        if limit < 0 or max_bytes < 0:
-            raise ValueError("invalid draft limits")
+        _, max_bytes = limits()
     except (OSError, ValueError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError):
         return status(out, "skipped", reason="source_unavailable")
 
-    ready, denied, documents = [], [], {}
+    ready, documents = [], {}
     for doc in impact["documents"]:
         bundle = bundles[doc["doc_id"]]
         try:
-            sensitivity = evidence.validate_bundle(doc, bundle)
+            evidence.validate_bundle(doc, bundle)
             if doc["decision"] != "review":
                 continue
             payload = evidence.payload(doc, bundle)
             if counted_bytes(canonical_json(payload)) > max_bytes:
                 documents[doc["doc_id"]] = {"draft": "input_too_large", "review": "draft_unavailable"}
             else:
-                ready.append((doc, bundle, payload, sensitivity))
+                ready.append((doc, bundle))
         except SourceDenied:
             if doc["decision"] == "review":
-                denied.append(doc)
                 documents[doc["doc_id"]] = {"draft": "source_denied", "review": "draft_unavailable"}
         except (OSError, ValueError, KeyError, TypeError):
             if doc["decision"] == "review":
                 documents[doc["doc_id"]] = {"draft": "source_unavailable", "review": "draft_unavailable"}
 
-    try:
-        run = DraftRun(run_dir, root, impact, keys, client_factory, min(limit, 3))
-    except (OSError, ValueError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError):
-        return status(out, "skipped", reason="source_unavailable", documents=documents)
-    for doc in denied:
-        if find_entry(run.entries, impact, doc, "draft") is None:
-            run.keep(journal_entry(impact, doc, "anthropic", Result(PROVIDERS["draft"][1], failure="source_denied"),
-                                   "unknown", 0, None))
-
-    for doc, bundle, payload, sensitivity in ready:
+    if ready:
         try:
-            outcome = run.document(doc, bundle, payload, sensitivity)
+            run = DraftRun(run_dir, root, impact, expected, keys, client_factory)
+        except (OSError, ValueError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError):
+            return status(out, "skipped", reason="reservation_unconfirmed", documents=documents)
+    for doc, bundle in ready:
+        try:
+            outcome = run.document(doc, bundle)
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
             outcome = {"draft": "validation_failed", "review": "draft_unavailable"}
         documents[doc["doc_id"]] = outcome
@@ -334,9 +404,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--hub-root", type=Path, required=True)
+    parser.add_argument("--platform-repo", type=Path, help="Pinned platform checkout for direct runs")
     args = parser.parse_args()
     try:
-        result = draft(args.run_dir.absolute(), args.hub_root.resolve())
+        result = draft(args.run_dir.absolute(), args.hub_root.resolve(), platform=args.platform_repo)
     except (OSError, ValueError, RuntimeError):
         print("draft: failed — could not write a safe draft artifact", file=sys.stderr)
         return 2

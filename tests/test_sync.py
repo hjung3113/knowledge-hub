@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -547,7 +548,7 @@ class FakeGitHubRunner(Runner):
         self.fail_gate = fail_gate
 
     def gh(self, *args, check=True):
-        return self._call(self.gh_executable, *args, check=check)
+        return self._call(sys.executable, self.gh_executable, *args, check=check)
 
     def gates(self):
         if self.fail_gate:
@@ -555,33 +556,10 @@ class FakeGitHubRunner(Runner):
         return ["fixture gate"]
 
 
-class PublishTests(unittest.TestCase):
-    def setUp(self):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.path = Path(temp.name).resolve()
-        self.platform = self.path / "platform"
-        self.platform.mkdir()
-        git(self.platform, "init", "-b", "main")
-        self.revisions = {}
-        for letter in "abc":
-            write(self.platform, "synthetic.txt", letter)
-            self.revisions[letter] = commit(self.platform, f"synthetic platform {letter}")
-        git(self.platform, "update-ref", "refs/remotes/origin/main", self.revisions["c"])
-        self.remote = self.path / "remote.git"
-        self.remote.mkdir()
-        git(self.remote, "init", "--bare", "-b", "main")
-        seed = self.seed = self.path / "seed"
-        seed.mkdir()
-        git(seed, "init", "-b", "main")
-        policy(seed)
-        write(seed, DOCS / "test.mdx", "---\ntitle: Base\nstatus: draft\n---\n")
-        commit(seed, "base")
-        git(seed, "push", str(self.remote), "main")
-        self.run = self.path / "run"
-        self.state = self.path / "gh-state.json"
-        self.summary = self.path / "step-summary"
-        self.gh = write(self.path, "gh", """#!/usr/bin/env python3
+def install_fake_github(self):
+    self.state = self.path / "gh-state.json"
+    self.summary = self.path / "step-summary"
+    self.gh = write(self.path, "gh", """#!/usr/bin/env python3
 import json, os, subprocess, sys
 from pathlib import Path
 file = Path(os.environ["FAKE_GH_STATE"])
@@ -613,13 +591,40 @@ elif verb == "edit":
     next(pr for pr in state["prs"] if pr["number"] == int(sys.argv[3]))["body"] = sys.argv[sys.argv.index("--body")+1]
 file.write_text(json.dumps(state))
 """)
-        self.gh.chmod(0o755)
-        write_json(self.state, {"calls": [], "prs": []})
-        env = patch.dict(os.environ, {"FAKE_GH_STATE": str(self.state), "FAKE_GH_REMOTE": str(self.remote),
-                                      "GITHUB_STEP_SUMMARY": str(self.summary),
-                                      "GITHUB_REPOSITORY": "example/hub", "HUB_DEFAULT_BRANCH": "main"})
-        env.start()
-        self.addCleanup(env.stop)
+    self.gh.chmod(0o755)
+    write_json(self.state, {"calls": [], "prs": []})
+    env = patch.dict(os.environ, {"FAKE_GH_STATE": str(self.state), "FAKE_GH_REMOTE": str(self.remote),
+                                  "GITHUB_STEP_SUMMARY": str(self.summary),
+                                  "GITHUB_REPOSITORY": "example/hub", "HUB_DEFAULT_BRANCH": "main"})
+    env.start()
+    self.addCleanup(env.stop)
+
+
+class PublishTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name).resolve()
+        self.platform = self.path / "platform"
+        self.platform.mkdir()
+        git(self.platform, "init", "-b", "main")
+        self.revisions = {}
+        for letter in "abc":
+            write(self.platform, "synthetic.txt", letter)
+            self.revisions[letter] = commit(self.platform, f"synthetic platform {letter}")
+        git(self.platform, "update-ref", "refs/remotes/origin/main", self.revisions["c"])
+        self.remote = self.path / "remote.git"
+        self.remote.mkdir()
+        git(self.remote, "init", "--bare", "-b", "main")
+        seed = self.seed = self.path / "seed"
+        seed.mkdir()
+        git(seed, "init", "-b", "main")
+        policy(seed)
+        write(seed, DOCS / "test.mdx", "---\ntitle: Base\nstatus: draft\n---\n")
+        commit(seed, "base")
+        git(seed, "push", str(self.remote), "main")
+        self.run = self.path / "run"
+        install_fake_github(self)
         self.make_artifact("b")
 
     def make_artifact(self, letter, *, decision="publish"):

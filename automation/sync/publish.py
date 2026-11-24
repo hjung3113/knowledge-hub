@@ -1,7 +1,6 @@
 """Validate a sync artifact and update its rolling documentation pull request."""
 
 import argparse
-import base64
 import os
 import re
 import subprocess
@@ -17,8 +16,10 @@ from automation.sync.artifacts import (
     ATLAS, JOURNAL_RESULTS, check_location, checked_relative, managed_directory, validate_impact,
 )
 from automation.sync.draft import MESSAGES
+from automation.sync.evidence import manifest_digest, read_impact, verify_manifest
+from automation.sync.hub_git import hub_git
 from automation.sync.inputs import git as platform_git
-from automation.sync.journal import amount, branch_entries
+from automation.sync.journal import amount, branch_entries, journal_history, remote_journal_tip, settles
 from automation.sync.publish_journal import append_to_branch
 from automation.sync.publish_models import journal_results, model_files, pending_journal
 
@@ -46,14 +47,7 @@ class Runner:
         self.root = root
 
     def git(self, *args, check=True):
-        env = self.without_tokens()
-        if args[0] == "push" and (token := os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")):
-            index = int(env.get("GIT_CONFIG_COUNT", "0"))
-            credentials = base64.b64encode(f"x-access-token:{token}".encode()).decode("ascii")
-            env["GIT_CONFIG_COUNT"] = str(index + 1)
-            env[f"GIT_CONFIG_KEY_{index}"] = "http.https://github.com/.extraheader"
-            env[f"GIT_CONFIG_VALUE_{index}"] = f"AUTHORIZATION: basic {credentials}"
-        return self._call("git", "--literal-pathspecs", "-c", "core.hooksPath=/dev/null", *args, check=check, env=env)
+        return hub_git(self.root, *args, check=check)
 
     def gh(self, *args, check=True):
         return self._call("gh", *args, check=check, env=os.environ.copy())
@@ -344,12 +338,26 @@ def update_pr(runner, repository, default, branch, title, body, active):
     return url
 
 
-def persist_usage(run_dir, runner):
-    check_location(run_dir / "impact.json")
-    impact = vc.read_json(run_dir / "impact.json")
-    validate_impact(impact)
-    journal = pending_journal(run_dir, impact)
-    append_to_branch(runner, journal, journal_results(run_dir, runner.root, impact, journal))
+def persist_usage(run_dir, runner, *, draft_dir=None):
+    impact = read_impact(run_dir)
+    digest = manifest_digest(impact)
+    if (expected := os.environ.get("SYNC_INSPECT_DIGEST")) is not None:
+        verify_manifest(impact, expected)
+    draft_dir = draft_dir if draft_dir is not None else run_dir / "draft"
+    pending = pending_journal(draft_dir, impact)
+    if not pending:
+        return {}, pending
+    parent = remote_journal_tip(runner.root)
+    history = journal_history(runner.root, parent)
+    for key, entry in pending.items():
+        prior = history.get(key)
+        if not prior or not prior.get("reservation_owner") or prior.get("inspection_digest") != digest or (
+            entry != prior and not settles(prior, entry)
+        ):
+            raise ValueError("journal entry does not match a durable reservation for the inspected batch")
+    results = journal_results(run_dir, draft_dir, runner.root, impact, pending)
+    append_to_branch(runner, pending, results, parent=parent)
+    return history, pending
 
 
 def nonpublish_reason(impact):
@@ -369,19 +377,22 @@ def close_superseded(runner, repository, proposals, impact, reason):
                   f"(proposal SHA `{revision}`).\n\n{reason}")
 
 
-def publish(run_dir, root, *, platform=None, dry_run=False, runner=None):
+def publish(run_dir, root, *, draft_dir=None, platform=None, dry_run=False, runner=None):
     run_dir = run_dir.absolute()
     root = root.resolve()
     runner = runner or Runner(root)
-    if not dry_run:
-        # Usage is recorded before reconciliation and before any publication gate.
-        persist_usage(run_dir, runner)
+    draft_dir = draft_dir.absolute() if draft_dir is not None else run_dir / "draft"
+    # Read and persist the handoff once before reconciliation or publication gates.
+    if dry_run:
+        history, journal = {}, pending_journal(draft_dir, read_impact(run_dir))
+    else:
+        history, journal = persist_usage(run_dir, runner, draft_dir=draft_dir)
     impact, files, removals = artifact_files(run_dir)
-    journal = pending_journal(run_dir, impact)
     outcomes, missing = {}, []
     if impact["decision"] == "publish":
-        history = {key: entry for _, entries in branch_entries(root).values() for key, entry in entries.items()}
-        outcomes, missing = model_files(run_dir, root, impact, history | journal, files,
+        if not history:
+            history = {key: entry for _, entries in branch_entries(root).values() for key, entry in entries.items()}
+        outcomes, missing = model_files(run_dir, draft_dir, root, impact, history | journal, files,
                                         job_failed=os.environ.get("HUB_DRAFT_RESULT") in {"failure", "cancelled"})
     if dry_run:
         print("\n".join([f"Dry run: {impact['decision']}", *(f"Update {path}" for path in sorted(files)),
@@ -452,6 +463,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--hub-root", type=Path, required=True)
+    parser.add_argument("--draft-dir", type=Path, help="Directory containing the separate draft handoff")
     parser.add_argument("--platform-repo", type=Path, help="Local platform commit graph required for reconciliation")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true")
@@ -459,9 +471,10 @@ def main():
     args = parser.parse_args()
     try:
         if args.journal_only:
-            persist_usage(args.run_dir.absolute(), Runner(args.hub_root.resolve()))
+            persist_usage(args.run_dir.absolute(), Runner(args.hub_root.resolve()), draft_dir=args.draft_dir)
         else:
-            publish(args.run_dir, args.hub_root, platform=args.platform_repo, dry_run=args.dry_run)
+            publish(args.run_dir, args.hub_root, draft_dir=args.draft_dir,
+                    platform=args.platform_repo, dry_run=args.dry_run)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         detail = getattr(exc, "stderr", None) or str(exc)
         print(f"publish failed: {one_line(detail).strip()}", file=sys.stderr)

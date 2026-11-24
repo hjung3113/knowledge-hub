@@ -22,6 +22,7 @@ LABELS = {
     "budget_exceeded": "비용 한도 초과",
     "no_price": "가격 정보 미확인",
     "already_attempted": "이전 호출의 결과를 재사용할 수 없음",
+    "reservation_unconfirmed": "원격 비용 예약을 확인할 수 없음",
     "provider_error": "제공자 오류 또는 응답 거절",
     "timeout": "제공자 응답 시간 초과",
     "validation_failed": "모델 응답 검증 실패 또는 응답 중단",
@@ -31,8 +32,8 @@ LABELS = {
 }
 
 
-def pending_journal(run_dir, impact):
-    path = run_dir / "draft" / "journal.jsonl"
+def pending_journal(draft_dir, impact):
+    path = draft_dir / "journal.jsonl"
     entries = local_entries(path)
     if not entries:
         return entries
@@ -57,13 +58,13 @@ def pending_journal(run_dir, impact):
     return entries
 
 
-def journal_results(run_dir, root, impact, pending):
+def journal_results(run_dir, draft_dir, root, impact, pending):
     if not any(entry["outcome"] == "succeeded" for entry in pending.values()):
         return {}
     try:
         bundles = bundles_in(run_dir, impact)
         evidence = Evidence(run_dir, root, impact)
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
         # The money record must survive an invalid output or evidence artifact.
         return {}
     results = {}
@@ -72,7 +73,7 @@ def journal_results(run_dir, root, impact, pending):
             continue
         draft_entry = pending.get(job_id(impact, doc, "draft"))
         review_entry = pending.get(job_id(impact, doc, "review"))
-        data = run_dir / "draft" / document_slug(doc["doc_id"])
+        data = draft_dir / document_slug(doc["doc_id"])
         try:
             bundle = bundles[doc["doc_id"]]
             proposal = read_optional(data / "proposal.json")
@@ -89,7 +90,7 @@ def journal_results(run_dir, root, impact, pending):
                 if reusable(review_entry, review):
                     validate_review(review["verdicts"], review["missing_evidence"], proposal, review_entry["model"])
                     results[result_path(impact, doc, "review")] = review
-        except (OSError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError, RecursionError):
             continue
     return results
 
@@ -116,9 +117,9 @@ def read_status(path, doc_ids, job_failed):
     return reason or "draft_unavailable", documents
 
 
-def model_files(run_dir, root, impact, journal, files, *, job_failed=False):
+def model_files(run_dir, draft_dir, root, impact, journal, files, *, job_failed=False):
     docs = [doc for doc in impact["documents"] if doc["decision"] == "review"]
-    default_reason, outcomes = read_status(run_dir / "draft" / "status.json",
+    default_reason, outcomes = read_status(draft_dir / "status.json",
                                            {doc["doc_id"] for doc in docs}, job_failed)
     if not (run_dir / "proposals").exists():
         if any(outcome["draft"] == "succeeded" for outcome in outcomes.values()):
@@ -149,7 +150,7 @@ def model_files(run_dir, root, impact, journal, files, *, job_failed=False):
             continue
         sensitivity = evidence.validate_bundle(doc, bundle)
         evidence.payload(doc, bundle)
-        data = run_dir / "draft" / document_slug(doc_id)
+        data = draft_dir / document_slug(doc_id)
         proposal = read_optional(data / "proposal.json")
         draft_entry = find_entry(journal, impact, doc, "draft")
         if not reusable(draft_entry, proposal) or draft_entry["sensitivity"] != sensitivity:

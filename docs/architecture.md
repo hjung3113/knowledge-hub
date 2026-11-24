@@ -28,8 +28,9 @@ flowchart TD
     INSPECT -->|All cited bytes or entries unchanged| SKIP["Skip and report"]
     INSPECT -->|Missing citation| HOLD["Hold and report citations for manual re-pin"]
     INSPECT -->|Changed citation| REPIN["Re-pin evidence and render a Korean change summary"]
-    REPIN --> DRAFT["Check sources and budget, then draft and review when enabled"]
-    DRAFT --> JOURNAL["Persist provider usage on sync-journal"]
+    REPIN --> RESERVE["Check eligibility and reserve usage on sync-journal"]
+    RESERVE --> DRAFT["Confirm inspected evidence and remote reservations, then draft and review"]
+    DRAFT --> JOURNAL["Validate the handoff and append usage settlements"]
     JOURNAL --> GATES["Render model JSON and validate contracts, docs, workflows, tests and static build"]
     SKIP --> RECONCILE["Close superseded proposals"]
     HOLD --> RECONCILE
@@ -86,9 +87,9 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 
 ## 8. Trust and deployment boundaries
 
-- Inspect only allowlisted repositories and require the supplied SHA to be reachable from the fetched platform `origin/main`. The publisher receives the artifact without a platform checkout.
+- Inspect only allowlisted repositories and require the supplied SHA to be reachable from the fetched platform `origin/main`. The publisher receives the inspection and a separate commit-only graph for reconciliation.
 - Run trusted base-branch tooling and parse source snapshots as untrusted data. Never execute untrusted PR scripts, builds or dependencies in a privileged workflow. Unauthorized fork events cannot invoke model or write credentials.
-- Use short-lived, least-privilege credentials. `inspect` reads merged platform Git as data. `draft` holds the provider keys and Hub read access, validates the inspected evidence and checks the Git usage journal. `publish` holds Hub branch and PR write access, persists usage before documentation gates, and renders the validated model JSON. [Workflow policy gate](../scripts/check_workflows.py) · [ADR-0004](decisions/0004-daily-sync-trigger.md)
+- Use short-lived, least-privilege credentials. `inspect` reads merged platform Git as data. `key-check` reports only whether keys are configured. `reserve` holds no provider keys and writes reservations before any request. `draft` holds provider keys and Hub read access and confirms the inspected evidence and each remote reservation. `publish` holds Hub branch and PR write access and settles valid usage before documentation gates. [Workflow policy gate](../scripts/check_workflows.py) · [ADR-0004](decisions/0004-daily-sync-trigger.md)
 - External calls are off by default. When enabled, the draft job may transmit only allowlisted evidence classified `public`. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded. The first live provider call remains pending.
 - Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify Cloudflare Access before serving internal material (D4).
 

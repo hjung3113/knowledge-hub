@@ -34,6 +34,18 @@
           "secrets": [],
           "external_repo": "hjung3113/analytics-platform"
         },
+        "key-check": {
+          "permissions": {},
+          "secrets": ["ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
+          "external_repo": null
+        },
+        "reserve": {
+          "permissions": {
+            "contents": "write"
+          },
+          "secrets": [],
+          "external_repo": null
+        },
         "draft": {
           "permissions": {
             "contents": "read",
