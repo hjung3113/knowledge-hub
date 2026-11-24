@@ -29,7 +29,7 @@ Official: https://getaffineapp.com/mcp
 
 - Use standalone Next.js application under `apps/docs`, not a migration of the existing React/Vite app.
 - Build static, versioned content from MDX files within `apps/docs/content/docs`.
-- Base route is `/docs`. Search stays disabled: the portal is deployed as a static export (D4), so there is no server search endpoint. A static index is a later option.
+- Base route is `/docs`. Search stays disabled: the decided deployment is a static export (D4; nothing is deployed yet), so there is no server search endpoint. A static index is a later option.
 - Use Fumadocs UI components as the initial visual grammar; later map to compatible `@ap/ui` design tokens, without directly importing a browser-only package into SSR.
 - Dependencies are pinned by `apps/docs/package-lock.json`; CI `docs-build` runs `npm ci`, build and typecheck.
 
