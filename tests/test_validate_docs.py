@@ -27,6 +27,30 @@ class DocumentationChecksTests(unittest.TestCase):
             self.assertTrue(any(issue.startswith("meta.ts: unsupported content file") for issue in issues))
             self.assertTrue(any(issue.startswith("meta.json: invalid navigation JSON") for issue in issues))
 
+    def test_symlinked_content_root_or_ancestor_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            real = base / "real"
+            (real / "docs").mkdir(parents=True)
+            (real / "docs" / "index.mdx").touch()
+            self.assertEqual(validate(real / "docs", SCHEMA, anchor=base), [])
+            (base / "linked-root").symlink_to(real / "docs", target_is_directory=True)
+            issues = validate(base / "linked-root", SCHEMA, anchor=base)
+            self.assertTrue(issues and "must be a real directory" in issues[0], issues)
+            (base / "linked-parent").symlink_to(real, target_is_directory=True)
+            issues = validate(base / "linked-parent" / "docs", SCHEMA, anchor=base)
+            self.assertTrue(issues and "linked-parent" in issues[0], issues)
+
+    def test_hidden_entries_are_skipped_like_the_collection_globs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.mdx").touch()
+            (root / ".hidden.mdx").touch()
+            (root / ".drafts").mkdir()
+            (root / ".drafts" / "page.mdx").touch()
+            (root / ".DS_Store").touch()
+            self.assertEqual(validate(root, SCHEMA), [])
+
     def test_repository_markdown_uses_commonmark_line_endings(self):
         for separator in ("\u2028", "\u2029", "\u0085", "\v", "\f"):
             with self.subTest(separator=repr(separator)), tempfile.TemporaryDirectory() as tmp:

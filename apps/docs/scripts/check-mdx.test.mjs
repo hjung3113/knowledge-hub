@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -159,4 +159,27 @@ test('fails closed on other content files and validates navigation JSON', () => 
   for (const name of ['nested/stray.md', 'meta.ts', 'nested/meta.json', 'arbitrary.json']) {
     assert.ok(issues.some((issue) => issue.startsWith(`${name}:`)), JSON.stringify(issues));
   }
+});
+
+test('rejects a symlinked content root or ancestor', () => {
+  const base = mkdtempSync(path.join(tmpdir(), 'kh-mdx-link-'));
+  try {
+    mkdirSync(path.join(base, 'real/docs'), { recursive: true });
+    writeFileSync(path.join(base, 'real/docs/index.mdx'), page());
+    assert.deepEqual(checkContent(path.join(base, 'real/docs'), base), []);
+    symlinkSync(path.join(base, 'real/docs'), path.join(base, 'linked-root'), 'dir');
+    assert.match(checkContent(path.join(base, 'linked-root'), base).join('\n'), /must be a real directory/);
+    symlinkSync(path.join(base, 'real'), path.join(base, 'linked-parent'), 'dir');
+    assert.match(checkContent(path.join(base, 'linked-parent/docs'), base).join('\n'), /linked-parent/);
+  } finally {
+    rmSync(base, { recursive: true });
+  }
+});
+
+test('skips hidden entries like the collection globs, so they are not link targets', () => {
+  assertIssue({
+    'index.mdx': page('<Card href="/docs/.hidden" title="x" />'),
+    '.hidden.mdx': page(),
+  }, /index\.mdx.*\/docs\/\.hidden/);
+  assert.deepEqual(checkFiles({ 'index.mdx': page(), '.drafts/page.mdx': 'not checked', '.DS_Store': '' }), []);
 });

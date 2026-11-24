@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createProcessor } from '@mdx-js/mdx';
@@ -22,7 +22,8 @@ const codeFrontmatterOptions = {
   })],
   mdastExtensions: [mdxFromMarkdown()],
 };
-const defaultRoot = fileURLToPath(new URL('../content/docs', import.meta.url));
+const appDir = fileURLToPath(new URL('..', import.meta.url));
+const defaultRoot = path.join(appDir, 'content/docs');
 const allowlistFile = new URL('../mdx-allowlist.json', import.meta.url);
 
 function readAllowlist() {
@@ -34,8 +35,26 @@ function readAllowlist() {
   return new Set(names);
 }
 
+// The first path from anchor (exclusive) to root (inclusive) that is a symlink, or root itself when outside anchor.
+function symlinkedPath(root, anchor) {
+  const relative = path.relative(anchor, root);
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) return root;
+  let current = anchor;
+  for (const part of relative.split(path.sep).filter(Boolean)) {
+    current = path.join(current, part);
+    try {
+      if (lstatSync(current).isSymbolicLink()) return current;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 function* contentFiles(root, issue) {
   for (const entry of readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    // Fumadocs' content globs (`**/*.mdx`, `**/meta.json`) skip dot entries, so they are never published or linkable.
+    if (entry.name.startsWith('.')) continue;
     const file = path.join(root, entry.name);
     if (entry.isDirectory()) yield* contentFiles(file, issue);
     else if (entry.isFile()) yield file;
@@ -155,8 +174,9 @@ function checkPage(source, allowlist, issue, checkTarget) {
   }
 }
 
-export function checkContent(root = defaultRoot) {
+export function checkContent(root = defaultRoot, anchor) {
   root = path.resolve(root);
+  anchor = path.resolve(anchor ?? (root === defaultRoot ? appDir : path.dirname(root)));
   const issues = [];
   function issue(file, message, node) {
     const start = node?.position?.start;
@@ -170,6 +190,12 @@ export function checkContent(root = defaultRoot) {
     allowlist = readAllowlist();
   } catch {
     issue(root, 'invalid MDX allowlist');
+    return issues;
+  }
+
+  const link = symlinkedPath(root, anchor);
+  if (link) {
+    issue(root, `content root must be a real directory under ${anchor}: ${link}`);
     return issues;
   }
 

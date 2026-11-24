@@ -233,16 +233,41 @@ def reject_json_constant(value: str) -> None:
     raise ValueError(f"invalid JSON constant: {value}")
 
 
-def validate(root: Path = MDX_ROOT, schema: Path = SCHEMA) -> list[str]:
+def symlinked_path(root: Path, anchor: Path) -> Path | None:
+    """Return the first path from anchor (exclusive) to root (inclusive) that is a symlink."""
+    root, anchor = root.absolute(), anchor.absolute()
+    try:
+        parts = root.relative_to(anchor).parts
+    except ValueError:
+        return root
+    current = anchor
+    for part in parts:
+        current = current / part
+        if current.is_symlink():
+            return current
+    return None
+
+
+def is_hidden(relative: Path) -> bool:
+    # Fumadocs' content globs (`**/*.mdx`, `**/meta.json`) skip dot entries, so they are never published.
+    return any(part.startswith(".") for part in relative.parts)
+
+
+def validate(root: Path = MDX_ROOT, schema: Path = SCHEMA, anchor: Path | None = None) -> list[str]:
+    if anchor is None:
+        anchor = ROOT if root == MDX_ROOT else root.parent
+    link = symlinked_path(root, anchor)
+    if link is not None:
+        return [f"docs root must be a real directory under {anchor}: {link}"]
     if not root.is_dir():
         return [f"missing docs root: {root}"]
 
     issues = []
     page_count = 0
     for entry in sorted(root.rglob("*")):
-        if entry.is_dir() and not entry.is_symlink():
-            continue
         label = entry.relative_to(root)
+        if is_hidden(label) or (entry.is_dir() and not entry.is_symlink()):
+            continue
         if entry.is_symlink() or not entry.is_file():
             issues.append(f"{label}: unsupported content entry")
         elif entry.name == "meta.json":
