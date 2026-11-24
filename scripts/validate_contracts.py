@@ -28,10 +28,14 @@ SCHEMA_NAMES = {
     "journal": "usage_journal",
 }
 SNAPSHOT_TYPES = {
+    "git": ("git-tree.json", "git_tree", "entries", ("path",), ("path",)),
     "storybook": ("storybook-index.json", "storybook_index", "entries", ("id",), ("story_id",)),
     "endpoint": ("endpoints.json", "endpoint_catalog", "endpoints", ("id",), ("endpoint_id",)),
     "db_table": ("db-tables.json", "db_schema", "tables", ("schema", "table"), ("schema", "table")),
+    "db_view": ("db-views.json", "db_views", "views", ("schema", "view"), ("schema", "view")),
+    "route": ("routes.json", "api_routes", "routes", ("method", "path"), ("method", "path")),
 }
+REPO_NAME_PATTERN = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*$")
 
 FORMATS = FormatChecker()
 TIMESTAMP = re.compile(
@@ -68,7 +72,7 @@ class ValidationResult:
 class Snapshot:
     repository: str
     revision: str
-    identifiers: set[tuple[str, ...]]
+    entries: dict[tuple[str, ...], dict]
 
 
 def may_send_to_external_provider(bundle: dict) -> bool:
@@ -190,15 +194,41 @@ def read_snapshot(directory: Path, kind: str) -> Snapshot:
         or header["entry_count"] != len(entries)
     ):
         raise ValueError("invalid snapshot header or entry count")
-    identifiers = set()
+    indexed: dict[tuple[str, ...], dict] = {}
     for entry in entries:
         identifier = tuple(entry[key] for key in keys)
         if not all(isinstance(value, str) and value for value in identifier):
             raise ValueError("invalid snapshot identifier")
-        identifiers.add(identifier)
-    if len(identifiers) != len(entries):
-        raise ValueError("duplicate snapshot identifiers")
-    return Snapshot(header["repository"], header["revision"], identifiers)
+        if identifier in indexed:
+            raise ValueError("duplicate snapshot identifiers")
+        indexed[identifier] = entry
+    return Snapshot(header["repository"], header["revision"], indexed)
+
+
+def _validate_git_source(
+    source: dict, label: str, filename: str, entry: dict,
+    revision_matches: bool, result: ValidationResult,
+) -> bool:
+    if entry.get("is_symlink"):
+        result.issues.append(f"{label}: git path is a symlink, not a regular file blob")
+        return False
+    if "start_line" in source:
+        if entry.get("is_binary") or type(entry.get("line_count")) is not int:
+            result.issues.append(f"{label}: line range not valid for binary git file")
+            return False
+        if "end_line" in source and source["end_line"] < source["start_line"]:
+            result.issues.append(f"{label}: end_line precedes start_line")
+            return False
+        line_count = entry["line_count"]
+        if source["start_line"] > line_count or ("end_line" in source and source["end_line"] > line_count):
+            result.issues.append(f"{label}: line range exceeds file line count")
+            return False
+    else:
+        sha = entry.get("sha256")
+        if not isinstance(sha, str) or source["content_hash"].lower() != sha.lower():
+            result.issues.append(f"{label}: content_hash does not match {filename}")
+            return False
+    return revision_matches
 
 
 def validate_sources(bundle: dict, directory: Path, result: ValidationResult) -> tuple[set[str], dict[str, tuple[str, str]]]:
@@ -220,8 +250,6 @@ def validate_sources(bundle: dict, directory: Path, result: ValidationResult) ->
             result.issues.append(f"{label}: source revision does not match bundle revision")
         if kind not in SNAPSHOT_TYPES:
             result.unchecked.append(f"{label} ({kind}): locator not checked offline")
-            if kind == "git" and "end_line" in source and source["end_line"] < source["start_line"]:
-                result.issues.append(f"{label}: end_line precedes start_line")
             continue
         filename, _, _, _, fields = SNAPSHOT_TYPES[kind]
         if kind not in snapshots:
@@ -239,8 +267,12 @@ def validate_sources(bundle: dict, directory: Path, result: ValidationResult) ->
             result.issues.append(f"{label}: snapshot revision does not match source revision")
         else:
             identifier = tuple(source[field] for field in fields)
-            if identifier not in snapshot.identifiers:
+            entry = snapshot.entries.get(identifier)
+            if entry is None:
                 result.issues.append(f"{label}: {kind} ID absent from {filename}")
+            elif kind == "git":
+                if _validate_git_source(source, label, filename, entry, revision_matches, result):
+                    checked[ref] = (source_repository, source["revision"])
             elif revision_matches:
                 checked[ref] = (source_repository, source["revision"])
     return refs, checked
@@ -369,6 +401,53 @@ def validate_contracts(
     return result
 
 
+def _resolve_atlas_repo_name(catalog_path: Path, bundle_path: Path) -> str | None:
+    for path in (catalog_path, bundle_path):
+        if not path.is_file():
+            continue
+        try:
+            doc = read_json(path)
+        except (OSError, ValueError):
+            continue
+        repo = doc.get("repository") if isinstance(doc, dict) else None
+        if isinstance(repo, str) and REPO_NAME_PATTERN.fullmatch(repo):
+            _, repo_name = repo.split("/", 1)
+            if repo_name not in (".", ".."):
+                return repo_name
+    return None
+
+
+def validate_atlas_sets(atlas_dir: Path = ROOT / "atlas") -> tuple[int, list[tuple[str, ValidationResult]]]:
+    """Validate `atlas/catalog/<name>.json` + `atlas/bundles/<name>.json` against `atlas/snapshots/<repo name>/`."""
+    catalog_dir = atlas_dir / "catalog"
+    if not catalog_dir.is_dir():
+        return 0, []
+    bundles_dir = atlas_dir / "bundles"
+    snapshots_root = atlas_dir / "snapshots"
+    results: list[tuple[str, ValidationResult]] = []
+    catalog_paths = sorted(catalog_dir.glob("*.json"))
+    for catalog_path in catalog_paths:
+        name = catalog_path.stem
+        bundle_path = bundles_dir / f"{name}.json"
+        if not bundle_path.is_file():
+            res = ValidationResult(issues=[f"atlas {name}: missing bundle"])
+            results.append((name, res))
+            continue
+        repo_name = _resolve_atlas_repo_name(catalog_path, bundle_path)
+        if repo_name is None:
+            res = ValidationResult(issues=[f"atlas {name}: could not determine snapshot repository"])
+            results.append((name, res))
+            continue
+        snapshots_dir = snapshots_root / repo_name
+        if not snapshots_dir.is_dir():
+            res = ValidationResult(issues=[f"atlas {name}: missing snapshot directory"])
+            results.append((name, res))
+            continue
+        res = validate_contracts(bundle_path, snapshots=snapshots_dir, catalog=catalog_path)
+        results.append((name, res))
+    return len(catalog_paths), results
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     parser = argparse.ArgumentParser(description=__doc__)
@@ -387,6 +466,8 @@ def main(argv: list[str] | None = None) -> int:
             print("proposal: could not hash JSON", file=sys.stderr)
             return 1
         return 0
+    atlas_count = 0
+    atlas_results: list[tuple[str, ValidationResult]] = []
     if argv:
         if args.bundle is None or args.snapshots is None:
             parser.error("--bundle and --snapshots are required for custom inputs")
@@ -397,16 +478,24 @@ def main(argv: list[str] | None = None) -> int:
             verdict=FIXTURES / "verdict.json", catalog=FIXTURES / "catalog.json",
             journal=FIXTURES / "journal.jsonl",
         )
-    for issue in result.issues:
+        atlas_count, atlas_results = validate_atlas_sets()
+    all_issues = list(result.issues)
+    all_unchecked = list(result.unchecked)
+    for name, atlas_res in atlas_results:
+        all_issues.extend(f"[atlas/{name}] {issue}" for issue in atlas_res.issues)
+        all_unchecked.extend(f"[atlas/{name}] {item}" for item in atlas_res.unchecked)
+    for issue in all_issues:
         print(f"- {issue}", file=sys.stderr)
-    if result.unchecked:
+    if all_unchecked:
         print("Informational (not checked offline):")
-        for item in result.unchecked:
+        for item in all_unchecked:
             print(f"- {item}")
-    if result.issues:
+    if all_issues:
         return 1
     if result.verdict_status == "structurally_valid_only":
         print("Informational: verdict is structurally valid only. Reviewer kind and ID are self-declared.")
+    if not argv:
+        print(f"Checked {atlas_count} atlas set(s).")
     print("Contract checks passed (offline schemas and evidence snapshots).")
     return 0
 

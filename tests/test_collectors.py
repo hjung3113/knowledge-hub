@@ -1,0 +1,353 @@
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from automation.collectors.bundle import check_bundle, export_bundle  # noqa: E402
+from automation.collectors.snapshot import collect_snapshots  # noqa: E402
+from validate_contracts import may_send_to_external_provider  # noqa: E402
+
+
+def _init_temp_repo(repo_dir: Path) -> str:
+    def git(*args: str, input_bytes: bytes | None = None) -> str:
+        proc = subprocess.run(
+            ["git", "-C", str(repo_dir), *args],
+            input=input_bytes,
+            capture_output=True,
+            check=True,
+        )
+        return proc.stdout.decode("utf-8").strip()
+
+    subprocess.run(["git", "init", str(repo_dir)], capture_output=True, check=True)
+    git("config", "user.name", "Test User")
+    git("config", "user.email", "test@example.invalid")
+
+    files = {
+        "apps/platform-api/src/db/schema/finding.ts": (
+            "import { pgSchema, uuid } from 'drizzle-orm/pg-core';\n"
+            "export const findingSchema = pgSchema('finding');\n"
+            "export const findings = findingSchema.table('findings', { id: uuid('id') });\n"
+        ),
+        "apps/platform-api/migrations/0001_init.sql": (
+            "-- CREATE VIEW ignored.comment_view AS SELECT 1;\n"
+            "CREATE VIEW \"core\".\"temp_view\" AS SELECT 1;\n"
+            "CREATE OR REPLACE VIEW core.entity_links_app AS\n"
+            "  SELECT 1 AS id;\n"
+        ),
+        "apps/platform-api/migrations/0002_drop.sql": (
+            "DROP VIEW IF EXISTS core.temp_view;\n"
+            "SELECT 'CREATE VIEW ignored.in_string AS SELECT 1';\n"
+        ),
+        "apps/platform-api/src/server.ts": (
+            "import { prefixedRoutes } from './modules/prefixed/index.js';\n"
+            "export const API_PREFIX = '/api/v1';\n"
+            "await app.register(prefixedRoutes, { prefix: API_PREFIX });\n"
+        ),
+        "apps/platform-api/src/modules/prefixed/index.ts": (
+            "export { prefixedRoutes } from './routes.js';\n"
+        ),
+        "apps/platform-api/src/modules/prefixed/routes.ts": (
+            "export const prefixedRoutes = async (app) => {\n"
+            "  app.get('/ping', async () => ({ ok: true }));\n"
+            "};\n"
+        ),
+        "apps/platform-api/src/modules/findings/routes.ts": (
+            "export const findingsRoutes = async (app) => {\n"
+            "  app.route({\n"
+            "    method: 'GET',\n"
+            "    url: '/findings',\n"
+            "    handler: async () => [],\n"
+            "  });\n"
+            "  for (const action of ['open', 'close'] as const) {\n"
+            "    app.post(`/findings/:id/${action}`, async () => ({}));\n"
+            "  }\n"
+            "  app.get(dynamicPath(), async () => ({}));\n"
+            "};\n"
+        ),
+        "packages/sdk/contract-schemas/endpoints.json": json.dumps([
+            {"id": "home.notices", "menuId": "home", "permission": "notice:view"},
+        ]),
+    }
+    for rel, content in files.items():
+        target = repo_dir / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+
+    # Binary file and symlink
+    bin_path = repo_dir / "assets/logo.bin"
+    bin_path.parent.mkdir(parents=True, exist_ok=True)
+    bin_path.write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+    os.symlink("apps/platform-api/src/server.ts", repo_dir / "SERVER_LINK.ts")
+
+    git("add", "-A")
+    git("commit", "-m", "initial fixture commit")
+    return git("rev-parse", "HEAD")
+
+
+def _write_raw_storybook(path: Path) -> None:
+    raw = {
+        "v": 5,
+        "entries": {
+            "sample-button--docs": {
+                "id": "sample-button--docs",
+                "type": "docs",
+                "title": "Sample/Button",
+            },
+        },
+    }
+    path.write_text(json.dumps(raw), encoding="utf-8")
+
+
+class SnapshotAndBundleTests(unittest.TestCase):
+    def test_snapshot_collection_is_deterministic_and_extracts_all_kinds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo_dir = tmp_path / "repo"
+            repo_dir.mkdir()
+            sha = _init_temp_repo(repo_dir)
+            raw_sb = tmp_path / "sb.raw.json"
+            _write_raw_storybook(raw_sb)
+
+            out_a = tmp_path / "snap-a"
+            out_b = tmp_path / "snap-b"
+            for out in (out_a, out_b):
+                collect_snapshots(
+                    repo_dir,
+                    "hjung3113/analytics-platform",
+                    sha,
+                    out,
+                    storybook_index=raw_sb,
+                    storybook_fetched_at="2026-11-25T00:00:00Z",
+                    storybook_deployment="12345",
+                )
+
+            # Byte-identical reproducibility
+            for filename in (
+                "git-tree.json",
+                "routes.json",
+                "db-views.json",
+                "endpoints.json",
+                "db-tables.json",
+                "storybook-index.json",
+                "storybook-index.raw.json",
+            ):
+                self.assertEqual((out_a / filename).read_bytes(), (out_b / filename).read_bytes(), filename)
+
+            git_tree = json.loads((out_a / "git-tree.json").read_text())
+            by_path = {e["path"]: e for e in git_tree["entries"]}
+            self.assertTrue(by_path["SERVER_LINK.ts"]["is_symlink"])
+            self.assertNotIn("line_count", by_path["SERVER_LINK.ts"])
+            self.assertTrue(by_path["assets/logo.bin"]["is_binary"])
+            self.assertNotIn("line_count", by_path["assets/logo.bin"])
+            self.assertEqual(by_path["apps/platform-api/src/db/schema/finding.ts"]["line_count"], 3)
+
+            views = json.loads((out_a / "db-views.json").read_text())
+            self.assertEqual(
+                views["views"],
+                [{
+                    "schema": "core",
+                    "view": "entity_links_app",
+                    "locator": "apps/platform-api/migrations/0001_init.sql#L3",
+                }],
+            )
+
+            routes = json.loads((out_a / "routes.json").read_text())
+            route_pairs = {(r["method"], r["path"]) for r in routes["routes"]}
+            self.assertEqual(route_pairs, {
+                ("GET", "/findings"),
+                ("POST", "/findings/:id/open"),
+                ("POST", "/findings/:id/close"),
+                ("GET", "/api/v1/ping"),
+            })
+            self.assertEqual(routes["snapshot"]["parsed_registrations"], 3)
+            self.assertEqual(routes["snapshot"]["unparsed_registrations"], 1)
+            self.assertEqual(len(routes["unparsed"]), 1)
+            self.assertEqual(
+                routes["unparsed"][0]["locator"],
+                "apps/platform-api/src/modules/findings/routes.ts#L10-L10",
+            )
+
+    def test_bundle_export_check_and_policy_classification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo_dir = tmp_path / "repo"
+            repo_dir.mkdir()
+            sha = _init_temp_repo(repo_dir)
+            raw_sb = tmp_path / "sb.raw.json"
+            _write_raw_storybook(raw_sb)
+            snaps = tmp_path / "snaps"
+            collect_snapshots(
+                repo_dir,
+                "hjung3113/analytics-platform",
+                sha,
+                snaps,
+                storybook_index=raw_sb,
+                storybook_fetched_at="2026-11-25T00:00:00Z",
+                storybook_deployment="12345",
+            )
+
+            spec_path = tmp_path / "spec.json"
+            spec = {
+                "bundle_id": "test-finding-bundle",
+                "target_doc_id": "features/finding",
+                "repository": "hjung3113/analytics-platform",
+                "revision": sha,
+                "locators": [
+                    {
+                        "ref": "schema-line",
+                        "kind": "git",
+                        "path": "apps/platform-api/src/db/schema/finding.ts",
+                        "start_line": 2,
+                        "end_line": 3,
+                    },
+                    {
+                        "ref": "schema-whole",
+                        "kind": "git",
+                        "path": "apps/platform-api/src/db/schema/finding.ts",
+                    },
+                    {"ref": "finding-route", "kind": "route", "method": "GET", "path": "/findings"},
+                    {"ref": "finding-table", "kind": "db_table", "schema": "finding", "table": "findings"},
+                    {"ref": "entity-view", "kind": "db_view", "schema": "core", "view": "entity_links_app"},
+                    {"ref": "ep", "kind": "endpoint", "endpoint_id": "home.notices"},
+                    {"ref": "sb", "kind": "storybook", "story_id": "sample-button--docs"},
+                ],
+            }
+            spec_path.write_text(json.dumps(spec), encoding="utf-8")
+
+            bundle_a = tmp_path / "bundle-a.json"
+            bundle_b = tmp_path / "bundle-b.json"
+            export_bundle(spec_path, repo_dir, snaps, bundle_a, collected_at="2026-11-25T00:00:00Z")
+            export_bundle(spec_path, repo_dir, snaps, bundle_b, collected_at="2026-11-25T00:00:00Z")
+            self.assertEqual(bundle_a.read_bytes(), bundle_b.read_bytes())
+
+            exported = json.loads(bundle_a.read_text())
+            self.assertTrue(may_send_to_external_provider(exported))
+            by_ref = {s["ref"]: s for s in exported["sources"]}
+            expected_lines = (
+                b"export const findingSchema = pgSchema('finding');\n"
+                b"export const findings = findingSchema.table('findings', { id: uuid('id') });\n"
+            )
+            self.assertEqual(
+                by_ref["schema-line"]["content_hash"],
+                "sha256:" + hashlib.sha256(expected_lines).hexdigest(),
+            )
+            self.assertEqual(
+                by_ref["schema-line"]["locator"],
+                "apps/platform-api/src/db/schema/finding.ts#L2-L3",
+            )
+            self.assertEqual(check_bundle(bundle_a, repo_dir, snaps, spec_path=spec_path), [])
+
+            # --check fails on hash drift
+            tampered_hash = json.loads(bundle_a.read_text())
+            tampered_hash["sources"][0]["content_hash"] = "sha256:" + "f" * 64
+            tampered_path = tmp_path / "tampered.json"
+            tampered_path.write_text(json.dumps(tampered_hash), encoding="utf-8")
+            issues = check_bundle(tampered_path, repo_dir, snaps)
+            self.assertTrue(any("content_hash drift" in issue for issue in issues), issues)
+
+            # --check fails on locator drift
+            tampered_loc = json.loads(bundle_a.read_text())
+            tampered_loc["sources"][2]["locator"] = "stale/routes.ts#L1"
+            tampered_path.write_text(json.dumps(tampered_loc), encoding="utf-8")
+            issues = check_bundle(tampered_path, repo_dir, snaps)
+            self.assertTrue(any("locator drift" in issue for issue in issues), issues)
+
+            # Non-allowlisted repository gets classification 'unknown' and gate denies it
+            snaps_other = tmp_path / "snaps-other"
+            collect_snapshots(repo_dir, "other-org/private-repo", sha, snaps_other)
+            other_spec = {
+                "bundle_id": "other-bundle",
+                "target_doc_id": "features/other",
+                "repository": "other-org/private-repo",
+                "revision": sha,
+                "locators": [
+                    {"ref": "schema-whole", "kind": "git", "path": "apps/platform-api/src/db/schema/finding.ts"},
+                ],
+            }
+            other_spec_path = tmp_path / "other-spec.json"
+            other_spec_path.write_text(json.dumps(other_spec), encoding="utf-8")
+            other_bundle_path = tmp_path / "other-bundle.json"
+            other_bundle = export_bundle(
+                other_spec_path, repo_dir, snaps_other, other_bundle_path,
+                collected_at="2026-11-25T00:00:00Z",
+            )
+            self.assertEqual(other_bundle["sources"][0]["classification"], "unknown")
+            self.assertFalse(may_send_to_external_provider(other_bundle))
+
+            # Unresolved locator fails export
+            bad_spec = dict(spec, locators=[{"ref": "bad", "kind": "route", "method": "GET", "path": "/nope"}])
+            bad_spec_path = tmp_path / "bad-spec.json"
+            bad_spec_path.write_text(json.dumps(bad_spec), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                export_bundle(bad_spec_path, repo_dir, snaps, tmp_path / "bad.json")
+
+
+class PlatformCheckoutTests(unittest.TestCase):
+    PINNED_SHA = "5f443aeff4ab5bba800ba19374b51366f81b370d"
+
+    @unittest.skipUnless(os.environ.get("KH_PLATFORM_CHECKOUT"), "KH_PLATFORM_CHECKOUT not set")
+    def test_real_platform_checkout_reproduces_fixtures_and_exports_finding_bundle(self):
+        repo_dir = Path(os.environ["KH_PLATFORM_CHECKOUT"])
+        fixtures = ROOT / "tests/fixtures/snapshots/analytics-platform"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            snaps = tmp_path / "snaps"
+            collect_snapshots(
+                repo_dir,
+                "hjung3113/analytics-platform",
+                self.PINNED_SHA,
+                snaps,
+                storybook_index=fixtures / "storybook-index.raw.json",
+                storybook_fetched_at="2026-11-24T15:04:24Z",
+                storybook_deployment="8030789776",
+            )
+            for name in ("endpoints.json", "db-tables.json", "storybook-index.json"):
+                self.assertEqual(
+                    json.loads((snaps / name).read_text()),
+                    json.loads((fixtures / name).read_text()),
+                    name,
+                )
+
+            routes = json.loads((snaps / "routes.json").read_text())
+            route_keys = {(r["method"], r["path"], r["file"]) for r in routes["routes"]}
+            for method, path in (("GET", "/findings"), ("GET", "/findings/:id"), ("PATCH", "/findings/:id")):
+                self.assertIn((method, path, "apps/platform-api/src/modules/findings/routes.ts"), route_keys)
+
+            views = json.loads((snaps / "db-views.json").read_text())
+            self.assertIn(("core", "entity_links_app"), {(v["schema"], v["view"]) for v in views["views"]})
+
+            spec = {
+                "bundle_id": "finding-p1-smoke",
+                "target_doc_id": "features/finding",
+                "repository": "hjung3113/analytics-platform",
+                "revision": self.PINNED_SHA,
+                "locators": [
+                    {"ref": "list-route", "kind": "route", "method": "GET", "path": "/findings"},
+                    {"ref": "detail-route", "kind": "route", "method": "GET", "path": "/findings/:id"},
+                    {"ref": "patch-route", "kind": "route", "method": "PATCH", "path": "/findings/:id"},
+                    {"ref": "findings-table", "kind": "db_table", "schema": "finding", "table": "findings"},
+                    {"ref": "entity-view", "kind": "db_view", "schema": "core", "view": "entity_links_app"},
+                    {
+                        "ref": "routes-file",
+                        "kind": "git",
+                        "path": "apps/platform-api/src/modules/findings/routes.ts",
+                        "start_line": 88,
+                        "end_line": 129,
+                    },
+                ],
+            }
+            spec_path = tmp_path / "finding-spec.json"
+            spec_path.write_text(json.dumps(spec), encoding="utf-8")
+            bundle_path = tmp_path / "finding-bundle.json"
+            export_bundle(spec_path, repo_dir, snaps, bundle_path, collected_at="2026-11-25T00:00:00Z")
+            self.assertEqual(check_bundle(bundle_path, repo_dir, snaps, spec_path=spec_path), [])

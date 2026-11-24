@@ -70,7 +70,7 @@ Start from an overview and progressively expose details, with a legend and sourc
 
 ## 6. Trace Catalog
 
-The Feature Traceability Catalog indexes evidence-backed nodes and relationships. Its schema is [`trace_catalog.schema.json`](../apps/agent/contracts/trace_catalog.schema.json), described in [contracts](contracts.md). The offline validator checks structure, ref resolution and revisions, and accepts `verified` only with evidence that resolves against a committed snapshot (Story IDs, endpoint IDs and tables today; Git path evidence is not resolved offline yet, see the [roadmap](roadmap.md#deferred--not-implemented)).
+The Feature Traceability Catalog indexes evidence-backed nodes and relationships. Its schema is [`trace_catalog.schema.json`](../apps/agent/contracts/trace_catalog.schema.json), described in [contracts](contracts.md). The offline validator checks structure, ref resolution and revisions, and accepts `verified` only with evidence that resolves against a committed snapshot (`git` paths/line ranges/whole-file hashes, `route`, `db_view`, `storybook`, `endpoint` and `db_table`).
 
 - Nodes cover systems, services, modules, features, screens/routes, components/stories, API operations, handlers/use cases, DB schemas/tables/views/columns/stored procedures, domain concepts, flows, tests, ADRs, runbooks, documents and issues/PRs/releases.
 - Edges include `contains`, `implements`, `renders`, `calls`, `reads`, `writes`, `depends_on`, `produces`, `consumes`, `documented_by`, `tested_by`, `decided_by`, `tracked_by` and `changed_by`.

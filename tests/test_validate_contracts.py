@@ -13,6 +13,7 @@ from validate_contracts import (  # noqa: E402
     SNAPSHOTS,
     may_send_to_external_provider,
     proposal_hash,
+    validate_atlas_sets,
     validate_contracts,
 )
 
@@ -31,10 +32,7 @@ class ContractChecksTests(unittest.TestCase):
         result = validate_contracts(**self.documents)
         self.assertEqual(result.issues, [])
         self.assertEqual(result.verdict_status, "structurally_valid_only")
-        self.assertEqual(result.unchecked, [
-            "bundle source git-endpoints (git): locator not checked offline",
-            "bundle source git-table (git): locator not checked offline",
-        ])
+        self.assertEqual(result.unchecked, [])
 
     def test_negative_fixtures_fail_only_for_the_intended_reason(self):
         cases = {
@@ -42,6 +40,14 @@ class ContractChecksTests(unittest.TestCase):
             "bundle-missing-endpoint.json": "endpoint ID absent",
             "bundle-missing-table.json": "db_table ID absent",
             "bundle-snapshot-revision.json": "snapshot revision does not match source revision",
+            "bundle-fabricated-git-path.json": "git ID absent from git-tree.json",
+            "bundle-git-line-past-eof.json": "line range exceeds file line count",
+            "bundle-git-reversed-lines.json": "end_line precedes start_line",
+            "bundle-git-hash-mismatch.json": "content_hash does not match git-tree.json",
+            "bundle-missing-route.json": "route ID absent from routes.json",
+            "bundle-wrong-route-method.json": "route ID absent from routes.json",
+            "bundle-missing-view.json": "db_view ID absent from db-views.json",
+            "bundle-git-snapshot-revision.json": "snapshot revision does not match source revision",
             "proposal-unresolved-ref.json": "proposal sections.0.claims.0.source_refs.0: unresolved source ref",
             "proposal-changed-claim.json": "verdict: proposal_hash does not match proposal",
             "verdict-missing-proposal-hash.json": "verdict <root>: schema violation (required)",
@@ -91,24 +97,236 @@ class ContractChecksTests(unittest.TestCase):
                 self.assertFalse(may_send_to_external_provider({"sources": sources}))
 
     def test_verified_catalog_requires_snapshot_checked_evidence(self):
+        bundle = json.loads(self.documents["bundle"].read_text())
+        bundle["sources"].append({
+            "ref": "adr-doc",
+            "kind": "document",
+            "repository": bundle["repository"],
+            "revision": bundle["revision"],
+            "locator": "https://example.invalid/adrs/0001",
+            "classification": "public",
+            "content_hash": "sha256:" + "0" * 64,
+            "url": "https://example.invalid/adrs/0001",
+        })
         catalog = json.loads(self.documents["catalog"].read_text())
         edge = catalog["edges"][1]
         edge.update(status="verified", verified_at="2026-11-25T00:00:00Z")
         with tempfile.TemporaryDirectory() as directory:
+            bundle_path = Path(directory) / "bundle.json"
+            bundle_path.write_text(json.dumps(bundle))
             path = Path(directory) / "catalog.json"
-            for ref in ("missing-ref", "git-endpoints", "story"):
+            for ref in ("missing-ref", "adr-doc", "story"):
                 with self.subTest(ref=ref):
                     edge["evidence_refs"] = [ref]
                     path.write_text(json.dumps(catalog))
-                    bundle = (
+                    active_bundle = (
                         FIXTURES / "invalid/bundle-fabricated-story.json"
-                        if ref == "story" else self.documents["bundle"]
+                        if ref == "story" else bundle_path
                     )
-                    issues = validate_contracts(bundle, catalog=path).issues
+                    issues = validate_contracts(active_bundle, catalog=path).issues
                     self.assertIn(
                         "catalog item inferred-edge: verified status requires evidence resolved offline at the item's repository and revision",
                         issues,
                     )
+
+    def test_verified_catalog_accepts_git_route_and_db_view_evidence(self):
+        bundle = json.loads(self.documents["bundle"].read_text())
+        rev = bundle["revision"]
+        repo = bundle["repository"]
+        bundle["sources"].extend([
+            {
+                "ref": "finding-list-route",
+                "kind": "route",
+                "repository": repo,
+                "revision": rev,
+                "locator": "apps/platform-api/src/modules/findings/routes.ts#L88-L129",
+                "classification": "public",
+                "content_hash": "sha256:" + "1" * 64,
+                "method": "GET",
+                "path": "/findings",
+            },
+            {
+                "ref": "entity-links-view",
+                "kind": "db_view",
+                "repository": repo,
+                "revision": rev,
+                "locator": "apps/platform-api/migrations/0064_canonical_read_boundary.sql#L21",
+                "classification": "public",
+                "content_hash": "sha256:" + "2" * 64,
+                "schema": "core",
+                "view": "entity_links_app",
+            },
+        ])
+        catalog = json.loads(self.documents["catalog"].read_text())
+        catalog["nodes"].append({
+            "id": "view-node",
+            "kind": "db_view",
+            "status": "verified",
+            "evidence_refs": ["entity-links-view"],
+            "revision": rev,
+            "sensitivity": "public",
+            "verified_at": "2026-11-25T00:00:00Z",
+            "description": "Entity links read view.",
+            "title": "core.entity_links_app",
+            "owner": {"repository": repo},
+        })
+        for ref, node_from, node_to in (
+            ("git-endpoints", "story-node", "endpoint-node"),
+            ("git-table", "story-node", "endpoint-node"),
+            ("finding-list-route", "story-node", "endpoint-node"),
+            ("entity-links-view", "endpoint-node", "view-node"),
+        ):
+            with self.subTest(ref=ref):
+                test_cat = json.loads(json.dumps(catalog))
+                test_cat["edges"][1].update(
+                    status="verified",
+                    evidence_refs=[ref],
+                    verified_at="2026-11-25T00:00:00Z",
+                )
+                test_cat["edges"][1]["from"] = node_from
+                test_cat["edges"][1]["to"] = node_to
+                with tempfile.TemporaryDirectory() as directory:
+                    bpath = Path(directory) / "bundle.json"
+                    cpath = Path(directory) / "catalog.json"
+                    bpath.write_text(json.dumps(bundle))
+                    cpath.write_text(json.dumps(test_cat))
+                    result = validate_contracts(bpath, catalog=cpath)
+                    self.assertEqual(result.issues, [])
+
+    def test_verified_edge_rejects_invalid_git_route_view_and_missing_snapshots(self):
+        invalid_cases = [
+            ("bundle-fabricated-git-path.json", "git-missing"),
+            ("bundle-git-line-past-eof.json", "git-past-eof"),
+            ("bundle-git-reversed-lines.json", "git-reversed"),
+            ("bundle-git-hash-mismatch.json", "git-endpoints"),
+            ("bundle-missing-route.json", "route-missing"),
+            ("bundle-wrong-route-method.json", "route-wrong-method"),
+            ("bundle-missing-view.json", "view-missing"),
+        ]
+        catalog = json.loads(self.documents["catalog"].read_text())
+        for filename, ref in invalid_cases:
+            with self.subTest(filename=filename):
+                test_cat = json.loads(json.dumps(catalog))
+                test_cat["edges"][1].update(
+                    status="verified",
+                    evidence_refs=[ref],
+                    verified_at="2026-11-25T00:00:00Z",
+                )
+                with tempfile.TemporaryDirectory() as directory:
+                    cpath = Path(directory) / "catalog.json"
+                    cpath.write_text(json.dumps(test_cat))
+                    issues = validate_contracts(FIXTURES / "invalid" / filename, catalog=cpath).issues
+                    self.assertIn(
+                        "catalog item inferred-edge: verified status requires evidence resolved offline at the item's repository and revision",
+                        issues,
+                    )
+        # Revision mismatch on git evidence also prevents verified edge
+        rev_cat = json.loads(json.dumps(catalog))
+        rev_cat["revision"] = "a" * 40
+        rev_cat["edges"][1].update(
+            status="verified",
+            evidence_refs=["git-endpoints"],
+            revision="a" * 40,
+            verified_at="2026-11-25T00:00:00Z",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            cpath = Path(directory) / "catalog.json"
+            cpath.write_text(json.dumps(rev_cat))
+            issues = validate_contracts(
+                FIXTURES / "invalid/bundle-git-snapshot-revision.json",
+                catalog=cpath,
+            ).issues
+            self.assertIn(
+                "catalog item inferred-edge: verified status requires evidence resolved offline at the item's repository and revision",
+                issues,
+            )
+
+        # Missing snapshot file -> cannot resolve (never resolved)
+        with tempfile.TemporaryDirectory() as directory:
+            empty_snaps = Path(directory) / "empty-snaps"
+            empty_snaps.mkdir()
+            cpath = Path(directory) / "catalog.json"
+            cat = json.loads(json.dumps(catalog))
+            cat["edges"][1].update(
+                status="verified",
+                evidence_refs=["git-endpoints"],
+                verified_at="2026-11-25T00:00:00Z",
+            )
+            cpath.write_text(json.dumps(cat))
+            issues = validate_contracts(self.documents["bundle"], snapshots=empty_snaps, catalog=cpath).issues
+            self.assertIn("snapshot git-tree.json: could not load snapshot", issues)
+            self.assertIn(
+                "catalog item inferred-edge: verified status requires evidence resolved offline at the item's repository and revision",
+                issues,
+            )
+
+    def test_git_symlink_and_binary_line_range_are_rejected(self):
+        bundle = json.loads(self.documents["bundle"].read_text())
+        rev = bundle["revision"]
+        repo = bundle["repository"]
+        with tempfile.TemporaryDirectory() as directory:
+            bpath = Path(directory) / "bundle.json"
+            # Symlink rejected as git blob
+            symlink_bundle = dict(bundle, sources=[{
+                "ref": "sym",
+                "kind": "git",
+                "repository": repo,
+                "revision": rev,
+                "locator": "CLAUDE.md",
+                "classification": "public",
+                "content_hash": "sha256:" + "0" * 64,
+                "path": "CLAUDE.md",
+            }])
+            bpath.write_text(json.dumps(symlink_bundle))
+            self.assertEqual(
+                validate_contracts(bpath).issues,
+                ["bundle source sym: git path is a symlink, not a regular file blob"],
+            )
+            # Binary file rejects line range
+            bin_bundle = dict(bundle, sources=[{
+                "ref": "bin",
+                "kind": "git",
+                "repository": repo,
+                "revision": rev,
+                "locator": "apps/platform-e2e/captures/bound.png#L1",
+                "classification": "public",
+                "content_hash": "sha256:" + "0" * 64,
+                "path": "apps/platform-e2e/captures/bound.png",
+                "start_line": 1,
+            }])
+            bpath.write_text(json.dumps(bin_bundle))
+            self.assertEqual(
+                validate_contracts(bpath).issues,
+                ["bundle source bin: line range not valid for binary git file"],
+            )
+
+    def test_atlas_directory_convention_validation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            atlas_dir = Path(directory) / "atlas"
+            count, results = validate_atlas_sets(atlas_dir)
+            self.assertEqual((count, results), (0, []))
+
+            (atlas_dir / "catalog").mkdir(parents=True)
+            (atlas_dir / "bundles").mkdir(parents=True)
+            snap_dir = atlas_dir / "snapshots/analytics-platform"
+            snap_dir.mkdir(parents=True)
+            for snap_file in SNAPSHOTS.glob("*.json"):
+                (snap_dir / snap_file.name).write_bytes(snap_file.read_bytes())
+
+            (atlas_dir / "catalog/finding.json").write_bytes(self.documents["catalog"].read_bytes())
+            (atlas_dir / "bundles/finding.json").write_bytes(self.documents["bundle"].read_bytes())
+
+            count, results = validate_atlas_sets(atlas_dir)
+            self.assertEqual(count, 1)
+            self.assertEqual(len(results), 1)
+            self.assertEqual(results[0][0], "finding")
+            self.assertEqual(results[0][1].issues, [])
+
+            # Missing bundle fails atlas validation
+            (atlas_dir / "bundles/finding.json").unlink()
+            count, results = validate_atlas_sets(atlas_dir)
+            self.assertEqual(count, 1)
+            self.assertEqual(results[0][1].issues, ["atlas finding: missing bundle"])
 
     def test_verified_edge_rejects_blocked_endpoint(self):
         catalog = json.loads(self.documents["catalog"].read_text())
@@ -211,6 +429,7 @@ class ContractChecksTests(unittest.TestCase):
             bundle_file.write_text(json.dumps(bundle))
             self.assertEqual(validate_contracts(bundle_file, catalog=catalog_file).issues, [
                 f"bundle source {git_source['ref']}: source revision does not match bundle revision",
+                f"bundle source {git_source['ref']}: snapshot revision does not match source revision",
             ])
             git_source["revision"] = bundle["revision"]
             bundle_file.write_text(json.dumps(bundle))

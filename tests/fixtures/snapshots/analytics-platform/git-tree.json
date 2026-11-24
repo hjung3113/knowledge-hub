@@ -1,0 +1,64 @@
+{
+  "snapshot": {
+    "kind": "git_tree",
+    "repository": "hjung3113/analytics-platform",
+    "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+    "locator": ".",
+    "extraction": "git ls-tree -r -z -l <revision> and git cat-file --batch (trimmed subset for unit tests)",
+    "entry_count": 6
+  },
+  "entries": [
+    {
+      "path": "CLAUDE.md",
+      "blob_id": "47dc3e3d863cfb5727b87d785d09abf9743c0a72",
+      "size": 9,
+      "sha256": "sha256:a54ff182c7e8acf56acfd6e4b9c3ff41e2c41a31c9b211b2deb9df75d9a478f9",
+      "is_symlink": true,
+      "is_binary": false
+    },
+    {
+      "path": "apps/platform-api/migrations/0064_canonical_read_boundary.sql",
+      "blob_id": "77072a2aee209e38819f151646cfb94ded4b35b3",
+      "size": 12508,
+      "sha256": "sha256:a7f8bb3c3e1e19142ac16e080862b744d8914b6835b2419369826a711479ba11",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 224
+    },
+    {
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "blob_id": "c5d89b3c52b6d659c6e054a71baac822723db68d",
+      "size": 32369,
+      "sha256": "sha256:78ed16f333f02b805da2c09df06f5176ad6e9b660892c8242f6c097368a5abfc",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 647
+    },
+    {
+      "path": "apps/platform-api/src/modules/findings/routes.ts",
+      "blob_id": "01b1e3009991494210180133dea594ca53d6333c",
+      "size": 17580,
+      "sha256": "sha256:f060db127634c1d18a543e757579aad588bd938d5b7c284e5178008ef50b0011",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 446
+    },
+    {
+      "path": "apps/platform-e2e/captures/bound.png",
+      "blob_id": "d6967f79653fd042005210de2e42c7e9b440f698",
+      "size": 156370,
+      "sha256": "sha256:6040723e242f6292afbe391ebaad6d6cc4b105dfa5ae0656f1a11b5e205201e8",
+      "is_symlink": false,
+      "is_binary": true
+    },
+    {
+      "path": "packages/sdk/contract-schemas/endpoints.json",
+      "blob_id": "a868e0ccaad5cad3233ab5b4e0f9d50b87d12b0c",
+      "size": 45884,
+      "sha256": "sha256:2aa650f478c9d7eff597ca0d400cdaa7fc2b2c6bdc506f20546ad74c08baad3c",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 2318
+    }
+  ]
+}

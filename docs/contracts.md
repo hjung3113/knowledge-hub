@@ -12,8 +12,17 @@ The [source bundle schema](../apps/agent/contracts/source_bundle.schema.json) re
 | `storybook` | `story_id` |
 | `endpoint` | `endpoint_id` |
 | `db_table` | `schema` and `table` |
+| `db_view` | `schema` and `view` |
+| `route` | `method` and `path` |
 | `document` | `url` for an ADR, issue or PR |
 | `affine` | `workspace_id` and `document_id` |
+
+Source-bundle export (`python -m automation.collectors.bundle`) reads a reviewed spec conforming to [`bundle_spec.schema.json`](../apps/agent/contracts/bundle_spec.schema.json), assigns each source's `classification` from [`automation/policy/sources.json`](../automation/policy/sources.json) (`hjung3113/analytics-platform` → `public`; all other repositories → `unknown`), and computes `content_hash` deterministically:
+
+- **`git`:** SHA-256 over the exact raw bytes of the cited line range (or single line when `end_line` is omitted), or the whole file when no line range is given.
+- **`storybook`, `endpoint`, `db_table`, `db_view`, `route`:** SHA-256 over the UTF-8 canonical JSON serialization (recursively sorted keys, compact `,` and `:` separators, unescaped UTF-8) of the matched snapshot entry.
+
+Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
 
 A validated bundle is eligible for external processing only when every source is `public` or `externally_approved`. The classification gate denies `internal_only`, `restricted` and `unknown`. The current product source is `hjung3113/analytics-platform`. Its committed content is classified `public` under the 2026-11-25 owner decision. In-house menus and company data stay outside that classification.
 
@@ -60,9 +69,9 @@ Each entry records identifiers, token counts, estimated USD, optional provider-r
 
 ## 6. MVP limitation
 
-The offline validator checks the five contracts, resolves evidence references, and checks Storybook, endpoint and table IDs against the committed snapshots. `npm run check:mdx` enforces frontmatter, allowed MDX syntax and local content links using the build parser and schema. `validate_docs.py` checks the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors. A successful offline check attests to contract and snapshot consistency. Claim meaning, Git paths, document URLs and AFFiNE locators still need review. The CLI lists source locators it could not check offline.
+The offline validator checks the contracts, resolves evidence references, and checks `git` (blob path, line-range bounds and order, and whole-file SHA-256), `storybook`, `endpoint`, `db_table`, `db_view` and `route` sources against committed snapshots. `npm run check:mdx` enforces frontmatter, allowed MDX syntax and local content links using the build parser and schema. `validate_docs.py` checks the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors. A successful offline check attests to contract and snapshot consistency. Claim meaning, `document` URLs, `affine` locators and `git` line-range byte hashes (checked against a checkout via `python -m automation.collectors.bundle --check`) still need review or checkout verification. The CLI lists source locators it could not check offline.
 
-Collectors, provider calls, the JSON-to-MDX renderer, journal writers and PR automation are future execution steps. The journal format and validation already run offline.
+Provider calls, the JSON-to-MDX renderer, journal writers and PR automation are future execution steps. Deterministic snapshot collection, source-bundle export/drift checking, journal format and validation already run offline.
 
 ## 7. Trace catalog
 
