@@ -13,8 +13,13 @@ if str(ROOT) not in sys.path:
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
+from automation.collectors._git import read_tree_blobs  # noqa: E402
 from automation.collectors.bundle import check_bundle, export_bundle  # noqa: E402
-from automation.collectors.snapshot import collect_snapshots  # noqa: E402
+from automation.collectors.snapshot import (  # noqa: E402
+    build_component_props_snapshot,
+    collect_snapshots,
+    dump_json,
+)
 from validate_contracts import may_send_to_external_provider  # noqa: E402
 
 
@@ -127,6 +132,48 @@ def _write_raw_storybook(path: Path) -> None:
 
 
 class SnapshotAndBundleTests(unittest.TestCase):
+    @NEEDS_TS_PARSER
+    def test_synthetic_detail_drawer_preserves_variant_requirements(self):
+        # Synthetic TypeScript, with one omitted prop and two explicit never declarations.
+        source = """type DetailDrawerProps = { onClose: () => void } & (
+  | { missing?: false; id?: string; title?: string; tabs: string[]; header?: string }
+  | { missing: true; id: string; title?: never; tabs?: never }
+);
+export function DetailDrawer(props: DetailDrawerProps) { return null; }
+"""
+        proc = subprocess.run(
+            ["node", "--input-type=module", "-e", """
+                import { readFileSync } from 'node:fs';
+                import { extractComponentFromText } from './automation/collectors/_component_props.mjs';
+                const entry = extractComponentFromText(readFileSync(0, 'utf8'), {
+                  name: 'DetailDrawer', package: 'synthetic', source_path: 'DetailDrawer.tsx',
+                  props_type: 'DetailDrawerProps',
+                });
+                console.log(JSON.stringify(entry));
+            """],
+            cwd=ROOT, input=source, text=True, capture_output=True, check=True,
+        )
+        component = json.loads(proc.stdout)
+        self.assertEqual(component.get("variants"), [
+            {"label": "missing?: false", "line": 2},
+            {"label": "missing: true", "line": 3},
+        ])
+        props = {prop["name"]: prop for prop in component["props"]}
+        for name, normal, missing, missing_line in (
+            ("tabs", "required", "forbidden", 3),
+            ("id", "optional", "required", 3),
+            ("title", "optional", "forbidden", 3),
+            ("header", "optional", "forbidden", None),
+        ):
+            with self.subTest(prop=name):
+                self.assertEqual(props[name]["variants"], [
+                    {"label": "missing?: false", "status": normal, "line": 2},
+                    {"label": "missing: true", "status": missing, "line": missing_line},
+                ])
+        self.assertEqual(props["onClose"], {
+            "name": "onClose", "optional": False, "type": "() => void", "line": 1,
+        })
+
     @NEEDS_TS_PARSER
     def test_snapshot_collection_is_deterministic_and_extracts_all_kinds(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -358,6 +405,44 @@ class SnapshotAndBundleTests(unittest.TestCase):
 
 class PlatformCheckoutTests(unittest.TestCase):
     PINNED_SHA = "5f443aeff4ab5bba800ba19374b51366f81b370d"
+
+    @NEEDS_TS_PARSER
+    @unittest.skipUnless(os.environ.get("KH_PLATFORM_CHECKOUT"), "KH_PLATFORM_CHECKOUT not set")
+    def test_pinned_detail_drawer_preserves_variants_and_other_components(self):
+        repo_dir = Path(os.environ["KH_PLATFORM_CHECKOUT"])
+        snapshot = build_component_props_snapshot(
+            repo_dir, read_tree_blobs(repo_dir, self.PINNED_SHA), "hjung3113/analytics-platform",
+            self.PINNED_SHA, ROOT / "atlas/specs/components.json",
+        )
+        components = {component["name"]: component for component in snapshot["components"]}
+        self.assertEqual(components["DetailDrawer"].get("variants"), [
+            {"label": "missing?: false", "line": 57},
+            {"label": "missing: true", "line": 58},
+        ])
+        props = {row["prop"]: row for row in snapshot["props"] if row["component"] == "DetailDrawer"}
+        for name, normal, missing in (
+            ("tabs", "required", "forbidden"),
+            ("id", "optional", "required"),
+            ("title", "optional", "forbidden"),
+        ):
+            with self.subTest(prop=name):
+                self.assertEqual(props[name]["variants"], [
+                    {"label": "missing?: false", "status": normal, "line": 57},
+                    {"label": "missing: true", "status": missing, "line": 58},
+                ])
+
+        # Digests of the component metadata and prop rows as serialized before union extraction.
+        for name, digest in (
+            ("Callout", "17110998ffba9445e578450e28515e1a6896512b8560af64091637429c9cf5b3"),
+            ("DetailPanelSectionNav", "9fc970d6a50cd5b8c471f359f8ecb2d6e8bed26bf8ae18f98eb61d94ae92357c"),
+            ("ObjectRow", "86836afcecdec071425be8f9af88321b35b1738c213cede5993cd824d7cf5804"),
+            ("PermissionBlockedPanel", "9172179e492a9fced0e81b9368757e2ab767d352bc3f281e8b2374e2265a4203"),
+        ):
+            with self.subTest(component=name):
+                rows = [components[name], *(row for row in snapshot["props"] if row["component"] == name)]
+                self.assertEqual(hashlib.sha256(dump_json(rows).encode()).hexdigest(), digest)
+        committed = ROOT / "atlas/snapshots/analytics-platform/component-props.json"
+        self.assertEqual(dump_json(snapshot), committed.read_text(encoding="utf-8"))
 
     @unittest.skipUnless(os.environ.get("KH_PLATFORM_CHECKOUT"), "KH_PLATFORM_CHECKOUT not set")
     def test_real_platform_checkout_reproduces_fixtures_and_exports_finding_bundle(self):
