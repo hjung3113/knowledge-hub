@@ -1,0 +1,138 @@
+# ADR-0003: Visual Developer Atlas v0.3 scope and owner decisions D1–D8
+
+Status: Accepted (scope and owner decisions D1–D8, 2026-11-25) · Date: 2026-11-25
+
+## Context
+
+Epic [#2](https://github.com/hjung3113/knowledge-hub/issues/2) (body updated 2026-11-24T15:13Z) turns the v0.2 plan
+(Fumadocs shell + Storybook links + evidence-based AI drafting) into a **Visual Developer Atlas**. Success criterion: a
+new developer understands the platform structure without a verbal walkthrough and can follow one feature visually
+from FE → API → BE → SQL/DB → operational and design rationale. Documentation updates for merged product changes
+arrive as validated, linked docs PRs.
+
+The current Epic body incorporates the owner decisions recorded on 2026-11-25 in
+[Epic #2 comment 7135514829](https://github.com/hjung3113/knowledge-hub/issues/2#issuecomment-7135514829).
+
+## Decision
+
+Adopt the v0.3 scope below and accept D1–D8. This ADR extends [ADR-0002](0002-p0-scope.md).
+
+## Scope relative to ADR-0002
+
+**Kept:** a small P0; verification against real evidence (repo + SHA + path, Story ID + manifest); staged expansion;
+no provider call before a source allowlist and classification exist; a human-approved PR is the only publication
+transition. [ADR-0001](0001-source-of-truth.md)'s ownership split stays, except that AFFiNE is no longer a required
+source (optional, read-only connector if ever needed).
+
+**Added:**
+
+- One hosted Fumadocs portal with the Epic §1 information architecture (Overview, System Atlas, Features & Screens,
+  Data & APIs, Flows & UML, Design System, Developer Guide, Decisions & Operations, Projects, Search).
+- LikeC4, Mermaid, ERD and API views rendered inside the portal; no separate visualization server.
+- The Feature Traceability Catalog of Epic §3: evidence-backed nodes and edges kept as JSON in Git.
+- PR-based documentation sync with the daily cadence (D2) and trust separation of Epic §4.
+- GitHub Issues and Milestones as the Hub's project-management links, with GitHub Projects available if needed (D5). AFFiNE is optional.
+
+**Rejected (Epic §9):** a separate PM server (Jira/Plane/Nextcloud); a GitHub Wiki as a second official source;
+mandatory AFFiNE or unverified two-way sync; rebuilding Storybook or moving the platform to Next.js; checking out
+untrusted PRs in privileged workflows; sending unapproved private sources to external APIs; graph DB, vector DB,
+agent server/queue or multi-agent infrastructure up front; unverified bulk generation and unattended publishing.
+
+## Verified platform facts
+
+Verification snapshot from 2026-11-24/25 for `hjung3113/analytics-platform` at
+`5f443aeff4ab5bba800ba19374b51366f81b370d` and the deployed Storybook. The full inventory is in [sources.md](../sources.md).
+
+| Area | Fact |
+| --- | --- |
+| Storybook | 10.6.7, with no MCP or component manifest. The [Story ID index](https://hjung3113.github.io/analytics-platform/storybook/index.json) was v5 with 424 entries. The latest GitHub Pages deployment at fetch time used the SHA above. See the [Storybook inventory](../sources.md#analytics-platform). |
+| API catalog | `packages/sdk/contract-schemas/endpoints.json` contains 136 endpoint entries. Transport contracts are sourced in Zod. **No OpenAPI file was found** at this SHA, so OpenAPI/Scalar views are pending. |
+| DB | `apps/platform-api` uses Fastify and Drizzle. `apps/platform-api/migrations` has 142 top-level entries (141 SQL files and the `meta` directory). Under `apps/platform-api/src/db/schema` there are 158 table declarations and 18 `pgSchema` declarations naming 17 distinct Postgres schemas (`survey` is declared twice). See the [platform database guide](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/docs/04-database-and-migrations.md). |
+| Analytics server | The public repository contains the FastAPI skeleton. Real handlers and real menus are built in-house outside the repo. Full FE→API→BE→DB tracing is possible only for `platform-api` features such as VOC, survey, Task, Finding and permissions. Record other paths as partial coverage with untraced segments. See [platform ADR-0095](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md). |
+| Written docs | The platform owns the Korean contracts, ADRs, guides, user manual, `GLOSSARY.md` and `DESIGN.md`. See the [document inventory](../sources.md#analytics-platform-documents). |
+| Change volume | About 1,200 PRs merge per month in the platform repo (owner figure, 2026-11-24); this bears on D2 and D6 |
+
+## Owner decisions
+
+All answered 2026-11-25 in the comment linked above. The comment records D1 inside its D8 row.
+
+| ID | Topic | Decision | Status |
+| --- | --- | --- | --- |
+| D1 | Source of truth | Platform docs stay sourced in the platform repo; Hub owns atlas artifacts + onboarding and publishes/links platform docs pinned by SHA | Accepted |
+| D2 | Sync cadence | One daily batch after merges to `main`, one rolling docs PR per day; platform-side trigger in P1 | Accepted |
+| D3 | External-LLM classification | Committed content of `analytics-platform` is `public`; in-house menus and company data excluded | Accepted |
+| D4 | Hosting and auth | Cloudflare Pages static deployment + Cloudflare Access (email allowlist) | Accepted |
+| D5 | Board | No Hub board; link GitHub issues and milestones | Accepted |
+| D6 | API credit | Anthropic USD 200 + OpenAI USD 100 per billing cycle, use-or-lose; budgets match; spare-credit recurring job designed | Accepted |
+| D7 | P1 vertical slice | The `platform-api` feature recommended by the slice research | Accepted |
+| D8 | Product repository | `hjung3113/analytics-platform` | Accepted |
+
+### D8 — product repository
+
+The product repository for P0 evidence and P1 sync is `hjung3113/analytics-platform`.
+
+### D1 — source of truth
+
+The options were to centralize written docs in Hub MDX or retain their existing platform source. The owner chose
+the latter (Epic principle 3 and the boundary table). Platform contracts, ADRs and guides stay in the platform
+repository. In P0 and P1 the Hub owns C4 models, the trace catalog, flows, ERDs and onboarding guidance. It publishes
+or links SHA-pinned copies of platform docs. Public repositories receive only approved one-way mirrors or summaries.
+GitHub Wiki is excluded as a second source.
+
+### D2 — sync cadence
+
+The options were a run per source PR or a post-merge batch. At about 1,200 merged PRs per month, the owner chose
+**one daily batch after merges to `main`** and one rolling docs PR per day. In Epic §4's flowchart, the trigger
+represents the previous day's merge range. Its trust rules still apply, including separate read-only inspection and
+trusted generation, GitHub API revalidation of the allowlist and revision, and short-lived least-privilege tokens.
+The platform-side trigger (workflow or GitHub App) starts in P1. P0 adds nothing to the platform repository.
+
+### D3 — external-LLM classification
+
+The options were to classify committed content as `public` or leave it `unknown` and default-denied. The owner
+classified committed `analytics-platform` content as `public`. In-house menus and company data outside the repo
+remain excluded and default-denied under [contracts](../contracts.md) §1. P0 has no provider calls and
+`EXTERNAL_LLM_ENABLED` stays `false`. P1 calls still require owner enablement and allowlist checks.
+
+### D4 — hosting and auth
+
+The owner considered Tailscale for owner-only access and chose **Cloudflare Pages static deployment with
+Cloudflare Access** so email-allowlisted colleagues can use the portal. The owner sets up the account. The P0
+diagram-spike PR checks static export for the protected preview and P1 publication. The plan assumes no server
+search endpoint or application-side server auth.
+
+### D5 — board
+
+The options were a GitHub Projects board or links to existing work. Under Epic principle 2, the Hub links GitHub
+issues and milestones and leaves the platform's `.planning` and `board.py` operation in place. P0 records the choice
+and drops the Projects access check. P1 adds the links. GitHub Projects is added only if a need arises.
+
+### D6 — API credit
+
+The options were to retain the v0.2 soft budgets (USD 90 OpenAI and USD 180 Anthropic) or match the available
+credit. The owner set per-cycle budgets of **Anthropic USD 200 and OpenAI USD 100**. Credits renew on each billing
+date and expire. P0 records the budgets and designs the spare-credit job. P1 provider calls use those limits, and
+work on the recurring job follows the first verified sync. The billing dates and API visibility of unused credit
+are unverified. [Spare-credit recurring job design](../architecture.md#9-spare-credit-recurring-job)
+
+### D7 — P1 vertical slice
+
+Options on the table: the `platform-api` features with a full FE→API→BE→DB trace (see the facts above). Decided: the
+feature recommended with evidence in `docs/research/p1-slice-candidates.md`. The
+[P0 slice research](../roadmap.md#p0--foundation-and-spikes) is pending in a separate PR.
+
+## Consequences
+
+**P0 builds:** this ADR and the v0.3 design docs; catalog/contract schemas and validators with pinned offline fixtures
+(including negative fixtures); MDX gates; a LikeC4/Mermaid diagram spike that also checks static export (D4); the P1
+slice research (D7).
+
+**Moves to P1:** the platform-side trigger and the daily batch with one rolling docs PR (D2); the first provider call,
+only on `public`/`externally_approved` sources (D3) and within the D6 budgets; the vertical slice itself (D7).
+
+**Waits for the owner:** Cloudflare account and Access setup (D4); enabling `EXTERNAL_LLM_ENABLED`.
+
+**Planned after the first verified doc-sync run:** the spare-credit recurring job (D6).
+
+Costs: no server-side search or auth in the portal (D4); API contract pages wait for an OpenAPI source or use
+`endpoints.json` directly; traces outside `platform-api` stay partial.

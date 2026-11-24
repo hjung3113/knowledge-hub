@@ -1,60 +1,78 @@
-# Build Plan / Backlog (Draft v0.2)
+# Build Plan / Backlog (Draft v0.3)
 
-Priority is measured by verified documentation quality, not API credit consumption.
+Priority is measured by verified documentation quality.
 
-## P0 — First commit / reproducible preview
+## P0 — Foundation and spikes
 
-- [x] Bootstrap private `knowledge-hub` repository.
-- [x] Define ownership, architecture, provenance and access boundaries.
+- [x] Bootstrap the private `knowledge-hub` repository.
+- [x] Define initial ownership, architecture, provenance and access boundaries.
 - [x] Create a small Fumadocs docs portal source scaffold.
-- [x] Commit JSON proposal contract and lightweight offline tests.
-- [x] Run `npm install` in `apps/docs`, commit a lockfile and confirm `npm run build` (Next 16.4.6, Fumadocs 16.19.7; CI `docs-build` job).
-- [ ] Configure a preview URL protected by authentication **before** internal docs appear on it.
-- [x] Inventory actual Storybook version, sources, IDs and component coverage in the existing source repository ([sources.md](sources.md)).
-- [ ] Test official AFFiNE read-only MCP `tools/list` against the intended self-hosted workspace.
-- [ ] Decide which source repositories/documents can legally be sent to external APIs.
+- [x] Commit the initial JSON proposal contract and lightweight offline tests.
+- [x] Run `npm install` in `apps/docs`, commit a lockfile and confirm `npm run build` (Next 16.4.6, Fumadocs 16.19.7, CI `docs-build` job).
+- [x] Inventory the existing Storybook version, sources, IDs and component coverage. [Source inventory](sources.md)
+- [x] Decide the source for work tracking (D5). The Hub links platform issues and milestones. The platform keeps its existing operation.
+- [x] Decide external-model source classification (D3). Committed platform content is `public`. In-house menus and company data stay excluded. Calls remain disabled.
+- [ ] **In progress** — ADR-0003 and v0.3 design alignment. Record the pinned platform, Storybook, API and DB evidence, including the missing OpenAPI source.
+- [ ] **In progress** — Catalog node, edge, evidence and sensitivity schemas, validators and pinned offline fixtures. Negative cases include fabricated props, Story IDs, API or DB objects and unsupported verified relationships.
+- [ ] **In progress** — MDX allowlist and validation gates for frontmatter, evidence refs and links.
+- [ ] **In progress** — LikeC4 client embed and Mermaid render spike. Check light/dark readability and static export. Define portal navigation, tokens and basic diagram, SourceRef and revision components.
+- [ ] **In progress** — Research and recommend a `platform-api` feature for the P1 slice in `docs/research/p1-slice-candidates.md` (D7).
+- [ ] Configure a protected Cloudflare Pages preview with Cloudflare Access email allowlisting before serving internal docs (D4). Waiting on the owner's account setup.
+- [ ] Check least-privilege and trust separation for the proposed cross-repo App or workflow dispatch with an offline spike. Live platform trigger and verification are P1 (D2).
 
-Exit gate: local docs preview renders; minimal checks run; no unreviewed product claims in published pages.
+Exit gate — The local preview and offline checks pass, the diagram spike checks static export, and product claims have reviewable evidence. Protected preview waits on owner setup and access checks.
 
-## P1 — Five real components
+## P1 — One real feature atlas and daily docs sync
 
-- [ ] Choose **five real** components with stories (tree, chart, filters, etc. only if they actually exist).
-- [ ] Export source bundle: git revision + code + Story IDs + hashes + classification.
-- [ ] Implement schema validation and source-ref resolution before calling an LLM.
-- [ ] Implement Claude draft adapter with structured output and provider usage journal.
-- [ ] Implement independent OpenAI claim review adapter; report missing evidence.
-- [ ] Implement deterministic JSON-to-MDX renderer (approved components only).
-- [ ] Build/link validation + proposed GitHub PR (no direct main write).
-- [ ] Reject deliberately fabricated prop and non-existent story ID in tests.
+- [ ] Publish a three-level LikeC4 view and trace one research-selected feature from FE through API and backend to DB (D7). Verify DB→screen and API→screen routes, source refs and revisions.
+- [ ] Verify one sequence diagram, one partial ERD and their evidence links.
+- [ ] Choose and document five real Storybook components, verifying props, states and Story IDs.
+- [ ] Link platform issues and milestones directly (D5), with feature-level Issue, PR and ADR references.
+- [ ] Export source bundles with Git revision, code, Story IDs, hashes and classification. Run schema checks and resolve pinned refs before the first provider call.
+- [ ] Add the least-privilege platform-side trigger (workflow or GitHub App) and verify dispatch. Batch merged `main` changes once daily with one rolling Hub docs PR per day (D2).
+- [ ] Prove at least one real sync with impact analysis, structured MDX proposals, checks, and automatic creation or update of a linked docs PR. Skip unaffected runs without model cost. Recheck the merged SHA range, refresh the same day's PR on additional merges, suppress duplicate calls and discard superseded proposals.
+- [ ] Enable the first gated provider call only after owner enablement and source checks. Implement Claude structured drafting, the usage journal, and independent OpenAI evidence review that reports missing evidence.
+- [ ] Implement deterministic JSON-to-MDX rendering with approved components. Require pinned SourceRefs, docs CI/build/link checks, human approval, and protected preview and publication. Verify no unapproved model inputs or direct writes to protected branches.
+- [ ] Verify mobile alternative navigation, light/dark readability and diagram detail views.
+- [ ] Implement the planned spare-credit recurring job after the first verified doc-sync run (D6). Scheduling and enablement depend on collectors, validators, the usage journal and owner approval.
 
-Exit gate: five accurate component pages, each reviewable against current source, and one generated PR passes checks.
+Exit gate — The verified vertical slice and five component pages are reviewable against pinned evidence, and one daily docs PR passes validation and human review.
 
-## P2 — Continuous documentation maintenance
+## P2 — Expand verified coverage
 
-- [ ] Diff-driven impact map: changed component/file -> affected docs.
-- [ ] AFFiNE decision/meeting summary -> proposed ADR, with approval.
-- [ ] Documentation drift report with evidence, stale docs and a ranked backlog.
-- [ ] Model cost/quality dashboard and quota enforcement.
-- [ ] Optional limited worker/API only after job volume justifies it.
+- [ ] Extend the catalog across major screens, services, APIs and DB objects. Improve direct collectors.
+- [ ] Improve diff-driven impact mapping from changed files and symbols to docs and diagrams. Show stale revisions and produce evidence-backed drift reports with a ranked backlog.
+- [ ] Normalize DB schema and migration evidence and generate feature onboarding guides. OpenAPI normalization waits for a verified source.
+- [ ] Improve feature-to-source navigation, GitHub work links and search.
+- [ ] Link real ADRs, runbooks and domain terminology from onboarding paths.
+- [ ] Expose model cost and quality, failures, evidence coverage and validation lag in CI reports or a dashboard. Verify quota enforcement.
 
-## P3 — Optional expansion
+## P3 — Expand when needed
 
-- [ ] Approved-doc cross-project search and citation-based Q&A.
-- [ ] Pattern gallery with screenshots or embedded Storybook previews.
-- [ ] Rich UX recipes and scenario-based documentation.
-- [ ] AFFiNE write experiment only after version and permission verification.
+- [ ] Consider advanced relationship exploration with React Flow and improve DB lineage and runtime tracing across legacy languages or repositories where static evidence is insufficient.
+- [ ] Consider approved-doc cross-project search, citation-based Q&A, a pattern gallery with Storybook previews or screenshots, and scenario-based UX recipes.
+- [ ] Assess deterministic low-risk doc PR auto-merge only under a separate ADR. The current gate requires human approval.
 
-## Deferred / rejected for the initial phase
+## Deferred / not implemented
 
-- Autonomous publishing, unrestricted AFFiNE write, full two-way sync.
-- RAG / vector database without a demonstrated retrieval requirement.
-- Multi-agent orchestration, event bus and always-on scheduler before a successful P1 run.
-- Duplicating the platform's UI components or replatforming its frontend.
+| Item | Reason | Reopen condition |
+| --- | --- | --- |
+| Official AFFiNE read-only MCP `tools/list` test, connector and meeting/decision-to-ADR proposals | AFFiNE is optional and the core atlas uses Git evidence | An approved collaboration-only source is needed and a workspace-scoped read-only credential is available |
+| AFFiNE write experiment, unrestricted writes or two-way sync | Reviewed Git PRs govern publication and source ownership | A separately approved use case requires a scoped write, with verified version and permissions. Two-way sync and unrestricted writes would require a new ownership decision |
+| GitHub Projects access and board | D5 uses existing issues and milestones without a Hub board | The platform owner demonstrates a need for GitHub Projects |
+| OpenAPI/Scalar views and OpenAPI normalization | No OpenAPI file was found in the pinned source | A verified OpenAPI snapshot is available |
+| Vector DB or RAG | Static evidence and direct collection come first | A measured retrieval gap remains after improving search |
+| Separate worker/API, queue, DB, multi-agent orchestration, event bus or always-on scheduler | Scheduled Actions are the initial design | A verified P1 run and sustained workload show Actions are insufficient |
+| Unattended publishing | Approval is the current publication gate | A separate ADR approves narrowly scoped deterministic changes |
+| Duplicating components, replacing Storybook or replatforming the frontend | The platform owns executable behavior and stories | The owning team changes that boundary in a separate decision |
 
-## Backlog issue templates (to create once P0 validates)
+## Owner decisions
+
+See [ADR-0003](decisions/0003-visual-developer-atlas-scope.md).
+
+## Backlog issue templates (after P0 validates)
 
 1. Storybook inventory and source classifier.
 2. Fumadocs preview build/lockfile and auth gateway.
 3. One verified document generation workflow.
 4. Negative test for false claims and leaking source.
-
