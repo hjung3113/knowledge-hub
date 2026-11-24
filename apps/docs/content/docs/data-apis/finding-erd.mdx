@@ -1,0 +1,125 @@
+---
+title: Finding 부분 ERD
+description: Drizzle에 선언된 Finding 테이블과 외래 키
+status: verified
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: 2026-11-25
+---
+
+Finding 소유 테이블의 열과 Drizzle 외래 키를 표시합니다. 대상 경계 테이블과 조회 뷰는 이름만 표시했습니다. `core.entity_links_app`은 `core.entity_links`를 읽는 뷰입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
+
+```mermaid
+erDiagram
+    finding_findings["finding.findings"] {
+        uuid id PK "NOT NULL · 무작위 UUID"
+        uuid workspace_id FK "NOT NULL"
+        text display_id "NOT NULL"
+        uuid primary_managed_system_id FK "NOT NULL"
+        text title "NOT NULL"
+        uuid owner_actor_id FK "NULL"
+        uuid owner_team_id FK "NULL"
+        text summary "NOT NULL"
+        text source_type "NOT NULL"
+        uuid source_id "NULL"
+        integer evidence_count "NOT NULL · 기본값 0"
+        text severity "NOT NULL"
+        text confidence "NULL"
+        text status "NOT NULL · 기본값 draft"
+        uuid analytics_area_id FK "NULL"
+        uuid linked_task_id "NULL"
+        uuid linked_milestone_id FK "NULL · 삭제 제한"
+        uuid created_by FK "NOT NULL"
+        timestamptz created_at "NOT NULL · 기본값 now()"
+        timestamptz updated_at "NOT NULL · 기본값 now()"
+    }
+    finding_finding_comments["finding.finding_comments"] {
+        uuid id PK "NOT NULL · 무작위 UUID"
+        uuid workspace_id FK "NOT NULL"
+        uuid finding_id FK "NOT NULL · 삭제 시 CASCADE"
+        uuid actor_id FK "NOT NULL"
+        text kind "NOT NULL · 기본값 note"
+        text from_status "NULL"
+        text to_status "NULL"
+        jsonb body_rich_content "NOT NULL"
+        timestamptz created_at "NOT NULL · 기본값 now()"
+    }
+    finding_evidence_highlights["finding.evidence_highlights"] {
+        uuid id PK "NOT NULL · 무작위 UUID"
+        uuid workspace_id FK "NOT NULL"
+        uuid finding_id FK "NOT NULL"
+        uuid primary_managed_system_id FK "NOT NULL"
+        text source_type "NOT NULL"
+        uuid source_id "NULL"
+        uuid approved_excerpt_id FK "NULL"
+        text quote_or_summary "NULL"
+        uuid analytics_area_id FK "NULL"
+        text sentiment "NULL"
+        text importance "NULL"
+        uuid created_by FK "NOT NULL"
+        timestamptz created_at "NOT NULL · 기본값 now()"
+    }
+    core_audit_log["core.audit_log"]
+    core_idempotency_keys["core.idempotency_keys"]
+    core_entity_links_app["core.entity_links_app"]
+    core_workspaces["core.workspaces"]
+    core_actors["core.actors"]
+    core_teams["core.teams"]
+    core_managed_systems["core.managed_systems"]
+    core_analytics_areas["core.analytics_areas"]
+    core_entity_links["core.entity_links"]
+    task_milestones["task.milestones"]
+    survey_survey_response_excerpt_approvals["survey.survey_response_excerpt_approvals"]
+    dashboard_recovery_identities["dashboard.recovery_identities"]
+    dashboard_recovery_history["dashboard.recovery_history"]
+    survey_outcome_recovery_identities["survey.outcome_recovery_identities"]
+    survey_outcome_recovery_history["survey.outcome_recovery_history"]
+    permission_permission_grants["permission.permission_grants"]
+    permission_permission_denies["permission.permission_denies"]
+    core_workspaces ||..o{ finding_findings : workspace_id
+    core_managed_systems ||..o{ finding_findings : primary_managed_system_id
+    core_actors |o..o{ finding_findings : owner_actor_id
+    core_teams |o..o{ finding_findings : owner_team_id
+    core_analytics_areas |o..o{ finding_findings : analytics_area_id
+    task_milestones |o..o{ finding_findings : linked_milestone_id
+    core_actors ||..o{ finding_findings : created_by
+    core_workspaces ||..o{ finding_finding_comments : workspace_id
+    finding_findings ||..o{ finding_finding_comments : finding_id
+    core_actors ||..o{ finding_finding_comments : actor_id
+    core_workspaces ||..o{ finding_evidence_highlights : workspace_id
+    finding_findings ||..o{ finding_evidence_highlights : finding_id
+    core_managed_systems ||..o{ finding_evidence_highlights : primary_managed_system_id
+    survey_survey_response_excerpt_approvals |o..o{ finding_evidence_highlights : approved_excerpt_id
+    core_analytics_areas |o..o{ finding_evidence_highlights : analytics_area_id
+    core_actors ||..o{ finding_evidence_highlights : created_by
+```
+
+## 소유 테이블
+
+- `finding.findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" />
+- `finding.finding_comments` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" />
+- `finding.evidence_highlights` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
+
+`source_id`와 `linked_task_id`는 이 Drizzle 선언에 외래 키가 없습니다. `findings`의 워크스페이스·표시 ID 조합은 고유하며, 담당자 Actor와 팀 중 하나 이상이 비어야 합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
+
+## 경계 테이블과 뷰
+
+- `core.audit_log` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L249-L255" />
+- `core.idempotency_keys` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L591-L602" />
+- `core.entity_links_app` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
+- `core.workspaces` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L50-L55" />
+- `core.actors` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L97-L105" />
+- `core.teams` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L373-L381" />
+- `core.managed_systems` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L401-L412" />
+- `core.analytics_areas` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L459-L469" />
+- `core.entity_links` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L493-L505" />
+- `task.milestones` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/task.ts" lines="L19-L26" />
+- `survey.survey_response_excerpt_approvals` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/survey.ts" lines="L195-L203" />
+- `dashboard.recovery_identities` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L17-L22" />
+- `dashboard.recovery_history` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L47-L53" />
+- `survey.outcome_recovery_identities` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/survey-recovery.ts" lines="L17-L24" />
+- `survey.outcome_recovery_history` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/survey-recovery.ts" lines="L54-L60" />
+- `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L72" />
+- `permission.permission_denies` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L125" />
+
+[Finding 추적표](/docs/features/finding/) · [상태 변경 시퀀스](/docs/flows/finding-status-change/)

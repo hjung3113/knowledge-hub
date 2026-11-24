@@ -51,16 +51,16 @@ Publication uses a separate job that validates the proposed tree and applies it 
 | Entry point | Current route | Current and planned content |
 | --- | --- | --- |
 | Overview | `/docs` | Section map, work links and evidence legend |
-| System Atlas | `/docs/system-atlas` | Architecture overview at `/docs/system-atlas/architecture` and LikeC4 sample. Product system, container, component and deployment diagrams are planned |
-| Features & Screens | `/docs/features` | Section index. Feature pages, Storybook previews, and forward and reverse traces are planned |
-| Data & APIs | `/docs/data-apis` | Pinned source links. DB objects and usages, ERDs and API contracts are planned |
-| Flows & UML | `/docs/flows` | Mermaid sample. Product sequence, state and activity diagrams with failure paths are planned |
+| System Atlas | `/docs/system-atlas` | Architecture overview at `/docs/system-atlas/architecture` and three LikeC4 views at `/docs/system-atlas/platform`. Deployment view is planned |
+| Features & Screens | `/docs/features` | Finding forward and reverse traces, Storybook evidence and work links at `/docs/features/finding` |
+| Data & APIs | `/docs/data-apis` | Pinned sources and a partial Finding ERD at `/docs/data-apis/finding-erd` |
+| Flows & UML | `/docs/flows` | Finding status-change sequence and numbered evidence at `/docs/flows/finding-status-change`. State and activity diagrams are planned |
 | Design System | `/docs/design-system` | Live legend at `/docs/design-system/tokens`, reference index at `/docs/design-system/components`, and authoring and UX guidance. Verified component references, charts, layouts and patterns are planned |
 | Developer Guide | `/docs/developer-guide` | Onboarding at `/docs/developer-guide/getting-started`. Setup, extension, tests, deployment and domain terms are planned |
 | Decisions & Operations | `/docs/decisions-operations` | Scope link. ADR, runbook, recovery and release links are planned |
-| Projects | `/docs/projects` | Platform issues and milestones. Feature-level issue and PR links are planned (D5) |
+| Projects | `/docs/projects` | Direct platform issue and milestone links. Finding links to issues, PRs, ADRs and its API contract (D5) |
 
-The diagram samples retain their `/docs/atlas-samples/` routes and sample status. Every page shows its status from frontmatter, with source revision metadata when available. Evidence and trace layer chips pair colors with labels and shapes. Search stays disabled for the static export (D4). Mobile list/detail navigation for product traces remains part of the atlas design.
+The diagram samples retain their `/docs/atlas-samples/` routes and sample status. Every page shows its status from frontmatter, with source revision metadata when available. Evidence and trace layer chips pair colors with labels and shapes. Search stays disabled for the static export (D4). Each platform diagram has a static element list with pinned references for mobile and no-JavaScript use.
 
 ## 6. Trace Catalog
 

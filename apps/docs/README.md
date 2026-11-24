@@ -13,7 +13,7 @@ npm run dev
 
 Recommended environment: Node.js 22.23.3 or newer. The pinned LikeC4 generator requires this minimum.
 
-Run `npm run build` before `npm run typecheck`. The build generates the LikeC4 view module, the `.source` MDX module and Next route types.
+Run `npm run build` before `npm run typecheck`. The build generates the LikeC4 view modules, the `.source` MDX module and Next route types.
 
 The search box is disabled on purpose. There is no backend index or source-grounded Q&A yet. Adding a decorative search UI that returns empty results would mislead users.
 
@@ -25,9 +25,10 @@ The search box is disabled on purpose. There is no backend index or source-groun
 - Every page displays its `status: draft`, `sample`, `reviewed` or `verified`. With a revision it also displays the `source_repository` (`owner/name`), a link to the full Git `source_revision` and the `verified_at` calendar date (`YYYY-MM-DD`) when present. Verified pages require all three fields. Draft and sample pages omit `verified_at`. Quote an all-numeric SHA so YAML reads it as a string.
 - To allow an MDX component, register it in [the MDX component provider](components/mdx.tsx) if Fumadocs does not already provide it. Add its tag name as one entry in [the allowlist](mdx-allowlist.json). Use quoted string attributes in MDX. `LikeC4` and `Mermaid` are registered this way; Mermaid diagrams are written as fenced `mermaid` blocks.
 - Run `npm run check:mdx` to check allowed MDX syntax, atlas attributes, frontmatter and local content links with the build parser and schema. This gate runs before every `npm run build` and `npm run dev`. Run `npm test` to test the gate.
-- Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors.
-- The atlas samples live at `/docs/atlas-samples/likec4/` and `/docs/atlas-samples/mermaid/`. Both contain hand-written examples. LikeC4 reads `../../atlas/models/sample/` during generation, and the Mermaid source is in the sample MDX.
-- `npm run dev` and `npm run build` generate the LikeC4 views automatically. Run `npm run likec4:gen` after editing the sample model during an existing dev session.
+- Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates, repository Markdown links and anchors, and SourceRefs against their pinned snapshots. The Finding pages also require exact locator matches in the Finding bundle.
+- The atlas samples live at `/docs/atlas-samples/likec4/` and `/docs/atlas-samples/mermaid/`. Both contain hand-written examples. LikeC4 reads the models under `../../atlas/models/` during generation. See [the atlas workflow](../../atlas/README.md) for evidence collection and regeneration.
+- `npm run dev` and `npm run build` generate the LikeC4 views automatically. Run `npm run likec4:gen` after editing either model during an existing dev session.
+- Run `npm run check:diagrams` to validate each LikeC4 model and parse every Mermaid fence. It runs through `prebuild` locally and in CI.
 
 ### Atlas components
 
@@ -36,6 +37,9 @@ The search box is disabled on purpose. There is no backend index or source-groun
 | `EvidenceStatus` | `status` accepts `verified`, `inferred`, `unknown` or `blocked`. |
 | `TraceLayer` | `layer` accepts `frontend`, `api`, `backend`, `database`, `external` or `untraced`. |
 | `SourceRef` | With `kind="git"`, supply `repo` (`owner/name`), `rev` (40-hex SHA) and repository-relative `path`. Optionally supply `lines` in `L24` or `L24-L41` form. With `kind="storybook"`, supply `storyId` and `rev` (40-hex verification SHA). With `kind="document"`, supply a GitHub HTTPS `url` and optional `label`. All three kinds accept an optional evidence `status`. |
+| `LikeC4` | Supply a `label` for the accessible diagram name and a `viewId` from the selected model. `model="platform"` has `platform_context`, `platform_containers` and `finding_components`. The default `model="sample"` has `index` and `services`. |
+| `PropsTable` | Supply `component` matching a component entry in `atlas/snapshots/analytics-platform/component-props.json`. Renders declared props, inherited references, source `SourceRef`, and snapshot revision at build time; fails the build if the component is absent from the snapshot. |
+| `StoryList` | Supply `title` matching entries in `atlas/snapshots/analytics-platform/storybook-index.json`. Renders the title's docs page and stories as `SourceRef kind="storybook"` links at build time; fails the build if the title is absent from the snapshot. |
 | `Revision` | Uses the page provenance field names and rules above. The layout already supplies it for each page. |
 
 The live legend is at `/docs/design-system/tokens/`. Storybook links use the deployed build and display the source SHA used to verify the reference. The offline MDX gate checks the locator format. Verify the source and claim before publishing.

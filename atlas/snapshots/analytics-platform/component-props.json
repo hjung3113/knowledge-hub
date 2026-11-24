@@ -1,0 +1,647 @@
+{
+  "snapshot": {
+    "kind": "component_props",
+    "repository": "hjung3113/analytics-platform",
+    "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+    "locator": "atlas/specs/components.json",
+    "extraction": "TypeScript parser (ts.createSourceFile, parse only) via Node over git show <revision>:<source_path>",
+    "component_count": 5,
+    "entry_count": 69
+  },
+  "components": [
+    {
+      "name": "Callout",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/panel/Callout.tsx",
+      "blob_id": "022d31d19bcd7a6a626a7fc8e57914eb0c03ea67",
+      "props_type": "CalloutProps",
+      "export_line": 64,
+      "inherited": []
+    },
+    {
+      "name": "DetailDrawer",
+      "package": "@ap/components",
+      "source_path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
+      "blob_id": "c64c5de8c8fa5d709e594f57d6418fba6006577d",
+      "props_type": "DetailDrawerProps",
+      "export_line": 62,
+      "inherited": []
+    },
+    {
+      "name": "DetailPanelSectionNav",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/panel/DetailPanelSectionNav.tsx",
+      "blob_id": "f8991ff48a1edca8557d5eb97bd9bcd9cb83b54b",
+      "props_type": "DetailPanelSectionNavProps",
+      "export_line": 114,
+      "inherited": []
+    },
+    {
+      "name": "ObjectRow",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/data/ObjectRow.tsx",
+      "blob_id": "068efeb412c7c3b7f124a06e570d69f74644f426",
+      "props_type": "ObjectRowProps",
+      "export_line": 51,
+      "inherited": []
+    },
+    {
+      "name": "PermissionBlockedPanel",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
+      "blob_id": "d5754146a88c9f137f74d952cfe24fa3c2ff4a57",
+      "props_type": "PermissionBlockedPanelProps",
+      "export_line": 82,
+      "inherited": []
+    }
+  ],
+  "props": [
+    {
+      "component": "Callout",
+      "prop": "action",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 11,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L11"
+    },
+    {
+      "component": "Callout",
+      "prop": "children",
+      "optional": false,
+      "type": "React.ReactNode",
+      "line": 10,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L10"
+    },
+    {
+      "component": "Callout",
+      "prop": "className",
+      "optional": true,
+      "type": "string",
+      "line": 14,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L14"
+    },
+    {
+      "component": "Callout",
+      "prop": "icon",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 8,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L8"
+    },
+    {
+      "component": "Callout",
+      "prop": "size",
+      "optional": true,
+      "type": "'default' | 'compact'",
+      "line": 13,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L13",
+      "default": "\"default\"",
+      "jsdoc": "`compact`: a thin one-line notice inside a content card — smaller padding and text only; tone, icon, title and action are unchanged. Default `default`."
+    },
+    {
+      "component": "Callout",
+      "prop": "title",
+      "optional": true,
+      "type": "string",
+      "line": 9,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L9"
+    },
+    {
+      "component": "Callout",
+      "prop": "tone",
+      "optional": false,
+      "type": "CalloutTone",
+      "line": 7,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L7"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "context",
+      "optional": true,
+      "type": "ReactNode",
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "copyPage",
+      "optional": true,
+      "type": "Readonly<Record<string, string | null>> | null | undefined",
+      "line": 51,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L51",
+      "jsdoc": "Copy the applied page with these registered page keys replaced. An empty patch opts in without focus=; null hides copy."
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "focusOnOpen",
+      "optional": true,
+      "type": "boolean",
+      "line": 34,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L34",
+      "jsdoc": "For consumers with a detail identity other than focus=: false preserves arrival focus; true claims a user-opened detail. Default follows Kernel navigation."
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "footer",
+      "optional": true,
+      "type": "ReactNode",
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "fullPageHref",
+      "optional": true,
+      "type": "string",
+      "line": 52,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L52"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "headerActions",
+      "optional": true,
+      "type": "ReactNode",
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "id",
+      "optional": true,
+      "type": "string",
+      "line": 57,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "identity",
+      "optional": true,
+      "type": "string | number",
+      "line": 49,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L49",
+      "jsdoc": "Which target the drawer shows (a row id, a record key). When it changes while the drawer stays open, the tab content restarts: scroll returns to the top, an uncontrolled tab returns to the first one and the tab content mounts afresh. The drawer itself (header, expansion, focus claim, footer) is not remounted. Omit it and a changed target keeps scroll and tab as before."
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "isInList",
+      "optional": true,
+      "type": "boolean",
+      "line": 39,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L39",
+      "jsdoc": "Settled membership in the applied list. While unknown, omit it. False closes the drawer."
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "listFocusRef",
+      "optional": true,
+      "type": "RefObject<HTMLElement | null>",
+      "line": 41,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L41",
+      "jsdoc": "The focusable list destination for automatic closure, separate from the manual opener."
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "missing",
+      "optional": true,
+      "type": "false | true",
+      "line": 57,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "onClose",
+      "optional": false,
+      "type": "() => void",
+      "line": 55,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "onListLeave",
+      "optional": true,
+      "type": "() => void",
+      "line": 43,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L43",
+      "jsdoc": "Optional list-driven close action. Manual close and Escape still use onClose."
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "onTabChange",
+      "optional": true,
+      "type": "(tab: string) => void",
+      "line": 55,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "onTabRecover",
+      "optional": true,
+      "type": "() => void",
+      "line": 55,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "returnFocus",
+      "optional": true,
+      "type": "() => boolean",
+      "line": 37,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L37",
+      "jsdoc": "Restore a trigger that can move or remount. Return false to use the normal drawer fallback."
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "returnFocusRef",
+      "optional": true,
+      "type": "RefObject<HTMLElement | null>",
+      "line": 35,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L35"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "subtitle",
+      "optional": true,
+      "type": "ReactNode",
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "tab",
+      "optional": true,
+      "type": "string",
+      "line": 55,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "tabs",
+      "optional": true,
+      "type": "DetailDrawerTab[] | never",
+      "line": 57,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "title",
+      "optional": true,
+      "type": "ReactNode | never",
+      "line": 57,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "titleLines",
+      "optional": true,
+      "type": "DetailPanelHeaderProps['titleLines']",
+      "line": 53,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L53"
+    },
+    {
+      "component": "DetailPanelSectionNav",
+      "prop": "className",
+      "optional": true,
+      "type": "string",
+      "line": 60,
+      "locator": "packages/sdk/ui/src/panel/DetailPanelSectionNav.tsx#L60"
+    },
+    {
+      "component": "DetailPanelSectionNav",
+      "prop": "messages",
+      "optional": true,
+      "type": "Partial<{ previous: string; next: string; more: string; current: (label: string) => string }>",
+      "line": 56,
+      "locator": "packages/sdk/ui/src/panel/DetailPanelSectionNav.tsx#L56"
+    },
+    {
+      "component": "DetailPanelSectionNav",
+      "prop": "navigationLabel",
+      "optional": true,
+      "type": "string",
+      "line": 65,
+      "locator": "packages/sdk/ui/src/panel/DetailPanelSectionNav.tsx#L65",
+      "default": "\"섹션 이동\"",
+      "jsdoc": "Accessible name of the strip. Defaulted here because `packages/sdk/ui` cannot import app copy."
+    },
+    {
+      "component": "DetailPanelSectionNav",
+      "prop": "scrollRef",
+      "optional": true,
+      "type": "React.RefObject<HTMLElement | null>",
+      "line": 59,
+      "locator": "packages/sdk/ui/src/panel/DetailPanelSectionNav.tsx#L59",
+      "jsdoc": "Ref to the scrollable container that holds the anchored sections."
+    },
+    {
+      "component": "DetailPanelSectionNav",
+      "prop": "sections",
+      "optional": false,
+      "type": "PanelSection[]",
+      "line": 57,
+      "locator": "packages/sdk/ui/src/panel/DetailPanelSectionNav.tsx#L57"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "badges",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 13,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L13"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "checked",
+      "optional": true,
+      "type": "boolean",
+      "line": 22,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L22",
+      "default": "false"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "children",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 26,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L26"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "className",
+      "optional": true,
+      "type": "string",
+      "line": 25,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L25"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "density",
+      "optional": true,
+      "type": "ObjectRowDensity",
+      "line": 20,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L20",
+      "default": "\"default\""
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "icon",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 15,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L15"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "id",
+      "optional": true,
+      "type": "string",
+      "line": 10,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L10"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "leadingCell",
+      "optional": true,
+      "type": "'always' | 'auto'",
+      "line": 17,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L17",
+      "default": "\"auto\"",
+      "jsdoc": "`auto` (default) omits the leading cell when no leading content is set; `always` keeps an empty one so a list mixing rows with and without leading content stays aligned."
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "meta",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 12,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L12"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "onCheckedChange",
+      "optional": true,
+      "type": "(checked: boolean) => void",
+      "line": 23,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L23"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "onClick",
+      "optional": true,
+      "type": "React.MouseEventHandler<HTMLDivElement>",
+      "line": 24,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L24"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "selectable",
+      "optional": true,
+      "type": "boolean",
+      "line": 21,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L21",
+      "default": "false"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "selected",
+      "optional": true,
+      "type": "boolean",
+      "line": 19,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L19",
+      "default": "false"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "severity",
+      "optional": true,
+      "type": "ObjectRowSeverity",
+      "line": 18,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L18"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "title",
+      "optional": false,
+      "type": "React.ReactNode",
+      "line": 11,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L11"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "trailing",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 14,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L14"
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "announceBody",
+      "optional": true,
+      "type": "boolean",
+      "line": 20,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L20",
+      "jsdoc": "Announce the card's body without putting its actions in the live region."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "category",
+      "optional": false,
+      "type": "string",
+      "line": 22,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L22",
+      "jsdoc": "Category label, e.g. 'VOC 상세' or 'Linked Finding'"
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "className",
+      "optional": true,
+      "type": "string",
+      "line": 49,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L49"
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "decisionId",
+      "optional": true,
+      "type": "string",
+      "line": 34,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L34",
+      "jsdoc": "Decision identifier returned by BE for audit trail."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "description",
+      "optional": true,
+      "type": "string",
+      "line": 26,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L26",
+      "jsdoc": "Optional state-specific copy when a permission boundary owns the wording."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "evaluatedRelative",
+      "optional": true,
+      "type": "string",
+      "line": 36,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L36",
+      "jsdoc": "Relative timestamp string ('5분 전' etc.). Caller pre-formats."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "exitAction",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 47,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L47",
+      "jsdoc": "The card's optional exit button, shown after the request action."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "headingLevel",
+      "optional": true,
+      "type": "2 | 3 | 4",
+      "line": 18,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L18",
+      "default": "4"
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "lang",
+      "optional": true,
+      "type": "'ko' | 'en'",
+      "line": 48,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L48",
+      "default": "\"ko\""
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "layout",
+      "optional": true,
+      "type": "'panel' | 'card'",
+      "line": 17,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L17",
+      "default": "\"panel\"",
+      "jsdoc": "Opt into the centered request card. The default is the original panel."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "missing",
+      "optional": true,
+      "type": "{ permission: string; system?: string }",
+      "line": 42,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L42",
+      "jsdoc": "Human-readable labels displayed in the card."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "onRequestAccess",
+      "optional": true,
+      "type": "() => void",
+      "line": 40,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L40",
+      "jsdoc": "Called when the user clicks the request-access CTA (state === 'request_access')."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "reason",
+      "optional": true,
+      "type": "string",
+      "line": 24,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L24",
+      "jsdoc": "Domain-safe reason for the blocked state."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "requestAccessLabel",
+      "optional": true,
+      "type": "string",
+      "line": 28,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L28",
+      "jsdoc": "Optional request CTA label for callers that preserve an established flow."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "requestAction",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 45,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L45",
+      "jsdoc": "The card's request or status button, shown first in the action row."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "requestStatus",
+      "optional": true,
+      "type": "'none' | 'pending' | 'approved-partial' | 'not-requestable'",
+      "line": 43,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L43"
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "requiredScope",
+      "optional": true,
+      "type": "readonly string[]",
+      "line": 30,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L30",
+      "jsdoc": "Canonical `required_scope` strings for the original panel. The card uses `missing`."
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "state",
+      "optional": false,
+      "type": "PermissionState",
+      "line": 15,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L15"
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "summary",
+      "optional": true,
+      "type": "React.ReactNode",
+      "line": 32,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L32",
+      "jsdoc": "Summary content; omit for the default placeholder or pass null to omit its container."
+    }
+  ]
+}

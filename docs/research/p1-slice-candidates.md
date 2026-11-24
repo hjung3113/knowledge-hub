@@ -401,11 +401,11 @@ Every non-count factual claim and every candidate-chain hop in Sections 3–4 ci
 | E4 | `useFindingsPages` requests `GET /findings` with `listFindingsResponseSchema` | `packages/feature/screens/src/features/findings/hooks/useFindingsList.ts` | L68-L82 | `await apiRequest('GET', '/findings?' + params, listFindingsResponseSchema, { signal })` |
 | E5 | `useFindingDetail` requests `GET /findings/:id` with `findingDtoSchema` | `packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts` | L8-L20 | `findingDtoSchema,` |
 | E6 | `useFindingStatusMutation` sends `PATCH /findings/:id` with `patchFindingResponseSchema` | `packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts` | L23-L31 | `const res = await apiRequest('PATCH',` |
-| E7 | `findings/routes.ts` registers `GET /findings` | `apps/platform-api/src/modules/findings/routes.ts` | L88-L105 | `url: '/findings',` |
+| E7 | `findings/routes.ts` registers `GET /findings` | `apps/platform-api/src/modules/findings/routes.ts` | L88-L129 | `url: '/findings',` |
 | E8 | `patchFinding` starts a transaction, acquires the recovery lock, starts idempotent execution and calls `lockFindingById` | `apps/platform-api/src/modules/findings/record.ts` | L168-L190 | `await lockRecoveryCommand(tx, actor.workspace_id);` |
-| E9 | `listFindingsByWorkspace` and `countListRows` query Findings with SQL predicates | `apps/platform-api/src/modules/findings/repo-read.ts` | L158-L185 | `SELECT count(*)::int AS total FROM finding.findings f` |
-| E10 | `repo.ts` writes status to `finding.findings` and inserts into `finding.finding_comments` | `apps/platform-api/src/modules/findings/repo.ts` | L202-L238 | `INSERT INTO finding.finding_comments (` |
-| E11 | `finding.ts` defines `finding.findings` | `apps/platform-api/src/db/schema/finding.ts` | L19-L35 | `export const findings = findingSchema.table(` |
+| E9 | `listFindingsByWorkspace` and `countListRows` query Findings with SQL predicates | `apps/platform-api/src/modules/findings/repo-read.ts` | L158-L186 | `SELECT count(*)::int AS total FROM finding.findings f` |
+| E10 | `repo.ts` writes status to `finding.findings` and inserts into `finding.finding_comments` | `apps/platform-api/src/modules/findings/repo.ts` | L194-L245 | `INSERT INTO finding.finding_comments (` |
+| E11 | `finding.ts` defines `finding.findings` | `apps/platform-api/src/db/schema/finding.ts` | L15-L92 | `export const findings = findingSchema.table(` |
 | E12 | `core.entity_links_app` is a `security_barrier` view created in migration `0064` | `apps/platform-api/migrations/0064_canonical_read_boundary.sql` | L20-L35 | `CREATE VIEW "core"."entity_links_app" WITH (check_option = cascaded, security_barrier = true)` |
 | E13 | The Finding contract limits creation to source conversion routes | `docs/architecture/platform-api/api/findings.md` | L23-L27 | `Creation happens only through source conversion routes:` |
 | E14 | Finding has dedicated Playwright E2E spec `features-findings.spec.ts` | `apps/platform-e2e/tests/features-findings.spec.ts` | L1-L25 | `test.describe('기능 Findings 그룹(#762 p1)', () => {` |
@@ -448,12 +448,12 @@ Every non-count factual claim and every candidate-chain hop in Sections 3–4 ci
 | E51 | The API contract identifies the in-house server as the implementation of `improvement.quest` | `docs/architecture/platform-api/api/improvement-items.md` | L5-L9 | `The in-house server implements both` |
 | E52 | `findings/routes.ts` registers `GET /findings/:id` | `apps/platform-api/src/modules/findings/routes.ts` | L131-L155 | `url: '/findings/:id',` |
 | E53 | `findings/routes.ts` registers PATCH, validates the UUID and body, and calls `findingsService.patchFinding` | `apps/platform-api/src/modules/findings/routes.ts` | L229-L265 | `method: 'PATCH',` |
-| E54 | `findCreatedFindingSourceLink` looks up the latest active creation link in `core.entity_links_app` | `apps/platform-api/src/modules/findings/repo-read.ts` | L207-L225 | `FROM core.entity_links_app` |
-| E55 | `finding.ts` defines `finding.finding_comments` | `apps/platform-api/src/db/schema/finding.ts` | L94-L115 | `export const findingComments = findingSchema.table(` |
+| E54 | `findCreatedFindingSourceLink` looks up the latest active creation link in `core.entity_links_app` | `apps/platform-api/src/modules/findings/repo-read.ts` | L207-L231 | `FROM core.entity_links_app` |
+| E55 | `finding.ts` defines `finding.finding_comments` | `apps/platform-api/src/db/schema/finding.ts` | L94-L132 | `export const findingComments = findingSchema.table(` |
 | E56 | `surveys/routes.ts` registers `GET /surveys/:id` | `apps/platform-api/src/modules/surveys/routes.ts` | L205-L210 | `return reply.send(await opts.surveysService.getSurvey(actor(req), id));` |
 | E57 | `surveys/repo-read.ts` queries `survey.surveys` with `WITH authorized AS MATERIALIZED` and lateral SQL | `apps/platform-api/src/modules/surveys/repo-read.ts` | L336-L359 | `WITH authorized AS MATERIALIZED (` |
 | E58 | `survey.ts` defines `surveyQuestions` in `surveySchema` | `apps/platform-api/src/db/schema/survey.ts` | L75-L90 | `export const surveyQuestions = surveySchema.table(` |
-| E59 | `finding.ts` defines `finding.evidence_highlights` | `apps/platform-api/src/db/schema/finding.ts` | L134-L160 | `export const evidenceHighlights = findingSchema.table(` |
+| E59 | `finding.ts` defines `finding.evidence_highlights` | `apps/platform-api/src/db/schema/finding.ts` | L134-L184 | `export const evidenceHighlights = findingSchema.table(` |
 | E60 | Platform ADR-0095 assigns the analytics skeleton, synthetic handlers and conformance checks to the public repository | `docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md` | L6-L9 | `골격·합성 핸들러·적합성 검사는 공개 저장소` |
 | E61 | `loadMenuDeclarationSetup` reads menu declarations and their snapshot from deployment-configured files | `apps/platform-api/src/menu-declarations.ts` | L62-L76 | `const file = config.MENU_DECLARATIONS_FILE;` |
 | E62 | Startup calls the declaration loader and passes any returned contributions to `buildServer` | `apps/platform-api/src/index.ts` | L171-L185 | `const menuDeclarations = await loadMenuDeclarationSetup(config, {` |
@@ -467,8 +467,8 @@ Every non-count factual claim and every candidate-chain hop in Sections 3–4 ci
 | E70 | PATCH looks up the source and returns when status is omitted | `apps/platform-api/src/modules/findings/record.ts` | L257-L272 | `if (input.status === undefined) {` |
 | E71 | After transition validation the service updates status and inserts a status-change comment | `apps/platform-api/src/modules/findings/record.ts` | L300-L329 | `kind: 'status_change',` |
 | E72 | The status transition records `finding_status_changed` in the transaction | `apps/platform-api/src/modules/findings/record.ts` | L331-L347 | `event_type: 'finding_status_changed',` |
-| E73 | `lockFindingById` selects the Finding row with a row lock | `apps/platform-api/src/modules/findings/repo.ts` | L123-L136 | `FROM finding.findings` |
-| E74 | `updateFindingOwner` updates both owner columns in `finding.findings` | `apps/platform-api/src/modules/findings/repo.ts` | L364-L377 | `UPDATE finding.findings` |
+| E73 | `lockFindingById` selects the Finding row with a row lock | `apps/platform-api/src/modules/findings/repo.ts` | L123-L139 | `FROM finding.findings` |
+| E74 | `updateFindingOwner` updates both owner columns in `finding.findings` | `apps/platform-api/src/modules/findings/repo.ts` | L364-L381 | `UPDATE finding.findings` |
 | E75 | The integration spec checks the Evidence menu route and focus persistence after reload | `apps/platform-e2e/tests/features-integration.spec.ts` | L23-L49 | `test('근거의 focus 주소는 근거를 현재로 표시하고 새로고침해도 focus가 남는다', async ({ page }) => {` |
 | E76 | The Finding contract lists 13 method/path pairs | `docs/architecture/platform-api/api/findings.md` | L8-L20 | `POST /findings/:id/request-task` |
 | E77 | Finding route registration for `GET /evidence-highlights` | `apps/platform-api/src/modules/findings/routes.ts` | L34-L36 | `url: '/evidence-highlights',` |
@@ -487,7 +487,7 @@ Every non-count factual claim and every candidate-chain hop in Sections 3–4 ci
 | E90 | `FindingDetailDrawer` passes detail parts into `FeatureDetailDrawer` | `platform/findings/src/pages/FindingDrawer.tsx` | L8-L13 | `return <FeatureDetailDrawer parts={parts} onClose={onClose} isInList={isInList} />;` |
 | E91 | `useFindingDetailParts` loads the Finding via `useFindingDetail` | `packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx` | L92-L101 | `const { data, isLoading, isError, isSuccess, isFetching, error } = useFindingDetail(findingId);` |
 | E92 | The Finding detail parts render `FullFindingDetail` | `packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx` | L151-L164 | `<FullFindingDetail` |
-| E93 | A same-status PATCH returns before performing the status-transition writes | `apps/platform-api/src/modules/findings/record.ts` | L282-L298 | `if (input.status === finding.status) {` |
+| E93 | A same-status PATCH returns before performing the status-transition writes | `apps/platform-api/src/modules/findings/record.ts` | L287-L298 | `if (input.status === finding.status) {` |
 | E94 | The navigation spec checks scope picker visibility on the VOC inbox | `apps/platform-e2e/tests/features-navigation.spec.ts` | L49-L56 | `await expect(page.getByTestId('scope-label')).toBeVisible();` |
 | E95 | The real-server VOC test opens focused inbox detail and checks the docked layout | `apps/platform-e2e/tests-real/features.admin.real.spec.ts` | L106-L128 | `voc-regions-docked-` |
 | E96 | The real-server VOC test checks the expanded detail layout | `apps/platform-e2e/tests-real/features.admin.real.spec.ts` | L129-L150 | `voc-regions-expanded-` |

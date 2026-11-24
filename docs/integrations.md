@@ -5,7 +5,7 @@
 Keep existing `@ap/ui`, `@ap/components` and Stories in the source repository. Do not migrate or duplicate them here. Inventory: [sources.md](sources.md).
 
 1. The platform runs **Storybook 10.6.7** (`@storybook/react-vite`, `@storybook/addon-docs`) in `tooling/storybook`. It has no `@storybook/addon-mcp` and no component manifest; do not plan on Storybook 11 features until the platform upgrades.
-2. Props tables are generated in Storybook from SDK TypeScript (`react-docgen-typescript`). Knowledge Hub links to those pages instead of re-rendering props.
+2. Props tables are generated in Storybook from SDK TypeScript (`react-docgen-typescript`). Live props stay in Storybook; the Hub shows a pinned, snapshot-rendered props list for documented components and links to Storybook.
 3. For unattended CI: validate Story IDs against the deployed `index.json` (v5) and read source from a Git snapshot at a pinned SHA. No live dev server.
 4. Storybook SourceRefs link to the deployed build by Story ID and show the separate source SHA used for verification. The deployed URL follows the live build.
 

@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -11,6 +12,98 @@ from validate_docs import (  # noqa: E402
     validate,
     validate_repo_links,
 )
+
+
+class SourceRefChecksTests(unittest.TestCase):
+    REPO = "hjung3113/analytics-platform"
+    REV = "a" * 40
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.base = Path(directory.name)
+        self.content = self.base / "content"
+        self.content.mkdir()
+        atlas = self.base / "atlas"
+        snapshots = atlas / "snapshots/analytics-platform"
+        snapshots.mkdir(parents=True)
+        policy = self.base / "automation/policy"
+        policy.mkdir(parents=True)
+        (policy / "sources.json").write_text(json.dumps({"repositories": {self.REPO: "public"}}))
+        for filename, kind, entry in [
+            ("git-tree.json", "git_tree", {"path": "real.ts", "line_count": 12}),
+            ("storybook-index.json", "storybook_index", {"id": "widgets--simple"}),
+        ]:
+            (snapshots / filename).write_text(json.dumps({
+                "snapshot": {
+                    "kind": kind, "repository": self.REPO, "revision": self.REV,
+                    "locator": ".", "entry_count": 1,
+                },
+                "entries": [entry],
+            }))
+        (atlas / "bundles").mkdir()
+        (atlas / "bundles/finding.json").write_text(json.dumps({"sources": [
+            {"kind": "git", "repository": self.REPO, "revision": self.REV,
+             "path": "real.ts", "start_line": 2, "end_line": 4},
+            {"kind": "storybook", "repository": self.REPO, "revision": self.REV,
+             "story_id": "widgets--simple"},
+        ]}))
+
+    def git_ref(self, path="real.ts", lines="L2-L4", rev=REV, repo=REPO):
+        return f'<SourceRef kind="git" repo="{repo}" rev="{rev}"\n path="{path}" lines="{lines}" />'
+
+    def story_ref(self, story="widgets--simple", rev=REV):
+        return f"<SourceRef kind='storybook' storyId='{story}' rev='{rev}' />"
+
+    def check(self, body, page="index.mdx", revision=None):
+        page_path = self.content / page
+        page_path.parent.mkdir(parents=True, exist_ok=True)
+        header = f"---\nsource_revision: {revision}\n---\n\n" if revision else ""
+        page_path.write_text(header + body + "\n", encoding="utf-8")
+        return validate(self.content, SCHEMA, evidence_root=self.base)
+
+    def test_resolves_multiline_git_and_storybook_refs_with_bundle_membership(self):
+        self.assertEqual(self.check(
+            self.git_ref() + "\n\n" + self.story_ref(),
+            page="features/finding/index.mdx", revision=self.REV,
+        ), [])
+
+    def test_rejects_unresolvable_git_or_storybook_locators(self):
+        for body, expected in [
+            (self.git_ref(path="made-up.ts"), "not a regular blob"),
+            (self.git_ref(lines="L2-L13"), "outside the git blob"),
+            (self.git_ref(rev="b" * 40), "does not match the snapshot"),
+            (self.git_ref(repo="another/analytics-platform"), "not allowlisted"),
+            (self.story_ref(story="widgets--missing"), "Story ID is missing"),
+            (self.story_ref(rev="b" * 40), "does not match the snapshot"),
+        ]:
+            with self.subTest(body=body):
+                issues = self.check(body)
+                self.assertEqual(len(issues), 1)
+                self.assertIn(expected, issues[0])
+
+    def test_rejects_page_revision_mismatch(self):
+        issues = self.check(self.git_ref(), revision="b" * 40)
+        self.assertEqual(len(issues), 1)
+        self.assertIn("differs from page source_revision", issues[0])
+
+    def test_requires_exact_bundled_locator_on_each_finding_page(self):
+        for page in (
+            "features/finding/nested/page.mdx", "system-atlas/platform.mdx",
+            "flows/finding-status-change.mdx", "data-apis/finding-erd.mdx",
+        ):
+            with self.subTest(page=page):
+                issues = self.check(self.git_ref(lines="L2-L5"), page=page)
+                self.assertEqual(len(issues), 1)
+                self.assertIn("missing from the Finding bundle", issues[0])
+                (self.content / page).unlink()
+
+    def test_ignores_code_examples_and_document_refs(self):
+        example = self.git_ref(path="example.ts").replace("\n", " ")
+        self.assertEqual(self.check(
+            "`" + example + "`\n\n```mdx\n" + example + "\n```\n\n"
+            '<SourceRef kind="document" url="https://github.com/example/project/issues/1" />'
+        ), [])
 
 
 class DocumentationChecksTests(unittest.TestCase):
