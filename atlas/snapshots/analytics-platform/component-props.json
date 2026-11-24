@@ -25,7 +25,17 @@
       "blob_id": "c64c5de8c8fa5d709e594f57d6418fba6006577d",
       "props_type": "DetailDrawerProps",
       "export_line": 62,
-      "inherited": []
+      "inherited": [],
+      "variants": [
+        {
+          "label": "missing?: false",
+          "line": 57
+        },
+        {
+          "label": "missing: true",
+          "line": 58
+        }
+      ]
     },
     {
       "name": "DetailPanelSectionNav",
@@ -170,7 +180,19 @@
       "optional": true,
       "type": "string",
       "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57",
+      "variants": [
+        {
+          "label": "missing?: false",
+          "status": "optional",
+          "line": 57
+        },
+        {
+          "label": "missing: true",
+          "status": "required",
+          "line": 58
+        }
+      ]
     },
     {
       "component": "DetailDrawer",
@@ -205,7 +227,19 @@
       "optional": true,
       "type": "false | true",
       "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57",
+      "variants": [
+        {
+          "label": "missing?: false",
+          "status": "optional",
+          "line": 57
+        },
+        {
+          "label": "missing: true",
+          "status": "required",
+          "line": 58
+        }
+      ]
     },
     {
       "component": "DetailDrawer",
@@ -277,17 +311,41 @@
       "component": "DetailDrawer",
       "prop": "tabs",
       "optional": true,
-      "type": "DetailDrawerTab[] | never",
+      "type": "DetailDrawerTab[]",
       "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57",
+      "variants": [
+        {
+          "label": "missing?: false",
+          "status": "required",
+          "line": 57
+        },
+        {
+          "label": "missing: true",
+          "status": "forbidden",
+          "line": 58
+        }
+      ]
     },
     {
       "component": "DetailDrawer",
       "prop": "title",
       "optional": true,
-      "type": "ReactNode | never",
+      "type": "ReactNode",
       "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57",
+      "variants": [
+        {
+          "label": "missing?: false",
+          "status": "optional",
+          "line": 57
+        },
+        {
+          "label": "missing: true",
+          "status": "forbidden",
+          "line": 58
+        }
+      ]
     },
     {
       "component": "DetailDrawer",

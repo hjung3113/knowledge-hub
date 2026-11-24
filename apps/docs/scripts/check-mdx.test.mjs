@@ -89,6 +89,12 @@ test('accepts atlas components with valid literal attributes', () => {
   assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
 });
 
+test('rejects author-supplied prop, variant and requiredness claims on PropsTable', () => {
+  for (const attribute of ['prop="fabricated"', 'variant="missing: false"', 'requiredness="optional"']) {
+    assertIssue({ 'index.mdx': page(`<PropsTable component="DetailDrawer" ${attribute} />`) }, /PropsTable.*Unrecognized key/);
+  }
+});
+
 test('rejects missing, malformed and nonliteral atlas attributes', () => {
   const rev = '5f443aeff4ab5bba800ba19374b51366f81b370d';
   const git = `kind="git" repo="owner/name" rev="${rev}" path="docs/page.md"`;

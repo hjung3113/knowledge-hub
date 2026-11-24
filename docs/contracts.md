@@ -23,9 +23,17 @@ Source-bundle export (`python -m automation.collectors.bundle`) reads a reviewed
 - **`git`:** SHA-256 over the exact raw bytes of the cited line range (or single line when `end_line` is omitted), or the whole file when no line range is given.
 - **`storybook`, `endpoint`, `db_table`, `db_view`, `route`, `component_prop`:** SHA-256 over the UTF-8 canonical JSON serialization (recursively sorted keys, compact `,` and `:` separators, unescaped UTF-8) of the matched snapshot entry.
 
+The offline validator compares a typed reference's hash and display locator to the same values used by the exporter. Storybook and endpoint locators come from the snapshot header. Table, view and route locators come from the matched entry. A Git display locator must match its structured path and optional line range.
+
+In `db-views.json`, a view renamed or moved to a different schema is listed under its new key, with a locator pointing to the name-changing migration statement. If the collector cannot resolve a name change, it adds an optional top-level `unresolved` array.
+
+- Each item has `file` (repository-relative migration path), `line` (1-based statement line), and `kind` (`rename`, `set_schema` or `dynamic_alter`). A dynamic entry points to the enclosing `DO` statement.
+- Optional `source` and `target` objects contain the readable `schema` and/or `view` parts of the old and new keys. Consumers can use these hints to identify evidence that needs review.
+- `snapshot.entry_count` counts active entries in `views`. The collector omits `unresolved` when it finds no unresolved changes. Dynamic SQL detection looks for recognizable view rename or schema move text inside `DO` blocks. It cannot infer DDL assembled without those clues.
+
 Reviewed collection specs live in `atlas/specs/<name>.json`. Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Standalone `atlas/bundles/<name>.json` bundles without a catalog are also discovered and validated for schema and snapshot consistency. Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
 
-A validated bundle is eligible for external processing only when every source is `public` or `externally_approved`. The classification gate denies `internal_only`, `restricted` and `unknown`. The current product source is `hjung3113/analytics-platform`. Its committed content is classified `public` under the 2026-11-25 owner decision. In-house menus and company data stay outside that classification.
+The classification gate admits a validated bundle only when every source is `public` or `externally_approved`, and denies `internal_only`, `restricted` and `unknown`. Under the 2026-11-25 owner decision only allowlisted sources classified `public` may be sent. No source is classified `externally_approved`, and classifying one needs a new owner decision. The current product source is `hjung3113/analytics-platform`. Its committed content is classified `public` under the 2026-11-25 owner decision. In-house menus and company data stay outside that classification.
 
 ## 2. Doc proposal
 

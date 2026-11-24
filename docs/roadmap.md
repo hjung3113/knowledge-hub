@@ -11,9 +11,9 @@ Priority is measured by verified documentation quality.
 - [x] Run `npm install` in `apps/docs`, commit a lockfile and confirm `npm run build` (Next 16.4.6, Fumadocs 16.19.7, CI `docs-build` job).
 - [x] Inventory the existing Storybook version, sources, IDs and component coverage. [Source inventory](sources.md)
 - [x] Decide the source for work tracking (D5). The Hub links platform issues and milestones. The platform keeps its existing operation.
-- [x] Decide external-model source classification (D3). Committed platform content is `public`. In-house menus and company data stay excluded. Calls may be enabled for those sources (owner, 2026-11-25); no key is configured.
+- [x] Decide external-model source classification (D3). Committed platform content is `public`. In-house menus and company data stay excluded. The owner allowed calls only for allowlisted sources classified `public` on 2026-11-25. No key is configured.
 - [x] ADR-0003 and v0.3 design alignment. Record the pinned platform, Storybook, API and DB evidence, including the missing OpenAPI source.
-- [x] Catalog node, edge, evidence and sensitivity schemas, source bundle, review verdict and usage journal schemas, validator and pinned offline fixtures ([contracts](contracts.md)). Negative fixtures cover fabricated Story IDs, nonexistent endpoints and tables, unresolved refs, revision mismatches and unsupported verified relationships. Fabricated props are not covered yet (see Deferred).
+- [x] Catalog node, edge, evidence and sensitivity schemas, source bundle, review verdict and usage journal schemas, validator and pinned offline fixtures ([contracts](contracts.md)). Negative fixtures cover fabricated Story IDs and component props, nonexistent endpoints and tables, unresolved refs, revision mismatches and unsupported verified relationships.
 - [x] MDX component allowlist, frontmatter contract (`status`, `source_revision`, `verified_at`), repository Markdown link and anchor checks, CI on `docs/**`.
 - [x] LikeC4 client embed (generated React component, client-only) and Mermaid render spike on two hand-written sample pages. Light/dark and static export verified locally (`output: 'export'`, D4).
 - [x] Add the nine Epic §1 portal entries, light/dark evidence and trace tokens, allowlisted SourceRef and revision components, and automatic page provenance.

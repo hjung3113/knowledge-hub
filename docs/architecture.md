@@ -85,7 +85,7 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 - Inspect only allowlisted repositories and require the supplied SHA to be reachable from the fetched platform `origin/main`. The publisher receives the artifact without a platform checkout.
 - Run trusted base-branch tooling and parse source snapshots as untrusted data. Never execute untrusted PR scripts, builds or dependencies in a privileged workflow. Unauthorized fork events cannot invoke model or write credentials.
 - Use short-lived, least-privilege credentials. The sync workflow runs `inspect` with read-only access and `publish` with Hub branch and PR write access. The planned `draft` stage will have provider keys and read-only repository access. The workflow uses no model call today, and [`check_workflows.py`](../scripts/check_workflows.py) checks the declared privileges in CI ([ADR-0004](decisions/0004-daily-sync-trigger.md)). No job holds a model key and a write token together.
-- External providers may receive only allowlisted `public` or `externally_approved` sources. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded and default-denied. Provider calls are disabled in P0; the owner allowed enabling them for those sources at the start of P1, behind the per-bundle gate.
+- External providers may receive only allowlisted sources classified `public`. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded and default-denied. Provider calls are disabled in P0. At the start of P1 the owner allowed enabling them behind the per-bundle gate.
 - Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify Cloudflare Access before serving internal material (D4).
 
 ## 9. Spare-credit recurring job
@@ -93,7 +93,7 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 **Planned (D6). Implementation and enablement are pending.**
 
 - After the first verified doc-sync run, use scheduled GitHub Actions for bounded evidence reviews against the current SHA, drift or stale reports, and catalog coverage gaps. Submit changes as proposals through the same docs PR checks and human approval. No always-on service is needed.
-- Restrict input to allowlisted sources classified `public` or `externally_approved` (D3). Require working collectors, validators, a usage journal and `EXTERNAL_LLM_ENABLED=true`.
+- Restrict input to allowlisted sources classified `public` (D3). Require working collectors, validators, a usage journal and `EXTERNAL_LLM_ENABLED=true`.
 - Credits renew on each billing date and expire. Read per-cycle limits from `MONTHLY_ANTHROPIC_BUDGET_USD` (200) and `MONTHLY_OPENAI_BUDGET_USD` (100). Use the journal as the record of spend across doc-sync and scheduled runs. Stop before a call would exceed the provider's remaining budget and bound retries. Record provider, model, tokens, estimated cost, result and failure reason without sensitive source content.
 - The billing dates and API visibility of unused credit are unverified.
 

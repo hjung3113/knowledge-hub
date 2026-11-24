@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -21,18 +20,6 @@ if str(SCRIPTS_DIR) not in sys.path:
 import validate_contracts as vc  # noqa: E402
 
 
-def canonical_entry_hash(entry: dict) -> str:
-    """Hash a snapshot entry as canonical UTF-8 JSON (same canonicalization as proposal_hash)."""
-    canonical = json.dumps(
-        entry,
-        sort_keys=True,
-        separators=(",", ":"),
-        ensure_ascii=False,
-        allow_nan=False,
-    )
-    return "sha256:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-
-
 def load_policy(policy_path: Path = DEFAULT_POLICY) -> tuple[str, dict[str, str]]:
     data = vc.read_json(policy_path)
     default = data["default_classification"]
@@ -44,13 +31,6 @@ def classify_repository(repository: str, default: str, repos: dict[str, str]) ->
     return repos.get(vc.repository_key(repository), default)
 
 
-def _read_snapshot_with_header(directory: Path, kind: str) -> tuple[dict, vc.Snapshot]:
-    filename = vc.SNAPSHOT_TYPES[kind][0]
-    raw = vc.read_json(directory / filename)
-    snap = vc.read_snapshot(directory, kind)
-    return raw["snapshot"], snap
-
-
 def _expected_source_fields(
     loc: dict,
     *,
@@ -60,7 +40,7 @@ def _expected_source_fields(
     snapshots_dir: Path,
     policy: tuple[str, dict[str, str]],
     blob_cache: dict[str, dict[str, TreeBlob]],
-    snapshot_cache: dict[str, tuple[dict, vc.Snapshot]],
+    snapshot_cache: dict[str, vc.Snapshot],
 ) -> dict:
     kind = loc["kind"]
     src_repo = loc.get("repository", default_repository)
@@ -75,8 +55,8 @@ def _expected_source_fields(
         raise ValueError(f"source {loc['ref']}: kind {kind!r} cannot be resolved offline")
 
     if kind not in snapshot_cache:
-        snapshot_cache[kind] = _read_snapshot_with_header(snapshots_dir, kind)
-    snap_header, snap = snapshot_cache[kind]
+        snapshot_cache[kind] = vc.read_snapshot(snapshots_dir, kind)
+    snap = snapshot_cache[kind]
     if vc.repository_key(snap.repository) != vc.repository_key(src_repo):
         raise ValueError(f"source {loc['ref']}: snapshot repository {snap.repository!r} != {src_repo!r}")
     if snap.revision.lower() != src_rev.lower():
@@ -123,13 +103,11 @@ def _expected_source_fields(
             lines = split_lines_keepends(blob.data)
             target_bytes = b"".join(lines[start_line - 1 : end_line])
             content_hash = "sha256:" + hashlib.sha256(target_bytes).hexdigest()
-            derived_locator = f"{path}#L{start_line}-L{end_line}" if "end_line" in loc else f"{path}#L{start_line}"
         else:
             content_hash = blob.sha256
-            derived_locator = path
+        derived_locator = vc.git_display_locator(loc)
     else:
-        content_hash = canonical_entry_hash(entry)
-        derived_locator = snap_header["locator"] if kind in ("storybook", "endpoint") else entry["locator"]
+        derived_locator, content_hash = vc.snapshot_evidence(kind, snap, entry)
 
     if "locator" in loc and loc["locator"] != derived_locator:
         raise ValueError(f"source {loc['ref']}: locator drift ({loc['locator']!r} != {derived_locator!r})")
@@ -178,7 +156,7 @@ def export_bundle(
 
     policy = load_policy(policy_path)
     blob_cache: dict[str, dict[str, TreeBlob]] = {}
-    snapshot_cache: dict[str, tuple[dict, vc.Snapshot]] = {}
+    snapshot_cache: dict[str, vc.Snapshot] = {}
 
     sources = [
         _expected_source_fields(
@@ -232,7 +210,7 @@ def check_bundle(
     bundle = vc.read_json(bundle_path)
     policy = load_policy(policy_path)
     blob_cache: dict[str, dict[str, TreeBlob]] = {}
-    snapshot_cache: dict[str, tuple[dict, vc.Snapshot]] = {}
+    snapshot_cache: dict[str, vc.Snapshot] = {}
 
     if spec_path is not None:
         spec = vc.read_json(spec_path)
