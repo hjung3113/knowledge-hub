@@ -51,6 +51,8 @@ class CheckWorkflowsTests(unittest.TestCase):
             workflow["env"] = {"VALUE": value}
         elif location == "job-env":
             job["env"] = {"VALUE": value}
+        elif location == "step-env":
+            step["env"] = {"VALUE": value}
         elif location == "run":
             step["run"] = f'printf "%s\\n" "{value}"'
         else:
@@ -89,6 +91,68 @@ class CheckWorkflowsTests(unittest.TestCase):
                     self.assertEqual([v.rule_id for v in violations], ["WF-EXPR-IN-RUN"])
                     self.assertEqual(self._check_expression(expr, "job-env"), [])
         self.assertEqual(self._check_expression("needs.inspect.outputs.decision == 'draft'", "if"), [])
+
+    def test_event_array_index_passes_through_env_and_implicit_conditions(self):
+        for location, expr in (
+            ("workflow-env", "github.event.commits[0].id"),
+            ("job-env", "github['event']['commits'][12]['id']"),
+            ("step-env", 'GitHub [ "EvEnT" ].CoMmItS [ 0 ] .ID'),
+            ("if", "github.event.commits[0].id != ''"),
+            ("job-env", "github.event.commits[0].added[1]"),
+            ("job-env", "github.event.pull_request.labels[007].name"),
+            ("step-env", "github.event.workflow_run.pull_requests[0]['number']"),
+        ):
+            with self.subTest(location=location, expr=expr):
+                self.assertEqual(self._check_expression(expr, location), [])
+
+    def test_event_array_index_requires_env_handover_in_run(self):
+        for expr in (
+            "github.event.commits[0].id",
+            "github['event']['commits'][12]['id']",
+            'GitHub [ "EvEnT" ].CoMmItS [ 0 ] .ID',
+            "github.event.commits[0].added[1]",
+            "github.event.pull_request.labels[0].name",
+        ):
+            with self.subTest(expr=expr):
+                violations = self._check_expression(expr, "run")
+                self.assertEqual([v.rule_id for v in violations], ["WF-EXPR-IN-RUN"])
+
+    def test_event_array_index_keeps_parsing_following_selectors(self):
+        for tail in ("[matrix.key]", "[format('id')]", ".*", "[*]", ".added[github.run_attempt]", ".added['1']"):
+            for location in ("job-env", "run"):
+                with self.subTest(tail=tail, location=location):
+                    violations = self._check_expression(f"github.event.commits[0]{tail}", location)
+                    self.assertEqual([v.rule_id for v in violations], ["WF-EXPR-PATH"])
+
+    def test_event_array_rejects_non_integer_selectors(self):
+        for key in (
+            "matrix.key", "format('0')", "*", "0.5", "-1", "'0'", '"0"', "0x0", "0 + 1", "1 2",
+            "' 0 '", "'1e0'", "'0x0'", "''",
+        ):
+            for location in ("job-env", "run"):
+                with self.subTest(key=key, location=location):
+                    violations = self._check_expression(f"github.event.commits[{key}].id", location)
+                    self.assertEqual([v.rule_id for v in violations], ["WF-EXPR-PATH"])
+
+    def test_integer_indexes_are_rejected_on_object_paths(self):
+        for obj in (
+            "github", "github.event", "github.head_ref", "needs", "needs.inspect", "needs.inspect.outputs",
+            "steps", "steps.x", "steps.x.outputs", "env", "inputs", "matrix", "vars",
+        ):
+            with self.subTest(obj=obj):
+                violations = self._check_expression(f"{obj}[0]", "job-env")
+                self.assertEqual([v.rule_id for v in violations], ["WF-EXPR-PATH"])
+
+    def test_integer_indexes_preserve_secret_scope_and_privilege_checks(self):
+        for expr in ("secrets[0]", "secrets['KEY'][0]", "secrets.GITHUB_TOKEN[0]"):
+            for location, write, expected in (
+                ("workflow-env", False, ["WF-SECRETS"]),
+                ("job-env", False, ["WF-SECRETS"]),
+                ("job-env", True, ["WF-SECRETS", "WF-SECRET-WRITE"]),
+            ):
+                with self.subTest(expr=expr, location=location, write=write):
+                    violations = self._check_expression(expr, location, write=write)
+                    self.assertEqual([v.rule_id for v in violations], expected)
 
     def test_unresolved_secret_paths_are_rejected(self):
         for expr in ("secrets[format('KEY')]", "secrets[env.X]", "secrets.*", "toJSON(secrets)", "secrets"):

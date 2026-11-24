@@ -13,10 +13,11 @@ if str(ROOT) not in sys.path:
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-from automation.collectors._git import read_tree_blobs  # noqa: E402
+from automation.collectors._git import TreeBlob, read_tree_blobs  # noqa: E402
 from automation.collectors.bundle import check_bundle, export_bundle  # noqa: E402
 from automation.collectors.snapshot import (  # noqa: E402
     build_component_props_snapshot,
+    build_db_views_snapshot,
     collect_snapshots,
     dump_json,
 )
@@ -156,6 +157,41 @@ def _write_raw_storybook(path: Path) -> None:
 
 
 class SnapshotAndBundleTests(unittest.TestCase):
+    def test_unresolved_view_snapshot_hashes_entire_statements(self):
+        static = 'ALTER VIEW core.missing RENAME TO "new;name";'
+        move = 'ALTER MATERIALIZED VIEW core.missing SET SCHEMA "new  schema";'
+        dynamic = """DO LANGUAGE plpgsql $body$ BEGIN
+  EXECUTE format('ALTER VIEW core.%I RENAME TO %I', 'old;view', 'new  name');
+END $body$;"""
+        path = "apps/platform-api/migrations/0001_change.sql"
+
+        def hashes(sql):
+            data = sql.encode("utf-8")
+            blob = TreeBlob(path, "", "100644", len(data), data, False, False, sql.count("\n"))
+            snapshot = build_db_views_snapshot({path: blob}, "example/platform", "a" * 40)
+            changes = snapshot["unresolved"]
+            self.assertEqual([change["kind"] for change in changes], ["rename", "set_schema", "dynamic_alter"])
+            for change in changes:
+                self.assertRegex(change.get("content_hash", ""), r"^sha256:[a-f0-9]{64}$")
+            return [change["content_hash"] for change in changes]
+
+        sql = "\n".join((static, move, dynamic))
+        original = hashes(sql)
+        self.assertEqual(hashes(sql), original)
+        formatted = sql.replace("VIEW core.missing", "VIEW /* comment */  core.missing")
+        formatted = formatted.replace("  EXECUTE", "  -- comment\n\tEXECUTE").removesuffix(";")
+        self.assertEqual(hashes(formatted), original)
+        self.assertEqual(hashes(sql + "\nSELECT 1;"), original)
+        for index, (before, after) in enumerate((
+            ('"new;name"', '"new;other"'),
+            ('"new  schema"', '"new schema"'),
+            ("'new  name'", "'new name'"),
+        )):
+            with self.subTest(before=before):
+                changed = hashes(sql.replace(before, after))
+                self.assertNotEqual(changed[index], original[index])
+                self.assertEqual(changed[:index] + changed[index + 1:], original[:index] + original[index + 1:])
+
     @NEEDS_TS_PARSER
     def test_synthetic_detail_drawer_preserves_variant_requirements(self):
         # Synthetic TypeScript, with one omitted prop and two explicit never declarations.
@@ -281,7 +317,8 @@ export function DetailDrawer(props: DetailDrawerProps) { return null; }
                 ],
             )
             self.assertEqual(
-                views.get("unresolved"),
+                [{key: value for key, value in change.items() if key != "content_hash"}
+                 for change in views["unresolved"]],
                 [
                     {"file": "apps/platform-api/migrations/0005_unresolved.sql", "line": 1,
                      "kind": "rename", "source": {"schema": "core", "view": "missing"},
