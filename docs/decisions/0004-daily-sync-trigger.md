@@ -21,7 +21,7 @@ against `.github/workflow-policy.json` in CI.
 | Job | Token permissions | Secrets | Reads the platform repo | Does |
 | --- | --- | --- | --- | --- |
 | `inspect` | `contents: read` | none | yes, as data | Resolves the merged SHA range, regenerates snapshots, runs impact analysis, exports source bundles |
-| `draft` | `contents: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Classification gate, budget check, provider calls, proposal and verdict validation |
+| `draft` | `contents: read`, `pull-requests: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Finds open batch branches, applies source and budget gates, calls providers, validates proposals and verdicts |
 | `publish` | `contents: write`, `pull-requests: write` | none | no | Re-validates the artifacts, renders MDX, updates the day's branch and docs PR |
 
 Rules that hold across the jobs:
@@ -38,8 +38,9 @@ Rules that hold across the jobs:
   provider and treats the `draft` artifacts as untrusted input that must pass every gate again.
 - `publish` writes only to `docs-sync/<batch date>` (the rolling docs PR branch) and to `sync-journal` (the
   append-only usage journal). It never pushes to `main` and never force-pushes.
-- The batch key is the source repository plus the batch date. A run whose base, head and bundle hashes equal the
-  previous run's stops before any provider call. Runs are serialized with a workflow-level `concurrency` group.
+- The batch key is the source repository plus the batch date. Provider jobs use the document ID, full input hash
+  and stage across batch dates. Recorded jobs make no repeat call for that input. Runs are serialized with a
+  workflow-level `concurrency` group.
 - A missing provider key, `EXTERNAL_LLM_ENABLED` other than `true`, or an exhausted budget ends `draft` successfully
   with one clear log line; the run still reports the impact analysis.
 

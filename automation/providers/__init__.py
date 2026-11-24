@@ -3,8 +3,9 @@
 from dataclasses import dataclass
 
 
-HTTP_RETRIES = 2
-OUTPUT_TOKENS = 8192
+HTTP_RETRIES = 0
+READ_TIMEOUT_SECONDS = 600
+OUTPUT_TOKENS = 16_000
 
 
 @dataclass(frozen=True)

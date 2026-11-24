@@ -6,7 +6,7 @@ from automation.render import escape_text, render_model_sections, render_proposa
 from automation.sync.artifacts import check_location
 from automation.sync.draft import REASONS, artifact_names, read_optional, reusable
 from automation.sync.evidence import Evidence, bundles_in
-from automation.sync.journal import job_id, local_entries
+from automation.sync.journal import find_entry, job_id, local_entries, result_path
 from automation.sync.model_output import validate_proposal, validate_review
 from automation.sync.pages import DOCS, document_slug, summary_proposal
 
@@ -57,10 +57,47 @@ def pending_journal(run_dir, impact):
     return entries
 
 
-def read_status(path, doc_ids):
+def journal_results(run_dir, root, impact, pending):
+    if not any(entry["outcome"] == "succeeded" for entry in pending.values()):
+        return {}
+    try:
+        bundles = bundles_in(run_dir, impact)
+        evidence = Evidence(run_dir, root, impact)
+    except (OSError, ValueError, KeyError, TypeError):
+        # The money record must survive an invalid output or evidence artifact.
+        return {}
+    results = {}
+    for doc in impact["documents"]:
+        if doc["decision"] != "review":
+            continue
+        draft_entry = pending.get(job_id(impact, doc, "draft"))
+        review_entry = pending.get(job_id(impact, doc, "review"))
+        data = run_dir / "draft" / document_slug(doc["doc_id"])
+        try:
+            bundle = bundles[doc["doc_id"]]
+            proposal = read_optional(data / "proposal.json")
+            validate_proposal(proposal, bundle)
+            sensitivity = evidence.validate_bundle(doc, bundle)
+            evidence.payload(doc, bundle)
+            if reusable(draft_entry, proposal) and draft_entry["sensitivity"] == sensitivity:
+                results[result_path(impact, doc, "draft")] = proposal
+            if review_entry and review_entry["sensitivity"] == sensitivity:
+                review = {
+                    "verdicts": read_optional(data / "verdicts.json"),
+                    "missing_evidence": read_optional(data / "missing-evidence.json"),
+                }
+                if reusable(review_entry, review):
+                    validate_review(review["verdicts"], review["missing_evidence"], proposal, review_entry["model"])
+                    results[result_path(impact, doc, "review")] = review
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return results
+
+
+def read_status(path, doc_ids, job_failed):
     value = read_optional(path)
     if value is None:
-        return "draft_skipped", {}
+        return ("draft_failed" if job_failed else "draft_skipped"), {}
     if not isinstance(value, dict) or set(value) - {"state", "documents", "reason"}:
         raise ValueError("invalid draft status")
     state, documents = value.get("state"), value.get("documents")
@@ -79,9 +116,10 @@ def read_status(path, doc_ids):
     return reason or "draft_unavailable", documents
 
 
-def model_files(run_dir, root, impact, journal, files):
+def model_files(run_dir, root, impact, journal, files, *, job_failed=False):
     docs = [doc for doc in impact["documents"] if doc["decision"] == "review"]
-    default_reason, outcomes = read_status(run_dir / "draft" / "status.json", {doc["doc_id"] for doc in docs})
+    default_reason, outcomes = read_status(run_dir / "draft" / "status.json",
+                                           {doc["doc_id"] for doc in docs}, job_failed)
     if not (run_dir / "proposals").exists():
         if any(outcome["draft"] == "succeeded" for outcome in outcomes.values()):
             raise ValueError("model output has no inspected proposal")
@@ -95,6 +133,11 @@ def model_files(run_dir, root, impact, journal, files):
         doc_id = doc["doc_id"]
         bundle = bundles[doc_id]
         relative, deterministic, deterministic_bundle = summary_proposal(impact, doc, bundle)
+        historical, historical_proposal, historical_bundle = summary_proposal(impact, doc, bundle, historical=True)
+        if DOCS / historical in files:
+            if DOCS / relative in files:
+                raise ValueError("ambiguous change-summary pages")
+            relative, deterministic, deterministic_bundle = historical, historical_proposal, historical_bundle
         page = DOCS / relative
         if page not in files:
             raise ValueError("inspected change-summary page missing")
@@ -108,7 +151,7 @@ def model_files(run_dir, root, impact, journal, files):
         evidence.payload(doc, bundle)
         data = run_dir / "draft" / document_slug(doc_id)
         proposal = read_optional(data / "proposal.json")
-        draft_entry = journal.get(job_id(impact, doc, "draft"))
+        draft_entry = find_entry(journal, impact, doc, "draft")
         if not reusable(draft_entry, proposal) or draft_entry["sensitivity"] != sensitivity:
             raise ValueError("proposal does not match the usage journal")
         validate_proposal(proposal, bundle)
@@ -121,7 +164,7 @@ def model_files(run_dir, root, impact, journal, files):
             verdicts = read_optional(data / "verdicts.json")
             missing = read_optional(data / "missing-evidence.json")
             review = {"verdicts": verdicts, "missing_evidence": missing}
-            review_entry = journal.get(job_id(impact, doc, "review"))
+            review_entry = find_entry(journal, impact, doc, "review")
             if not reusable(review_entry, review) or review_entry["sensitivity"] != sensitivity:
                 raise ValueError("verdicts do not match the usage journal")
             review_model = review_entry["model"]

@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 from uuid import uuid4
 
-from automation.providers import HTTP_RETRIES
+from automation.providers import HTTP_RETRIES, READ_TIMEOUT_SECONDS
 
 
 def endpoint(request):
@@ -95,7 +95,8 @@ def provider_client(provider, credential, credentials, observation, *, transport
         sdk = OpenAI
         options = {"base_url": "https://api.openai.com/v1"}
     try:
-        with sdk(api_key=credential, max_retries=HTTP_RETRIES, timeout=45.0,
+        with sdk(api_key=credential, max_retries=HTTP_RETRIES,
+                 timeout=httpx2.Timeout(READ_TIMEOUT_SECONDS, connect=5.0, write=30.0, pool=5.0),
                  http_client=DefaultHttpxClient(transport=Transport(retries=0), trust_env=False,
                                                follow_redirects=False),
                  **options) as client:

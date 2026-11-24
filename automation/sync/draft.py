@@ -5,6 +5,7 @@ from dataclasses import replace
 from pathlib import Path
 from decimal import InvalidOperation
 import os
+import re
 import subprocess
 import sys
 
@@ -15,7 +16,10 @@ from automation.providers.transport import Exchange, provider_client
 from automation.sync.artifacts import ATLAS, check_location, validate_impact, write_json
 from automation.sync.evidence import Evidence, SourceDenied, bundles_in, canonical_json
 from automation.sync.inputs import git
-from automation.sync.journal import Budget, append, branch_entries, job_id, journal_entry, local_entries, now
+from automation.sync.journal import (
+    JOURNAL_REF, Budget, branch_entries, find_entry, journal_entry, local_entries, now, read_ref_json,
+    result_path, write_entry,
+)
 from automation.sync.model_output import bind_review, validate_proposal, validate_review
 from automation.sync.pages import document_slug
 
@@ -67,19 +71,34 @@ def artifact_names(impact, doc):
                  for suffix in ("", ".review", ".receipt"))
 
 
-def read_batch_result(root, impact, doc):
-    ref = f"refs/remotes/origin/docs-sync/{impact['batch_date']}"
-    if git(root, "show-ref", "--verify", "--quiet", ref, check=False):
-        return {}, None, None
-    p, r, receipt = artifact_names(impact, doc)
-    def read(path):
-        spec = f"{ref}:{path.as_posix()}"
-        return (None if git(root, "cat-file", "-e", spec, check=False)
-                else vc.parse_json(git(root, "show", spec)))
-    value = read(receipt)
-    if not isinstance(value, dict) or value.get("input_hash") != impact["input_hash"]:
-        return {}, None, None
-    return value, read(p), read(r)
+def batch_refs(root):
+    prefix = "refs/remotes/origin/"
+    default = prefix + os.environ.get("HUB_DEFAULT_BRANCH", "main")
+    refs = [default] if git(root, "show-ref", "--verify", "--quiet", default, check=False) == 0 else ["HEAD"]
+    if path := os.environ.get("DOCS_SYNC_OPEN_BRANCHES_FILE"):
+        branches = Path(path).read_text(encoding="utf-8").splitlines()
+    else:
+        branches = [ref.removeprefix(prefix) for ref in git(
+            root, "for-each-ref", "--format=%(refname)", prefix + "docs-sync/"
+        ).splitlines()]
+    refs.extend(prefix + branch for branch in sorted(set(branches), reverse=True)
+                if re.fullmatch(r"docs-sync/\d{4}-\d{2}-\d{2}", branch))
+    return refs
+
+
+def read_batch_results(root, refs, impact, doc):
+    slug = document_slug(doc["doc_id"])
+    for ref in refs:
+        if git(root, "rev-parse", "--verify", ref, check=False):
+            continue
+        paths = git(root, "ls-tree", "-r", "--name-only", ref, "--", "atlas/proposals").splitlines()
+        for path in reversed(paths):
+            if re.fullmatch(rf"atlas/proposals/\d{{4}}-\d{{2}}-\d{{2}}-{re.escape(slug)}\.receipt\.json", path):
+                receipt = read_ref_json(root, ref, Path(path))
+                if isinstance(receipt, dict) and receipt.get("input_hash") == impact["input_hash"]:
+                    stem = path.removesuffix(".receipt.json")
+                    yield (read_ref_json(root, ref, Path(stem + ".json")),
+                           read_ref_json(root, ref, Path(stem + ".review.json")))
 
 
 def read_optional(path):
@@ -93,7 +112,7 @@ def reusable(entry, value):
 
 
 class DraftRun:
-    def __init__(self, run_dir, root, impact, keys, client_factory):
+    def __init__(self, run_dir, root, impact, keys, client_factory, limit):
         self.root, self.impact, self.keys = root, impact, keys
         self.out = run_dir / "draft"
         self.journal = self.out / "journal.jsonl"
@@ -107,6 +126,8 @@ class DraftRun:
             self.entries[key] = entry
         self.budget = Budget(root, self.entries)
         self.client_factory = client_factory
+        self.refs = batch_refs(root)
+        self.remaining = dict.fromkeys(PROVIDERS, limit)
         self.system = {
             stage: (root / "apps/agent/prompts" / f"{stage}.md").read_text(encoding="utf-8")
             for stage in PROVIDERS
@@ -114,11 +135,12 @@ class DraftRun:
 
     def keep(self, entry):
         key = entry["job_id"]
-        if key not in self.local:
-            append(self.journal, entry)
-            self.local[key] = self.entries[key] = entry
+        write_entry(self.journal, self.local, entry)
+        self.local[key] = self.entries[key] = entry
 
-    def run_call(self, stage, doc, payload, sensitivity, validator):
+    def run_call(self, stage, doc, payload, sensitivity, validator, save):
+        if self.remaining[stage] == 0:
+            return None, "doc_limit"
         provider, default_model, adapter = PROVIDERS[stage]
         model = os.environ.get(f"{provider.upper()}_MODEL") or default_model
         data = canonical_json(payload)
@@ -129,27 +151,35 @@ class DraftRun:
             reason = "no_price"
         else:
             wire = (anthropic_client.proposal_schema() if stage == "draft" else openai_client.REVIEW_SCHEMA)
-            reserve = self.budget.per_attempt(provider, model, counted_bytes(self.system[stage], data,
-                                                                            canonical_json(wire)))
+            reserve = self.budget.reserve(provider, model, counted_bytes(self.system[stage], data,
+                                                                         canonical_json(wire)))
             if not self.budget.allows(provider, reserve, now().date()):
                 reason = "budget_exceeded"
         cost = 0
+        reservation = None
         if reason:
             result = Result(model, failure="budget_exceeded")
         else:
+            reservation = journal_entry(self.impact, doc, provider, Result(model), sensitivity, reserve, None)
+            reservation["outcome"] = "reserved"
+            self.keep(reservation)
+            self.remaining[stage] -= 1
             observation = Exchange()
-            with self.client_factory(provider, self.keys[stage], tuple(filter(None, self.keys.values())),
-                                     observation) as client:
-                result = adapter(client, model=model, system=self.system[stage], data=data)
-            uncertain = max(result.uncertain_attempts, observation.uncertain_attempts)
-            cost = reserve * uncertain
+            try:
+                with self.client_factory(provider, self.keys[stage], tuple(filter(None, self.keys.values())),
+                                         observation) as client:
+                    result = adapter(client, model=model, system=self.system[stage], data=data)
+            except Exception:
+                # SDK exceptions may contain request metadata. Keep the durable reservation.
+                return None, "validation_failed"
+            cost = reserve if not result.usage else 0
             try:
                 for usage in result.usage:
                     cost += self.budget.cost(provider, usage)
                 if result.model not in self.budget.prices[provider]:
                     raise KeyError("unpriced answering model")
             except KeyError:
-                cost = max(cost, reserve * (1 + uncertain))
+                cost = max(cost, reserve)
                 result = replace(result, model="unpriced-model", value=None, failure="budget_exceeded")
                 reason = "no_price"
         value = output_hash = None
@@ -163,7 +193,12 @@ class DraftRun:
             except (ValueError, UnicodeError):
                 value = None
                 result = replace(result, value=None, failure="validation_failed")
-        self.keep(journal_entry(self.impact, doc, provider, result, sensitivity, cost, output_hash))
+        if value is not None:
+            save(value)
+        entry = journal_entry(self.impact, doc, provider, result, sensitivity, cost, output_hash)
+        if reservation:
+            entry["recorded_at"] = reservation["recorded_at"]
+        self.keep(entry)
         return value, reason or result.failure
 
     def document(self, doc, bundle, payload, sensitivity):
@@ -171,51 +206,60 @@ class DraftRun:
         check_location(target, allow_missing=True, directory=True)
         proposal_file = target / "proposal.json"
         verdict_file, missing_file = target / "verdicts.json", target / "missing-evidence.json"
-        key, review_key = (job_id(self.impact, doc, stage) for stage in PROVIDERS)
-        receipt, committed, committed_review = read_batch_result(self.root, self.impact, doc)
-        entry = self.entries.get(key)
-        proposal = read_optional(proposal_file)
+        entry = find_entry(self.entries, self.impact, doc, "draft")
+        review_entry = find_entry(self.entries, self.impact, doc, "review")
+        # Materialize candidates once so the review can come from a different
+        # copy of the same proposal, such as a later publication of its verdicts.
+        committed = list(read_batch_results(self.root, self.refs, self.impact, doc))
+        local_proposal = proposal = read_optional(proposal_file)
         if not reusable(entry, proposal):
-            proposal = committed
+            cached = read_ref_json(self.root, JOURNAL_REF, result_path(self.impact, doc, "draft"))
+            proposal = next((value for value in (cached, *(item[0] for item in committed))
+                             if reusable(entry, value)), None)
         if reusable(entry, proposal):
             validate_proposal(proposal, bundle)
-            self.keep(entry)
+            if proposal != local_proposal:
+                write_json(proposal_file, proposal)
         elif entry is not None:
-            self.keep(entry)
             return {"draft": entry.get("failure_reason_code", "already_attempted"), "review": "draft_unavailable"}
-        elif receipt:
+        elif committed:
             return {"draft": "already_attempted", "review": "draft_unavailable"}
         else:
             def validated(result):
                 validate_proposal(result.value, bundle)
                 return result.value
-            proposal, reason = self.run_call("draft", doc, payload, sensitivity, validated)
+            proposal, reason = self.run_call("draft", doc, payload, sensitivity, validated,
+                                             lambda value: write_json(proposal_file, value))
             if reason:
                 return {"draft": reason, "review": "draft_unavailable"}
-        write_json(proposal_file, proposal)
-
-        if not self.keys["review"]:
-            return {"draft": "succeeded", "review": "openai_key_missing"}
         verdicts, missing = read_optional(verdict_file), read_optional(missing_file)
-        review = {"verdicts": verdicts, "missing_evidence": missing} if verdicts is not None and missing is not None else None
-        entry = self.entries.get(review_key)
-        if not reusable(entry, review):
-            review = committed_review
-        if reusable(entry, review):
-            validate_review(review["verdicts"], review["missing_evidence"], proposal, entry["model"])
-            self.keep(entry)
-        elif entry is not None:
-            self.keep(entry)
-            return {"draft": "succeeded", "review": entry.get("failure_reason_code", "already_attempted")}
+        local_review = review = ({"verdicts": verdicts, "missing_evidence": missing}
+                                 if verdicts is not None and missing is not None else None)
+        if not reusable(review_entry, review):
+            cached = read_ref_json(self.root, JOURNAL_REF, result_path(self.impact, doc, "review"))
+            review = next((value for value in (cached, *(item[1] for item in committed))
+                           if reusable(review_entry, value)), None)
+
+        def save_review(value):
+            write_json(verdict_file, value["verdicts"])
+            write_json(missing_file, value["missing_evidence"])
+
+        if reusable(review_entry, review):
+            validate_review(review["verdicts"], review["missing_evidence"], proposal, review_entry["model"])
+            if review != local_review:
+                save_review(review)
+        elif review_entry is not None:
+            return {"draft": "succeeded", "review": review_entry.get("failure_reason_code", "already_attempted")}
+        elif not self.keys["review"]:
+            return {"draft": "succeeded", "review": "openai_key_missing"}
         else:
             review, reason = self.run_call(
                 "review", doc, dict(payload, untrusted_proposal=proposal), sensitivity,
                 lambda result: bind_review(result.value, proposal, result.model),
+                save_review,
             )
             if reason:
                 return {"draft": "succeeded", "review": reason}
-        write_json(verdict_file, review["verdicts"])
-        write_json(missing_file, review["missing_evidence"])
         return {"draft": "succeeded", "review": "succeeded"}
 
 
@@ -266,24 +310,19 @@ def draft(run_dir, root, *, client_factory=provider_client):
                 documents[doc["doc_id"]] = {"draft": "source_unavailable", "review": "draft_unavailable"}
 
     try:
-        run = DraftRun(run_dir, root, impact, keys, client_factory)
+        run = DraftRun(run_dir, root, impact, keys, client_factory, min(limit, 3))
     except (OSError, ValueError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError):
         return status(out, "skipped", reason="source_unavailable", documents=documents)
     for doc in denied:
-        job = job_id(impact, doc, "draft")
-        run.keep(run.entries.get(job) or journal_entry(
-            impact, doc, "anthropic", Result(PROVIDERS["draft"][1], failure="source_denied"),
-            "unknown", 0, None,
-        ))
+        if find_entry(run.entries, impact, doc, "draft") is None:
+            run.keep(journal_entry(impact, doc, "anthropic", Result(PROVIDERS["draft"][1], failure="source_denied"),
+                                   "unknown", 0, None))
 
-    for index, (doc, bundle, payload, sensitivity) in enumerate(ready):
-        if index >= limit and job_id(impact, doc, "draft") not in run.entries:
-            outcome = {"draft": "doc_limit", "review": "draft_unavailable"}
-        else:
-            try:
-                outcome = run.document(doc, bundle, payload, sensitivity)
-            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
-                outcome = {"draft": "validation_failed", "review": "draft_unavailable"}
+    for doc, bundle, payload, sensitivity in ready:
+        try:
+            outcome = run.document(doc, bundle, payload, sensitivity)
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+            outcome = {"draft": "validation_failed", "review": "draft_unavailable"}
         documents[doc["doc_id"]] = outcome
     outcomes = {result["draft"] for result in documents.values()}
     if "succeeded" not in outcomes and len(outcomes) == 1:

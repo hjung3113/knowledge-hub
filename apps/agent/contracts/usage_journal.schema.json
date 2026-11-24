@@ -64,7 +64,7 @@
     "sensitivity": {
       "enum": ["public", "externally_approved", "internal_only", "restricted", "unknown"]
     },
-    "outcome": {"enum": ["succeeded", "failed", "skipped"]},
+    "outcome": {"enum": ["succeeded", "failed", "skipped", "reserved"]},
     "failure_reason_code": {
       "enum": [
         "provider_error",
@@ -82,13 +82,26 @@
       "then": {"required": ["failure_reason_code"]}
     },
     {
-      "if": {"properties": {"outcome": {"enum": ["succeeded", "skipped"]}}, "required": ["outcome"]},
+      "if": {"properties": {"outcome": {"enum": ["succeeded", "skipped", "reserved"]}}, "required": ["outcome"]},
       "then": {"not": {"required": ["failure_reason_code"]}}
     },
     {
       "if": {"properties": {"outcome": {"const": "succeeded"}}, "required": ["outcome"]},
       "then": {
         "properties": {"result_hash": {"type": "string", "pattern": "^sha256:[a-fA-F0-9]{64}(?![\\s\\S])"}}
+      }
+    },
+    {
+      "if": {"properties": {"outcome": {"const": "reserved"}}, "required": ["outcome"]},
+      "then": {
+        "properties": {
+          "result_hash": {"type": "null"},
+          "estimated_usd": {"exclusiveMinimum": 0},
+          "input_tokens": {"const": 0},
+          "output_tokens": {"const": 0},
+          "cached_tokens": {"const": 0},
+          "cache_write_tokens": {"const": 0}
+        }
       }
     }
   ]

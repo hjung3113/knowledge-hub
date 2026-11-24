@@ -36,7 +36,8 @@
         },
         "draft": {
           "permissions": {
-            "contents": "read"
+            "contents": "read",
+            "pull-requests": "read"
           },
           "secrets": ["ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
           "external_repo": null

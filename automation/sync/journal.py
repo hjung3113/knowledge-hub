@@ -1,18 +1,21 @@
 """Usage journal parsing, cycle budgets, and read-only Git lookups."""
 
 import calendar
+import hashlib
 import json
 import os
 import re
+import tempfile
 from datetime import date, datetime
 from decimal import Decimal
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from automation.collectors.bundle import vc
 from automation.providers import HTTP_RETRIES, OUTPUT_TOKENS, Usage
 from automation.providers.anthropic_client import FALLBACK_MODELS
 from automation.render import validate_shape
-from automation.sync.artifacts import check_location
+from automation.sync.artifacts import JOURNAL_RESULTS, check_location, managed_path
 from automation.sync.inputs import git
 from automation.sync.pages import document_slug
 
@@ -41,8 +44,33 @@ def usage_date(entry):
 
 
 def job_id(impact, doc, stage):
+    digest = hashlib.sha256(doc["doc_id"].encode("utf-8")).hexdigest()
+    return f"sync:{digest}:{impact['input_hash'].split(':')[1]}:{stage}"
+
+
+def result_path(impact, doc, stage):
+    _, document_hash, input_hash, _ = job_id(impact, doc, stage).split(":")
+    suffix = "proposal" if stage == "draft" else "review"
+    return JOURNAL_RESULTS / f"{document_hash}-{input_hash}.{suffix}.json"
+
+
+def find_entry(entries, impact, doc, stage):
+    coordinates = (doc["doc_id"], impact["repository"], impact["head"], impact["base"])
+    key = job_id(impact, doc, stage)
+    if entry := entries.get(key):
+        if (entry["doc_id"], entry["source_repository"], entry["source_revision"],
+                entry.get("base_revision")) != coordinates:
+            raise ValueError("journal job coordinates do not match input")
+        return entry
+    # Old runs recorded a date and a truncated hash. Match their original
+    # input revisions and document before using them to suppress a repeat.
     prefix = impact["input_hash"].split(":")[1][:16]
-    return f"sync:{impact['batch_date']}:{document_slug(doc['doc_id'])}:{prefix}:{stage}"
+    for key, entry in entries.items():
+        legacy = f"sync:{entry['batch_date']}:{document_slug(doc['doc_id'])}:{prefix}:{stage}"
+        if key == legacy and (entry["doc_id"], entry["source_repository"], entry["source_revision"],
+                              entry.get("base_revision")) == coordinates:
+            return entry
+    return None
 
 
 def entry_json(entry):
@@ -66,12 +94,34 @@ def local_entries(path):
     return entries_from(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def append(path, entry):
+def write_entry(path, entries, entry):
     validate_shape(entry, "usage_journal")
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(entry_json(entry))
-        stream.flush()
-        os.fsync(stream.fileno())
+    key = entry["job_id"]
+    if key in entries and entries[key]["outcome"] != "reserved" and entries[key] != entry:
+        raise ValueError("cannot replace a finalized usage entry")
+    updated = dict(entries)
+    updated[key] = entry
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=".journal-",
+                                         delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.writelines(map(entry_json, updated.values()))
+            stream.flush()
+            os.fsync(stream.fileno())
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def read_ref_json(root, ref, path):
+    spec = f"{ref}:{path.as_posix()}"
+    if git(root, "cat-file", "-e", spec, check=False) != 0:
+        return None
+    if git(root, "cat-file", "-t", spec).strip() != "blob":
+        return None
+    return vc.parse_json(git(root, "show", spec))
 
 
 def branch_entries(root, ref=JOURNAL_REF, *, commit=None):
@@ -88,6 +138,9 @@ def branch_entries(root, ref=JOURNAL_REF, *, commit=None):
         if not line:
             continue
         metadata, path = line.split("\t", 1)
+        relative = Path(path)
+        if relative.parent == JOURNAL_RESULTS and managed_path(relative) and metadata.startswith("100644 blob "):
+            continue
         if not JOURNAL_PATH.fullmatch(path) or not metadata.startswith("100644 blob "):
             raise ValueError("invalid journal branch path")
         text = git(root, "show", f"{commit}:{path}")
@@ -159,9 +212,11 @@ class Budget:
                            for name in ("claude-opus-4-8", "claude-opus-5"))
         return primary
 
-    def allows(self, provider, per_attempt, today):
+    def reserve(self, provider, model, text_bytes):
+        return self.per_attempt(provider, model, text_bytes) * (1 + HTTP_RETRIES)
+
+    def allows(self, provider, reserve, today):
         start = cycle_start(today, self.days[provider])
-        reserve = per_attempt * (1 + HTTP_RETRIES)
         dev = monthly = Decimal(0)
         for entry in self.entries.values():
             cost = amount(entry["estimated_usd"])

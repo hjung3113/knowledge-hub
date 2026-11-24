@@ -78,16 +78,19 @@ jobs:
     if: needs.inspect.outputs.decision == 'publish' && !inputs.dry_run && github.ref_name == github.event.repository.default_branch
     needs: inspect
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 80
     permissions:
       contents: read
+      pull-requests: read
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_name: ${{ steps.artifact.outputs.name }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ needs.inspect.outputs.hub_sha }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: docs-sync
@@ -97,9 +100,22 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pip install --require-hashes -r requirements-providers.txt
+      - name: Identify open batch branches
+        if: vars.EXTERNAL_LLM_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          DOCS_SYNC_OPEN_BRANCHES_FILE: ${{ runner.temp }}/docs-sync-open-branches
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls" --method GET \
+            -f state=open -f base="$HUB_DEFAULT_BRANCH" -F per_page=100 \
+            --jq '.[] | select(.head.repo.id == .base.repo.id) | .head.ref' > "$DOCS_SYNC_OPEN_BRANCHES_FILE"
       - name: Draft and independently review eligible documents
+        timeout-minutes: 66
         env:
           RUN_DIR: ${{ runner.temp }}/docs-sync
+          HUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          DOCS_SYNC_OPEN_BRANCHES_FILE: ${{ runner.temp }}/docs-sync-open-branches
           EXTERNAL_LLM_ENABLED: ${{ vars.EXTERNAL_LLM_ENABLED || 'false' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -114,22 +130,31 @@ jobs:
           SYNC_MAX_INPUT_BYTES: ${{ vars.SYNC_MAX_INPUT_BYTES || '300000' }}
           KH_PROVIDER_RECORD_DIR: ${{ inputs.record_provider_fixtures && format('{0}/provider-fixtures', runner.temp) || '' }}
         run: python -m automation.sync.draft --run-dir "$RUN_DIR" --hub-root .
+      - id: artifact
+        if: always()
+        run: printf 'name=docs-sync-draft-%s\n' "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         id: upload
         if: always()
         with:
-          name: docs-sync-draft
-          path: ${{ runner.temp }}/docs-sync/draft
+          name: ${{ steps.artifact.outputs.name }}
+          path: |
+            ${{ runner.temp }}/docs-sync/impact.json
+            ${{ runner.temp }}/docs-sync/base
+            ${{ runner.temp }}/docs-sync/tree/atlas/bundles
+            ${{ runner.temp }}/docs-sync/tree/atlas/snapshots
+            ${{ runner.temp }}/docs-sync/excerpts
+            ${{ runner.temp }}/docs-sync/draft
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: ${{ always() && inputs.record_provider_fixtures }}
         with:
-          name: provider-fixtures
+          name: provider-fixtures-${{ github.run_attempt }}
           path: ${{ runner.temp }}/provider-fixtures
           if-no-files-found: ignore
 
   publish:
-    if: ${{ !cancelled() && needs.inspect.result == 'success' && needs.inspect.outputs.decision == 'publish' && !inputs.dry_run && github.ref_name == github.event.repository.default_branch }}
+    if: ${{ always() && needs.inspect.result == 'success' && needs.inspect.outputs.decision == 'publish' && !inputs.dry_run && github.ref_name == github.event.repository.default_branch }}
     needs: [inspect, draft]
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -143,22 +168,25 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/download-artifact@v4
-        with:
-          name: docs-sync
-          path: ${{ runner.temp }}/docs-sync
-      - uses: actions/download-artifact@v4
         if: needs.draft.outputs.artifact_id != ''
         with:
-          name: docs-sync-draft
-          path: ${{ runner.temp }}/docs-sync/draft
+          name: ${{ needs.draft.outputs.artifact_name }}
+          path: ${{ runner.temp }}/docs-sync
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: python -m pip install -r requirements-dev.txt
       - name: Persist usage before publication gates
+        if: needs.draft.outputs.artifact_id != ''
         env:
+          GH_TOKEN: ${{ github.token }}
           RUN_DIR: ${{ runner.temp }}/docs-sync
         run: python -m automation.sync.publish --run-dir "$RUN_DIR" --hub-root . --journal-only
+      - uses: actions/download-artifact@v4
+        if: ${{ success() && !cancelled() }}
+        with:
+          name: docs-sync
+          path: ${{ runner.temp }}/docs-sync
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -171,5 +199,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           HUB_INSPECT_SHA: ${{ needs.inspect.outputs.hub_sha }}
+          HUB_DRAFT_RESULT: ${{ needs.draft.result }}
           RUN_DIR: ${{ runner.temp }}/docs-sync
         run: python -m automation.sync.publish --run-dir "$RUN_DIR" --hub-root .

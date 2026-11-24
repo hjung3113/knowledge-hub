@@ -12,12 +12,11 @@ from pathlib import Path
 
 from automation.collectors.bundle import load_policy, vc
 from automation.render import escape_text, one_line
-from automation.sync.artifacts import check_location, checked_relative, managed_directory, validate_impact
+from automation.sync.artifacts import JOURNAL_RESULTS, check_location, checked_relative, managed_directory, validate_impact
 from automation.sync.draft import MESSAGES
-from automation.sync.journal import amount
-from automation.sync.pages import DOCS, LOG, document_slug
+from automation.sync.journal import amount, branch_entries
 from automation.sync.publish_journal import append_to_branch
-from automation.sync.publish_models import model_files, pending_journal
+from automation.sync.publish_models import journal_results, model_files, pending_journal
 
 
 BOT = "github-actions[bot]"
@@ -89,7 +88,7 @@ def artifact_files(run_dir):
     for directory, dirs, names in os.walk(tree, followlinks=False):
         for name in sorted(dirs):
             relative = (Path(directory) / name).relative_to(tree)
-            if not managed_directory(relative):
+            if relative == JOURNAL_RESULTS.parent or not managed_directory(relative):
                 raise ValueError(f"unmanaged artifact path: {relative.as_posix()!r}")
         for name in sorted(names):
             path = Path(directory) / name
@@ -303,29 +302,7 @@ def persist_usage(run_dir, runner):
     impact = vc.read_json(run_dir / "impact.json")
     validate_impact(impact)
     journal = pending_journal(run_dir, impact)
-    append_to_branch(runner, journal)
-
-
-def apply_model_files(run_dir, root, impact, journal, files):
-    historical = {}
-    for doc in impact["documents"]:
-        if doc["decision"] != "review":
-            continue
-        stem = f"{impact['batch_date']}-{document_slug(doc['doc_id'])}"
-        canonical = DOCS / LOG / f"{stem}.mdx"
-        dated = DOCS / LOG / f"{stem}-{impact['head']}.mdx"
-        if dated in files:
-            if canonical in files:
-                raise ValueError("ambiguous change-summary pages")
-            historical[canonical] = dated
-    projection = files.copy()
-    for canonical, dated in historical.items():
-        projection[canonical] = projection.pop(dated)
-    outcomes, missing = model_files(run_dir, root, impact, journal, projection)
-    for canonical, dated in historical.items():
-        projection[dated] = projection.pop(canonical)
-    files.update(projection)
-    return outcomes, missing
+    append_to_branch(runner, journal, journal_results(run_dir, runner.root, impact, journal))
 
 
 def publish(run_dir, root, *, dry_run=False, runner=None):
@@ -350,7 +327,9 @@ def publish(run_dir, root, *, dry_run=False, runner=None):
     repository = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO)
     if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", repository):
         raise ValueError("invalid Hub repository")
-    outcomes, missing = apply_model_files(run_dir, root, impact, journal, files)
+    history = {key: entry for _, entries in branch_entries(root).values() for key, entry in entries.items()}
+    outcomes, missing = model_files(run_dir, root, impact, history | journal, files,
+                                    job_failed=os.environ.get("HUB_DRAFT_RESULT") in {"failure", "cancelled"})
     main_ref, prior, merged = checkout_batch(runner, branch, default)
     stage_tree(runner, root, main_ref, prior, files, removals)
     gates = runner.gates()

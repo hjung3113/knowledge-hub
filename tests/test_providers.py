@@ -14,14 +14,15 @@ import unittest
 from unittest.mock import patch
 
 import test_sync as sync_fixture
+import yaml
 from automation.collectors.bundle import vc
 from automation.providers.anthropic_client import draft_proposal
 from automation.providers.openai_client import review_claims
 from automation.providers.transport import Exchange, provider_client, replay_fixture
-from automation.sync.artifacts import write_json
+from automation.sync.artifacts import managed_path, write_json
 from automation.sync.draft import draft, main as draft_main
 from automation.sync.inspect import inspect
-from automation.sync.journal import JOURNAL_REF, branch_entries, cycle_start
+from automation.sync.journal import JOURNAL_REF, branch_entries, cycle_start, local_entries
 from automation.sync.publish import Runner, persist_usage, publish
 
 
@@ -36,6 +37,7 @@ class Replay:
     def __init__(self, revision="d" * 40, **cases):
         self.revision, self.cases = revision, cases
         self.calls, self.requests = [], []
+        self.sdk_retries = None
 
     @contextmanager
     def __call__(self, provider, key, keys, observation):
@@ -45,7 +47,7 @@ class Replay:
                                              substitutions={"__SOURCE_REVISION__": self.revision},
                                              requests=self.requests)
         with provider_client(provider, key, keys, observation, transport=transport) as client:
-            yield client
+            yield client if self.sdk_retries is None else client.with_options(max_retries=self.sdk_retries)
         complete()
 
 
@@ -63,6 +65,9 @@ class SDKTests(unittest.TestCase):
             for case, failure, count in fixtures:
                 with self.subTest(provider=provider, case=case), patch.dict(os.environ, {}, clear=True):
                     replay = Replay(**{provider: case})
+                    # These fixtures also document the SDK's retry behavior
+                    # when callers opt in. The scheduled path does not retry.
+                    replay.sdk_retries = 2
                     observation = Exchange()
                     with replay(provider, "fixture-only", ("fixture-only",), observation) as client:
                         result = adapter(client, model=model, system="fixture instructions", data="fixture evidence")
@@ -84,6 +89,28 @@ class SDKTests(unittest.TestCase):
         self.assertEqual(result.model, "claude-opus-4-8")
         self.assertEqual([item.model for item in result.usage], ["claude-opus-5-5", "claude-opus-4-8"])
 
+    def test_scheduled_defaults_allow_ten_minutes_without_retrying_paid_requests(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {}, clear=True):
+            path = Path(tmp) / "timeout.json"
+            for provider, adapter, model, token_key in (
+                ("anthropic", draft_proposal, "claude-opus-5-5", "max_tokens"),
+                ("openai", review_claims, "gpt-6.2-sol", "max_output_tokens"),
+            ):
+                fixture = vc.read_json(FIXTURES / provider / "timeout.json")
+                fixture["exchanges"] = fixture["exchanges"][:1]
+                fixture["exchanges"][0]["request"]["body"][token_key] = 16_000
+                write_json(path, fixture)
+                transport, complete = replay_fixture(path)
+                observation = Exchange()
+                with provider_client(provider, "fixture-only", ("fixture-only",), observation,
+                                     transport=transport) as client:
+                    self.assertEqual(client.timeout.read, 600)
+                    self.assertEqual(client.max_retries, 0)
+                    result = adapter(client, model=model, system="fixture instructions", data="fixture evidence")
+                self.assertEqual(result.failure, "timeout")
+                self.assertEqual(observation.uncertain_attempts, 1)
+                complete()
+
     def test_record_and_logs_exclude_headers_and_credentials(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
@@ -92,6 +119,7 @@ class SDKTests(unittest.TestCase):
                 ("openai", review_claims, "gpt-6.2-sol", SYNTHETIC["OPENAI_API_KEY"]),
             ):
                 fixture = json.loads((FIXTURES / provider / "server-error.json").read_text())
+                fixture["exchanges"] = fixture["exchanges"][:1]
                 for exchange in fixture["exchanges"]:
                     exchange["response"]["body"]["error"]["message"] = f"echoed {fake_key}"
                     exchange["response"]["body"]["error"]["Authorization"] = "fixture-header-only"
@@ -282,7 +310,115 @@ class DraftTests(unittest.TestCase):
         result = self.run_draft(run=next_run, root=checkout)
         self.assertEqual(result["documents"]["features/review"], {"draft": "succeeded", "review": "succeeded"})
         self.assertEqual(self.replay.calls, ["anthropic", "openai"])
-        self.assertEqual((next_run / "draft/journal.jsonl").read_text(), (self.run / "draft/journal.jsonl").read_text())
+        self.assertFalse((next_run / "draft/journal.jsonl").exists())
+
+    def test_next_day_reuses_proposal_from_an_unmerged_batch(self):
+        self.run_draft()
+        tomorrow = self.fixture.path / "tomorrow"
+        inspect(self.fixture.repo, sync_fixture.REPOSITORY, self.fixture.head, self.hub,
+                tomorrow, "2026-11-26")
+        self.assertEqual(vc.read_json(tomorrow / "impact.json")["input_hash"],
+                         vc.read_json(self.run / "impact.json")["input_hash"])
+        remote = self.checkout()
+        # Simulate an existing journal from before result files were persisted.
+        with patch("automation.sync.publish.update_pr"), patch("automation.sync.publish.journal_results",
+                                                              return_value={}):
+            publish(self.run, self.hub, runner=FixtureRunner(self.hub))
+        fresh = self.fixture.path / "tomorrow-checkout"
+        sync_fixture.git(self.fixture.path, "clone", str(remote), str(fresh))
+        result = self.run_draft(run=tomorrow, root=fresh)
+        self.assertEqual(result["documents"]["features/review"], {"draft": "succeeded", "review": "succeeded"})
+        self.assertEqual(self.replay.calls, ["anthropic", "openai"])
+        self.assertEqual((tomorrow / "draft/features-review/proposal.json").read_bytes(),
+                         (self.run / "draft/features-review/proposal.json").read_bytes())
+
+    def test_paid_results_survive_publish_gate_failure(self):
+        self.run_draft()
+        next_run = make_run(self.fixture, "retry-after-gates")
+        remote = self.checkout()
+        with self.assertRaises(subprocess.CalledProcessError):
+            publish(self.run, self.hub, runner=FixtureRunner(self.hub, fail=True))
+        fresh = self.fixture.path / "gate-retry-checkout"
+        sync_fixture.git(self.fixture.path, "clone", str(remote), str(fresh))
+        result = self.run_draft(run=next_run, root=fresh)
+        self.assertEqual(result["documents"]["features/review"], {"draft": "succeeded", "review": "succeeded"})
+        self.assertEqual(self.replay.calls, ["anthropic", "openai"])
+        paths = sync_fixture.git(remote, "ls-tree", "-r", "--name-only", "refs/heads/sync-journal").splitlines()
+        results = [Path(path) for path in paths if path.startswith("journal/results/")]
+        self.assertEqual(len(results), 2)
+        self.assertTrue(all(managed_path(path) for path in results))
+        self.assertFalse(managed_path(Path("journal/results/unmanaged.json")))
+        sync_fixture.git(fresh, "switch", "--detach")
+        with redirect_stdout(io.StringIO()) as output:
+            publish(next_run, fresh, dry_run=True, runner=FixtureRunner(fresh))
+        self.assertIn("운영 환경에 배포된 버전", output.getvalue())
+
+    def test_unexpected_review_response_keeps_the_reserved_cost(self):
+        fixtures = self.fixture.path / "unexpected-response"
+        shutil.copytree(FIXTURES, fixtures)
+        path = fixtures / "openai/success.json"
+        value = vc.read_json(path)
+        value["exchanges"][-1]["response"]["body"]["usage"]["input_tokens_details"] = None
+        write_json(path, value)
+        with patch(f"{__name__}.FIXTURES", fixtures):
+            result = self.run_draft()
+        self.assertEqual(self.replay.calls, ["anthropic", "openai"])
+        self.assertEqual(result["documents"]["features/review"], {"draft": "succeeded", "review": "validation_failed"})
+        entries = local_entries(self.run / "draft/journal.jsonl")
+        review, = (entry for entry in entries.values() if entry["provider"] == "openai")
+        self.assertEqual(review["outcome"], "reserved")
+        self.assertGreater(review["estimated_usd"], 0.16)
+
+    def test_interrupt_after_sdk_call_retains_reservation_and_blocks_repeat(self):
+        @contextmanager
+        def interrupt(*args):
+            with self.replay(*args) as client:
+                yield client
+            raise KeyboardInterrupt
+
+        with patch.dict(os.environ, SETTINGS, clear=True), self.assertRaises(KeyboardInterrupt):
+            draft(self.run, self.hub, client_factory=interrupt)
+        path = self.run / "draft/journal.jsonl"
+        entry, = local_entries(path).values()
+        self.assertEqual(entry["outcome"], "reserved")
+        self.assertGreater(entry["estimated_usd"], 0)
+        # With a fresh run directory, only the published reservation prevents the repeat.
+        next_run = make_run(self.fixture, "retry-after-interrupt")
+        remote = self.checkout()
+        persist_usage(self.run, FixtureRunner(self.hub))
+        fresh = self.fixture.path / "interrupt-retry-checkout"
+        sync_fixture.git(self.fixture.path, "clone", str(remote), str(fresh))
+        self.assertEqual(self.run_draft(run=next_run, root=fresh)["reason"], "already_attempted")
+        self.assertEqual(self.replay.calls, ["anthropic"])
+
+    def test_journal_push_rejection_stops_before_publication_gates(self):
+        class RejectJournalPush(FixtureRunner):
+            def git(self, *args, **kwargs):
+                if args[0] == "push":
+                    self.assert_journal_ref(args[-1])
+                    return subprocess.CompletedProcess(args, 1, "", "rejected")
+                return super().git(*args, **kwargs)
+
+            @staticmethod
+            def assert_journal_ref(refspec):
+                if not refspec.endswith(":refs/heads/sync-journal"):
+                    raise AssertionError("attempted docs push after journal rejection")
+
+            def gates(self):
+                raise AssertionError("attempted publication gates after journal rejection")
+
+        self.run_draft()
+        remote = self.checkout()
+        with self.assertRaisesRegex(ValueError, "usage journal push failed"):
+            publish(self.run, self.hub, runner=RejectJournalPush(self.hub))
+        self.assertEqual(sync_fixture.git(remote, "branch", "--list", "docs-sync/*"), "")
+
+    def test_failed_draft_without_status_renders_failure(self):
+        self.checkout()
+        with patch.dict(os.environ, {"HUB_DRAFT_RESULT": "failure"}, clear=True), redirect_stdout(io.StringIO()):
+            publish(self.run, self.hub, dry_run=True, runner=FixtureRunner(self.hub))
+        page, = (self.hub / "apps/docs/content/docs/decisions-operations/sync-log").glob("*.mdx")
+        self.assertIn("모델 초안 작업 실패", page.read_text(encoding="utf-8"))
 
     def test_tampered_review_fails_but_spend_is_persisted(self):
         self.run_draft()
@@ -302,3 +438,18 @@ class CycleTests(unittest.TestCase):
         from datetime import date
         self.assertEqual(cycle_start(date(2026, 3, 1), 31), date(2026, 2, 28))
         self.assertEqual(cycle_start(date(2026, 1, 1), 15), date(2025, 12, 15))
+
+    def test_draft_workflow_keeps_time_and_artifact_handoff_bounded(self):
+        jobs = yaml.safe_load((ROOT / ".github/workflows/docs-sync.yml").read_text())["jobs"]
+        draft_job, publish_job = jobs["draft"], jobs["publish"]
+        draft_step = next(step for step in draft_job["steps"] if "automation.sync.draft" in step.get("run", ""))
+        persist_step = next(step for step in publish_job["steps"] if "--journal-only" in step.get("run", ""))
+        self.assertFalse(draft_job["steps"][0]["with"]["persist-credentials"])
+        self.assertGreater(draft_job["timeout-minutes"], draft_step["timeout-minutes"])
+        self.assertGreater(draft_step["timeout-minutes"], 60)
+        self.assertIn("always()", publish_job["if"])
+        self.assertIn("artifact_id", persist_step["if"])
+        self.assertIn("GH_TOKEN", persist_step["env"])
+        for step in publish_job["steps"][:publish_job["steps"].index(persist_step)]:
+            self.assertNotEqual(step.get("with", {}).get("name"), "docs-sync")
+            self.assertNotIn("setup-node", step.get("uses", ""))
