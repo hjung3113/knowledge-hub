@@ -34,6 +34,7 @@ SNAPSHOT_TYPES = {
     "db_table": ("db-tables.json", "db_schema", "tables", ("schema", "table"), ("schema", "table")),
     "db_view": ("db-views.json", "db_views", "views", ("schema", "view"), ("schema", "view")),
     "route": ("routes.json", "api_routes", "routes", ("method", "path"), ("method", "path")),
+    "component_prop": ("component-props.json", "component_props", "props", ("component", "prop"), ("component", "prop")),
 }
 REPO_NAME_PATTERN = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*$")
 
@@ -418,22 +419,24 @@ def _resolve_atlas_repo_name(catalog_path: Path, bundle_path: Path) -> str | Non
 
 
 def validate_atlas_sets(atlas_dir: Path = ROOT / "atlas") -> tuple[int, list[tuple[str, ValidationResult]]]:
-    """Validate `atlas/catalog/<name>.json` + `atlas/bundles/<name>.json` against `atlas/snapshots/<repo name>/`."""
+    """Validate `atlas/catalog/<name>.json` + `atlas/bundles/<name>.json` and standalone `atlas/bundles/<name>.json` against `atlas/snapshots/<repo name>/`."""
     catalog_dir = atlas_dir / "catalog"
-    if not catalog_dir.is_dir():
-        return 0, []
     bundles_dir = atlas_dir / "bundles"
+    catalog_paths = {p.stem: p for p in sorted(catalog_dir.glob("*.json"))} if catalog_dir.is_dir() else {}
+    bundle_paths = {p.stem: p for p in sorted(bundles_dir.glob("*.json"))} if bundles_dir.is_dir() else {}
+    names = sorted(set(catalog_paths) | set(bundle_paths))
+    if not names:
+        return 0, []
     snapshots_root = atlas_dir / "snapshots"
     results: list[tuple[str, ValidationResult]] = []
-    catalog_paths = sorted(catalog_dir.glob("*.json"))
-    for catalog_path in catalog_paths:
-        name = catalog_path.stem
-        bundle_path = bundles_dir / f"{name}.json"
-        if not bundle_path.is_file():
+    for name in names:
+        catalog_path = catalog_paths.get(name)
+        bundle_path = bundle_paths.get(name)
+        if bundle_path is None:
             res = ValidationResult(issues=[f"atlas {name}: missing bundle"])
             results.append((name, res))
             continue
-        repo_name = _resolve_atlas_repo_name(catalog_path, bundle_path)
+        repo_name = _resolve_atlas_repo_name(catalog_path or bundle_path, bundle_path)
         if repo_name is None:
             res = ValidationResult(issues=[f"atlas {name}: could not determine snapshot repository"])
             results.append((name, res))
@@ -445,7 +448,7 @@ def validate_atlas_sets(atlas_dir: Path = ROOT / "atlas") -> tuple[int, list[tup
             continue
         res = validate_contracts(bundle_path, snapshots=snapshots_dir, catalog=catalog_path)
         results.append((name, res))
-    return len(catalog_paths), results
+    return len(names), results
 
 
 def main(argv: list[str] | None = None) -> int:

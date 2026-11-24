@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -221,6 +222,94 @@ def build_storybook_snapshot(
     }
 
 
+def build_component_props_snapshot(
+    repo_dir: Path,
+    blobs: dict[str, TreeBlob],
+    repository: str,
+    revision: str,
+    components_spec: Path,
+    *,
+    locator: str | None = None,
+) -> dict:
+    spec_data = json.loads(components_spec.read_text(encoding="utf-8"))
+    if spec_data.get("repository") and spec_data["repository"].lower() != repository.lower():
+        raise ValueError(f"components spec repository {spec_data['repository']!r} != {repository!r}")
+    if spec_data.get("revision") and spec_data["revision"].lower() != revision.lower():
+        raise ValueError(f"components spec revision {spec_data['revision']!r} != {revision!r}")
+
+    for comp in spec_data.get("components", []):
+        source_path = comp["source_path"]
+        blob = blobs.get(source_path)
+        if blob is None or blob.is_symlink or blob.is_binary:
+            raise FileNotFoundError(f"component source {source_path!r} missing or not a text blob at {revision}")
+
+    script = Path(__file__).resolve().with_name("_component_props.mjs")
+    try:
+        proc = subprocess.run(
+            ["node", str(script), "--spec", str(components_spec), "--repo-dir", str(repo_dir), "--revision", revision],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except FileNotFoundError as exc:
+        raise RuntimeError("Node.js is required to extract component-props snapshots") from exc
+    if proc.returncode != 0:
+        raise RuntimeError(f"component-props extractor failed: {proc.stderr.strip()}")
+
+    parsed = json.loads(proc.stdout)
+    components: list[dict] = []
+    props: list[dict] = []
+    for item in sorted(parsed["components"], key=lambda entry: entry["name"]):
+        source_path = item["source_path"]
+        blob = blobs[source_path]
+        components.append({
+            "name": item["name"],
+            "package": item["package"],
+            "source_path": source_path,
+            "blob_id": blob.blob_id,
+            "props_type": item["props_type"],
+            "export_line": item["export_line"],
+            "inherited": item["inherited"],
+        })
+        for prop in sorted(item["props"], key=lambda p: p["name"]):
+            prop_entry: dict[str, object] = {
+                "component": item["name"],
+                "prop": prop["name"],
+                "optional": prop["optional"],
+                "type": prop["type"],
+                "line": prop["line"],
+                "locator": f"{source_path}#L{prop['line']}",
+            }
+            if "default" in prop:
+                prop_entry["default"] = prop["default"]
+            if "jsdoc" in prop:
+                prop_entry["jsdoc"] = prop["jsdoc"]
+            props.append(prop_entry)
+
+    repo_root = Path(__file__).resolve().parents[2]
+    resolved_spec = components_spec.resolve()
+    if locator is None:
+        locator = (
+            resolved_spec.relative_to(repo_root).as_posix()
+            if resolved_spec.is_relative_to(repo_root)
+            else components_spec.name
+        )
+
+    return {
+        "snapshot": {
+            "kind": "component_props",
+            "repository": repository,
+            "revision": revision,
+            "locator": locator,
+            "extraction": "TypeScript parser (ts.createSourceFile, parse only) via Node over git show <revision>:<source_path>",
+            "component_count": len(components),
+            "entry_count": len(props),
+        },
+        "components": components,
+        "props": props,
+    }
+
+
 def collect_snapshots(
     repo_dir: Path,
     repository: str,
@@ -231,6 +320,7 @@ def collect_snapshots(
     storybook_fetched_at: str | None = None,
     storybook_deployment: str | None = None,
     storybook_locator: str | None = None,
+    components_spec: Path | None = None,
 ) -> dict[str, int]:
     if not REPO_RE.fullmatch(repository):
         raise ValueError(f"invalid repository name: {repository!r}")
@@ -263,6 +353,17 @@ def collect_snapshots(
     _write_json(out_dir / "db-tables.json", db_tables)
     counts["db_tables"] = db_tables["snapshot"]["entry_count"]
 
+    if components_spec is not None:
+        comp_props = build_component_props_snapshot(
+            repo_dir,
+            blobs,
+            repository,
+            rev,
+            components_spec,
+        )
+        _write_json(out_dir / "component-props.json", comp_props)
+        counts["component_props"] = comp_props["snapshot"]["entry_count"]
+
     if storybook_index is not None:
         if not storybook_fetched_at or not storybook_deployment:
             raise ValueError("--storybook-fetched-at and --storybook-deployment are required with --storybook-index")
@@ -294,6 +395,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--storybook-fetched-at")
     parser.add_argument("--storybook-deployment")
     parser.add_argument("--storybook-locator")
+    parser.add_argument("--components-spec", type=Path)
     args = parser.parse_args(argv)
     try:
         counts = collect_snapshots(
@@ -305,6 +407,7 @@ def main(argv: list[str] | None = None) -> int:
             storybook_fetched_at=args.storybook_fetched_at,
             storybook_deployment=args.storybook_deployment,
             storybook_locator=args.storybook_locator,
+            components_spec=args.components_spec,
         )
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"snapshot collection failed: {exc}", file=sys.stderr)

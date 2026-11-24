@@ -1,0 +1,68 @@
+{
+  "snapshot": {
+    "kind": "component_props",
+    "repository": "hjung3113/analytics-platform",
+    "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+    "locator": "atlas/specs/components.json",
+    "extraction": "TypeScript parser (ts.createSourceFile, parse only) via Node over git show <revision>:<source_path> (trimmed subset for unit tests)",
+    "component_count": 2,
+    "entry_count": 4
+  },
+  "components": [
+    {
+      "name": "Callout",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/panel/Callout.tsx",
+      "blob_id": "022d31d19bcd7a6a626a7fc8e57914eb0c03ea67",
+      "props_type": "CalloutProps",
+      "export_line": 64,
+      "inherited": []
+    },
+    {
+      "name": "ObjectRow",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/data/ObjectRow.tsx",
+      "blob_id": "068efeb412c7c3b7f124a06e570d69f74644f426",
+      "props_type": "ObjectRowProps",
+      "export_line": 51,
+      "inherited": []
+    }
+  ],
+  "props": [
+    {
+      "component": "Callout",
+      "prop": "size",
+      "optional": true,
+      "type": "'default' | 'compact'",
+      "line": 13,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L13",
+      "default": "\"default\"",
+      "jsdoc": "`compact`: a thin one-line notice inside a content card — smaller padding and text only; tone, icon, title and action are unchanged. Default `default`."
+    },
+    {
+      "component": "Callout",
+      "prop": "tone",
+      "optional": false,
+      "type": "CalloutTone",
+      "line": 7,
+      "locator": "packages/sdk/ui/src/panel/Callout.tsx#L7"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "selected",
+      "optional": true,
+      "type": "boolean",
+      "line": 19,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L19",
+      "default": "false"
+    },
+    {
+      "component": "ObjectRow",
+      "prop": "title",
+      "optional": false,
+      "type": "React.ReactNode",
+      "line": 11,
+      "locator": "packages/sdk/ui/src/data/ObjectRow.tsx#L11"
+    }
+  ]
+}

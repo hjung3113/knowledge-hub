@@ -136,7 +136,7 @@ def _expected_source_fields(
 
     out["locator"] = derived_locator
     out["content_hash"] = content_hash
-    for extra in ("path", "start_line", "end_line", "story_id", "endpoint_id", "schema", "table", "view", "method"):
+    for extra in ("path", "start_line", "end_line", "story_id", "endpoint_id", "schema", "table", "view", "method", "component", "prop"):
         if extra in loc:
             out[extra] = loc[extra]
     return out
@@ -247,7 +247,7 @@ def check_bundle(
         else:
             for src in bundle["sources"]:
                 loc = spec_by_ref[src["ref"]]
-                for field in ("kind", "path", "start_line", "end_line", "story_id", "endpoint_id", "schema", "table", "view", "method"):
+                for field in ("kind", "path", "start_line", "end_line", "story_id", "endpoint_id", "schema", "table", "view", "method", "component", "prop"):
                     if src.get(field) != loc.get(field):
                         issues.append(f"bundle source {src['ref']}: {field} differs from spec")
 

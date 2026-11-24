@@ -27,7 +27,7 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 
 - [x] Add the three-level LikeC4 model and Finding atlas with both PATCH branches, DB-to-screen and API-to-screen lookups, and bundled refs (D7).
 - [x] Verify the Finding status-change sequence, partial Drizzle ERD and their evidence links with offline gates.
-- [ ] Choose and document five real Storybook components, verifying props, states and Story IDs.
+- [x] Choose and document five real Storybook components, verifying props, states and Story IDs. *(`DetailDrawer`, `ObjectRow`, `DetailPanelSectionNav`, `Callout`, and `PermissionBlockedPanel` documented in Korean under `design-system/components/` using build-time `PropsTable` and `StoryList` from pinned AST `component-props.json` and `storybook-index.json` snapshots, backed by `atlas/bundles/components-pages.json`.)*
 - [x] Link Finding issues, PRs, ADRs and its API contract, and list the platform milestones supplied for 2026-11-25 (D5).
 - [x] Export the pinned Finding bundle with classified and hashed Git ranges, routes, DB objects and the Storybook locator, with offline resolution.
 - [ ] Wire schema and pinned-reference checks into the sync job before its first provider call.
@@ -67,7 +67,6 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | OpenAPI/Scalar views and OpenAPI normalization | No OpenAPI file was found in the pinned source | A verified OpenAPI snapshot is available |
 | Collecting from repositories other than `analytics-platform` | D8 sets the product source for P0 and P1; other local projects (for example the data loader the platform consumes from) are noted as dependencies only ([sources](sources.md#source-scope)) | The owner widens the scope and approves the data classification of the added repository |
 | SQL-template extractor for repository queries | Trace one feature by hand using curated catalog edges backed by line-range evidence. An extractor is unproven work | A second feature is traced or the daily sync shows that hand-maintained query edges go stale |
-| Fabricated component prop detection | No props snapshot exists; Storybook 10.6.7 publishes no component manifest | The five-component P1 pilot extracts props from SDK TypeScript at a pinned SHA |
 | Diagram payload size | Measured on the spike: the LikeC4 page loads about 2.6 MB of extra JS (726 kB gzip) and the Mermaid page about 2.4 MB (687 kB gzip), only on pages that use them | A page-weight target is set, or pilot load times on real pages are too slow |
 | Vector DB or RAG | Static evidence and direct collection come first | A measured retrieval gap remains after improving search |
 | Separate worker/API, queue, DB, multi-agent orchestration, event bus or always-on scheduler | Scheduled Actions are the initial design | A verified P1 run and sustained workload show Actions are insufficient |

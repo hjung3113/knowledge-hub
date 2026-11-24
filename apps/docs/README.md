@@ -38,6 +38,8 @@ The search box is disabled on purpose. There is no backend index or source-groun
 | `TraceLayer` | `layer` accepts `frontend`, `api`, `backend`, `database`, `external` or `untraced`. |
 | `SourceRef` | With `kind="git"`, supply `repo` (`owner/name`), `rev` (40-hex SHA) and repository-relative `path`. Optionally supply `lines` in `L24` or `L24-L41` form. With `kind="storybook"`, supply `storyId` and `rev` (40-hex verification SHA). With `kind="document"`, supply a GitHub HTTPS `url` and optional `label`. All three kinds accept an optional evidence `status`. |
 | `LikeC4` | Supply a `label` for the accessible diagram name and a `viewId` from the selected model. `model="platform"` has `platform_context`, `platform_containers` and `finding_components`. The default `model="sample"` has `index` and `services`. |
+| `PropsTable` | Supply `component` matching a component entry in `atlas/snapshots/analytics-platform/component-props.json`. Renders declared props, inherited references, source `SourceRef`, and snapshot revision at build time; fails the build if the component is absent from the snapshot. |
+| `StoryList` | Supply `title` matching entries in `atlas/snapshots/analytics-platform/storybook-index.json`. Renders the title's docs page and stories as `SourceRef kind="storybook"` links at build time; fails the build if the title is absent from the snapshot. |
 | `Revision` | Uses the page provenance field names and rules above. The layout already supplies it for each page. |
 
 The live legend is at `/docs/design-system/tokens/`. Storybook links use the deployed build and display the source SHA used to verify the reference. The offline MDX gate checks the locator format. Verify the source and claim before publishing.
