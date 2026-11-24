@@ -46,8 +46,10 @@ Rules that hold across the jobs:
 
 Several schedule ticks per day map to the same batch date, which is how later merges on the same day refresh the
 same docs PR. Unchanged or unaffected ticks cost no model call.
-After a newer `skip` or `hold`, the publisher closes superseded proposals and keeps their branches. The inspect job
-exports only the Git commit objects needed for the publisher to compare source revisions. [Sync artifact contract](../contracts.md#daily-sync-artifact)
+After a `skip`, a `hold`, or a projection that matches Hub default, the publisher closes proposals at the same
+platform SHA or an ancestor and keeps their branches. Each closure requires the live Hub default-branch head
+to match the Hub commit used for inspection. The inspect job exports only the Git commit objects needed
+for the publisher to compare source revisions. [Sync artifact contract](../contracts.md#daily-sync-artifact)
 
 ## Options compared
 

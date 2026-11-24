@@ -7,6 +7,7 @@ from functools import lru_cache
 
 from automation.collectors._git import split_lines_keepends
 from automation.collectors.bundle import vc
+from automation.collectors.snapshot import build_db_views_snapshot
 from automation.render import defining_git
 
 
@@ -134,9 +135,28 @@ def source_locator(loc, headers, entry=None):
     return path
 
 
+def with_legacy_view_hashes(recorded, base_blobs, repository, base):
+    """Recover unambiguous legacy hashes using the same extraction at the pinned base."""
+    if all("content_hash" in entry for entry in recorded):
+        return recorded
+    extracted = build_db_views_snapshot(base_blobs, repository, base).get("unresolved", ())
+    recovered = []
+    for entry in recorded:
+        blob = base_blobs.get(entry["file"])
+        if "content_hash" in entry or blob is None or blob.is_binary:
+            recovered.append(entry)
+            continue
+        hashes = {
+            candidate["content_hash"] for candidate in extracted
+            if {key: value for key, value in candidate.items() if key != "content_hash"} == entry
+        }
+        recovered.append(dict(entry, content_hash=hashes.pop()) if len(hashes) == 1 else entry)
+    return recovered
+
+
 def unresolved_view_change(loc, changes, recorded):
     for change in changes:
-        if change in recorded:
+        if change.get("content_hash") and change in recorded:
             continue
         source = change.get("source", {})
         target = change.get("target", {})
