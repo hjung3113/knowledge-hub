@@ -17,6 +17,7 @@ def validate_shape(data, schema):
 
 
 def one_line(value):
+    value = re.sub(r"[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", value)
     return "".join(" " if unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} else c for c in value)
 
 

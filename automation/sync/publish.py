@@ -1,6 +1,7 @@
 """Validate a sync artifact and update its rolling documentation pull request."""
 
 import argparse
+import base64
 import os
 import re
 import subprocess
@@ -14,12 +15,14 @@ from automation.render import escape_text, one_line
 from automation.sync.artifacts import check_location, checked_relative, managed_directory, validate_impact
 from automation.sync.draft import MESSAGES
 from automation.sync.journal import amount
+from automation.sync.pages import DOCS, LOG, document_slug
 from automation.sync.publish_journal import append_to_branch
 from automation.sync.publish_models import model_files, pending_journal
 
 
 BOT = "github-actions[bot]"
 BOT_EMAIL = f"41898282+{BOT}@users.noreply.github.com"
+BOT_CONFIG = ("-c", f"user.name={BOT}", "-c", f"user.email={BOT_EMAIL}", "-c", "commit.gpgsign=false")
 DEFAULT_REPO = "hjung3113/knowledge-hub"
 GATES = (
     ("Contracts", (sys.executable, "scripts/validate_contracts.py"), "."),
@@ -38,16 +41,27 @@ class Runner:
         self.root = root
 
     def git(self, *args, check=True):
-        return self._call("git", "--literal-pathspecs", "-c", "core.hooksPath=/dev/null", *args, check=check)
+        env = self.without_tokens()
+        if args[0] == "push" and (token := os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")):
+            index = int(env.get("GIT_CONFIG_COUNT", "0"))
+            credentials = base64.b64encode(f"x-access-token:{token}".encode()).decode("ascii")
+            env["GIT_CONFIG_COUNT"] = str(index + 1)
+            env[f"GIT_CONFIG_KEY_{index}"] = "http.https://github.com/.extraheader"
+            env[f"GIT_CONFIG_VALUE_{index}"] = f"AUTHORIZATION: basic {credentials}"
+        return self._call("git", "--literal-pathspecs", "-c", "core.hooksPath=/dev/null", *args, check=check, env=env)
 
     def gh(self, *args, check=True):
-        return self._call("gh", *args, check=check)
+        return self._call("gh", *args, check=check, env=os.environ.copy())
 
-    def _call(self, *args, check):
-        return subprocess.run(args, cwd=self.root, check=check, capture_output=True, text=True)
+    def _call(self, *args, check, env=None):
+        return subprocess.run(args, cwd=self.root, check=check, capture_output=True, text=True, env=env)
+
+    @staticmethod
+    def without_tokens():
+        return {key: value for key, value in os.environ.items() if key not in {"GH_TOKEN", "GITHUB_TOKEN"}}
 
     def gates(self):
-        env = {key: value for key, value in os.environ.items() if key not in {"GH_TOKEN", "GITHUB_TOKEN"}}
+        env = self.without_tokens()
         env.update(NEXT_TELEMETRY_DISABLED="1")
         for name, command, directory in GATES:
             print(f"Running gate: {name}", flush=True)
@@ -129,7 +143,15 @@ def checkout_batch(runner, branch, default):
     runner.git("switch", "-C", branch, start)
     if runner.git("symbolic-ref", "--short", "HEAD").stdout.strip() != branch:
         raise ValueError("refusing to apply files outside the batch branch")
-    return main_ref, prior
+    main_sha = runner.git("rev-parse", main_ref).stdout.strip()
+    merged = merge_base != main_sha
+    if merged:
+        # This branch contains only managed output. Start the merge with the
+        # exact default tree, then apply the fresh projection computed from it.
+        merge = runner.git(*BOT_CONFIG, "commit-tree", f"{main_sha}^{{tree}}", "-p", "HEAD", "-p", main_sha,
+                           "-m", f"Merge {default} into {branch}").stdout.strip()
+        runner.git("reset", "--keep", merge)
+    return main_ref, prior, merged
 
 
 def stage_tree(runner, root, main_ref, prior, files, removals):
@@ -164,18 +186,36 @@ def stage_tree(runner, root, main_ref, prior, files, removals):
         runner.git("add", "--", relative.as_posix())
 
 
+def bounded_lines(entries, total, limit, label, artifact="impact.json"):
+    lines = []
+    for line in entries:
+        limit -= len(line.encode("utf-8")) + 1
+        if limit < 0:
+            break
+        lines.append(line)
+    if omitted := total - len(lines):
+        lines.append(f"- … and {omitted} more {label}. See `{artifact}` in the run artifact.")
+    return lines
+
+
+def changed_source_lines(documents):
+    for doc in documents:
+        for source in doc["sources"]:
+            if source["classification"] == "changed":
+                locator = one_line(source["new"]["locator"])
+                # Use a delimiter longer than any run in the untrusted locator.
+                ticks = "`" * (1 + max(map(len, re.findall(r"`+", locator)), default=0))
+                yield f"- `{source['ref']}` in `{doc['doc_id']}` changed → {ticks} {locator} {ticks}"
+
+
 def pr_body(impact, gates, journal=(), outcomes=None, missing=()):
     repository = impact["repository"]
     url = f"https://github.com/{repository}"
     base, head = impact["base"], impact["head"]
-    prs = ", ".join(f"[#{value}]({url}/pull/{value})" for value in impact["pr_numbers"]) or "None parsed"
-    lines = [
-        f"## Docs sync · {impact['batch_date']}",
-        "",
-        f"- Base [{base[:7]}]({url}/commit/{base})",
-        f"- Head [{head[:7]}]({url}/commit/{head})",
-        f"- Merged PRs in range: {prs}",
-    ]
+    prs = impact["pr_numbers"]
+    documents = impact["documents"]
+    changed = sum(source["classification"] == "changed" for doc in documents for source in doc["sources"])
+    usage_lines = []
     usage = {}
     for entry in journal:
         totals = usage.setdefault(entry["provider"], [0, 0, 0, 0])
@@ -184,27 +224,40 @@ def pr_body(impact, gates, journal=(), outcomes=None, missing=()):
         totals[2] += entry["cached_tokens"]
         totals[3] += amount(entry["estimated_usd"])
     if not usage:
-        lines.append("- Model usage: no model call")
+        usage_lines.append("- Model usage: no model call")
     for provider, (input_tokens, output_tokens, cached, usd) in sorted(usage.items()):
-        lines.append(f"- {escape_text(provider)} usage: {input_tokens} input ({cached} cache reads), "
+        usage_lines.append(f"- {escape_text(provider)} usage: {input_tokens} input ({cached} cache reads), "
                      f"{output_tokens} output, estimated USD {usd:.8f}")
-    lines.extend(["", "### Document impact"])
-    for doc in impact["documents"]:
-        lines.append(f"- `{doc['doc_id']}` — **{doc['decision']}**")
-        for source in doc["sources"]:
-            if source["classification"] == "changed":
-                locator = one_line(source["new"]["locator"])
-                # Use a delimiter longer than any run in the untrusted locator.
-                ticks = "`" * (1 + max(map(len, re.findall(r"`+", locator)), default=0))
-                lines.append(f"  - `{source['ref']}` changed → {ticks} {locator} {ticks}")
+    lines = [
+        f"## Docs sync · {impact['batch_date']}",
+        "",
+        f"- Base [{base[:7]}]({url}/commit/{base})",
+        f"- Head [{head[:7]}]({url}/commit/{head})",
+        *usage_lines,
+        "",
+        "### Merged PRs in range",
+        *(bounded_lines((f"- [#{pr}]({url}/pull/{pr})" for pr in prs), len(prs), 6_000, "merged PRs")
+          if prs else ["- None parsed"]),
+        "",
+        "### Document impact",
+        *bounded_lines((f"- `{doc['doc_id']}` — **{doc['decision']}**" for doc in documents),
+                       len(documents), 4_000, "documents"),
+    ]
+    if changed:
+        lines.extend(["", "### Changed sources",
+                      *bounded_lines(changed_source_lines(documents), changed, 14_000, "changed sources")])
     if outcomes:
         lines.extend(["", "### Model drafting and review"])
-        for doc_id, outcome in sorted(outcomes.items()):
-            detail = ", ".join(f"{stage}: {MESSAGES.get(result, result)}" for stage, result in outcome.items())
-            lines.append(f"- `{doc_id}` — {escape_text(detail)}")
+        details = (
+            (doc_id, ", ".join(f"{stage}: {MESSAGES.get(result, result)}" for stage, result in outcome.items()))
+            for doc_id, outcome in sorted(outcomes.items())
+        )
+        lines.extend(bounded_lines((f"- `{doc_id}` — {escape_text(detail)}" for doc_id, detail in details),
+                                   len(outcomes), 4_000, "model outcomes", "draft/status.json"))
     if missing:
         lines.extend(["", "### Missing evidence"])
-        lines.extend(f"- `{doc_id}` — {escape_text(item)}" for doc_id, item in missing)
+        lines.extend(bounded_lines((f"- `{doc_id}` — {escape_text(item)}" for doc_id, item in missing),
+                                   len(missing), 8_000, "missing evidence items", "draft"))
     lines.extend([
         "", "### Reviewer checks",
         "- Review the new source ranges, draft page claims and any catalog items marked unknown.",
@@ -253,6 +306,28 @@ def persist_usage(run_dir, runner):
     append_to_branch(runner, journal)
 
 
+def apply_model_files(run_dir, root, impact, journal, files):
+    historical = {}
+    for doc in impact["documents"]:
+        if doc["decision"] != "review":
+            continue
+        stem = f"{impact['batch_date']}-{document_slug(doc['doc_id'])}"
+        canonical = DOCS / LOG / f"{stem}.mdx"
+        dated = DOCS / LOG / f"{stem}-{impact['head']}.mdx"
+        if dated in files:
+            if canonical in files:
+                raise ValueError("ambiguous change-summary pages")
+            historical[canonical] = dated
+    projection = files.copy()
+    for canonical, dated in historical.items():
+        projection[canonical] = projection.pop(dated)
+    outcomes, missing = model_files(run_dir, root, impact, journal, projection)
+    for canonical, dated in historical.items():
+        projection[dated] = projection.pop(canonical)
+    files.update(projection)
+    return outcomes, missing
+
+
 def publish(run_dir, root, *, dry_run=False, runner=None):
     run_dir = run_dir.absolute()
     root = root.resolve()
@@ -275,25 +350,28 @@ def publish(run_dir, root, *, dry_run=False, runner=None):
     repository = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO)
     if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", repository):
         raise ValueError("invalid Hub repository")
-    outcomes, missing = model_files(run_dir, root, impact, journal, files)
-    main_ref, prior = checkout_batch(runner, branch, default)
+    outcomes, missing = apply_model_files(run_dir, root, impact, journal, files)
+    main_ref, prior, merged = checkout_batch(runner, branch, default)
     stage_tree(runner, root, main_ref, prior, files, removals)
     gates = runner.gates()
     diff = runner.git("diff", "--cached", "--stat").stdout
     if not diff and not dry_run:
         print("Batch branch already matches the proposed tree.")
-        return
     body = pr_body(impact, gates, journal.values(), outcomes, missing)
     if dry_run:
         print((diff or "(empty diff)\n") + "\n" + body)
         return
-    if not diff:
-        return
     title = f"docs: sync {batch}"
-    runner.git("-c", f"user.name={BOT}", "-c", f"user.email={BOT_EMAIL}", "-c", "commit.gpgsign=false",
-               "commit", "-m", title)
+    if diff:
+        runner.git(*BOT_CONFIG, "commit", "-m", title)
     if not dry_run:
-        runner.git("push", "origin", f"HEAD:refs/heads/{branch}")
+        comparison = runner.git("diff", "--quiet", main_ref, "HEAD", "--", check=False)
+        if comparison.returncode == 0:
+            return
+        if comparison.returncode != 1:
+            raise ValueError("could not compare the batch tree against the default branch")
+        if diff or merged:
+            runner.git("push", "origin", f"HEAD:refs/heads/{branch}")
         update_pr(runner, repository, default, branch, title, body)
 
 

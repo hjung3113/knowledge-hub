@@ -74,6 +74,10 @@ Inspect also exports the base snapshots and `excerpts/<doc slug>.json` for revie
 
 The draft job uploads `draft/status.json`, a metadata-only `draft/journal.jsonl` when there are records, and validated `draft/<doc slug>/proposal.json`, `verdicts.json` and `missing-evidence.json` when available. Each model verdict addresses exactly one claim and binds to the proposal hash with a model reviewer and no approval. Publish validates the JSON again and renders the model sections itself. It stores accepted JSON at `atlas/proposals/<batch date>-<doc slug>.json`, with adjacent `.review.json` (verdicts and missing evidence) and `.receipt.json` (full input hash) files. The PR body lists review outcomes, usage and missing evidence.
 
+Published pages under `apps/docs/content/docs/decisions-operations/sync-log/` retain the source revision and line ranges of the batch that created them. If a later batch has the same date and document, its new log page includes the head SHA in the slug. The offline docs validator checks the format of historical `SourceRef` locators, the repository allowlist, and consistency with any page-level revision. Historical references are exempt from current snapshot revision and locator membership checks and from bundle membership checks.
+
+Git paths that cannot be decoded as UTF-8 are excluded from citable snapshots. In `impact.json`, `uncitable_paths` lists these paths at head as escaped bytes. Changed paths and per-commit paths record those bytes in `uncitable_old_path` or `uncitable_new_path`.
+
 ## 5. Usage journal
 
 The [usage journal schema](../apps/agent/contracts/usage_journal.schema.json) validates one JSON Lines entry at a time. A `doc_sync_batch` records the merged `main` SHA and batch date for the daily post-merge run. Optional `base_revision` and `pr_numbers` describe the batch input. `credit_use` and `manual` use the same entry format.

@@ -11,13 +11,15 @@ from automation.collectors.bundle import vc
 from automation.render import attribute, defining_git, git_fields, render_proposal
 from automation.sync.inputs import touching_commits
 from automation.sync.artifacts import write_json
-from scripts.validate_docs import code_span_end, escaped, strip_fences
+from scripts.validate_docs import ATX_HEADING, BLOCK_QUOTES, LIST_MARKER, SYNC_LOG, code_span_end, escaped, strip_fences
 
 DOCS = Path("apps/docs/content/docs")
-LOG = Path("decisions-operations/sync-log")
+LOG = SYNC_LOG
 ATTR = re.compile(r"""(?P<name>[a-zA-Z][a-zA-Z0-9]*)\s*=\s*(?P<quote>['"])(?P<value>.*?)(?P=quote)""", re.DOTALL)
-TAG = re.compile(r"<SourceRef(?=\s)(?:[^'\"<>]|'[^']*'|\"[^\"]*\")*?/\s*>")
-TOKENS = re.compile(r"`+|<SourceRef(?=\s)")
+TAG = re.compile(r"<(?P<name>SourceRef|EvidenceStatus)(?=\s)(?:[^'\"<>]|'[^']*'|\"[^\"]*\")*?/\s*>")
+TOKENS = re.compile(r"`+|<(?:SourceRef|EvidenceStatus)(?=\s)")
+TABLE_RULE = re.compile(r"[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*")
+BLOCK_RULE = re.compile(r"[ \t]*(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})")
 
 
 def patches(text, edits):
@@ -44,6 +46,58 @@ def tags(body):
         elif match := TAG.match(body, token.start()):
             yield match
             cursor = match.end()
+
+
+def claim_tags(body):
+    """Group visible tags by Markdown table row, list item, or paragraph."""
+    matches = list(tags(body))
+    # Treat multiline attributes as part of the same line for block detection.
+    masked = patches(body, [(tag.start(), tag.end(), "x" * len(tag[0])) for tag in matches if "\n" in tag[0]])
+    visible = strip_fences(masked).split("\n")
+    lines = re.split(r"(?<=\n)|(?<=\r)(?!\n)", masked)
+    tags_iter = iter(matches)
+    tag = next(tags_iter, None)
+    offset = quote_depth = 0
+    claim = None
+    items = []
+    blank = True
+    table = False
+    for line, content in zip(lines, visible):
+        end = offset + len(line)
+        quote = BLOCK_QUOTES.match(content)[0]
+        depth = quote.count(">")
+        content = content[len(quote):]
+        indent = len(content) - len(content.lstrip(" "))
+        if depth != quote_depth:
+            items.clear()
+            blank, table = True, False
+            quote_depth = depth
+        if not content.strip():
+            blank, table = True, False
+        elif ATX_HEADING.match(content) or BLOCK_RULE.fullmatch(content):
+            items.clear()
+            claim = offset
+            blank, table = True, False
+        elif marker := LIST_MARKER.match(content):
+            while items and indent < items[-1][0]:
+                items.pop()
+            items.append((marker.end(), offset))
+            claim, blank, table = offset, False, False
+        elif content.lstrip().startswith("|") or TABLE_RULE.fullmatch(content) or (table and "|" in content):
+            claim, blank, table = offset, False, True
+        else:
+            if blank or (items and any(indent >= width for width, _ in items)):
+                while items and indent < items[-1][0]:
+                    items.pop()
+            if items:
+                claim = items[-1][1]
+            elif blank or table:
+                claim = offset
+            blank, table = False, False
+        while tag is not None and tag.start() < end:
+            yield claim, tag
+            tag = next(tags_iter, None)
+        offset = end
 
 
 def ref_key(fields):
@@ -79,6 +133,7 @@ def index_refs(documents):
                     # reference starts at the same locator and relocates differently.
                     if source["kind"] != "git":
                         if previous[2] == "git":
+                            refs[key] = previous[0], changed or previous[1], previous[2]
                             continue
                         raise ValueError("conflicting snapshot locators for a SourceRef")
                 refs[key] = after, changed or bool(previous and previous[1]), source["kind"]
@@ -125,10 +180,17 @@ def repin_page(text, refs, repository, base, head, batch_date):
     page_repo = fields.get("source_repository", "")
     body = text[closing.end():]
     edits = []
-    has_changed = found = False
-    for tag in tags(body):
+    changed_claims = set()
+    badges = []
+    found = rechecked = False
+    for claim, tag in claim_tags(body):
         attributes = {item["name"]: item for item in ATTR.finditer(tag[0])}
         props = {name: html.unescape(match["value"]) for name, match in attributes.items()}
+        if tag["name"] == "EvidenceStatus":
+            if props.get("status") == "verified":
+                start, end = attributes["status"].span("value")
+                badges.append((claim, tag.start() + start, tag.start() + end))
+            continue
         kind = props.get("kind")
         if kind == "git" and props.get("repo", "").lower() != repository.lower():
             continue
@@ -144,8 +206,11 @@ def repin_page(text, refs, repository, base, head, batch_date):
         if props["rev"].lower() != base or match is None:
             raise ValueError(f"SourceRef has no matching base bundle source: {key!r}")
         found = True
-        relocated, changed, _ = match
-        has_changed |= changed
+        relocated, changed, source_kind = match
+        if changed:
+            changed_claims.add(claim)
+        elif source_kind != "storybook":
+            rechecked = True
         updates = {name: value for name, value in relocated.items()
                    if name in {"rev", "path", "lines"} and props.get(name) != value}
         if changed and props.get("status") != "unknown":
@@ -169,9 +234,10 @@ def repin_page(text, refs, repository, base, head, batch_date):
     updates = {"source_revision": head}
     if not page_repo:
         updates["source_repository"] = repository
-    if has_changed:
+    if changed_claims:
         updates.update(status="draft", verified_at=None)
-    elif "verified_at" in fields:
+        edits.extend((start, end, "unknown") for claim, start, end in badges if claim in changed_claims)
+    elif rechecked and "verified_at" in fields:
         updates["verified_at"] = batch_date
     matter = update_frontmatter(matter, node, updates, newline)
     return text[:opening.end()] + matter + closing[0] + patches(body, edits)
@@ -184,10 +250,11 @@ def document_slug(doc_id):
     return slug
 
 
-def summary_proposal(impact, document, bundle):
+def summary_proposal(impact, document, bundle, *, historical=False):
     batch = impact["batch_date"]
     doc_slug = document_slug(document["doc_id"])
-    relative = LOG / f"{batch}-{doc_slug}.mdx"
+    suffix = f"-{impact['head']}" if historical else ""
+    relative = LOG / f"{batch}-{doc_slug}{suffix}.mdx"
     claims = []
     for source in document["sources"]:
         if source["classification"] != "changed":
@@ -215,11 +282,14 @@ def summary_proposal(impact, document, bundle):
     return relative, proposal, proposal_bundle
 
 
-def change_summary(tree, impact, document, bundle, run_dir):
+def change_summary(root, tree, impact, document, bundle, run_dir):
     relative, proposal, proposal_bundle = summary_proposal(impact, document, bundle)
+    if (root / DOCS / relative).exists():
+        # A second batch on the same date can follow a merged sync PR.
+        relative, proposal, proposal_bundle = summary_proposal(impact, document, bundle, historical=True)
     slug = relative.stem
     artifact = run_dir / "proposals" / slug
-    if artifact.exists():
+    if artifact.exists() or (root / DOCS / relative).exists():
         raise ValueError("sync-log slugs collide")
     page = tree / DOCS / relative
     page.parent.mkdir(parents=True, exist_ok=True)
