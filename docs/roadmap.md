@@ -17,7 +17,7 @@ Priority is measured by verified documentation quality.
 - [x] MDX component allowlist, frontmatter contract (`status`, `source_revision`, `verified_at`), repository Markdown link and anchor checks, CI on `docs/**`.
 - [x] LikeC4 client embed (generated React component, client-only) and Mermaid render spike on two hand-written sample pages. Light/dark and static export verified locally (`output: 'export'`, D4).
 - [ ] Define portal navigation for the Epic §1 entry points, tokens, and basic SourceRef and revision components. The spike added only the two diagram wrappers.
-- [ ] **In progress** — Research and recommend a `platform-api` feature for the P1 slice in `docs/research/p1-slice-candidates.md` (D7).
+- [x] Research and recommend a `platform-api` feature for the P1 slice (D7): **Finding**, screen `/flow/findings` with three endpoints, runner-up Task. [Slice research](research/p1-slice-candidates.md)
 - [ ] Configure a protected Cloudflare Pages preview with Cloudflare Access email allowlisting before serving internal docs (D4). Waiting on the owner's account setup.
 - [ ] Check least-privilege and trust separation for the proposed cross-repo App or workflow dispatch with an offline spike. Live platform trigger and verification are P1 (D2).
 
@@ -25,7 +25,7 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 
 ## P1 — One real feature atlas and daily docs sync
 
-- [ ] Publish a three-level LikeC4 view and trace one research-selected feature from FE through API and backend to DB (D7). Verify DB→screen and API→screen routes, source refs and revisions.
+- [ ] Publish a three-level LikeC4 view and trace the Finding feature (`/flow/findings`; `GET /findings`, `GET /findings/:id`, `PATCH /findings/:id`) from FE through API and backend to DB (D7). Verify DB→screen and API→screen routes, source refs and revisions.
 - [ ] Verify one sequence diagram, one partial ERD and their evidence links.
 - [ ] Choose and document five real Storybook components, verifying props, states and Story IDs.
 - [ ] Link platform issues and milestones directly (D5), with feature-level Issue, PR and ADR references.
@@ -64,6 +64,7 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | OpenAPI/Scalar views and OpenAPI normalization | No OpenAPI file was found in the pinned source | A verified OpenAPI snapshot is available |
 | Collecting from repositories other than `analytics-platform` | D8 sets the product source for P0 and P1; other local projects (for example the data loader the platform consumes from) are noted as dependencies only ([sources](sources.md#source-scope)) | The owner widens the scope and approves the data classification of the added repository |
 | Offline resolution of Git path and line evidence | The committed snapshots cover Story IDs, endpoint IDs and tables only, so a catalog item whose only evidence is a Git locator cannot be `verified` by the validator | The P1 slice needs handler, service or query edges verified: add a Git tree snapshot (paths, blob hashes, line counts at the pinned SHA) and a resolver |
+| API operation snapshot for direct REST routes | `endpoints.json` covers only `menu-query` endpoints; Finding's routes are Fastify registrations, so the endpoint snapshot cannot back its API operation nodes. The Postgres view `core.entity_links_app` is created in a migration and is absent from the table snapshot | The Finding slice starts: add a route snapshot (method + path from the route files at the pinned SHA) and include views in the DB snapshot |
 | Fabricated component prop detection | No props snapshot exists; Storybook 10.6.7 publishes no component manifest | The five-component P1 pilot extracts props from SDK TypeScript at a pinned SHA |
 | Diagram syntax checks in CI | `likec4 validate --no-layout --json --max-warnings 0` works offline, but `mermaid.parse` fails in plain Node (it needs a DOM-backed sanitizer), so only LikeC4 could be gated today; the build already fails on an invalid LikeC4 model | Real (non-sample) diagrams are added: gate LikeC4 with the validate command and add a tested Mermaid parsing environment |
 | Diagram payload size | Measured on the spike: the LikeC4 page loads about 2.6 MB of extra JS (726 kB gzip) and the Mermaid page about 2.4 MB (687 kB gzip), only on pages that use them | A page-weight target is set, or pilot load times on real pages are too slow |
