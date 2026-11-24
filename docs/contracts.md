@@ -14,13 +14,14 @@ The [source bundle schema](../apps/agent/contracts/source_bundle.schema.json) re
 | `db_table` | `schema` and `table` |
 | `db_view` | `schema` and `view` |
 | `route` | `method` and `path` |
+| `component_prop` | `component` and `prop` |
 | `document` | `url` for an ADR, issue or PR |
 | `affine` | `workspace_id` and `document_id` |
 
 Source-bundle export (`python -m automation.collectors.bundle`) reads a reviewed spec conforming to [`bundle_spec.schema.json`](../apps/agent/contracts/bundle_spec.schema.json), assigns each source's `classification` from [`automation/policy/sources.json`](../automation/policy/sources.json) (`hjung3113/analytics-platform` → `public`; all other repositories → `unknown`), and computes `content_hash` deterministically:
 
 - **`git`:** SHA-256 over the exact raw bytes of the cited line range (or single line when `end_line` is omitted), or the whole file when no line range is given.
-- **`storybook`, `endpoint`, `db_table`, `db_view`, `route`:** SHA-256 over the UTF-8 canonical JSON serialization (recursively sorted keys, compact `,` and `:` separators, unescaped UTF-8) of the matched snapshot entry.
+- **`storybook`, `endpoint`, `db_table`, `db_view`, `route`, `component_prop`:** SHA-256 over the UTF-8 canonical JSON serialization (recursively sorted keys, compact `,` and `:` separators, unescaped UTF-8) of the matched snapshot entry.
 
 The offline validator compares a typed reference's hash and display locator to the same values used by the exporter. Storybook and endpoint locators come from the snapshot header. Table, view and route locators come from the matched entry. A Git display locator must match its structured path and optional line range.
 
@@ -31,7 +32,7 @@ In `db-views.json`, a view renamed or moved to a different schema is listed unde
 - Optional `source` and `target` objects contain the readable `schema` and/or `view` parts of the old and new keys. Consumers can use these hints to identify evidence that needs review.
 - `snapshot.entry_count` counts active entries in `views`. The collector omits `unresolved` when it finds no unresolved changes. Dynamic SQL detection looks for recognizable view rename or schema move text inside `DO` blocks. It cannot infer DDL assembled without those clues.
 
-Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
+Committed atlas sets follow the convention `atlas/catalog/<name>.json` paired with `atlas/bundles/<name>.json` and validated against `atlas/snapshots/<repo name>/` (for example, [`atlas/snapshots/analytics-platform/`](../atlas/snapshots/analytics-platform/README.md)). Standalone `atlas/bundles/<name>.json` bundles without a catalog are also discovered and validated for schema and snapshot consistency. Running `python scripts/validate_contracts.py` with no arguments validates both the test fixtures and every discovered atlas set.
 
 The classification gate admits a validated bundle only when every source is `public` or `externally_approved`, and denies `internal_only`, `restricted` and `unknown`. Under the 2026-11-25 owner decision only allowlisted sources classified `public` may be sent. No source is classified `externally_approved`, and classifying one needs a new owner decision. The current product source is `hjung3113/analytics-platform`. Its committed content is classified `public` under the 2026-11-25 owner decision. In-house menus and company data stay outside that classification.
 
@@ -78,7 +79,7 @@ Each entry records identifiers, token counts, estimated USD, optional provider-r
 
 ## 6. MVP limitation
 
-The offline validator checks the contracts, resolves evidence references, and checks `git` (blob path, line-range bounds and order, and whole-file SHA-256), `storybook`, `endpoint`, `db_table`, `db_view` and `route` sources against committed snapshots. `npm run check:mdx` enforces frontmatter, allowed MDX syntax and local content links using the build parser and schema. `validate_docs.py` checks the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors. A successful offline check attests to contract and snapshot consistency. Claim meaning, `document` URLs, `affine` locators and `git` line-range byte hashes (checked against a checkout via `python -m automation.collectors.bundle --check`) still need review or checkout verification. The CLI lists source locators it could not check offline.
+The offline validator checks the contracts, resolves evidence references, and checks `git` (blob path, line-range bounds and order, and whole-file SHA-256), `storybook`, `endpoint`, `db_table`, `db_view`, `route` and `component_prop` sources against committed snapshots. `npm run check:mdx` enforces frontmatter, allowed MDX syntax and local content links using the build parser and schema. `validate_docs.py` checks the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors. A successful offline check attests to contract and snapshot consistency. Claim meaning, `document` URLs, `affine` locators and `git` line-range byte hashes (checked against a checkout via `python -m automation.collectors.bundle --check`) still need review or checkout verification. The CLI lists source locators it could not check offline.
 
 Provider calls, the JSON-to-MDX renderer, journal writers and PR automation are future execution steps. Deterministic snapshot collection, source-bundle export/drift checking, journal format and validation already run offline.
 

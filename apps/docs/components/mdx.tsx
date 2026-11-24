@@ -3,8 +3,10 @@ import type { MDXComponents } from 'mdx/types';
 import { LikeC4 } from './atlas/likec4';
 import { Mermaid } from './atlas/mermaid';
 import { EvidenceStatus } from './atlas/evidence-status';
+import { PropsTable } from './atlas/props-table';
 import { Revision } from './atlas/revision';
 import { SourceRef } from './atlas/source-ref';
+import { StoryList } from './atlas/story-list';
 import { TraceLayer } from './atlas/trace-layer';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -13,8 +15,10 @@ export function getMDXComponents(components?: MDXComponents) {
     LikeC4,
     Mermaid,
     EvidenceStatus,
+    PropsTable,
     Revision,
     SourceRef,
+    StoryList,
     TraceLayer,
     ...components,
   } satisfies MDXComponents;

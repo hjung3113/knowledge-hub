@@ -1,0 +1,42 @@
+---
+title: Callout
+description: 상세 패널과 카드 안에서 톤, 제목, 아이콘, 동작 버튼을 담는 알림 상자
+status: verified
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: '2026-11-25'
+---
+
+## 용도와 Finding 화면에서의 사용
+
+`Callout`은 `@ap/ui` 패키지에서 내보내는 인라인 알림 상자 컴포넌트입니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/index.ts" lines="L82" status="verified" />. 5가지 `tone`(`'amber' | 'red' | 'blue' | 'cyan' | 'emerald'`)에 따라 배경 틴트와 인셋 링을 적용하고 선택적으로 `icon`, `title`, `action`, `size="compact"`를 조합해 표시합니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/panel/Callout.tsx" lines="L4-L15" status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L5" status="verified" />.
+
+Finding 화면에서는 담당자 지정 오류와 권한 요청 충돌 안내에 사용됩니다.
+
+- **Finding 담당자 변경 오류(`FindingOwnerField`):** Finding 상세에서 담당자 변경 뮤테이션이 실패하면 `role="alert"` 래퍼 안에서 `<Callout tone="red">`로 부적격 담당자 안내 또는 오류 메시지를 표시합니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx" lines="L14" status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx" lines="L176-L184" status="verified" />.
+- **Finding 목록 접근 권한 요청 충돌(`RequestAccessButton`):** Finding 목록 등 거부 카드에서 여는 권한 요청 다이얼로그가 중복 요청 충돌을 받으면 `role="status"` 안에서 `<Callout tone="cyan">`과 내 요청 상태 이동 링크(`action`)를 표시합니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/components/request-access-button.tsx" lines="L18" status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/components/request-access-button.tsx" lines="L624-L643" status="verified" />.
+
+## Props
+
+아래 표는 `Callout.tsx`의 `CalloutProps` 인터페이스와 함수 시그니처의 리터럴 구조 분해 기본값을 고정 커밋에서 추출한 결과입니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/panel/Callout.tsx" lines="L6-L65" status="verified" />.
+
+<PropsTable component="Callout" />
+
+## 상태와 스토리
+
+<StoryList title="표시/Callout" />
+
+- **Default (`표시-callout--default`):** `tone="amber"`와 제목(`"측정값 일부 누락"`), 본문을 담은 기본 경고 알림 상자를 보여 줍니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L9-L22" status="verified" /> <SourceRef kind="storybook" storyId="표시-callout--default" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" />.
+- **Tones (`표시-callout--tones`):** `amber`, `red`, `blue`, `cyan`, `emerald` 다섯 가지 톤을 세로로 나열해 배경과 인셋 링 대비를 보여 줍니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L24-L28" status="verified" /> <SourceRef kind="storybook" storyId="표시-callout--tones" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" />.
+- **WithAction (`표시-callout--with-action`):** `tone="red"` 알림 아래에 `action` 슬롯으로 보조 버튼(`알람 이력`)을 배치한 형태를 보여 줍니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L30-L32" status="verified" /> <SourceRef kind="storybook" storyId="표시-callout--with-action" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" />.
+- **Compact (`표시-callout--compact`):** `tone="blue"`, `title={undefined}`, `size="compact"`로 카드 안의 얇은 한 줄 알림을 보여 줍니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L34-L35" status="verified" /> <SourceRef kind="storybook" storyId="표시-callout--compact" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" />.
+
+## 접근성과 동작 참고
+
+- **자체 라이브 리전 없음:** `Callout` 루트 `div`에는 `role` 속성이 없으므로, 실시간 알림이나 오류가 필요할 때는 `FindingOwnerField`의 `role="alert"`나 `request-access-button`의 `role="status"`처럼 호출부가 시맨틱 래퍼를 감쌉니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/panel/Callout.tsx" lines="L76-L86" status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx" lines="L177-L183" status="verified" />.
+- **크기와 톤 계약:** `amber`와 `red`는 AA 대비용 제목 라벨 토큰(`text-text-warning-label`, `text-text-danger-label`)을 사용하며, `size="compact"`는 여백과 줄 높이, 제목 크기만 줄이고 `tone`·`icon`·`title`·`action` 계약은 유지합니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/panel/Callout.tsx" lines="L27-L40" status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/panel/__tests__/Callout.test.tsx" lines="L48-L145" status="verified" />.
+- **호버 전용 정보 금지:** 스토리북 계약에 따라 호버에만 의존하는 표시로 쓰지 않습니다 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L14" status="verified" />.
+
+## 라이브 Storybook 문서
+
+- [Storybook `표시/Callout` 문서](https://hjung3113.github.io/analytics-platform/storybook/?path=/docs/%ED%91%9C%EC%8B%9C-callout--docs) <SourceRef kind="storybook" storyId="표시-callout--docs" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" />

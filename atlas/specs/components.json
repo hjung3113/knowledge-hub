@@ -1,0 +1,36 @@
+{
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "components": [
+    {
+      "name": "Callout",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/panel/Callout.tsx",
+      "props_type": "CalloutProps"
+    },
+    {
+      "name": "DetailDrawer",
+      "package": "@ap/components",
+      "source_path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
+      "props_type": "DetailDrawerProps"
+    },
+    {
+      "name": "DetailPanelSectionNav",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/panel/DetailPanelSectionNav.tsx",
+      "props_type": "DetailPanelSectionNavProps"
+    },
+    {
+      "name": "ObjectRow",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/data/ObjectRow.tsx",
+      "props_type": "ObjectRowProps"
+    },
+    {
+      "name": "PermissionBlockedPanel",
+      "package": "@ap/ui",
+      "source_path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
+      "props_type": "PermissionBlockedPanelProps"
+    }
+  ]
+}

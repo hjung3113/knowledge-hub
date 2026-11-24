@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { checkContent } from './check-mdx.mjs';
+import { getComponentProps, getStorybookEntries } from '../lib/component-snapshots.ts';
 
 const frontmatter = 'title: Page\nstatus: draft\n';
 const page = (body = '', header = frontmatter) => `---\n${header}---\n${body}`;
@@ -81,8 +82,16 @@ test('accepts atlas components with valid literal attributes', () => {
     '<SourceRef kind="document" url="https://github.com/owner/name/milestones" />',
     '<Revision status="sample" />',
     `<Revision status="verified" source_repository="owner/name" source_revision="${rev}" verified_at="2026-11-25" />`,
+    '<PropsTable component="DetailDrawer" />',
+    '<StoryList title="떠 있는 표면/DetailDrawer" />',
   ].join('\n\n');
   assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
+});
+
+test('rejects author-supplied prop, variant and requiredness claims on PropsTable', () => {
+  for (const attribute of ['prop="fabricated"', 'variant="missing: false"', 'requiredness="optional"']) {
+    assertIssue({ 'index.mdx': page(`<PropsTable component="DetailDrawer" ${attribute} />`) }, /PropsTable.*Unrecognized key/);
+  }
 });
 
 test('rejects missing, malformed and nonliteral atlas attributes', () => {
@@ -122,6 +131,14 @@ test('rejects missing, malformed and nonliteral atlas attributes', () => {
     ['<Revision status="reviewed" source_repository="owner/name" source_revision="123" />', /Revision source_revision/],
     ['<Revision status="reviewed" source_repository="wrong" />', /Revision source_repository/],
     ['<Revision status="draft" verified_at="2026-11-25" />', /Revision verified_at.*Forbidden/],
+    ['<PropsTable />', /PropsTable component/],
+    ['<PropsTable component=" " />', /PropsTable component/],
+    ['<PropsTable component="Callout" extra="x" />', /PropsTable attributes.*extra/],
+    ['<PropsTable component={"Callout"} />', /plain string literal/],
+    ['<StoryList />', /StoryList title/],
+    ['<StoryList title="" />', /StoryList title/],
+    ['<StoryList title="표시/Callout" extra="x" />', /StoryList attributes.*extra/],
+    ['<StoryList title={"표시/Callout"} />', /plain string literal/],
   ];
   for (const [body, expected] of cases) {
     assertIssue({ 'index.mdx': page(body) }, expected);
@@ -246,4 +263,21 @@ test('skips hidden entries like the collection globs, so they are not link targe
     '.hidden.mdx': page(),
   }, /index\.mdx.*\/docs\/\.hidden/);
   assert.deepEqual(checkFiles({ 'index.mdx': page(), '.drafts/page.mdx': 'not checked', '.DS_Store': '' }), []);
+});
+
+test('snapshot lookup data holds the five documented components and rejects unknown targets', () => {
+  for (const [name, title] of [
+    ['DetailDrawer', '떠 있는 표면/DetailDrawer'],
+    ['ObjectRow', '표 데이터/ObjectRow'],
+    ['DetailPanelSectionNav', '셸·패널/DetailPanelSectionNav'],
+    ['Callout', '표시/Callout'],
+    ['PermissionBlockedPanel', '표시/PermissionBlockedPanel'],
+  ]) {
+    const compResult = getComponentProps(name);
+    assert.ok(compResult.props.length > 0, `expected props for ${name}`);
+    const storyResult = getStorybookEntries(title);
+    assert.ok(storyResult.docs.length > 0 && storyResult.stories.length > 0, `expected stories for ${title}`);
+  }
+  assert.throws(() => getComponentProps('NonexistentComponent'), /not in component-props\.json/);
+  assert.throws(() => getStorybookEntries('없는/Title'), /not in storybook-index\.json/);
 });
