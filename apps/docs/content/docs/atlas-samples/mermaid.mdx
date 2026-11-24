@@ -1,0 +1,35 @@
+---
+title: Mermaid 샘플
+description: 예시 데이터 요청과 응답 분기
+status: sample
+---
+
+> **샘플.** 손으로 작성한 가상 흐름입니다. 검증된 제품 구조가 아닙니다.
+
+## 요청 순서
+
+웹 앱이 API에 데이터를 요청하고 API가 조회 결과를 반환합니다.
+
+```mermaid
+sequenceDiagram
+    accTitle: 샘플 요청 순서
+    participant Web as 웹 앱
+    participant API as API
+    participant DB as 데이터베이스
+    Web->>API: 데이터 요청
+    API->>DB: 조회
+    DB-->>API: 조회 결과
+    API-->>Web: 응답
+```
+
+## 응답 분기
+
+요청이 유효하면 결과를 표시하고, 유효하지 않으면 오류를 안내합니다.
+
+```mermaid
+flowchart LR
+    accTitle: 샘플 응답 분기
+    A[요청 접수] --> B{유효한 요청인가?}
+    B -->|예| C[결과 표시]
+    B -->|아니요| D[오류 안내]
+```
