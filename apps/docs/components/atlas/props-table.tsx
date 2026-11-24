@@ -50,7 +50,7 @@ export function PropsTable({ component }: { component: string }) {
                         lines: line === undefined ? undefined : `L${line}`,
                       });
                       return (
-                        <div key={variant.label}>
+                        <div key={variant.label} className="hub-prop-variant">
                           <code className="hub-code">{variant.label}</code>{' '}
                           <a
                             className="hub-link"
