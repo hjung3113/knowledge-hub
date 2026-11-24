@@ -10,6 +10,10 @@ from pathlib import Path
 SHA_RE = re.compile(r"^[a-fA-F0-9]{40}$")
 
 
+def content_hash(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
 @dataclass(frozen=True)
 class TreeBlob:
     path: str
@@ -23,7 +27,7 @@ class TreeBlob:
 
     @property
     def sha256(self) -> str:
-        return "sha256:" + hashlib.sha256(self.data).hexdigest()
+        return content_hash(self.data)
 
 
 def validate_revision(revision: str) -> str:

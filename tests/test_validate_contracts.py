@@ -19,6 +19,17 @@ from validate_contracts import (  # noqa: E402
 
 
 class ContractChecksTests(unittest.TestCase):
+    def test_unresolved_view_change_hash_is_optional_but_must_be_well_formed(self):
+        from validate_contracts import _validate_unresolved_view_changes
+
+        change = {"file": "migrations/0001.sql", "line": 1, "kind": "dynamic_alter"}
+        _validate_unresolved_view_changes([change])  # A snapshot written before the hash existed stays valid.
+        _validate_unresolved_view_changes([dict(change, content_hash="sha256:" + "a" * 64)])
+        for value in ("a" * 64, "sha256:" + "A" * 64, "sha256:" + "a" * 63, 1, None):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "invalid unresolved view content hash"):
+                    _validate_unresolved_view_changes([dict(change, content_hash=value)])
+
     def setUp(self):
         self.documents = {
             "bundle": FIXTURES / "bundle.json",
