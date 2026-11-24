@@ -12,9 +12,9 @@ Priority is measured by verified documentation quality.
 - [x] Inventory the existing Storybook version, sources, IDs and component coverage. [Source inventory](sources.md)
 - [x] Decide the source for work tracking (D5). The Hub links platform issues and milestones. The platform keeps its existing operation.
 - [x] Decide external-model source classification (D3). Committed platform content is `public`. In-house menus and company data stay excluded. Calls remain disabled.
-- [ ] **In progress** — ADR-0003 and v0.3 design alignment. Record the pinned platform, Storybook, API and DB evidence, including the missing OpenAPI source.
-- [ ] **In progress** — Catalog node, edge, evidence and sensitivity schemas, validators and pinned offline fixtures. Negative cases include fabricated props, Story IDs, API or DB objects and unsupported verified relationships.
-- [ ] **In progress** — MDX allowlist and validation gates for frontmatter, evidence refs and links.
+- [x] ADR-0003 and v0.3 design alignment. Record the pinned platform, Storybook, API and DB evidence, including the missing OpenAPI source.
+- [x] Catalog node, edge, evidence and sensitivity schemas, source bundle, review verdict and usage journal schemas, validator and pinned offline fixtures ([contracts](contracts.md)). Negative fixtures cover fabricated Story IDs, nonexistent endpoints and tables, unresolved refs, revision mismatches and unsupported verified relationships. Fabricated props are not covered yet (see Deferred).
+- [x] MDX component allowlist, frontmatter contract (`status`, `source_revision`, `verified_at`), repository Markdown link and anchor checks, CI on `docs/**`.
 - [ ] **In progress** — LikeC4 client embed and Mermaid render spike. Check light/dark readability and static export. Define portal navigation, tokens and basic diagram, SourceRef and revision components.
 - [ ] **In progress** — Research and recommend a `platform-api` feature for the P1 slice in `docs/research/p1-slice-candidates.md` (D7).
 - [ ] Configure a protected Cloudflare Pages preview with Cloudflare Access email allowlisting before serving internal docs (D4). Waiting on the owner's account setup.
@@ -62,6 +62,8 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | GitHub Projects access and board | D5 uses existing issues and milestones without a Hub board | The platform owner demonstrates a need for GitHub Projects |
 | OpenAPI/Scalar views and OpenAPI normalization | No OpenAPI file was found in the pinned source | A verified OpenAPI snapshot is available |
 | Collecting from repositories other than `analytics-platform` | D8 sets the product source for P0 and P1; other local projects (for example the data loader the platform consumes from) are noted as dependencies only ([sources](sources.md#source-scope)) | The owner widens the scope and approves the data classification of the added repository |
+| Offline resolution of Git path and line evidence | The committed snapshots cover Story IDs, endpoint IDs and tables only, so a catalog item whose only evidence is a Git locator cannot be `verified` by the validator | The P1 slice needs handler, service or query edges verified: add a Git tree snapshot (paths, blob hashes, line counts at the pinned SHA) and a resolver |
+| Fabricated component prop detection | No props snapshot exists; Storybook 10.6.7 publishes no component manifest | The five-component P1 pilot extracts props from SDK TypeScript at a pinned SHA |
 | Vector DB or RAG | Static evidence and direct collection come first | A measured retrieval gap remains after improving search |
 | Separate worker/API, queue, DB, multi-agent orchestration, event bus or always-on scheduler | Scheduled Actions are the initial design | A verified P1 run and sustained workload show Actions are insufficient |
 | Unattended publishing | Approval is the current publication gate | A separate ADR approves narrowly scoped deterministic changes |

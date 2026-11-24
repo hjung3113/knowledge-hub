@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/knowledge-hub/trace-catalog.schema.json",
+  "title": "Trace Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalog_id", "bundle_id", "repository", "revision", "nodes", "edges"],
+  "properties": {
+    "catalog_id": {"type": "string", "maxLength": 200, "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"},
+    "bundle_id": {"type": "string", "maxLength": 200, "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"},
+    "repository": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*(?![\\s\\S])"
+    },
+    "revision": {"type": "string", "pattern": "^[a-fA-F0-9]{40}(?![\\s\\S])"},
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "evidence_refs",
+          "revision",
+          "sensitivity",
+          "verified_at",
+          "description",
+          "kind",
+          "title",
+          "owner"
+        ],
+        "properties": {
+          "id": {"type": "string", "maxLength": 200, "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"},
+          "status": {"enum": ["verified", "inferred", "unknown", "blocked"]},
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"
+            },
+            "uniqueItems": true
+          },
+          "revision": {"type": "string", "pattern": "^[a-fA-F0-9]{40}(?![\\s\\S])"},
+          "sensitivity": {
+            "enum": ["public", "externally_approved", "internal_only", "restricted", "unknown"]
+          },
+          "verified_at": {"type": ["string", "null"], "format": "date-time"},
+          "description": {"type": "string", "minLength": 1, "maxLength": 500},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 300},
+          "kind": {
+            "enum": [
+              "system",
+              "service",
+              "module",
+              "feature",
+              "screen",
+              "route",
+              "component",
+              "story",
+              "api_operation",
+              "handler",
+              "use_case",
+              "db_schema",
+              "db_table",
+              "db_view",
+              "db_column",
+              "db_stored_procedure",
+              "domain_concept",
+              "flow",
+              "test",
+              "adr",
+              "runbook",
+              "document",
+              "issue",
+              "pr",
+              "release"
+            ]
+          },
+          "title": {"type": "string", "minLength": 1, "maxLength": 150},
+          "owner": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["repository"],
+            "properties": {
+              "repository": {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*(?![\\s\\S])"
+              },
+              "team": {"type": "string", "minLength": 1, "maxLength": 100}
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "verified"}}, "required": ["status"]},
+            "then": {
+              "properties": {
+                "evidence_refs": {"minItems": 1},
+                "verified_at": {"type": "string", "format": "date-time"}
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {"status": {"enum": ["unknown", "blocked"]}},
+              "required": ["status"]
+            },
+            "then": {"required": ["reason"]}
+          }
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "evidence_refs",
+          "revision",
+          "sensitivity",
+          "verified_at",
+          "description",
+          "kind",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "id": {"type": "string", "maxLength": 200, "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"},
+          "status": {"enum": ["verified", "inferred", "unknown", "blocked"]},
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"
+            },
+            "uniqueItems": true
+          },
+          "revision": {"type": "string", "pattern": "^[a-fA-F0-9]{40}(?![\\s\\S])"},
+          "sensitivity": {
+            "enum": ["public", "externally_approved", "internal_only", "restricted", "unknown"]
+          },
+          "verified_at": {"type": ["string", "null"], "format": "date-time"},
+          "description": {"type": "string", "minLength": 1, "maxLength": 500},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 300},
+          "kind": {
+            "enum": [
+              "contains",
+              "implements",
+              "renders",
+              "calls",
+              "reads",
+              "writes",
+              "depends_on",
+              "produces",
+              "consumes",
+              "documented_by",
+              "tested_by",
+              "decided_by",
+              "tracked_by",
+              "changed_by"
+            ]
+          },
+          "from": {"type": "string", "maxLength": 200, "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"},
+          "to": {"type": "string", "maxLength": 200, "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\\s\\S])"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "verified"}}, "required": ["status"]},
+            "then": {
+              "properties": {
+                "evidence_refs": {"minItems": 1},
+                "verified_at": {"type": "string", "format": "date-time"}
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {"status": {"enum": ["unknown", "blocked"]}},
+              "required": ["status"]
+            },
+            "then": {"required": ["reason"]}
+          }
+        ]
+      }
+    }
+  }
+}

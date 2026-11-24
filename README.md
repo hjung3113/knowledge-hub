@@ -34,7 +34,7 @@ npm run dev
 # http://localhost:3000/docs
 ```
 
-Node.js 22.23.3 or newer, Next.js 16 and Tailwind CSS 4 are the target baseline. Dependencies are pinned in `apps/docs/package-lock.json`; CI runs `npm ci`, build and typecheck.
+Node.js 22.23.3 or newer, Next.js 16 and Tailwind CSS 4 are the target baseline. Dependencies are pinned in `apps/docs/package-lock.json`; CI runs `npm ci`, the MDX gate and its tests, build and typecheck.
 
 ## Start here
 

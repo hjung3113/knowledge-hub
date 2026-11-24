@@ -1,101 +1,303 @@
 #!/usr/bin/env python3
-"""Offline P0 checks for the Fumadocs MDX sources (stdlib only)."""
+"""Offline P0 checks for the docs file set, proposal schema and repository links."""
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-MDX_ROOT = ROOT / "apps" / "docs" / "content" / "docs"
-SCHEMA = ROOT / "apps" / "agent" / "contracts" / "doc_proposal.schema.json"
-
-LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-TITLE = re.compile(r"^title:\s*\S", re.MULTILINE)
-
-
-def validate_frontmatter(text: str) -> list[str]:
-    """Return issues with a simple YAML frontmatter envelope."""
-    if not text.startswith("---\n"):
-        return ["missing opening YAML frontmatter"]
-    parts = text.split("\n---\n", 1)
-    if len(parts) != 2:
-        return ["missing closing YAML frontmatter"]
-    if not TITLE.search(parts[0]):
-        return ["missing nonempty title in frontmatter"]
-    return []
-
-
-def target_exists(href: str, page: Path, root: Path = MDX_ROOT) -> bool:
-    """Resolve only local MDX navigation links, not remote URLs."""
-    cleaned = href.split("#", 1)[0].split("?", 1)[0]
-    if not cleaned or cleaned.startswith(("http://", "https://", "mailto:", "#")):
-        return True
-
-    if cleaned.startswith("/docs"):
-        if cleaned != "/docs" and not cleaned.startswith("/docs/"):
-            return False
-        slug = cleaned.removeprefix("/docs").strip("/")
-        base = root / slug
-    elif cleaned.startswith("/"):
-        # Non-doc application URLs are outside this offline checker.
-        return True
-    else:
-        base = page.parent / cleaned
-
-    candidates = [base, base.with_suffix(".mdx"), base / "index.mdx"]
-    return any(candidate.is_file() and candidate.resolve().is_relative_to(root.resolve()) for candidate in candidates)
+MDX_ROOT = ROOT / "apps/docs/content/docs"
+SCHEMA = ROOT / "apps/agent/contracts/doc_proposal.schema.json"
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})([^\n]*)$")
+BLOCK_QUOTES = re.compile(r"^(?: {0,3}>[ \t]?)*")
+LIST_MARKER = re.compile(r"^([ ]*)(?:[-+*]|[0-9]{1,9}[.)])[ \t]{1,4}(?=\S)")
+INLINE_CODE = re.compile(r"(?<!`)`+(?!`)")
+SPAN_BOUNDARY = re.compile(
+    r"\n[ \t]*(?:\n|#{1,6}(?:\s|$)|[<>{]|(?:import|export)(?:\s|[{'\x22*])"
+    r"|(?:[-+*]|[0-9]{1,9}[.)])[ \t]|(?:=+|-+|(?:_[ \t]*){3,})[ \t]*(?:\n|$))"
+)
+# Preserve the destination while skipping optional Markdown link titles.
+DESTINATION = r"""(?:<([^<>\n]*)>|((?:\\.|[^\s()<>]|\((?:\\.|[^()\\\n])*\))+))"""
+LINK_TITLE = r"""(?:[ \t\n]+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?"""
+LINK_END = re.compile(LINK_TITLE + r"[ \t\n]*\)")
+LINK_START = re.compile(r"\([ \t]*(?:\n[ \t]*)?")
+ANGLE_DESTINATION = re.compile(r"<((?:\\.|[^<>\n])*)>")
+LINK_DEFINITION = re.compile(
+    r"(?m)^ {0,3}\[[^\]\n]+\]:[ \t]*(?:\n[ \t]*)?" + DESTINATION + LINK_TITLE + r"[ \t]*$"
+)
+ATX_HEADING = re.compile(r"^ {0,3}#{1,6}(?:[ \t]+|$)(.*)$")
+SETEXT_UNDERLINE = re.compile(r"^ {0,3}(?:=+|-+)[ \t]*$")
 
 
-def validate_page(page: Path, root: Path = MDX_ROOT) -> list[str]:
-    text = page.read_text(encoding="utf-8")
-    issues = validate_frontmatter(text)
+def strip_fences(text: str) -> str:
+    lines = []
+    opener = ""
+    quote_depth = list_indent = 0
+    fence_container = (0, 0)
+    for line in re.split(r"\r\n|\n|\r", text):
+        quote_prefix = BLOCK_QUOTES.match(line)[0]
+        depth = quote_prefix.count(">")
+        content = line[len(quote_prefix):]
+        indent = len(content) - len(content.lstrip(" "))
+        if opener:
+            fence_depth, fence_indent = fence_container
+            if depth == fence_depth and (not content.strip() or indent >= fence_indent):
+                match = FENCE.fullmatch(content[fence_indent:])
+                if match and match[1].startswith(opener) and not match[2].strip():
+                    opener = ""
+                lines.append("")
+                continue
+            opener = ""
+        if depth != quote_depth:
+            quote_depth, list_indent = depth, 0
+        if marker := LIST_MARKER.match(content):
+            list_indent = marker.end()
+            content_indent = list_indent
+        elif indent >= list_indent:
+            content_indent = list_indent
+        else:
+            content_indent = 0
+            if content.strip():
+                list_indent = 0
+        match = FENCE.fullmatch(content[content_indent:])
+        if match and (match[1][0] == "~" or "`" not in match[2]):
+            opener = match[1]
+            fence_container = (depth, content_indent)
+            lines.append("")
+        else:
+            lines.append(line)
+    return "\n".join(lines)
 
-    # This P0 portal intentionally uses Markdown only; generated JSX is gated later.
-    forbidden = ("<script", "javascript:", "\nimport ", "\nexport ")
-    if any(word in text.lower() for word in forbidden):
-        issues.append("unsafe/incompatible raw MDX content")
 
-    for href in LINK.findall(text):
-        if not target_exists(href, page, root):
-            issues.append(f"missing local link target: {href}")
+def escaped(text: str, offset: int) -> bool:
+    start = offset
+    while start and text[start - 1] == "\\":
+        start -= 1
+    return (offset - start) % 2 == 1
+
+
+def code_span_end(text: str, opener: re.Match) -> re.Match | None:
+    boundary = SPAN_BOUNDARY.search(text, opener.end())
+    end = boundary.start() if boundary else len(text)
+    for closer in INLINE_CODE.finditer(text, opener.end(), end):
+        if closer[0] == opener[0]:
+            return closer
+    return None
+
+
+def strip_inline_code(text: str, *, keep_code_text: bool = False) -> str:
+    output = []
+    start = 0
+    while opener := INLINE_CODE.search(text, start):
+        closer = None if escaped(text, opener.start()) else code_span_end(text, opener)
+        output.append(text[start:opener.start()])
+        if closer is None:
+            output.append(opener[0])
+            start = opener.end()
+        else:
+            if keep_code_text:
+                output.append(text[opener.end():closer.start()])
+            start = closer.end()
+    output.append(text[start:])
+    return "".join(output)
+
+
+def inline_destination(text: str, offset: int) -> str | None:
+    start = LINK_START.match(text, offset)
+    if start is None:
+        return None
+    offset = start.end()
+    if angle := ANGLE_DESTINATION.match(text, offset):
+        return angle[1] if LINK_END.match(text, angle.end()) else None
+    depth = 0
+    for index in range(offset, len(text)):
+        char = text[index]
+        if escaped(text, index):
+            continue
+        if char.isspace() or (char == ")" and depth == 0):
+            return text[offset:index] if depth == 0 and LINK_END.match(text, index) else None
+        if char in "<>":
+            return None
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+    return None
+
+
+def markdown_links(text: str):
+    depth = 0
+    for bracket in re.finditer(r"[\[\]]|\n[ \t]*\n", text):
+        if escaped(text, bracket.start()):
+            continue
+        if bracket[0] == "[":
+            depth += 1
+        elif bracket[0] == "]" and depth:
+            depth -= 1
+            if (href := inline_destination(text, bracket.end())) is not None:
+                yield html.unescape(re.sub(r"\\([()<>])", r"\1", href))
+        elif bracket[0] != "]":
+            depth = 0
+    for match in LINK_DEFINITION.finditer(text):
+        href = match[1] if match[1] is not None else match[2]
+        yield html.unescape(re.sub(r"\\([()<>])", r"\1", href))
+
+
+def github_slug(heading: str) -> str:
+    """Lowercase heading text, keep Unicode letters/numbers/marks, and hyphenate spaces."""
+    return "".join(
+        "-" if char == " " else char
+        for char in heading.lower()
+        if char in " -" or (
+            unicodedata.category(char)[0] in "LM"
+            or unicodedata.category(char) in {"Nd", "Nl", "Pc"}
+        )
+    )
+
+
+def heading_slugs(text: str) -> set[str]:
+    headings = []
+    paragraph = []
+    reference_links = re.compile(r"\[([^\]]+)\](?:\([^)]*\)|\[[^\]]*\])")
+    for line in strip_fences(text).split("\n"):
+        match = ATX_HEADING.match(line)
+        if match:
+            headings.append(re.sub(r"[ \t]+#+[ \t]*$", "", match[1]).strip())
+            paragraph.clear()
+        elif SETEXT_UNDERLINE.fullmatch(line) and paragraph:
+            headings.append(" ".join(paragraph))
+            paragraph.clear()
+        elif not line.strip() or line.startswith((" ", ">", "-", "*", "+", "|", "[")):
+            paragraph.clear()
+        else:
+            paragraph.append(line.strip())
+    slugs = set()
+    for heading in headings:
+        heading = reference_links.sub(r"\1", heading)
+        heading = strip_inline_code(heading, keep_code_text=True)
+        heading = html.unescape(re.sub(r"</?[A-Za-z][^>]*>", "", heading))
+        # Delimiters render as formatting, while intra-word underscores are literal.
+        heading = re.sub(r"(?<!\w)(_+)(\S.*?\S|\S)\1(?!\w)", r"\2", heading)
+        base = github_slug(heading)
+        slug, suffix = base, 0
+        while slug in slugs:
+            suffix += 1
+            slug = f"{base}-{suffix}"
+        slugs.add(slug)
+    return slugs
+
+
+def validate_repo_links(root: Path = ROOT) -> list[str]:
+    pages = {root / "README.md", root / "AGENTS.md", *(root / "docs").rglob("*.md")}
+    apps = root / "apps"
+    # Restrict traversal to project files and avoid npm and generated output.
+    for parent, subdirectories, files in apps.walk():
+        subdirectories[:] = [
+            name for name in subdirectories
+            if not name.startswith(".") and name not in {"node_modules", "dist", "out"}
+        ]
+        if "README.md" in files:
+            pages.add(parent / "README.md")
+    issues = []
+    anchors = {}
+    for page in sorted(pages):
+        if not page.is_file():
+            continue
+        body = strip_inline_code(strip_fences(page.read_text(encoding="utf-8")))
+        for href in markdown_links(body):
+            try:
+                url = urlsplit(href)
+            except ValueError:
+                issues.append(f"{page.relative_to(root)}: invalid link: {href}")
+                continue
+            if url.scheme or url.netloc or url.path.startswith("/"):
+                continue
+            target = (page.parent / unquote(url.path)).resolve() if url.path else page.resolve()
+            label = page.relative_to(root)
+            if not target.is_relative_to(root.resolve()) or not target.exists():
+                issues.append(f"{label}: missing relative link target: {href}")
+            elif url.fragment and target.suffix.lower() in {".md", ".markdown"} and target.is_file():
+                if target not in anchors:
+                    anchors[target] = heading_slugs(target.read_text(encoding="utf-8"))
+                if unquote(url.fragment) not in anchors[target]:
+                    issues.append(f"{label}: missing Markdown heading anchor: {href}")
     return issues
 
 
-def validate(root: Path = MDX_ROOT, schema: Path = SCHEMA) -> list[str]:
-    issues: list[str] = []
+def reject_json_constant(value: str) -> None:
+    raise ValueError(f"invalid JSON constant: {value}")
+
+
+def symlinked_path(root: Path, anchor: Path) -> Path | None:
+    """Return the first path from anchor (exclusive) to root (inclusive) that is a symlink."""
+    root, anchor = root.absolute(), anchor.absolute()
+    try:
+        parts = root.relative_to(anchor).parts
+    except ValueError:
+        return root
+    current = anchor
+    for part in parts:
+        current = current / part
+        if current.is_symlink():
+            return current
+    return None
+
+
+def is_hidden(relative: Path) -> bool:
+    # Fumadocs' content globs (`**/*.mdx`, `**/meta.json`) skip dot entries, so they are never published.
+    return any(part.startswith(".") for part in relative.parts)
+
+
+def validate(root: Path = MDX_ROOT, schema: Path = SCHEMA, anchor: Path | None = None) -> list[str]:
+    if anchor is None:
+        anchor = ROOT if root == MDX_ROOT else root.parent
+    link = symlinked_path(root, anchor)
+    if link is not None:
+        return [f"docs root must be a real directory under {anchor}: {link}"]
     if not root.is_dir():
         return [f"missing docs root: {root}"]
 
-    pages = sorted(root.rglob("*.mdx"))
-    if not pages:
+    issues = []
+    page_count = 0
+    for entry in sorted(root.rglob("*")):
+        label = entry.relative_to(root)
+        if is_hidden(label) or (entry.is_dir() and not entry.is_symlink()):
+            continue
+        if entry.is_symlink() or not entry.is_file():
+            issues.append(f"{label}: unsupported content entry")
+        elif entry.name == "meta.json":
+            try:
+                json.loads(entry.read_text(encoding="utf-8"), parse_constant=reject_json_constant)
+            except (OSError, ValueError) as exc:
+                issues.append(f"{label}: invalid navigation JSON: {exc}")
+        elif entry.name.endswith(".mdx"):
+            page_count += 1
+        else:
+            issues.append(f"{label}: unsupported content file")
+    if not page_count:
         issues.append("no MDX pages found")
-    for page in pages:
-        issues.extend(f"{page.relative_to(root)}: {issue}" for issue in validate_page(page, root))
 
     try:
         proposal_schema = json.loads(schema.read_text(encoding="utf-8"))
         required = set(proposal_schema["required"])
-        if not {"doc_id", "sections", "source_revision", "review_required"}.issubset(required):
+        if not {"doc_id", "bundle_id", "sections", "source_revision", "review_required"}.issubset(required):
             issues.append("proposal schema missing mandatory gates")
     except (FileNotFoundError, KeyError, json.JSONDecodeError) as exc:
         issues.append(f"invalid schema: {exc}")
 
-    for meta in root.rglob("meta.json"):
-        try:
-            json.loads(meta.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            issues.append(f"invalid navigation {meta}: {exc}")
     return issues
 
 
 if __name__ == "__main__":
-    errors = validate()
+    errors = validate() + validate_repo_links()
     if errors:
         print("Documentation checks FAILED:")
         for error in errors:
             print(f"- {error}")
         sys.exit(1)
     print("Documentation checks passed (offline P0 gates only).")
-
