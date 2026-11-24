@@ -16,7 +16,7 @@ Priority is measured by verified documentation quality.
 - [x] Catalog node, edge, evidence and sensitivity schemas, source bundle, review verdict and usage journal schemas, validator and pinned offline fixtures ([contracts](contracts.md)). Negative fixtures cover fabricated Story IDs, nonexistent endpoints and tables, unresolved refs, revision mismatches and unsupported verified relationships. Fabricated props are not covered yet (see Deferred).
 - [x] MDX component allowlist, frontmatter contract (`status`, `source_revision`, `verified_at`), repository Markdown link and anchor checks, CI on `docs/**`.
 - [x] LikeC4 client embed (generated React component, client-only) and Mermaid render spike on two hand-written sample pages. Light/dark and static export verified locally (`output: 'export'`, D4).
-- [ ] Define portal navigation for the Epic §1 entry points, tokens, and basic SourceRef and revision components. The spike added only the two diagram wrappers.
+- [x] Add the nine Epic §1 portal entries, light/dark evidence and trace tokens, allowlisted SourceRef and revision components, and automatic page provenance.
 - [x] Research and recommend a `platform-api` feature for the P1 slice (D7): **Finding**, screen `/flow/findings` with three endpoints, runner-up Task. [Slice research](research/p1-slice-candidates.md)
 - [ ] Configure a protected Cloudflare Pages preview with Cloudflare Access email allowlisting before serving internal docs (D4). Waiting on the owner's account setup.
 - [x] Choose the least-privilege trigger and check its trust separation offline: a pull-based scheduled workflow in this repository ([ADR-0004](decisions/0004-daily-sync-trigger.md)), with `scripts/check_workflows.py` enforcing triggers, per-job permissions, secrets and action pins on synthetic and real workflows. The live run is P1 (D2).
@@ -28,7 +28,7 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 - [ ] Publish a three-level LikeC4 view and trace the Finding feature (`/flow/findings`; `GET /findings`, `GET /findings/:id`, `PATCH /findings/:id`) from FE through API and backend to DB (D7). Verify DB→screen and API→screen routes, source refs and revisions.
 - [ ] Verify one sequence diagram, one partial ERD and their evidence links.
 - [ ] Choose and document five real Storybook components, verifying props, states and Story IDs.
-- [ ] Link platform issues and milestones directly (D5), with feature-level Issue, PR and ADR references.
+- [ ] Add feature-level issue, PR and ADR references. The portal already links platform issues and milestones (D5).
 - [ ] Export source bundles with Git revision, code, Story IDs, hashes and classification. Run schema checks and resolve pinned refs before the first provider call.
 - [ ] Add the pull-based sync workflow of [ADR-0004](decisions/0004-daily-sync-trigger.md) and verify a scheduled and a manual run. Batch merged `main` changes once daily with one rolling Hub docs PR per day (D2). Needs the owner to allow the workflow token to open pull requests.
 - [ ] Prove at least one real sync with impact analysis, structured MDX proposals, checks, and automatic creation or update of a linked docs PR. Skip unaffected runs without model cost. Recheck the merged SHA range, refresh the same day's PR on additional merges, suppress duplicate calls and discard superseded proposals.

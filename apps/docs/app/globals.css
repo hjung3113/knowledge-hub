@@ -6,3 +6,147 @@
    `packages/sdk/ui/src/theme/theme-tokens.json` (docs/sources.md). Map them here only
    after the owner decides the portal should share the platform look; do not copy component CSS. */
 
+
+:root {
+  --hub-evidence-verified-bg: #dcfce7;
+  --hub-evidence-verified-fg: #14532d;
+  --hub-evidence-inferred-bg: #fef3c7;
+  --hub-evidence-inferred-fg: #713f12;
+  --hub-evidence-unknown-bg: #f4f4f5;
+  --hub-evidence-unknown-fg: #3f3f46;
+  --hub-evidence-blocked-bg: #ffe4e6;
+  --hub-evidence-blocked-fg: #881337;
+  --hub-trace-frontend-bg: #e0f2fe;
+  --hub-trace-frontend-fg: #0c4a6e;
+  --hub-trace-api-bg: #ede9fe;
+  --hub-trace-api-fg: #4c1d95;
+  --hub-trace-backend-bg: #dbeafe;
+  --hub-trace-backend-fg: #1e3a8a;
+  --hub-trace-database-bg: #ccfbf1;
+  --hub-trace-database-fg: #134e4a;
+  --hub-trace-external-bg: #fce7f3;
+  --hub-trace-external-fg: #831843;
+  --hub-trace-untraced-bg: #e4e4e7;
+  --hub-trace-untraced-fg: #3f3f46;
+}
+
+.dark {
+  --hub-evidence-verified-bg: #143824;
+  --hub-evidence-verified-fg: #bbf7d0;
+  --hub-evidence-inferred-bg: #422b13;
+  --hub-evidence-inferred-fg: #fde68a;
+  --hub-evidence-unknown-bg: #303036;
+  --hub-evidence-unknown-fg: #e4e4e7;
+  --hub-evidence-blocked-bg: #4c192a;
+  --hub-evidence-blocked-fg: #fecdd3;
+  --hub-trace-frontend-bg: #123448;
+  --hub-trace-frontend-fg: #bae6fd;
+  --hub-trace-api-bg: #352453;
+  --hub-trace-api-fg: #ddd6fe;
+  --hub-trace-backend-bg: #1d3159;
+  --hub-trace-backend-fg: #bfdbfe;
+  --hub-trace-database-bg: #133d38;
+  --hub-trace-database-fg: #99f6e4;
+  --hub-trace-external-bg: #48203b;
+  --hub-trace-external-fg: #fbcfe8;
+  --hub-trace-untraced-bg: #373741;
+  --hub-trace-untraced-fg: #e4e4e7;
+}
+
+.hub-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--hub-chip-bg);
+  color: var(--hub-chip-fg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.hub-chip-shape {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: currentColor;
+  forced-color-adjust: none;
+}
+
+.hub-chip-shape[data-shape='check'] {
+  clip-path: polygon(0 50%, 17% 34%, 41% 58%, 83% 8%, 100% 22%, 42% 88%);
+}
+.hub-chip-shape[data-shape='triangle'] { clip-path: polygon(50% 6%, 100% 92%, 0 92%); }
+.hub-chip-shape[data-shape='ring'] { background: transparent; border: 2px solid currentColor; border-radius: 50%; }
+.hub-chip-shape[data-shape='cross'] {
+  clip-path: polygon(19% 4%, 50% 35%, 81% 4%, 96% 19%, 65% 50%, 96% 81%, 81% 96%, 50% 65%, 19% 96%, 4% 81%, 35% 50%, 4% 19%);
+}
+.hub-chip-shape[data-shape='square'] { clip-path: inset(12%); }
+.hub-chip-shape[data-shape='diamond'] { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.hub-chip-shape[data-shape='circle'] { border-radius: 50%; }
+.hub-chip-shape[data-shape='cylinder'] {
+  clip-path: inset(4% 8% round 50% / 23%);
+  background: linear-gradient(to bottom, currentColor 28%, transparent 29% 42%, currentColor 43%);
+}
+.hub-chip-shape[data-shape='arrow'] {
+  clip-path: polygon(49% 7%, 100% 50%, 49% 93%, 49% 64%, 0 64%, 0 36%, 49% 36%);
+}
+.hub-chip-shape[data-shape='dash'] { clip-path: inset(40% 3%); }
+
+@media (forced-colors: active) {
+  .hub-chip-shape { color: CanvasText; }
+}
+
+.hub-source,
+.hub-source-link {
+  display: inline-flex;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
+}
+
+.hub-source-link {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.375rem;
+  background: var(--color-fd-card);
+  color: var(--color-fd-card-foreground);
+  font-size: 0.8125rem;
+}
+
+.hub-source-link > span { min-inline-size: 0; }
+
+.hub-link {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.hub-link:hover { text-decoration-thickness: 2px; }
+
+.hub-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.hub-revision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.25rem;
+  margin-block: 0.75rem 1.25rem;
+  border-block: 1px solid var(--color-fd-border);
+  padding-block: 0.625rem;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+}
+
+.hub-revision > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  min-inline-size: 0;
+}
+
+.hub-revision dt { color: var(--color-fd-muted-foreground); }

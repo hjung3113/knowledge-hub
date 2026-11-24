@@ -53,20 +53,19 @@ D2 calls for one batch per day after merges to `main`, covering the previous day
 
 ## 5. Page and navigation model
 
-| Entry point | Current route or planned entry | Target content |
+| Entry point | Current route | Current and planned content |
 | --- | --- | --- |
-| Overview | Existing `/docs` | Platform map, onboarding links, work links and evidence status |
-| System Atlas | Planned. `/docs/architecture` is the current architecture overview | LikeC4 system, container, component and deployment views |
-| Features & Screens | Planned | Feature index, UI/Storybook previews, forward and reverse traces |
-| Data & APIs | Planned | DB objects and usages, ERDs and API contracts |
-| Flows & UML | Planned | Sequence, state and activity diagrams with failure paths |
-| Design System | Existing `/docs/design-system`, `/docs/design-system/component-docs`, `/docs/design-system/visual-guidelines` | Tokens, components, charts, layouts, patterns and Storybook references |
-| Developer Guide | Existing onboarding route `/docs/getting-started`. Broader guide planned | Local setup, extension, tests, deploy and domain terms |
-| Decisions & Operations | Planned | ADRs, runbooks, recovery and releases |
-| Projects | Planned | Platform issues and milestones plus feature-level Issue/PR links (D5) |
-| Search | Planned. Search is disabled in the scaffold | Access-scoped search across docs, features and catalog evidence |
+| Overview | `/docs` | Section map, work links and evidence legend |
+| System Atlas | `/docs/system-atlas` | Architecture overview at `/docs/system-atlas/architecture` and LikeC4 sample. Product system, container, component and deployment diagrams are planned |
+| Features & Screens | `/docs/features` | Section index. Feature pages, Storybook previews, and forward and reverse traces are planned |
+| Data & APIs | `/docs/data-apis` | Pinned source links. DB objects and usages, ERDs and API contracts are planned |
+| Flows & UML | `/docs/flows` | Mermaid sample. Product sequence, state and activity diagrams with failure paths are planned |
+| Design System | `/docs/design-system` | Live legend at `/docs/design-system/tokens`, reference index at `/docs/design-system/components`, and authoring and UX guidance. Verified component references, charts, layouts and patterns are planned |
+| Developer Guide | `/docs/developer-guide` | Onboarding at `/docs/developer-guide/getting-started`. Setup, extension, tests, deployment and domain terms are planned |
+| Decisions & Operations | `/docs/decisions-operations` | Scope link. ADR, runbook, recovery and release links are planned |
+| Projects | `/docs/projects` | Platform issues and milestones. Feature-level issue and PR links are planned (D5) |
 
-Start from an overview and progressively expose details, with a legend and source links at each node. Verify light/dark readability and keyboard access. Provide a mobile list/detail alternative and use labels and shapes alongside color for status.
+The diagram samples retain their `/docs/atlas-samples/` routes and sample status. Every page shows its status from frontmatter, with source revision metadata when available. Evidence and trace layer chips pair colors with labels and shapes. Search stays disabled for the static export (D4). Mobile list/detail navigation for product traces remains part of the atlas design.
 
 ## 6. Trace Catalog
 
