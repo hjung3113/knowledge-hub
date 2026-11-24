@@ -84,9 +84,9 @@ Source: operator notes of 2026-11-23/24, not re-verified for this inventory.
 | MCP access | community `affine-mcp-server` 3.15.0 over stdio, run on the desktop host by the importer; admin credentials stay on that host. The official workspace MCP endpoint has not been tested on 0.27.4 |
 | AI | copilot with BYOK enabled server-side; key entered by the owner in workspace settings |
 
-## Multi-project scope
+## Source scope
 
-Other Orca projects on the same machine (for example `context_recognized_parser`, which loads the data the platform consumes) are candidate sources. None is inventoried yet.
+`hjung3113/analytics-platform` is the only product source inventoried and the only one in scope. Another local project, `context_recognized_parser`, loads the data the platform consumes; it is noted here as a data dependency of the platform, not as a collection source. Collecting from any other repository is not implemented and needs an owner decision on scope and on the data classification of that repository first.
 
 ## Open decision
 
