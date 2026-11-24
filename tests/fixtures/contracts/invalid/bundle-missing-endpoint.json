@@ -1,0 +1,61 @@
+{
+  "bundle_id": "fixture-bundle",
+  "target_doc_id": "fixtures/snapshot-ids",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "collected_at": "2026-11-25T00:00:00Z",
+  "sources": [
+    {
+      "ref": "story",
+      "kind": "storybook",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "locator": "https://hjung3113.github.io/analytics-platform/storybook/index.json",
+      "classification": "public",
+      "content_hash": "sha256:ee58fb346f1ae695eb828d1929af48f89023452406625e07f624482400b24935",
+      "story_id": "데이터-시각화-analysischart--box-plot"
+    },
+    {
+      "ref": "endpoint",
+      "kind": "endpoint",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "locator": "packages/sdk/contract-schemas/endpoints.json",
+      "classification": "public",
+      "content_hash": "sha256:f193e35214ad15cc8614369c12da7910efc0bd45be12a344207a80f6e54ef181",
+      "endpoint_id": "fixture.missing"
+    },
+    {
+      "ref": "table",
+      "kind": "db_table",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L97",
+      "classification": "public",
+      "content_hash": "sha256:f1abb0287cf3b3fd87b9238ea651ec0c0f375be854fe3e45614ae0248955e4fd",
+      "schema": "core",
+      "table": "actors"
+    },
+    {
+      "ref": "git-endpoints",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "locator": "packages/sdk/contract-schemas/endpoints.json",
+      "classification": "public",
+      "content_hash": "sha256:2aa650f478c9d7eff597ca0d400cdaa7fc2b2c6bdc506f20546ad74c08baad3c",
+      "path": "packages/sdk/contract-schemas/endpoints.json"
+    },
+    {
+      "ref": "git-table",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L97",
+      "classification": "public",
+      "content_hash": "sha256:78ed16f333f02b805da2c09df06f5176ad6e9b660892c8242f6c097368a5abfc",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 97
+    }
+  ]
+}

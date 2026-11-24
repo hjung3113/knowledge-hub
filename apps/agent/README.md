@@ -18,3 +18,15 @@
 ## Non-negotiable
 No source-based claim without an actual locator, no fabricated Props/routes, no auto-publish, no external transmission of restricted/unknown material. See `docs/contracts.md` and `AGENTS.md`.
 
+
+## Offline validation
+
+From the repository root, install the pinned [development dependencies](../../requirements-dev.txt) into a Python 3.13 environment, then run:
+
+~~~bash
+python scripts/validate_contracts.py
+python scripts/validate_docs.py
+python -m unittest discover -s tests -v
+~~~
+
+Pass `--bundle` and `--snapshots` to check another input set. Add `--proposal`, `--verdict`, `--catalog` and `--journal` as needed. The validator reads the usage journal one JSON Lines entry at a time and reports source locators that require review separately from validation errors. See the [contracts and evidence rules](../../docs/contracts.md).

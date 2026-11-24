@@ -1,9 +1,5 @@
-import { defineDocs } from 'fumadocs-mdx/macro';
 import { loader } from 'fumadocs-core/source';
-
-const docs = defineDocs({
-  dir: 'content/docs',
-});
+import { docs } from '../.source/server';
 
 export const source = loader({
   baseUrl: '/docs',

@@ -1,0 +1,692 @@
+{
+ "snapshot": {
+  "kind": "endpoint_catalog",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "locator": "packages/sdk/contract-schemas/endpoints.json",
+  "content_hash": "sha256:2aa650f478c9d7eff597ca0d400cdaa7fc2b2c6bdc506f20546ad74c08baad3c",
+  "entry_count": 136
+ },
+ "endpoints": [
+  {
+   "id": "analytics.chartCatalog",
+   "menuId": "chart-catalog",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.cycle.dist",
+   "menuId": "cycle-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.cycle.export",
+   "menuId": "cycle-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.cycle.kpi",
+   "menuId": "cycle-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.cycle.slow",
+   "menuId": "cycle-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.cycle.trend",
+   "menuId": "cycle-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.execution.occurrence",
+   "menuId": "execution-detail",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.productivity.attention",
+   "menuId": "productivity-overview",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.productivity.breakdown",
+   "menuId": "productivity-overview",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.productivity.drill",
+   "menuId": "productivity-overview",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.productivity.kpis",
+   "menuId": "productivity-overview",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "analytics.productivity.trend",
+   "menuId": "productivity-overview",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "clas.operationTime",
+   "menuId": "operation-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "configuration.detail",
+   "menuId": "configuration",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "configuration.export",
+   "menuId": "configuration",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "configuration.history",
+   "menuId": "configuration",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "configuration.lending",
+   "menuId": "configuration",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "configuration.pivot",
+   "menuId": "configuration",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "configuration.tree",
+   "menuId": "configuration",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "configuration.tree-navigation",
+   "menuId": "configuration",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "equipment.master.export",
+   "menuId": "equipment-master",
+   "permission": "equipment:view"
+  },
+  {
+   "id": "equipment.master.makers",
+   "menuId": "equipment-master",
+   "permission": "equipment:view"
+  },
+  {
+   "id": "equipment.master.page",
+   "menuId": "equipment-master",
+   "permission": "equipment:view"
+  },
+  {
+   "id": "eqv.aliasRules",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.baselineInventory",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.bindings",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.bundledTemplates",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.equipment-options",
+   "menuId": "eqv:focus",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.equipmentScopes",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.fleet",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.layoutDraft",
+   "menuId": "eqv-studio",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.layoutRevision",
+   "menuId": "eqv-studio",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.layoutRevisions",
+   "menuId": "eqv-studio",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.layouts",
+   "menuId": "eqv-studio",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.mappingVersion",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.mappingVersions",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.observedInventory",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.sampleWindows",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.template",
+   "menuId": "eqv-studio",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.templates",
+   "menuId": "eqv-studio",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.topview-context",
+   "menuId": "eqv:focus",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.topview-events",
+   "menuId": "eqv:focus",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "eqv.typeDictionary",
+   "menuId": "eqv-onboarding",
+   "permission": "eqv:view"
+  },
+  {
+   "id": "home.notices",
+   "menuId": "home",
+   "permission": "notice:view"
+  },
+  {
+   "id": "hwTime.boundHistory",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.distribution",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.equipmentDays",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.exportRows",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.levelRows",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.matrix",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.motionStats",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.runs",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.tableRows",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "hwTime.trend",
+   "menuId": "hw-time",
+   "permission": "analytics:view"
+  },
+  {
+   "id": "improvement.itemDetail",
+   "menuId": "improvement-items",
+   "permission": "platform:view"
+  },
+  {
+   "id": "improvement.itemEvents",
+   "menuId": "improvement-items",
+   "permission": "platform:view"
+  },
+  {
+   "id": "improvement.items",
+   "menuId": "improvement-items",
+   "permission": "platform:view"
+  },
+  {
+   "id": "improvement.quest",
+   "menuId": "improvement-items",
+   "permission": "platform:view"
+  },
+  {
+   "id": "improvement.questSearch",
+   "menuId": "improvement-items",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.baselineDetail",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.baselines",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.comparison",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.datasetDetail",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.datasets",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.rerunDiff",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.suiteDetail",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.suiteRuns",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logDataset.suites",
+   "menuId": "log-datasets",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logExplorer.handoffCheck",
+   "menuId": "log-explorer",
+   "permission": "explorer:handoff"
+  },
+  {
+   "id": "logExplorer.handoffDrafts",
+   "menuId": "log-explorer",
+   "permission": "explorer:handoff"
+  },
+  {
+   "id": "logExplorer.handoffModels",
+   "menuId": "log-explorer",
+   "permission": "explorer:handoff"
+  },
+  {
+   "id": "logExplorer.handoffSoftware",
+   "menuId": "log-explorer",
+   "permission": "explorer:handoff"
+  },
+  {
+   "id": "logExplorer.investigationDetail",
+   "menuId": "log-explorer",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logExplorer.investigations",
+   "menuId": "log-explorer",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logExplorer.parsed",
+   "menuId": "log-explorer",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logExplorer.periods",
+   "menuId": "log-explorer",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logExplorer.records",
+   "menuId": "log-explorer",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logExplorer.window",
+   "menuId": "log-explorer",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.conceptMappings",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.conceptSuggestions",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.exploreModels",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.importDetail",
+   "menuId": "log-knowledge-catalog",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.itemDetail",
+   "menuId": "log-knowledge-items",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.items",
+   "menuId": "log-knowledge-items",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.modelProfile",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.modelSpec",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.modelSpecRevisions",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.modelTopView",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.models",
+   "menuId": "log-knowledge-catalog",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.processes",
+   "menuId": "log-knowledge-catalog",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.search",
+   "menuId": "log-knowledge-search",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.searchSuggest",
+   "menuId": "log-knowledge-search",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.softwareVersions",
+   "menuId": "log-knowledge-catalog",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.specChanges",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.specCoverage",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.specDraft",
+   "menuId": "log-knowledge-models",
+   "permission": "knowledge:spec-publish"
+  },
+  {
+   "id": "logKnowledge.specSubjectItems",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.topViewRevisionOptions",
+   "menuId": "log-knowledge-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logKnowledge.vendors",
+   "menuId": "log-knowledge-catalog",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.diagnosticItem",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.diagnostics",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.evidenceStates",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.excerpt",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.hierarchy",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.models",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.opinionScale",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.opinions",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.projectDetail",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.projectEvents",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.queueStatus",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.requestDetail",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.requests",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.roundDetail",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.roundDiscussion",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.roundEvidence",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.rounds",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.ruleResults",
+   "menuId": "log-validation-requests",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.validationIssueDetail",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.validationIssueHistory",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.validationIssueThread",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logLifecycle.validationIssues",
+   "menuId": "log-models",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.catalogStatus",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.coverage",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.coverageSummary",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.modelOptions",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.ruleDetail",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.ruleSetDetail",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.ruleSets",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.rules",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "logRules.softwareOptions",
+   "menuId": "log-rules",
+   "permission": "platform:view"
+  },
+  {
+   "id": "metrics.catalog.export",
+   "menuId": "metric-catalog",
+   "permission": "metrics:view"
+  },
+  {
+   "id": "metrics.catalog.list",
+   "menuId": "metric-catalog",
+   "permission": "metrics:view"
+  },
+  {
+   "id": "metrics.catalog.page",
+   "menuId": "metric-catalog",
+   "permission": "metrics:view"
+  },
+  {
+   "id": "metrics.definition",
+   "menuId": "metric-detail",
+   "permission": "metrics:view"
+  },
+  {
+   "id": "metrics.pair",
+   "menuId": "metric-catalog",
+   "permission": "metrics:view"
+  },
+  {
+   "id": "metrics.usage",
+   "menuId": "metric-detail",
+   "permission": "metrics:view"
+  }
+ ]
+}

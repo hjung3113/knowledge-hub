@@ -1,0 +1,83 @@
+{
+  "catalog_id": "fixture-catalog",
+  "bundle_id": "fixture-bundle",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "nodes": [
+    {
+      "id": "story-node",
+      "kind": "story",
+      "status": "verified",
+      "evidence_refs": [
+        "story"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z",
+      "description": "Test data: ID exists in the Storybook snapshot.",
+      "title": "데이터-시각화-analysischart--box-plot",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      }
+    },
+    {
+      "id": "endpoint-node",
+      "kind": "api_operation",
+      "status": "verified",
+      "evidence_refs": [
+        "endpoint"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z",
+      "description": "Test data: ID exists in the endpoint snapshot.",
+      "title": "analytics.chartCatalog",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      }
+    },
+    {
+      "id": "table-node",
+      "kind": "db_table",
+      "status": "verified",
+      "evidence_refs": [
+        "table"
+      ],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": "2026-11-25T00:00:00Z",
+      "description": "Test data: ID exists in the DB snapshot.",
+      "title": "core.actors",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "fixture-edge",
+      "kind": "reads",
+      "status": "unknown",
+      "evidence_refs": [],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": null,
+      "description": "Test data: Synthetic edge for contract tests.",
+      "reason": "The ID snapshots do not establish a relationship.",
+      "from": "endpoint-node",
+      "to": "table-node"
+    },
+    {
+      "id": "story-node",
+      "kind": "calls",
+      "status": "inferred",
+      "evidence_refs": [],
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "sensitivity": "public",
+      "verified_at": null,
+      "description": "Test data: Synthetic edge for contract tests.",
+      "from": "story-node",
+      "to": "endpoint-node"
+    }
+  ]
+}

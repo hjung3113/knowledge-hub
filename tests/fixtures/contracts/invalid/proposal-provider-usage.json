@@ -1,0 +1,37 @@
+{
+  "doc_id": "fixtures/snapshot-ids",
+  "bundle_id": "fixture-bundle",
+  "title": "Test data: snapshot IDs",
+  "status": "draft",
+  "source_revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "sections": [
+    {
+      "heading": "Test data only",
+      "claims": [
+        {
+          "text": "Test data: 데이터-시각화-analysischart--box-plot is present in the story snapshot.",
+          "source_refs": [
+            "story"
+          ]
+        },
+        {
+          "text": "Test data: analytics.chartCatalog is present in the endpoint snapshot.",
+          "source_refs": [
+            "endpoint"
+          ]
+        },
+        {
+          "text": "Test data: core.actors is present in the table snapshot.",
+          "source_refs": [
+            "table"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Test data: no runtime relationships evaluated."
+  ],
+  "review_required": true,
+  "provider_usage": {}
+}
