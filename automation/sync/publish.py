@@ -10,10 +10,14 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+from automation.collectors._git import SHA_RE
 from automation.collectors.bundle import load_policy, vc
 from automation.render import escape_text, one_line
-from automation.sync.artifacts import JOURNAL_RESULTS, check_location, checked_relative, managed_directory, validate_impact
+from automation.sync.artifacts import (
+    ATLAS, JOURNAL_RESULTS, check_location, checked_relative, managed_directory, validate_impact,
+)
 from automation.sync.draft import MESSAGES
+from automation.sync.inputs import git as platform_git
 from automation.sync.journal import amount, branch_entries
 from automation.sync.publish_journal import append_to_branch
 from automation.sync.publish_models import journal_results, model_files, pending_journal
@@ -23,6 +27,8 @@ BOT = "github-actions[bot]"
 BOT_EMAIL = f"41898282+{BOT}@users.noreply.github.com"
 BOT_CONFIG = ("-c", f"user.name={BOT}", "-c", f"user.email={BOT_EMAIL}", "-c", "commit.gpgsign=false")
 DEFAULT_REPO = "hjung3113/knowledge-hub"
+BATCH_BRANCH = re.compile(r"docs-sync/[0-9]{4}-[0-9]{2}-[0-9]{2}")
+PLATFORM_MAIN = "refs/remotes/origin/main"
 GATES = (
     ("Contracts", (sys.executable, "scripts/validate_contracts.py"), "."),
     ("Docs", (sys.executable, "scripts/validate_docs.py"), "."),
@@ -121,9 +127,6 @@ def checkout_batch(runner, branch, default):
     if runner.git("status", "--porcelain", "--untracked-files=no").stdout:
         raise ValueError("publish requires a clean tracked checkout")
     main_ref = f"refs/remotes/origin/{default}"
-    if expected := os.environ.get("HUB_INSPECT_SHA"):
-        if runner.git("rev-parse", main_ref).stdout.strip() != expected:
-            raise ValueError("Hub default branch advanced after inspection; run the batch again")
     day_ref = f"refs/remotes/origin/{branch}"
     exists = runner.git("show-ref", "--verify", "--quiet", day_ref, check=False)
     if exists.returncode not in {0, 1}:
@@ -263,16 +266,68 @@ def pr_body(impact, gates, journal=(), outcomes=None, missing=()):
         "- Reconcile curated prose with the change summary and approve the docs PR before merge.",
     ])
     if impact["storybook"]["carried_forward"]:
-        lines.append("- The Storybook index was carried forward. Story IDs were not re-verified at head.")
-    lines.extend(["", "### Gates", *(f"- {gate}: passed" for gate in gates), ""])
+        observed = impact["storybook"]["observed_revision"]
+        lines.append(f"- Storybook deployment observed at `{observed}`. Story IDs were not re-verified at head.")
+    if gates:
+        lines.extend(["", "### Gates", *(f"- {gate}: passed" for gate in gates)])
+    lines.append("")
     return "\n".join(lines)
 
 
-def update_pr(runner, repository, default, branch, title, body):
+def write_summary_line(line):
+    print(line)
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(summary).open("a", encoding="utf-8") as file:
+            file.write(f"\n{line}\n")
+
+
+def snapshot_revision(raw, repository):
+    snapshot = vc.parse_json(raw)["snapshot"]
+    revision = snapshot["revision"]
+    if (snapshot["kind"] != "git_tree" or vc.repository_key(snapshot["repository"]) != vc.repository_key(repository)
+            or not SHA_RE.fullmatch(revision)):
+        raise ValueError("invalid proposal platform repository or revision")
+    return revision.lower()
+
+
+def is_ancestor(platform, older, newer):
+    result = platform_git(platform, "merge-base", "--is-ancestor", older, newer, check=False)
+    if result not in {0, 1}:
+        raise ValueError(f"could not compare platform revisions {older} and {newer}")
+    return result == 0
+
+
+def on_platform_main(platform, revision):
+    return (platform_git(platform, "cat-file", "-t", revision).strip() == "commit"
+            and is_ancestor(platform, revision, PLATFORM_MAIN))
+
+
+def open_proposals(runner, repository, default, platform, impact, snapshot_path):
+    if not on_platform_main(platform, impact["head"]):
+        raise ValueError("inspection head is not on fetched platform main")
     result = runner.gh("pr", "list", "--repo", repository, "--state", "open", "--limit", "1000",
-                       "--json", "number,url,headRefName,baseRefName,isCrossRepository")
-    prs = [pr for pr in vc.parse_json(result.stdout) if not pr["isCrossRepository"] and pr["baseRefName"] == default]
-    active = next((pr for pr in prs if pr["headRefName"] == branch), None)
+                       "--base", default, "--json", "number,url,headRefName,headRefOid,baseRefName,isCrossRepository")
+    proposals = []
+    prs = vc.parse_json(result.stdout)
+    if len(prs) >= 1000:
+        raise ValueError("cannot reconcile a truncated open PR list")
+    for pr in prs:
+        name = pr["headRefName"]
+        if pr["isCrossRepository"] or pr["baseRefName"] != default or not BATCH_BRANCH.fullmatch(name):
+            continue
+        oid = pr["headRefOid"]
+        local = runner.git("rev-parse", "--verify", f"refs/remotes/origin/{name}", check=False)
+        if not SHA_RE.fullmatch(oid) or local.returncode or local.stdout.strip() != oid:
+            raise ValueError(f"PR #{pr['number']} head differs from fetched Hub branch; run the batch again")
+        recorded = runner.git("show", f"{oid}:{snapshot_path}").stdout
+        revision = snapshot_revision(recorded, impact["repository"])
+        if not on_platform_main(platform, revision):
+            raise ValueError(f"PR #{pr['number']} revision is not on fetched platform main")
+        proposals.append((pr, revision))
+    return proposals
+
+
+def update_pr(runner, repository, default, branch, title, body, active):
     if active:
         runner.gh("pr", "edit", str(active["number"]), "--repo", repository, "--title", title, "--body", body)
         url = active["url"]
@@ -283,18 +338,10 @@ def update_pr(runner, repository, default, branch, title, body):
             if "github actions is not permitted to create or approve pull requests" not in result.stderr.lower():
                 raise ValueError(f"PR creation failed: {one_line(result.stderr).strip()}")
             compare = f"https://github.com/{repository}/compare/{default}...{branch}?expand=1"
-            line = f"GitHub Actions cannot create pull requests here. Open {compare}"
-            print(line)
-            if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
-                with Path(summary).open("a", encoding="utf-8") as file:
-                    file.write(f"\n{line}\n")
+            write_summary_line(f"GitHub Actions cannot create pull requests here. Open {compare}")
             return
         url = result.stdout.strip()
-    for pr in prs:
-        earlier = pr["headRefName"]
-        if re.fullmatch(r"docs-sync/\d{4}-\d{2}-\d{2}", earlier) and earlier < branch:
-            runner.gh("pr", "close", str(pr["number"]), "--repo", repository,
-                      "--comment", f"Superseded by {url}.")
+    return url
 
 
 def persist_usage(run_dir, runner):
@@ -305,17 +352,44 @@ def persist_usage(run_dir, runner):
     append_to_branch(runner, journal, journal_results(run_dir, runner.root, impact, journal))
 
 
-def publish(run_dir, root, *, dry_run=False, runner=None):
+def nonpublish_reason(impact):
+    if impact["decision"] == "skip":
+        return "Cited evidence is unchanged from the committed base."
+    sources = [
+        f"{doc['doc_id']}/{source['ref']}: {source.get('hold_reason', 'cited evidence is missing')}"
+        for doc in impact["documents"] for source in doc["sources"] if source["classification"] == "missing"
+    ]
+    return "\n".join(bounded_lines((one_line(source) for source in sources), len(sources), 8_000, "missing sources"))
+
+
+def close_superseded(runner, repository, proposals, impact, reason):
+    for pr, revision in proposals:
+        runner.gh("pr", "close", str(pr["number"]), "--repo", repository, "--comment",
+                  f"Superseded by `{impact['decision']}` at platform SHA `{impact['head']}` "
+                  f"(proposal SHA `{revision}`).\n\n{reason}")
+
+
+def publish(run_dir, root, *, platform=None, dry_run=False, runner=None):
     run_dir = run_dir.absolute()
     root = root.resolve()
     runner = runner or Runner(root)
     if not dry_run:
+        # Usage is recorded before reconciliation and before any publication gate.
         persist_usage(run_dir, runner)
     impact, files, removals = artifact_files(run_dir)
     journal = pending_journal(run_dir, impact)
-    if impact["decision"] != "publish":
-        print(f"Nothing to publish: {impact['decision']}")
+    outcomes, missing = {}, []
+    if impact["decision"] == "publish":
+        history = {key: entry for _, entries in branch_entries(root).values() for key, entry in entries.items()}
+        outcomes, missing = model_files(run_dir, root, impact, history | journal, files,
+                                        job_failed=os.environ.get("HUB_DRAFT_RESULT") in {"failure", "cancelled"})
+    if dry_run:
+        print("\n".join([f"Dry run: {impact['decision']}", *(f"Update {path}" for path in sorted(files)),
+                         *(f"Remove {path}" for path in sorted(removals)),
+                         "\n" + pr_body(impact, (), journal.values(), outcomes, missing)]))
         return
+    if platform is None:
+        raise ValueError("a local platform commit graph is required for reconciliation")
     _, allowlist = load_policy(root / "automation/policy/sources.json")
     if vc.repository_key(impact["repository"]) not in allowlist:
         raise ValueError("impact repository is not on the source allowlist")
@@ -327,37 +401,58 @@ def publish(run_dir, root, *, dry_run=False, runner=None):
     repository = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO)
     if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", repository):
         raise ValueError("invalid Hub repository")
-    history = {key: entry for _, entries in branch_entries(root).values() for key, entry in entries.items()}
-    outcomes, missing = model_files(run_dir, root, impact, history | journal, files,
-                                    job_failed=os.environ.get("HUB_DRAFT_RESULT") in {"failure", "cancelled"})
+    if expected := os.environ.get("HUB_INSPECT_SHA"):
+        if runner.git("rev-parse", f"refs/remotes/origin/{default}").stdout.strip() != expected:
+            raise ValueError("Hub default branch advanced after inspection; run the batch again")
+    snapshot_path = ATLAS / "snapshots" / impact["repository"].split("/")[1] / "git-tree.json"
+    if impact["decision"] == "publish" and (
+        snapshot_path not in files or snapshot_revision(files[snapshot_path].decode("utf-8"), impact["repository"]) != impact["head"]
+    ):
+        raise ValueError("proposed snapshot does not record the inspection head")
+    proposals = open_proposals(runner, repository, default, platform, impact, snapshot_path)
+    for pr, revision in proposals:
+        if revision != impact["head"] and is_ancestor(platform, impact["head"], revision):
+            write_summary_line(f"Inspection SHA {impact['head']} is older than open PR #{pr['number']} "
+                               f"at {revision}. Kept the newer proposal.")
+            return
+    superseded = [(pr, revision) for pr, revision in proposals
+                  if revision != impact["head"] and is_ancestor(platform, revision, impact["head"])]
+    if impact["decision"] != "publish":
+        close_superseded(runner, repository, superseded, impact, nonpublish_reason(impact))
+        return
+    active = next(((pr, revision) for pr, revision in proposals if pr["headRefName"] == branch), None)
+    if active and active[1] != impact["head"] and active not in superseded:
+        raise ValueError("cannot replace a proposal at a diverging platform revision")
     main_ref, prior, merged = checkout_batch(runner, branch, default)
     stage_tree(runner, root, main_ref, prior, files, removals)
     gates = runner.gates()
     diff = runner.git("diff", "--cached", "--stat").stdout
-    if not diff and not dry_run:
+    if not diff:
         print("Batch branch already matches the proposed tree.")
     body = pr_body(impact, gates, journal.values(), outcomes, missing)
-    if dry_run:
-        print((diff or "(empty diff)\n") + "\n" + body)
-        return
     title = f"docs: sync {batch}"
     if diff:
         runner.git(*BOT_CONFIG, "commit", "-m", title)
-    if not dry_run:
-        comparison = runner.git("diff", "--quiet", main_ref, "HEAD", "--", check=False)
-        if comparison.returncode == 0:
-            return
-        if comparison.returncode != 1:
-            raise ValueError("could not compare the batch tree against the default branch")
-        if diff or merged:
-            runner.git("push", "origin", f"HEAD:refs/heads/{branch}")
-        update_pr(runner, repository, default, branch, title, body)
+    comparison = runner.git("diff", "--quiet", main_ref, "HEAD", "--", check=False)
+    if comparison.returncode == 0:
+        close_superseded(runner, repository, superseded, impact, "The projected tree matches the Hub default branch.")
+        return
+    if comparison.returncode != 1:
+        raise ValueError("could not compare the batch tree against the default branch")
+    if diff or merged:
+        runner.git("push", "origin", f"HEAD:refs/heads/{branch}")
+    if url := update_pr(runner, repository, default, branch, title, body, active[0] if active else None):
+        replaced = [(pr, revision) for pr, revision in proposals if pr["headRefName"] != branch and (
+            (pr, revision) in superseded or revision == impact["head"] and pr["headRefName"] < branch
+        )]
+        close_superseded(runner, repository, replaced, impact, f"Replacement proposal: {url}.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--hub-root", type=Path, required=True)
+    parser.add_argument("--platform-repo", type=Path, help="Local platform commit graph required for reconciliation")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--journal-only", action="store_true")
@@ -366,7 +461,7 @@ def main():
         if args.journal_only:
             persist_usage(args.run_dir.absolute(), Runner(args.hub_root.resolve()))
         else:
-            publish(args.run_dir, args.hub_root, dry_run=args.dry_run)
+            publish(args.run_dir, args.hub_root, platform=args.platform_repo, dry_run=args.dry_run)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         detail = getattr(exc, "stderr", None) or str(exc)
         print(f"publish failed: {one_line(detail).strip()}", file=sys.stderr)

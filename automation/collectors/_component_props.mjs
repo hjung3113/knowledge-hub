@@ -183,6 +183,13 @@ function getPropertyName(nameNode) {
   return null;
 }
 
+function unwrapType(typeNode) {
+  while (typeNode && ts.isParenthesizedTypeNode(typeNode)) {
+    typeNode = typeNode.type;
+  }
+  return typeNode;
+}
+
 function collectMembers(members, sourceFile, propBuckets) {
   for (const member of members) {
     if (!ts.isPropertySignature(member) && !ts.isMethodSignature(member)) {
@@ -199,36 +206,71 @@ function collectMembers(members, sourceFile, propBuckets) {
       typeText = member.getText(sourceFile).trim();
     }
     const jsdoc = extractJsDoc(member);
+    const typeNode = ts.isPropertySignature(member) ? unwrapType(member.type) : undefined;
     if (!propBuckets.has(name)) {
       propBuckets.set(name, []);
     }
-    propBuckets.get(name).push({ name, optional, type: typeText, line, jsdoc });
+    propBuckets.get(name).push({
+      optional, type: typeText, line, jsdoc,
+      literal: typeNode && ts.isLiteralTypeNode(typeNode) ? typeNode.getText(sourceFile) : undefined,
+      forbidden: typeNode?.kind === ts.SyntaxKind.NeverKeyword,
+    });
   }
 }
 
-function walkTypeNode(typeNode, sourceFile, propBuckets, inherited) {
-  if (!typeNode) return;
-  if (ts.isParenthesizedTypeNode(typeNode)) {
-    walkTypeNode(typeNode.type, sourceFile, propBuckets, inherited);
-    return;
+function expandVariants(typeNode) {
+  const node = unwrapType(typeNode);
+  if (ts.isUnionTypeNode(node)) {
+    return node.types.flatMap((branch) => expandVariants(branch).map((variant) => ({
+      parts: variant.parts,
+      branch: variant.branch ?? branch,
+    })));
   }
-  if (ts.isTypeLiteralNode(typeNode)) {
-    collectMembers(typeNode.members, sourceFile, propBuckets);
-    return;
-  }
-  if (ts.isIntersectionTypeNode(typeNode)) {
-    for (const child of typeNode.types) {
-      walkTypeNode(child, sourceFile, propBuckets, inherited);
+  if (ts.isIntersectionTypeNode(node)) {
+    let variants = [{ parts: [], branch: null }];
+    for (const child of node.types) {
+      const alternatives = expandVariants(child);
+      variants = variants.flatMap((left) => alternatives.map((right) => ({
+        parts: [...left.parts, ...right.parts],
+        branch: left.branch ?? right.branch,
+      })));
     }
-    return;
+    return variants;
   }
-  if (ts.isUnionTypeNode(typeNode)) {
-    for (const branch of typeNode.types) {
-      walkTypeNode(branch, sourceFile, propBuckets, inherited);
-    }
-    return;
+  return [{ parts: [node], branch: null }];
+}
+
+function variantLabels(variantBuckets) {
+  const discriminants = [...variantBuckets[0].keys()].filter((name) => {
+    const literals = variantBuckets.map((bucket) => bucket.get(name)?.[0].literal);
+    return literals.every((literal) => literal !== undefined) && new Set(literals).size > 1;
+  });
+  return variantBuckets.map((bucket) =>
+    discriminants.map((name) => {
+      const [member] = bucket.get(name);
+      return `${name}${member.optional ? '?' : ''}: ${member.literal}`;
+    }).join(', '));
+}
+
+function variantStatus(declarations) {
+  if (!declarations || declarations.some((member) => member.forbidden)) return 'forbidden';
+  return declarations.every((member) => member.optional) ? 'optional' : 'required';
+}
+
+function variantPropEntries(name, buckets, variants) {
+  const declarations = buckets.map((bucket) => bucket.get(name));
+  const statuses = declarations.map(variantStatus);
+  const signatures = declarations.map((members) =>
+    JSON.stringify(members?.map(({ type, jsdoc }) => [type, jsdoc])));
+  if (statuses.every((status) => status === statuses[0])
+      && signatures.every((signature) => signature === signatures[0])) {
+    return undefined;
   }
-  inherited.push(typeNode.getText(sourceFile).trim());
+  return variants.map(({ label }, index) => ({
+    label,
+    status: statuses[index],
+    line: declarations[index]?.[0].line ?? null,
+  }));
 }
 
 function extractPropsFromType(sourceFile, propsTypeName) {
@@ -245,6 +287,8 @@ function extractPropsFromType(sourceFile, propsTypeName) {
 
   const propBuckets = new Map();
   const inherited = [];
+  let variantBuckets = [];
+  let variants;
 
   if (ts.isInterfaceDeclaration(declaration)) {
     if (Array.isArray(declaration.heritageClauses)) {
@@ -256,29 +300,55 @@ function extractPropsFromType(sourceFile, propsTypeName) {
     }
     collectMembers(declaration.members, sourceFile, propBuckets);
   } else if (ts.isTypeAliasDeclaration(declaration)) {
-    walkTypeNode(declaration.type, sourceFile, propBuckets, inherited);
+    const branches = expandVariants(declaration.type);
+    variantBuckets = branches.map(({ parts }) => {
+      const bucket = new Map();
+      for (const part of parts) {
+        if (ts.isTypeLiteralNode(part)) {
+          collectMembers(part.members, sourceFile, bucket);
+        } else {
+          inherited.push(part.getText(sourceFile).trim());
+        }
+      }
+      for (const [name, members] of bucket) {
+        propBuckets.set(name, [...(propBuckets.get(name) ?? []), ...members]);
+      }
+      return bucket;
+    });
+    if (branches.length > 1) {
+      const labels = variantLabels(variantBuckets);
+      variants = branches.map(({ branch }, index) => {
+        const label = labels[index];
+        return {
+          label: label && labels.indexOf(label) === labels.lastIndexOf(label)
+            ? label
+            : [label, `#${index + 1}`].filter(Boolean).join(' '),
+          line: lineNumber(sourceFile, branch),
+        };
+      });
+    }
   }
 
   const props = [];
-  for (const [name, variants] of propBuckets.entries()) {
-    const optional = variants.some((v) => v.optional);
-    const uniqueTypes = [];
-    for (const v of variants) {
-      if (!uniqueTypes.includes(v.type)) uniqueTypes.push(v.type);
-    }
-    const line = Math.min(...variants.map((v) => v.line));
-    const jsdoc = variants.find((v) => v.jsdoc !== undefined)?.jsdoc;
+  for (const [name, declarations] of propBuckets) {
+    const optional = declarations.some((member) => member.optional);
+    const conditions = variants && variantPropEntries(name, variantBuckets, variants);
+    const accepted = conditions ? declarations.filter((member) => !member.forbidden) : declarations;
+    const uniqueTypes = new Set((accepted.length ? accepted : declarations).map((member) => member.type));
+    const line = Math.min(...declarations.map((member) => member.line));
+    const jsdoc = declarations.find((member) => member.jsdoc !== undefined)?.jsdoc;
     props.push({
       name,
       optional,
-      type: uniqueTypes.join(' | '),
+      type: [...uniqueTypes].join(' | '),
       line,
       ...(jsdoc !== undefined ? { jsdoc } : {}),
+      ...(conditions ? { variants: conditions } : {}),
     });
   }
 
   const dedupInherited = [...new Set(inherited)];
-  return { props, inherited: dedupInherited };
+  return { props, inherited: dedupInherited, variants };
 }
 
 export function extractComponentFromText(sourceText, componentSpec) {
@@ -294,7 +364,7 @@ export function extractComponentFromText(sourceText, componentSpec) {
     throw new Error(`Export ${componentSpec.name} not found in ${componentSpec.source_path}`);
   }
   const defaults = extractSignatureDefaults(componentFn, sourceFile);
-  const { props, inherited } = extractPropsFromType(sourceFile, componentSpec.props_type);
+  const { props, inherited, variants } = extractPropsFromType(sourceFile, componentSpec.props_type);
   const mergedProps = props.map((prop) => {
     const defVal = defaults.get(prop.name);
     return {
@@ -309,6 +379,7 @@ export function extractComponentFromText(sourceText, componentSpec) {
     props_type: componentSpec.props_type,
     export_line: exportLine,
     inherited,
+    ...(variants ? { variants } : {}),
     props: mergedProps,
   };
 }

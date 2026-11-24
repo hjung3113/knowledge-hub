@@ -1,5 +1,11 @@
 import { getComponentProps } from '@/lib/component-snapshots';
-import { SourceRef } from './source-ref';
+import { SourceRef, sourceLink } from './source-ref';
+
+const variantStatus = {
+  required: '필수',
+  optional: '선택',
+  forbidden: '사용 불가',
+};
 
 export function PropsTable({ component }: { component: string }) {
   const { snapshot, component: meta, props } = getComponentProps(component);
@@ -32,9 +38,38 @@ export function PropsTable({ component }: { component: string }) {
                 <code className="hub-code">{prop.prop}</code>
               </td>
               <td data-label="필수">
-                <span className={prop.optional ? 'hub-badge-optional' : 'hub-badge-required'}>
-                  {prop.optional ? '선택' : '필수'}
-                </span>
+                {prop.variants ? (
+                  <div>
+                    {prop.variants.map((variant) => {
+                      const line = variant.line ?? meta.variants?.find(({ label }) => label === variant.label)?.line;
+                      const evidence = sourceLink({
+                        kind: 'git',
+                        repo: snapshot.repository,
+                        rev: snapshot.revision,
+                        path: meta.source_path,
+                        lines: line === undefined ? undefined : `L${line}`,
+                      });
+                      return (
+                        <div key={variant.label} className="hub-prop-variant">
+                          <code className="hub-code">{variant.label}</code>{' '}
+                          <a
+                            className="hub-link"
+                            href={evidence.href}
+                            title={evidence.title}
+                            rel="noreferrer"
+                            aria-label={`${prop.prop} · ${variant.label} · ${variantStatus[variant.status]} 근거`}
+                          >
+                            {variantStatus[variant.status]}
+                          </a>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <span className={prop.optional ? 'hub-badge-optional' : 'hub-badge-required'}>
+                    {prop.optional ? '선택' : '필수'}
+                  </span>
+                )}
               </td>
               <td data-label="타입">
                 <code className="hub-code">{prop.type}</code>

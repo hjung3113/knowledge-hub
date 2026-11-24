@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 from automation.collectors.bundle import vc
-from automation.render import attribute, defining_git, git_fields, render_proposal
+from automation.render import attribute, defining_git, git_fields, render_proposal, storybook_fields
 from automation.sync.inputs import touching_commits
 from automation.sync.artifacts import write_json
 from scripts.validate_docs import ATX_HEADING, BLOCK_QUOTES, LIST_MARKER, SYNC_LOG, code_span_end, escaped, strip_fences
@@ -16,8 +16,8 @@ from scripts.validate_docs import ATX_HEADING, BLOCK_QUOTES, LIST_MARKER, SYNC_L
 DOCS = Path("apps/docs/content/docs")
 LOG = SYNC_LOG
 ATTR = re.compile(r"""(?P<name>[a-zA-Z][a-zA-Z0-9]*)\s*=\s*(?P<quote>['"])(?P<value>.*?)(?P=quote)""", re.DOTALL)
-TAG = re.compile(r"<(?P<name>SourceRef|EvidenceStatus)(?=\s)(?:[^'\"<>]|'[^']*'|\"[^\"]*\")*?/\s*>")
-TOKENS = re.compile(r"`+|<(?:SourceRef|EvidenceStatus)(?=\s)")
+TAG = re.compile(r"<(?P<name>SourceRef|EvidenceStatus|StoryList)(?=\s)(?:[^'\"<>]|'[^']*'|\"[^\"]*\")*?/\s*>")
+TOKENS = re.compile(r"`+|<(?:SourceRef|EvidenceStatus|StoryList)(?=\s)")
 TABLE_RULE = re.compile(r"[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*")
 BLOCK_RULE = re.compile(r"[ \t]*(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})")
 
@@ -114,7 +114,7 @@ def ref_fields(locator):
     if locator["kind"] == "git":
         return git_fields(locator)
     if locator["kind"] == "storybook":
-        return dict(kind="storybook", rev=locator["revision"], storyId=locator["story_id"])
+        return storybook_fields(locator)
     defining = defining_git(locator)
     return git_fields(defining) if defining else None
 
@@ -182,8 +182,11 @@ def repin_page(text, refs, repository, base, head, batch_date):
     edits = []
     changed_claims = set()
     badges = []
-    found = rechecked = False
+    found = rechecked = storybook = False
     for claim, tag in claim_tags(body):
+        if tag["name"] == "StoryList":
+            storybook = True
+            continue
         attributes = {item["name"]: item for item in ATTR.finditer(tag[0])}
         props = {name: html.unescape(match["value"]) for name, match in attributes.items()}
         if tag["name"] == "EvidenceStatus":
@@ -203,16 +206,17 @@ def repin_page(text, refs, repository, base, head, batch_date):
         match = refs.get(key)
         if kind == "storybook" and not page_repo and match is None:
             continue
-        if props["rev"].lower() != base or match is None:
+        if props.get("batchRev", props["rev"]).lower() != base or match is None:
             raise ValueError(f"SourceRef has no matching base bundle source: {key!r}")
         found = True
         relocated, changed, source_kind = match
+        storybook |= source_kind == "storybook"
         if changed:
             changed_claims.add(claim)
         elif source_kind != "storybook":
             rechecked = True
         updates = {name: value for name, value in relocated.items()
-                   if name in {"rev", "path", "lines"} and props.get(name) != value}
+                   if name in {"rev", "batchRev", "path", "lines"} and props.get(name) != value}
         if changed and props.get("status") != "unknown":
             updates["status"] = "unknown"
         for name, value in updates.items():
@@ -237,7 +241,7 @@ def repin_page(text, refs, repository, base, head, batch_date):
     if changed_claims:
         updates.update(status="draft", verified_at=None)
         edits.extend((start, end, "unknown") for claim, start, end in badges if claim in changed_claims)
-    elif rechecked and "verified_at" in fields:
+    elif rechecked and not storybook and "verified_at" in fields:
         updates["verified_at"] = batch_date
     matter = update_frontmatter(matter, node, updates, newline)
     return text[:opening.end()] + matter + closing[0] + patches(body, edits)
@@ -277,7 +281,8 @@ def summary_proposal(impact, document, bundle, *, historical=False):
         "review_required": True,
     }
     if impact["storybook"]["carried_forward"]:
-        proposal["unknowns"].append("Storybook 배포 인덱스의 Story ID는 새 리비전에서 다시 검증하지 않았습니다.")
+        observed = impact["storybook"]["observed_revision"][:7]
+        proposal["unknowns"].append(f"Storybook 배포 관측 {observed} · 배치 {impact['head'][:7]}에서 재검증하지 않음")
     proposal_bundle = dict(bundle, target_doc_id=proposal["doc_id"])
     return relative, proposal, proposal_bundle
 

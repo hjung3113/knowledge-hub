@@ -21,8 +21,8 @@ against `.github/workflow-policy.json` in CI.
 | Job | Token permissions | Secrets | Reads the platform repo | Does |
 | --- | --- | --- | --- | --- |
 | `inspect` | `contents: read` | none | yes, as data | Resolves the merged SHA range, regenerates snapshots, runs impact analysis, exports source bundles |
-| `draft` | `contents: read`, `pull-requests: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Finds open batch branches, applies source and budget gates, calls providers, validates proposals and verdicts |
-| `publish` | `contents: write`, `pull-requests: write` | none | no | Re-validates the artifacts, renders MDX, updates the day's branch and docs PR |
+| `draft` | `contents: read`, `pull-requests: read` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | no | Finds open batch branches, applies the source allowlist, `public` classification and budget gates, calls providers, validates proposals and verdicts |
+| `publish` | `contents: write`, `pull-requests: write` | none | no | Persists usage, uses the exported commit graph to reconcile open docs PRs, re-validates the artifacts, renders MDX and updates the day's branch after the publication gates |
 
 Rules that hold across the jobs:
 
@@ -36,8 +36,9 @@ Rules that hold across the jobs:
   the merged range with what the docs were last verified against.
 - No job holds a model key and a write token together. `draft` cannot write to the repository; `publish` cannot call a
   provider and treats the `draft` artifacts as untrusted input that must pass every gate again.
-- `publish` writes only to `docs-sync/<batch date>` (the rolling docs PR branch) and to `sync-journal` (the
-  append-only usage journal). It never pushes to `main` and never force-pushes.
+- The `docs-sync/*` branches are reserved for the workflow. `publish` writes only to `docs-sync/<batch date>`
+  (the rolling docs PR branch) and to `sync-journal` (the append-only usage journal). It never pushes to `main`
+  and never force-pushes.
 - The batch key is the source repository plus the batch date. Provider jobs use the document ID, full input hash
   and stage across batch dates. Recorded jobs make no repeat call for that input. Runs are serialized with a
   workflow-level `concurrency` group.
@@ -46,6 +47,8 @@ Rules that hold across the jobs:
 
 Several schedule ticks per day map to the same batch date, which is how later merges on the same day refresh the
 same docs PR. Unchanged or unaffected ticks cost no model call.
+After a newer `skip` or `hold`, the publisher closes superseded proposals and keeps their branches. The inspect job
+exports only the Git commit objects needed for the publisher to compare source revisions. [Sync artifact contract](../contracts.md#daily-sync-artifact)
 
 ## Options compared
 
@@ -84,7 +87,8 @@ public repository's secrets. C is the heaviest setup. **Pull meets D2, so no pla
 
 - **Owner action before the first live run:** turn on "Allow GitHub Actions to create and approve pull requests" in
   the Hub's Actions settings. Until then `publish` pushes the `docs-sync/<date>` branch, cannot open the PR, and
-  reports that with a compare link in the run summary instead of failing silently.
+  prints a compare link in the run summary. If a maintainer opens the PR from that link, the workflow refreshes
+  and reconciles it the same way it handles a PR opened by the bot.
 - CI on the bot's docs PR waits for a maintainer to approve the run. `publish` also runs every gate itself before it
   pushes, so an unapproved CI run does not mean an unchecked branch. Approval and merge stay human decisions.
 - `main` cannot be protected by GitHub on the current plan. "No push to `main`" is enforced by the publisher's own
@@ -92,9 +96,12 @@ public repository's secrets. C is the heaviest setup. **Pull meets D2, so no pla
 - Schedule ticks can be late or dropped. A dropped tick is recovered by the next one because the range always starts
   at the last verified revision. A day with no successful tick has no docs PR for that date; the next day's batch
   covers the whole range.
-- The workflow check is static. It reads the workflow files, not the scripts they call, so it cannot see a
-  repository script that fetches another repository or a secret built by string expression. Review of the sync
-  scripts covers that; the check keeps the declared privileges and the workflow text from drifting apart.
+- The workflow checker treats case-insensitive dot access and quoted bracket access as equivalent. It rejects
+  non-literal context indexes, wildcard filters and references to the whole `secrets` context. Direct `run:`
+  interpolation of GitHub event and branch inputs, workflow inputs, and step and job outputs is forbidden. Pass
+  those values through `env:` and read them as shell variables.
+- The workflow check is static and reads only the workflow files. Review the scripts they call for behavior such
+  as fetching another repository.
 - Unknown until measured: the Actions compute a daily run uses on a private repository, and how often ticks are
   delayed or dropped.
 

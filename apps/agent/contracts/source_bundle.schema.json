@@ -42,6 +42,7 @@
             "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*(?![\\s\\S])"
           },
           "revision": {"type": "string", "pattern": "^[a-fA-F0-9]{40}(?![\\s\\S])"},
+          "observed_revision": {"type": "string", "pattern": "^[a-fA-F0-9]{40}(?![\\s\\S])"},
           "locator": {"type": "string", "minLength": 1, "maxLength": 1000},
           "classification": {
             "enum": ["public", "externally_approved", "internal_only", "restricted", "unknown"]
@@ -106,6 +107,7 @@
           "start_line": {"properties": {"kind": {"const": "git"}}},
           "end_line": {"properties": {"kind": {"const": "git"}}},
           "story_id": {"properties": {"kind": {"const": "storybook"}}},
+          "observed_revision": {"properties": {"kind": {"const": "storybook"}}},
           "endpoint_id": {"properties": {"kind": {"const": "endpoint"}}},
           "schema": {"properties": {"kind": {"enum": ["db_table", "db_view"]}}},
           "table": {"properties": {"kind": {"const": "db_table"}}},

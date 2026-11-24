@@ -157,7 +157,7 @@ records what would change the choice. The slice itself is P1 work and has not st
 slice research (D7).
 
 **Moves to P1:** the pull-based daily batch with one rolling docs PR (D2, [ADR-0004](0004-daily-sync-trigger.md));
-the first provider call, only on `public`/`externally_approved` sources (D3), within the D6 budgets and the USD 20
+the first provider call, only on allowlisted sources classified `public` (D3), within the D6 budgets and the USD 20
 development cap; the vertical slice itself (D7).
 
 **Waits for the owner:** Cloudflare account and Access setup (D4, deferred); the two provider keys as repository

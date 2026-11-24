@@ -6,7 +6,7 @@ import subprocess
 from functools import lru_cache
 
 from automation.collectors._git import split_lines_keepends
-from automation.collectors.bundle import canonical_entry_hash, vc
+from automation.collectors.bundle import vc
 from automation.render import defining_git
 
 
@@ -134,6 +134,19 @@ def source_locator(loc, headers, entry=None):
     return path
 
 
+def unresolved_view_change(loc, changes, recorded):
+    for change in changes:
+        if change in recorded:
+            continue
+        source = change.get("source", {})
+        target = change.get("target", {})
+        if loc["view"] in (source.get("view"), target.get("view")) or (
+            "view" not in source and source.get("schema", loc["schema"]) == loc["schema"]
+        ):
+            return change
+    return None
+
+
 def analyze_source(repo, loc, repository, base, head, base_blobs, head_blobs, renames, before, after):
     kind = loc["kind"]
     if vc.repository_key(loc.get("repository", repository)) != vc.repository_key(repository):
@@ -152,20 +165,29 @@ def analyze_source(repo, loc, repository, base, head, base_blobs, head_blobs, re
         if old_entry is None:
             raise ValueError(f"invalid base {kind} source {loc['ref']}")
         new_entry = after.get(kind, {}).get("entries", {}).get(identifier)
-        old_hash = canonical_entry_hash(old_entry)
-        new_hash = canonical_entry_hash(new_entry) if new_entry is not None else None
+        old_hash = vc.canonical_json_hash(old_entry)
+        new_hash = vc.canonical_json_hash(new_entry) if new_entry is not None else None
         relocated = dict(loc)
 
     old_locator = source_locator(loc, before, old_entry)
     if loc.get("locator", old_locator) != old_locator:
         raise ValueError(f"source {loc['ref']} has a stale base locator")
     old = dict(loc, locator=old_locator, repository=repository, revision=base, content_hash=old_hash)
+    if kind == "storybook" and (observed := before[kind]["observed_revision"].lower()) != base:
+        old["observed_revision"] = observed
+    if kind == "db_view" and (change := unresolved_view_change(
+        loc, after[kind]["unresolved_view_changes"], before[kind]["unresolved_view_changes"],
+    )):
+        return dict(ref=loc["ref"], kind=kind, classification="missing", old=old, new=None,
+                    hold_reason=f"Unresolved view change at {change['file']}#L{change['line']}")
     new = None
     if new_hash is None:
         classification = "missing"
     else:
         new_locator = source_locator(relocated, after, new_entry)
         new = dict(relocated, locator=new_locator, repository=repository, revision=head, content_hash=new_hash)
+        if kind == "storybook" and (observed := after[kind]["observed_revision"].lower()) != head:
+            new["observed_revision"] = observed
         if old_hash != new_hash:
             classification = "changed"
         else:

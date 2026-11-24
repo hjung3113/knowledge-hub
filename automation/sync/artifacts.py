@@ -4,7 +4,7 @@ import re
 import stat
 from pathlib import Path
 
-from automation.collectors.bundle import canonical_entry_hash
+from automation.collectors.bundle import vc
 from automation.collectors.snapshot import dump_json
 from automation.render import validate_shape
 
@@ -25,7 +25,7 @@ def input_hash(impact):
         for doc in impact["documents"]
         for source in doc["sources"]
     )
-    return canonical_entry_hash(dict(base=impact["base"], head=impact["head"], sources=hashes))
+    return vc.canonical_json_hash(dict(base=impact["base"], head=impact["head"], sources=hashes))
 
 
 def validate_impact(impact):
@@ -45,12 +45,20 @@ def validate_impact(impact):
             raise ValueError("impact document decision disagrees with sources")
         decisions.add(decision)
         for source in doc["sources"]:
+            if "hold_reason" in source and (source["kind"], source["classification"]) != ("db_view", "missing"):
+                raise ValueError("impact view hold reason requires missing view evidence")
             for side, revision in (("old", impact["base"]), ("new", impact["head"])):
                 locator = source[side]
                 if locator is not None and (locator["revision"] != revision
                         or locator["repository"] != impact["repository"]
                         or locator["ref"] != source["ref"] or locator["kind"] != source["kind"]):
                     raise ValueError("impact source locator identity disagrees with input")
+                if locator is not None:
+                    if source["kind"] == "storybook":
+                        if locator.get("observed_revision", revision) != impact["storybook"]["observed_revision"]:
+                            raise ValueError("impact source observed revision disagrees with Storybook observation")
+                    elif "observed_revision" in locator:
+                        raise ValueError("impact observed revision requires a Storybook source")
             before, after = source["old"], source["new"]
             state = "missing" if after is None else (
                 "changed" if after["content_hash"] != before["content_hash"] else

@@ -31,6 +31,8 @@ flowchart TD
     REPIN --> DRAFT["Check sources and budget, then draft and review when enabled"]
     DRAFT --> JOURNAL["Persist provider usage on sync-journal"]
     JOURNAL --> GATES["Render model JSON and validate contracts, docs, workflows, tests and static build"]
+    SKIP --> RECONCILE["Close superseded proposals"]
+    HOLD --> RECONCILE
     GATES -->|Pass| PR["Create or update the daily docs PR"]
     GATES -->|Fail| FAIL["Keep the journal and stop before docs push"]
     PR --> REVIEW["Human review and merge"]
@@ -38,7 +40,7 @@ flowchart TD
 
 On publish, inspection regenerates the Git-derived snapshots, exports bundles at head, and re-pins catalog items and MDX SourceRefs. Changed citations mark catalog evidence unknown and move affected pages to draft. The sync log records what changed and which commits touched the cited paths. A maintainer reviews the curated prose against the new evidence.
 
-Publication uses a separate job that validates the proposed tree and applies it to the day's branch. If the tree already matches the branch tip, the publisher makes no commit and leaves the PR as it is. The workflow still needs a live schedule and manual run after merging to the default branch.
+The publication job uses source SHAs to reconcile open PRs from this repository's daily sync branches to the default branch. It validates any proposed tree and applies it to the day's branch. A matching branch tip needs no new commit. A newer skip or hold closes superseded proposals and keeps their branches. The workflow still needs a live schedule and manual run after merging to the default branch.
 
 ## 4. Design choices
 
@@ -87,7 +89,7 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 - Inspect only allowlisted repositories and require the supplied SHA to be reachable from the fetched platform `origin/main`. The publisher receives the artifact without a platform checkout.
 - Run trusted base-branch tooling and parse source snapshots as untrusted data. Never execute untrusted PR scripts, builds or dependencies in a privileged workflow. Unauthorized fork events cannot invoke model or write credentials.
 - Use short-lived, least-privilege credentials. `inspect` reads merged platform Git as data. `draft` holds the provider keys and Hub read access, validates the inspected evidence and checks the Git usage journal. `publish` holds Hub branch and PR write access, persists usage before documentation gates, and renders the validated model JSON. [Workflow policy gate](../scripts/check_workflows.py) · [ADR-0004](decisions/0004-daily-sync-trigger.md)
-- External calls are off by default. When enabled, the draft job may transmit allowlisted `public` or `externally_approved` evidence. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded. The first live provider call remains pending.
+- External calls are off by default. When enabled, the draft job may transmit only allowlisted evidence classified `public`. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded. The first live provider call remains pending.
 - Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify Cloudflare Access before serving internal material (D4).
 
 ## 9. Spare-credit recurring job
@@ -95,7 +97,7 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 **Planned (D6). Implementation and enablement are pending.**
 
 - After the first verified doc-sync run, use scheduled GitHub Actions for bounded evidence reviews against the current SHA, drift or stale reports, and catalog coverage gaps. Submit changes as proposals through the same docs PR checks and human approval. No always-on service is needed.
-- Restrict input to allowlisted sources classified `public` or `externally_approved` (D3). Require working collectors, validators, a usage journal and `EXTERNAL_LLM_ENABLED=true`.
+- Restrict input to allowlisted sources classified `public` (D3). Require working collectors, validators, a usage journal and `EXTERNAL_LLM_ENABLED=true`.
 - Credits renew on each billing date and expire. Read per-cycle limits from `MONTHLY_ANTHROPIC_BUDGET_USD` (200) and `MONTHLY_OPENAI_BUDGET_USD` (100). Use the daily sync journal on `sync-journal` as the record of spend across doc-sync and future scheduled runs. Calendar months are the default while provider billing dates remain unverified. Stop before a call would exceed the provider's remaining budget and bound retries. Record provider, model, tokens, estimated cost, result and failure reason without sensitive source content.
 - The billing dates and API visibility of unused credit are unverified.
 

@@ -30,11 +30,14 @@ def headers_in(directory):
 
 
 def snapshot_set(directory, headers):
-    return {
-        kind: dict(headers[filename], entries=vc.read_snapshot(directory, kind).entries)
-        for kind, (filename, *_fields) in vc.SNAPSHOT_TYPES.items()
-        if filename in headers
-    }
+    snapshots = {}
+    for kind, (filename, *_fields) in vc.SNAPSHOT_TYPES.items():
+        if filename in headers:
+            snapshot = vc.read_snapshot(directory, kind)
+            snapshots[kind] = dict(headers[filename], entries=snapshot.entries,
+                                   unresolved_view_changes=snapshot.unresolved_view_changes,
+                                   observed_revision=snapshot.observed_revision)
+    return snapshots
 
 
 def component_spec(root, base_headers, repository, base, head, head_blobs, renames):
@@ -94,6 +97,8 @@ def regenerate(repo, repository, head, base_dir, base_headers, target, component
 def repin_catalog(path, target, document, impact):
     catalog = vc.read_json(path)
     changed = {source["ref"] for source in document["sources"] if source["classification"] == "changed"}
+    carried = {source["ref"] for source in document["sources"]
+               if source["kind"] == "storybook" and impact["storybook"]["carried_forward"]}
     catalog["revision"] = impact["head"]
     for key in ("edges", "nodes"):
         for item in catalog[key]:
@@ -102,6 +107,8 @@ def repin_catalog(path, target, document, impact):
                 if item["status"] == "verified":
                     item.update(status="unknown", reason=f"evidence changed in {impact['base'][:7]}..{impact['head'][:7]}")
                 item["verified_at"] = None
+            elif item["status"] == "verified" and carried.intersection(item["evidence_refs"]):
+                item["revision"] = impact["storybook"]["observed_revision"]
             elif item["status"] == "verified" and item["evidence_refs"]:
                 item["verified_at"] = impact["batch_date"] + "T00:00:00Z"
     validate_shape(catalog, "trace_catalog")
@@ -117,7 +124,7 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
     reviews = []
     for path, spec, document in specs:
         new_spec = dict(spec, revision=impact["head"], locators=[
-            {key: value for key, value in source["new"].items() if key != "content_hash"}
+            {key: value for key, value in source["new"].items() if key not in {"content_hash", "observed_revision"}}
             for source in document["sources"]
         ])
         relative = path.relative_to(root)
@@ -179,6 +186,8 @@ def write_summary(out, impact):
                 continue
             current = source["new"] or source["old"]
             lines.append(f"  - {source['ref']}: {source['classification']} · {escape_text(current['locator'])}")
+            if reason := source.get("hold_reason"):
+                lines.append(f"    - {escape_text(reason)}")
         if document["decision"] == "hold":
             lines.append("  - A maintainer must re-pin this document by hand.")
     if impact["storybook"]["carried_forward"]:

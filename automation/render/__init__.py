@@ -48,6 +48,15 @@ def git_fields(source):
     return fields
 
 
+def storybook_fields(source):
+    batch = source["revision"]
+    observed = source.get("observed_revision", batch)
+    fields = dict(kind="storybook", storyId=source["story_id"], rev=observed)
+    if observed != batch:
+        fields["batchRev"] = batch
+    return fields
+
+
 def defining_git(source):
     # Git-derived route, table and view entries record a file with line coordinates.
     match = re.fullmatch(r"(.+)#L([1-9]\d*)(?:-L([1-9]\d*))?", source["locator"])
@@ -64,7 +73,7 @@ def render_source(source):
     if source["kind"] == "git":
         return source_tag(**git_fields(source))
     if source["kind"] == "storybook":
-        return source_tag(kind="storybook", storyId=source["story_id"], rev=source["revision"])
+        return source_tag(**storybook_fields(source))
     locator = one_line(source["locator"])
     # A longer backtick delimiter keeps any backticks in the locator inside the code span.
     delimiter = "`" * (1 + max(map(len, re.findall(r"`+", locator)), default=0))
