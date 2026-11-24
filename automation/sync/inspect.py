@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from automation.collectors.snapshot import collect_snapshots
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import ATLAS, checked_relative, input_hash, validate_impact, write_json
 from automation.sync.inputs import analyze_source, changed_paths, git, range_commits
-from automation.sync.pages import DOCS, change_summary, index_refs, repin_page, sync_log_navigation
+from automation.sync.pages import DOCS, LOG, change_summary, index_refs, repin_page, sync_log_navigation
 
 
 def headers_in(directory):
@@ -100,7 +101,7 @@ def repin_catalog(path, target, document, impact):
                 if item["status"] == "verified":
                     item.update(status="unknown", reason=f"evidence changed in {impact['base'][:7]}..{impact['head'][:7]}")
                 item["verified_at"] = None
-            elif item["evidence_refs"]:
+            elif item["status"] == "verified" and item["evidence_refs"]:
                 item["verified_at"] = impact["batch_date"] + "T00:00:00Z"
     validate_shape(catalog, "trace_catalog")
     write_json(target, catalog)
@@ -137,13 +138,15 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
 
     refs = index_refs(impact["documents"])
     for page in sorted((root / DOCS).rglob("*.mdx")):
+        if page.is_relative_to(root / DOCS / LOG):
+            continue
         text = page.read_bytes().decode("utf-8")
         updated = repin_page(text, refs, impact["repository"], impact["base"], impact["head"], impact["batch_date"])
         if updated != text:
             target = tree / page.relative_to(root)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(updated.encode("utf-8"))
-    slugs = [change_summary(tree, impact, document, bundle, out) for document, bundle in reviews]
+    slugs = [change_summary(root, tree, impact, document, bundle, out) for document, bundle in reviews]
     sync_log_navigation(root, tree, slugs)
     for path in tree.rglob("*"):
         if path.is_file():
@@ -159,9 +162,20 @@ def write_summary(out, impact):
     ]
     if impact["pr_numbers"]:
         lines.extend(["Merged PRs: " + ", ".join(f"#{pr}" for pr in impact["pr_numbers"]), ""])
+    uncitable = set(impact.get("uncitable_paths", ()))
+    uncitable.update(
+        change[key] for changes in [impact["changed_paths"], *(c["paths"] for c in impact["commits"])]
+        for change in changes for key in ("uncitable_old_path", "uncitable_new_path") if key in change
+    )
+    if uncitable:
+        lines.extend([f"{len(uncitable)} uncitable non-UTF-8 path(s). See impact.json in the run artifact.", ""])
     for document in impact["documents"]:
-        lines.append(f"- {document['doc_id']}: **{document['decision']}**")
+        counts = Counter(source["classification"] for source in document["sources"])
+        totals = ", ".join(f"{state}: {counts[state]}" for state in ("unchanged", "moved", "changed", "missing"))
+        lines.append(f"- {document['doc_id']}: **{document['decision']}** · {totals}")
         for source in document["sources"]:
+            if source["classification"] == "unchanged":
+                continue
             current = source["new"] or source["old"]
             lines.append(f"  - {source['ref']}: {source['classification']} · {escape_text(current['locator'])}")
         if document["decision"] == "hold":
@@ -198,11 +212,13 @@ def inspect(repo, repository, head, root, out, batch_date):
         raise ValueError("head is not an ancestor of checkout origin/main")
 
     changes = changed_paths(repo, base, head)
-    renames = {change["old_path"]: change["new_path"] for change in changes if change["status"].startswith("R")}
+    renames = {change["old_path"]: change["new_path"] for change in changes
+               if change["status"].startswith("R") and change["old_path"] and change["new_path"]}
     commits = range_commits(repo, base, head)
     before = snapshot_set(base_dir, base_headers)
-    base_blobs = read_tree_blobs(repo, base)
-    head_blobs = base_blobs if base == head else read_tree_blobs(repo, head)
+    uncitable_paths = set()
+    head_blobs = read_tree_blobs(repo, head, uncitable_paths=uncitable_paths)
+    base_blobs = head_blobs if base == head else read_tree_blobs(repo, base)
     components = component_spec(root, base_headers, repository, base, head, head_blobs, renames)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".sync-", dir=out.parent) as work:
@@ -240,6 +256,8 @@ def inspect(repo, repository, head, root, out, batch_date):
             "remove_paths": [(relative_snapshots / filename).as_posix() for filename in removed],
         }
         impact["input_hash"] = input_hash(impact)
+        if uncitable_paths:
+            impact["uncitable_paths"] = sorted(uncitable_paths)
         validate_impact(impact)
         result = work / "result"
         result.mkdir()

@@ -70,8 +70,10 @@ def is_binary_bytes(data: bytes) -> bool:
     return False
 
 
-def read_tree_blobs(repo_dir: Path, revision: str) -> dict[str, TreeBlob]:
-    """Read all blobs (including symlinks) at a commit SHA using git ls-tree + cat-file --batch."""
+def read_tree_blobs(
+    repo_dir: Path, revision: str, *, uncitable_paths: set[str] | None = None,
+) -> dict[str, TreeBlob]:
+    """Read blobs with citable UTF-8 paths, including symlinks, at a commit SHA."""
     rev = validate_revision(revision)
     ls_proc = subprocess.run(
         ["git", "-C", str(repo_dir), "ls-tree", "-r", "-z", "-l", rev],
@@ -89,7 +91,13 @@ def read_tree_blobs(repo_dir: Path, revision: str) -> dict[str, TreeBlob]:
         mode, obj_type, oid, size_str = parts[0], parts[1], parts[2], parts[3]
         if obj_type != "blob":
             continue
-        parsed.append((mode, oid, int(size_str), path_bytes.decode("utf-8", errors="surrogateescape")))
+        try:
+            path = path_bytes.decode("utf-8")
+        except UnicodeDecodeError:
+            if uncitable_paths is not None:
+                uncitable_paths.add(repr(path_bytes))
+            continue
+        parsed.append((mode, oid, int(size_str), path))
 
     unique_oids = sorted({oid for _, oid, _, _ in parsed})
     blob_bytes: dict[str, bytes] = {}

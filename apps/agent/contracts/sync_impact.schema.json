@@ -18,6 +18,7 @@
     "pr_numbers": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
     "commits": {"type": "array", "items": {"$ref": "#/$defs/commit"}},
     "changed_paths": {"type": "array", "items": {"$ref": "#/$defs/change"}},
+    "uncitable_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
     "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
     "remove_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
     "storybook": {
@@ -39,7 +40,9 @@
       "properties": {
         "status": {"type": "string", "pattern": "^[ADMTUR][0-9]*(?![\\s\\S])"},
         "old_path": {"anyOf": [{"type": "string"}, {"type": "null"}]},
-        "new_path": {"anyOf": [{"type": "string"}, {"type": "null"}]}
+        "new_path": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "uncitable_old_path": {"type": "string", "description": "Printable representation of a non-UTF-8 old path"},
+        "uncitable_new_path": {"type": "string", "description": "Printable representation of a non-UTF-8 new path"}
       }
     },
     "commit": {

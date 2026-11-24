@@ -27,16 +27,20 @@ def changed_paths(repo, base, head):
     offset = 0
     while offset < len(fields) - 1:
         code = fields[offset].decode("ascii")
-        old = fields[offset + 1].decode("utf-8")
+        old = fields[offset + 1]
         offset += 2
         new = old
         if code.startswith("R"):
-            new = fields[offset].decode("utf-8")
+            new = fields[offset]
             offset += 1
-        paths.append({
-            "status": code, "old_path": None if code == "A" else old,
-            "new_path": None if code == "D" else new,
-        })
+        change = {"status": code, "old_path": None, "new_path": None}
+        for side, path in (("old_path", None if code == "A" else old), ("new_path", None if code == "D" else new)):
+            if path is not None:
+                try:
+                    change[side] = path.decode("utf-8")
+                except UnicodeDecodeError:
+                    change[f"uncitable_{side}"] = repr(path)
+        paths.append(change)
     return paths
 
 
@@ -89,15 +93,6 @@ def mapped_range(start, end, old_count, edits):
     return (fragments[0][0], fragments[-1][1]) if fragments else None
 
 
-def unique_span(lines, cited):
-    matches = (offset for offset, line in enumerate(lines)
-               if line == cited[0] and lines[offset:offset + len(cited)] == cited)
-    first = next(matches, None)
-    if first is not None and next(matches, None) is None:
-        return first + 1, first + len(cited)
-    return None
-
-
 def git_impact(repo, loc, base_blobs, head_blobs, renames):
     path = loc["path"]
     old = base_blobs.get(path)
@@ -117,9 +112,6 @@ def git_impact(repo, loc, base_blobs, head_blobs, renames):
         return before, None, None
     new_lines = split_lines_keepends(new.data)
     mapped = mapped_range(start, end, old.line_count, hunks(repo, old.blob_id, new.blob_id))
-    if (not mapped or new_lines[mapped[0] - 1:mapped[1]] != cited) and unique_span(old_lines, cited) == (start, end):
-        # Git can express an intra-file reorder as deletion plus insertion.
-        mapped = unique_span(new_lines, cited) or mapped
     if not mapped:
         return before, None, None
     first, last = mapped
