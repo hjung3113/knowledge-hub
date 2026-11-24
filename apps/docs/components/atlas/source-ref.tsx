@@ -5,7 +5,7 @@ import { EvidenceStatus } from './evidence-status';
 
 type SourceRefProps = z.infer<typeof sourceRefSchema>;
 
-function sourceLink(source: SourceRefProps) {
+export function sourceLink(source: SourceRefProps) {
   switch (source.kind) {
     case 'git': {
       const { repo, rev, path, lines } = source;

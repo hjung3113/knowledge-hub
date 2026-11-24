@@ -35,6 +35,92 @@ def _write_case(tmp: Path, workflow_name: str, workflow_content: str, jobs_polic
 
 
 class CheckWorkflowsTests(unittest.TestCase):
+    def _check_expression(self, expression, location, *, write=False, allowed_secrets=()):
+        # Synthetic workflow. The checker reads it as data and does not execute its steps.
+        value = "${{ " + expression + " }}"
+        permissions = {"contents": "write" if write else "read"}
+        step = {"run": 'printf "%s\\n" "$VALUE"'}
+        job = {
+            "runs-on": "ubuntu-latest",
+            "timeout-minutes": 5,
+            "permissions": permissions,
+            "steps": [step],
+        }
+        workflow = {"on": "workflow_dispatch", "jobs": {"j": job}}
+        if location == "workflow-env":
+            workflow["env"] = {"VALUE": value}
+        elif location == "job-env":
+            job["env"] = {"VALUE": value}
+        elif location == "run":
+            step["run"] = f'printf "%s\\n" "{value}"'
+        else:
+            step[location] = expression
+        with tempfile.TemporaryDirectory() as tmp:
+            wf_dir, policy_path = _write_case(
+                Path(tmp), "expr.yml", yaml.safe_dump(workflow),
+                {"j": {"permissions": permissions, "secrets": list(allowed_secrets), "external_repo": None}},
+            )
+            return check_workflows(wf_dir, policy_path)
+
+    def test_secret_spellings_obey_all_scope_and_privilege_rules(self):
+        for expr in ("secrets.KEY", "secrets['KEY']", 'secrets["KEY"]', "SeCrEtS[ \t'kEy' ]", "SECRETS.key"):
+            for location, write, allowed, expected in (
+                ("workflow-env", False, ("KEY",), ["WF-SECRETS"]),
+                ("job-env", False, (), ["WF-SECRETS"]),
+                ("job-env", False, ("KEY",), []),
+                ("job-env", True, ("KEY",), ["WF-SECRET-WRITE"]),
+            ):
+                with self.subTest(expr=expr, location=location, write=write, allowed=allowed):
+                    violations = self._check_expression(expr, location, write=write, allowed_secrets=allowed)
+                    self.assertEqual([v.rule_id for v in violations], expected)
+
+    def test_untrusted_expression_spellings_require_env_handover(self):
+        for expressions in (
+            ("github.event.issue.title", "github['event'].issue.title", 'GitHub[ "EvEnT" ][ "issue" ].title'),
+            ("github.head_ref", "github['head_ref']", 'GitHub[ "HEAD_REF" ]'),
+            ("github.ref_name", "github['ref_name']", 'GitHub[ "REF_NAME" ]'),
+            ("inputs.branch", "inputs['branch']", 'InPuTs[ "BRANCH" ]'),
+            ("steps.a.outputs.b", "steps['a'].outputs.b", 'StEpS[ "a" ][ "OuTpUtS" ][ "b" ]'),
+            ("needs.a.outputs.b", "needs['a']['outputs']['b']", 'NeEdS[ "a" ][ "OuTpUtS" ][ "b" ]'),
+        ):
+            for expr in expressions:
+                with self.subTest(expr=expr):
+                    violations = self._check_expression(expr, "run")
+                    self.assertEqual([v.rule_id for v in violations], ["WF-EXPR-IN-RUN"])
+                    self.assertEqual(self._check_expression(expr, "job-env"), [])
+        self.assertEqual(self._check_expression("needs.inspect.outputs.decision == 'draft'", "if"), [])
+
+    def test_unresolved_secret_paths_are_rejected(self):
+        for expr in ("secrets[format('KEY')]", "secrets[env.X]", "secrets.*", "toJSON(secrets)", "secrets"):
+            for location, write, expected in (
+                ("workflow-env", False, ["WF-SECRETS"]),
+                ("job-env", False, ["WF-SECRETS"]),
+                ("job-env", True, ["WF-SECRETS", "WF-SECRET-WRITE"]),
+            ):
+                with self.subTest(expr=expr, location=location, write=write):
+                    violations = self._check_expression(expr, location, write=write, allowed_secrets=("KEY",))
+                    self.assertEqual([v.rule_id for v in violations], expected)
+                    message = "whole secrets context" if expr in ("toJSON(secrets)", "secrets") else "cannot resolve"
+                    self.assertIn(message, violations[0].message)
+
+    def test_unresolved_context_paths_are_rejected_in_run_and_env(self):
+        for expr in ("github[inputs.k]", "steps[matrix.id].outputs.x", "github.event.items.*.name", "needs[0]"):
+            for location in ("run", "job-env"):
+                with self.subTest(expr=expr, location=location):
+                    violations = self._check_expression(expr, location)
+                    expected = ["WF-EXPR-PATH"]
+                    if expr == "github[inputs.k]" and location == "run":
+                        expected.append("WF-EXPR-IN-RUN")
+                    self.assertEqual([v.rule_id for v in violations], expected)
+                    self.assertIn("cannot resolve", violations[0].message)
+
+    def test_expression_paths_skip_string_literals_and_find_nested_references(self):
+        self.assertEqual(self._check_expression("format('it''s secrets.KEY and github.event.title')", "run"), [])
+        violations = self._check_expression("format('value: {0}', GitHub [ 'event' ].title)", "run")
+        self.assertEqual([v.rule_id for v in violations], ["WF-EXPR-IN-RUN"])
+        violations = self._check_expression("secrets[env.KEY]", "if")
+        self.assertEqual([v.rule_id for v in violations], ["WF-SECRETS"])
+
     def test_real_repo_workflows_pass_cli(self):
         proc = subprocess.run(
             [sys.executable, str(SCRIPT)],
