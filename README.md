@@ -28,13 +28,25 @@ The portal includes the Finding atlas and five verified Storybook component refe
 - **Finding atlas:** [Analytics Platform atlas](apps/docs/content/docs/system-atlas/platform.mdx), [Finding trace](apps/docs/content/docs/features/finding/index.mdx), [Finding status change flow](apps/docs/content/docs/flows/finding-status-change.mdx), and [Finding partial ERD](apps/docs/content/docs/data-apis/finding-erd.mdx)
 - **Component references:** [`Callout`](apps/docs/content/docs/design-system/components/callout.mdx), [`DetailDrawer`](apps/docs/content/docs/design-system/components/detail-drawer.mdx), [`DetailPanelSectionNav`](apps/docs/content/docs/design-system/components/detail-panel-section-nav.mdx), [`ObjectRow`](apps/docs/content/docs/design-system/components/object-row.mdx), and [`PermissionBlockedPanel`](apps/docs/content/docs/design-system/components/permission-blocked-panel.mdx)
 
-## Local preview (when the app scaffold is present)
+## Local preview
+
+Clone the repository, then run the development server:
 
 ```bash
 cd apps/docs
 npm ci
 npm run dev
 # http://localhost:3000/docs
+```
+
+To view the static export the deployment uses, build it and serve `out/`:
+
+```bash
+cd apps/docs
+npm ci
+npm run build
+python3 -m http.server 4173 --bind 127.0.0.1 --directory out
+# http://127.0.0.1:4173/docs/
 ```
 
 Node.js 22.23.3 or newer, Next.js 16 and Tailwind CSS 4 are the target baseline. Dependencies are pinned in `apps/docs/package-lock.json`; CI runs `npm ci`, the MDX gate and its tests, build and typecheck.
