@@ -1,0 +1,594 @@
+{
+  "bundle_id": "permissions",
+  "target_doc_id": "platform-foundation/permissions",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "locators": [
+    {
+      "ref": "kernel-menu-contract",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 88,
+      "end_line": 91
+    },
+    {
+      "ref": "kernel-scope-contract",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 297,
+      "end_line": 313
+    },
+    {
+      "ref": "kernel-ux-contract",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 616,
+      "end_line": 650
+    },
+    {
+      "ref": "adr-0001",
+      "kind": "git",
+      "path": "docs/adr/0001-scope-hierarchy-site-line-only.md",
+      "start_line": 1,
+      "end_line": 10
+    },
+    {
+      "ref": "adr-0005",
+      "kind": "git",
+      "path": "docs/adr/0005-scope-room-name-line-independent.md",
+      "start_line": 1,
+      "end_line": 17
+    },
+    {
+      "ref": "adr-0068",
+      "kind": "git",
+      "path": "docs/adr/0068-permission-scope-and-business-system-link.md",
+      "start_line": 14,
+      "end_line": 32
+    },
+    {
+      "ref": "adr-0110",
+      "kind": "git",
+      "path": "docs/adr/0110-platform-feature-roles-and-scope.md",
+      "start_line": 53,
+      "end_line": 65
+    },
+    {
+      "ref": "adr-0113",
+      "kind": "git",
+      "path": "docs/adr/0113-voc-creation-permission-per-managed-system.md",
+      "start_line": 12,
+      "end_line": 18
+    },
+    {
+      "ref": "permissions-agents",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/AGENTS.md",
+      "start_line": 8,
+      "end_line": 21
+    },
+    {
+      "ref": "schema-permission-groups",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 29,
+      "end_line": 55
+    },
+    {
+      "ref": "schema-permission-grants",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 60,
+      "end_line": 106
+    },
+    {
+      "ref": "schema-permission-denies",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 111,
+      "end_line": 133
+    },
+    {
+      "ref": "schema-permission-requests",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 138,
+      "end_line": 198
+    },
+    {
+      "ref": "schema-core-workspaces",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 50,
+      "end_line": 55
+    },
+    {
+      "ref": "schema-core-actors",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 97,
+      "end_line": 105
+    },
+    {
+      "ref": "schema-core-managed-systems",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 401,
+      "end_line": 412
+    },
+    {
+      "ref": "migration-0058",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0058_permission_request_revision.sql",
+      "start_line": 1,
+      "end_line": 12
+    },
+    {
+      "ref": "migration-0063",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0063_permission_grant_reissue.sql",
+      "start_line": 5,
+      "end_line": 17
+    },
+    {
+      "ref": "migration-0127",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0127_scope_grant_kinds.sql",
+      "start_line": 5,
+      "end_line": 35
+    },
+    {
+      "ref": "migration-0139",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0139_permission_groups.sql",
+      "start_line": 1,
+      "end_line": 42
+    },
+    {
+      "ref": "check-service-check",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 171,
+      "end_line": 207
+    },
+    {
+      "ref": "check-service-loader",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 310,
+      "end_line": 363
+    },
+    {
+      "ref": "check-service-decide",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 444,
+      "end_line": 533
+    },
+    {
+      "ref": "check-service-scope",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 536,
+      "end_line": 594
+    },
+    {
+      "ref": "check-service-bypass-role",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 616,
+      "end_line": 658
+    },
+    {
+      "ref": "deny-overlap",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/deny-overlap.ts",
+      "start_line": 7,
+      "end_line": 41
+    },
+    {
+      "ref": "group-service-validate",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/group-service.ts",
+      "start_line": 25,
+      "end_line": 77
+    },
+    {
+      "ref": "request-service-create",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/request-service.ts",
+      "start_line": 278,
+      "end_line": 319
+    },
+    {
+      "ref": "request-service-info",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/request-service.ts",
+      "start_line": 420,
+      "end_line": 520
+    },
+    {
+      "ref": "request-service-cancel",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/request-service.ts",
+      "start_line": 693,
+      "end_line": 716
+    },
+    {
+      "ref": "decision-service",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
+      "start_line": 98,
+      "end_line": 135
+    },
+    {
+      "ref": "decision-service-scope",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
+      "start_line": 237,
+      "end_line": 297
+    },
+    {
+      "ref": "site-scope-policy",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/site-scope-policy.ts",
+      "start_line": 64,
+      "end_line": 99
+    },
+    {
+      "ref": "grant-table-scope-resolver",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
+      "start_line": 10,
+      "end_line": 55
+    },
+    {
+      "ref": "capability-registry",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/capability-registry.ts",
+      "start_line": 147,
+      "end_line": 191
+    },
+    {
+      "ref": "declared-capabilities-sync",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/declared-capabilities-sync.ts",
+      "start_line": 17,
+      "end_line": 45
+    },
+    {
+      "ref": "state-mapper",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/state-mapper.ts",
+      "start_line": 14,
+      "end_line": 71
+    },
+    {
+      "ref": "permissions-routes-check",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 198,
+      "end_line": 289
+    },
+    {
+      "ref": "permissions-routes-request",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 291,
+      "end_line": 329
+    },
+    {
+      "ref": "platform-port-permissions",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+      "start_line": 32,
+      "end_line": 46
+    },
+    {
+      "ref": "platform-port-judge",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+      "start_line": 120,
+      "end_line": 171
+    },
+    {
+      "ref": "declarations-file",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts",
+      "start_line": 72,
+      "end_line": 90
+    },
+    {
+      "ref": "declarations-file-cross",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts",
+      "start_line": 181,
+      "end_line": 245
+    },
+    {
+      "ref": "undeclared-menu-permissions",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/undeclared-menu-permissions.ts",
+      "start_line": 18,
+      "end_line": 35
+    },
+    {
+      "ref": "menu-dispatch-query",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
+      "start_line": 178,
+      "end_line": 213
+    },
+    {
+      "ref": "menu-dispatch-run-query",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
+      "start_line": 289,
+      "end_line": 335
+    },
+    {
+      "ref": "menu-dispatch-bundle-routing",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/bundle/routing.ts",
+      "start_line": 8,
+      "end_line": 13
+    },
+    {
+      "ref": "menu-dispatch-scope-check",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/scope-check.ts",
+      "start_line": 16,
+      "end_line": 29
+    },
+    {
+      "ref": "menu-dispatch-routed-handler",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts",
+      "start_line": 195,
+      "end_line": 222
+    },
+    {
+      "ref": "declaration-bundle-fixture",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/__tests__/fixtures/declaration-bundle.json",
+      "start_line": 1,
+      "end_line": 20
+    },
+    {
+      "ref": "findings-authorization",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/authorization.ts",
+      "start_line": 19,
+      "end_line": 98
+    },
+    {
+      "ref": "findings-list-scope",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/list-scope.ts",
+      "start_line": 13,
+      "end_line": 35
+    },
+    {
+      "ref": "findings-record-list",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 114,
+      "end_line": 145
+    },
+    {
+      "ref": "findings-repo-read",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/repo-read.ts",
+      "start_line": 145,
+      "end_line": 198
+    },
+    {
+      "ref": "tasks-list-scope",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/tasks/list-scope.ts",
+      "start_line": 8,
+      "end_line": 30
+    },
+    {
+      "ref": "tasks-service-list",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/tasks/service.ts",
+      "start_line": 1117,
+      "end_line": 1150
+    },
+    {
+      "ref": "tasks-repo-predicates",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/tasks/repo.ts",
+      "start_line": 415,
+      "end_line": 426
+    },
+    {
+      "ref": "tasks-permission-source",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/tasks/permission-source-projection.ts",
+      "start_line": 8,
+      "end_line": 42
+    },
+    {
+      "ref": "contracts-menu-permissions",
+      "kind": "git",
+      "path": "packages/sdk/contracts/src/menu/menu.ts",
+      "start_line": 79,
+      "end_line": 86
+    },
+    {
+      "ref": "kernel-create-registry",
+      "kind": "git",
+      "path": "packages/sdk/kernel/src/registry/registry.ts",
+      "start_line": 191,
+      "end_line": 205
+    },
+    {
+      "ref": "platform-web-menus",
+      "kind": "git",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 49,
+      "end_line": 51
+    },
+    {
+      "ref": "finding-menu-manifest",
+      "kind": "git",
+      "path": "platform/findings/src/index.ts",
+      "start_line": 14,
+      "end_line": 32
+    },
+    {
+      "ref": "kernel-platform-provider",
+      "kind": "git",
+      "path": "packages/sdk/kernel/src/platform/PlatformProvider.tsx",
+      "start_line": 290,
+      "end_line": 315
+    },
+    {
+      "ref": "kernel-types",
+      "kind": "git",
+      "path": "packages/sdk/kernel/src/platform/types.ts",
+      "start_line": 112,
+      "end_line": 119
+    },
+    {
+      "ref": "shell-app-sidebar",
+      "kind": "git",
+      "path": "packages/sdk/shell/src/frame/AppSidebar.tsx",
+      "start_line": 24,
+      "end_line": 40
+    },
+    {
+      "ref": "shell-route-outlet-gate",
+      "kind": "git",
+      "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
+      "start_line": 52,
+      "end_line": 76
+    },
+    {
+      "ref": "shell-route-outlet-card",
+      "kind": "git",
+      "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
+      "start_line": 117,
+      "end_line": 152
+    },
+    {
+      "ref": "components-scope-gate",
+      "kind": "git",
+      "path": "packages/sdk/components/src/archetypes/PlatformPage.tsx",
+      "start_line": 415,
+      "end_line": 467
+    },
+    {
+      "ref": "ui-permission-blocked-panel",
+      "kind": "git",
+      "path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
+      "start_line": 8,
+      "end_line": 49
+    },
+    {
+      "ref": "bridge-access-request-slot",
+      "kind": "git",
+      "path": "packages/feature/bridge/src/access-request-slot.tsx",
+      "start_line": 28,
+      "end_line": 66
+    },
+    {
+      "ref": "bridge-capability-pending",
+      "kind": "git",
+      "path": "packages/feature/bridge/src/access-request-slot.tsx",
+      "start_line": 83,
+      "end_line": 115
+    },
+    {
+      "ref": "screens-scoped-list-denial",
+      "kind": "git",
+      "path": "packages/feature/screens/src/components/ScopedListDenialCard.tsx",
+      "start_line": 58,
+      "end_line": 95
+    },
+    {
+      "ref": "screens-list-access-request",
+      "kind": "git",
+      "path": "packages/feature/screens/src/components/ListAccessRequestPanel.tsx",
+      "start_line": 7,
+      "end_line": 31
+    },
+    {
+      "ref": "screens-permission-denied",
+      "kind": "git",
+      "path": "packages/feature/screens/src/components/PermissionDeniedCard.tsx",
+      "start_line": 11,
+      "end_line": 45
+    },
+    {
+      "ref": "screens-finding-list-denial",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
+      "start_line": 538,
+      "end_line": 547
+    },
+    {
+      "ref": "screens-finding-detail-blocked",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
+      "start_line": 127,
+      "end_line": 138
+    },
+    {
+      "ref": "permission-groups-table",
+      "kind": "db_table",
+      "schema": "permission",
+      "table": "permission_groups"
+    },
+    {
+      "ref": "permission-group-capabilities-table",
+      "kind": "db_table",
+      "schema": "permission",
+      "table": "permission_group_capabilities"
+    },
+    {
+      "ref": "permission-group-shares-table",
+      "kind": "db_table",
+      "schema": "permission",
+      "table": "permission_group_shares"
+    },
+    {
+      "ref": "permission-grants-table",
+      "kind": "db_table",
+      "schema": "permission",
+      "table": "permission_grants"
+    },
+    {
+      "ref": "permission-denies-table",
+      "kind": "db_table",
+      "schema": "permission",
+      "table": "permission_denies"
+    },
+    {
+      "ref": "permission-requests-table",
+      "kind": "db_table",
+      "schema": "permission",
+      "table": "permission_requests"
+    },
+    {
+      "ref": "core-workspaces-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "workspaces"
+    },
+    {
+      "ref": "core-actors-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "actors"
+    },
+    {
+      "ref": "core-managed-systems-table",
+      "kind": "db_table",
+      "schema": "core",
+      "table": "managed_systems"
+    }
+  ]
+}

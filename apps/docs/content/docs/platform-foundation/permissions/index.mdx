@@ -1,0 +1,43 @@
+---
+title: 권한 한눈에
+description: 권한 판정 요소와 화면 · API · DB/쿼리 범위 세 검사 지점
+status: verified
+feature_bundle: permissions
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: '2026-11-25'
+---
+
+```mermaid
+flowchart TD
+    accTitle: 권한 세 검사 지점 개요
+    ui["1. 화면 게이트<br/>PlatformSidebar · ScreenOutlet · ScopeGate"]
+    api["2. API 게이트<br/>Fastify 세션 · checkCapability · holdsPlatformPermission · runQuery"]
+    db["3. DB · 쿼리 범위<br/>actorFindingListScope · listPredicates · enforceRowScope"]
+    ui --> api --> db
+```
+
+플랫폼 권한은 요청 한 건을 화면, API, DB·쿼리 범위 세 층에서 확인합니다. 프론트엔드 상태는 표시 힌트일 뿐이며, 최종 접근 판정은 항상 서버가 내립니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/AGENTS.md" lines="L8-L21" />
+
+## 판정에 필요한 다섯 가지 요소
+
+| 요소 | 역할 | 코드 · 계약 출처 |
+| --- | --- | --- |
+| **사용자 (`Actor` · `Role Level`)** | `Workspace` 내 행위자와 역할 계층(`admin`, `developer`, `user`) <EvidenceStatus status="verified" /> | `check-service.ts` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L616-L658" /> |
+| **[권한 그룹](/docs/getting-started/glossary/feature-domain/) (`permission_groups`)** | `capability`를 묶은 이름표. 자체 `Scope`는 없으며 부여·승인 시 개별 부여 행으로 전개됨 <EvidenceStatus status="verified" /> | `schema/permission.ts` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L29-L55" /> |
+| **기능 권한 (`capability` · 메뉴 권한)** | 플랫폼 기본 `capability`와 `ext.*` [선언 capability](/docs/getting-started/glossary/platform-architecture/), 그리고 `KERNEL_PERMISSIONS` ∪ 선언 메뉴 권한 <EvidenceStatus status="verified" /> | `capability-registry.ts` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/capability-registry.ts" lines="L147-L191" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/contracts/src/menu/menu.ts" lines="L79-L86" /> |
+| **허용 / 거부 (`grants` · `denies`)** | 부여(`permission_grants`)와 명시적 거부(`permission_denies`). 명시적 거부가 허용보다 항상 우선 <EvidenceStatus status="verified" /> | `check-service.ts` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L444-L533" /> |
+| **[Scope](/docs/getting-started/glossary/access-scope/) (`managed_system` · `site` · `site_room`)** | 기능 권한은 `Managed System` 단위, `scope.read`는 `Site` · `room_name` 단위로 제한 <EvidenceStatus status="verified" /> | `schema/permission.ts` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L297-L313" /> |
+
+## 세 검사 지점과 코드 위치
+
+- **1. 화면 게이트** <EvidenceStatus status="verified" /> 사이드바(`AppSidebar` · `PlatformProvider`)는 열 수 없는 메뉴를 숨기고, 직접 URL 진입(`ScreenOutlet`)과 Scope 검증(`PlatformPage` `ScopeGate`), 목록·상세 거부(`ScopedListDenialCard` · `FindingDetailParts`)는 `PermissionBlockedPanel`을 렌더링합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/kernel/src/platform/PlatformProvider.tsx" lines="L290-L315" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L52-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/archetypes/PlatformPage.tsx" lines="L415-L467" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/components/ScopedListDenialCard.tsx" lines="L58-L95" />
+- **2. API 게이트** <EvidenceStatus status="verified" /> 모든 권한 판정은 `CheckService.checkCapability`와 `holdsPlatformPermission`, 그리고 `menu-dispatch`의 `runQuerySteps`(`authorize` + `judgeRequestScopes`)를 거칩니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L171-L207" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/platform-port/permissions.ts" lines="L120-L171" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L289-L335" />
+- **3. DB · 쿼리 범위** <EvidenceStatus status="verified" /> 목록 조회는 `actorFindingListScope` · `actorTaskListScope`가 허용된 `Managed System` 목록을 계산해 SQL `ANY(allowedSystemIds)` 조건으로 걸러 내며, `menu-dispatch` 라우팅 커넥터는 `enforceRowScope`로 행 단위를 검증·차단합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/list-scope.ts" lines="L13-L35" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L8-L30" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L16-L29" />
+
+## 하위 문서
+
+- [권한 구조](/docs/platform-foundation/permissions/model/) — 권한 그룹, `capability`, 허용/거부와 겹침, 공유, 권한 요청 상태, `Scope`와 DB ERD
+- [메뉴가 권한을 선언하는 법](/docs/platform-foundation/permissions/menu-declaration/) — 메뉴 매니페스트, `CapabilityRegistry`, 부팅 동기화, 미선언 메뉴 검사, `menu-dispatch` `Scope` 검사
+- [검사 위치](/docs/platform-foundation/permissions/checks/) — 화면에서 DB까지 한 요청의 시퀀스와 Finding · Task 구현 예시
+- [권한 없을 때 화면](/docs/platform-foundation/permissions/blocked-screen/) — `kernel.md` §17 UI 규칙, 숨김·비활성·막힘 카드 구분과 요청 경로

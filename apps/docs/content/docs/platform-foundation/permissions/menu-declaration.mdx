@@ -1,0 +1,103 @@
+---
+title: 메뉴가 권한을 선언하는 법
+description: 메뉴 Registry 매니페스트, 선언 번들 검증, capability 동기화, 미선언 메뉴 검사, menu-dispatch Scope 집행
+status: verified
+feature_bundle: permissions
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: '2026-11-25'
+---
+
+```mermaid
+flowchart TD
+    accTitle: 메뉴 권한 선언과 서버 동기화 흐름
+    manifest["프론트 매니페스트<br/>MenuEntry · createRegistry"]
+    bundle["선언 번들 JSON<br/>permissions · capabilities · endpoints"]
+    boot["서버 부팅 검증<br/>declarations-file · capability-registry<br/>syncDeclaredCapabilities"]
+    warn["미선언 메뉴 검사<br/>undeclaredMenuPermissions"]
+    runtime["실행 시 판정 · Scope<br/>runQuerySteps · enforceRowScope"]
+    manifest --> bundle --> boot --> runtime
+    manifest --> warn
+    boot --> warn
+```
+
+메뉴와 엔드포인트는 프론트엔드 코드(`@ap/kernel`)와 배포 선언 번들(`declaration-bundle`) 양쪽에 권한을 선언하며, 서버는 자기 선언 사본으로만 최종 권한을 판정합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L88-L91" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/declarations-file.ts" lines="L181-L245" />
+
+## 최소 메뉴 · 번들 선언 예시
+
+- **프론트엔드 메뉴 매니페스트 (`platform/findings/src/index.ts`):** `permission`에 Kernel 권한(`features:access`)을 선언하고, 필요 시 `requiredCapability`로 차단 화면 요청 대상과 역할 안내 문구를 함께 적습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/index.ts" lines="L14-L32" />
+
+```ts
+const GROUP = groupId('findings');
+const FINDING_CAPABILITY = {
+  id: 'finding.read',
+  requestOnMenuDenial: {
+    label: { ko: 'Finding 조회', en: 'Read Findings' },
+    roleRequired: { ko: 'Developer 이상 역할 필요', en: 'Developer role or higher required' },
+  },
+};
+
+export const manifests: MenuEntry[] = [
+  {
+    id: 'findings', primary: true, group: GROUP, label: { ko: '전체 Finding', en: 'All Findings' },
+    // …
+    path: '/flow/findings', icon: ListChecks, permission: 'features:access', requiresScope: false, pageType: 'management',
+    requiredCapability: FINDING_CAPABILITY,
+    // …
+  },
+  // …
+];
+```
+
+- **서버 선언 번들 (`declaration-bundle.json`):** 배포 설정 파일은 엔드포인트·액션이 요구하는 메뉴 권한과 그 권한을 열어 주는 `capability` 매핑(`permissions`)을 함께 선언합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/__tests__/fixtures/declaration-bundle.json" lines="L1-L20" />
+
+```json
+{
+  "endpoints": [
+    {
+      "id": "synthetic.rows",
+      "menuId": "synthetic",
+      "paramKeys": ["q"],
+      "permission": "synthetic:view",
+      "requiresScope": false,
+      "context": {},
+      "mergeTimeDomain": false
+    }
+  ],
+  "actions": [],
+  "permissions": [
+    { "permission": "synthetic:view", "capability": "workspace.read" }
+  ],
+  "endpointOwners": {
+    "synthetic.rows": "/upstream/synthetic/rows"
+  }
+}
+```
+
+## 메뉴 어휘와 권한 합성 (Contract `kernel.md` §5, Decided)
+
+- **두 갈래 어휘:** `KERNEL_PERMISSIONS`(`platform:view`, `notice:view`, `voc:view`, `console:access`, `features:access`)는 SDK 계약 패키지에 고정되어 있고, 앱의 업무 메뉴 권한은 `menuPermission('<namespace>:<action>')`으로 선언해 `createRegistry({ permissions })`에 등록합니다. 미등록 권한이나 잘못된 형식은 `RegistryError`로 거부됩니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/contracts/src/menu/menu.ts" lines="L79-L86" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/kernel/src/registry/registry.ts" lines="L191-L205" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-web/src/menus.ts" lines="L49-L51" />
+- **메뉴 권한 합성 (`menuPermissions`):** 메뉴는 주 `permission` 외에 `additionalPermissions`를 선언할 수 있으며, `menuPermissions(menu)`가 반환하는 모든 권한을 **AND**로 보유해야 열립니다. OR·표현식 조합은 지원하지 않습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L88-L91" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/contracts/src/menu/menu.ts" lines="L79-L86" />
+
+## `CapabilityRegistry`와 부팅 동기화
+
+- **`capability-registry.ts`:** `createCapabilityRegistry`는 플랫폼 기본 `CAPABILITY_META`와 번들의 [선언 capability](/docs/getting-started/glossary/platform-architecture/)(`ext.*`)를 하나의 레지스트리로 합칩니다. 미등록 `capability` 조회는 열린 통과를 허용하지 않고 `UnknownCapabilityError`를 던집니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/capability-registry.ts" lines="L147-L191" />
+- **`declared-capabilities-sync.ts`:** 서버 부팅 시 `syncDeclaredCapabilities`가 `core.sync_declared_capabilities`를 호출해 현행 `ext.*` 행을 DB(`core.declared_capabilities`)에 멱등 동기화합니다. `countUndeclaredPermissionRows`는 번들에서 빠진 `ext.*` 부여·거부·요청 건수만 집계하며 부팅을 실패시키지 않습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/declared-capabilities-sync.ts" lines="L17-L45" />
+
+## 미선언 메뉴 권한과 부팅 실패 경계
+
+- **번들 검증은 fail-closed (`declarations-file.ts`):** `loadDeclarationBundle`은 번들 파일 누락, JSON/스키마 오류, `scope.read`로 메뉴 권한을 열려는 시도, 미선언 `capability`나 미선언 엔드포인트 권한을 발견하면 `DeclarationBundleError`를 던져 **서버 부팅을 중단**합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/declarations-file.ts" lines="L181-L245" />
+- **메뉴 스냅샷 검사는 경고 리포트 (`undeclared-menu-permissions.ts`):** `undeclaredMenuPermissions`는 메뉴의 `permission`이 `PLATFORM_PERMISSION_TABLE`과 번들 `permissions` 양쪽에 모두 없으면 경고 목록을 반환합니다. 부팅은 계속되지만 해당 권한은 세션 권한 목록에 들어가지 않아 운영자를 포함한 모든 사용자에게 메뉴가 숨겨집니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/undeclared-menu-permissions.ts" lines="L18-L35" />
+
+## `menu-dispatch`의 `Scope` 검사
+
+`runQuerySteps`는 엔드포인트 실행 전에 `authorize`와 `Scope` 검증을 순서대로 수행합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L289-L335" />
+
+1. **사전 권한 · `Scope` 판정 (`query.ts`):** `declaration.authorize(actor)`가 거짓이면 `outcome: 'forbidden'`을 반환합니다. `requiresScope`가 참이면 `judgeRequestScopes`가 `tokenDenial('scope.read')`, `ScopeResolver.resolve`, `hasRequestScope`를 검사하고 거부 시 단일 미보유 대상(`deniedScope`: `site` 또는 `site_room`)을 함께 돌려줄 수 있습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L178-L213" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L289-L335" />
+2. **[Scope 집행 방식](/docs/getting-started/glossary/platform-architecture/) (`scopeCheck`):** 라우팅된 상류 응답은 `routed-handler.ts`의 `enforceRowScope`가 아래 세 가지 모드 중 하나로 행 단위 누출을 막습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/bundle/routing.ts" lines="L8-L13" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L16-L29" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routed-handler.ts" lines="L195-L222" />
+
+| `scopeCheck.mode` | 동작 | 범위 밖 행을 만났을 때 |
+| --- | --- | --- |
+| `verify-rows` | 반환 행의 `siteField` · `roomField` 확인 | `MenuUpstreamError('unavailable')` 예외로 차단 <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L23-L29" /> |
+| `drop-rows` | 반환 행마다 `rowInScope` 확인 | 범위 밖 행만 제외하고 통과 행만 투영 <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L23-L29" /> |
+| `resolve-keys` | 본 조회 전 `lookup`으로 키의 소속 `site`/`room` 확인 | 단건 미일치·범위 밖이면 `outcome: 'forbidden'` 반환 <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routed-handler.ts" lines="L195-L209" /> |

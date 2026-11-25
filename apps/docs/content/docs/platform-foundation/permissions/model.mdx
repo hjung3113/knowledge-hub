@@ -1,0 +1,158 @@
+---
+title: 권한 구조
+description: 권한 그룹, capability, 허용/거부와 겹침, 공유, 권한 요청 흐름, Scope와 DB 테이블 구조
+full: true
+status: verified
+feature_bundle: permissions
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: '2026-11-25'
+---
+
+```mermaid
+erDiagram
+    %% atlas: er-overview
+    accTitle: permission 스키마 ER 도식
+    permission_groups["permission.permission_groups"] {
+        uuid id PK "NOT NULL · 무작위 UUID"
+        uuid workspace_id FK "NOT NULL"
+        text name "NOT NULL"
+        text description "NULL"
+        text kind "NOT NULL · operator | personal"
+        uuid owner_actor_id FK "NOT NULL"
+        timestamptz created_at "NOT NULL"
+        timestamptz updated_at "NOT NULL"
+        timestamptz archived_at "NULL"
+    }
+    permission_group_capabilities["permission.permission_group_capabilities"] {
+        uuid group_id PK,FK "NOT NULL · CASCADE"
+        text capability PK "NOT NULL"
+    }
+    permission_group_shares["permission.permission_group_shares"] {
+        uuid group_id PK,FK "NOT NULL · CASCADE"
+        uuid actor_id PK,FK "NOT NULL"
+    }
+    permission_grants["permission.permission_grants"] {
+        uuid id PK "NOT NULL · 무작위 UUID"
+        uuid workspace_id FK "NOT NULL"
+        uuid actor_id FK "NOT NULL"
+        text capability "NOT NULL"
+        uuid permission_group_id FK "NULL"
+        text scope_kind "NOT NULL · 기본 managed_system"
+        text scope_site "NULL"
+        text scope_room "NULL"
+        uuid managed_system_id FK "NULL"
+        text object_type "NULL"
+        uuid object_id "NULL"
+        text sensitive_reason "NULL"
+        uuid granted_by_actor_id "NOT NULL"
+        timestamptz granted_at "NOT NULL"
+        timestamptz expires_at "NULL"
+        timestamptz superseded_at "NULL"
+        timestamptz revoked_at "NULL"
+        uuid revoked_by_actor_id "NULL"
+        text revoked_reason "NULL"
+    }
+    permission_denies["permission.permission_denies"] {
+        uuid id PK "NOT NULL · 무작위 UUID"
+        uuid workspace_id FK "NOT NULL"
+        uuid actor_id FK "NOT NULL"
+        text capability "NOT NULL"
+        uuid managed_system_id FK "NULL"
+        text reason "NOT NULL"
+        uuid denied_by_actor_id "NOT NULL"
+        timestamptz denied_at "NOT NULL"
+        timestamptz revoked_at "NULL"
+        uuid revoked_by_actor_id "NULL"
+    }
+    permission_requests["permission.permission_requests"] {
+        uuid id PK "NOT NULL · 무작위 UUID"
+        uuid workspace_id FK "NOT NULL"
+        uuid requester_actor_id FK "NOT NULL"
+        uuid permission_group_id FK "NULL"
+        uuid batch_id "NULL"
+        text requested_capability "NOT NULL"
+        text requested_scope_kind "NOT NULL · 기본 managed_system"
+        text requested_scope_site "NULL"
+        text requested_scope_room "NULL"
+        uuid requested_managed_system_id FK "NULL"
+        text requested_object_type "NULL"
+        uuid requested_object_id "NULL"
+        text reason "NOT NULL"
+        timestamptz requested_expiration "NULL"
+        text source_object_type "NULL"
+        uuid source_object_id "NULL"
+        text source_action_id "NULL"
+        text return_route_intent "NULL"
+        integer revision "NOT NULL · 기본값 1"
+        text status "NOT NULL"
+        timestamptz created_at "NOT NULL"
+        timestamptz updated_at "NOT NULL"
+    }
+    permission_groups ||--o{ permission_group_capabilities : group_id
+    permission_groups ||--o{ permission_group_shares : group_id
+    permission_groups |o..o{ permission_grants : permission_group_id
+    permission_groups |o..o{ permission_requests : permission_group_id
+```
+
+기본 보기에서는 `permission` 스키마 테이블과 관계만 표시합니다. 열과 제약 조건은 ‘크게 보기’ 또는 아래 상세 근거에서 확인합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L29-L55" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L133" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L138-L198" />
+
+<details>
+<summary>테이블별 스키마 · 마이그레이션 근거</summary>
+
+- `permission.permission_groups`, `permission.permission_group_capabilities`, `permission.permission_group_shares` <EvidenceStatus status="verified" /> 권한 그룹 메타, 구성 `capability` 집합, 개인 그룹 공유 대상을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L29-L55" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0139_permission_groups.sql" lines="L1-L42" />
+- `permission.permission_grants` <EvidenceStatus status="verified" /> [Permission Grant](/docs/getting-started/glossary/feature-domain/)를 저장합니다. 만료 후 재발급 시 기존 행을 되살리지 않고 새 행을 만든 뒤 이전 행의 `superseded_at`을 기록합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0063_permission_grant_reissue.sql" lines="L5-L17" />
+- `permission.permission_denies` <EvidenceStatus status="verified" /> 명시적 거부 행을 저장합니다. 활성 고유 인덱스는 `revoked_at IS NULL` 조건을 갖습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L133" />
+- `permission.permission_requests` <EvidenceStatus status="verified" /> [Permission Request](/docs/getting-started/glossary/feature-domain/) 상태, `revision`, `batch_id`, 요청 `Scope`와 출처 문맥을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L138-L198" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0058_permission_request_revision.sql" lines="L1-L12" />
+
+</details>
+
+## 권한 그룹과 공유
+
+- **[권한 그룹](/docs/getting-started/glossary/feature-domain/) (`operator` · `personal`):** `permission_groups`는 `capability` 목록(`permission_group_capabilities`)을 묶은 단위입니다. 그룹 자체에는 `Managed System`이나 `Site` 범위가 없으며, 요청 또는 직접 부여 시점에 각 `capability`별 `permission_grants` 행으로 전개되어 `permission_group_id`에 출처만 남습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L29-L55" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/group-service.ts" lines="L41-L64" />
+- **종류별 제약과 공유 (`permission_group_shares`):** 직접 부여(`direct grant`)에는 `operator` 그룹만 사용할 수 있습니다. `personal` 그룹은 `workspace.admin`이나 [Sensitive Permission](/docs/getting-started/glossary/feature-domain/)을 포함할 수 없으며, `permission_group_shares`에 등록된 `Actor`에게만 조회·사용이 공유됩니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/group-service.ts" lines="L25-L77" />
+
+## 기능 권한, 허용 · 거부와 겹침
+
+`CheckService.checkCapability`와 `decideFromRows`는 다음 순서로 단일 판정을 내립니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L171-L207" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L444-L533" />
+
+1. **토큰 검사 (`tokenDenial`):** API 토큰 호출이 세션 전용 `capability`를 가리키면 `session_required`, 토큰 범위 밖이면 `token_scope`, 인간 세션이 토큰 전용 `capability`를 부르면 `token_required`로 즉시 거부합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L171-L207" />
+2. **경계 · 역할 필터:** `actor.workspace_id !== scope.workspace_id`면 `workspace_mismatch`로 거부합니다. 또한 `loadDenyAndGrantRows`는 `withRoleExclusion`을 통해 현재 `Role Level`에서 허용되지 않는 `capability`의 부여 행을 계산에서 제외합니다(`User` 제외 목록 또는 `ext.*` `roleLevels`). <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L310-L363" />
+3. **명시적 거부 (`explicit_deny`):** `Workspace` 전체 거부(`managed_system_id IS NULL`) 또는 대상 `Managed System` 거부 행이 있으면 일반 부여와 `roleSatisfies`를 이기고 즉시 거부합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L444-L533" />
+4. **`Workspace` 전체 부여 · 기본 역할 · 시스템 부여:** `managed_system_id IS NULL`인 활성 부여(`direct_grant`) → `roleSatisfies`(`admin`: `workspace.read`, `workspace.admin`, `voc.triage`, `voc.read`; `user`: `workspace.read`; `developer`: 기본 암묵 부여 없음) → 대상 `managed_system_id` 일치 부여(`managed_system_scope`) 순서로 허용 여부를 확인합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L444-L533" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L616-L658" />
+5. **도메인 모듈 Admin 우회 (`adminModuleBypass`):** `CAPABILITY_META.adminModuleBypass`에 따라 `always`(예: Finding) 또는 `unless_denied`(예: Survey; 명시적 거부가 없을 때만 허용)를 적용합니다. `GET /me/permissions/check`는 `applyAdminModuleBypass`로 이를 프론트엔드 힌트에 반영합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L616-L658" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/routes.ts" lines="L198-L289" />
+
+- **거부 겹침 (`deny-overlap.ts`):** `overlappingDenies`는 새 요청이나 부여 시 겹치는 활성 거부를 검사합니다. `Workspace` 전체 범위(`managed_system_id IS NULL`)는 모든 활성 거부와 겹치고, 특정 `Managed System` 범위는 `Workspace` 전체 거부 및 같은 시스템 거부와 겹쳐 `conflict.capability_already_denied`로 차단됩니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/deny-overlap.ts" lines="L7-L41" />
+
+## 권한 요청 상태 흐름
+
+```mermaid
+flowchart LR
+    accTitle: 권한 요청 상태 전이
+    P["pending<br/>검토 대기"]
+    NMI["needs_more_info<br/>추가 정보 요청"]
+    A["approved<br/>승인 · 부여 생성"]
+    R["rejected<br/>거절"]
+    C["cancelled<br/>요청자 철회"]
+    E["expired · revoked<br/>만료 · 회수"]
+    P <-->|"보완 요청 / 재제출"| NMI
+    P -->|"approve"| A
+    P -->|"reject / deny"| R
+    P -->|"cancel"| C
+    NMI -->|"cancel / decide"| R
+    A -->|"기간 만료 / 회수"| E
+```
+
+- **요청 생성과 낙관적 잠금:** 요청 생성(`createRequest`)은 `Sensitive Permission`에 비어 있지 않은 `reason`을 요구하며, 중복 활성 요청은 `permission_requests_active_uq` 인덱스가 차단합니다. 보완 제출(`submitMoreInfoRequest`)·철회(`cancelRequest`)·결정(`decide`)은 `expected_revision`을 비교해 동시 수정을 `conflict.stale_write`로 거절합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/request-service.ts" lines="L278-L319" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/request-service.ts" lines="L420-L520" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/request-service.ts" lines="L693-L716" />
+- **검토와 범위 축소:** 결정(`decision-service.ts`)은 `workspace.admin`을 먼저 검사하고, 승인 시 요청된 `Scope`보다 넓히거나 다른 `Managed System`으로 옮기는 것을 금지합니다(`assertScopeNarrowing`, `approval cannot move or widen requested scope`). <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/decision-service.ts" lines="L98-L135" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/decision-service.ts" lines="L237-L297" />
+
+## Scope (Site · `room_name` · 서버 재검증)
+
+- **계약 계층 (`kernel.md` §6.2 · ADR-0005, Decided):** 권한·조회 범위는 `Site → room_name → StGroup → Equipment` 관계를 따릅니다. `Line`은 이 계층과 교차하는 독립 생산·조회 축이며 권한 부여 축이 아닙니다(ADR-0001의 Line 중심 Scope 주장은 ADR-0005가 대체). Factory는 별도 `Scope`로 모델링하지 않습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L297-L313" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0005-scope-room-name-line-independent.md" lines="L1-L17" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0001-scope-hierarchy-site-line-only.md" lines="L1-L10" />
+- **DB 저장 종류 (`0127_scope_grant_kinds.sql`):** `scope_kind`는 `managed_system`, `site`, `site_room` 세 가지입니다. `site`와 `site_room`은 `capability = 'scope.read'` 전용이며 `managed_system_id`가 `NULL`이어야 합니다. `createGrantTableScopeResolver`는 `site` 부여를 해당 `Site` 카탈로그의 모든 `room`으로 전개합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0127_scope_grant_kinds.sql" lines="L5-L35" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts" lines="L10-L55" />
+- **서버 재검증 (`kernel.md` §6.2 · §17, Decided):** URL의 `scopeId`나 세션·최근 방문 값은 미검증 후보일 뿐 보안 경계가 아닙니다. 모든 요청은 서버에서 현재 권한과 `Scope`를 다시 검증하며, 승인·부여로 `sessionVersion`이 바뀌면 다음 폴링에서 세션 스냅샷을 갱신해 막힌 화면을 다시 확인합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L297-L313" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L616-L650" />
+
+> **확인 필요 (계약/ADR ↔ 코드 차이)**
+>
+> - **ADR-0068 `scope_kind`의 `space`:** ADR-0068 결정 2는 `scope_kind`에 `managed_system | space | site | site_room`을 적고 ADR-0110에서 `space`·`site`·`site_room`을 보류했습니다. 이후 `0127_scope_grant_kinds.sql`이 `site`와 `site_room`을 추가했으나, `space`는 `permission_grants` / `permission_requests` CHECK 제약과 코드에 아직 없습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0068-permission-scope-and-business-system-link.md" lines="L14-L32" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0110-platform-feature-roles-and-scope.md" lines="L53-L65" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L97-L101" />
+> - **하위 계층 상속 (`Open`):** `kernel.md` §6.2는 `room → StGroup → Equipment`의 권한 상속과 조회 필터 자동 포함 세부 규칙을 `Open domain decision`으로 둡니다. 현재 서버 구현(`grant-table-scope-resolver.ts`, `menu-dispatch/scope-check.ts`)은 `site`와 `room` 단위로만 판정·집행합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L306-L310" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L16-L29" />
