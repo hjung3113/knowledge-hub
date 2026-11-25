@@ -117,6 +117,8 @@ Snapshot collection, bundle export, impact analysis, rendering and publication g
 
 ## 7. Trace catalog
 
+Finding atlas pages open with the diagram below the page title and provenance. The diagram fits the default frame, and the detail view supports reading at full size. Put one short summary per layer, step or ERD group below the diagram, with its pinned evidence inside a native collapsed disclosure. Link detailed LikeC4 call paths on the [platform atlas](../apps/docs/content/docs/system-atlas/platform.mdx).
+
 A [trace catalog](../apps/agent/contracts/trace_catalog.schema.json) names its bundle, repository and revision. Node and edge IDs are unique across the catalog. Each item has a status, evidence refs, revision, sensitivity, verification timestamp or null, and a description. Nodes identify their owning repository and optional team. Edges name existing `from` and `to` nodes.
 
 `verified` requires a timestamp and at least one snapshot-checked evidence reference with the same repository and revision as the item. A node uses its `owner.repository`. An edge uses the catalog's top-level `repository`. Neither endpoint of a verified edge may be blocked. `unknown` and `blocked` require a reason so that gaps such as dynamic SQL or in-house handlers remain visible. `inferred` records a candidate relationship.
