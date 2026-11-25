@@ -19,6 +19,27 @@ from automation.collectors.glossary import write_or_check
 
 FINDINGS_MODULE = MODULE_ROOT + "findings/"
 SCHEMA = "apps/platform-api/src/db/schema/"
+SERVER = "apps/platform-api/src/server.ts"
+# Keep fixture registration and query line offsets tied to the embedded source.
+DB = "import { drizzle } from 'drizzle-orm/node-postgres'; import { sql } from 'drizzle-orm'; const db = drizzle({}); "
+
+
+def mounted(module, plugin, options="{}", imports="", *, before="", after=""):
+    return {SERVER: f"""
+import Fastify from 'fastify';
+import {{ drizzle }} from 'drizzle-orm/node-postgres';
+import {{ {plugin} }} from './{module}.js';
+{imports}
+export function buildServer() {{
+  const app = Fastify();
+  const db = drizzle({{}});
+  {before}
+  app.register({plugin}, {options});
+  {after}
+}}
+"""}
+
+
 PARENT = """\
 export const app = pgSchema('app');
 export const people = app.table('people', {
@@ -318,8 +339,10 @@ CREATE CONSTRAINT TRIGGER guard AFTER UPDATE ON app.people FOR EACH ROW EXECUTE 
             routes_file: """\
 import type { FindingsService } from '../findings/index.js';
 type Options = { findingsService: FindingsService };
-const plugin = (app, opts: Options) => app.get('/inventory', () => opts.findingsService.read());
+export const plugin = (app, opts: Options) => app.get('/inventory', () => opts.findingsService.read());
 """,
+            **mounted("modules/voc/routes", "plugin", "{ findingsService: createFindingsService(db) }",
+                      "import { createFindingsService } from './modules/findings/service.js';"),
             FINDINGS_MODULE + "index.ts": "export { type FindingsService } from './service.js';",
             FINDINGS_MODULE + "service.ts": """\
 import { makeEvidence } from './evidence.js';
@@ -344,7 +367,7 @@ export function makeInventory(deps) {
 }
 """,
             FINDINGS_MODULE + "repo.ts": """\
-import { people as persons } from '../../db/schema/parent.js';
+import { people as persons } from '../../db/schema/parent.js'; import { sql } from 'drizzle-orm';
 export async function getItems(db) {
   const decoy = "sql`SELECT * FROM finding.extras`";
   return db.execute(sql
@@ -374,8 +397,10 @@ export async function getItems(db) {
             routes_file: """\
 import type { ClusterService } from '../voc-clusters/service.js';
 type Options = { clusterService: ClusterService };
-const plugin = (app, opts: Options) => app.get('/clusters', () => opts.clusterService.list());
+export const plugin = (app, opts: Options) => app.get('/clusters', () => opts.clusterService.list());
 """,
+            **mounted("modules/voc/routes", "plugin", "{ clusterService: createVocClusterService(db) }",
+                      "import { createVocClusterService } from './modules/voc-clusters/service.js';"),
             MODULE_ROOT + "voc-clusters/service.ts": """\
 import { createReader } from './reader.js';
 export function createVocClusterService(deps) {
@@ -388,7 +413,7 @@ export type ClusterService = ReturnType<typeof createVocClusterService>;
 import { items } from '../../db/schema/child.js';
 export function createReader(deps) {
   async function list() {
-    return db.select().from(items);
+    return deps.select().from(items);
   }
   return { list };
 }
@@ -414,6 +439,10 @@ export const notificationRoutes: FastifyPluginAsync<{
   app.post('/notes', async () => notificationService.sendNote());
 };
 """,
+            **mounted("modules/notifications/routes", "notificationRoutes",
+                      "{ notificationService: createNotificationService({ auditService: createAuditService() }) }",
+                      "import { createNotificationService } from './modules/notifications/service.js'; "
+                      "import { createAuditService } from './modules/core/audit.js';"),
             MODULE_ROOT + "notifications/service.ts": """\
 import type { AuditService } from '../core/audit.js';
 export interface NotificationDeps { auditService: AuditService; }
@@ -426,7 +455,7 @@ export function createNotificationService(deps: NotificationDeps) {
 }
 export type NotificationService = ReturnType<typeof createNotificationService>;
 """,
-            MODULE_ROOT + "core/audit.ts": """\
+            MODULE_ROOT + "core/audit.ts": DB + """\
 export function createAuditService() {
   async function record<T>(): Promise<{ ok: boolean }> {
     return saveAudit();
@@ -452,7 +481,7 @@ export const entityLinks = coreSchema.table('entity_links', { id: uuid('id').pri
 
     def test_table_alias_yields_to_shadowing_declarations_and_parameters(self):
         routes_file = MODULE_ROOT + "eqv/repo.ts"
-        files = {routes_file: """\
+        files = {**mounted("modules/eqv/repo", "register"), routes_file: DB + """\
 import { aliasRules, typeDictionaries } from '../../db/schema/eqv.js';
 const t = aliasRules;
 export async function first() {
@@ -574,7 +603,9 @@ export const adminRoutes = async (app, opts: { adminService: AdminService }) => 
   }
 };
 """,
-            MODULE_ROOT + "admin/service.ts": """\
+            **mounted("modules/admin/routes", "adminRoutes", "{ adminService: createAdminService() }",
+                      "import { createAdminService } from './modules/admin/service.js';"),
+            MODULE_ROOT + "admin/service.ts": DB + """\
 import { items } from '../../db/schema/child.js';
 export function statusOf(): 'ok' | 'missing' {
   return 'ok';
@@ -605,7 +636,7 @@ export type AdminService = ReturnType<typeof createAdminService>;
         self.assertEqual([(r["method"], r["route"]) for r in tables["child.items"]["apis"]],
                          [("POST", "/items"), ("GET", "/items")])
 
-    def trace_fixture(self, source, registrations):
+    def trace_fixture(self, source, registrations, *, mounts=None):
         file = MODULE_ROOT + "example/routes.ts"
         _, tables = parse_tables({SCHEMA + "parent.ts": PARENT, SCHEMA + "child.ts": CHILD})
         catalog = {"tables": tables}
@@ -615,7 +646,8 @@ export type AdminService = ReturnType<typeof createAdminService>;
                               if marker in text)
             self.assertIn("app.", text)
             routes.append(dict(file=file, start_line=line, end_line=line, method=method, path=path))
-        trace_routes(catalog, routes, {file: source})
+        trace_routes(catalog, routes, {**(mounted("modules/example/routes", "register") if mounts is None else mounts),
+                                       file: DB + source})
         return catalog
 
     def test_notice_save_delete_only_reach_their_own_write_operations(self):
@@ -633,8 +665,8 @@ function write(operation, body) {
   const { input } = result;
   return db.transaction(() => {
     if (input.kind === 'delete') return db.delete(items); // delete
-    if (input.kind === 'update') return db.update(items); // update
-    return db.insert(items); // insert
+    if (input.kind === 'update') return db.update(items).set({}); // update
+    return db.insert(items).values({}); // insert
   });
 }
 export function register(app) {
@@ -653,12 +685,12 @@ export function register(app) {
 import { items } from '../../db/schema/child.js';
 import { people } from '../../db/schema/parent.js';
 function write(action) {
-  return db.transaction(() => {
+  return db.transaction(async (tx) => {
     if (action === 'share') {
-      db.delete(items);
-      db.insert(items);
+      await tx.delete(items);
+      await tx.insert(items).values({});
     }
-    if (action === 'archive') db.update(people);
+    if (action === 'archive') await tx.update(people).set({});
   });
 }
 export function register(app) {
@@ -696,7 +728,7 @@ export function register(app) {
     def test_shadowed_receivers_and_bare_callback_references_do_not_count_as_calls(self):
         catalog = self.trace_fixture("""\
 import { items } from '../../db/schema/child.js';
-function createService() { return { read: () => db.select().from(items) }; }
+export function createService() { return { read: () => db.select().from(items) }; }
 type Options = { service: ReturnType<typeof createService> };
 export function register(app, opts: Options) {
   const { service } = opts;
@@ -705,10 +737,134 @@ export function register(app, opts: Options) {
   app.get('/reference', () => ({ read: opts.service.read }));
   app.get('/unknown', () => notResolved(opts.service.read));
 }
-""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("direct", "shadowed", "reference", "unknown")])
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("direct", "shadowed", "reference", "unknown")],
+            mounts=mounted("modules/example/routes", "register", "{ service: createService() }",
+                           "import { createService } from './modules/example/routes.js';"))
         self.assertEqual([r["route"] for r in catalog["tables"]["child.items"]["apis"]], ["/direct"])
         self.assertEqual(catalog["route_trace"]["skipped"],
                          {"no_table_operation": 2, "unresolved_call_or_branch": 1})
+
+    def test_nested_mount_excludes_relative_menu_port_and_requires_exact_path(self):
+        routes = [("app.post('/',", "POST", "/"), ("app.get('/items'", "GET", "/api/v1/menu-query/items"),
+                  ("app.get('/items'", "GET", "/items")]
+        mounts = mounted("modules/example/wrapper", "wrapper", "{ prefix }",
+                         "const prefix = '/api/v1/menu-query';")
+        mounts[MODULE_ROOT + "example/wrapper.ts"] = """\
+import { register } from './routes.js';
+export async function wrapper(app) { await app.register(register); }
+"""
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export function register(app) {
+  app.post('/', () => db.delete(items));
+  app.get('/items', () => db.select().from(items));
+}
+""", routes, mounts=mounts)
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]],
+                         ["/api/v1/menu-query/items"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"menu_dispatch": 1, "unresolved_registration": 1})
+
+    def test_dynamic_mount_prefix_withholds_relative_registration(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export const register = (app) => app.get('/items', () => db.select().from(items));
+""", [("app.get", "GET", "/items")],
+            mounts=mounted("modules/example/routes", "register", "{ prefix: getPrefix() }"))
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_registration": 1})
+
+    def test_short_circuits_skip_query_execution(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export function register(app) {
+  app.get('/nullish', async () => 'present' ?? await db.delete(items));
+  app.get('/or', async () => true || await db.delete(items));
+  app.get('/and', async () => false && await db.delete(items));
+  app.get('/fallback', async () => null ?? await db.delete(items));
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("nullish", "or", "and", "fallback")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/fallback"])
+
+    def test_assignments_and_unsupported_effects_invalidate_dependent_branches(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export function register(app) {
+  app.get('/field', () => { const state = { action: 'delete' }; state.action = 'read'; if (state.action === 'delete') return db.delete(items); });
+  app.get('/array', () => { const state = ['delete']; state[0] = 'read'; if (state[0] === 'delete') return db.delete(items); });
+  app.get('/binding', () => { let action = 'delete'; action = 'read'; if (action === 'delete') return db.delete(items); });
+  app.get('/compound', () => { const state = { action: 'delete' }; state.action += 'x'; if (state.action === 'delete') return db.delete(items); });
+  app.get('/opaque', () => { const state = { action: 'delete' }; unknown(state); if (state.action === 'delete') return db.delete(items); });
+  app.get('/unknown-rhs', () => { let action = 'delete'; unknown() ?? (action = 'read'); if (action === 'delete') return db.delete(items); });
+  app.get('/capture', () => { let action = 'delete'; const mutate = () => { action = 'read'; }; mutate(); if (action === 'delete') return db.delete(items); });
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("field", "array", "binding", "compound", "opaque", "unknown-rhs", "capture")])
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"no_table_operation": 3, "unresolved_call_or_branch": 4})
+
+    def test_registered_options_select_the_configured_service_and_withhold_unknown_service(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+function createDefaultService() { return { read: () => db.select().from(items) }; }
+export function createConfiguredService() { return { read: () => db.select().from(people) }; }
+export function register(app, opts: { service: ReturnType<typeof createDefaultService> }) {
+  app.get('/read', () => opts.service.read());
+}
+""", [("app.get", "GET", "/configured/read"), ("app.get", "GET", "/unknown/read")],
+            mounts=mounted("modules/example/routes", "register",
+                           "{ prefix: '/configured', service: configured }",
+                           "import { createConfiguredService } from './modules/example/routes.js';",
+                           before="const configured = createConfiguredService();",
+                           after="app.register(register, { prefix: '/unknown', service: loadService() });"))
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/configured/read"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_call_or_branch": 1})
+
+    def test_only_consumed_proven_drizzle_builders_emit_operations(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+function getMap() { return new Map(); } function getQueue() { return new Queue(); }
+function query() { return db.select().from(items).leftJoin(people, true); }
+export function register(app) {
+  app.get('/map', async () => await getMap().delete(items));
+  app.get('/queue', async () => await getQueue().execute(sql`SELECT * FROM child.items`));
+  app.get('/abandoned', () => { const unused = db.delete(items); query(); return 204; });
+  app.get('/raw-abandoned', () => { db.execute(sql`SELECT * FROM child.items`); return 204; });
+  app.get('/wrapped', () => ({ query: query() }));
+  app.get('/awaited', async () => { const q = query(); return await q; });
+  app.get('/returned', () => query());
+  app.get('/executed', () => { db.delete(items).where(true).execute(); });
+  app.get('/transaction', () => db.transaction(async (tx) => tx.insert(items).values({})));
+  app.get('/raw', () => db.execute(sql`SELECT * FROM child.items`));
+  app.get('/parallel', () => Promise.all([db.select().from(items)]));
+  app.get('/prepared', () => query().prepare('items').execute());
+  app.get('/prepared-only', async () => await query().prepare('items'));
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in
+          ("map", "queue", "abandoned", "raw-abandoned", "wrapped", "awaited", "returned", "executed",
+           "transaction", "raw", "parallel", "prepared", "prepared-only")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]],
+                         ["/awaited", "/returned", "/executed", "/transaction", "/raw", "/parallel", "/prepared"])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]],
+                         ["/awaited", "/returned", "/prepared"])
+
+    def test_api_token_service_registration_folds_constant_template_urls(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+const API_TOKEN_ROUTE_PREFIX = '/api-tokens';
+export function register(app) {
+  app.route({ method: 'GET', url: `${API_TOKEN_ROUTE_PREFIX}/service`, handler: () => db.select().from(items) });
+  app.route({ method: 'POST', url: `${API_TOKEN_ROUTE_PREFIX}/service`, handler: () => db.insert(items).values({}) });
+  app.route({ method: 'POST', url: `${API_TOKEN_ROUTE_PREFIX}/service/:id/revoke`, handler: () => db.delete(items) });
+  app.route({ method: 'GET', url: `${API_TOKEN_ROUTE_PREFIX}/${2}/${true}`, handler: () => db.select().from(items) });
+}
+""", [("method: 'GET', url:", "GET", "/api-tokens/service"),
+        ("method: 'POST', url:", "POST", "/api-tokens/service"),
+        ("/:id/revoke", "POST", "/api-tokens/service/:id/revoke"),
+        ("${2}", "GET", "/api-tokens/2/true")])
+        self.assertEqual([(row["method"], row["route"]) for row in catalog["tables"]["child.items"]["apis"]],
+                         [("GET", "/api-tokens/service"), ("POST", "/api-tokens/service"),
+                          ("POST", "/api-tokens/service/:id/revoke"), ("GET", "/api-tokens/2/true")])
 
     def test_unresolved_dispatch_does_not_emit_either_write(self):
         catalog = self.trace_fixture("""\
@@ -741,6 +897,17 @@ export function register(app) {
                  /* JOIN app.block_comment */ WHERE p.name = 'app.name'"""
         self.assertEqual(list(sql_operation_tables(sql, {"App.report.view": "app.reports"})),
                          ["app.reports", "app.people"])
+
+    def test_sql_relation_positions_exclude_distinct_and_function_expression_operands(self):
+        sql = """SELECT app.x IS DISTINCT FROM app.items,
+                        app.y IS NOT DISTINCT FROM app.people,
+                        EXTRACT(YEAR FROM app.created),
+                        SUBSTRING(app.name FROM app.offset)
+                 FROM another.table AS app
+                 WHERE EXISTS (SELECT 1 FROM app.real_items)"""
+        self.assertEqual(list(sql_operation_tables(sql, {})), ["another.table", "app.real_items"])
+        self.assertEqual(list(sql_operation_tables("INSERT INTO app.items (id) VALUES (1)", {})),
+                         ["app.items"])
 
     def test_output_check_refuses_extra_files_and_reports_drift(self):
         with TemporaryDirectory() as tmp:

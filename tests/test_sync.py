@@ -66,6 +66,21 @@ def locator(ref, path, first=None, last=None):
 
 
 class InspectTests(unittest.TestCase):
+    def test_inspect_installs_typescript_with_only_the_database_spec(self):
+        workflow = yaml.safe_load((ROOT / ".github/workflows/docs-sync.yml").read_text())
+        steps = workflow["jobs"]["inspect"]["steps"]
+        setup = next(step for step in steps if step.get("uses", "").startswith("actions/setup-node@"))
+        install = next(step for step in steps if step.get("run") == "npm ci --ignore-scripts")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write(root, "atlas/specs/database.json", "{}")
+            for step in (setup, install):
+                with self.subTest(step=step.get("name", step.get("uses"))):
+                    condition = step["if"]
+                    self.assertRegex(condition, r"^hashFiles\('[^']+'(?:, '[^']+')*\) != ''$")
+                    patterns = re.findall(r"'([^']+)'", condition)
+                    self.assertTrue(any(list(root.glob(pattern)) for pattern in patterns), condition)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

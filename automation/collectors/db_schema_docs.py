@@ -325,14 +325,16 @@ def schema_page(schema, catalog, sources, prose, status, date):
         "recursive_call": "재귀 호출",
         "unresolved_branch": "분기 미해결",
         "unresolved_call": "호출 미해결",
+        "unsupported_effect": "할당·부수 효과 미해결",
         "unsupported_statement": "지원 밖 구문",
     }
     skipped = ", ".join(f"{skipped_kinds[kind]} {count}개" for kind, count in sorted(trace["skipped"].items()))
     partial = ", ".join(f"{partial_kinds[kind]} {count}개" for kind, count in sorted(trace["partial"].items()))
     usage = [
-        "사용처에는 Fastify 메서드 또는 `app.route`로 등록한 핸들러에서 직접 호출, "
+        "사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, "
         "서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, "
         "트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. "
+        "대기·반환·명시적으로 실행된 쿼리만 집계합니다. "
         f"메뉴 포트({code('POST /api/v1/menu-query')}, {code('POST /api/v1/menu-action')})는 추적 범위에서 제외합니다. "
         f"전체 API {trace['total']}개 중 {trace['traced']}개에서 테이블 연산을 확인했고 "
         f"{trace['total'] - trace['traced']}개는 사용처에서 생략했습니다"

@@ -10,20 +10,60 @@ from ._sql_views import _mask_sql
 
 MODULE_ROOT = "apps/platform-api/src/modules/"
 TRACE_INPUT = re.compile(
-    r"apps/platform-api/src/(?:modules|db|lib|middleware)/(?!(?:[^/]+/)*__tests__/)(?!.*\.test\.ts$).+\.ts",
+    r"apps/platform-api/src/(?:(?:index|server)\.ts|(?:modules|db|lib|middleware)/"
+    r"(?!(?:[^/]+/)*__tests__/)(?!.*\.test\.ts$).+\.ts)",
 )
-SQL_OPERATION = re.compile(
-    rf"\b(?:FROM|JOIN|INTO|UPDATE|TABLE)\s+({SQL_IDENTIFIER})\s*\.\s*({SQL_IDENTIFIER})(?![\w$.])|\"(?:[^\"]|\"\")*\"", re.I,
-)
+SQL_TOKEN = re.compile(rf"{SQL_IDENTIFIER}|[^\s]", re.I)
+SQL_NAME = re.compile(SQL_IDENTIFIER, re.I)
 
 
 def sql_operation_tables(sql, views):
-    """Find qualified relations in SQL operation positions outside strings and comments."""
-    for match in SQL_OPERATION.finditer(_mask_sql(sql)[0]):
-        if match[1] is None:
+    """Read qualified relations in recognized PostgreSQL statement positions."""
+    tokens = SQL_TOKEN.findall(_mask_sql(sql)[0])
+    words = [token.upper() for token in tokens]
+    # Each parenthesis starts a fresh scope. FROM in a function expression
+    # (e.g. EXTRACT or SUBSTRING) has no SELECT or DELETE in that scope.
+    commands = [None]
+    for index, word in enumerate(words):
+        prev = words[index - 1] if index else None
+        command = commands[-1]
+        if word == "(":
+            commands.append(None)
+            continue
+        if word == ")":
+            if len(commands) > 1:
+                commands.pop()
+            continue
+        if word == ";":
+            commands = [None]
+            continue
+        if word in {"SELECT", "INSERT", "UPDATE", "DELETE", "MERGE", "TABLE", "TRUNCATE"}:
+            if command is None and prev in {None, "(", ")", ";", "ALL", "UNION", "INTERSECT", "EXCEPT"}:
+                commands[-1] = word
+                relation = word in {"UPDATE", "TABLE", "TRUNCATE"}
+            else:
+                relation = word == "TABLE" and command == "TRUNCATE" and prev == "TRUNCATE"
+        else:
+            relation = (
+                (word == "FROM" and command in {"SELECT", "UPDATE", "DELETE", "INSERT"}
+                 and not (prev == "DISTINCT" and
+                          (words[index - 3:index] == ["IS", "NOT", "DISTINCT"]
+                           or words[index - 2:index] == ["IS", "DISTINCT"])))
+                or (word == "JOIN" and command in {"SELECT", "UPDATE", "DELETE", "INSERT"})
+                or (word == "INTO" and prev in {"INSERT", "MERGE"})
+                or (word == "USING" and command in {"DELETE", "MERGE"})
+            )
+        if not relation:
+            continue
+        parts = tokens[index + 1:index + 4]
+        if (len(parts) != 3 or parts[1] != "." or not all(SQL_NAME.fullmatch(part) for part in parts[::2])
+                or words[index + 4:index + 5] == ["."]
+                or words[index + 4:index + 5] == ["("] and word != "INTO"):
+            continue
+        if word == "TRUNCATE" and parts[0].upper() == "TABLE":
             continue
         key = ".".join(part[1:-1].replace('""', '"') if part.startswith('"') else part.lower()
-                       for part in match.groups())
+                       for part in parts[::2])
         yield views.get(key, key)
 
 
