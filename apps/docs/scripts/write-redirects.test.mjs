@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
+import { runInNewContext } from 'node:vm';
 import path from 'node:path';
 import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
@@ -32,10 +33,7 @@ const moved = [
   ['projects/', 'decisions-operations/projects/'],
 ];
 
-test('all moved main routes resolve to the new static page or section', async (t) => {
-  const out = await mkdtemp(path.join(os.tmpdir(), 'hub-redirects-'));
-  t.after(() => rm(out, { recursive: true, force: true }));
-  assert.equal(Object.keys(redirects).length, moved.length);
+async function writeFixturePages(out) {
   const headings = new Map();
   for (const [, target] of moved) {
     const [route, anchor] = target.split('#');
@@ -47,6 +45,13 @@ test('all moved main routes resolve to the new static page or section', async (t
     await mkdir(dir, { recursive: true });
     await writeFile(path.join(dir, 'index.html'), html);
   }
+}
+
+test('all moved main routes resolve to the new static page or section', async (t) => {
+  const out = await mkdtemp(path.join(os.tmpdir(), 'hub-redirects-'));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  assert.equal(Object.keys(redirects).length, moved.length);
+  await writeFixturePages(out);
 
   await writeRedirects(out);
   await writeRedirects(out);
@@ -63,5 +68,31 @@ test('all moved main routes resolve to the new static page or section', async (t
     } finally {
       window.close();
     }
+  }
+});
+
+test('legacy bookmarks follow moved headings and the split Finding section', async (t) => {
+  const out = await mkdtemp(path.join(os.tmpdir(), 'hub-bookmarks-'));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  await writeFixturePages(out);
+  await writeRedirects(out);
+
+  for (const [old, anchor, target] of [
+    ['design-system/tokens/', '추적-계층', 'platform-foundation/design-system/tokens/'],
+    ['system-atlas/platform/', 'finding-컴포넌트', 'features/finding/components/'],
+    ['system-atlas/platform/', '화면에서-api까지', 'features/finding/components/'],
+    ['system-atlas/platform/', 'api에서-데이터베이스까지', 'features/finding/components/'],
+    ['system-atlas/architecture/', '핵심-시스템', 'getting-started/'],
+  ]) {
+    const html = await readFile(path.join(out, 'docs', old, 'index.html'), 'utf8');
+    const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const base = 'https://hub.example/docs/';
+    const hash = encodeURI('#' + anchor);
+    let navigated = '';
+    runInNewContext(script, {
+      URL,
+      location: { href: base + old + hash, hash, replace: (url) => { navigated = url; } },
+    });
+    assert.equal(navigated, base + target + hash);
   }
 });

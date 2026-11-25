@@ -35,13 +35,28 @@ function indexFile(root, route) {
   return path.join(root, route, 'index.html');
 }
 
-function redirectHtml(target) {
+function redirectHtml(oldRoute, target) {
   const url = encodeURI(target);
+  const splitAnchors = oldRoute === '/docs/system-atlas/platform/' ? Object.fromEntries(
+    ['finding-컴포넌트', '화면에서-api까지', 'api에서-데이터베이스까지']
+      .map((anchor) => [encodeURI('#' + anchor), finding + 'components/' + encodeURI('#' + anchor)]),
+  ) : {};
+  // Meta refresh covers the path. Preserve old bookmarks and route the split section separately.
+  const preserveBookmark = `<script>
+    if (location.hash) {
+      const bookmarks = ${JSON.stringify(splitAnchors)};
+      const destination = new URL(bookmarks[location.hash] ?? ${JSON.stringify(url)}, location.href);
+      if (!bookmarks[location.hash]) destination.hash = location.hash;
+      location.replace(destination.href);
+    }
+  </script>`;
+
   return `<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <title>문서 이동</title>
+  ${preserveBookmark}
   <meta http-equiv="refresh" content="0; url=${url}">
   <link rel="canonical" href="${url}">
 </head>
@@ -63,12 +78,13 @@ export async function writeRedirects(root) {
       throw new Error(`Redirect target lacks anchor: ${target}`);
     }
     const file = indexFile(root, oldRoute);
+    const html = redirectHtml(oldRoute, target);
     await mkdir(path.dirname(file), { recursive: true });
     // A previous copy of this redirect is safe to reuse, but never overwrite a real page.
     try {
-      await writeFile(file, redirectHtml(target), { flag: 'wx' });
+      await writeFile(file, html, { flag: 'wx' });
     } catch (error) {
-      if (error.code !== 'EEXIST' || await readFile(file, 'utf8') !== redirectHtml(target)) {
+      if (error.code !== 'EEXIST' || await readFile(file, 'utf8') !== html) {
         throw error;
       }
     }
