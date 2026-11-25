@@ -593,3 +593,10 @@
 #nd-sidebar > .min-h-0 button {
   padding-block: 0.375rem;
 }
+
+:is(#nd-sidebar, #nd-sidebar-mobile) .hub-sidebar-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

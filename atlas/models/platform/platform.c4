@@ -700,27 +700,34 @@ views {
     style analytics { size md; textSize md; padding xs }
   }
   view finding_frontend {
-    title 'Finding 화면에서 API까지'
-    autoLayout TopBottom 120 100
-    style * { size sm; textSize lg; padding xs }
-    style platform.platform_web.finding.finding_drawer,
-      platform.platform_web.finding.finding_detail_parts,
-      platform.platform_api.patch_operation { textSize md }
-    style platform.platform_web.finding.detail_controller,
-      platform.platform_web.finding.status_mutation { size md; textSize md }
+    title 'Finding 목록 화면에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
     include platform.platform_web.finding.finding_screen_route
     include platform.platform_web.finding.feature_findings
     include platform.platform_web.finding.findings_screen
     include platform.platform_web.finding.use_findings_pages
+    include platform.platform_api.list_operation
+  }
+  view finding_frontend_detail {
+    title 'Finding 상세 조회에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.finding.feature_findings
     include platform.platform_web.finding.finding_drawer
     include platform.platform_web.finding.finding_detail_parts
     include platform.platform_web.finding.use_finding_detail
     include platform.platform_web.finding.full_finding_detail
+    include platform.platform_api.detail_operation
+  }
+  view finding_frontend_update {
+    title 'Finding 상세 변경에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.finding.full_finding_detail
     include platform.platform_web.finding.detail_controller
     include platform.platform_web.finding.status_mutation
     include platform.platform_web.finding.owner_field
-    include platform.platform_api.list_operation
-    include platform.platform_api.detail_operation
     include platform.platform_api.patch_operation
   }
   view finding_api_service {

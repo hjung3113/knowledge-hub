@@ -14,7 +14,9 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 
 ### 화면에서 API까지
 
-<LikeC4 model="platform" viewId="finding_frontend" label="화면에서 API까지" frame="dense">
+#### 목록 화면에서 API까지
+
+<LikeC4 model="platform" viewId="finding_frontend" label="목록 화면에서 API까지" frame="dense">
 
 **요소와 근거**
 
@@ -25,15 +27,33 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FeatureFindings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/pages/FeatureFindings.tsx" lines="L11-L20" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FindingsScreen` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx" lines="L211-L232" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useFindingsPages` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/hooks/useFindingsList.ts" lines="L68-L82" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L88-L129" />
+
+</LikeC4>
+
+#### 상세 조회에서 API까지
+
+<LikeC4 model="platform" viewId="finding_frontend_detail" label="상세 조회에서 API까지" frame="dense">
+
+**요소와 근거**
+
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FindingDetailDrawer` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/pages/FindingDrawer.tsx" lines="L8-L13" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useFindingDetailParts` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx" lines="L92-L101" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx" lines="L151-L164" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useFindingDetail` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts" lines="L8-L20" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FullFindingDetail` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx" lines="L55-L81" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx" lines="L150-L170" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /findings/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L131-L155" />
+
+</LikeC4>
+
+#### 상세 변경에서 API까지
+
+<LikeC4 model="platform" viewId="finding_frontend_update" label="상세 변경에서 API까지" frame="dense">
+
+**요소와 근거**
+
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useFindingDetailController` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts" lines="L137-L153" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useFindingStatusMutation` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts" lines="L23-L31" />
 - <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FindingOwnerField` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx" lines="L81-L91" />
-- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L88-L129" />
-- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /findings/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L131-L155" />
 - <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `PATCH /findings/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L229-L265" />
 
 </LikeC4>
