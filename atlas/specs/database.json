@@ -1,0 +1,151 @@
+{
+  "bundle_id": "database",
+  "target_doc_id": "server-data/database",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "locators": [
+    {
+      "ref": "database-01",
+      "kind": "git",
+      "path": "apps/platform-api/docs/04-database-and-migrations.md"
+    },
+    {
+      "ref": "database-02",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/core.ts"
+    },
+    {
+      "ref": "database-03",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/dashboard.ts"
+    },
+    {
+      "ref": "database-04",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/eqv.ts"
+    },
+    {
+      "ref": "database-05",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/finding.ts"
+    },
+    {
+      "ref": "database-06",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/improvement.ts"
+    },
+    {
+      "ref": "database-07",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts"
+    },
+    {
+      "ref": "database-08",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts"
+    },
+    {
+      "ref": "database-09",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-explorer.ts"
+    },
+    {
+      "ref": "database-10",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts"
+    },
+    {
+      "ref": "database-11",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-rules.ts"
+    },
+    {
+      "ref": "database-12",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts"
+    },
+    {
+      "ref": "database-13",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/platform-preferences.ts"
+    },
+    {
+      "ref": "database-14",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/platform-saved-views.ts"
+    },
+    {
+      "ref": "database-15",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/platform.ts"
+    },
+    {
+      "ref": "database-16",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/space-links.ts"
+    },
+    {
+      "ref": "database-17",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey-recovery.ts"
+    },
+    {
+      "ref": "database-18",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts"
+    },
+    {
+      "ref": "database-19",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/task-request.ts"
+    },
+    {
+      "ref": "database-20",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/task.ts"
+    },
+    {
+      "ref": "database-21",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc-cluster.ts"
+    },
+    {
+      "ref": "database-22",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts"
+    },
+    {
+      "ref": "database-23",
+      "kind": "git",
+      "path": "docs/product/features/15-data-contracts.md"
+    },
+    {
+      "ref": "database-highlight-survey-title",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/evidence.ts",
+      "start_line": 53,
+      "end_line": 59
+    },
+    {
+      "ref": "database-highlight-survey-response",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/evidence.ts",
+      "start_line": 397,
+      "end_line": 406
+    },
+    {
+      "ref": "database-survey-read-boundary",
+      "kind": "git",
+      "path": "docs/adr/history/feedbackops/0064-survey-provenance-read-boundary.md",
+      "start_line": 54,
+      "end_line": 73
+    },
+    {
+      "ref": "database-manual-source-check",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0059_survey_finding_provenance.sql",
+      "start_line": 144,
+      "end_line": 144
+    }
+  ]
+}

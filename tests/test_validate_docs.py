@@ -281,6 +281,9 @@ class DocumentationChecksTests(unittest.TestCase):
         self.assertEqual(github_slug("한글 제목 & API 테스트!"), "한글-제목--api-테스트")
         self.assertEqual(github_slug("Café —  A_B · ℹ️"), "café---a_b--ℹ️")
 
+    def test_repo_markdown_treats_fumadocs_id_marker_as_heading_text(self):
+        self.assertEqual(heading_slugs("## Sample [#MixedCase]"), {"sample-mixedcase"})
+
     def test_repo_links_check_relative_files_directories_and_anchors(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -1,0 +1,177 @@
+{
+  "database": {
+    "text": "구현에서 플랫폼 서버는 작업공간과 사용자 정보, 기능에서 생성한 업무 기록을 PostgreSQL에 저장합니다. 스키마는 데이터베이스에서 테이블을 이름 공간별로 묶는 단위입니다.",
+    "sources": [
+      "database-01",
+      "database-02"
+    ]
+  },
+  "schemas": {
+    "core": [
+      "작업공간, 사용자, 팀, 관리 시스템과 공통 감사 기록을 저장합니다.",
+      "플랫폼 공통",
+      [
+        "database-02",
+        "database-16"
+      ]
+    ],
+    "dashboard": [
+      "운영 복구 항목의 식별 정보와 이력, 표시 상태를 저장합니다.",
+      "대시보드",
+      [
+        "database-03"
+      ]
+    ],
+    "eqv": [
+      "설비 식별, 바인딩, 매핑 버전과 화면 배치를 저장합니다.",
+      "설비 시각화",
+      [
+        "database-04"
+      ]
+    ],
+    "finding": [
+      "업무에서 발견한 문제와 개선 단서를 기록합니다. 본문, 댓글, 근거 하이라이트를 별도 테이블에 저장합니다.",
+      "Finding",
+      [
+        "database-05"
+      ]
+    ],
+    "improvement": [
+      "개선 아이템의 문제·조치와 대상, 변경 이력을 저장합니다.",
+      "개선 아이템",
+      [
+        "database-06"
+      ]
+    ],
+    "knowledge": [
+      "설비 모델과 소프트웨어 버전, 모델 명세와 지식 항목의 개정 이력을 저장합니다.",
+      "로그 지식 허브",
+      [
+        "database-07"
+      ]
+    ],
+    "log_datasets": [
+      "검증에 쓰는 로그 데이터셋과 기준 결과, 회귀 검증 묶음과 실행 결과를 저장합니다.",
+      "표준 로그 개발",
+      [
+        "database-08"
+      ]
+    ],
+    "log_explorer": [
+      "로그를 탐색하는 조사 기록과 조회에 필요한 조건을 저장합니다.",
+      "로그 탐색기",
+      [
+        "database-09"
+      ]
+    ],
+    "log_lifecycle": [
+      "로그 개발 프로젝트와 검증 라운드, 실행 시도, 검증 이슈와 근거를 저장합니다.",
+      "표준 로그 개발",
+      [
+        "database-10"
+      ]
+    ],
+    "log_rules": [
+      "로그 검증 규칙, 적용 대상과 규칙 묶음의 개정판을 저장합니다.",
+      "로그 검증 규칙",
+      [
+        "database-11"
+      ]
+    ],
+    "permission": [
+      "사용자 권한의 부여와 거부, 권한 요청과 그룹 공유를 저장합니다.",
+      "권한 관리",
+      [
+        "database-12"
+      ]
+    ],
+    "platform": [
+      "사용 기록, 화면 오류와 공지를 관리하고 사용자 설정과 저장한 보기를 보관합니다.",
+      "플랫폼 운영·개인 설정",
+      [
+        "database-13",
+        "database-14",
+        "database-15"
+      ]
+    ],
+    "survey": [
+      "설문 문항과 응답, 승인된 발췌와 설문 후속 조치에 필요한 연결 정보를 저장합니다.",
+      "설문",
+      [
+        "database-17",
+        "database-18"
+      ]
+    ],
+    "task": [
+      "작업, 마일스톤과 작업 댓글을 저장합니다.",
+      "작업",
+      [
+        "database-20"
+      ]
+    ],
+    "task_request": [
+      "작업으로 전환하기 전 검토하는 요청과 요청 상태를 저장합니다.",
+      "작업 요청",
+      [
+        "database-19"
+      ]
+    ],
+    "voc": [
+      "고객 의견, 첨부, 내부 댓글과 공개 진행 알림을 저장합니다.",
+      "VOC",
+      [
+        "database-22"
+      ]
+    ],
+    "voc_cluster": [
+      "관련된 고객 의견을 묶어 함께 다루는 그룹과 그 구성원을 저장합니다.",
+      "VOC 클러스터",
+      [
+        "database-21"
+      ]
+    ]
+  },
+  "finding_tables": {
+    "findings": {
+      "label": "문제 기록",
+      "text": "발견한 문제의 제목과 요약, 상태, 담당자와 주요 관리 시스템을 저장합니다.",
+      "sources": [
+        "database-05"
+      ]
+    },
+    "finding_comments": {
+      "label": "댓글·상태 변경",
+      "text": "댓글과 상태 변경 기록을 함께 저장합니다.",
+      "sources": [
+        "database-05"
+      ]
+    },
+    "evidence_highlights": {
+      "label": "근거 하이라이트",
+      "text": "문제를 뒷받침하는 근거의 종류와 원본 식별자를 저장합니다. VOC와 메모의 인용·요약은 이 테이블에 저장할 수 있습니다. 설문(Survey) 인용문은 별도로 저장하며, 이 테이블의 인용·요약 열은 비워 둡니다. 조회 응답의 `source_title`과 `source_meta`는 조회할 때 만들어지는 값입니다.",
+      "sources": [
+        "database-05",
+        "database-23",
+        "database-survey-read-boundary"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "text": "근거 하이라이트 데이터 계약은 조회 시 만드는 `source_title`과 `source_meta`를 VOC에만 채우고 다른 유형에는 빈 값(null)을 반환한다고 설명합니다. 구현은 설문(Survey)에도 공개 가능한 제목과 메타데이터를 반환합니다. 계약에서 이 규칙의 Decided / Candidate / Open 상태는 명시하지 않습니다.",
+      "sources": [
+        "database-23",
+        "database-highlight-survey-title",
+        "database-highlight-survey-response"
+      ]
+    },
+    {
+      "text": "데이터 계약의 Finding 항목은 수동 생성 시 `source_id`가 비어 있다고 설명합니다. 구현의 체크 제약은 수동 생성 분기에서 `source_id`가 비어야 한다는 조건을 두지 않습니다. 데이터 계약 문서에서 이 항목의 Decided / Candidate / Open 상태는 확인되지 않습니다.",
+      "sources": [
+        "database-23",
+        "database-05",
+        "database-manual-source-check"
+      ]
+    }
+  ]
+}

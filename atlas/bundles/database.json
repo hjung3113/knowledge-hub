@@ -1,0 +1,287 @@
+{
+  "bundle_id": "database",
+  "target_doc_id": "server-data/database",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "collected_at": "2026-11-25T15:00:00Z",
+  "sources": [
+    {
+      "ref": "database-01",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/docs/04-database-and-migrations.md",
+      "content_hash": "sha256:8c89dca8aa880f18d26a26156f78fa3b60a9aedf612eae69eb31178cd6ff464e",
+      "path": "apps/platform-api/docs/04-database-and-migrations.md"
+    },
+    {
+      "ref": "database-02",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/core.ts",
+      "content_hash": "sha256:78ed16f333f02b805da2c09df06f5176ad6e9b660892c8242f6c097368a5abfc",
+      "path": "apps/platform-api/src/db/schema/core.ts"
+    },
+    {
+      "ref": "database-03",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/dashboard.ts",
+      "content_hash": "sha256:4679dc4c9bc8e4c8db0d4c34ce87e46cadc3d60576b40cb86dbd765741b9a335",
+      "path": "apps/platform-api/src/db/schema/dashboard.ts"
+    },
+    {
+      "ref": "database-04",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/eqv.ts",
+      "content_hash": "sha256:30dd6450c863f65422240abda25a98976b3bc91d29baf366cdebab4e23447e43",
+      "path": "apps/platform-api/src/db/schema/eqv.ts"
+    },
+    {
+      "ref": "database-05",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/finding.ts",
+      "content_hash": "sha256:300a5e16f92ae379b73ed6d3885a85736199b3d3eeb89d0fb47cc82c6dfe3338",
+      "path": "apps/platform-api/src/db/schema/finding.ts"
+    },
+    {
+      "ref": "database-06",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/improvement.ts",
+      "content_hash": "sha256:360905512f6e94920952694eff3bb92460b50539011d900b066682c285283b3c",
+      "path": "apps/platform-api/src/db/schema/improvement.ts"
+    },
+    {
+      "ref": "database-07",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts",
+      "content_hash": "sha256:eae250d1c99dd30a8041c0d3f542d66684dda3f3ff01797addcbc0614fab7f8a",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts"
+    },
+    {
+      "ref": "database-08",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "content_hash": "sha256:c03394e71029f79567984a507a2f17813ea798ed1c10ae2930eeabad706f720c",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts"
+    },
+    {
+      "ref": "database-09",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/log-explorer.ts",
+      "content_hash": "sha256:8fc45ce617d958380184060d1c5a1d9e426a814fe63307e4b0fd9622c6d14b89",
+      "path": "apps/platform-api/src/db/schema/log-explorer.ts"
+    },
+    {
+      "ref": "database-10",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "content_hash": "sha256:2d8daf3804b85c982dd2273f84c46bef5d18e298458c381048e255b2d05f0549",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts"
+    },
+    {
+      "ref": "database-11",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/log-rules.ts",
+      "content_hash": "sha256:9ee5e9f82b055116103c661de2d3770d70d187fa0ccf430375e3c950392b7365",
+      "path": "apps/platform-api/src/db/schema/log-rules.ts"
+    },
+    {
+      "ref": "database-12",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/permission.ts",
+      "content_hash": "sha256:f4c8bd5352070ae2cfccf284d374e8664975d3f65a1d152429f84e738affca75",
+      "path": "apps/platform-api/src/db/schema/permission.ts"
+    },
+    {
+      "ref": "database-13",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/platform-preferences.ts",
+      "content_hash": "sha256:47c885422b6fefaf8149740f180b0bb6b8c748d57b11be42930d6a0c76f24e4d",
+      "path": "apps/platform-api/src/db/schema/platform-preferences.ts"
+    },
+    {
+      "ref": "database-14",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+      "content_hash": "sha256:fb492215381f7bc6d51c18d8a7a80595fcfc15913ab2ee57724c4019316a61c3",
+      "path": "apps/platform-api/src/db/schema/platform-saved-views.ts"
+    },
+    {
+      "ref": "database-15",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/platform.ts",
+      "content_hash": "sha256:c39665425004378f59a18c23d848dcf20538974c616ea4880c924af2b431c86f",
+      "path": "apps/platform-api/src/db/schema/platform.ts"
+    },
+    {
+      "ref": "database-16",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/space-links.ts",
+      "content_hash": "sha256:3a0b5a3b0255185696c928a9fc1cfc211cb13e711cfdf0de3c2b5fd3949dcb5f",
+      "path": "apps/platform-api/src/db/schema/space-links.ts"
+    },
+    {
+      "ref": "database-17",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts",
+      "content_hash": "sha256:0afd769e666dee3b4fc119cb31dd516ca8c32a51f311386540bc04dd9d7e7b95",
+      "path": "apps/platform-api/src/db/schema/survey-recovery.ts"
+    },
+    {
+      "ref": "database-18",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/survey.ts",
+      "content_hash": "sha256:9e989cde30c92bbe017ebb01f67431e1489a59fa95a5227ac03d50bae2d434b9",
+      "path": "apps/platform-api/src/db/schema/survey.ts"
+    },
+    {
+      "ref": "database-19",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/task-request.ts",
+      "content_hash": "sha256:0729ee85e83957510c4d0aee16043157820383d633fceb070e2c7e227d004271",
+      "path": "apps/platform-api/src/db/schema/task-request.ts"
+    },
+    {
+      "ref": "database-20",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/task.ts",
+      "content_hash": "sha256:4fc5d8c2e84a1378e590c286385e9bca740ffa365c2160d85e996bd5597de3ef",
+      "path": "apps/platform-api/src/db/schema/task.ts"
+    },
+    {
+      "ref": "database-21",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/voc-cluster.ts",
+      "content_hash": "sha256:6d09d73a0bf1f93b4b46d9c7389031c4d33483e00db22ab9b72107991f586935",
+      "path": "apps/platform-api/src/db/schema/voc-cluster.ts"
+    },
+    {
+      "ref": "database-22",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/voc.ts",
+      "content_hash": "sha256:dda8079d3d5f5635d2acdcbdff311bfce95232fbf29f50a66887307086989004",
+      "path": "apps/platform-api/src/db/schema/voc.ts"
+    },
+    {
+      "ref": "database-23",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "docs/product/features/15-data-contracts.md",
+      "content_hash": "sha256:231b0ad645eae08e83770e64d4b483046f6dd958582e46dc42306c5e0f0f2c51",
+      "path": "docs/product/features/15-data-contracts.md"
+    },
+    {
+      "ref": "database-highlight-survey-title",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/findings/evidence.ts#L53-L59",
+      "content_hash": "sha256:4a49e7ebc0f6c70c7a99c4a203407972ccbcb9235b9690d45d475fb41a54ec6f",
+      "path": "apps/platform-api/src/modules/findings/evidence.ts",
+      "start_line": 53,
+      "end_line": 59
+    },
+    {
+      "ref": "database-highlight-survey-response",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/findings/evidence.ts#L397-L406",
+      "content_hash": "sha256:d57ba81e35ac0772dc9c037fa62fbfb39ab5138d9372f9e3be24730f1ffd800d",
+      "path": "apps/platform-api/src/modules/findings/evidence.ts",
+      "start_line": 397,
+      "end_line": 406
+    },
+    {
+      "ref": "database-survey-read-boundary",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "docs/adr/history/feedbackops/0064-survey-provenance-read-boundary.md#L54-L73",
+      "content_hash": "sha256:db41e0c053b5d3a49497b0d83ac02d02f51856336c19bde82b271764734ee859",
+      "path": "docs/adr/history/feedbackops/0064-survey-provenance-read-boundary.md",
+      "start_line": 54,
+      "end_line": 73
+    },
+    {
+      "ref": "database-manual-source-check",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/migrations/0059_survey_finding_provenance.sql#L144-L144",
+      "content_hash": "sha256:f94cd0d9eea148a5efddb6aee70e87238e9e2a74686b3dd43385f5f918efe35e",
+      "path": "apps/platform-api/migrations/0059_survey_finding_provenance.sql",
+      "start_line": 144,
+      "end_line": 144
+    }
+  ]
+}

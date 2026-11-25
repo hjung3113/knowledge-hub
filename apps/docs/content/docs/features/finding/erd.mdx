@@ -9,9 +9,16 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 verified_at: 2026-11-25
 ---
 
+데이터베이스 참조에서 각 테이블의 제약, 참조 관계와 마이그레이션을 확인할 수 있습니다.
+
+- [문제 기록](/docs/server-data/database/finding/#findings)
+- [댓글과 상태 변경 기록](/docs/server-data/database/finding/#finding_comments)
+- [근거 하이라이트](/docs/server-data/database/finding/#evidence_highlights)
+
 ```mermaid
 erDiagram
     %% atlas: er-overview
+    %% atlas: nowrap-labels
     accTitle: Finding 부분 ERD
     finding_findings["finding.findings"] {
         uuid id PK "NOT NULL · 무작위 UUID"

@@ -247,13 +247,15 @@ test('resolves docs routes, relative pages and links from Markdown and JSX', () 
   const files = {
     'index.mdx': page('[home](/docs/)\n[guide](/docs/guide?mode=1#top)\n[page](/docs/topic/)'),
     'guide/index.mdx': page([
+      '## Top',
+      '## Anchor',
       '<Card href="../topic.mdx#anchor" />',
       '[relative directory](../guide/)',
       '[absolute app path](/docs-other/path)',
       '[remote](https://example.invalid/guide)',
       '[fragment](#anchor)',
     ].join('\n\n')),
-    'topic.mdx': page(),
+    'topic.mdx': page('## Anchor'),
     'meta.json': '{}',
   };
   assert.deepEqual(checkFiles(files), []);
@@ -322,4 +324,22 @@ test('snapshot lookup data holds the five documented components and rejects unkn
   }
   assert.throws(() => getComponentProps('NonexistentComponent'), /not in component-props\.json/);
   assert.throws(() => getStorybookEntries('없는/Title'), /not in storybook-index\.json/);
+});
+
+test('rejects a broken Finding table fragment', () => {
+  const finding = 'server-data/database/finding.mdx';
+  const issues = checkFiles({
+    [finding]: page('## 문제 기록 [#findings]'),
+    'features/finding/erd.mdx': page('[문제 기록](/docs/server-data/database/finding/#findigns)'),
+  });
+  assert.match(issues.join('\n'), /missing local heading fragment: .*#findigns/);
+});
+
+test('portal fragment checks preserve mixed-case explicit IDs and punctuation', () => {
+  const issues = checkFiles({
+    'index.mdx': page('## Mixed [#MixedCase]\n\n## Punctuation [#foo.bar]\n\n'
+      + '[valid](#MixedCase) [valid](#foo.bar) [invalid](#mixedcase)'),
+  });
+  assert.equal(issues.length, 1);
+  assert.match(issues[0], /missing local heading fragment: #mixedcase/);
 });

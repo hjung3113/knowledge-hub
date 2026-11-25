@@ -13,12 +13,16 @@ import yaml
 
 from automation.collectors._git import read_tree_blobs, verify_commit_exists
 from automation.collectors.bundle import export_bundle, load_policy, vc
+from automation.collectors.db_schema import regenerate as regenerate_database
+from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DIR, page_verification
 from automation.collectors.glossary import (
     GLOSSARY_DIR, load_hub_pages, parse_glossary, read_glossary_from_git, render_glossary_files, write_or_check,
 )
 from automation.collectors.snapshot import collect_snapshots, dump_json
 from automation.render import escape_text, one_line, validate_shape
-from automation.sync.artifacts import ATLAS, checked_relative, input_hash, validate_impact, write_json
+from automation.sync.artifacts import (
+    ATLAS, batch_decision, checked_relative, database_input_changes, input_hash, validate_impact, write_json,
+)
 from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
 from automation.sync.inputs import analyze_source, changed_paths, git, range_commits, with_legacy_view_hashes
 from automation.sync.pages import DOCS, LOG, change_summary, index_refs, repin_page, sync_log_navigation
@@ -126,6 +130,7 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
         write_json(tree / relative, spec)
     reviews = []
     glossary_bundle = None
+    database = None
     for path, spec, document in specs:
         new_spec = dict(spec, revision=impact["head"], locators=[
             {key: value for key, value in source["new"].items() if key not in {"content_hash", "observed_revision"}}
@@ -139,6 +144,8 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
         )
         if bundle["bundle_id"] == "glossary":
             glossary_bundle = bundle
+        if bundle["bundle_id"] == "database":
+            database = document, bundle
         catalog = ATLAS / "catalog" / path.name
         if (root / catalog).is_file():
             repin_catalog(root / catalog, tree / catalog, document, impact)
@@ -154,6 +161,8 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
     for page in sorted((root / DOCS).rglob("*.mdx")):
         if page.is_relative_to(root / DOCS / LOG) or page.is_relative_to(root / DOCS / GLOSSARY_DIR):
             continue
+        if database and page.is_relative_to(root / DATABASE_DIR):
+            continue
         text = page.read_bytes().decode("utf-8")
         updated = repin_page(text, refs, impact["repository"], impact["base"], impact["head"], impact["batch_date"])
         if updated != text:
@@ -161,7 +170,14 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(updated.encode("utf-8"))
     slugs = [change_summary(root, tree, impact, document, bundle, out) for document, bundle in reviews]
-    sync_log_navigation(root, tree, slugs)
+    if slugs:
+        sync_log_navigation(root, tree, slugs)
+    if database:
+        document, bundle = database
+        status, verified_at = page_verification(root)
+        if document["decision"] == "review" or database_input_changes(impact):
+            status = "draft"
+        regenerate_database(repo, snapshots, bundle, tree, baseline=root, status=status, verified_at=verified_at)
     if glossary_bundle:
         source, = glossary_bundle["sources"]
         revision = glossary_bundle["revision"]
@@ -206,6 +222,8 @@ def write_summary(out, impact):
                 lines.append(f"    - {escape_text(reason)}")
         if document["decision"] == "hold":
             lines.append("  - A maintainer must re-pin this document by hand.")
+    if inputs := database_input_changes(impact):
+        lines.extend(["", f"Database reference inputs changed ({len(inputs)} paths). See changed_paths in impact.json."])
     if impact["storybook"]["carried_forward"]:
         lines.extend(["", f"Storybook index carried forward from {impact['storybook']['observed_revision'][:7]}. "
                       "Story IDs were not re-verified at head."])
@@ -275,16 +293,15 @@ def inspect(repo, repository, head, root, out, batch_date):
             documents.append(document)
             specs.append((path, spec, document))
 
-        decisions = {doc["decision"] for doc in documents}
-        decision = "hold" if "hold" in decisions else "publish" if "review" in decisions else "skip"
-        removed = sorted(set(base_headers) - set(head_headers)) if decision == "publish" else []
         impact = {
             "batch_date": batch_date, "repository": repository, "base": base, "head": head,
-            "decision": decision, "commits": commits, "changed_paths": changes,
+            "commits": commits, "changed_paths": changes,
             "pr_numbers": sorted({pr for commit in commits for pr in commit["pr_numbers"]}),
             "documents": documents, "storybook": storybook,
-            "remove_paths": [(relative_snapshots / filename).as_posix() for filename in removed],
         }
+        decision = impact["decision"] = batch_decision(impact)
+        removed = sorted(set(base_headers) - set(head_headers)) if decision == "publish" else []
+        impact["remove_paths"] = [(relative_snapshots / filename).as_posix() for filename in removed]
         impact["input_hash"] = input_hash(impact)
         if uncitable_paths:
             impact["uncitable_paths"] = sorted(uncitable_paths)

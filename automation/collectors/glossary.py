@@ -677,19 +677,23 @@ def default_revision_from_spec(spec_path: Path = DEFAULT_SPEC_PATH) -> tuple[str
     return DEFAULT_REPOSITORY, DEFAULT_REVISION, "glossary"
 
 
-def write_or_check(files: dict[str, str], out_dir: Path, *, check: bool) -> list[str]:
+def write_or_check(files: dict[str, str], out_dir: Path, *, check: bool, label: str = "glossary", preflight: bool = False) -> list[str]:
     """Check the output directory before writing, or report drift in check mode."""
     if out_dir.is_symlink() or (out_dir.exists() and not out_dir.is_dir()):
-        return [f"invalid glossary output directory: {out_dir}"]
+        return [f"invalid {label} output directory: {out_dir}"]
     if not out_dir.is_dir():
+        if preflight:
+            return []
         if check:
-            return [f"missing glossary output directory: {out_dir}"]
+            return [f"missing {label} output directory: {out_dir}"]
         out_dir.mkdir(parents=True, exist_ok=True)
     existing = {p.name: p for p in out_dir.iterdir()}
-    issues = [f"unexpected file in glossary output: {name}" for name in sorted(existing.keys() - files.keys())]
+    issues = [f"unexpected file in {label} output: {name}" for name in sorted(existing.keys() - files.keys())]
     invalid = {name for name in files.keys() & existing.keys()
                if existing[name].is_symlink() or not existing[name].is_file()}
     issues.extend(f"invalid generated file: {name}" for name in sorted(invalid))
+    if preflight:
+        return issues
     if not check:
         if not issues:
             for name, content in sorted(files.items()):
@@ -703,7 +707,7 @@ def write_or_check(files: dict[str, str], out_dir: Path, *, check: bool) -> list
             continue
         actual = existing[rel].read_text(encoding="utf-8")
         if actual != expected:
-            issues.append(f"glossary drift in {rel}")
+            issues.append(f"{label} drift in {rel}")
     return issues
 
 
