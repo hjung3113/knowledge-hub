@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { useDiagramTheme } from './use-diagram-theme';
 
 const palettes = {
@@ -91,11 +91,11 @@ export function Mermaid({ chart }: { chart: string }) {
   }, [chart, id, theme]);
 
   useEffect(() => {
-    const frame = overview.current;
-    if (!frame) return;
-    setOverviewWidth(frame.clientWidth);
+    const art = overview.current;
+    if (!art) return;
+    setOverviewWidth(art.clientWidth);
     const observer = new ResizeObserver(([entry]) => setOverviewWidth(entry.contentRect.width));
-    observer.observe(frame);
+    observer.observe(art);
     return () => observer.disconnect();
   }, [hasDiagram]);
 
@@ -126,10 +126,10 @@ export function Mermaid({ chart }: { chart: string }) {
           </div>
           <div className="hub-mermaid-overview" role="region" aria-label={label} tabIndex={0}
             aria-describedby={reducedOverview ? `${id}-overview-note` : undefined}>
-            <div ref={overview}>
-              <div className="hub-mermaid-art" style={{ inlineSize: diagram.width }}
-                dangerouslySetInnerHTML={{ __html: diagram.svg }} />
-            </div>
+            <div ref={overview} className="hub-mermaid-art" style={{
+              inlineSize: diagram.width,
+              '--hub-mermaid-aspect-ratio': diagram.width / diagram.height,
+            } as CSSProperties} dangerouslySetInnerHTML={{ __html: diagram.svg }} />
           </div>
           {reducedOverview && (
             <p id={`${id}-overview-note`} className="hub-mermaid-note">축소된 도식입니다. ‘크게 보기’로 원래 크기를 확인하세요.</p>

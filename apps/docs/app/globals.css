@@ -497,7 +497,8 @@
 }
 
 .hub-mermaid-art {
-  max-inline-size: 100%;
+  /* Constrain the diagram itself so both axes fit without a scrollable preview. */
+  max-inline-size: min(100%, calc(var(--hub-mermaid-aspect-ratio) * min(32rem, 62dvh)));
   margin-inline: auto;
 }
 

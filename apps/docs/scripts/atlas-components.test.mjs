@@ -117,7 +117,7 @@ test('trace table keeps layer and status badges intact and reserves room for the
   }
 });
 
-test('Mermaid reports reduced overviews and opens a keyboard-accessible zoom dialog at natural size', async (t) => {
+test('Mermaid fits both axes by default and opens a keyboard-accessible zoom dialog at natural size', async (t) => {
   const { window } = new JSDOM('<main></main>', { pretendToBeVisual: true });
   let resizeOverview;
   const globals = {
@@ -159,7 +159,12 @@ test('Mermaid reports reduced overviews and opens a keyboard-accessible zoom dia
       ['축소', '확대', '화면에 맞춤', '닫기']);
     assert.equal(document.getElementById(dialog.getAttribute('aria-labelledby')).textContent, 'Finding 시퀀스');
     assert.equal(decodeURIComponent(image.getAttribute('src').split(',')[1]), svg);
-    assert.equal(inline.querySelector('svg').parentElement.style.inlineSize, '1200px');
+    const art = inline.querySelector('svg').parentElement;
+    assert.equal(art.style.inlineSize, '1200px');
+    assert.equal(art.style.getPropertyValue('--hub-mermaid-aspect-ratio'), String(1200 / 900));
+    const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+    assert.match(css, /\.hub-mermaid-art\s*\{[^}]*max-inline-size: min\(100%, calc\(var\(--hub-mermaid-aspect-ratio\) \* min\(32rem, 62dvh\)\)\);/);
+    assert.match(css, /\.hub-mermaid-art > svg\s*\{[^}]*inline-size: 100%;[^}]*block-size: auto;/);
     await act(async () => resizeOverview([{ contentRect: { width: 720 } }]));
     assert.equal(document.querySelector('.hub-mermaid-note'), null);
     await act(async () => resizeOverview([{ contentRect: { width: 719 } }]));
