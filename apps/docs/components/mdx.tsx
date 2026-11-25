@@ -5,7 +5,6 @@ import { LikeC4 } from './atlas/likec4';
 import { Mermaid } from './atlas/mermaid';
 import { EvidenceStatus } from './atlas/evidence-status';
 import { PropsTable } from './atlas/props-table';
-import { Revision } from './atlas/revision';
 import { SourceRef } from './atlas/source-ref';
 import { StoryList } from './atlas/story-list';
 import { TraceLayer } from './atlas/trace-layer';
@@ -18,7 +17,6 @@ export function getMDXComponents(components?: MDXComponents) {
     Mermaid,
     EvidenceStatus,
     PropsTable,
-    Revision,
     SourceRef,
     StoryList,
     TraceLayer,

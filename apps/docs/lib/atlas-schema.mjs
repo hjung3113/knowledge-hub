@@ -62,8 +62,12 @@ export const atlasAttributes = new Map([
     frame: z.enum(['tall', 'dense']).optional(),
   })],
   ['PropsTable', z.strictObject({ component: z.string().trim().min(1) })],
-  ['Revision', revisionSchema],
   ['SourceRef', sourceRefSchema],
   ['StoryList', z.strictObject({ title: z.string().trim().min(1) })],
   ['TraceLayer', z.strictObject({ layer: traceLayer })],
+]);
+
+// These renderers have no slot for authored children.
+export const mdxLeafTags = new Set([
+  'EvidenceStatus', 'Mermaid', 'PropsTable', 'SourceRef', 'StoryList', 'TraceLayer', 'img',
 ]);

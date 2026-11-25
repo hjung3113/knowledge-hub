@@ -37,6 +37,7 @@ SNAPSHOT_TYPES = {
     "component_prop": ("component-props.json", "component_props", "props", ("component", "prop"), ("component", "prop")),
 }
 REPO_NAME_PATTERN = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*$")
+FEATURE_SLUG = re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")
 
 FORMATS = FormatChecker()
 TIMESTAMP = re.compile(

@@ -5,13 +5,15 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from posixpath import normpath
+from urllib.parse import parse_qs, unquote, urlsplit
 
-import yaml
-from validate_contracts import read_json, read_snapshot, repository_key
+from validate_contracts import FEATURE_SLUG, read_json, read_snapshot, repository_key
 
 ROOT = Path(__file__).resolve().parents[1]
 MDX_ROOT = ROOT / "apps/docs/content/docs"
@@ -36,13 +38,7 @@ LINK_DEFINITION = re.compile(
 )
 ATX_HEADING = re.compile(r"^ {0,3}#{1,6}(?:[ \t]+|$)(.*)$")
 SETEXT_UNDERLINE = re.compile(r"^ {0,3}(?:=+|-+)[ \t]*$")
-FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", re.S)
-SOURCE_TOKEN = re.compile(
-    INLINE_CODE.pattern + r"""|<(?P<tag>[A-Za-z][\w.:-]*)(?=[\s/>])(?P<attrs>(?:"[^"]*"|'[^']*'|[^"'<>])*)>"""
-)
-SOURCE_ATTRIBUTE = re.compile(r"""\s+([A-Za-z][\w-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 SOURCE_LINES = re.compile(r"L([1-9][0-9]*)(?:-L([1-9][0-9]*))?")
-FINDING_PAGES = {"system-atlas/platform.mdx", "flows/finding-status-change.mdx", "data-apis/finding-erd.mdx"}
 STORYBOOK_REPOSITORY = "hjung3113/analytics-platform"
 
 
@@ -265,37 +261,138 @@ def is_hidden(relative: Path) -> bool:
     return any(part.startswith(".") for part in relative.parts)
 
 
-def source_attributes(raw: str) -> dict[str, str]:
+NAVIGATION_PAGES = {
+    Path("features/index.mdx"),
+    Path("flows/index.mdx"),
+    Path("system-atlas/index.mdx"),
+    Path("system-atlas/architecture.mdx"),
+}
+CLAIM_NODES = {"listItem", "tableRow"}
+HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+JSX_NODES = {"mdxJsxFlowElement", "mdxJsxTextElement"}
+TAB_TAGS = {"Tabs", "Tab", "CodeBlockTabs", "CodeBlockTab"}
+HIDDEN_ATTRIBUTES = {"hidden", "aria-hidden"}
+
+
+def extract_mdx(sources: list[str]) -> list[dict]:
+    """Use the Node gate's frontmatter and MDX parser for the entire batch."""
+    parser = ROOT / "apps/docs/scripts/check-mdx.mjs"
+    result = subprocess.run(
+        ["node", str(parser), "--extract-evidence"], input=json.dumps(sources),
+        capture_output=True, encoding="utf-8", check=False,
+    )
+    if result.returncode:
+        raise ValueError(f"MDX evidence parser failed: {result.stderr.strip()}")
+    pages = json.loads(result.stdout)
+    if len(pages) != len(sources):
+        raise ValueError("MDX evidence parser returned an unexpected page count")
+    return pages
+
+
+def mdx_nodes(node):
+    yield node
+    for child in node.get("children", []):
+        yield from mdx_nodes(child)
+
+
+def literal_attributes(node: dict, *, case_insensitive: bool = False) -> dict[str, str]:
     attrs = {}
-    offset = 0
-    while match := SOURCE_ATTRIBUTE.match(raw, offset):
-        name, double, single = match.groups()
+    for attribute in node["attributes"]:
+        name = attribute.get("name")
+        if attribute["type"] != "mdxJsxAttribute" or not isinstance(attribute["value"], str):
+            raise ValueError(f"{node['name']} requires quoted literal attributes")
+        if case_insensitive:
+            name = name.lower()
         if name in attrs:
-            raise ValueError(f"duplicate SourceRef attribute: {name}")
-        attrs[name] = html.unescape(double if double is not None else single)
-        offset = match.end()
-    if raw[offset:].strip() not in {"", "/"}:
-        raise ValueError("SourceRef requires quoted literal attributes")
+            raise ValueError(f"duplicate {node['name']} attribute: {name}")
+        attrs[name] = attribute["value"]
     return attrs
 
 
-def source_tags(text: str):
-    offset = 0
-    while token := SOURCE_TOKEN.search(text, offset):
-        offset = token.end()
-        if escaped(text, token.start()):
-            continue
-        if token["tag"] == "SourceRef":
-            yield token
-        elif token["tag"] is None and (closer := code_span_end(text, token)):
-            offset = closer.end()
+def feature_bundle_name(label: Path, page: dict) -> str | None:
+    if "feature_bundle" not in page:
+        return None
+    name = page["feature_bundle"]
+    if not isinstance(name, str) or FEATURE_SLUG.fullmatch(name) is None:
+        raise ValueError("feature_bundle must be a lowercase feature slug")
+    if label.parts[0] == "features" and label not in NAVIGATION_PAGES:
+        feature = label.parts[1] if len(label.parts) >= 3 else label.stem
+        if feature != name:
+            raise ValueError(f"feature_bundle must match its feature route: {feature}")
+    return name
 
 
-def source_key(source: dict) -> tuple:
-    identity = source.get("story_id") if source["kind"] == "storybook" else (
-        source["path"], source.get("start_line"), source.get("end_line", source.get("start_line"))
-    )
-    return source["kind"], repository_key(source["repository"]), source["revision"], identity, source.get("observed_revision")
+def platform_file_url(value: str) -> bool:
+    # Normalize URL spellings that resolve to the same GitHub repository and route.
+    url = urlsplit(value.replace("\\", "/"))
+    if unquote(url.hostname or "").rstrip(".").lower() != "github.com":
+        return False
+    parts = normpath(unquote(url.path).replace("\\", "/")).lower().strip("/").split("/")
+    return parts[:2] == STORYBOOK_REPOSITORY.split("/") and parts[2:3] in (["blob"], ["tree"])
+
+
+def platform_storybook_url(value: str) -> bool:
+    url = urlsplit(value.replace("\\", "/"))
+    if unquote(url.hostname or "").rstrip(".").lower() != "hjung3113.github.io":
+        return False
+    path = normpath(unquote(url.path).replace("\\", "/"))
+    query = parse_qs(url.query)
+    if path in {"/analytics-platform/storybook", "/analytics-platform/storybook/index.html"}:
+        return any(re.fullmatch(r"/(?:docs|story)/[^/]+/?", item) for item in query.get("path", []))
+    return path == "/analytics-platform/storybook/iframe.html" and bool(query.get("id"))
+
+
+def diagram_git_ref(value: str) -> dict[str, str]:
+    url = urlsplit(value)
+    match = re.fullmatch(r"/([^/]+/[^/]+)/blob/([0-9a-f]{40})/(.+)", unquote(url.path))
+    if url.scheme != "https" or url.netloc != "github.com" or match is None:
+        raise ValueError("verified LikeC4 node links must be pinned GitHub blob URLs")
+    repo, rev, path = match.groups()
+    ref = {"kind": "git", "repo": repo, "rev": rev, "path": path}
+    if url.fragment:
+        ref["lines"] = unquote(url.fragment)
+    return ref
+
+
+def legend_badge(label: Path, tree: dict) -> dict | None:
+    def is_swatch(node, status):
+        return (node.get("name") == "EvidenceStatus" and not node.get("children")
+                and node["attributes"] == [{"type": "mdxJsxAttribute", "name": "status", "value": status}])
+
+    children = tree.get("children", [])
+    statuses = ("verified", "inferred", "unknown", "blocked")
+    # These two pages explain the badge vocabulary with a fixed list of swatches.
+    legend_text = {
+        Path("index.mdx"): [("text", " 인용한 출처에서 확인했습니다.")],
+        Path("design-system/tokens.mdx"): [
+            ("text", " "), ("inlineCode", "verified"), ("text", " — 출처에서 확인한 항목"),
+        ],
+    }
+    if label in legend_text:
+        for node in children:
+            items = node.get("children", [])
+            if node["type"] != "list" or len(items) != len(statuses):
+                continue
+            paragraphs = [item.get("children", []) for item in items]
+            if not all(len(entries) == 1 and entries[0]["type"] == "paragraph" for entries in paragraphs):
+                continue
+            rows = [entries[0].get("children", []) for entries in paragraphs]
+            if all(row and is_swatch(row[0], status) for row, status in zip(rows, statuses)):
+                if [(entry["type"], entry.get("value")) for entry in rows[0][1:]] == legend_text[label]:
+                    return rows[0][0]
+        return None
+    if label != Path("system-atlas/platform.mdx"):
+        return None
+    lines = {}
+    for node in children:
+        lines.setdefault(node.get("line"), []).append(node)
+    for entries in lines.values():
+        if len(entries) == len(statuses) and all(
+            node["type"] == "mdxJsxFlowElement" and is_swatch(node, status)
+            for node, status in zip(entries, statuses)
+        ):
+            return entries[0]
+    return None
 
 
 class SourceResolver:
@@ -305,11 +402,65 @@ class SourceResolver:
             repository_key(repo) for repo in read_json(root / "automation/policy/sources.json")["repositories"]
         }
         self.snapshots = {}
-        self.finding_keys = None
+        self.bundles = {}
+        self.component_props = None
+        self.diagram_models = {}
 
-    def check(self, attrs: dict, page: dict, bundled: bool, *, historical: bool = False) -> None:
+    def verified_view_nodes(self, model: str, view_id: str):
+        if model not in {"sample", "platform"}:
+            raise ValueError(f"unknown LikeC4 model: {model}")
+        if model not in self.diagram_models:
+            cli = ROOT / "apps/docs/node_modules/.bin/likec4"
+            directory = self.atlas / "models" / model
+            with tempfile.TemporaryDirectory() as scratch:
+                output = Path(scratch) / "model.json"
+                result = subprocess.run(
+                    [str(cli), "export", "json", "--skip-layout", str(directory), "-o", str(output)],
+                    capture_output=True, encoding="utf-8", check=False,
+                )
+                if result.returncode:
+                    raise ValueError(f"LikeC4 model export failed: {model}")
+                self.diagram_models[model] = read_json(output)
+
+        data = self.diagram_models[model]
+        if view_id not in data["views"]:
+            raise ValueError(f"unknown LikeC4 view: {model}/{view_id}")
+        for node in data["views"][view_id]["nodes"]:
+            element = data["elements"].get(node.get("modelRef"), {})
+            if any(entry.get("metadata", {}).get("evidenceStatus") == "verified" for entry in (node, element)):
+                # Check both the model's locators and any links resolved on the rendered node.
+                links = dict.fromkeys(
+                    link["url"] for entry in (element, node) for link in entry.get("links", [])
+                )
+                yield node["id"], links
+
+    def load_bundle(self, name: str, page: dict) -> list[dict]:
+        if name not in self.bundles:
+            path = self.atlas / "bundles" / f"{name}.json"
+            if symlinked_path(path, self.atlas.parent):
+                raise ValueError(f"feature bundle must be a regular file: {name}")
+            try:
+                self.bundles[name] = read_json(path)
+            except FileNotFoundError as exc:
+                raise ValueError(f"missing feature bundle: {name}") from exc
+        bundle = self.bundles[name]
+        if page.get("source_revision") != bundle["revision"]:
+            raise ValueError(f"page source_revision differs from feature bundle revision: {name}")
+        repo = page.get("source_repository")
+        if not isinstance(repo, str) or repository_key(repo) != repository_key(bundle["repository"]):
+            raise ValueError(f"page source_repository differs from feature bundle repository: {name}")
+        return bundle["sources"]
+
+    def check(
+        self, attrs: dict, page: dict, sources: list[dict] | None, *, historical: bool = False,
+    ) -> None:
         kind = attrs.get("kind")
         if kind == "document":
+            if sources is not None:
+                if platform_file_url(attrs.get("url", "")):
+                    raise ValueError("a platform blob or tree URL requires a git SourceRef")
+                if attrs.get("status") == "verified":
+                    raise ValueError("a document SourceRef cannot be verified")
             if historical and not re.fullmatch(r"https://github\.com/[^\s\\\x00-\x1f\x7f]+", attrs.get("url", "")):
                 raise ValueError("invalid SourceRef document URL")
             return
@@ -327,6 +478,7 @@ class SourceResolver:
             raise ValueError("invalid Storybook batch revision")
         if page.get("source_revision") is not None and page["source_revision"] != batch:
             raise ValueError("SourceRef revision differs from page source_revision")
+        start = end = None
         if kind == "git":
             path = attrs.get("path", "")
             if re.search(r"[\x00-\x1f\x7f]", path) or any(part in {"", ".", ".."} for part in path.split("/")):
@@ -340,58 +492,222 @@ class SourceResolver:
             story_id = attrs.get("storyId", "")
             if re.fullmatch(r"[^\s/?#\\\x00-\x1f\x7f]+", story_id) is None:
                 raise ValueError("invalid SourceRef Story ID")
-        if historical:
+        if historical and sources is None:
             return
-        cache_key = (repo, kind)
-        if cache_key not in self.snapshots:
-            self.snapshots[cache_key] = read_snapshot(self.atlas / "snapshots" / repo.split("/")[1], kind)
-        snapshot = self.snapshots[cache_key]
+        snapshot = self.snapshot(repo, kind)
         if kind == "storybook" and snapshot.observed_revision != rev:
             raise ValueError("Storybook SourceRef does not match the snapshot's observed revision")
         if repository_key(snapshot.repository) != repo or snapshot.revision != batch:
             raise ValueError("SourceRef revision or repository does not match the snapshot")
-        source = {"kind": kind, "repository": repo, "revision": batch}
         if kind == "git":
             entry = snapshot.entries.get((path,))
             if entry is None or entry.get("is_symlink"):
                 raise ValueError(f"SourceRef git path is not a regular blob in the snapshot: {path}")
-            source["path"] = path
-            if "lines" in attrs:
-                if end > (entry.get("line_count") or 0):
-                    raise ValueError("SourceRef line range is outside the git blob")
-                source.update(start_line=start, end_line=end)
+            if end is not None and end > (entry.get("line_count") or 0):
+                raise ValueError("SourceRef line range is outside the git blob")
         else:
             if (story_id,) not in snapshot.entries:
                 raise ValueError(f"SourceRef Story ID is missing from the snapshot: {story_id}")
-            source["story_id"] = story_id
-            if rev != batch:
-                source["observed_revision"] = rev
-        if bundled:
-            if self.finding_keys is None:
-                self.finding_keys = {
-                    source_key(item) for item in read_json(self.atlas / "bundles/finding.json")["sources"]
-                    if item["kind"] in {"git", "storybook"}
-                }
-            if source_key(source) not in self.finding_keys:
-                raise ValueError("SourceRef is missing from the Finding bundle")
 
-    def validate_page(self, path: Path, label: Path) -> list[str]:
-        text = path.read_text(encoding="utf-8")
-        frontmatter = FRONTMATTER.match(text)
-        page = yaml.safe_load(frontmatter[1]) if frontmatter else {}
+        if sources is None:
+            return
+        matches = (
+            item for item in sources if item["kind"] == kind
+            and repository_key(item["repository"]) == repo and item["revision"] == batch
+        )
+        if kind == "git":
+            excerpts = [item for item in matches if item["path"] == path]
+            if not excerpts:
+                raise ValueError(f"SourceRef git path is missing from the feature bundle: {path}")
+            if not any(
+                "start_line" not in item
+                or (start is not None and item["start_line"] <= start <= end
+                    <= item.get("end_line", item["start_line"]))
+                for item in excerpts
+            ):
+                raise ValueError(f"SourceRef line range is outside the feature bundle excerpts: {path}")
+        elif not any(
+            item["story_id"] == story_id and item.get("observed_revision", batch) == rev
+            for item in matches
+        ):
+            raise ValueError(f"SourceRef Story ID is missing from the feature bundle: {story_id}")
+
+    def snapshot(self, repo: str, kind: str):
+        key = (repo, kind)
+        if key not in self.snapshots:
+            self.snapshots[key] = read_snapshot(self.atlas / "snapshots" / repo.split("/")[1], kind)
+        return self.snapshots[key]
+
+    def component_refs(self, component: str):
+        if self.component_props is None:
+            self.component_props = read_json(
+                self.atlas / "snapshots" / STORYBOOK_REPOSITORY.split("/")[1] / "component-props.json"
+            )
+        data = self.component_props
+        meta = next((entry for entry in data["components"] if entry["name"] == component), None)
+        if meta is None:
+            raise ValueError(f"PropsTable component is missing from the snapshot: {component}")
+        base = {
+            "kind": "git", "repo": data["snapshot"]["repository"],
+            "rev": data["snapshot"]["revision"], "path": meta["source_path"],
+        }
+        yield dict(base, lines=f"L{meta['export_line']}")
+        # Use the same variant line and fallback as the PropsTable renderer.
+        variant_lines = {entry["label"]: entry["line"] for entry in meta.get("variants", [])}
+        for prop in data["props"]:
+            if prop["component"] != component:
+                continue
+            for variant in prop.get("variants", []):
+                line = variant.get("line")
+                if line is None:
+                    line = variant_lines.get(variant["label"])
+                yield dict(base, lines=f"L{line}") if line is not None else base
+            yield {
+                "kind": "component_prop", "component": component, "prop": prop["prop"],
+                "repo": base["repo"], "rev": base["rev"],
+            }
+
+    def story_refs(self, title: str):
+        snapshot = self.snapshot(STORYBOOK_REPOSITORY, "storybook")
+        matches = [entry for entry in snapshot.entries.values()
+                   if entry["title"] == title and entry["type"] in {"docs", "story"}]
+        if not matches:
+            raise ValueError(f"StoryList title is missing from the snapshot: {title}")
+        revisions = {"rev": snapshot.observed_revision}
+        if snapshot.revision != snapshot.observed_revision:
+            revisions["batchRev"] = snapshot.revision
+        for entry in matches:
+            yield {"kind": "storybook", "storyId": entry["id"], **revisions}
+
+    def check_rendered_ref(self, attrs: dict, page: dict, sources: list[dict]) -> None:
+        if attrs["kind"] != "component_prop":
+            self.check(attrs, page, sources)
+        elif not any(
+            item["kind"] == "component_prop" and repository_key(item["repository"]) == repository_key(attrs["repo"])
+            and item["revision"] == attrs["rev"] and item["component"] == attrs["component"]
+            and item["prop"] == attrs["prop"] for item in sources
+        ):
+            raise ValueError(f"prop is missing from the feature bundle: {attrs['component']}.{attrs['prop']}")
+
+    def validate_page(self, parsed: dict, label: Path) -> list[str]:
+        if "error" in parsed:
+            raise ValueError(f"MDX evidence parse error: {parsed['error']}")
+        page, tree = parsed["data"], parsed["tree"]
         if not isinstance(page, dict):
             raise ValueError("expected a frontmatter mapping")
-        body = text
-        if frontmatter:
-            body = "\n" * text[:frontmatter.end()].count("\n") + text[frontmatter.end():]
-        body = strip_fences(body)
-        bundled = label.parts[:2] == ("features", "finding") or label.as_posix() in FINDING_PAGES
+        name = feature_bundle_name(label, page)
+        sources = self.load_bundle(name, page) if name is not None else None
+        historical = label.is_relative_to(SYNC_LOG)
+        historical_unbound = historical and sources is None
+        needs_bundle = not historical_unbound and page.get("status") == "verified"
         issues = []
-        for tag in source_tags(body):
-            try:
-                self.check(source_attributes(tag["attrs"]), page, bundled, historical=label.is_relative_to(SYNC_LOG))
-            except (OSError, ValueError, KeyError, TypeError) as exc:
-                issues.append(f"{label}:{body.count(chr(10), 0, tag.start()) + 1}: {exc}")
+        definitions = {}
+        for node in mdx_nodes(tree):
+            if node["type"] == "definition":
+                definitions.setdefault(node["identifier"], node["url"])
+
+        badges, supported, evidence_links = [], set(), []
+        swatch = legend_badge(label, tree)
+
+        def issue(node, message):
+            issues.append(f"{label}:{node.get('line', '?')}: {message}")
+
+        def visit(node, claim=None, block=None, citation_visible=True):
+            nonlocal needs_bundle
+            kind, tag = node["type"], node.get("name")
+            if citation_visible and kind in JSX_NODES:
+                citation_visible = tag not in TAB_TAGS and not any(
+                    (attribute.get("name") or "").lower() in HIDDEN_ATTRIBUTES
+                    for attribute in node.get("attributes", [])
+                )
+            if kind in CLAIM_NODES or kind == "heading" or tag in HEADING_TAGS or tag == "details":
+                claim = id(node)
+            if kind == "paragraph" or tag == "summary":
+                block = id(node)
+                if claim is None and kind == "paragraph" and any(
+                    child.get("name") == "TraceLayer" for child in node.get("children", [])
+                ):
+                    claim = block
+
+            link = node.get("url") if kind == "link" else None
+            if kind == "linkReference":
+                link = definitions.get(node["identifier"])
+            if kind in JSX_NODES and tag == "Revision":
+                issue(node, "authored Revision is forbidden. Page provenance is rendered from frontmatter")
+                return
+            if node.get("leaf") and node.get("children"):
+                issue(node, f"{tag} cannot have children")
+
+            if kind in JSX_NODES and tag in {"SourceRef", "PropsTable", "StoryList", "EvidenceStatus",
+                                             "LikeC4", "a", "Card"}:
+                try:
+                    attrs = literal_attributes(node, case_insensitive=tag in {"a", "Card"})
+                    if tag in {"a", "Card"}:
+                        link = attrs.get("href")
+                    elif tag == "EvidenceStatus" and attrs.get("status") == "verified":
+                        needs_bundle |= not historical_unbound
+                        if (sources is not None or historical_unbound) and node is not swatch:
+                            badges.append((node, claim, block))
+                    elif tag == "SourceRef":
+                        ref_kind = attrs.get("kind")
+                        typed = ref_kind in {"git", "storybook"}
+                        evidence = typed or attrs.get("status") == "verified"
+                        if ref_kind == "document":
+                            link = attrs.get("url")
+                            evidence |= bool(link and platform_file_url(link))
+                        needs_bundle |= evidence and not historical_unbound
+                        if sources is not None or historical_unbound or not evidence:
+                            self.check(attrs, page, sources, historical=historical)
+                            if citation_visible and claim is not None and typed:
+                                supported.add(claim)
+                    elif tag in {"PropsTable", "StoryList"}:
+                        needs_bundle = True
+                        if sources is not None:
+                            refs = (self.component_refs(attrs["component"]) if tag == "PropsTable"
+                                    else self.story_refs(attrs["title"]))
+                            for ref in refs:
+                                self.check_rendered_ref(ref, page, sources)
+                    elif tag == "LikeC4":
+                        for node_id, links in self.verified_view_nodes(attrs.get("model", "sample"), attrs["viewId"]):
+                            needs_bundle = True
+                            if sources is None:
+                                continue
+                            if not links:
+                                issue(node, f"verified LikeC4 node {node_id} needs a pinned GitHub blob link")
+                            for url in links:
+                                try:
+                                    self.check(diagram_git_ref(url), page, sources)
+                                except (OSError, ValueError, KeyError, TypeError) as exc:
+                                    issue(node, f"LikeC4 node {node_id}: {exc}")
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    issue(node, exc)
+            if link and not historical_unbound:
+                try:
+                    if platform_file_url(link):
+                        needs_bundle = True
+                        evidence_links.append((node, claim, block, "a platform blob or tree URL", "git"))
+                    elif platform_storybook_url(link):
+                        evidence_links.append((node, claim, block, "a platform Storybook deep link", "storybook"))
+                except ValueError as exc:
+                    issue(node, exc)
+            if not node.get("leaf"):
+                for child in node.get("children", []):
+                    visit(child, claim, block, citation_visible)
+
+        visit(tree)
+        if needs_bundle and sources is None:
+            page_kind = "navigation page" if label in NAVIGATION_PAGES else "page"
+            issues.append(f"{label}: a {page_kind} with evidence requires feature_bundle")
+        verified_scopes = {claim if claim is not None else block for _, claim, block in badges}
+        for node, claim, block, description, ref_kind in evidence_links:
+            if (claim if claim is not None else block) in verified_scopes:
+                issue(node, f"{description} beside a verified badge requires a {ref_kind} SourceRef")
+        for node, claim, _ in badges:
+            if claim not in supported:
+                if historical_unbound:
+                    issue(node, "verified badge requires a visible citation in the same claim")
+                else:
+                    issue(node, "verified badge requires bundle-checked evidence in the same claim")
         return issues
 
 
@@ -408,7 +724,7 @@ def validate(
         return [f"missing docs root: {root}"]
 
     issues = []
-    page_count = 0
+    pages = {}
     try:
         resolver = SourceResolver(evidence_root)
     except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -425,14 +741,24 @@ def validate(
             except (OSError, ValueError) as exc:
                 issues.append(f"{label}: invalid navigation JSON: {exc}")
         elif entry.name.endswith(".mdx"):
-            page_count += 1
             try:
-                issues.extend(resolver.validate_page(entry, label))
-            except (OSError, ValueError, yaml.YAMLError) as exc:
-                issues.append(f"{label}: could not read page evidence: {exc}")
+                pages[label] = entry.read_text(encoding="utf-8")
+            except (OSError, ValueError) as exc:
+                issues.append(f"{label}: could not read page: {exc}")
         else:
             issues.append(f"{label}: unsupported content file")
-    if not page_count:
+    if pages:
+        try:
+            parsed_pages = extract_mdx(list(pages.values()))
+        except (OSError, ValueError) as exc:
+            issues.append(f"could not extract MDX evidence: {exc}")
+        else:
+            for label, parsed in zip(pages, parsed_pages, strict=True):
+                try:
+                    issues.extend(resolver.validate_page(parsed, label))
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    issues.append(f"{label}: could not read page evidence: {exc}")
+    else:
         issues.append("no MDX pages found")
 
     try:

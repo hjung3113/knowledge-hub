@@ -10,7 +10,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { mdxFromMarkdown } from 'mdast-util-mdx';
 import { mdxjsEsm } from 'micromark-extension-mdxjs-esm';
 import { frontmatterSchema } from '../lib/frontmatter-schema.mjs';
-import { atlasAttributes } from '../lib/atlas-schema.mjs';
+import { atlasAttributes, mdxLeafTags } from '../lib/atlas-schema.mjs';
 
 // Match the parse step of Fumadocs' default MDX compiler. Do not run transforms.
 const parser = createProcessor({ ...await applyMdxPreset()('bundler'), format: 'mdx' });
@@ -30,6 +30,26 @@ const storybookFile = new URL('../../../atlas/snapshots/analytics-platform/story
 
 export function parseMdxBody(content, lineOffset) {
   return parser.parse('\n'.repeat(lineOffset) + content);
+}
+
+function parsePage(source) {
+  const { data, content, matter } = frontmatter(source);
+  const lineOffset = matter.split('\n').length - 1;
+  // Fumadocs pads the stripped frontmatter to preserve source line numbers.
+  return { data, content, lineOffset, parseBody: () => parseMdxBody(content, lineOffset) };
+}
+
+function evidenceTree(node) {
+  const { type, name, url, identifier, position, attributes, children } = node;
+  return {
+    type, name, url, identifier, line: position?.start.line,
+    leaf: mdxLeafTags.has(name) || undefined,
+    value: type === 'text' || type === 'inlineCode' ? node.value : undefined,
+    attributes: attributes?.map(({ type, name, value }) => ({
+      type, name, value: typeof value === 'string' ? value : null,
+    })),
+    children: children?.map(evidenceTree),
+  };
 }
 
 function readAllowlist() {
@@ -95,13 +115,13 @@ function targetExists(url, page, root, files) {
 function checkPage(source, allowlist, issue, checkTarget, storybook) {
   let parsed;
   try {
-    parsed = frontmatter(source);
+    parsed = parsePage(source);
   } catch {
     issue('invalid YAML frontmatter');
     return;
   }
 
-  const { data, content, matter } = parsed;
+  const { data, content, lineOffset, parseBody } = parsed;
   const validated = frontmatterSchema.safeParse(data);
   if (!validated.success) {
     for (const error of validated.error.issues) {
@@ -118,11 +138,9 @@ function checkPage(source, allowlist, issue, checkTarget, storybook) {
     }
   }
 
-  const lineOffset = matter.split('\n').length - 1;
   let tree;
   try {
-    // Fumadocs pads the stripped frontmatter to preserve source line numbers.
-    tree = parseMdxBody(content, lineOffset);
+    tree = parseBody();
   } catch (error) {
     issue(`MDX parse error at ${error.line ?? '?'}:${error.column ?? '?'}: ${error.reason ?? error.message}`);
     return;
@@ -143,17 +161,23 @@ function checkPage(source, allowlist, issue, checkTarget, storybook) {
       case 'mdxJsxTextElement': {
         if (node.name === null) issue('MDX fragments are forbidden', node);
         else if (!allowlist.has(node.name)) issue(`MDX tag ${node.name} is not allowlisted`, node);
+        if (mdxLeafTags.has(node.name) && node.children.length) {
+          issue(`${node.name} cannot have children`, node);
+        }
         if ((node.name === 'details' || node.name === 'summary') && node.attributes.length) {
           issue(`MDX tag ${node.name} does not accept attributes`, node);
         }
         const schema = atlasAttributes.get(node.name);
         const attributes = new Map();
         for (const attribute of node.attributes) {
+          const name = attribute.type === 'mdxJsxAttribute' ? attribute.name.toLowerCase() : null;
+          if (data?.feature_bundle && allowlist.has(node.name) && name === 'hidden') {
+            issue('MDX hidden attribute is forbidden on bundled pages', attribute);
+          }
           if (attribute.type !== 'mdxJsxAttribute' || typeof attribute.value !== 'string') {
             issue('MDX requires plain string literal attributes', attribute);
             continue;
           }
-          const name = attribute.name.toLowerCase();
           if (name.startsWith('on')) issue('MDX event handler attributes are forbidden', attribute);
           checkUrl(attribute.value, attribute, name === 'href' || name === 'src');
           if (schema) {
@@ -291,8 +315,24 @@ export function checkContent(root = defaultRoot, anchor, storybook) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const issues = checkContent();
-  for (const issue of issues) console.error(issue);
-  if (issues.length) process.exitCode = 1;
-  else console.log('MDX, frontmatter and content links passed.');
+  if (process.argv[2] === '--extract-evidence') {
+    process.stdin.setEncoding('utf8');
+    let input = '';
+    for await (const chunk of process.stdin) input += chunk;
+    const sources = JSON.parse(input);
+    const pages = sources.map((source) => {
+      try {
+        const { data, parseBody } = parsePage(source);
+        return { data, tree: evidenceTree(parseBody()) };
+      } catch (error) {
+        return { error: error.reason ?? error.message };
+      }
+    });
+    console.log(JSON.stringify(pages));
+  } else {
+    const issues = checkContent();
+    for (const issue of issues) console.error(issue);
+    if (issues.length) process.exitCode = 1;
+    else console.log('MDX, frontmatter and content links passed.');
+  }
 }

@@ -73,9 +73,25 @@ Model and deterministic verdicts are recommendations. A `verified` verdict from 
 
 1. Collect the source bundle, classify sources, and hash the collected material before drafting.
 2. Validate schemas, revisions, bundle IDs and source references.
-3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates, repository links and anchors, and `SourceRef` resolution against committed snapshots. The Finding pages require exact locator matches in the Finding bundle. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
+3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates, repository links and anchors, and `SourceRef` resolution against committed snapshots and feature bundles. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
 4. Submit a PR showing the source revision and review notes.
 5. Merge after human review and publish the approved static export.
+
+### Feature bundle frontmatter
+
+The offline gate requires an explicit `feature_bundle` wherever parsed content under `apps/docs/content/docs/` presents evidence. This includes Git or Storybook `SourceRef` components, `PropsTable`, `StoryList`, LikeC4 views with verified nodes, platform blob or tree links, and any verified `EvidenceStatus` badge. A page with verified frontmatter also requires a bundle. Moving a page between sections preserves this requirement. Historical sync logs follow the historical reference policy below.
+
+The validator names the navigation exceptions by exact path. They may omit the bundle while they contain only navigation and carry a non-verified status. Ordinary Storybook navigation outside verified claims is allowed. The Data and API index cites source files and uses its own bundle. A declared bundle must exist and match the page's repository and revision. Use lowercase alphanumeric slugs with optional single hyphens or underscores between segments. A bound feature page at `features/<feature>.mdx` or under `features/<feature>/` uses `atlas/bundles/<feature>.json`. Companion flows, ERDs and DB references declare the bundle covering their evidence. The page layout renders `Revision` from frontmatter.
+
+Every Git SourceRef must match a bundled repository, revision and path. A line range must fit within one bundled excerpt or a whole-file item. A Git reference without lines requires a whole-file item. Storybook SourceRefs match an exact bundled Story ID, its observed revision and its batch revision. `PropsTable` requires the bundled export and variant Git locators and declared prop entries. `StoryList` requires every rendered Storybook docs and story ID in the bundle. The component reference pages use `components-pages`. A document SourceRef on a bound page serves as navigation and uses non-verified status. Use typed Git or Storybook SourceRefs for platform blob or tree links and Storybook deep links in a verified claim, including links authored with Markdown reference syntax.
+
+A verified `EvidenceStatus` badge requires at least one rendered, bundle-checked Git or Storybook SourceRef in its claim container. A heading has its own claim, even inside a list item. Other claim containers are the nearest Markdown list item, Markdown table row or native `<details>` block. A paragraph with an inline `TraceLayer` also serves as a claim container outside those structures. Author `EvidenceStatus` and `SourceRef` as leaves. Code examples, generated tables and navigation links cannot support a badge. The fixed status legends on the overview, token and platform atlas pages display swatches and still declare bundles. Reviewers check whether a citation supports the prose.
+
+Citations inside `Tabs`, `Tab`, `CodeBlockTabs` or `CodeBlockTab`, or in elements marked with `hidden` or `aria-hidden`, cannot support a verified badge. The Node gate rejects `hidden` on allowlisted wrappers on pages that declare a bundle.
+
+Each verified LikeC4 node in an embedded view requires a pinned GitHub blob link. The offline gate checks its model and rendered node links against the repository, revision, path and optional line range in the bundle bound to each page that renders the view.
+
+The Python evidence gate reads the same parsed MDX and frontmatter as the Node syntax gate. Install the pinned docs dependencies before running either gate. See [Add a feature page](../atlas/README.md#add-a-feature-page) for a complete example.
 
 ### Daily sync artifact
 
@@ -90,6 +106,8 @@ Draft searches the usage journal, its stored results, and proposal receipts on t
 The `docs-sync/*` branches are reserved for the workflow. After every non-dry inspection, the publisher reconciles open PRs from this repository's `docs-sync/YYYY-MM-DD` branches to the default branch. It refreshes and reconciles a PR opened by a maintainer from the compare link the same way it handles a PR opened by the bot. It reads each proposal's source SHA from the committed Git snapshot at the PR head and compares it with the inspection SHA using the platform commit graph exported by the read-only inspect job. A `skip`, a `hold`, or a projected tree that matches Hub default closes proposals at the same platform SHA or an ancestor, with the decision, both SHAs and the reason in a comment. Before each closure the publisher checks the live Hub default-branch head against the inspected Hub SHA. The batch branches remain available. An inspection at an ancestor of an open proposal exits successfully with a summary and leaves the newer proposal intact. Dry-run inspection produces reports without invoking the publisher.
 
 Published pages under `apps/docs/content/docs/decisions-operations/sync-log/` retain the source revision and line ranges of the batch that created them. If a later batch has the same date and document, its new log page includes the head SHA in the slug. The offline docs validator checks the format of historical `SourceRef` locators, the repository allowlist, and consistency with any page-level revision. Historical references are exempt from current snapshot revision and locator membership checks and from bundle membership checks.
+
+Verified badges in historical sync logs still require a visible Git or Storybook SourceRef in the same claim.
 
 Git paths that cannot be decoded as UTF-8 are excluded from citable snapshots. In `impact.json`, `uncitable_paths` lists these paths at head as escaped bytes. Changed paths and per-commit paths record those bytes in `uncitable_old_path` or `uncitable_new_path`.
 
