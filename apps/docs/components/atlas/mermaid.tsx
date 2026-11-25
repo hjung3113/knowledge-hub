@@ -41,12 +41,15 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
     edgeLabelBackground: accent, erEdgeLabelBackground: accent,
   };
 
+  const databaseReference = /^\s*%% atlas: db-reference\s*$/m.test(chart);
   // Keep the palette and sizing with each render when multiple diagrams update together.
   return [
     '---', 'config:', '  theme: base',
     `  themeVariables: ${JSON.stringify(variables)}`,
     '  layout: dagre',
-    '  flowchart: { useMaxWidth: false, nodeSpacing: 60, rankSpacing: 70, padding: 18, diagramPadding: 16, wrappingWidth: 260 }',
+    databaseReference
+      ? '  flowchart: { useMaxWidth: false, nodeSpacing: 16, rankSpacing: 64, padding: 12, diagramPadding: 16 }'
+      : '  flowchart: { useMaxWidth: false, nodeSpacing: 60, rankSpacing: 70, padding: 18, diagramPadding: 16, wrappingWidth: 260 }',
     '  sequence: { useMaxWidth: false, actorMargin: 70, messageMargin: 48, boxMargin: 16, boxTextMargin: 8, noteMargin: 14, diagramMarginY: 16 }',
     ...(compactEr
       ? [
@@ -60,6 +63,7 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
 export function Mermaid({ chart }: { chart: string }) {
   const id = `mermaid-${useId().replace(/[^\w-]/g, '')}`;
   const label = chart.match(/^\s*accTitle\s*:\s*(.+)$/m)?.[1].trim() ?? 'Mermaid 도식';
+  const databaseReference = /^\s*%% atlas: db-reference\s*$/m.test(chart);
   const theme = useDiagramTheme();
   const [result, setResult] = useState<DiagramViews | { error: true }>();
   const [overviewWidth, setOverviewWidth] = useState<number>();
@@ -141,7 +145,7 @@ export function Mermaid({ chart }: { chart: string }) {
           </div>
           <div className="hub-mermaid-overview" role="region" aria-label={label} tabIndex={0}
             aria-describedby={reducedOverview ? `${id}-overview-note` : undefined}>
-            <div ref={overview} className="hub-mermaid-art" style={{ inlineSize: diagram.width }}
+            <div ref={overview} className="hub-mermaid-art" style={{ inlineSize: databaseReference ? '100%' : diagram.width }}
               dangerouslySetInnerHTML={{ __html: diagram.svg }} />
           </div>
           {reducedOverview && (

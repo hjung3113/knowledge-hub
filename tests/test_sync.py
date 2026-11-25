@@ -998,6 +998,16 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(calls[-1][2], "20")
         self.assertIn(self.revisions["c"][:7], calls[-1][-1])
 
+    def test_database_catalog_is_the_only_managed_file_in_its_directory(self):
+        catalog = Path("atlas/db/catalog.json")
+        write(self.run / "tree", catalog, '{"tables": {}}\n')
+        write(self.run / "tree", catalog.with_name("unexpected.json"), "{}\n")
+        with self.assertRaisesRegex(ValueError, "unmanaged artifact path"):
+            self.run_publish(self.clone())
+        (self.run / "tree" / catalog.with_name("unexpected.json")).unlink()
+        self.run_publish(self.clone("database"))
+        self.assertEqual(git(self.remote, "show", f"{self.remote_tip()}:{catalog}"), '{"tables": {}}')
+
     def test_path_and_symlink_refusal(self):
         path = self.clone()
         forbidden = write(self.run / "tree", ".github/workflows/forbidden.yml", "forbidden")

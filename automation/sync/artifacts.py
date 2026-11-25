@@ -76,7 +76,7 @@ def validate_impact(impact):
 def managed_directory(relative):
     parts = relative.parts
     roots = [ATLAS / name for name in ("snapshots", "specs", "bundles", "catalog", "proposals")] + [CONTENT]
-    if relative in (JOURNAL_RESULTS.parent, JOURNAL_RESULTS):
+    if relative in (JOURNAL_RESULTS.parent, JOURNAL_RESULTS, ATLAS / "db"):
         return True
     return bool(parts) and valid_segments(relative) and any(
         relative.is_relative_to(root) or root.is_relative_to(relative) for root in roots
@@ -95,6 +95,8 @@ def managed_path(relative):
         return False
     if relative.parent == JOURNAL_RESULTS:
         return bool(JOURNAL_RESULT_NAME.fullmatch(relative.name))
+    if relative == ATLAS / "db/catalog.json":
+        return True
     if relative.is_relative_to(ATLAS):
         return (len(relative.parts) >= 3 and relative.parts[1] in {"snapshots", "specs", "bundles", "catalog", "proposals"}
                 and relative.suffix == ".json")

@@ -13,6 +13,8 @@ import yaml
 
 from automation.collectors._git import read_tree_blobs, verify_commit_exists
 from automation.collectors.bundle import export_bundle, load_policy, vc
+from automation.collectors.db_schema import regenerate as regenerate_database
+from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DIR, page_verification
 from automation.collectors.glossary import (
     GLOSSARY_DIR, load_hub_pages, parse_glossary, read_glossary_from_git, render_glossary_files, write_or_check,
 )
@@ -126,6 +128,7 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
         write_json(tree / relative, spec)
     reviews = []
     glossary_bundle = None
+    database = None
     for path, spec, document in specs:
         new_spec = dict(spec, revision=impact["head"], locators=[
             {key: value for key, value in source["new"].items() if key not in {"content_hash", "observed_revision"}}
@@ -139,6 +142,8 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
         )
         if bundle["bundle_id"] == "glossary":
             glossary_bundle = bundle
+        if bundle["bundle_id"] == "database":
+            database = document, bundle
         catalog = ATLAS / "catalog" / path.name
         if (root / catalog).is_file():
             repin_catalog(root / catalog, tree / catalog, document, impact)
@@ -154,6 +159,8 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
     for page in sorted((root / DOCS).rglob("*.mdx")):
         if page.is_relative_to(root / DOCS / LOG) or page.is_relative_to(root / DOCS / GLOSSARY_DIR):
             continue
+        if database and page.is_relative_to(root / DATABASE_DIR):
+            continue
         text = page.read_bytes().decode("utf-8")
         updated = repin_page(text, refs, impact["repository"], impact["base"], impact["head"], impact["batch_date"])
         if updated != text:
@@ -162,6 +169,12 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
             target.write_bytes(updated.encode("utf-8"))
     slugs = [change_summary(root, tree, impact, document, bundle, out) for document, bundle in reviews]
     sync_log_navigation(root, tree, slugs)
+    if database:
+        document, bundle = database
+        status, verified_at = page_verification(root)
+        if document["decision"] == "review":
+            status = "draft"
+        regenerate_database(repo, snapshots, bundle, tree, baseline=root, status=status, verified_at=verified_at)
     if glossary_bundle:
         source, = glossary_bundle["sources"]
         revision = glossary_bundle["revision"]

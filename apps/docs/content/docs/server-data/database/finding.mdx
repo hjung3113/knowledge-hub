@@ -1,0 +1,393 @@
+---
+title: Finding 스키마
+description: 문제 기록과 댓글, 근거 하이라이트를 저장하는 테이블
+full: true
+status: verified
+feature_bundle: database
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: 2026-11-25
+---
+
+구현에서 업무에서 발견한 문제와 개선 단서를 기록합니다. 본문, 댓글, 근거 하이라이트를 별도 테이블에 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" />
+
+## 테이블 관계
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: Finding 스키마 내부의 테이블 관계
+    direction LR
+    evidence_highlights["evidence_highlights"]
+    finding_comments["finding_comments"]
+    findings["findings"]
+    findings ||..o{ evidence_highlights : 참조
+    findings ||..o{ finding_comments : 참조
+```
+
+같은 스키마 안의 외래 키를 표시합니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+- [` evidence_highlights `](#evidence_highlights)
+- [` finding_comments `](#finding_comments)
+- [` findings `](#findings)
+
+## evidence_highlights
+
+구현에서 문제를 뒷받침하는 근거의 종류와 인용 또는 요약을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" /> [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L134-L184)
+
+### 열
+
+| SQL 열 | 타입 | NULL 제약 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 필수 | ` .defaultRandom() ` |
+| ` workspace_id ` | ` uuid ` | 필수 | — |
+| ` finding_id ` | ` uuid ` | 필수 | — |
+| ` primary_managed_system_id ` | ` uuid ` | 필수 | — |
+| ` source_type ` | ` text ` | 필수 | — |
+| ` source_id ` | ` uuid ` | 허용 | — |
+| ` approved_excerpt_id ` | ` uuid ` | 허용 | — |
+| ` quote_or_summary ` | ` text ` | 허용 | — |
+| ` analytics_area_id ` | ` uuid ` | 허용 | — |
+| ` sentiment ` | ` text ` | 허용 | — |
+| ` importance ` | ` text ` | 허용 | — |
+| ` created_by ` | ` uuid ` | 필수 | — |
+| ` created_at ` | ` timestamp with time zone ` | 필수 | ` .defaultNow() ` |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L137-L137) ` .primaryKey() `
+
+- 고유 제약 ` evidence_highlights_workspace_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L162-L162) ` unique('evidence_highlights_workspace_id_uq').on(t.workspaceId, t.id) `
+
+- 인덱스 ` evidence_highlights_workspace_finding_idx ` · ` workspace_id `, ` finding_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L163-L166)
+
+```ts
+index('evidence_highlights_workspace_finding_idx').on(
+      t.workspaceId,
+      t.findingId,
+    )
+```
+
+
+- 체크 제약 ` evidence_highlights_source_type_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L167-L170)
+
+```ts
+check(
+      'evidence_highlights_source_type_check',
+      sql`${t.sourceType} in ('voc','survey_response','note')`,
+    )
+```
+
+
+- 체크 제약 ` evidence_highlights_source_id_required_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L171-L174)
+
+```ts
+check(
+      'evidence_highlights_source_id_required_check',
+      sql`(${t.sourceType} = 'survey_response' and ${t.sourceId} is null and ${t.approvedExcerptId} is null and ${t.quoteOrSummary} is null) or (${t.sourceType} = 'note' and ${t.sourceId} is null and ${t.approvedExcerptId} is null and ${t.quoteOrSummary} is not null) or (${t.sourceType} = 'voc' and ${t.sourceId} is not null and ${t.approvedExcerptId} is null and ${t.quoteOrSummary} is not null)`,
+    )
+```
+
+
+- 체크 제약 ` evidence_highlights_sentiment_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L175-L178)
+
+```ts
+check(
+      'evidence_highlights_sentiment_check',
+      sql`${t.sentiment} is null or ${t.sentiment} in ('negative','neutral','positive')`,
+    )
+```
+
+
+- 체크 제약 ` evidence_highlights_importance_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L179-L182)
+
+```ts
+check(
+      'evidence_highlights_importance_check',
+      sql`${t.importance} is null or ${t.importance} in ('low','medium','high')`,
+    )
+```
+
+
+### 참조하는 테이블
+
+- ` core.workspaces ` (` id `) ← ` workspace_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L140-L140)
+- [` finding.findings `](#findings) (` id `) ← ` finding_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L143-L143)
+- ` core.managed_systems ` (` id `) ← ` primary_managed_system_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L146-L146)
+- ` survey.survey_response_excerpt_approvals ` (` id `) ← ` approved_excerpt_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L149-L151)
+- ` core.analytics_areas ` (` id `) ← ` analytics_area_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L153-L153)
+- ` core.actors ` (` id `) ← ` created_by ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L158-L158)
+
+### 참조하는 쪽 테이블
+
+- ` survey.highlight_response_bindings ` (` workspace_id `, ` highlight_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L335-L339)
+
+### 사용처
+
+[Finding 기능 ERD](/docs/features/finding/erd/)
+
+- ` GET /findings/:id/evidence-highlights ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L346-L370) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/evidence.ts#L331-L412) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L301-L316)
+- ` POST /findings/:id/evidence-highlights ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L308-L344) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/evidence.ts#L99-L197) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L141-L175)
+- ` POST /findings/:id/survey-evidence ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L269-L307) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/evidence.ts#L199-L313) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L141-L175)
+
+### 관련 마이그레이션
+
+- [` 0021_evidence_highlights.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0021_evidence_highlights.sql)
+- [` 0040_evidence_highlight_approval_identity.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0040_evidence_highlight_approval_identity.sql)
+- [` 0059_survey_finding_provenance.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql)
+- [` 0065_evidence_inventory_batch.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0065_evidence_inventory_batch.sql)
+- [` 0066_survey_evidence_attachment.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0066_survey_evidence_attachment.sql)
+
+## finding_comments
+
+구현에서 댓글과 상태 변경 기록을 함께 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" /> [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L94-L132)
+
+### 열
+
+| SQL 열 | 타입 | NULL 제약 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 필수 | ` .defaultRandom() ` |
+| ` workspace_id ` | ` uuid ` | 필수 | — |
+| ` finding_id ` | ` uuid ` | 필수 | — |
+| ` actor_id ` | ` uuid ` | 필수 | — |
+| ` kind ` | ` text ` | 필수 | ` 'note' ` |
+| ` from_status ` | ` text ` | 허용 | — |
+| ` to_status ` | ` text ` | 허용 | — |
+| ` body_rich_content ` | ` jsonb ` | 필수 | — |
+| ` created_at ` | ` timestamp with time zone ` | 필수 | ` .defaultNow() ` |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L97-L97) ` .primaryKey() `
+
+- 인덱스 ` finding_comments_finding_created_idx ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L114-L118)
+
+```ts
+index('finding_comments_finding_created_idx').on(
+      t.findingId,
+      t.createdAt.desc(),
+      t.id.desc(),
+    )
+```
+
+
+- 체크 제약 ` finding_comments_kind_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L119-L119) `` check('finding_comments_kind_check', sql`${t.kind} in ('note','status_change')`) ``
+
+- 체크 제약 ` finding_comments_status_pair_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L120-L130)
+
+```ts
+check(
+      'finding_comments_status_pair_check',
+      sql`(
+        (${t.kind} = 'note' and ${t.fromStatus} is null and ${t.toStatus} is null)
+        or (
+          ${t.kind} = 'status_change'
+          and ${t.fromStatus} in ('draft','active','not_actionable','converted','archived')
+          and ${t.toStatus} in ('draft','active','not_actionable','converted','archived')
+        )
+      )`,
+    )
+```
+
+
+### 참조하는 테이블
+
+- ` core.workspaces ` (` id `) ← ` workspace_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L100-L100)
+- [` finding.findings `](#findings) (` id `) ← ` finding_id ` · 삭제 동작 ` cascade ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L103-L103)
+- ` core.actors ` (` id `) ← ` actor_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L106-L106)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 사용처
+
+[Finding 기능 ERD](/docs/features/finding/erd/)
+
+- ` GET /findings/:id/comments ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L157-L188) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/comments.ts#L87-L118) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L247-L279)
+- ` PATCH /findings/:id ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L229-L267) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L168-L373) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L218-L245)
+- ` POST /findings/:id/comments ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L190-L227) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/comments.ts#L120-L212) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L218-L245)
+
+### 관련 마이그레이션
+
+- [` 0048_finding_task_comments.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0048_finding_task_comments.sql)
+
+## findings
+
+구현에서 발견한 문제의 제목과 요약, 상태, 담당자와 주요 관리 시스템을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" /> [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L21-L92)
+
+### 열
+
+| SQL 열 | 타입 | NULL 제약 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 필수 | ` .defaultRandom() ` |
+| ` workspace_id ` | ` uuid ` | 필수 | — |
+| ` display_id ` | ` text ` | 필수 | — |
+| ` primary_managed_system_id ` | ` uuid ` | 필수 | — |
+| ` title ` | ` text ` | 필수 | — |
+| ` owner_actor_id ` | ` uuid ` | 허용 | — |
+| ` owner_team_id ` | ` uuid ` | 허용 | — |
+| ` summary ` | ` text ` | 필수 | — |
+| ` source_type ` | ` text ` | 필수 | — |
+| ` source_id ` | ` uuid ` | 허용 | — |
+| ` evidence_count ` | ` integer ` | 필수 | ` 0 ` |
+| ` severity ` | ` text ` | 필수 | — |
+| ` confidence ` | ` text ` | 허용 | — |
+| ` status ` | ` text ` | 필수 | ` 'draft' ` |
+| ` analytics_area_id ` | ` uuid ` | 허용 | — |
+| ` linked_task_id ` | ` uuid ` | 허용 | — |
+| ` linked_milestone_id ` | ` uuid ` | 허용 | — |
+| ` created_by ` | ` uuid ` | 필수 | — |
+| ` created_at ` | ` timestamp with time zone ` | 필수 | ` .defaultNow() ` |
+| ` updated_at ` | ` timestamp with time zone ` | 필수 | ` .defaultNow() ` |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L24-L24) ` .primaryKey() `
+
+- 인덱스 ` findings_recovery_active_idx ` · ` workspace_id `, ` primary_managed_system_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L54-L56)
+
+```ts
+index('findings_recovery_active_idx')
+      .on(t.workspaceId, t.primaryManagedSystemId, t.id)
+      .where(sql`${t.status} = 'active' AND ${t.linkedTaskId} IS NULL`)
+```
+
+
+- 고유 제약 ` findings_workspace_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L57-L57) ` unique('findings_workspace_id_uq').on(t.workspaceId, t.id) `
+
+- 체크 제약 ` findings_responsibility_xor_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L58-L61)
+
+```ts
+check(
+      'findings_responsibility_xor_check',
+      sql`${t.ownerActorId} IS NULL OR ${t.ownerTeamId} IS NULL`,
+    )
+```
+
+
+- 고유 인덱스 ` findings_workspace_display_id_uq ` · ` workspace_id `, ` display_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L62-L65)
+
+```ts
+uniqueIndex('findings_workspace_display_id_uq').on(
+      t.workspaceId,
+      t.displayId,
+    )
+```
+
+
+- 인덱스 ` findings_workspace_managed_system_idx ` · ` workspace_id `, ` primary_managed_system_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L66-L69)
+
+```ts
+index('findings_workspace_managed_system_idx').on(
+      t.workspaceId,
+      t.primaryManagedSystemId,
+    )
+```
+
+
+- 체크 제약 ` findings_source_type_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L70-L73)
+
+```ts
+check(
+      'findings_source_type_check',
+      sql`${t.sourceType} in ('voc','voc_cluster','survey','survey_response','manual')`,
+    )
+```
+
+
+- 체크 제약 ` findings_source_id_required_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L74-L77)
+
+```ts
+check(
+      'findings_source_id_required_check',
+      sql`(${t.sourceType} = 'survey_response' and ${t.sourceId} is null) or (${t.sourceType} = 'manual') or (${t.sourceType} in ('voc','voc_cluster','survey') and ${t.sourceId} is not null)`,
+    )
+```
+
+
+- 체크 제약 ` findings_evidence_count_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L78-L78) `` check('findings_evidence_count_check', sql`${t.evidenceCount} >= 0`) ``
+
+- 체크 제약 ` findings_severity_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L79-L82)
+
+```ts
+check(
+      'findings_severity_check',
+      sql`${t.severity} in ('low','medium','high','critical')`,
+    )
+```
+
+
+- 체크 제약 ` findings_confidence_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L83-L86)
+
+```ts
+check(
+      'findings_confidence_check',
+      sql`${t.confidence} is null or ${t.confidence} in ('low','medium','high')`,
+    )
+```
+
+
+- 체크 제약 ` findings_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L87-L90)
+
+```ts
+check(
+      'findings_status_check',
+      sql`${t.status} in ('draft','active','not_actionable','converted','archived')`,
+    )
+```
+
+
+### 참조하는 테이블
+
+- ` core.workspaces ` (` id `) ← ` workspace_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L27-L27)
+- ` core.managed_systems ` (` id `) ← ` primary_managed_system_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L31-L31)
+- ` core.actors ` (` id `) ← ` owner_actor_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L33-L33)
+- ` core.teams ` (` id `) ← ` owner_team_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L34-L34)
+- ` core.analytics_areas ` (` id `) ← ` analytics_area_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L42-L42)
+- ` task.milestones ` (` id `) ← ` linked_milestone_id ` · 삭제 동작 ` restrict ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L44-L46)
+- ` core.actors ` (` id `) ← ` created_by ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L49-L49)
+
+### 참조하는 쪽 테이블
+
+- [` finding.finding_comments `](#finding_comments) (` finding_id `) → ` id ` · 삭제 동작 ` cascade ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L103-L103)
+- [` finding.evidence_highlights `](#evidence_highlights) (` finding_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L143-L143)
+- ` survey.finding_response_bindings ` (` workspace_id `, ` finding_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L299-L303)
+
+### 사용처
+
+[Finding 기능 ERD](/docs/features/finding/erd/)
+
+- ` GET /findings ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L88-L129) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L100-L166) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L180-L186) · [쿼리 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L158-L179)
+- ` GET /findings/:id ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L131-L155) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L65-L81) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82)
+- ` GET /findings/:id/comments ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L157-L188) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/comments.ts#L87-L118) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82)
+- ` GET /findings/:id/evidence-highlights ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L346-L370) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/evidence.ts#L331-L412) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82)
+- ` PATCH /findings/:id ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L229-L267) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L168-L373) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82) · [쿼리 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L123-L139) · [쿼리 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L364-L381) · [쿼리 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L194-L216)
+- ` POST /findings/:id/comments ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L190-L227) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/comments.ts#L120-L212) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82) · [쿼리 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L123-L139)
+- ` POST /findings/:id/evidence-highlights ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L308-L344) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/evidence.ts#L99-L197) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L177-L192) · [쿼리 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L123-L139)
+- ` POST /findings/:id/link-evidence ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L372-L405) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/evidence.ts#L413-L464) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L123-L139)
+- ` POST /findings/:id/link-task ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L407-L445) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/record.ts#L375-L514) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L123-L139) · [쿼리 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L281-L299)
+- ` POST /findings/:id/survey-evidence ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/routes.ts#L269-L307) · [서비스](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/evidence.ts#L199-L313) · [쿼리 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82) · [쿼리 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L177-L192) · [쿼리 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/findings/repo.ts#L123-L139)
+
+### 관련 마이그레이션
+
+- [` 0020_finding_foundation.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0020_finding_foundation.sql)
+- [` 0021_evidence_highlights.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0021_evidence_highlights.sql)
+- [` 0027_display_id_scheme.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0027_display_id_scheme.sql)
+- [` 0028_display_id_not_null.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0028_display_id_not_null.sql)
+- [` 0039_survey_response_evidence_access.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0039_survey_response_evidence_access.sql)
+- [` 0048_finding_task_comments.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0048_finding_task_comments.sql)
+- [` 0049_milestone_domain.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0049_milestone_domain.sql)
+- [` 0052_outcome_follow_up_decisions.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0052_outcome_follow_up_decisions.sql)
+- [` 0053_outcome_follow_up_read.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0053_outcome_follow_up_read.sql)
+- [` 0059_survey_finding_provenance.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql)
+- [` 0060_responsibility_defaults.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0060_responsibility_defaults.sql)
+- [` 0064_canonical_read_boundary.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0064_canonical_read_boundary.sql)
+- [` 0066_survey_evidence_attachment.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0066_survey_evidence_attachment.sql)
+- [` 0067_recovery_read_indexes.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0067_recovery_read_indexes.sql)
+
+## 확인 필요
+
+데이터 계약의 Evidence Highlight 항목에는 `source_title`과 `source_meta`가 있습니다. 구현의 `finding.evidence_highlights` 열 선언에는 두 이름이 없습니다. 이 항목이 테이블 열을 설명하는지 조회 응답 필드를 설명하는지 확인이 필요합니다. 데이터 계약 문서에서 이 항목의 Decided / Candidate / Open 상태는 확인되지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/product/features/15-data-contracts.md" />
+
+데이터 계약의 Finding 항목은 수동 생성 시 `source_id`가 비어 있다고 설명합니다. 구현의 체크 제약은 수동 생성 분기에서 `source_id`가 비어야 한다는 조건을 두지 않습니다. 데이터 계약 문서에서 이 항목의 Decided / Candidate / Open 상태는 확인되지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/product/features/15-data-contracts.md" />

@@ -1,0 +1,155 @@
+{
+  "database": {
+    "text": "구현에서 플랫폼 서버는 작업공간과 사용자 정보, 기능에서 생성한 업무 기록을 PostgreSQL에 저장합니다. 스키마는 데이터베이스에서 테이블을 이름 공간별로 묶는 단위입니다.",
+    "sources": [
+      "apps/platform-api/docs/04-database-and-migrations.md",
+      "apps/platform-api/src/db/schema/core.ts"
+    ]
+  },
+  "schemas": {
+    "core": [
+      "구현에서 작업공간, 사용자, 팀, 관리 시스템과 공통 감사 기록을 저장합니다.",
+      "플랫폼 공통",
+      [
+        "apps/platform-api/src/db/schema/core.ts",
+        "apps/platform-api/src/db/schema/space-links.ts"
+      ]
+    ],
+    "dashboard": [
+      "구현에서 운영 복구 항목의 식별 정보와 이력, 표시 상태를 저장합니다.",
+      "대시보드",
+      [
+        "apps/platform-api/src/db/schema/dashboard.ts"
+      ]
+    ],
+    "eqv": [
+      "구현에서 설비 식별, 바인딩, 매핑 버전과 화면 배치를 저장합니다.",
+      "설비 시각화",
+      [
+        "apps/platform-api/src/db/schema/eqv.ts"
+      ]
+    ],
+    "finding": [
+      "구현에서 업무에서 발견한 문제와 개선 단서를 기록합니다. 본문, 댓글, 근거 하이라이트를 별도 테이블에 저장합니다.",
+      "Finding",
+      [
+        "apps/platform-api/src/db/schema/finding.ts"
+      ]
+    ],
+    "improvement": [
+      "구현에서 개선 아이템의 문제·조치와 대상, 변경 이력을 저장합니다.",
+      "개선 아이템",
+      [
+        "apps/platform-api/src/db/schema/improvement.ts"
+      ]
+    ],
+    "knowledge": [
+      "구현에서 설비 모델과 소프트웨어 버전, 모델 명세와 지식 항목의 개정 이력을 저장합니다.",
+      "로그 지식 허브",
+      [
+        "apps/platform-api/src/db/schema/knowledge.ts"
+      ]
+    ],
+    "log_datasets": [
+      "구현에서 검증에 쓰는 로그 데이터셋과 기준 결과, 회귀 검증 묶음과 실행 결과를 저장합니다.",
+      "표준 로그 개발",
+      [
+        "apps/platform-api/src/db/schema/log-datasets.ts"
+      ]
+    ],
+    "log_explorer": [
+      "구현에서 로그를 탐색하는 조사 기록과 조회에 필요한 조건을 저장합니다.",
+      "로그 탐색기",
+      [
+        "apps/platform-api/src/db/schema/log-explorer.ts"
+      ]
+    ],
+    "log_lifecycle": [
+      "구현에서 로그 개발 프로젝트와 검증 라운드, 실행 시도, 검증 이슈와 근거를 저장합니다.",
+      "표준 로그 개발",
+      [
+        "apps/platform-api/src/db/schema/log-lifecycle.ts"
+      ]
+    ],
+    "log_rules": [
+      "구현에서 로그 검증 규칙, 적용 대상과 규칙 묶음의 개정판을 저장합니다.",
+      "로그 검증 규칙",
+      [
+        "apps/platform-api/src/db/schema/log-rules.ts"
+      ]
+    ],
+    "permission": [
+      "구현에서 사용자 권한의 부여와 거부, 권한 요청과 그룹 공유를 저장합니다.",
+      "권한 관리",
+      [
+        "apps/platform-api/src/db/schema/permission.ts"
+      ]
+    ],
+    "platform": [
+      "구현에서 사용 기록, 화면 오류와 공지를 관리하고 사용자 설정과 저장한 보기를 보관합니다.",
+      "플랫폼 운영·개인 설정",
+      [
+        "apps/platform-api/src/db/schema/platform-preferences.ts",
+        "apps/platform-api/src/db/schema/platform-saved-views.ts",
+        "apps/platform-api/src/db/schema/platform.ts"
+      ]
+    ],
+    "survey": [
+      "구현에서 설문 문항과 응답, 승인된 발췌와 설문 후속 조치에 필요한 연결 정보를 저장합니다.",
+      "설문",
+      [
+        "apps/platform-api/src/db/schema/survey-recovery.ts",
+        "apps/platform-api/src/db/schema/survey.ts"
+      ]
+    ],
+    "task": [
+      "구현에서 작업, 마일스톤과 작업 댓글을 저장합니다.",
+      "작업",
+      [
+        "apps/platform-api/src/db/schema/task.ts"
+      ]
+    ],
+    "task_request": [
+      "구현에서 작업으로 전환하기 전 검토하는 요청과 요청 상태를 저장합니다.",
+      "작업 요청",
+      [
+        "apps/platform-api/src/db/schema/task-request.ts"
+      ]
+    ],
+    "voc": [
+      "구현에서 고객 의견, 첨부, 내부 댓글과 공개 진행 알림을 저장합니다.",
+      "VOC",
+      [
+        "apps/platform-api/src/db/schema/voc.ts"
+      ]
+    ],
+    "voc_cluster": [
+      "구현에서 관련된 고객 의견을 묶어 함께 다루는 그룹과 그 구성원을 저장합니다.",
+      "VOC 클러스터",
+      [
+        "apps/platform-api/src/db/schema/voc-cluster.ts"
+      ]
+    ]
+  },
+  "finding_tables": {
+    "findings": "구현에서 발견한 문제의 제목과 요약, 상태, 담당자와 주요 관리 시스템을 저장합니다.",
+    "finding_comments": "구현에서 댓글과 상태 변경 기록을 함께 저장합니다.",
+    "evidence_highlights": "구현에서 문제를 뒷받침하는 근거의 종류와 인용 또는 요약을 저장합니다."
+  },
+  "questions": [
+    {
+      "text": "데이터 계약의 Evidence Highlight 항목에는 `source_title`과 `source_meta`가 있습니다. 구현의 `finding.evidence_highlights` 열 선언에는 두 이름이 없습니다. 이 항목이 테이블 열을 설명하는지 조회 응답 필드를 설명하는지 확인이 필요합니다. 데이터 계약 문서에서 이 항목의 Decided / Candidate / Open 상태는 확인되지 않습니다.",
+      "sources": [
+        "docs/product/features/15-data-contracts.md",
+        "apps/platform-api/src/db/schema/finding.ts"
+      ]
+    },
+    {
+      "text": "데이터 계약의 Finding 항목은 수동 생성 시 `source_id`가 비어 있다고 설명합니다. 구현의 체크 제약은 수동 생성 분기에서 `source_id`가 비어야 한다는 조건을 두지 않습니다. 데이터 계약 문서에서 이 항목의 Decided / Candidate / Open 상태는 확인되지 않습니다.",
+      "sources": [
+        "docs/product/features/15-data-contracts.md",
+        "apps/platform-api/src/db/schema/finding.ts"
+      ]
+    }
+  ]
+}
