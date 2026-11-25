@@ -159,6 +159,7 @@ class InspectTests(unittest.TestCase):
         write_json(prose, {"database": {"text": "overview", "sources": ["contract"]},
                            "schemas": {"finding": ["role", "Finding", ["schema"]]},
                            "finding_tables": {"findings": {"label": "문제 기록", "text": "role", "sources": ["rule"]}},
+                           "page_descriptions": {"finding": "문제 기록을 저장하는 테이블"},
                            "questions": []})
         self.enterContext(patch("automation.collectors.db_schema_docs.PROSE_PATH", prose))
         return schema, contract, rule

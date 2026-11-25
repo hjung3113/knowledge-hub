@@ -1,0 +1,247 @@
+---
+title: dashboard 스키마
+description: 운영 복구 항목의 식별 정보와 이력, 표시 상태를 저장하는 테이블
+full: true
+status: verified
+feature_bundle: database
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: 2026-11-25
+---
+
+역할 설명은 고정 커밋 ` 5f443ae `의 구현을 기준으로 합니다.
+
+운영 복구 항목의 식별 정보와 이력, 표시 상태를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/dashboard.ts" />
+
+## 테이블 관계
+
+이 스키마의 테이블 사이에는 외래 키가 없습니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+- [복구 이력](#recovery_history)
+- [복구 항목 식별](#recovery_identities)
+- [복구 항목 표시 상태](#recovery_presentations)
+
+사용처에는 등록된 API 중에서 테이블 쿼리까지 호출 경로를 코드로 따라갈 수 있는 경우를 표시합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)로 받은 요청은 따라가지 않습니다.
+
+## 복구 이력 [#recovery_history]
+
+` recovery_history ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L47-L78)
+
+복구 항목이 해결되거나 철회된(`resolved`, `withdrawn`) 건을 발생 횟수, 시각, 근거 종류(`command`, `observation`)와 함께 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/dashboard.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | 자동으로 ID 생성 (` defaultRandom() `) |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` recovery_item_id ` | ` text ` | 불가 | — |
+| ` occurrence ` | ` integer ` | 불가 | — |
+| ` resolved_at ` | ` timestamp with time zone ` | 불가 | — |
+| ` outcome ` | ` text ` | 불가 | — |
+| ` evidence ` | ` text ` | 불가 | — |
+| ` action ` | ` text ` | 가능 | — |
+| ` actor_id ` | ` uuid ` | 가능 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L50-L50) ` .primaryKey() `
+
+- 체크 제약 ` recovery_history_outcome_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L69-L72)
+
+```ts
+check(
+      'recovery_history_outcome_check',
+      sql`${t.outcome} IN ('resolved', 'withdrawn')`,
+    )
+```
+
+
+- 체크 제약 ` recovery_history_evidence_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L73-L76)
+
+```ts
+check(
+      'recovery_history_evidence_check',
+      sql`${t.evidence} IN ('command', 'observation') AND (${t.evidence} = 'command' OR (${t.actorId} IS NULL AND ${t.action} IS NULL))`,
+    )
+```
+
+
+- 고유 인덱스 ` recovery_history_occurrence_uq ` · ` workspace_id `, ` recovery_item_id `, ` occurrence ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L98-L98) ` CREATE UNIQUE INDEX "recovery_history_occurrence_uq" ON "dashboard"."recovery_history" USING btree ("workspace_id","recovery_item_id","occurrence"); `
+
+- 인덱스 ` recovery_history_window_idx ` · ` workspace_id `, ` resolved_at `, ` id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L99-L99) ` CREATE INDEX "recovery_history_window_idx" ON "dashboard"."recovery_history" USING btree ("workspace_id","resolved_at","id"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L87-L87)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 사용처 [#recovery_history-api]
+
+- ` GET /dashboard/recovery-history ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L43-L56)
+- ` GET /dashboard/recovery-items/:id ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L130-L152)
+- ` PATCH /dashboard/recovery-items/:id/presentation ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L25-L42)
+
+<details>
+<summary>테이블 쿼리까지의 호출 경로</summary>
+
+- ` GET /dashboard/recovery-history `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1146-L1232) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1191-L1201)
+- ` GET /dashboard/recovery-items/:id `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1048-L1060) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1066-L1098) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1073-L1083)
+- ` PATCH /dashboard/recovery-items/:id/presentation `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1099-L1145) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1048-L1060) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1066-L1098) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1073-L1083)
+
+</details>
+
+### 관련 마이그레이션 [#recovery_history-migrations]
+
+- [` 0068_recovery_presentation_history.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql)
+- [` 0069_recovery_durable_references.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0069_recovery_durable_references.sql)
+
+## 복구 항목 식별 [#recovery_identities]
+
+` recovery_identities ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L17-L46)
+
+복구 항목의 식별자(`recovery_item_id`)와 분류, 원본 ID, 관리 시스템, 발생 횟수(`occurrence`), 상태(`active`, `resolved`, `withdrawn`)를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/dashboard.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` recovery_item_id ` | ` text ` | 불가 | — |
+| ` category ` | ` text ` | 불가 | — |
+| ` source_id ` | ` uuid ` | 불가 | — |
+| ` managed_system_id ` | ` uuid ` | 가능 | — |
+| ` occurrence ` | ` integer ` | 불가 | — |
+| ` state ` | ` text ` | 불가 | — |
+| ` observed_at ` | ` timestamp with time zone ` | 불가 | 현재 시각 (` defaultNow() `) |
+
+### 제약과 인덱스
+
+- 기본 키  · ` workspace_id `, ` recovery_item_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L32-L32) ` primaryKey({ columns: [t.workspaceId, t.recoveryItemId] }) `
+
+- 체크 제약 ` recovery_identity_occurrence_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L40-L40) `` check('recovery_identity_occurrence_check', sql`${t.occurrence} > 0`) ``
+
+- 체크 제약 ` recovery_identity_state_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L41-L44)
+
+```ts
+check(
+      'recovery_identity_state_check',
+      sql`${t.state} IN ('active', 'resolved', 'withdrawn')`,
+    )
+```
+
+
+- 고유 인덱스 ` recovery_identity_source_uq ` · ` workspace_id `, ` category `, ` source_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L100-L100) ` CREATE UNIQUE INDEX "recovery_identity_source_uq" ON "dashboard"."recovery_identities" USING btree ("workspace_id","category","source_id"); `
+
+- 인덱스 ` recovery_identity_scope_idx ` · ` workspace_id `, ` managed_system_id `, ` category `, ` state ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L101-L101) ` CREATE INDEX "recovery_identity_scope_idx" ON "dashboard"."recovery_identities" USING btree ("workspace_id","managed_system_id","category","state"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L89-L89)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 사용처 [#recovery_identities-api]
+
+- ` GET /dashboard/recovery-history ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L43-L56)
+- ` GET /dashboard/recovery-items ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L102-L129)
+- ` GET /dashboard/recovery-items/:id ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L130-L152)
+- ` PATCH /dashboard/recovery-items/:id/presentation ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L25-L42)
+
+<details>
+<summary>테이블 쿼리까지의 호출 경로</summary>
+
+- ` GET /dashboard/recovery-history `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1146-L1232) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1191-L1201)
+- ` GET /dashboard/recovery-items `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L986-L1047) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1006-L1014)
+- ` GET /dashboard/recovery-items/:id `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1048-L1060) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1066-L1098) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1073-L1083)
+- ` PATCH /dashboard/recovery-items/:id/presentation `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1099-L1145) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1118-L1121)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1099-L1145) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1123-L1124)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1099-L1145) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1128-L1129)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1099-L1145) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1048-L1060) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1066-L1098) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1073-L1083)
+
+</details>
+
+### 관련 마이그레이션 [#recovery_identities-migrations]
+
+- [` 0068_recovery_presentation_history.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql)
+- [` 0069_recovery_durable_references.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0069_recovery_durable_references.sql)
+
+## 복구 항목 표시 상태 [#recovery_presentations]
+
+` recovery_presentations ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L79-L103)
+
+사용자별로 복구 항목을 어떻게 표시할지(`visible`, `muted`, `snoozed`)와 미루기 종료 시각(`snoozed_until`)을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/dashboard.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` recovery_item_id ` | ` text ` | 불가 | — |
+| ` actor_id ` | ` uuid ` | 불가 | — |
+| ` occurrence ` | ` integer ` | 불가 | — |
+| ` state ` | ` text ` | 불가 | — |
+| ` snoozed_until ` | ` timestamp with time zone ` | 가능 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` workspace_id `, ` recovery_item_id `, ` actor_id `, ` occurrence ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L92-L92) ` primaryKey({ columns: [t.workspaceId, t.recoveryItemId, t.actorId, t.occurrence] }) `
+
+- 체크 제약 ` recovery_presentation_state_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/dashboard.ts#L98-L101)
+
+```ts
+check(
+      'recovery_presentation_state_check',
+      sql`(${t.state} IN ('visible', 'muted') AND ${t.snoozedUntil} IS NULL) OR (${t.state} = 'snoozed' AND ${t.snoozedUntil} IS NOT NULL)`,
+    )
+```
+
+
+- 인덱스 ` recovery_presentation_actor_idx ` · ` workspace_id `, ` actor_id `, ` recovery_item_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L102-L102) ` CREATE INDEX "recovery_presentation_actor_idx" ON "dashboard"."recovery_presentations" USING btree ("workspace_id","actor_id","recovery_item_id"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L91-L91)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 사용처 [#recovery_presentations-api]
+
+- ` GET /dashboard/recovery-history ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L43-L56)
+- ` GET /dashboard/recovery-items ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L102-L129)
+- ` GET /dashboard/recovery-items/:id ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L130-L152)
+- ` PATCH /dashboard/recovery-items/:id/presentation ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/routes.ts#L25-L42)
+
+<details>
+<summary>테이블 쿼리까지의 호출 경로</summary>
+
+- ` GET /dashboard/recovery-history `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1146-L1232) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1191-L1201)
+- ` GET /dashboard/recovery-items `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L986-L1047) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1006-L1014)
+- ` GET /dashboard/recovery-items/:id `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1048-L1060) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1066-L1098) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1073-L1083)
+- ` PATCH /dashboard/recovery-items/:id/presentation `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1099-L1145) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1138-L1142)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L183-L629) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L760-L1234) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1099-L1145) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1048-L1060) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1066-L1098) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/dashboard/service.ts#L1073-L1083)
+
+</details>
+
+### 관련 마이그레이션 [#recovery_presentations-migrations]
+
+- [` 0068_recovery_presentation_history.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql)
+- [` 0069_recovery_durable_references.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0069_recovery_durable_references.sql)
