@@ -17,6 +17,7 @@ from unittest.mock import patch
 import yaml
 
 from automation.collectors.bundle import vc
+from automation.collectors.glossary import parse_glossary, render_glossary_files
 from automation.collectors.snapshot import collect_snapshots
 from automation.render import one_line, render_proposal
 from automation.sync.artifacts import input_hash, write_json
@@ -98,6 +99,44 @@ class InspectTests(unittest.TestCase):
             "bundle_id": name, "target_doc_id": f"features/{name}", "repository": REPOSITORY,
             "revision": self.base, "locators": locators,
         })
+
+    def test_inspect_regenerates_glossary_from_new_blob_and_projected_docs(self):
+        folder = DOCS / "getting-started/glossary"
+        old = "## Language\n\n### 플랫폼 구성\n\n**Kernel**:\nOld definition.\n"
+        new = old.replace("**Kernel**", "\n**Kernel**").replace("Old definition.", "New definition.")
+        new += "\n- **ProjectedMarker** — Appears in the projected sync log.\n"
+        write(self.repo, "GLOSSARY.md", old)
+        self.base = commit(self.repo, "add glossary")
+        for filename in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / filename).unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        spec_path = self.hub / "atlas/specs/glossary.json"
+        self.spec("glossary", [locator("glossary-md", "GLOSSARY.md")])
+        write_json(spec_path, dict(vc.read_json(spec_path), target_doc_id="getting-started/glossary"))
+        self.spec("anchor", [locator("anchor", "edited.ts", 2)])
+        for name, content in render_glossary_files(parse_glossary(old), repository=REPOSITORY, revision=self.base).items():
+            write(self.hub, folder / name, content)
+
+        write(self.repo, "GLOSSARY.md", new)
+        write(self.repo, "edited.ts", "prefix\nnext\nstay\nend\n")
+        head = commit(self.repo, "ProjectedMarker updates the glossary and evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        write(self.repo, "GLOSSARY.md", old)  # A dirty checkout must not leak into the generation.
+        out = self.path / "glossary-sync"
+        self.assertEqual(inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)["decision"], "publish")
+        tree = out / "tree"
+        bundle = vc.read_json(tree / "atlas/bundles/glossary.json")
+        spec = vc.read_json(tree / "atlas/specs/glossary.json")
+        self.assertEqual((spec["revision"], bundle["revision"], bundle["sources"][0]["revision"]), (head, head, head))
+        for page in (tree / folder).glob("*.mdx"):
+            self.assertIn(f"source_revision: {head}", page.read_text())
+            self.assertNotIn(f"/blob/{self.base}/GLOSSARY.md", page.read_text())
+        topic = (tree / folder / "platform-architecture.mdx").read_text()
+        self.assertIn(f"New definition. |  | [#L6](https://github.com/{REPOSITORY}/blob/{head}/GLOSSARY.md#L6)", topic)
+        self.assertNotIn("Old definition.", topic)
+        self.assertIn("Appears in the projected sync log.", topic)
+        self.assertIn("](/docs/decisions-operations/sync-log/", topic)
+        self.assertIn("Old definition.", (self.hub / folder / "platform-architecture.mdx").read_text())
 
     def cite_view(self):
         folder = "apps/platform-api/migrations"

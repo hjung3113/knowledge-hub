@@ -127,6 +127,34 @@ test('trace table keeps layer and status badges intact and reserves room for the
   }
 });
 
+test('glossary table wrapping and link layout stay inside the glossary', () => {
+  const table = `<table><tr><th>용어</th><th>정의</th><th>피할 말</th><th>원문</th><th>허브 페이지</th></tr>
+    <tr><td>Kernel&#10;<code>@ap/kernel</code></td><td>정의</td><td></td>
+    <td><a href="/GLOSSARY.md#L1">#L1</a></td><td><a href="/docs/">개요</a></td></tr></table>`;
+  const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+  const { window } = new JSDOM(`<div class="prose">${table}</div><div class="prose hub-glossary">${table}</div>`);
+  try {
+    const { document } = window;
+    const style = document.createElement('style');
+    style.textContent = css.replace(/^@import .*;$/gm, '');
+    document.head.append(style);
+    const [plain, glossary] = document.querySelectorAll('table');
+    const cssOf = (scope, selector) => window.getComputedStyle(scope.querySelector(selector));
+    assert.notEqual(window.getComputedStyle(plain).inlineSize, '100%');
+    assert.notEqual(cssOf(plain, 'th').whiteSpace, 'nowrap');
+    assert.notEqual(cssOf(plain, 'td').overflowWrap, 'anywhere');
+    assert.notEqual(cssOf(plain, 'td:nth-child(4)').whiteSpace, 'nowrap');
+    assert.equal(window.getComputedStyle(glossary).inlineSize, '100%');
+    assert.equal(cssOf(glossary, 'th').whiteSpace, 'nowrap');
+    assert.equal(cssOf(glossary, 'td').whiteSpace, 'pre-line');
+    assert.equal(cssOf(glossary, 'td code').whiteSpace, 'nowrap');
+    assert.equal(cssOf(glossary, 'td:nth-child(4)').whiteSpace, 'nowrap');
+    assert.equal(cssOf(glossary, 'td:last-child a').display, 'block');
+  } finally {
+    window.close();
+  }
+});
+
 test('Finding diagram frames use the full available page width', () => {
   const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
   const frameRules = css.match(/\.hub-mermaid-overview\s*\{([^}]*)\}/)[1];

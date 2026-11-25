@@ -11,13 +11,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DOCS_DIR = ROOT / "apps/docs/content/docs"
-DEFAULT_OUT_DIR = DEFAULT_DOCS_DIR / "getting-started/glossary"
+GLOSSARY_DIR = Path("getting-started/glossary")
+DEFAULT_OUT_DIR = DEFAULT_DOCS_DIR / GLOSSARY_DIR
 DEFAULT_SPEC_PATH = ROOT / "atlas/specs/glossary.json"
 DEFAULT_REPOSITORY = "hjung3113/analytics-platform"
 DEFAULT_REVISION = "5f443aeff4ab5bba800ba19374b51366f81b370d"
 GLOSSARY_PATH = "GLOSSARY.md"
 
-KOREAN_PARTICLES = r"(?:은|는|이|가|을|를|의|에|에서|으로|로|과|와|도|만)"
+WORD_CHAR = r"A-Za-z0-9_가-힣"
+KOREAN_PARTICLES = (
+    r"(?:은|는|이|가|을|를|의|도|"
+    r"(?:에서|에|으로|로|부터|까지|에게|한테)(?:는|도|만|의)?|"
+    r"(?:과|와)(?:는|도|만)?|만(?:은|이|을|의|도)?)"
+)
+GENERIC_NAMES = {"플랫폼"}
 
 
 @dataclass(frozen=True)
@@ -103,7 +110,11 @@ SECTION_TO_TOPIC: dict[str, TopicSpec] = {
 _BLOCK_HEADER_RE = re.compile(r"^\*\*.+\*\*.*:$")
 _BULLET_TERM_RE = re.compile(r"^- (\*\*.+?\*\*[^—:]*)(?:\s*—\s*|:\s*)(.+)$")
 _INLINE_CODE_RE = re.compile(r"`([^`]*)`")
-_MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+_MD_INLINE_RE = re.compile(
+    r"`[^`]*`|(?<!\\)\[((?:`[^`]*`|\\.|[^\[\]`\\])+)\]\("
+)
+_RESOLUTION_RE = re.compile(r"\s+(?=Resolved\b)")
+_CODE_ANNOTATION_RE = re.compile(r"\s*\(((?:`[^`]*`|[^()`])*`[^`]+`(?:`[^`]*`|[^()`])*)\)")
 
 
 @dataclass(frozen=True)
@@ -116,6 +127,7 @@ class GlossaryTerm:
     codes: tuple[str, ...]
     definition: str
     avoid: str
+    resolution: str = ""
 
 
 @dataclass
@@ -135,17 +147,31 @@ class HubPage:
     url: str
     label: str
     search_text: str
+    topic_text: str
 
 
-def strip_markdown_links(text: str) -> str:
-    """Strip Markdown links `[label](url)` to `label` outside inline code spans."""
+def strip_markdown_links(text: str, *, keep_labels: bool = True) -> str:
+    """Strip inline links with balanced destinations, leaving code spans intact."""
     parts: list[str] = []
     pos = 0
-    for match in _INLINE_CODE_RE.finditer(text):
-        parts.append(_MD_LINK_RE.sub(r"\1", text[pos : match.start()]))
-        parts.append(match.group(0))
-        pos = match.end()
-    parts.append(_MD_LINK_RE.sub(r"\1", text[pos:]))
+    for match in _MD_INLINE_RE.finditer(text):
+        if match.start() < pos or match[1] is None:
+            continue
+        depth = 1
+        end = match.end()
+        while end < len(text) and depth:
+            ch = text[end]
+            end += 1
+            if ch == "\\":
+                end += 1
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+        if depth == 0:
+            parts.extend((text[pos:match.start()], match[1] if keep_labels else " "))
+            pos = end
+    parts.append(text[pos:])
     return "".join(parts)
 
 
@@ -319,7 +345,8 @@ def parse_glossary(text: str) -> ParsedGlossary:
         elif top_section == "Flagged Ambiguities" and line.startswith("- "):
             seen_sections.add("Flagged Ambiguities")
             parsed.terms_by_section.setdefault("Flagged Ambiguities", [])
-            body = re.sub(r"\s+", " ", strip_markdown_links(line[2:].strip())).strip()
+            body = line[2:].strip()
+            definition_text, *resolution = _RESOLUTION_RE.split(body, maxsplit=1)
             prefix = re.split(r"\s+(?:was|can|were)\b", body, maxsplit=1)[0]
             quoted = [q.strip() for q in re.findall(r'"([^"]+)"', prefix) if q.strip()]
             if not quoted:
@@ -333,8 +360,9 @@ def parse_glossary(text: str) -> ParsedGlossary:
                     header=header,
                     names=tuple(quoted),
                     codes=(),
-                    definition=body,
+                    definition=extract_first_sentence(definition_text),
                     avoid="",
+                    resolution=strip_markdown_links(resolution[0]) if resolution else "",
                 )
             )
             i += 1
@@ -385,12 +413,11 @@ def _extract_frontmatter_and_body(source: str) -> tuple[dict[str, str], str]:
     return meta, body
 
 
-def _clean_mdx_for_matching(title: str, description: str, body: str) -> str:
+def _clean_mdx_for_matching(body: str, *, keep_link_labels: bool = True) -> str:
     # Strip JSX tags/attributes so file paths or SHA hashes inside SourceRef do not match.
     cleaned = re.sub(r"<[A-Za-z][^>]*/>", " ", body)
     cleaned = re.sub(r"</?[A-Za-z][^>]*>", " ", cleaned)
-    cleaned = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cleaned)
-    return "\n".join(part for part in (title, description, cleaned) if part)
+    return strip_markdown_links(cleaned, keep_labels=keep_link_labels)
 
 
 def _page_url(rel_path: str) -> str:
@@ -401,13 +428,18 @@ def _page_url(rel_path: str) -> str:
     return "/docs/" + rel_path[: -len(".mdx")] + "/"
 
 
-def load_hub_pages(docs_dir: Path, exclude_rel_prefix: str = "getting-started/glossary") -> list[HubPage]:
-    """Load non-glossary MDX pages under docs_dir sorted by relative path."""
-    if not docs_dir.is_dir():
-        return []
+def load_hub_pages(docs_dir: Path, *, overlay_dir: Path | None = None) -> list[HubPage]:
+    """Load Hub pages in path order, with projected files replacing current ones."""
+    paths = {}
+    for directory in (docs_dir, overlay_dir):
+        if directory is not None:
+            paths.update((p.relative_to(directory), p) for pattern in ("*.mdx", "meta.json")
+                         for p in directory.rglob(pattern))
     meta_titles: dict[str, str] = {}
-    for meta_file in sorted(docs_dir.rglob("meta.json")):
-        rel_dir = meta_file.parent.relative_to(docs_dir).as_posix()
+    for relative, meta_file in paths.items():
+        if relative.name != "meta.json":
+            continue
+        rel_dir = relative.parent.as_posix()
         try:
             data = json.loads(meta_file.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -417,15 +449,14 @@ def load_hub_pages(docs_dir: Path, exclude_rel_prefix: str = "getting-started/gl
 
     raw_pages: list[tuple[str, str, str, str]] = []
     title_counts: dict[str, int] = {}
-    for path in sorted(docs_dir.rglob("*.mdx")):
-        rel = path.relative_to(docs_dir).as_posix()
-        if rel == f"{exclude_rel_prefix}.mdx" or rel.startswith(f"{exclude_rel_prefix}/"):
+    for relative, path in sorted(paths.items(), key=lambda item: item[0].as_posix()):
+        if relative.suffix != ".mdx" or relative == GLOSSARY_DIR.with_suffix(".mdx") or relative.is_relative_to(GLOSSARY_DIR):
             continue
         meta, body = _extract_frontmatter_and_body(path.read_text(encoding="utf-8"))
         title = meta.get("title") or path.stem
         description = meta.get("description", "")
         title_counts[title] = title_counts.get(title, 0) + 1
-        raw_pages.append((rel, title, description, body))
+        raw_pages.append((relative.as_posix(), title, description, body))
 
     hub_pages: list[HubPage] = []
     for rel, title, description, body in raw_pages:
@@ -434,15 +465,17 @@ def load_hub_pages(docs_dir: Path, exclude_rel_prefix: str = "getting-started/gl
             parent_rel = Path(rel).parent.as_posix()
             folder_title = meta_titles.get(parent_rel)
             if folder_title and folder_title != title:
-                label = f"{folder_title} · {title}"
+                label = f"{folder_title} › {title}"
             else:
-                label = f"{parent_rel}/{title}"
+                label = f"{parent_rel} › {title}"
+        headings = re.findall(r"^ {0,3}#{1,6}[ \t]+(.+)$", body, flags=re.MULTILINE)
         hub_pages.append(
             HubPage(
                 rel_path=rel,
                 url=_page_url(rel),
                 label=label,
-                search_text=_clean_mdx_for_matching(title, description, body),
+                search_text="\n".join((title, description, _clean_mdx_for_matching(body))),
+                topic_text=_clean_mdx_for_matching("\n".join((title, *headings)), keep_link_labels=False),
             )
         )
     return hub_pages
@@ -452,13 +485,8 @@ def _whole_word_pattern(token: str) -> re.Pattern[str]:
     escaped = re.escape(token)
     first = token[0]
     last = token[-1]
-    left = r"(?<![A-Za-z0-9_가-힣])" if re.match(r"[A-Za-z0-9_가-힣]", first) else ""
-    if "가" <= last <= "힣":
-        right = rf"{KOREAN_PARTICLES}?(?![A-Za-z0-9_가-힣])"
-    elif re.match(r"[A-Za-z0-9_]", last):
-        right = r"(?![A-Za-z0-9_])"
-    else:
-        right = ""
+    left = rf"(?<![{WORD_CHAR}])" if re.match(rf"[{WORD_CHAR}]", first) else ""
+    right = rf"{KOREAN_PARTICLES}?(?![{WORD_CHAR}])" if re.match(rf"[{WORD_CHAR}]", last) else ""
     return re.compile(left + escaped + right)
 
 
@@ -467,29 +495,41 @@ def match_hub_pages(term: GlossaryTerm, hub_pages: list[HubPage], limit: int = 5
     tokens = list(dict.fromkeys([*term.names, *term.codes]))
     if not tokens or not hub_pages:
         return []
-    patterns = [_whole_word_pattern(tok) for tok in tokens]
+    patterns = [(_whole_word_pattern(tok), tok in GENERIC_NAMES) for tok in tokens]
     matches: list[HubPage] = []
     for page in hub_pages:
-        if any(pat.search(page.search_text) for pat in patterns):
+        if any(pat.search(page.topic_text if generic else page.search_text) for pat, generic in patterns):
             matches.append(page)
             if len(matches) >= limit:
                 break
     return matches
 
 
-def _render_table(terms: list[GlossaryTerm], blob_base: str, hub_pages: list[HubPage]) -> list[str]:
+def _render_term_cell(header: str) -> str:
+    if not _INLINE_CODE_RE.search(header):
+        return _escape_mdx_outside_code(header)
+    # Unwrap code annotations while retaining prose qualifiers and compound term names.
+    header = _CODE_ANNOTATION_RE.sub(r" \1 ", header)
+    parts = re.split(r"(`[^`]+`)", header)
+    return "&#10;".join(
+        _escape_mdx_outside_code(part.strip(" ,·+/"))
+        for part in parts if part.strip(" ,·+/")
+    )
+
+
+def _render_table(terms: list[GlossaryTerm], blob_base: str, hub_pages: list[HubPage], *, ambiguities: bool) -> list[str]:
     lines = [
-        "| 용어 | 정의 | 피할 말 | 원문 | 허브 페이지 |",
+        f"| 용어 | 정의 | {'해결' if ambiguities else '피할 말'} | 원문 | 허브 페이지 |",
         "| --- | --- | --- | --- | --- |",
     ]
     for term in terms:
-        term_cell = _escape_mdx_outside_code(term.header)
+        term_cell = _render_term_cell(term.header)
         def_cell = _escape_mdx_outside_code(term.definition)
-        avoid_cell = _escape_mdx_outside_code(term.avoid) if term.avoid else ""
+        note_cell = _escape_mdx_outside_code(term.resolution if ambiguities else term.avoid)
         source_cell = f"[#L{term.line}]({blob_base}#L{term.line})"
         mentions = match_hub_pages(term, hub_pages)
-        hub_cell = " · ".join(f"[{_escape_mdx_outside_code(p.label)}]({p.url})" for p in mentions)
-        lines.append(f"| {term_cell} | {def_cell} | {avoid_cell} | {source_cell} | {hub_cell} |")
+        hub_cell = " ".join(f"[{_escape_mdx_outside_code(p.label)}]({p.url})" for p in mentions)
+        lines.append(f"| {term_cell} | {def_cell} | {note_cell} | {source_cell} | {hub_cell} |")
     return lines
 
 
@@ -528,10 +568,11 @@ def render_glossary_files(
     revision: str,
     bundle_id: str = "glossary",
     hub_pages: list[HubPage] | None = None,
+    source_path: str = GLOSSARY_PATH,
 ) -> dict[str, str]:
     """Render `meta.json`, `index.mdx`, and all topic `.mdx` files deterministically."""
     pages_hub = hub_pages or []
-    blob_base = f"https://github.com/{repository}/blob/{revision}/{GLOSSARY_PATH}"
+    blob_base = f"https://github.com/{repository}/blob/{revision}/{source_path}"
     files: dict[str, str] = {}
 
     meta = {
@@ -588,7 +629,8 @@ def render_glossary_files(
         for sec in spec.sections:
             terms = parsed.terms_by_section.get(sec, [])
             heading = "헷갈리기 쉬운 용어 (Flagged Ambiguities)" if sec == "Flagged Ambiguities" else sec
-            lines.extend(["", f"## {heading}"])
+            if spec.sections != (spec.title,):
+                lines.extend(["", f"## {heading}"])
             direct_terms: list[GlossaryTerm] = []
             subsection_order: list[str] = []
             by_subsection: dict[str, list[GlossaryTerm]] = {}
@@ -602,10 +644,10 @@ def render_glossary_files(
                     by_subsection[term.subsection].append(term)
             if direct_terms:
                 lines.append("")
-                lines.extend(_render_table(direct_terms, blob_base, pages_hub))
+                lines.extend(_render_table(direct_terms, blob_base, pages_hub, ambiguities=sec == "Flagged Ambiguities"))
             for sub in subsection_order:
                 lines.extend(["", f"### {sub}", ""])
-                lines.extend(_render_table(by_subsection[sub], blob_base, pages_hub))
+                lines.extend(_render_table(by_subsection[sub], blob_base, pages_hub, ambiguities=False))
         files[f"{spec.slug}.mdx"] = "\n".join(lines) + "\n"
 
     return files
@@ -636,32 +678,30 @@ def default_revision_from_spec(spec_path: Path = DEFAULT_SPEC_PATH) -> tuple[str
 
 
 def write_or_check(files: dict[str, str], out_dir: Path, *, check: bool) -> list[str]:
-    """Write generated files or return drift issues in `--check` mode."""
-    if not check:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        expected_names = set(files)
-        for existing in sorted(out_dir.iterdir()):
-            if existing.is_file() and existing.name not in expected_names:
-                existing.unlink()
-        for rel, content in sorted(files.items()):
-            target = out_dir / rel
-            target.write_text(content, encoding="utf-8")
-        return []
-
-    issues: list[str] = []
+    """Check the output directory before writing, or report drift in check mode."""
+    if out_dir.is_symlink() or (out_dir.exists() and not out_dir.is_dir()):
+        return [f"invalid glossary output directory: {out_dir}"]
     if not out_dir.is_dir():
-        return [f"missing glossary output directory: {out_dir}"]
-    existing_files = {
-        p.name: p for p in sorted(out_dir.iterdir()) if p.is_file() and not p.name.startswith(".")
-    }
-    for extra in sorted(set(existing_files) - set(files)):
-        issues.append(f"unexpected file in glossary output: {extra}")
+        if check:
+            return [f"missing glossary output directory: {out_dir}"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+    existing = {p.name: p for p in out_dir.iterdir()}
+    issues = [f"unexpected file in glossary output: {name}" for name in sorted(existing.keys() - files.keys())]
+    invalid = {name for name in files.keys() & existing.keys()
+               if existing[name].is_symlink() or not existing[name].is_file()}
+    issues.extend(f"invalid generated file: {name}" for name in sorted(invalid))
+    if not check:
+        if not issues:
+            for name, content in sorted(files.items()):
+                (out_dir / name).write_text(content, encoding="utf-8")
+        return issues
     for rel, expected in sorted(files.items()):
-        target = out_dir / rel
-        if not target.is_file():
+        if rel in invalid:
+            continue
+        if rel not in existing:
             issues.append(f"missing generated file: {rel}")
             continue
-        actual = target.read_text(encoding="utf-8")
+        actual = existing[rel].read_text(encoding="utf-8")
         if actual != expected:
             issues.append(f"glossary drift in {rel}")
     return issues
@@ -690,11 +730,11 @@ def main(argv: list[str] | None = None) -> int:
             bundle_id=args.bundle_id,
             hub_pages=hub_pages,
         )
+        issues = write_or_check(files, args.out_dir, check=args.check)
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"glossary generation failed: {exc}", file=sys.stderr)
         return 1
 
-    issues = write_or_check(files, args.out_dir, check=args.check)
     if issues:
         for issue in issues:
             print(f"- {issue}", file=sys.stderr)

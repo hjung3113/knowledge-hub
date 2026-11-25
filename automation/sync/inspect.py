@@ -13,6 +13,9 @@ import yaml
 
 from automation.collectors._git import read_tree_blobs, verify_commit_exists
 from automation.collectors.bundle import export_bundle, load_policy, vc
+from automation.collectors.glossary import (
+    GLOSSARY_DIR, load_hub_pages, parse_glossary, read_glossary_from_git, render_glossary_files, write_or_check,
+)
 from automation.collectors.snapshot import collect_snapshots, dump_json
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import ATLAS, checked_relative, input_hash, validate_impact, write_json
@@ -122,6 +125,7 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
         relative, spec = components
         write_json(tree / relative, spec)
     reviews = []
+    glossary_bundle = None
     for path, spec, document in specs:
         new_spec = dict(spec, revision=impact["head"], locators=[
             {key: value for key, value in source["new"].items() if key not in {"content_hash", "observed_revision"}}
@@ -133,6 +137,8 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
             tree / relative, repo, snapshots, tree / ATLAS / "bundles" / path.name,
             collected_at=impact["batch_date"] + "T00:00:00Z", policy_path=policy,
         )
+        if bundle["bundle_id"] == "glossary":
+            glossary_bundle = bundle
         catalog = ATLAS / "catalog" / path.name
         if (root / catalog).is_file():
             repin_catalog(root / catalog, tree / catalog, document, impact)
@@ -146,7 +152,7 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
 
     refs = index_refs(impact["documents"])
     for page in sorted((root / DOCS).rglob("*.mdx")):
-        if page.is_relative_to(root / DOCS / LOG):
+        if page.is_relative_to(root / DOCS / LOG) or page.is_relative_to(root / DOCS / GLOSSARY_DIR):
             continue
         text = page.read_bytes().decode("utf-8")
         updated = repin_page(text, refs, impact["repository"], impact["base"], impact["head"], impact["batch_date"])
@@ -156,6 +162,16 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
             target.write_bytes(updated.encode("utf-8"))
     slugs = [change_summary(root, tree, impact, document, bundle, out) for document, bundle in reviews]
     sync_log_navigation(root, tree, slugs)
+    if glossary_bundle:
+        source, = glossary_bundle["sources"]
+        revision = glossary_bundle["revision"]
+        raw = read_glossary_from_git(repo, revision, source["path"])
+        files = render_glossary_files(
+            parse_glossary(raw), repository=glossary_bundle["repository"], revision=revision,
+            hub_pages=load_hub_pages(root / DOCS, overlay_dir=tree / DOCS), source_path=source["path"],
+        )
+        if issues := write_or_check(files, tree / DOCS / GLOSSARY_DIR, check=False):
+            raise ValueError("glossary regeneration failed: " + ", ".join(issues))
     for path in tree.rglob("*"):
         if path.is_file():
             checked_relative(path.relative_to(tree).as_posix())
