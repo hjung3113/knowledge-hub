@@ -7,9 +7,9 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from automation.collectors._db_migrations import apply_migrations
+from automation.collectors._db_routes import MODULE_ROOT, sql_operation_tables, trace_routes
 from automation.collectors.db_schema import (
-    FINDINGS_MODULE, MODULE_ROOT, cross_check, migration_mentions, parse_tables, rebuild_reverse_references, trace_finding_apis,
-    view_base_tables,
+    cross_check, migration_mentions, parse_tables, rebuild_reverse_references, view_base_tables,
 )
 from automation.collectors.db_schema_docs import (
     cross_schema_counts, cross_schema_diagram, edge_label, erd_groups, erd_lines, erd_sections, slug_link,
@@ -17,6 +17,7 @@ from automation.collectors.db_schema_docs import (
 from automation.collectors.glossary import write_or_check
 
 
+FINDINGS_MODULE = MODULE_ROOT + "findings/"
 SCHEMA = "apps/platform-api/src/db/schema/"
 PARENT = """\
 export const app = pgSchema('app');
@@ -317,7 +318,7 @@ CREATE CONSTRAINT TRIGGER guard AFTER UPDATE ON app.people FOR EACH ROW EXECUTE 
             routes_file: """\
 import type { FindingsService } from '../findings/index.js';
 type Options = { findingsService: FindingsService };
-const handler = (opts: Options) => opts.findingsService.read();
+const plugin = (app, opts: Options) => app.get('/inventory', () => opts.findingsService.read());
 """,
             FINDINGS_MODULE + "index.ts": "export { type FindingsService } from './service.js';",
             FINDINGS_MODULE + "service.ts": """\
@@ -357,7 +358,7 @@ export async function getItems(db) {
         })
         routes = [{"file": routes_file, "start_line": 3, "end_line": 3,
                    "method": "GET", "path": "/inventory"}]
-        trace_finding_apis({"tables": tables}, routes, files)
+        trace_routes({"tables": tables}, routes, files)
         for key in ("finding.items", "finding.people"):
             row, = tables[key]["apis"]
             self.assertEqual(row["route"], "/inventory")
@@ -373,7 +374,7 @@ export async function getItems(db) {
             routes_file: """\
 import type { ClusterService } from '../voc-clusters/service.js';
 type Options = { clusterService: ClusterService };
-const handler = (opts: Options) => opts.clusterService.list();
+const plugin = (app, opts: Options) => app.get('/clusters', () => opts.clusterService.list());
 """,
             MODULE_ROOT + "voc-clusters/service.ts": """\
 import { createReader } from './reader.js';
@@ -395,7 +396,7 @@ export function createReader(deps) {
         }
         _, tables = parse_tables({SCHEMA + "child.ts": CHILD})
         routes = [{"file": routes_file, "start_line": 3, "end_line": 3, "method": "GET", "path": "/clusters"}]
-        trace_finding_apis({"tables": tables}, routes, files)
+        trace_routes({"tables": tables}, routes, files)
         row, = tables["child.items"]["apis"]
         self.assertEqual([Path(step["path"]).name for step in row["chain"]], ["service.ts", "reader.ts", "reader.ts"])
 
@@ -446,7 +447,7 @@ export const entityLinks = coreSchema.table('entity_links', { id: uuid('id').pri
         routes = [{"file": routes_file, "start_line": 8, "end_line": 8, "method": "POST", "path": "/notes"}]
         for views, expected in (({"core.entity_links_app": {"table": "core.entity_links"}}, ["/notes"]), ({}, [])):
             _, tables = parse_tables({SCHEMA + "core.ts": schema})
-            trace_finding_apis({"tables": tables, "views": views}, routes, files)
+            trace_routes({"tables": tables, "views": views}, routes, files)
             self.assertEqual([r["route"] for r in tables["core.entity_links"]["apis"]], expected)
 
     def test_table_alias_yields_to_shadowing_declarations_and_parameters(self):
@@ -472,6 +473,12 @@ export async function third(t) {
 export async function fourth() {
   return db.select().from(t);
 }
+export function register(app) {
+  app.get('/first', first);
+  app.get('/second', () => second('rules'));
+  app.get('/third', third);
+  app.get('/fourth', fourth);
+}
 """}
         eqv_src = """\
 import { pgSchema, uuid } from 'drizzle-orm/pg-core';
@@ -481,8 +488,8 @@ export const typeDictionaries = eqvSchema.table('type_dictionary', { id: uuid('i
 """
         _, tables = parse_tables({SCHEMA + "eqv.ts": eqv_src})
         routes = [{"file": routes_file, "start_line": first, "end_line": last, "method": "GET", "path": f"/{name}"}
-                  for name, first, last in (("first", 3, 6), ("second", 7, 14), ("third", 15, 17), ("fourth", 18, 20))]
-        trace_finding_apis({"tables": tables}, routes, files)
+                  for name, first, last in (("first", 22, 22), ("second", 23, 23), ("third", 24, 24), ("fourth", 25, 25))]
+        trace_routes({"tables": tables}, routes, files)
         self.assertEqual([r["route"] for r in tables["eqv.alias_rules"]["apis"]], ["/second", "/fourth"])
         self.assertEqual([r["route"] for r in tables["eqv.type_dictionary"]["apis"]], ["/first"])
 
@@ -594,9 +601,146 @@ export type AdminService = ReturnType<typeof createAdminService>;
             {"file": routes_file, "start_line": 4, "end_line": 4, "method": "POST", "path": "/items"},
             {"file": routes_file, "start_line": 5, "end_line": 7, "method": "GET", "path": "/items"},
         ]
-        trace_finding_apis({"tables": tables}, routes, files)
+        trace_routes({"tables": tables}, routes, files)
         self.assertEqual([(r["method"], r["route"]) for r in tables["child.items"]["apis"]],
                          [("POST", "/items"), ("GET", "/items")])
+
+    def trace_fixture(self, source, registrations):
+        file = MODULE_ROOT + "example/routes.ts"
+        _, tables = parse_tables({SCHEMA + "parent.ts": PARENT, SCHEMA + "child.ts": CHILD})
+        catalog = {"tables": tables}
+        routes = []
+        for marker, method, path in registrations:
+            line, text = next((number, text) for number, text in enumerate(source.splitlines(), 1)
+                              if marker in text)
+            self.assertIn("app.", text)
+            routes.append(dict(file=file, start_line=line, end_line=line, method=method, path=path))
+        trace_routes(catalog, routes, {file: source})
+        return catalog
+
+    def test_notice_save_delete_only_reach_their_own_write_operations(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+function parse(operation, body) {
+  if (body.invalid) return { ok: false };
+  if (operation === 'delete') return { ok: true, input: { kind: 'delete' } };
+  if (body.id) return { ok: true, input: { kind: 'update' } };
+  return { ok: true, input: { kind: 'create' } };
+}
+function write(operation, body) {
+  const result = parse(operation, body);
+  if (!result.ok) return;
+  const { input } = result;
+  return db.transaction(() => {
+    if (input.kind === 'delete') return db.delete(items); // delete
+    if (input.kind === 'update') return db.update(items); // update
+    return db.insert(items); // insert
+  });
+}
+export function register(app) {
+  for (const [path, operation] of [['/notices/save', 'save'], ['/notices/delete', 'delete']] as const) {
+    app.post(path, (req) => write(operation, req.body));
+  }
+}
+""", [("app.post(path", "POST", f"/notices/{kind}") for kind in ("save", "delete")])
+        by_route = {}
+        for row in catalog["tables"]["child.items"]["apis"]:
+            by_route.setdefault(row["route"], set()).add(row["operation"]["line"])
+        self.assertEqual(by_route, {"/notices/save": {14, 15}, "/notices/delete": {13}})
+
+    def test_archive_never_reaches_share_mutations_and_share_never_reaches_archive(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+function write(action) {
+  return db.transaction(() => {
+    if (action === 'share') {
+      db.delete(items);
+      db.insert(items);
+    }
+    if (action === 'archive') db.update(people);
+  });
+}
+export function register(app) {
+  for (const route of [
+    { method: 'POST', url: '/archive', action: 'archive' },
+    { method: 'PUT', url: '/shares', action: 'share' },
+  ]) {
+    app.route({ method: route.method, url: route.url, handler: () => write(route.action) });
+  }
+}
+""", [("app.route", "POST", "/archive"), ("app.route", "PUT", "/shares")])
+        self.assertEqual([r["route"] for r in catalog["tables"]["child.items"]["apis"]], ["/shares", "/shares"])
+        self.assertEqual([r["route"] for r in catalog["tables"]["app.people"]["apis"]], ["/archive"])
+
+    def test_descriptor_selection_resolves_callbacks_by_method_and_path_without_cross_attribution(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+const service = { items: () => db.select().from(items), people: () => db.select().from(people) };
+export function register(app) {
+  const routes = [
+    { method: 'GET', url: '/items', read: service.items },
+    { method: 'POST', url: '/items', read: service.people },
+  ];
+  for (const route of routes) {
+    app.route({ method: route.method, url: route.url, handler: () => route.read() });
+  }
+}
+""", [("app.route", method, "/items") for method in ("GET", "POST", "PUT")]
+     + [("app.route", "GET", "/missing")])
+        self.assertEqual([r["method"] for r in catalog["tables"]["child.items"]["apis"]], ["GET"])
+        self.assertEqual([r["method"] for r in catalog["tables"]["app.people"]["apis"]], ["POST"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_registration": 2})
+
+    def test_shadowed_receivers_and_bare_callback_references_do_not_count_as_calls(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+function createService() { return { read: () => db.select().from(items) }; }
+type Options = { service: ReturnType<typeof createService> };
+export function register(app, opts: Options) {
+  const { service } = opts;
+  app.get('/direct', () => service.read());
+  app.get('/shadowed', () => { const service = { read: () => 42 }; return service.read(); });
+  app.get('/reference', () => ({ read: opts.service.read }));
+  app.get('/unknown', () => notResolved(opts.service.read));
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("direct", "shadowed", "reference", "unknown")])
+        self.assertEqual([r["route"] for r in catalog["tables"]["child.items"]["apis"]], ["/direct"])
+        self.assertEqual(catalog["route_trace"]["skipped"],
+                         {"no_table_operation": 2, "unresolved_call_or_branch": 1})
+
+    def test_unresolved_dispatch_does_not_emit_either_write(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { resolveAction } from './outside-trace.js';
+export function register(app) {
+  app.post('/choose', () => { if (resolveAction() === 'delete') return db.delete(items); return db.insert(items); });
+}
+""", [("app.post", "POST", "/choose")])
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_call_or_branch": 1})
+
+    def test_uninvoked_closures_and_unexecuted_sql_do_not_emit_queries(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+function createService() {
+  db.insert(items);
+  return { read: () => db.select().from(items) };
+}
+export function register(app) {
+  const service = createService();
+  app.get('/reference', () => ({ read: service.read, query: sql`SELECT * FROM child.items` }));
+}
+""", [("app.get", "GET", "/reference")])
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+
+    def test_sql_extraction_ignores_non_operation_names_and_resolves_views(self):
+        sql = """SELECT 'JOIN app.decoy' AS "JOIN app.quoted_decoy" FROM "App" . "report.view"
+                 JOIN app.people p ON true -- FROM app.comment
+                 /* JOIN app.block_comment */ WHERE p.name = 'app.name'"""
+        self.assertEqual(list(sql_operation_tables(sql, {"App.report.view": "app.reports"})),
+                         ["app.reports", "app.people"])
 
     def test_output_check_refuses_extra_files_and_reports_drift(self):
         with TemporaryDirectory() as tmp:

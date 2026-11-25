@@ -36,7 +36,7 @@ erDiagram
 - [아이템 변경 이력](#item_event)
 - [아이템 대상](#item_target)
 
-사용처에는 등록된 API 중에서 테이블 쿼리까지 호출 경로를 코드로 따라갈 수 있는 경우를 표시합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)로 받은 요청은 따라가지 않습니다.
+사용처에는 Fastify 메서드 또는 `app.route`로 등록한 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 176개에서 테이블 연산을 확인했고 48개는 사용처에서 생략했습니다(메뉴 포트 1개, 확인된 테이블 연산 없음 5개, 호출·분기 미해결 21개, 핸들러 등록 미해결 21개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 167개, 예외 처리 분기 51개, 분기 미해결 89개, 호출 미해결 137개, 지원 밖 구문 13개). 이 수치는 전체 API 카탈로그 기준입니다.
 
 ## 개선 아이템 [#item]
 
@@ -325,7 +325,7 @@ check(
 
 ` item_event ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/improvement.ts#L199-L232)
 
-개선 아이템의 변경 이력을 이벤트 종류와 변경 전후 내용(`changes`)과 함께 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/improvement.ts" />
+개선 아이템의 변경 이력을 이벤트 종류와 변경 전후 내용(`changes`)과 함께 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/improvement.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/improvement-items/repositories/item-write.ts" lines="L155-L172" />
 
 ### 열
 

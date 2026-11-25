@@ -326,7 +326,7 @@
     },
     "permission_requests": {
       "label": "권한 요청",
-      "text": "사용자의 권한 요청을 요청한 권한과 범위, 사유, 검토 상태(`status`), 배정된 검토자, 결정 내용과 함께 저장합니다.",
+      "text": "권한 요청마다 요청한 권한과 범위, 요청자, 요청 사유, 요청 상태(`status`)를 저장합니다.",
       "sources": [
         "database-12"
       ]
@@ -469,7 +469,8 @@
       "label": "아이템 변경 이력",
       "text": "개선 아이템의 변경 이력을 이벤트 종류와 변경 전후 내용(`changes`)과 함께 저장합니다.",
       "sources": [
-        "database-06"
+        "database-06",
+        "database-improvement-event-changes"
       ]
     }
   },

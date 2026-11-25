@@ -310,9 +310,37 @@ def schema_page(schema, catalog, sources, prose, status, date):
     if loose and sections:
         names = ", ".join(f"{roles[name]['label']}({code(name)})" for name in loose)
         relations.append(f"외래 키로 이어지지 않는 테이블은 {names}입니다.")
-    usage = ["사용처에는 등록된 API 중에서 테이블 쿼리까지 호출 경로를 코드로 따라갈 수 있는 경우를 표시합니다. "
-             f"메뉴 포트({code('POST /api/v1/menu-query')}, {code('POST /api/v1/menu-action')})로 받은 요청은 따라가지 않습니다.",
-             *view_notes(catalog, schema)]
+    trace = catalog.get("route_trace", {"total": 0, "traced": 0, "skipped": {}, "partial": {}})
+    skipped_kinds = {
+        "menu_dispatch": "메뉴 포트",
+        "outside_modules": "수집 범위 밖 등록",
+        "unresolved_registration": "핸들러 등록 미해결",
+        "unresolved_call_or_branch": "호출·분기 미해결",
+        "no_table_operation": "확인된 테이블 연산 없음",
+    }
+    partial_kinds = {
+        "analysis_budget": "분석 한도",
+        "dynamic_loop": "동적 반복",
+        "exception_handler": "예외 처리 분기",
+        "recursive_call": "재귀 호출",
+        "unresolved_branch": "분기 미해결",
+        "unresolved_call": "호출 미해결",
+        "unsupported_statement": "지원 밖 구문",
+    }
+    skipped = ", ".join(f"{skipped_kinds[kind]} {count}개" for kind, count in sorted(trace["skipped"].items()))
+    partial = ", ".join(f"{partial_kinds[kind]} {count}개" for kind, count in sorted(trace["partial"].items()))
+    usage = [
+        "사용처에는 Fastify 메서드 또는 `app.route`로 등록한 핸들러에서 직접 호출, "
+        "서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, "
+        "트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. "
+        f"메뉴 포트({code('POST /api/v1/menu-query')}, {code('POST /api/v1/menu-action')})는 추적 범위에서 제외합니다. "
+        f"전체 API {trace['total']}개 중 {trace['traced']}개에서 테이블 연산을 확인했고 "
+        f"{trace['total'] - trace['traced']}개는 사용처에서 생략했습니다"
+        f"{f'({skipped})' if skipped else ''}. "
+        + (f"연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: {partial}). " if partial else "")
+        + "이 수치는 전체 API 카탈로그 기준입니다.",
+        *view_notes(catalog, schema),
+    ]
     return "\n\n".join([
         frontmatter(f"{schema} 스키마", prose["page_descriptions"][schema], catalog, status, date),
         "역할 설명은 고정 커밋 " + code(catalog['revision'][:7]) + "의 구현을 기준으로 합니다.",
