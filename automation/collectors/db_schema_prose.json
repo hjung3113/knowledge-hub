@@ -161,6 +161,7 @@
       "text": "근거 하이라이트 데이터 계약은 조회 시 만드는 `source_title`과 `source_meta`를 VOC에만 채우고 다른 유형에는 빈 값(null)을 반환한다고 설명합니다. 구현은 설문(Survey)에도 공개 가능한 제목과 메타데이터를 반환합니다. 계약에서 이 규칙의 Decided / Candidate / Open 상태는 명시하지 않습니다.",
       "sources": [
         "database-23",
+        "database-highlight-survey-title",
         "database-highlight-survey-response"
       ]
     },

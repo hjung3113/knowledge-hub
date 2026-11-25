@@ -317,6 +317,7 @@ def parse_constraints(table, source, span):
             row.update(kind=kind, name=name)
             if builder == "check" and len(args) == 2:
                 row["expression"] = source.raw_text(args[1])
+                row["parameter"] = parameter
             elif builder != "check":
                 on = steps.get("on", steps.get("using", [])[1:])
                 row["columns"] = local_columns(members(source, on), parameter, table)

@@ -5,6 +5,7 @@ import { createProcessor } from '@mdx-js/mdx';
 import { Parser } from 'acorn';
 import acornJsx from 'acorn-jsx';
 import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
+import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { fromMarkdown } from 'mdast-util-from-markdown';
 import { mdxFromMarkdown } from 'mdast-util-mdx';
@@ -14,6 +15,14 @@ import { atlasAttributes, mdxLeafTags } from '../lib/atlas-schema.mjs';
 
 // Match the parse step of Fumadocs' default MDX compiler. Do not run transforms.
 const parser = createProcessor({ ...await applyMdxPreset()('bundler'), format: 'mdx' });
+// Compile linked pages with Fumadocs' heading transform and read its generated IDs.
+const headingCompiler = createProcessor(await applyMdxPreset({
+  remarkPlugins: [remarkMdxMermaid],
+  remarkHeadingOptions: { generateToc: true },
+  remarkImageOptions: false,
+  rehypeCodeOptions: false,
+})('bundler'));
+
 // The loader also parses code frontmatter before it reaches the MDX compiler.
 const codeFrontmatterOptions = {
   extensions: [mdxjsEsm({
@@ -88,28 +97,43 @@ function* contentFiles(root, issue) {
   }
 }
 
-function targetExists(url, page, root, files) {
+function localTarget(url, page, root, files) {
+  const hash = url.indexOf('#');
   let target;
   try {
-    target = decodeURIComponent(url.split(/[?#]/, 1)[0]);
+    target = decodeURIComponent(url.slice(0, hash < 0 ? undefined : hash).split('?', 1)[0]);
   } catch {
-    return false;
+    return {};
   }
-  if (!target || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) return true;
-
+  if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) return { external: true };
   const isDocsRoute = target === '/docs' || target.startsWith('/docs/');
-  if (target.startsWith('/') && !isDocsRoute) return true;
+  if (target.startsWith('/') && !isDocsRoute) return { external: true };
+  let fragment;
+  try {
+    fragment = hash < 0 ? '' : decodeURIComponent(url.slice(hash + 1));
+  } catch {
+    return {};
+  }
+  if (!target) return { file: page, fragment };
   const base = isDocsRoute
     ? path.resolve(root, target.slice('/docs'.length).replace(/^\/+/, ''))
     : path.resolve(path.dirname(page), target);
   const relative = path.relative(root, base);
-  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) return false;
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) return {};
 
-  if (isDocsRoute) {
-    return (base !== root && files.has(`${base}.mdx`)) || files.has(path.join(base, 'index.mdx'));
-  }
   const { dir, name } = path.parse(base);
-  return files.has(base) || files.has(path.join(dir, `${name}.mdx`)) || files.has(path.join(base, 'index.mdx'));
+  const candidates = isDocsRoute
+    ? (base === root ? [] : [`${base}.mdx`])
+    : [base, path.join(dir, `${name}.mdx`)];
+  candidates.push(path.join(base, 'index.mdx'));
+  return { file: candidates.find((candidate) => files.has(candidate)), fragment };
+}
+
+function headingIds(file) {
+  const { content, lineOffset } = parsePage(readFileSync(file, 'utf8'));
+  const input = '\n'.repeat(lineOffset) + content;
+  const compiled = headingCompiler.processSync({ path: file, value: input });
+  return new Set(compiled.data.toc.map(({ url }) => url.slice(1)));
 }
 
 function checkPage(source, allowlist, issue, checkTarget, storybook) {
@@ -133,8 +157,9 @@ function checkPage(source, allowlist, issue, checkTarget, storybook) {
     const normalized = value.trim().replace(/[\x00-\x20\x7f]/g, '').toLowerCase();
     if (/^(?:javascript:|vbscript:|data:text\/html)/.test(normalized)) {
       issue('forbidden URL scheme', node);
-    } else if (local && !checkTarget(value.trim())) {
-      issue(`missing local link target: ${value}`, node);
+    } else if (local) {
+      const problem = checkTarget(value.trim());
+      if (problem) issue(`${problem}: ${value}`, node);
     }
   }
 
@@ -282,6 +307,24 @@ export function checkContent(root = defaultRoot, anchor, storybook) {
     issue(root, 'could not list content files');
     return issues;
   }
+  const headings = new Map();
+  function checkTarget(url, page) {
+    const { external, file, fragment } = localTarget(url, page, root, files);
+    if (external) return;
+    if (!file) return 'missing local link target';
+    if (!fragment || !file.endsWith('.mdx')) return;
+    if (!headings.has(file)) {
+      try {
+        headings.set(file, headingIds(file));
+      } catch {
+        headings.set(file, null);
+      }
+    }
+    const ids = headings.get(file);
+    if (!ids) return 'could not compile local heading fragments';
+    if (!ids.has(fragment)) return 'missing local heading fragment';
+  }
+
   let pageCount = 0;
   for (const file of files) {
     const isPage = file.endsWith('.mdx');
@@ -301,7 +344,7 @@ export function checkContent(root = defaultRoot, anchor, storybook) {
       const currentStorybook = path.relative(root, file).split(path.sep).slice(0, 2).join('/') === 'decisions-operations/sync-log'
         ? undefined : storybook;
       checkPage(source, allowlist, (message, node) => issue(file, message, node),
-        (url) => targetExists(url, file, root, files), currentStorybook);
+        (url) => checkTarget(url, file), currentStorybook);
     } else {
       try {
         JSON.parse(source);

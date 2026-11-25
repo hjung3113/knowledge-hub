@@ -1,6 +1,7 @@
 """Fixtures for the Drizzle database reference collector."""
 
 from copy import deepcopy
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -185,6 +186,105 @@ ALTER TABLE child.items ADD CONSTRAINT dropped_fk FOREIGN KEY (flag) REFERENCES 
         self.assertEqual(index["predicate"], "prev_id IS NOT NULL")
         self.assertEqual(index["raw"], expression)
 
+    def test_commented_add_constraint(self):
+        apply_migrations(self.tables, {"0001.sql":
+            "ALTER TABLE child.items ADD /* separator */ CONSTRAINT inline CHECK (true);"})
+        self.assertTrue(any(row.get("name") == "inline" for row in self.tables["child.items"]["constraints"]))
+
+    def test_commented_drop_after_add(self):
+        apply_migrations(self.tables, {"0001.sql": """
+ALTER TABLE child.items ADD CONSTRAINT deleted CHECK (true);
+ALTER TABLE child.items DROP /* separator */ CONSTRAINT deleted;
+"""})
+        self.assertFalse(any(row.get("name") == "deleted" for row in self.tables["child.items"]["constraints"]))
+
+    def test_comment_before_check_preserves_expression(self):
+        apply_migrations(self.tables, {"0001.sql":
+            "ALTER TABLE child.items ADD CONSTRAINT compared /* leading comment ; */ CHECK (prev_id <> ';');"})
+        row, = [row for row in self.tables["child.items"]["constraints"] if row.get("name") == "compared"]
+        self.assertEqual(row["expression"], "prev_id <> ';'")
+
+    def test_procedural_drop_index_uses_known_owner(self):
+        apply_migrations(self.tables, {"0001.sql": "DO $$ BEGIN DROP INDEX child.idx; END; $$;"})
+        table = self.tables["child.items"]
+        self.assertTrue(any(row.get("name") == "idx" for row in table["constraints"]))
+        self.assertIn("DROP INDEX child.idx;", [row["raw"] for row in table["unparsed"]])
+
+    def test_single_quoted_do_and_literal_execute_with_exact_locators(self):
+        apply_migrations(self.tables, {"0001.sql": """DO 'BEGIN
+  ALTER TABLE child.items ADD CONSTRAINT direct CHECK (prev_id <> ''x'');
+  EXECUTE ''DROP INDEX child.idx'';
+  EXECUTE ''ALTER TABLE '' || target || '' ADD COLUMN extra int'';
+END;';"""})
+        table = self.tables["child.items"]
+        self.assertFalse(any(row.get("name") == "direct" for row in table["constraints"]))
+        rows = [row for row in table["unparsed"] if row["kind"] == "migration_ddl"]
+        self.assertEqual([(row["line"], row["end_line"], row["raw"]) for row in rows], [
+            (2, 2, "ALTER TABLE child.items ADD CONSTRAINT direct CHECK (prev_id <> ''x'');"),
+            (3, 3, "EXECUTE ''DROP INDEX child.idx'';"),
+        ])
+
+    def test_procedural_scan_skips_quoted_identifiers(self):
+        before = deepcopy(self.tables["child.items"])
+        apply_migrations(self.tables, {"0001.sql": """
+DO $$ DECLARE "ALTER TABLE child.items ADD CONSTRAINT bogus CHECK (true)" text;
+BEGIN NULL; END; $$;
+"""})
+        self.assertEqual(self.tables["child.items"], before)
+
+    def test_reflected_create_with_inline_references_and_named_checks(self):
+        table = self.tables["child.items"]
+        before = deepcopy(table["unparsed"])
+        apply_migrations(self.tables, {"0001.sql": """
+CREATE TABLE child.items (
+  key uuid NOT NULL,
+  parent_id uuid NOT NULL REFERENCES app.people(person_id) ON DELETE CASCADE,
+  prev_id uuid REFERENCES child.items(key),
+  flag boolean DEFAULT false,
+  CONSTRAINT "check" CHECK ("prev_id" <> 'x, y }')
+);
+"""})
+        rows = table["unparsed"][len(before):]
+        self.assertEqual(len(rows), 3)
+        self.assertTrue(all(row["status"] == "documented" for row in rows))
+
+    def test_reflected_inline_reference_in_add_column(self):
+        table = self.tables["child.items"]
+        apply_migrations(self.tables, {"0001.sql":
+            "ALTER TABLE child.items ADD COLUMN prev_id uuid REFERENCES child.items(key);"})
+        self.assertEqual(table["unparsed"][-1]["status"], "documented")
+
+    def test_superseded_nullability_and_check_leave_only_active_trigger(self):
+        apply_migrations(self.tables, {"0001.sql": """
+CREATE TABLE app.people (person_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  CONSTRAINT stale CHECK (true));
+ALTER TABLE child.items ADD COLUMN parent_id uuid REFERENCES app.people(person_id) ON DELETE CASCADE;
+""", "0002.sql": """
+ALTER TABLE child.items ALTER COLUMN parent_id SET NOT NULL;
+ALTER TABLE app.people DROP CONSTRAINT stale;
+CREATE CONSTRAINT TRIGGER guard AFTER UPDATE ON app.people FOR EACH ROW EXECUTE FUNCTION app.guard();
+"""})
+        historical, documented = self.tables["child.items"]["unparsed"][-2:]
+        self.assertEqual(documented["status"], "documented")
+        self.assertEqual((historical["status"], historical["raw"]), ("historical", "ADD COLUMN parent_id uuid"))
+        rows = self.tables["app.people"]["unparsed"]
+        self.assertEqual([row["status"] for row in rows], ["historical", "active"])
+        self.assertIn("제약 트리거", rows[-1]["reason"])
+
+    def test_mixed_alter_retains_only_unhandled_clause_at_exact_lines(self):
+        apply_migrations(self.tables, {"0001.sql": """ALTER TABLE child.items
+  ADD COLUMN prev_id uuid REFERENCES child.items(key),
+  ADD CONSTRAINT added CHECK (flag),
+  SET (
+    fillfactor = 70
+  );
+"""})
+        rows = [row for row in self.tables["child.items"]["unparsed"] if row["kind"] == "migration_ddl"]
+        self.assertEqual([(row["status"], row["line"], row["end_line"], row["raw"]) for row in rows], [
+            ("documented", 2, 2, "ADD COLUMN prev_id uuid REFERENCES child.items(key)"),
+            ("active", 4, 6, "SET (\n    fillfactor = 70\n  )"),
+        ])
+
     def test_unrecognized_ddl_has_the_table_and_a_verbatim_excerpt(self):
         ddl = "ALTER TABLE child.items SET (fillfactor = 70);"
         trigger = "CREATE TRIGGER guard BEFORE UPDATE ON child.items FOR EACH ROW EXECUTE FUNCTION app.guard();"
@@ -192,9 +292,21 @@ ALTER TABLE child.items ADD CONSTRAINT dropped_fk FOREIGN KEY (flag) REFERENCES 
         path = "0010_storage.sql"
         apply_migrations(self.tables, {path: f"-- comment\n{ddl}\n{trigger}\nDO $$ BEGIN {inline} END; $$;"})
         rows = [row for row in self.tables["child.items"]["unparsed"] if row["kind"] == "migration_ddl"]
-        self.assertEqual(rows, [dict(kind="migration_ddl", path=path, line=n, end_line=n, raw=raw)
-                                for n, raw in enumerate([ddl, trigger, inline], 2)])
+        self.assertEqual([(row["path"], row["line"], row["end_line"], row["raw"], row["status"]) for row in rows],
+                         [(path, n, n, raw, "active") for n, raw in enumerate([ddl, trigger, inline], 2)])
+        self.assertTrue(all(row["reason"] for row in rows))
         self.assertFalse(any(row.get("name") == "inside_do" for row in self.tables["child.items"]["constraints"]))
+
+    def test_survey_discrepancy_cites_title_and_response_evidence(self):
+        root = Path(__file__).resolve().parents[1]
+        bundle = json.loads((root / "atlas/bundles/database.json").read_text())
+        handler = "apps/platform-api/src/modules/findings/evidence.ts"
+        ranges = {(row["start_line"], row["end_line"]) for row in bundle["sources"] if row.get("path") == handler}
+        self.assertTrue({(53, 59), (397, 406)} <= ranges)
+        finding = (root / "apps/docs/content/docs/server-data/database/finding.mdx").read_text()
+        discrepancy = next(line for line in finding.splitlines() if "공개 가능한 제목" in line)
+        for start, end in ((53, 59), (397, 406)):
+            self.assertIn(f'path="{handler}" lines="L{start}-L{end}"', discrepancy)
 
     def test_route_trace_resolves_nested_spreads_imported_callers_and_whitespace_sql(self):
         routes_file = MODULE_ROOT + "voc/routes.ts"

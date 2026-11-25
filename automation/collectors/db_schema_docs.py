@@ -155,12 +155,13 @@ def table_section(table, role, catalog, sources):
         blocks.append(f"- {KINDS[row['kind']]} {label}{columns} {source_link(source_label, row, catalog)}{snippet(row['raw'], language)}")
     for label, field, reverse in [("참조하는 테이블", "foreign_keys", False), ("참조하는 쪽 테이블", "referenced_by", True)]:
         blocks.extend([f"### {label}", "\n".join(fk_text(fk, reverse, catalog) for fk in table[field]) or "추출된 외래 키 없음"])
-    if table["unparsed"]:
-        blocks.append("### 추출 못 함")
-        for row in table["unparsed"]:
-            label = "마이그레이션 DDL" if row["kind"] == "migration_ddl" else code(row["kind"])
+    unresolved = [row for row in table["unparsed"] if row.get("status", "active") == "active"]
+    if unresolved:
+        blocks.append(f"### 추출 못 함 [#{name}-unresolved]")
+        for row in unresolved:
+            reason = row.get("reason", "테이블 선언에서 이 항목을 해석할 수 없습니다.")
             language = "sql" if row["path"].endswith(".sql") else "ts"
-            blocks.append(f"- {label} {source_link('근거', row, catalog)}{snippet(row['raw'], language)}")
+            blocks.append(f"- {reason} {source_link('근거', row, catalog)}{snippet(row['raw'], language)}")
     blocks.append(f"### 사용처 [#{name}-api]")
     blocks.append(f"[Finding 기능 ERD]({FINDING_FEATURE}erd/)")
     routes = defaultdict(list)
