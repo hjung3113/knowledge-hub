@@ -11,24 +11,28 @@ verified_at: '2026-11-25'
 
 ```mermaid
 sequenceDiagram
-    accTitle: 메뉴 조회가 멈추거나 커넥터에 닿는 지점
+    accTitle: 커넥터로 라우팅되는 메뉴 조회 예시
     participant W as 메뉴를 여는 화면
     participant A as 요청을 검사하는 API
     participant S as 범위 부여 원천
     participant C as 데이터를 읽는 커넥터
     W->>A: 조회 요청
-    A->>A: 요청 안에서 인증하고 형식 확인
+    A->>A: 인증하고 요청 형식 확인
     alt 인증 또는 형식 실패
         A-->>W: 즉시 응답
     else 요청 확인 완료
-        A->>A: 선언 권한 확인
-        opt 권한 통과 및 Scope 필요
-            A->>S: 로컬 DB 또는 HTTP에서 부여 확인
+        A->>A: 엔드포인트의 선언 권한 확인
+        opt 선언 권한 통과 및 Scope 필요
+            A->>A: 범위 읽기 토큰 검사 (scope.read)
+            opt 토큰 검사 통과
+                A->>S: 로컬 DB 또는 HTTP에서 부여 확인
+                S-->>A: 부여 범위
+            end
         end
-        alt 권한 또는 범위 거부
+        alt 선언 권한 또는 범위 거부
             A-->>W: 조회 거부 (forbidden)
-        else 실행 조건 통과
-            opt 개별 키는 본 조회 전 확인 (resolve-keys)
+        else 라우팅 핸들러 실행
+            opt 개별 키를 먼저 확인 (resolve-keys)
                 A->>C: 키의 Site·room 조회
             end
             alt 키 확인 실패
@@ -36,7 +40,11 @@ sequenceDiagram
             else 읽기 가능
                 A->>C: 본 조회
                 C-->>A: 결과 행
-                A-->>W: 필요한 행을 검증한 결과
+                alt 범위 밖 행 발견 (verify-rows)
+                    A-->>W: 상류 응답 오류 (HTTP 502 upstream.unavailable)
+                else 행 검사를 통과
+                    A-->>W: 허용된 결과
+                end
             end
         end
     end
@@ -45,8 +53,8 @@ sequenceDiagram
 **계약(Decided).** 화면은 권한 없음과 데이터 없음을 구분합니다. 서버가 현재 권한과 Scope를 다시 검사합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L297-L305" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L616-L650" />
 
 - **화면이 진입과 표시를 확인합니다.** 구현. 사이드바는 열 수 있는 메뉴만 표시합니다. 직접 URL은 Space와 메뉴 권한을 확인합니다. Scope가 필요한 화면의 본문은 유효한 Scope를 확인한 뒤 열립니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/kernel/src/platform/PlatformProvider.tsx" lines="L290-L315" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L52-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/archetypes/PlatformPage.tsx" lines="L415-L467" />
-- **메뉴 조회가 인증·형식·권한을 확인합니다.** 구현. 핸들러 안에서 인증하고 요청 형식을 검사합니다. 선언 권한이 없으면 즉시 조회 거부(`outcome: forbidden`)입니다. `requiresScope` 조회만 토큰과 부여 범위를 확인합니다. 설정된 확인기(`ScopeResolver`)는 로컬 부여 표 또는 HTTP 부여 서비스를 씁니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routes.ts" lines="L44-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L195-L212" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L299-L329" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/menu-declarations.ts" lines="L93-L105" />
-- **커넥터가 읽고 API가 범위를 집행합니다.** 구현. 라우팅된 조회의 개별 키는 `resolve-keys` 조회에서 범위를 먼저 확인합니다. 키가 맞지 않으면 본 조회를 시작하지 않습니다. `verify-rows`와 `drop-rows`는 읽어 온 행을 검사합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routed-handler.ts" lines="L195-L222" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L16-L29" />
+- **서버가 요청과 엔드포인트의 권한을 확인합니다.** 구현. 서버는 인증과 요청 형식을 확인한 뒤 선언 권한을 검사합니다(`authorize`). 범위가 필요한 조회(`requiresScope`)는 별도로 범위 읽기 토큰 검사(`scope.read`)를 거칩니다. 여기서 거부하면 부여 원천을 호출하기 전에 멈춥니다. 토큰 검사를 통과하면 확인기(`ScopeResolver`)가 로컬 부여 표 또는 HTTP 서비스에서 부여를 읽습니다. 선언 권한이나 범위 검사에서 거부되면 결과는 `forbidden`입니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routes.ts" lines="L44-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L195-L212" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L299-L329" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/menu-declarations.ts" lines="L93-L105" />
+- **위 그림은 커넥터로 라우팅되는 조회 예시입니다.** 구현. 디스패처는 선언된 핸들러를 호출합니다. 내장 핸들러도 같은 방식으로 실행됩니다. 그림의 키와 행 검사는 라우팅된 커넥터 경로에 해당합니다. 개별 키 확인(`resolve-keys`)에 실패하면 본 조회 없이 `forbidden`을 반환합니다. 본 조회에서 범위 밖 행을 발견하면 엄격한 검증(`verify-rows`)은 HTTP 502(`upstream.unavailable`)를 반환합니다. 행 제외 방식(`drop-rows`)은 허용된 행만 남깁니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L195-L212" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L299-L329" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/improvement-items/item-endpoints.ts" lines="L72-L94" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routed-handler.ts" lines="L195-L224" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L23-L29" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routes.ts" lines="L79-L89" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/forwarder.ts" lines="L35-L55" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routed-handler.ts" lines="L55-L58" />
 - **권한 안내 상태는 별도 경로에서 읽습니다.** 구현. `GET /me/permissions/check`가 일반 판정과 관리자 규칙을 화면용 상태에 반영합니다. 도메인 라우트가 집행하는 권한과 구분합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/routes.ts" lines="L198-L289" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/state-mapper.ts" lines="L14-L71" />
 
 ```mermaid
