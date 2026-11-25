@@ -143,6 +143,9 @@ function checkPage(source, allowlist, issue, checkTarget, storybook) {
       case 'mdxJsxTextElement': {
         if (node.name === null) issue('MDX fragments are forbidden', node);
         else if (!allowlist.has(node.name)) issue(`MDX tag ${node.name} is not allowlisted`, node);
+        if ((node.name === 'details' || node.name === 'summary') && node.attributes.length) {
+          issue(`MDX tag ${node.name} does not accept attributes`, node);
+        }
         const schema = atlasAttributes.get(node.name);
         const attributes = new Map();
         for (const attribute of node.attributes) {

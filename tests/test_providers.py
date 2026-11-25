@@ -309,6 +309,12 @@ class DraftTests(unittest.TestCase):
         self.assertNotIn('<EvidenceStatus status="verified" />', rendered)
         self.assertNotIn("<script>", rendered)
         self.assertIn("근거 검토 모델", rendered)
+        overview, disclosure, details = rendered.partition("<details>\n")
+        self.assertIn("## 동기화 요약", overview)
+        self.assertEqual(disclosure, "<details>\n")
+        self.assertNotIn("검토 의견", overview)
+        self.assertIn("검토 의견", details)
+        self.assertTrue(details.endswith("</details>\n"))
 
     def test_budget_and_source_denied_make_no_call(self):
         result = self.run_draft(settings=dict(SETTINGS, DEV_SPEND_CAP_USD="0"))

@@ -78,6 +78,13 @@ test('accepts string attributes and actual code spans and blocks', () => {
   assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
 });
 
+test('accepts closed disclosures with Markdown and rejects disclosure attributes', () => {
+  const body = '<details>\n<summary>근거 상세</summary>\n\n- 근거 <EvidenceStatus status="unknown" />\n\n</details>';
+  assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
+  assertIssue({ 'index.mdx': page(body.replace('<details>', '<details open="true">')) }, /details.*attributes/);
+  assertIssue({ 'index.mdx': page(body.replace('<summary>', '<summary style="color:red">')) }, /summary.*attributes/);
+});
+
 test('accepts atlas components with valid literal attributes', () => {
   const rev = '5f443aeff4ab5bba800ba19374b51366f81b370d';
   const git = `kind="git" repo="owner/name" rev="${rev}" path="docs/path with spaces.md"`;
