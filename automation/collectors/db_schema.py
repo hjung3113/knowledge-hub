@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 
+from ._db_migrations import NAME as SQL_NAME, apply_migrations
 from ._git import validate_revision
 from ._sql_views import _mask_sql
 from .glossary import ROOT, write_or_check
@@ -25,7 +26,7 @@ IDENT = r"[A-Za-z_$][\w$]*"
 LITERAL = r"""(?:'[^'\\]*'|"[^"\\]*")"""
 SCHEMA = re.compile(rf"\bconst\s+({IDENT})\s*=\s*pgSchema\(\s*({LITERAL})\s*\)")
 TABLE = re.compile(rf"\b(?:const\s+({IDENT})\s*=\s*)?({IDENT})\s*\.\s*table\s*(?=\()")
-IMPORT = re.compile(r"""\bimport\s*\{([^}]+)\}\s*from\s*['"](\.[^'"]+)['"]""")
+IMPORT = re.compile(r"""\bimport\s*(type\s+)?\{([^}]+)\}\s*from\s*['"](\.[^'"]+)['"]""")
 TS_ATOM = re.compile(r"""//[^\n]*|/\*[\s\S]*?\*/|'(?:\\[\s\S]|[^'\\])*'|"(?:\\[\s\S]|[^"\\])*"|`(?:\\[\s\S]|[^`\\])*`""")
 TYPES = {
     "bigint": "bigint", "boolean": "boolean", "date": "date", "doublePrecision": "double precision",
@@ -191,11 +192,12 @@ def literal_option(source, args, name):
     return False, None
 
 
-def add_fk(table, source, span, columns, target, on_delete):
+def add_fk(table, source, span, columns, target, on_delete, name=None):
     if columns and target and len(columns) == len(target) and len({name for name, _ in target}) == 1:
         table["foreign_keys"].append({
             "columns": columns, "target_symbol": target[0][0],
-            "target_columns": [name for _, name in target], "on_delete": on_delete,
+            "target_columns": [column for _, column in target], "on_delete": on_delete,
+            **({"name": name} if name else {}),
             **source.location(*span), "raw": source.raw_text(span),
         })
     else:
@@ -298,9 +300,13 @@ def parse_constraints(table, source, span):
                     target = [(table["symbol"], name) for _, name in target] if table["symbol"] else None
                 delete_args = steps.get("onDelete", [])
                 on_delete = source.literal(delete_args[0]) if len(delete_args) == 1 else None
-                add_fk(table, source, item, columns, target if "onDelete" not in steps or on_delete else None, on_delete)
+                add_fk(table, source, item, columns, target if "onDelete" not in steps or on_delete else None,
+                       on_delete, source.literal(options["name"]) if "name" in options else None)
             elif columns:
-                table["constraints"].append(dict(row, kind="primary_key", columns=columns))
+                primary_key = dict(row, kind="primary_key", columns=columns)
+                if "name" in options and (name := source.literal(options["name"])):
+                    primary_key["name"] = name
+                table["constraints"].append(primary_key)
                 for column in table["columns"]:
                     if column["name"] in columns:
                         column["not_null"] = True
@@ -325,10 +331,12 @@ def parse_constraints(table, source, span):
             source.unknown(table, "constraint", item)
 
 
-def imports(source):
+def imports(source, *, types=False):
     for match in source.matches(IMPORT):
-        target = Path(posixpath.normpath(posixpath.join(posixpath.dirname(source.path), match[2]))).with_suffix(".ts")
-        for entry in match[1].split(","):
+        if match[1] and not types:
+            continue
+        target = Path(posixpath.normpath(posixpath.join(posixpath.dirname(source.path), match[3]))).with_suffix(".ts")
+        for entry in match[2].split(","):
             binding = re.fullmatch(rf"\s*({IDENT})(?:\s+as\s+({IDENT}))?\s*", entry)
             if binding:
                 yield binding[2] or binding[1], binding[1], target
@@ -388,11 +396,20 @@ def parse_tables(schema_files):
                     fk["target_table"] = target_key
                     fk["target_columns"] = [names[name] for name in fk["target_columns"]]
                     resolved.append(fk)
-                    tables[target_key]["referenced_by"].append(dict(fk, source_table=key))
                     continue
             table["unparsed"].append({k: fk[k] for k in ("path", "line", "end_line", "raw")} | {"kind": "foreign_key_target"})
         table["foreign_keys"] = resolved
-    return schemas, dict(sorted(tables.items()))
+    tables = dict(sorted(tables.items()))
+    rebuild_reverse_references(tables)
+    return schemas, tables
+
+
+def rebuild_reverse_references(tables):
+    for table in tables.values():
+        table["referenced_by"].clear()
+    for key, table in tables.items():
+        for fk in table["foreign_keys"]:
+            tables[fk["target_table"]]["referenced_by"].append(dict(fk, source_table=key))
 
 
 SQL_QUOTED = r'"(?:[^"]|"")+"'
@@ -454,94 +471,200 @@ def collect(repo, snapshot_dir, revision):
     schemas, tables = parse_tables({path: read_pinned(repo, revision, path)
                                    for path in sorted(paths) if schema_pattern.fullmatch(path)})
     migrations = sorted(path for path in paths if migration_pattern.fullmatch(path))
-    for path in migrations:
-        for key in sorted(set(migration_mentions(read_pinned(repo, revision, path))) & tables.keys()):
+    migration_files = {path: read_pinned(repo, revision, path) for path in migrations}
+    for path, sql in migration_files.items():
+        for key in sorted(set(migration_mentions(sql)) & tables.keys()):
             tables[key]["migrations"].append(path)
+    apply_migrations(tables, migration_files)
+    rebuild_reverse_references(tables)
     catalog = dict(repository=repository, revision=revision, schemas=schemas, tables=tables, migrations=migrations)
     cross_check(catalog, baseline)
     routes = json.loads((snapshot_dir / "routes.json").read_text(encoding="utf-8"))
     if routes["snapshot"]["revision"] != revision or routes["snapshot"]["repository"] != repository:
         raise ValueError("Routes snapshot revision/repository disagrees with the database catalog")
-    module_pattern = re.compile(rf"{FINDINGS_MODULE}[^/]+\.ts")
-    trace_finding_apis(catalog, routes["routes"], {Path(path).name: read_pinned(repo, revision, path)
-                                                for path in sorted(paths) if module_pattern.fullmatch(path)})
+    trace_finding_apis(catalog, routes["routes"], {path: read_pinned(repo, revision, path)
+                                                for path in sorted(paths) if TRACE_INPUT.fullmatch(path)})
     return catalog
 
 
-FINDINGS_MODULE = "apps/platform-api/src/modules/findings/"
-FUNCTION = re.compile(rf"(?m)^([ \t]*)(?:export\s+)?(?:async\s+)?function\s+({IDENT})\s*\(")
-SQL_TEMPLATE = re.compile(r"\bsql(?:\.raw)?s*`([^`]*)`")
+MODULE_ROOT = "apps/platform-api/src/modules/"
+FINDINGS_MODULE = MODULE_ROOT + "findings/"
+TRACE_INPUT = re.compile(rf"{MODULE_ROOT}(?:findings|surveys|voc|voc-clusters|task-requests)/(?!.*(?:/__tests__/|\.test\.ts$)).+\.ts")
+DATABASE_INPUT = re.compile(rf"(?:{SCHEMA_DIR}/[^/]+\.ts|{MIGRATION_DIR}/[^/]+\.sql)")
+FUNCTION = re.compile(rf"(?m)^([ \t]*)(export\s+)?(?:async\s+)?function\s+({IDENT})\s*\(")
+REEXPORT = re.compile(r"""\bexport\s*\{([^}]+)\}\s*from\s*['"](\.[^'"]+)['"]""")
+SQL_TEMPLATE = re.compile(r"\bsql\s*`((?:\\[\s\S]|[^`\\])*)`")
+SQL_OPERATION = re.compile(rf"\b(?:FROM|JOIN|INTO|UPDATE|TABLE)\s+({SQL_NAME})(?![\w$.])", re.I)
+CALL = re.compile(rf"(?<![.\w$])({IDENT})\s*\(")
+
+
+def is_database_input(path):
+    # Route registration can move independently of the handlers in the five modules.
+    return bool(path and (DATABASE_INPUT.fullmatch(path)
+                          or path.startswith(("apps/platform-api/src/", "packages/sdk/contract-schemas/src/"))
+                          and path.endswith(".ts") and "/__tests__/" not in path and not path.endswith(".test.ts")))
+
+
+@dataclass
+class ModuleFunction:
+    path: str
+    name: str
+    span: tuple[int, int]
+    location: dict
+    exported: bool
 
 
 def module_functions(source):
-    """Read this module's named function declarations with explicit closing braces."""
+    """Read named functions whose block ends at the declaration indentation."""
     for match in source.matches(FUNCTION):
-        closing = re.compile(rf"(?m)^{match[1]}\}}[ \t]*$").search(source.structure, match.end())
+        close_args = source.end(match.end() - 1, len(source.raw))
+        closing = re.compile(rf"(?m)^{match[1]}\}}[ \t]*$").search(source.structure, close_args + 1)
         if closing:
-            yield match[2], (match.end(), closing.start()), source.location(match.start(), closing.end())
+            yield ModuleFunction(source.path, match[3], (close_args + 1, closing.start()),
+                                 source.location(match.start(), closing.end()), bool(match[2]))
+
+
+def reexports(source):
+    for match in source.matches(REEXPORT):
+        target = Path(posixpath.normpath(posixpath.join(posixpath.dirname(source.path), match[2]))).with_suffix(".ts")
+        for entry in match[1].split(","):
+            if binding := re.fullmatch(rf"\s*(?:type\s+)?({IDENT})(?:\s+as\s+({IDENT}))?\s*", entry):
+                yield binding[2] or binding[1], (str(target), binding[1])
+
+
+class FindingTrace:
+    def __init__(self, files, tables):
+        self.sources = {path: Source(path, raw) for path, raw in files.items()}
+        self.functions = {p: list(module_functions(s)) for p, s in self.sources.items()}
+        self.imports = {p: {local: (str(target), exported) for local, exported, target in imports(s)}
+                        for p, s in self.sources.items()}
+        self.type_imports = {p: {local: (str(target), exported) for local, exported, target in imports(s, types=True)}
+                             for p, s in self.sources.items()}
+        self.reexports = {p: dict(reexports(s)) for p, s in self.sources.items()}
+        self.tables = tables
+        self.table_symbols = {(row["path"], row["symbol"]): key for key, row in tables.items()}
+
+    def binding(self, path, name):
+        seen = set()
+        while (path, name) not in seen and name in self.reexports.get(path, {}):
+            seen.add((path, name))
+            path, name = self.reexports[path][name]
+        return path, name
+
+    def exported_function(self, path, name):
+        path, name = self.binding(path, name)
+        return next((f for f in self.functions.get(path, ()) if f.name == name and f.exported), None)
+
+    def resolve_call(self, function, name):
+        def contains(parent, child):
+            return parent.span[0] < child.span[0] <= child.span[1] <= parent.span[1]
+
+        local = [f for f in self.functions[function.path] if f.name == name
+                 and all(contains(parent, function) or parent is function
+                         for parent in self.functions[function.path] if contains(parent, f))]
+        if local:
+            return local[0] if len(local) == 1 else None
+        if imported := self.imports[function.path].get(name):
+            return self.exported_function(*imported)
+        return None
+
+    def members(self, factory, seen):
+        key = (factory.path, factory.span)
+        if key in seen:
+            return {}
+        source = self.sources[factory.path]
+        returned = re.search(r"(?m)^  return\s+\{", source.structure[slice(*factory.span)])
+        if not returned:
+            return {}
+        opening = factory.span[0] + returned.end() - 1
+        close = source.end(opening, factory.span[1])
+        methods = {}
+        for span in source.fields(opening + 1, close):
+            entry = source.text(span)
+            if re.fullmatch(IDENT, entry):
+                methods[entry] = (method, [factory.location]) if (method := self.resolve_call(factory, entry)) else None
+            elif spread := re.fullmatch(rf"\.\.\.({IDENT})\s*\([\s\S]*\)", entry):
+                if child := self.resolve_call(factory, spread[1]):
+                    for name, result in self.members(child, seen | {key}).items():
+                        methods[name] = (result[0], [factory.location, *result[1]]) if result else None
+        return methods
+
+    def handler_calls(self, path, span):
+        source = self.sources[path]
+        call = re.compile(rf"\b(?:opts\s*\.\s*)?({IDENT})\s*\.\s*({IDENT})\s*\(")
+        for match in call.finditer(source.structure, *span):
+            receiver, method = match.groups()
+            # VOC's split route plugin imports its typed options via the local barrel.
+            for options in (source, self.sources.get(str(Path(path).with_name("index.ts")))):
+                if options is None:
+                    continue
+                prop = re.search(rf"\b{re.escape(receiver)}\??\s*:\s*({IDENT})", options.structure)
+                imported = self.type_imports[options.path].get(prop[1]) if prop else None
+                if not imported:
+                    continue
+                service, type_name = self.binding(*imported)
+                if service not in self.sources:
+                    continue
+                alias = re.search(rf"\bexport\s+type\s+{re.escape(type_name)}\s*=\s*ReturnType<typeof\s+({IDENT})>",
+                                  self.sources[service].structure)
+                if alias and (factory := self.exported_function(service, alias[1])):
+                    if result := self.members(factory, set()).get(method):
+                        yield result
+                    break
+
+    def operations(self, function, children):
+        source = self.sources[function.path]
+        for match in source.matches(SQL_TEMPLATE):
+            if not function.span[0] <= match.start() < function.span[1] or any(
+                start <= match.start() < end for start, end in children
+            ):
+                continue
+            def replace_table(interpolation):
+                symbol = self.imports[source.path].get(interpolation[1])
+                if symbol and (table := self.table_symbols.get(self.binding(*symbol))):
+                    return table
+                return interpolation[0]
+
+            expanded = re.sub(rf"\$\{{\s*({IDENT})\s*\}}", replace_table, match[1])
+            sql = _mask_sql(expanded)[0]
+            for operation in SQL_OPERATION.finditer(sql):
+                yield from ((key, source.location(match.start(), match.end()))
+                            for key in sql_names(operation[1]) if key in self.tables)
+
+    def walk(self, function, seen):
+        key = (function.path, function.span)
+        if key in seen:
+            return
+        source = self.sources[function.path]
+        children = [f.span for f in self.functions[function.path]
+                    if function.span[0] < f.span[0] <= f.span[1] <= function.span[1]]
+        yield from ((table, location, []) for table, location in self.operations(function, children))
+        for name in dict.fromkeys(match[1] for match in CALL.finditer(source.structure, *function.span)
+                                  if not any(start <= match.start() < end for start, end in children)):
+            if callee := self.resolve_call(function, name):
+                for table, location, chain in self.walk(callee, seen | {key}):
+                    yield table, location, [callee.location, *chain]
 
 
 def trace_finding_apis(catalog, routes, files):
-    """Follow registered Finding handlers into composed services and direct repository calls."""
-    sources = {name: Source(FINDINGS_MODULE + name, raw) for name, raw in files.items()}
-    if "service.ts" not in sources or "routes.ts" not in sources:
-        return
-    service = sources["service.ts"]
-    route_file = sources["routes.ts"]
-    factories = {symbol: (target.name, exported) for symbol, exported, target in imports(service)
-                 if target.parent == Path(FINDINGS_MODULE)}
-    service_functions = {name: span for name, span, _ in module_functions(service)}
-    composed_service = service_functions.get("createFindingsService")
-    if not composed_service:
-        return
-    methods = {}
-    for factory in re.findall(rf"\.\.\.({IDENT})\(deps\)", service.text(composed_service)):
-        if factory not in factories or factories[factory][0] not in sources:
-            continue
-        file, exported = factories[factory]
-        source = sources[file]
-        functions = list(module_functions(source))
-        factory_span = next((span for name, span, _ in functions if name == exported), None)
-        if not factory_span:
-            continue
-        returned = re.search(r"(?m)^  return \{([^{}]*)\};\s*$", source.text(factory_span))
-        if not returned:
-            continue
-        exported_methods = {value.strip() for value in returned[1].split(",")}
-        for name, span, location in functions:
-            if name in exported_methods and factory_span[0] < span[0] < span[1] < factory_span[1]:
-                methods.setdefault(name, []).append((source, span, location))
-
+    """Follow registered handlers to explicit table operations within the traced modules."""
+    tracer = FindingTrace(files, catalog["tables"])
     for route in routes:
-        if route["file"] != route_file.path:
+        if (source := tracer.sources.get(route["file"])) is None:
             continue
-        handler = "\n".join(route_file.code.splitlines()[route["start_line"] - 1:route["end_line"]])
-        calls = set(re.findall(rf"\bfindingsService\.({IDENT})\(", handler))
-        if len(calls) != 1 or len(candidates := methods.get(calls.pop(), [])) != 1:
-            continue
-        source, span, location = candidates[0]
-        called = set(re.findall(rf"(?<![.\w$])({IDENT})\s*\(", source.structure[slice(*span)]))
-        for local, exported, target in imports(source):
-            if local not in called or target.parent != Path(FINDINGS_MODULE) or not target.name.startswith("repo"):
-                continue
-            repo = sources.get(target.name)
-            if repo is None:
-                continue
-            for name, body, repo_location in module_functions(repo):
-                if name != exported:
-                    continue
-                referenced = set()
-                for template in SQL_TEMPLATE.findall(repo.text(body)):
-                    referenced.update(migration_mentions(template))
-                    for binding, exported_table, table_file in imports(repo):
-                        if re.search(rf"\$\{{\s*{re.escape(binding)}\s*\}}", template):
-                            referenced.update(key for key, table in catalog["tables"].items()
-                                              if Path(table["path"]) == table_file and table["symbol"] == exported_table)
-                for key in sorted(referenced & catalog["tables"].keys()):
+        start, end = route["start_line"], route["end_line"]
+        span = (source.newlines[start - 2] + 1 if start > 1 else 0,
+                source.newlines[end - 1] if end <= len(source.newlines) else len(source.raw))
+        seen = set()
+        for function, factories in tracer.handler_calls(source.path, span):
+            for key, operation, chain in tracer.walk(function, set()):
+                identity = (key, operation["path"], operation["line"], operation["end_line"])
+                if identity not in seen and catalog["tables"][key]["schema"] == "finding":
+                    seen.add(identity)
                     catalog["tables"][key]["apis"].append({
                         "method": route["method"], "route": route["path"],
-                        "handler": dict(path=route["file"], line=route["start_line"], end_line=route["end_line"]),
-                        "service": location, "repository": repo_location,
+                        "handler": dict(path=route["file"], line=start, end_line=end),
+                        "chain": [*factories, function.location, *chain], "operation": operation,
                     })
 
 

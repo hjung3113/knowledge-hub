@@ -5,10 +5,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from automation.collectors._db_migrations import apply_migrations
 from automation.collectors.db_schema import (
-    FINDINGS_MODULE, cross_check, migration_mentions, parse_tables, trace_finding_apis,
+    FINDINGS_MODULE, MODULE_ROOT, cross_check, migration_mentions, parse_tables, rebuild_reverse_references, trace_finding_apis,
 )
-from automation.collectors.db_schema_docs import cross_schema_diagrams
+from automation.collectors.db_schema_docs import cross_schema_counts, cross_schema_diagram
 from automation.collectors.glossary import write_or_check
 
 
@@ -103,8 +104,8 @@ class DatabaseSchemaTests(unittest.TestCase):
         ])
         self.assertEqual([fk["source_table"] for fk in self.tables["app.people"]["referenced_by"]],
                          ["child.items", "child.items"])
-        self.assertIn('child["child"] -->|2| app["app"]',
-                      "\n".join(cross_schema_diagrams({"tables": self.tables, "schemas": self.schemas})))
+        counts = cross_schema_counts({"tables": self.tables})
+        self.assertIn('child["child"] -->|2| app["app"]', "\n".join(cross_schema_diagram(counts, self.schemas)))
 
     def test_unparsed_snippets_have_locations_and_do_not_create_relationships(self):
         problems = [row for table in self.tables.values() for row in table["unparsed"]]
@@ -139,37 +140,117 @@ class DatabaseSchemaTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "pgSchema counts differ"):
                 cross_check(catalog, bad)
 
-    def test_route_trace_follows_service_and_alias_into_sql(self):
+    def test_migration_only_fk_and_reverse_link(self):
+        path = "0001_foreign_keys.sql"
+        sql = """-- comment
+ALTER TABLE "child"."items"
+  ADD CONSTRAINT sql_only FOREIGN KEY (flag)
+    REFERENCES app.people(person_id) ON UPDATE CASCADE ON DELETE SET NULL;
+"""
+        apply_migrations(self.tables, {path: sql})
+        rebuild_reverse_references(self.tables)
+        expected = {"path": path, "line": 2, "end_line": 4, "name": "sql_only",
+                    "raw": "\n".join(sql.splitlines()[1:]), "columns": ["flag"],
+                    "target_table": "app.people", "target_columns": ["person_id"], "on_delete": "set null"}
+        self.assertEqual(self.tables["child.items"]["foreign_keys"][-1], expected)
+        self.assertEqual(self.tables["app.people"]["referenced_by"][-1], dict(expected, source_table="child.items"))
+        self.assertEqual(cross_schema_counts({"tables": self.tables})["child", "app"], 3)
+
+    def test_migrations_rebuild_expression_index_and_drop_constraints_in_filename_order(self):
+        expression = """CREATE UNIQUE INDEX ux ON child.items USING btree
+  (parent_id, coalesce(prev_id::text, 'a,b')) WHERE prev_id IS NOT NULL;"""
+        apply_migrations(self.tables, {
+            "0003_rebuild.sql": """DROP INDEX child.ux;
+""" + expression + """
+ALTER TABLE child.items DROP CONSTRAINT drop_me, DROP CONSTRAINT unique_key;
+ALTER TABLE child.items ADD CONSTRAINT kept_check CHECK (flag = true);
+DROP INDEX IF EXISTS child.idx;
+""",
+            "0001_initial.sql": """ALTER TABLE child.items ADD CONSTRAINT drop_me UNIQUE (parent_id, key);
+ALTER TABLE child.items ADD CONSTRAINT dropped_fk FOREIGN KEY (flag) REFERENCES app.people (person_id);
+""",
+            "0002_admin.sql": "ALTER TABLE child.items DROP CONSTRAINT dropped_fk;",
+        })
+        rebuild_reverse_references(self.tables)
+        items = self.tables["child.items"]
+        rows = {row.get("name", row["kind"]): row for row in items["constraints"]}
+        self.assertFalse({"unique_key", "drop_me", "idx"} & rows.keys())
+        self.assertFalse(any(row.get("name") == "dropped_fk" for row in self.tables["app.people"]["referenced_by"]))
+        self.assertEqual(rows["kept_check"]["expression"], "flag = true")
+        index = rows["ux"]
+        self.assertEqual((index["kind"], index["path"], index["line"], index["end_line"]),
+                         ("unique_index", "0003_rebuild.sql", 2, 3))
+        self.assertEqual(index["keys"], ["parent_id", "coalesce(prev_id::text, 'a,b')"])
+        self.assertIsNone(index["columns"])
+        self.assertEqual(index["predicate"], "prev_id IS NOT NULL")
+        self.assertEqual(index["raw"], expression)
+
+    def test_unrecognized_ddl_has_the_table_and_a_verbatim_excerpt(self):
+        ddl = "ALTER TABLE child.items SET (fillfactor = 70);"
+        trigger = "CREATE TRIGGER guard BEFORE UPDATE ON child.items FOR EACH ROW EXECUTE FUNCTION app.guard();"
+        inline = "ALTER TABLE child.items ADD CONSTRAINT inside_do CHECK (flag = true);"
+        path = "0010_storage.sql"
+        apply_migrations(self.tables, {path: f"-- comment\n{ddl}\n{trigger}\nDO $$ BEGIN {inline} END; $$;"})
+        rows = [row for row in self.tables["child.items"]["unparsed"] if row["kind"] == "migration_ddl"]
+        self.assertEqual(rows, [dict(kind="migration_ddl", path=path, line=n, end_line=n, raw=raw)
+                                for n, raw in enumerate([ddl, trigger, inline], 2)])
+        self.assertFalse(any(row.get("name") == "inside_do" for row in self.tables["child.items"]["constraints"]))
+
+    def test_route_trace_resolves_nested_spreads_imported_callers_and_whitespace_sql(self):
+        routes_file = MODULE_ROOT + "voc/routes.ts"
         files = {
-            "routes.ts": "const handler = () => findingsService.read();",
-            "service.ts": """\
-import { makeService } from './method.js';
+            routes_file: """\
+import type { FindingsService } from '../findings/index.js';
+type Options = { findingsService: FindingsService };
+const handler = (opts: Options) => opts.findingsService.read();
+""",
+            FINDINGS_MODULE + "index.ts": "export { type FindingsService } from './service.js';",
+            FINDINGS_MODULE + "service.ts": """\
+import { makeEvidence } from './evidence.js';
 export function createFindingsService(deps) {
-  return { ...makeService(deps) };
+  return { ...makeEvidence(deps) };
+}
+export type FindingsService = ReturnType<typeof createFindingsService>;
+""",
+            FINDINGS_MODULE + "evidence.ts": """\
+import { makeInventory } from './inventory.js';
+export function makeEvidence(deps) {
+  return { ...makeInventory(deps) };
 }
 """,
-            "method.ts": """\
+            FINDINGS_MODULE + "inventory.ts": """\
 import { getItems as readRows } from './repo.js';
-export function makeService(deps) {
+export function makeInventory(deps) {
   async function read() {
     return readRows(deps);
   }
   return { read };
 }
 """,
-            "repo.ts": """\
+            FINDINGS_MODULE + "repo.ts": """\
 import { people as persons } from '../../db/schema/parent.js';
 export async function getItems(db) {
-  return db.execute(sql`SELECT * FROM child.items JOIN ${persons} ON true`);
+  const decoy = "sql`SELECT * FROM finding.extras`";
+  return db.execute(sql
+    `SELECT * FROM finding.items JOIN ${persons} ON true`);
 }
 """,
         }
-        routes = [{"file": FINDINGS_MODULE + "routes.ts", "start_line": 1, "end_line": 1,
-                   "method": "GET", "path": "/findings"}]
-        trace_finding_apis({"tables": self.tables}, routes, files)
-        for key in ("child.items", "app.people"):
-            self.assertEqual([row["route"] for row in self.tables[key]["apis"]], ["/findings"])
-        self.assertEqual(self.tables["app.extras"]["apis"], [])
+        _, tables = parse_tables({
+            SCHEMA + "parent.ts": PARENT.replace("pgSchema('app')", "pgSchema('finding')"),
+            SCHEMA + "child.ts": CHILD.replace("pgSchema('child')", "pgSchema('finding')"),
+        })
+        routes = [{"file": routes_file, "start_line": 3, "end_line": 3,
+                   "method": "GET", "path": "/inventory"}]
+        trace_finding_apis({"tables": tables}, routes, files)
+        for key in ("finding.items", "finding.people"):
+            row, = tables[key]["apis"]
+            self.assertEqual(row["route"], "/inventory")
+            self.assertEqual(row["handler"]["path"], routes_file)
+            self.assertEqual([Path(step["path"]).name for step in row["chain"]],
+                             ["service.ts", "evidence.ts", "inventory.ts", "inventory.ts", "repo.ts"])
+            self.assertEqual(row["operation"], dict(path=FINDINGS_MODULE + "repo.ts", line=4, end_line=5))
+        self.assertEqual(tables["finding.extras"]["apis"], [])
 
     def test_output_check_refuses_extra_files_and_reports_drift(self):
         with TemporaryDirectory() as tmp:

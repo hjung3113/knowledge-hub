@@ -14,6 +14,7 @@ from automation.collectors._git import SHA_RE
 from automation.collectors.bundle import load_policy, vc
 from automation.render import escape_text, one_line
 from automation.sync.artifacts import (
+    database_input_changes,
     ATLAS, JOURNAL_RESULTS, check_location, checked_relative, managed_directory, validate_impact,
 )
 from automation.sync.draft import MESSAGES
@@ -240,6 +241,8 @@ def pr_body(impact, gates, journal=(), outcomes=None, missing=()):
         *bounded_lines((f"- `{doc['doc_id']}` — **{doc['decision']}**" for doc in documents),
                        len(documents), 4_000, "documents"),
     ]
+    if inputs := database_input_changes(impact):
+        lines.append(f"- Database reference regenerated for {len(inputs)} changed input paths. See `impact.json`.")
     if changed:
         lines.extend(["", "### Changed sources",
                       *bounded_lines(changed_source_lines(documents), changed, 14_000, "changed sources")])

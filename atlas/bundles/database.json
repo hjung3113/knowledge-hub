@@ -234,6 +234,42 @@
       "locator": "docs/product/features/15-data-contracts.md",
       "content_hash": "sha256:231b0ad645eae08e83770e64d4b483046f6dd958582e46dc42306c5e0f0f2c51",
       "path": "docs/product/features/15-data-contracts.md"
+    },
+    {
+      "ref": "database-highlight-survey-response",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/findings/evidence.ts#L397-L406",
+      "content_hash": "sha256:d57ba81e35ac0772dc9c037fa62fbfb39ab5138d9372f9e3be24730f1ffd800d",
+      "path": "apps/platform-api/src/modules/findings/evidence.ts",
+      "start_line": 397,
+      "end_line": 406
+    },
+    {
+      "ref": "database-survey-read-boundary",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "docs/adr/history/feedbackops/0064-survey-provenance-read-boundary.md#L54-L73",
+      "content_hash": "sha256:db41e0c053b5d3a49497b0d83ac02d02f51856336c19bde82b271764734ee859",
+      "path": "docs/adr/history/feedbackops/0064-survey-provenance-read-boundary.md",
+      "start_line": 54,
+      "end_line": 73
+    },
+    {
+      "ref": "database-manual-source-check",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/migrations/0059_survey_finding_provenance.sql#L144-L144",
+      "content_hash": "sha256:f94cd0d9eea148a5efddb6aee70e87238e9e2a74686b3dd43385f5f918efe35e",
+      "path": "apps/platform-api/migrations/0059_survey_finding_provenance.sql",
+      "start_line": 144,
+      "end_line": 144
     }
   ]
 }

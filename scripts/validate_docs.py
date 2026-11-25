@@ -187,6 +187,9 @@ def heading_slugs(text: str) -> set[str]:
             paragraph.append(line.strip())
     slugs = set()
     for heading in headings:
+        explicit = re.search(r"\s*\[#([^]]+)\]\s*$", heading)
+        if explicit:
+            heading = explicit[1]
         heading = reference_links.sub(r"\1", heading)
         heading = strip_inline_code(heading, keep_code_text=True)
         heading = html.unescape(re.sub(r"</?[A-Za-z][^>]*>", "", heading))

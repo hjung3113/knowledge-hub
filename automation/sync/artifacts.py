@@ -5,6 +5,7 @@ import stat
 from pathlib import Path
 
 from automation.collectors.bundle import vc
+from automation.collectors.db_schema import is_database_input
 from automation.collectors.snapshot import dump_json
 from automation.render import validate_shape
 
@@ -28,13 +29,28 @@ def input_hash(impact):
     return vc.canonical_json_hash(dict(base=impact["base"], head=impact["head"], sources=hashes))
 
 
+def database_input_changes(impact):
+    if not any(doc["doc_id"] == "server-data/database" for doc in impact["documents"]):
+        return []
+    return sorted({change[side] for change in impact["changed_paths"]
+                   for side in ("old_path", "new_path") if is_database_input(change.get(side))})
+
+
+def batch_decision(impact):
+    decisions = {doc["decision"] for doc in impact["documents"]}
+    if "hold" in decisions:
+        return "hold"
+    if "review" in decisions or database_input_changes(impact):
+        return "publish"
+    return "skip"
+
+
 def validate_impact(impact):
     validate_shape(impact, "sync_impact")
     documents = impact["documents"]
     ids = [doc["doc_id"] for doc in documents]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate impact document")
-    decisions = set()
     for doc in documents:
         refs = [source["ref"] for source in doc["sources"]]
         if len(set(refs)) != len(refs):
@@ -43,7 +59,6 @@ def validate_impact(impact):
         decision = "hold" if "missing" in states else "review" if "changed" in states else "unaffected"
         if decision != doc["decision"]:
             raise ValueError("impact document decision disagrees with sources")
-        decisions.add(decision)
         for source in doc["sources"]:
             if "hold_reason" in source and (source["kind"], source["classification"]) != ("db_view", "missing"):
                 raise ValueError("impact view hold reason requires missing view evidence")
@@ -66,7 +81,7 @@ def validate_impact(impact):
             )
             if state != source["classification"]:
                 raise ValueError("impact source classification disagrees with locators")
-    expected = "hold" if "hold" in decisions else "publish" if "review" in decisions else "skip"
+    expected = batch_decision(impact)
     if impact["decision"] != expected or impact["input_hash"] != input_hash(impact):
         raise ValueError("impact decision or input hash disagrees with inputs")
     if expected != "publish" and impact["remove_paths"]:

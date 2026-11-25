@@ -17,6 +17,7 @@ from unittest.mock import patch
 import yaml
 
 from automation.collectors.bundle import vc
+from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DOCS
 from automation.collectors.glossary import parse_glossary, render_glossary_files
 from automation.collectors.snapshot import collect_snapshots
 from automation.render import one_line, render_proposal
@@ -137,6 +138,79 @@ class InspectTests(unittest.TestCase):
         self.assertIn("Appears in the projected sync log.", topic)
         self.assertIn("](/docs/decisions-operations/sync-log/", topic)
         self.assertIn("Old definition.", (self.hub / folder / "platform-architecture.mdx").read_text())
+
+    def database_fixture(self):
+        schema = "apps/platform-api/src/db/schema/finding.ts"
+        contract = "contracts/finding.md"
+        write(self.repo, schema, "const finding = pgSchema('finding');\n"
+                                 "export const findings = finding.table('findings', { id: uuid('id').primaryKey() });\n")
+        write(self.repo, contract, "Original contract.\n" * 24)
+        rule = "contracts/response-rules.md"
+        write(self.repo, rule, "".join(f"Response rule {i}.\n" for i in range(24)))
+        self.base = commit(self.repo, "add database sources")
+        for filename in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / filename).unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("database", [locator("schema", schema), locator("contract", contract),
+                               locator("rule", rule, 3, 5)])
+        spec_path = self.hub / "atlas/specs/database.json"
+        write_json(spec_path, dict(vc.read_json(spec_path), target_doc_id="server-data/database"))
+        prose = self.path / "database-prose.json"
+        write_json(prose, {"database": {"text": "overview", "sources": ["contract"]},
+                           "schemas": {"finding": ["role", "Finding", ["schema"]]},
+                           "finding_tables": {"findings": {"label": "문제 기록", "text": "role", "sources": ["rule"]}},
+                           "questions": []})
+        self.enterContext(patch("automation.collectors.db_schema_docs.PROSE_PATH", prose))
+        return schema, contract, rule
+
+    def test_database_migration_only_commit_publishes_fresh_catalog(self):
+        self.database_fixture()
+        migration = "apps/platform-api/migrations/9999_database_fixture.sql"
+        write(self.repo, migration, "ALTER TABLE finding.findings ADD CONSTRAINT id_check CHECK (id IS NOT NULL);\n")
+        head = commit(self.repo, "migration only")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "database-sync"
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "publish")
+        document, = impact["documents"]
+        self.assertEqual({source["classification"] for source in document["sources"]}, {"unchanged"})
+        tree = out / "tree"
+        catalog = vc.read_json(tree / "atlas/db/catalog.json")
+        table = catalog["tables"]["finding.findings"]
+        self.assertEqual(table["migrations"], [migration])
+        self.assertEqual(table["constraints"][-1]["name"], "id_check")
+        self.assertIn("status: draft", (tree / DATABASE_DOCS / "finding.mdx").read_text())
+        self.assertIn("Database reference inputs changed (1 paths)", (out / "summary.md").read_text())
+
+    def test_database_publish_uses_relocated_whole_file_and_range_locators(self):
+        schema, contract, original_rule = self.database_fixture()
+        moved = "contracts/renamed.md"
+        moved_rule = "contracts/evidence-response.md"
+        (self.repo / contract).rename(self.repo / moved)
+        (self.repo / original_rule).rename(self.repo / moved_rule)
+        rule_path = self.repo / moved_rule
+        rule_path.write_text("New first line.\n" + rule_path.read_text())
+        # A second changed source turns this batch into a publishable one.
+        source = self.repo / schema
+        source.write_text(source.read_text().replace("id: uuid", "label: text('label'), id: uuid"))
+        head = commit(self.repo, "relocate contract and change schema")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "database-rename-sync"
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "publish")
+        document, = impact["documents"]
+        self.assertEqual({s["ref"]: s["classification"] for s in document["sources"]},
+                         {"schema": "changed", "contract": "moved", "rule": "moved"})
+        tree = out / "tree"
+        bundle = {r["ref"]: r for r in vc.read_json(tree / "atlas/bundles/database.json")["sources"]}
+        self.assertEqual(bundle["contract"]["path"], moved)
+        rule = bundle["rule"]
+        self.assertEqual((rule["path"], rule["start_line"], rule["end_line"]), (moved_rule, 4, 6))
+        overview = (tree / DATABASE_DOCS / "index.mdx").read_text()
+        finding = (tree / DATABASE_DOCS / "finding.mdx").read_text()
+        self.assertNotIn(f'path="{contract}"', overview + finding)
+        self.assertIn(f'rev="{head}" path="{moved}" />', overview)
+        self.assertIn(f'rev="{head}" path="{moved_rule}" lines="L4-L6" />', finding)
 
     def cite_view(self):
         folder = "apps/platform-api/migrations"
