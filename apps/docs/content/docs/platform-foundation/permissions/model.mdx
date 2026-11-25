@@ -12,6 +12,7 @@ verified_at: '2026-11-25'
 ```mermaid
 erDiagram
     %% atlas: er-overview
+    direction RL
     accTitle: 권한 테이블 관계
     permission_groups["권한을 묶는다<br/>permission_groups"] {
         uuid id PK "NOT NULL · 무작위 UUID"
@@ -89,10 +90,10 @@ erDiagram
         timestamptz created_at "NOT NULL"
         timestamptz updated_at "NOT NULL"
     }
-    permission_groups |o..o{ permission_requests : permission_group_id
-    permission_groups ||--o{ permission_group_capabilities : group_id
-    permission_groups ||--o{ permission_group_shares : group_id
-    permission_groups |o..o{ permission_grants : permission_group_id
+    permission_requests }o..o| permission_groups : permission_group_id
+    permission_group_capabilities }o--|| permission_groups : group_id
+    permission_group_shares }o--|| permission_groups : group_id
+    permission_grants }o..o| permission_groups : permission_group_id
 ```
 
 기본 ER 도식은 `permission` 스키마 안의 테이블 관계를 보여 줍니다. ‘크게 보기’에서는 열과 제약 조건을 확인할 수 있습니다. 작업 공간, 행위자, Managed System으로 향하는 외래 키는 마이그레이션에서 확인합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L84" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L125" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0003_modern_shadow_king.sql" lines="L25-L78" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0006_permission_managed_system_fks.sql" lines="L11-L27" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0139_permission_groups.sql" lines="L26-L41" />
