@@ -1072,6 +1072,370 @@
       "path": "docs/adr/0154-site-and-room-grants-are-platform-owned.md",
       "start_line": 67,
       "end_line": 74
+    },
+    {
+      "ref": "0058-permission-request-revision-7-12",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0058_permission_request_revision.sql",
+      "start_line": 7,
+      "end_line": 12
+    },
+    {
+      "ref": "0139-permission-groups-26-41",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0139_permission_groups.sql",
+      "start_line": 26,
+      "end_line": 41
+    },
+    {
+      "ref": "permission-60-84",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 60,
+      "end_line": 84
+    },
+    {
+      "ref": "permission-111-125",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 111,
+      "end_line": 125
+    },
+    {
+      "ref": "permission-163-169",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 163,
+      "end_line": 169
+    },
+    {
+      "ref": "permission-189-193",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 189,
+      "end_line": 193
+    },
+    {
+      "ref": "menu-declarations-103-105",
+      "kind": "git",
+      "path": "apps/platform-api/src/menu-declarations.ts",
+      "start_line": 103,
+      "end_line": 105
+    },
+    {
+      "ref": "authorization-61-97",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/authorization.ts",
+      "start_line": 61,
+      "end_line": 97
+    },
+    {
+      "ref": "record-114-120",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/record.ts",
+      "start_line": 114,
+      "end_line": 120
+    },
+    {
+      "ref": "item-actions-127-135",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/improvement-items/item-actions.ts",
+      "start_line": 127,
+      "end_line": 135
+    },
+    {
+      "ref": "query-195-212",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
+      "start_line": 195,
+      "end_line": 212
+    },
+    {
+      "ref": "query-299-310",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
+      "start_line": 299,
+      "end_line": 310
+    },
+    {
+      "ref": "query-299-329",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
+      "start_line": 299,
+      "end_line": 329
+    },
+    {
+      "ref": "routed-handler-195-207",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts",
+      "start_line": 195,
+      "end_line": 207
+    },
+    {
+      "ref": "routed-handler-210-222",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts",
+      "start_line": 210,
+      "end_line": 222
+    },
+    {
+      "ref": "routes-79-89",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
+      "start_line": 79,
+      "end_line": 89
+    },
+    {
+      "ref": "scope-check-23-29",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/scope-check.ts",
+      "start_line": 23,
+      "end_line": 29
+    },
+    {
+      "ref": "capability-registry-147-181",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/capability-registry.ts",
+      "start_line": 147,
+      "end_line": 181
+    },
+    {
+      "ref": "check-service-171-193",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 171,
+      "end_line": 193
+    },
+    {
+      "ref": "check-service-349-363",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 349,
+      "end_line": 363
+    },
+    {
+      "ref": "check-service-444-459",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 444,
+      "end_line": 459
+    },
+    {
+      "ref": "check-service-444-484",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 444,
+      "end_line": 484
+    },
+    {
+      "ref": "check-service-461-478",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 461,
+      "end_line": 478
+    },
+    {
+      "ref": "check-service-461-509",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 461,
+      "end_line": 509
+    },
+    {
+      "ref": "check-service-511-532",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 511,
+      "end_line": 532
+    },
+    {
+      "ref": "check-service-616-639",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 616,
+      "end_line": 639
+    },
+    {
+      "ref": "check-service-641-658",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 641,
+      "end_line": 658
+    },
+    {
+      "ref": "deny-overlap-7-40",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/deny-overlap.ts",
+      "start_line": 7,
+      "end_line": 40
+    },
+    {
+      "ref": "grant-admin-service-275-294",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/grant-admin-service.ts",
+      "start_line": 275,
+      "end_line": 294
+    },
+    {
+      "ref": "grant-table-scope-resolver-25-53",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
+      "start_line": 25,
+      "end_line": 53
+    },
+    {
+      "ref": "group-service-21-55",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/group-service.ts",
+      "start_line": 21,
+      "end_line": 55
+    },
+    {
+      "ref": "group-service-56-75",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/group-service.ts",
+      "start_line": 56,
+      "end_line": 75
+    },
+    {
+      "ref": "request-service-693-711",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/request-service.ts",
+      "start_line": 693,
+      "end_line": 711
+    },
+    {
+      "ref": "routes-230-257",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 230,
+      "end_line": 257
+    },
+    {
+      "ref": "state-mapper-31-58",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/state-mapper.ts",
+      "start_line": 31,
+      "end_line": 58
+    },
+    {
+      "ref": "state-mapper-39-53",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/state-mapper.ts",
+      "start_line": 39,
+      "end_line": 53
+    },
+    {
+      "ref": "permissions-120-131",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+      "start_line": 120,
+      "end_line": 131
+    },
+    {
+      "ref": "service-1117-1123",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/tasks/service.ts",
+      "start_line": 1117,
+      "end_line": 1123
+    },
+    {
+      "ref": "service-1142-1149",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/tasks/service.ts",
+      "start_line": 1142,
+      "end_line": 1149
+    },
+    {
+      "ref": "0156-core-server-checks-the-bundle-against-a-built-menu-snapshot-17-19",
+      "kind": "git",
+      "path": "docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md",
+      "start_line": 17,
+      "end_line": 19
+    },
+    {
+      "ref": "kernel-297-305",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 297,
+      "end_line": 305
+    },
+    {
+      "ref": "kernel-297-309",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 297,
+      "end_line": 309
+    },
+    {
+      "ref": "kernel-297-311",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 297,
+      "end_line": 311
+    },
+    {
+      "ref": "kernel-305-311",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 305,
+      "end_line": 311
+    },
+    {
+      "ref": "kernel-632-648",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 632,
+      "end_line": 648
+    },
+    {
+      "ref": "access-request-slot-28-53",
+      "kind": "git",
+      "path": "packages/feature/bridge/src/access-request-slot.tsx",
+      "start_line": 28,
+      "end_line": 53
+    },
+    {
+      "ref": "access-request-slot-33-53",
+      "kind": "git",
+      "path": "packages/feature/bridge/src/access-request-slot.tsx",
+      "start_line": 33,
+      "end_line": 53
+    },
+    {
+      "ref": "access-request-slot-56-65",
+      "kind": "git",
+      "path": "packages/feature/bridge/src/access-request-slot.tsx",
+      "start_line": 56,
+      "end_line": 65
+    },
+    {
+      "ref": "platformprovider-301-310",
+      "kind": "git",
+      "path": "packages/sdk/kernel/src/platform/PlatformProvider.tsx",
+      "start_line": 301,
+      "end_line": 310
+    },
+    {
+      "ref": "routeoutlet-52-55",
+      "kind": "git",
+      "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
+      "start_line": 52,
+      "end_line": 55
+    },
+    {
+      "ref": "routeoutlet-117-151",
+      "kind": "git",
+      "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
+      "start_line": 117,
+      "end_line": 151
+    },
+    {
+      "ref": "permissionblockedpanel-8-12",
+      "kind": "git",
+      "path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
+      "start_line": 8,
+      "end_line": 12
     }
   ]
 }

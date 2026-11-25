@@ -107,6 +107,8 @@ class SourceRefChecksTests(unittest.TestCase):
              "path": "real.ts", "start_line": 2, "end_line": 4},
             {"kind": "git", "repository": self.REPO, "revision": self.REV,
              "path": "real.ts", "start_line": 5},
+            {"kind": "component_prop", "repository": self.REPO, "revision": self.REV,
+             "locator": "real.ts#L7"},
             {"kind": "storybook", "repository": self.REPO, "revision": self.REV,
              "story_id": "widgets--simple"},
         ]}))
@@ -134,9 +136,16 @@ class SourceRefChecksTests(unittest.TestCase):
 
     def test_resolves_multiline_git_and_storybook_refs_with_bundle_membership(self):
         self.assertEqual(self.check(
-            self.git_ref(lines="L3-L4") + "\n\n" + self.git_ref(lines="L5") + "\n\n" + self.story_ref(),
+            "\n\n".join((self.git_ref(), self.git_ref(lines="L5"), self.git_ref(lines="L7"), self.story_ref())),
             page="features/task/nested/index.mdx", revision=self.REV, bundle="task",
         ), [])
+
+    def test_rejects_contained_git_range_without_an_exact_bundle_source(self):
+        for lines in ("L3-L4", "L3"):
+            with self.subTest(lines=lines):
+                issues = self.check(self.git_ref(lines=lines), revision=self.REV, bundle="task")
+                self.assertEqual(len(issues), 1)
+                self.assertIn(f"real.ts#{lines}", issues[0])
 
     def test_rejects_unresolvable_git_or_storybook_locators(self):
         for body, expected in [
@@ -172,8 +181,8 @@ class SourceRefChecksTests(unittest.TestCase):
 
     def test_rejects_feature_bundle_fixture_violations(self):
         for name, page, expected in [
-            ("unbundled-path", "features/task/nested/page.mdx", "path is missing from the feature bundle"),
-            ("outside-excerpt", "flows/task.mdx", "outside the feature bundle excerpts"),
+            ("unbundled-path", "features/task/nested/page.mdx", "outside.ts#L2-L4"),
+            ("outside-excerpt", "flows/task.mdx", "real.ts#L2-L5"),
             ("revision-mismatch", "data-apis/task-erd.mdx", "source_revision differs from feature bundle revision"),
             ("missing-bundle", "flows/task.mdx", "missing feature bundle"),
         ]:
@@ -198,7 +207,17 @@ class SourceRefChecksTests(unittest.TestCase):
         ref = self.git_ref().replace(' lines="L2-L4"', "")
         issues = self.check(ref, page="features/task/index.mdx", revision=self.REV, bundle="task")
         self.assertEqual(len(issues), 1)
-        self.assertIn("outside the feature bundle excerpts", issues[0])
+        self.assertIn("real.ts (whole file)", issues[0])
+
+        bundle_path = self.base / "atlas/bundles/task.json"
+        bundle = json.loads(bundle_path.read_text())
+        bundle["sources"] = [{"kind": "git", "repository": self.REPO, "revision": self.REV, "path": "real.ts"}]
+        bundle_path.write_text(json.dumps(bundle))
+
+        self.assertEqual(self.check(ref, revision=self.REV, bundle="task"), [])
+        issues = self.check(self.git_ref(), revision=self.REV, bundle="task")
+        self.assertEqual(len(issues), 1)
+        self.assertIn("real.ts#L2-L4", issues[0])
 
     def test_ignores_code_examples_and_document_refs(self):
         example = self.git_ref(path="example.ts").replace("\n", " ")

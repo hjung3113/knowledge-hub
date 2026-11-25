@@ -13,6 +13,7 @@ from pathlib import Path
 from posixpath import normpath
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from source_refs import defining_git, git_fields, git_ref_key
 from validate_contracts import FEATURE_SLUG, read_json, read_snapshot, repository_key
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -475,7 +476,7 @@ class SourceResolver:
             raise ValueError("invalid Storybook batch revision")
         if page.get("source_revision") is not None and page["source_revision"] != batch:
             raise ValueError("SourceRef revision differs from page source_revision")
-        start = end = None
+        end = None
         if kind == "git":
             path = attrs.get("path", "")
             if re.search(r"[\x00-\x1f\x7f]", path) or any(part in {"", ".", ".."} for part in path.split("/")):
@@ -484,7 +485,7 @@ class SourceResolver:
                 match = SOURCE_LINES.fullmatch(attrs["lines"])
                 if match is None or int(match[1]) > int(match[2] or match[1]):
                     raise ValueError("invalid SourceRef line range")
-                start, end = int(match[1]), int(match[2] or match[1])
+                end = int(match[2] or match[1])
         else:
             story_id = attrs.get("storyId", "")
             if re.fullmatch(r"[^\s/?#\\\x00-\x1f\x7f]+", story_id) is None:
@@ -509,22 +510,18 @@ class SourceResolver:
         if sources is None:
             return
         matches = (
-            item for item in sources if item["kind"] == kind
-            and repository_key(item["repository"]) == repo and item["revision"] == batch
+            item for item in sources if repository_key(item["repository"]) == repo and item["revision"] == batch
         )
         if kind == "git":
-            excerpts = [item for item in matches if item["path"] == path]
-            if not excerpts:
-                raise ValueError(f"SourceRef git path is missing from the feature bundle: {path}")
-            if not any(
-                "start_line" not in item
-                or (start is not None and item["start_line"] <= start <= end
-                    <= item.get("end_line", item["start_line"]))
-                for item in excerpts
-            ):
-                raise ValueError(f"SourceRef line range is outside the feature bundle excerpts: {path}")
+            key = git_ref_key(attrs)
+            for item in matches:
+                source = item if item["kind"] == "git" else defining_git(item)
+                if source is not None and git_ref_key(git_fields(source)) == key:
+                    return
+            location = f"{path}#{attrs['lines']}" if "lines" in attrs else f"{path} (whole file)"
+            raise ValueError(f"SourceRef exact Git source is missing from the feature bundle: {location}")
         elif not any(
-            item["story_id"] == story_id and item.get("observed_revision", batch) == rev
+            item["kind"] == kind and item["story_id"] == story_id and item.get("observed_revision", batch) == rev
             for item in matches
         ):
             raise ValueError(f"SourceRef Story ID is missing from the feature bundle: {story_id}")

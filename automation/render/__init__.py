@@ -5,6 +5,7 @@ import re
 import unicodedata
 
 from automation.collectors.bundle import vc
+from scripts.source_refs import defining_git, git_fields
 
 
 def validate_shape(data, schema):
@@ -39,15 +40,6 @@ def source_tag(**fields):
     ) + " />"
 
 
-def git_fields(source):
-    fields = dict(kind="git", repo=source["repository"], rev=source["revision"], path=source["path"])
-    if "start_line" in source:
-        fields["lines"] = f"L{source['start_line']}"
-        if "end_line" in source:
-            fields["lines"] += f"-L{source['end_line']}"
-    return fields
-
-
 def storybook_fields(source):
     batch = source["revision"]
     observed = source.get("observed_revision", batch)
@@ -55,18 +47,6 @@ def storybook_fields(source):
     if observed != batch:
         fields["batchRev"] = batch
     return fields
-
-
-def defining_git(source):
-    # Git-derived route, table and view entries record a file with line coordinates.
-    match = re.fullmatch(r"(.+)#L([1-9]\d*)(?:-L([1-9]\d*))?", source["locator"])
-    if source["kind"] not in {"git", "storybook", "document", "affine"} and match:
-        path, start, end = match.groups()
-        fields = dict(repository=source["repository"], revision=source["revision"], path=path, start_line=int(start))
-        if end:
-            fields["end_line"] = int(end)
-        return fields
-    return None
 
 
 def render_source(source):

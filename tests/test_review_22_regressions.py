@@ -18,7 +18,7 @@ class Review22Regressions(unittest.TestCase):
     )
     INSIDE = (
         f'<SourceRef kind="git" repo="{REPO}" rev="{REV}" '
-        'path="platform/findings/src/index.ts" lines="L24" />'
+        'path="platform/findings/src/index.ts" lines="L24-L41" />'
     )
     BLOB = f"https://github.com/{REPO}/blob/{REV}/README.md#L1"
 
