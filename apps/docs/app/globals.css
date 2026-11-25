@@ -372,6 +372,14 @@
 
 .hub-source-table-label { display: none; }
 
+.hub-source-table td:has(.hub-chip[data-token^='trace-']) {
+  min-inline-size: 8rem;
+}
+
+.hub-source-table td:has(.hub-chip[data-token^='trace-']) .hub-chip {
+  white-space: nowrap;
+}
+
 /* Prefer path separators. Only an oversized segment needs an emergency break. */
 .hub-source-label {
   word-break: normal;

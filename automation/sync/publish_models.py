@@ -2,13 +2,13 @@
 
 from automation.collectors.bundle import vc
 from automation.collectors.snapshot import dump_json
-from automation.render import escape_text, render_model_sections, render_proposal
+from automation.render import escape_text, render_model_sections
 from automation.sync.artifacts import check_location
 from automation.sync.draft import REASONS, artifact_names, read_optional, reusable
 from automation.sync.evidence import Evidence, bundles_in
 from automation.sync.journal import find_entry, job_id, local_entries, result_path
 from automation.sync.model_output import validate_proposal, validate_review
-from automation.sync.pages import DOCS, document_slug, summary_proposal
+from automation.sync.pages import DOCS, document_slug, render_sync_log, summary_proposal
 
 LABELS = {
     "disabled": "외부 모델 호출 꺼짐",
@@ -142,11 +142,11 @@ def model_files(run_dir, draft_dir, root, impact, journal, files, *, job_failed=
         page = DOCS / relative
         if page not in files:
             raise ValueError("inspected change-summary page missing")
-        mdx = render_proposal(deterministic, deterministic_bundle)
         outcome = outcomes.get(doc_id, {})
         draft_state = outcome.get("draft", default_reason)
         if draft_state != "succeeded":
-            files[page] = (mdx + "\n## 모델 초안\n- 작성 안 함 (" + escape_text(LABELS[draft_state]) + ")\n").encode()
+            sections = f"\n## 모델 초안\n- 작성 안 함 ({escape_text(LABELS[draft_state])})\n"
+            files[page] = render_sync_log(impact, deterministic, deterministic_bundle, sections).encode()
             continue
         sensitivity = evidence.validate_bundle(doc, bundle)
         evidence.payload(doc, bundle)
@@ -171,9 +171,9 @@ def model_files(run_dir, draft_dir, root, impact, journal, files, *, job_failed=
             review_model = review_entry["model"]
             validate_review(verdicts, missing, proposal, review_model)
         missing_items.extend((doc_id, item) for item in missing)
-        mdx += render_model_sections(proposal, bundle, verdicts, missing, draft_entry["model"], review_model,
-                                     LABELS.get(review_state))
-        files[page] = mdx.encode()
+        sections = render_model_sections(proposal, bundle, verdicts, missing, draft_entry["model"], review_model,
+                                         LABELS.get(review_state))
+        files[page] = render_sync_log(impact, deterministic, deterministic_bundle, sections).encode()
         proposal_path, review_path, receipt_path = artifact_names(impact, doc)
         files[proposal_path] = dump_json(proposal).encode()
         if review is not None:

@@ -7,7 +7,7 @@ export function TokenChip({ token, label, shape }: { token: string; label: strin
   } as CSSProperties;
 
   return (
-    <span className="hub-chip not-prose" style={style}>
+    <span className="hub-chip not-prose" data-token={token} style={style}>
       <span aria-hidden="true" className="hub-chip-shape" data-shape={shape} />
       {label}
     </span>

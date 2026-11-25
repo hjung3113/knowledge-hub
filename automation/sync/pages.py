@@ -3,12 +3,13 @@
 import hashlib
 import html
 import re
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
 
 from automation.collectors.bundle import vc
-from automation.render import attribute, defining_git, git_fields, render_proposal, storybook_fields
+from automation.render import attribute, defining_git, escape_text, git_fields, render_proposal, storybook_fields
 from automation.sync.inputs import touching_commits
 from automation.sync.artifacts import write_json
 from scripts.validate_docs import ATX_HEADING, BLOCK_QUOTES, LIST_MARKER, SYNC_LOG, code_span_end, escaped, strip_fences
@@ -20,6 +21,27 @@ TAG = re.compile(r"<(?P<name>SourceRef|EvidenceStatus|StoryList)(?=\s)(?:[^'\"<>
 TOKENS = re.compile(r"`+|<(?:SourceRef|EvidenceStatus|StoryList)(?=\s)")
 TABLE_RULE = re.compile(r"[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*")
 BLOCK_RULE = re.compile(r"[ \t]*(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})")
+
+BATCH_DECISIONS = {"publish": "발행 검토", "hold": "보류", "skip": "건너뜀"}
+DOCUMENT_DECISIONS = {"review": "검토 필요", "hold": "보류", "unaffected": "영향 없음"}
+NEXT_STEPS = {
+    "publish": "검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.",
+    "hold": "누락된 근거의 위치를 다시 지정한 뒤 동기화를 다시 실행하세요.",
+    "skip": "이 배치에서 검토할 문서는 없습니다.",
+}
+SOURCE_LAYERS = {
+    "storybook": "Storybook", "component_prop": "프런트엔드", "endpoint": "API", "route": "API",
+    "db_table": "데이터베이스", "db_view": "데이터베이스",
+}
+GIT_LAYERS = (
+    ("데이터베이스", ("apps/platform-api/migrations/", "apps/platform-api/src/db/")),
+    ("API", ("packages/sdk/contract-schemas/",)),
+    ("백엔드", ("apps/platform-api/",)),
+    ("프런트엔드", ("apps/platform-web/", "packages/feature/", "platform/")),
+    ("Storybook", ("tooling/storybook/",)),
+    ("테스트", ("apps/platform-e2e/",)),
+)
+EVIDENCE_STATES = {"changed": "변경", "moved": "이동", "unchanged": "그대로", "missing": "누락"}
 
 
 def patches(text, edits):
@@ -287,6 +309,40 @@ def summary_proposal(impact, document, bundle, *, historical=False):
     return relative, proposal, proposal_bundle
 
 
+def source_layer(source):
+    kind = source["kind"]
+    if kind != "git":
+        return SOURCE_LAYERS.get(kind, "기타")
+    path = (source["new"] or source["old"])["path"]
+    return next((layer for layer, prefixes in GIT_LAYERS if path.startswith(prefixes)), "기타")
+
+
+def render_sync_log(impact, proposal, bundle, model_sections=""):
+    """Render the inspected batch summary above closed evidence and model details."""
+    rendered = render_proposal(proposal, bundle)
+    frontmatter, boundary, detail = rendered.partition("\n---\n")
+    decision = impact["decision"]
+    lines = [
+        "## 동기화 요약", "",
+        f"- **플랫폼 검사 범위** {escape_text(impact['repository'])} "
+        f"{impact['base'][:7]} → {impact['head'][:7]} (커밋 {len(impact['commits'])}개)",
+        f"- **배치 결정** {BATCH_DECISIONS[decision]}", "",
+    ]
+    for document in impact["documents"]:
+        counts = defaultdict(Counter)
+        for source in document["sources"]:
+            counts[source_layer(source)][source["classification"]] += 1
+        label = DOCUMENT_DECISIONS[document["decision"]]
+        lines.append(f"- **{escape_text(document['doc_id'])}** · {label}")
+        for layer, tally in sorted(counts.items()):
+            totals = " / ".join(f"{name} {tally[state]}" for state, name in EVIDENCE_STATES.items()
+                                if state != "missing" or tally[state])
+            lines.append(f"  - {layer} · {totals}")
+    lines.extend(["", f"**담당자가 할 일** {NEXT_STEPS[decision]}", "",
+                  "<details>", "<summary>근거 상세와 검토 의견</summary>", ""])
+    return frontmatter + boundary + "\n" + "\n".join(lines) + detail + model_sections + "\n</details>\n"
+
+
 def change_summary(root, tree, impact, document, bundle, run_dir):
     relative, proposal, proposal_bundle = summary_proposal(impact, document, bundle)
     if (root / DOCS / relative).exists():
@@ -298,7 +354,7 @@ def change_summary(root, tree, impact, document, bundle, run_dir):
         raise ValueError("sync-log slugs collide")
     page = tree / DOCS / relative
     page.parent.mkdir(parents=True, exist_ok=True)
-    page.write_text(render_proposal(proposal, proposal_bundle), encoding="utf-8")
+    page.write_text(render_sync_log(impact, proposal, proposal_bundle), encoding="utf-8")
     write_json(artifact / "proposal.json", proposal)
     write_json(artifact / "bundle.json", proposal_bundle)
     return slug
