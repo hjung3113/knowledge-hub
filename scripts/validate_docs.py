@@ -270,6 +270,8 @@ NAVIGATION_PAGES = {
 CLAIM_NODES = {"listItem", "tableRow"}
 HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 JSX_NODES = {"mdxJsxFlowElement", "mdxJsxTextElement"}
+TAB_TAGS = {"Tabs", "Tab", "CodeBlockTabs", "CodeBlockTab"}
+HIDDEN_ATTRIBUTES = {"hidden", "aria-hidden"}
 
 
 def extract_mdx(sources: list[str]) -> list[dict]:
@@ -293,12 +295,14 @@ def mdx_nodes(node):
         yield from mdx_nodes(child)
 
 
-def literal_attributes(node: dict) -> dict[str, str]:
+def literal_attributes(node: dict, *, case_insensitive: bool = False) -> dict[str, str]:
     attrs = {}
     for attribute in node["attributes"]:
         name = attribute.get("name")
         if attribute["type"] != "mdxJsxAttribute" or not isinstance(attribute["value"], str):
             raise ValueError(f"{node['name']} requires quoted literal attributes")
+        if case_insensitive:
+            name = name.lower()
         if name in attrs:
             raise ValueError(f"duplicate {node['name']} attribute: {name}")
         attrs[name] = attribute["value"]
@@ -608,9 +612,14 @@ class SourceResolver:
         def issue(node, message):
             issues.append(f"{label}:{node.get('line', '?')}: {message}")
 
-        def visit(node, claim=None, block=None):
+        def visit(node, claim=None, block=None, citation_visible=True):
             nonlocal needs_bundle
             kind, tag = node["type"], node.get("name")
+            if citation_visible and kind in JSX_NODES:
+                citation_visible = tag not in TAB_TAGS and not any(
+                    (attribute.get("name") or "").lower() in HIDDEN_ATTRIBUTES
+                    for attribute in node.get("attributes", [])
+                )
             if kind in CLAIM_NODES or kind == "heading" or tag in HEADING_TAGS or tag == "details":
                 claim = id(node)
             if kind == "paragraph" or tag == "summary":
@@ -632,12 +641,12 @@ class SourceResolver:
             if kind in JSX_NODES and tag in {"SourceRef", "PropsTable", "StoryList", "EvidenceStatus",
                                              "LikeC4", "a", "Card"}:
                 try:
-                    attrs = literal_attributes(node)
+                    attrs = literal_attributes(node, case_insensitive=tag in {"a", "Card"})
                     if tag in {"a", "Card"}:
                         link = attrs.get("href")
                     elif tag == "EvidenceStatus" and attrs.get("status") == "verified":
                         needs_bundle |= not historical_unbound
-                        if sources is not None and node is not swatch:
+                        if (sources is not None or historical_unbound) and node is not swatch:
                             badges.append((node, claim, block))
                     elif tag == "SourceRef":
                         ref_kind = attrs.get("kind")
@@ -649,7 +658,7 @@ class SourceResolver:
                         needs_bundle |= evidence and not historical_unbound
                         if sources is not None or historical_unbound or not evidence:
                             self.check(attrs, page, sources, historical=historical)
-                            if sources is not None and claim is not None and typed:
+                            if citation_visible and claim is not None and typed:
                                 supported.add(claim)
                     elif tag in {"PropsTable", "StoryList"}:
                         needs_bundle = True
@@ -683,7 +692,7 @@ class SourceResolver:
                     issue(node, exc)
             if not node.get("leaf"):
                 for child in node.get("children", []):
-                    visit(child, claim, block)
+                    visit(child, claim, block, citation_visible)
 
         visit(tree)
         if needs_bundle and sources is None:
@@ -695,7 +704,10 @@ class SourceResolver:
                 issue(node, f"{description} beside a verified badge requires a {ref_kind} SourceRef")
         for node, claim, _ in badges:
             if claim not in supported:
-                issue(node, "verified badge requires bundle-checked evidence in the same claim")
+                if historical_unbound:
+                    issue(node, "verified badge requires a visible citation in the same claim")
+                else:
+                    issue(node, "verified badge requires bundle-checked evidence in the same claim")
         return issues
 
 

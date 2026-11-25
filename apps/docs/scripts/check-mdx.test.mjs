@@ -88,6 +88,19 @@ test('accepts closed disclosures with Markdown and rejects disclosure attributes
   assertIssue({ 'index.mdx': page(body.replace('<summary>', '<summary style="color:red">')) }, /summary.*attributes/);
 });
 
+test('rejects hidden wrappers on bundled pages', () => {
+  const rev = '5f443aeff4ab5bba800ba19374b51366f81b370d';
+  const header = frontmatter + `feature_bundle: finding\nsource_repository: hjung3113/analytics-platform\nsource_revision: ${rev}\n`;
+  const claim = '- Unsupported policy <EvidenceStatus status="verified" />';
+  const ref = `<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="${rev}" path="platform/findings/src/index.ts" lines="L24" />`;
+  for (const attribute of ['hidden="hidden"', 'hidden="false"', 'Hidden=""', 'hidden']) {
+    assertIssue({ 'index.mdx': page(`${claim}\n\n  <Cards ${attribute}>${ref}</Cards>`, header) },
+      /hidden attribute is forbidden on bundled pages/);
+  }
+  assert.deepEqual(checkFiles({ 'index.mdx': page(`${claim} ${ref}`, header) }), []);
+  assert.deepEqual(checkFiles({ 'index.mdx': page('<Cards hidden="hidden">Example</Cards>') }), []);
+});
+
 test('accepts atlas components with valid literal attributes', () => {
   const rev = '5f443aeff4ab5bba800ba19374b51366f81b370d';
   const git = `kind="git" repo="owner/name" rev="${rev}" path="docs/path with spaces.md"`;

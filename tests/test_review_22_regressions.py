@@ -165,6 +165,41 @@ class Review22Regressions(unittest.TestCase):
         ))
         self.assertEqual(self.check(f"{heading} {self.INSIDE}"), "")
 
+    def test_refs_inside_tabs_or_hidden_elements_cannot_support_verified_badges(self):
+        claim = '- Unsupported policy <EvidenceStatus status="verified" />'
+        tabs = (
+            '\n\n  <CodeBlockTabs value="shown">\n'
+            '  <CodeBlockTab value="shown">Visible example</CodeBlockTab>\n'
+            f'  <CodeBlockTab value="unused">{self.INSIDE}</CodeBlockTab>\n'
+            '  </CodeBlockTabs>'
+        )
+        for wrapped_ref in (
+            tabs,
+            f'\n\n  <Cards hidden="hidden">{self.INSIDE}</Cards>',
+            f'\n\n  <Cards hidden>{self.INSIDE}</Cards>',
+            f'\n\n  <Cards aria-hidden="false">{self.INSIDE}</Cards>',
+            f'\n\n  <CodeBlockTab>{self.INSIDE}</CodeBlockTab>',
+            f'\n\n  <Tabs>{self.INSIDE}</Tabs>',
+            f'\n\n  <Tab>{self.INSIDE}</Tab>',
+        ):
+            with self.subTest(wrapped_ref=wrapped_ref):
+                self.assertIn("requires bundle-checked evidence in the same claim", self.check(
+                    claim + wrapped_ref, status="draft",
+                ))
+        self.assertEqual(self.check(f"{claim} {self.INSIDE}", status="draft"), "")
+
+    def test_historical_sync_log_requires_visible_citation_in_the_same_claim(self):
+        page = "decisions-operations/sync-log/old.mdx"
+        badge = '<EvidenceStatus status="verified" />'
+        claim = f"- Historical claim {badge}"
+        ref = self.INSIDE.replace("platform/findings/src/index.ts", "historical/removed.ts")
+        for body in (badge, claim, f"{claim}\n- Another claim {ref}"):
+            with self.subTest(body=body):
+                self.assertIn("requires a visible citation in the same claim", self.check(
+                    body, page, bundle=None, status="draft",
+                ))
+        self.assertEqual(self.check(f"{claim} {ref}", page, bundle=None, status="draft"), "")
+
     def test_authored_revision_cannot_override_frontmatter(self):
         revision = (
             '<Revision status="verified" source_repository="other/analytics-platform" '
@@ -204,3 +239,16 @@ class Review22Regressions(unittest.TestCase):
         ))
         self.assertEqual(self.check(f"[Story]({story})\n\n{claim}"), "")
         self.assertEqual(self.check(f"[Story]({story})", "guides/probe.mdx", bundle=None, status="draft"), "")
+
+    def test_jsx_platform_link_attributes_are_case_insensitive(self):
+        badge = '<EvidenceStatus status="verified" />'
+        story = "https://hjung3113.github.io/analytics-platform/storybook/?path=/story/표시-callout--compact"
+        claim = f"- Claim {badge} {self.INSIDE}"
+        for attribute in ("HREF", "Href"):
+            with self.subTest(attribute=attribute):
+                self.assertIn("requires a storybook SourceRef", self.check(
+                    f'{claim} <a {attribute}="{story}">Story</a>',
+                ))
+                self.assertIn("requires a git SourceRef", self.check(
+                    f'{claim} <Card {attribute}="{self.BLOB}" title="Source" />',
+                ))

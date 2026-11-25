@@ -170,11 +170,14 @@ function checkPage(source, allowlist, issue, checkTarget, storybook) {
         const schema = atlasAttributes.get(node.name);
         const attributes = new Map();
         for (const attribute of node.attributes) {
+          const name = attribute.type === 'mdxJsxAttribute' ? attribute.name.toLowerCase() : null;
+          if (data?.feature_bundle && allowlist.has(node.name) && name === 'hidden') {
+            issue('MDX hidden attribute is forbidden on bundled pages', attribute);
+          }
           if (attribute.type !== 'mdxJsxAttribute' || typeof attribute.value !== 'string') {
             issue('MDX requires plain string literal attributes', attribute);
             continue;
           }
-          const name = attribute.name.toLowerCase();
           if (name.startsWith('on')) issue('MDX event handler attributes are forbidden', attribute);
           checkUrl(attribute.value, attribute, name === 'href' || name === 'src');
           if (schema) {
