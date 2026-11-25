@@ -54,6 +54,8 @@ test('validates title, status and provenance using the shared schema', () => {
     ['title: Page\nstatus: draft\n' + metadata, /frontmatter verified_at.*Forbidden/],
     ['title: Page\nstatus: sample\n' + metadata, /frontmatter verified_at.*Forbidden/],
     [frontmatter + 'full: sample\n', /frontmatter full/],
+    [frontmatter + 'feature_bundle: ../task\n', /frontmatter feature_bundle/],
+    [frontmatter + 'feature_bundle: task\n', /frontmatter source_revision.*Required/],
     [frontmatter + 'title: Duplicate\n', /invalid YAML frontmatter/],
   ];
   for (const [header, expected] of cases) {
@@ -61,6 +63,7 @@ test('validates title, status and provenance using the shared schema', () => {
   }
   assert.deepEqual(checkFiles({
     'index.mdx': page(),
+    'flow.mdx': page('', frontmatter + `feature_bundle: task\nsource_repository: owner/repo\nsource_revision: ${revision}\n`),
     'verified.mdx': page('', `title: Page\nstatus: 'verified' # provenance\n${metadata}source_revision: ${revision}\n`),
     'multiline.mdx': page('', 'title: >-\n  A multi-line\n  YAML title\nstatus: sample\nfull: true\n'),
   }), []);
@@ -85,6 +88,19 @@ test('accepts closed disclosures with Markdown and rejects disclosure attributes
   assertIssue({ 'index.mdx': page(body.replace('<summary>', '<summary style="color:red">')) }, /summary.*attributes/);
 });
 
+test('rejects hidden wrappers on bundled pages', () => {
+  const rev = '5f443aeff4ab5bba800ba19374b51366f81b370d';
+  const header = frontmatter + `feature_bundle: finding\nsource_repository: hjung3113/analytics-platform\nsource_revision: ${rev}\n`;
+  const claim = '- Unsupported policy <EvidenceStatus status="verified" />';
+  const ref = `<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="${rev}" path="platform/findings/src/index.ts" lines="L24" />`;
+  for (const attribute of ['hidden="hidden"', 'hidden="false"', 'Hidden=""', 'hidden']) {
+    assertIssue({ 'index.mdx': page(`${claim}\n\n  <Cards ${attribute}>${ref}</Cards>`, header) },
+      /hidden attribute is forbidden on bundled pages/);
+  }
+  assert.deepEqual(checkFiles({ 'index.mdx': page(`${claim} ${ref}`, header) }), []);
+  assert.deepEqual(checkFiles({ 'index.mdx': page('<Cards hidden="hidden">Example</Cards>') }), []);
+});
+
 test('accepts atlas components with valid literal attributes', () => {
   const rev = '5f443aeff4ab5bba800ba19374b51366f81b370d';
   const git = `kind="git" repo="owner/name" rev="${rev}" path="docs/path with spaces.md"`;
@@ -98,13 +114,25 @@ test('accepts atlas components with valid literal attributes', () => {
     `<SourceRef kind="storybook" storyId="폼-button--default" rev="${rev}" />`,
     '<SourceRef kind="document" url="https://github.com/owner/name/issues/2" label="Issue" />',
     '<SourceRef kind="document" url="https://github.com/owner/name/milestones" />',
-    '<Revision status="sample" />',
-    `<Revision status="verified" source_repository="owner/name" source_revision="${rev}" verified_at="2026-11-25" />`,
     '<PropsTable component="DetailDrawer" />',
     '<LikeC4 model="platform" viewId="finding_frontend" label="Finding 화면" frame="dense" />',
     '<StoryList title="떠 있는 표면/DetailDrawer" />',
   ].join('\n\n');
   assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
+});
+
+test('rejects inline Revision and children that atlas leaf components discard', () => {
+  const ref = '<SourceRef kind="document" url="https://github.com/owner/name/issues/2">';
+  for (const [body, pattern] of [
+    ['<Revision status="verified" source_repository="other/analytics-platform" ' +
+      'source_revision="5f443aeff4ab5bba800ba19374b51366f81b370d" verified_at="2026-11-25" />',
+    /Revision is not allowlisted/],
+    [`- Claim <EvidenceStatus status="verified">${ref.slice(0, -1)} /></EvidenceStatus>`,
+      /EvidenceStatus cannot have children/],
+    [`${ref}Invisible content</SourceRef>`, /SourceRef cannot have children/],
+  ]) {
+    assertIssue({ 'index.mdx': page(body) }, pattern);
+  }
 });
 
 test('rejects author-supplied prop, variant and requiredness claims on PropsTable', () => {
@@ -145,12 +173,6 @@ test('rejects missing, malformed and nonliteral atlas attributes', () => {
     ['<EvidenceStatus />', /EvidenceStatus status/],
     ['<TraceLayer layer="worker" />', /TraceLayer layer/],
     ['<TraceLayer />', /TraceLayer layer/],
-    ['<Revision status="blocked" />', /Revision status/],
-    ['<Revision />', /Revision status/],
-    ['<Revision status="verified" />', /Revision source_revision.*Required/],
-    ['<Revision status="reviewed" source_repository="owner/name" source_revision="123" />', /Revision source_revision/],
-    ['<Revision status="reviewed" source_repository="wrong" />', /Revision source_repository/],
-    ['<Revision status="draft" verified_at="2026-11-25" />', /Revision verified_at.*Forbidden/],
     ['<PropsTable />', /PropsTable component/],
     ['<PropsTable component=" " />', /PropsTable component/],
     ['<PropsTable component="Callout" extra="x" />', /PropsTable attributes.*extra/],

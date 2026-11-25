@@ -1,5 +1,4 @@
 import json
-import re
 import sys
 import tempfile
 import unittest
@@ -12,9 +11,9 @@ from validate_docs import (  # noqa: E402
     ROOT,
     SCHEMA,
     heading_slugs,
-    source_attributes,
-    source_tags,
-    strip_fences,
+    extract_mdx,
+    literal_attributes,
+    mdx_nodes,
     validate,
     validate_repo_links,
 )
@@ -41,13 +40,17 @@ class FindingEvidencePreservationTests(unittest.TestCase):
             "data-apis/finding-erd.mdx": 20,
         }
         used = set()
-        for page, count in pages.items():
+        parsed = extract_mdx([(MDX_ROOT / page).read_text() for page in pages])
+        for (page, count), document in zip(pages.items(), parsed):
             with self.subTest(page=page):
-                body = strip_fences((MDX_ROOT / page).read_text())
-                collapsed = re.compile(r"<details>.*?</details>", re.DOTALL)
+                all_nodes = list(mdx_nodes(document["tree"]))
+                tags = [node for node in all_nodes if node.get("name") == "SourceRef"]
+                collapsed = {id(child) for node in all_nodes if node.get("name") == "details"
+                             for child in mdx_nodes(node)}
                 locators = set()
-                for tag in source_tags("\n".join(collapsed.findall(body))):
-                    attrs = source_attributes(tag["attrs"])
+                for tag in tags:
+                    self.assertIn(id(tag), collapsed)
+                    attrs = literal_attributes(tag)
                     if attrs["kind"] == "git":
                         lines = attrs.get("lines")
                         if lines and "-" not in lines:
@@ -60,7 +63,6 @@ class FindingEvidencePreservationTests(unittest.TestCase):
                     self.assertIn(key, bundled)
                     locators.add(bundled[key])
                 self.assertEqual(len(locators), count)
-                self.assertEqual(list(source_tags(collapsed.sub("", body))), [])
                 used.update(locators)
 
         # These refs supported the catalog or LikeC4 views before #18.
@@ -74,6 +76,7 @@ class FindingEvidencePreservationTests(unittest.TestCase):
 class SourceRefChecksTests(unittest.TestCase):
     REPO = "hjung3113/analytics-platform"
     REV = "a" * 40
+    FIXTURES = ROOT / "tests/fixtures/docs/feature-evidence"
 
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -94,14 +97,16 @@ class SourceRefChecksTests(unittest.TestCase):
             (snapshots / filename).write_text(json.dumps({
                 "snapshot": {
                     "kind": kind, "repository": self.REPO, "revision": self.REV,
-                    "locator": ".", "entry_count": 1,
+                    "locator": ".", "entry_count": 2 if kind == "git_tree" else 1,
                 },
-                "entries": [entry],
+                "entries": [entry, {"path": "outside.ts", "line_count": 12}] if kind == "git_tree" else [entry],
             }))
         (atlas / "bundles").mkdir()
-        (atlas / "bundles/finding.json").write_text(json.dumps({"sources": [
+        (atlas / "bundles/task.json").write_text(json.dumps({"repository": self.REPO, "revision": self.REV, "sources": [
             {"kind": "git", "repository": self.REPO, "revision": self.REV,
              "path": "real.ts", "start_line": 2, "end_line": 4},
+            {"kind": "git", "repository": self.REPO, "revision": self.REV,
+             "path": "real.ts", "start_line": 5},
             {"kind": "storybook", "repository": self.REPO, "revision": self.REV,
              "story_id": "widgets--simple"},
         ]}))
@@ -112,48 +117,88 @@ class SourceRefChecksTests(unittest.TestCase):
     def story_ref(self, story="widgets--simple", rev=REV):
         return f"<SourceRef kind='storybook' storyId='{story}' rev='{rev}' />"
 
-    def check(self, body, page="index.mdx", revision=None):
+    def check(self, body, page="index.mdx", revision=None, bundle=None):
+        header = f"source_repository: {self.REPO}\nsource_revision: {revision}\n" if revision else ""
+        if bundle is not None:
+            header += f"feature_bundle: {bundle}\n"
+        return self.check_page(f"---\n{header}---\n\n{body}\n" if header else body, page)
+
+    def check_page(self, text, page):
         page_path = self.content / page
         page_path.parent.mkdir(parents=True, exist_ok=True)
-        header = f"---\nsource_revision: {revision}\n---\n\n" if revision else ""
-        page_path.write_text(header + body + "\n", encoding="utf-8")
-        return validate(self.content, SCHEMA, evidence_root=self.base)
+        page_path.write_text(text, encoding="utf-8")
+        try:
+            return validate(self.content, SCHEMA, evidence_root=self.base)
+        finally:
+            page_path.unlink()
 
     def test_resolves_multiline_git_and_storybook_refs_with_bundle_membership(self):
         self.assertEqual(self.check(
-            self.git_ref() + "\n\n" + self.story_ref(),
-            page="features/finding/index.mdx", revision=self.REV,
+            self.git_ref(lines="L3-L4") + "\n\n" + self.git_ref(lines="L5") + "\n\n" + self.story_ref(),
+            page="features/task/nested/index.mdx", revision=self.REV, bundle="task",
         ), [])
 
     def test_rejects_unresolvable_git_or_storybook_locators(self):
         for body, expected in [
             (self.git_ref(path="made-up.ts"), "not a regular blob"),
             (self.git_ref(lines="L2-L13"), "outside the git blob"),
-            (self.git_ref(rev="b" * 40), "does not match the snapshot"),
             (self.git_ref(repo="another/analytics-platform"), "not allowlisted"),
             (self.story_ref(story="widgets--missing"), "Story ID is missing"),
-            (self.story_ref(rev="b" * 40), "does not match the snapshot"),
         ]:
             with self.subTest(body=body):
-                issues = self.check(body)
+                issues = self.check(body, revision=self.REV, bundle="task")
+                self.assertEqual(len(issues), 1)
+                self.assertIn(expected, issues[0])
+
+    def test_rejects_stale_snapshot_revisions(self):
+        snapshots = self.base / "atlas/snapshots/analytics-platform"
+        for filename, body, expected in (
+            ("git-tree.json", self.git_ref(), "does not match the snapshot"),
+            ("storybook-index.json", self.story_ref(), "does not match the snapshot's observed revision"),
+        ):
+            with self.subTest(filename=filename):
+                path = snapshots / filename
+                data = json.loads(path.read_text())
+                data["snapshot"]["revision"] = "b" * 40
+                path.write_text(json.dumps(data))
+                issues = self.check(body, revision=self.REV, bundle="task")
                 self.assertEqual(len(issues), 1)
                 self.assertIn(expected, issues[0])
 
     def test_rejects_page_revision_mismatch(self):
-        issues = self.check(self.git_ref(), revision="b" * 40)
+        issues = self.check(self.git_ref(rev="b" * 40), revision=self.REV, bundle="task")
         self.assertEqual(len(issues), 1)
         self.assertIn("differs from page source_revision", issues[0])
 
-    def test_requires_exact_bundled_locator_on_each_finding_page(self):
-        for page in (
-            "features/finding/nested/page.mdx", "system-atlas/platform.mdx",
-            "flows/finding-status-change.mdx", "data-apis/finding-erd.mdx",
-        ):
-            with self.subTest(page=page):
-                issues = self.check(self.git_ref(lines="L2-L5"), page=page)
+    def test_rejects_feature_bundle_fixture_violations(self):
+        for name, page, expected in [
+            ("unbundled-path", "features/task/nested/page.mdx", "path is missing from the feature bundle"),
+            ("outside-excerpt", "flows/task.mdx", "outside the feature bundle excerpts"),
+            ("revision-mismatch", "data-apis/task-erd.mdx", "source_revision differs from feature bundle revision"),
+            ("missing-bundle", "flows/task.mdx", "missing feature bundle"),
+        ]:
+            with self.subTest(fixture=name):
+                issues = self.check_page((self.FIXTURES / f"{name}.mdx").read_text(), page)
                 self.assertEqual(len(issues), 1)
-                self.assertIn("missing from the Finding bundle", issues[0])
-                (self.content / page).unlink()
+                self.assertIn(expected, issues[0])
+
+    def test_applies_declared_bundle_to_flow_erd_and_atlas_pages(self):
+        for page in ("flows/task.mdx", "data-apis/task-erd.mdx", "system-atlas/task.mdx"):
+            with self.subTest(page=page):
+                self.assertEqual(self.check(self.git_ref(), page=page, revision=self.REV, bundle="task"), [])
+
+    def test_checks_declared_feature_directory_bundle_even_without_refs(self):
+        self.assertIn("missing feature bundle: survey", self.check("", page="features/survey/index.mdx", bundle="survey")[0])
+        self.assertIn("must match its feature route",
+                      self.check("", page="features/survey/index.mdx", revision=self.REV, bundle="task")[0])
+        self.assertIn("source_revision differs from feature bundle revision",
+                      self.check("", page="features/task/index.mdx", bundle="task")[0])
+
+    def test_whole_file_reference_requires_whole_file_evidence(self):
+        ref = self.git_ref().replace(' lines="L2-L4"', "")
+        issues = self.check(ref, page="features/task/index.mdx", revision=self.REV, bundle="task")
+        self.assertEqual(len(issues), 1)
+        self.assertIn("outside the feature bundle excerpts", issues[0])
 
     def test_ignores_code_examples_and_document_refs(self):
         example = self.git_ref(path="example.ts").replace("\n", " ")

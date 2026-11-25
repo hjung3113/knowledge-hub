@@ -474,7 +474,7 @@ class InspectTests(unittest.TestCase):
                              dict(ref="story", kind="storybook", story_id="test--default")])
         page = DOCS / "storybook.mdx"
         opening = (f"---\ntitle: Example\nstatus: verified\nsource_repository: {REPOSITORY}\n"
-                   f"source_revision: {self.base}\nverified_at: '2026-11-24'\n---\n")
+                   f"source_revision: {self.base}\nverified_at: '2026-11-24'\nfeature_bundle: review\n---\n")
         story = f'<SourceRef kind="storybook" storyId="test--default" rev="{self.base}" status="verified" />'
         code = f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="unchanged.ts" lines="L1" />'
         write(self.hub, page, opening + story + "\n\n" + code + "\n")

@@ -262,15 +262,24 @@ def check_bundle(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--feature", help="Feature slug, using atlas/specs and atlas/bundles by default")
     parser.add_argument("--spec", type=Path)
     parser.add_argument("--repo-dir", type=Path, required=True)
-    parser.add_argument("--snapshots", type=Path, required=True)
+    parser.add_argument("--snapshots", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)
     parser.add_argument("--collected-at")
     parser.add_argument("--policy", type=Path, default=DEFAULT_POLICY)
     parser.add_argument("--check", nargs="?", const="__FLAG__", default=None)
     args = parser.parse_args(argv)
+    if args.feature is not None:
+        if vc.FEATURE_SLUG.fullmatch(args.feature) is None:
+            parser.error("--feature must be a lowercase feature slug")
+        args.spec = args.spec or ROOT / "atlas/specs" / f"{args.feature}.json"
+        args.out = args.out or ROOT / "atlas/bundles" / f"{args.feature}.json"
+        args.snapshots = args.snapshots or ROOT / "atlas/snapshots/analytics-platform"
+    elif args.snapshots is None:
+        parser.error("--snapshots is required without --feature")
 
     if args.check is not None:
         target = args.bundle or args.out if args.check == "__FLAG__" else Path(args.check)
