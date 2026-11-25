@@ -10,47 +10,48 @@ verified_at: '2026-11-25'
 
 ```mermaid
 flowchart TD
-    accTitle: 권한 없을 때 UI 분기 규칙
-    start["접근 · 동작 시도"]
-    nav{"사이드바 · 레일<br/>메뉴 목록?"}
-    action{"진입한 화면 내<br/>액션 · 패널?"}
-    req{"권한 요청<br/>가능?"}
-    hide["숨김<br/>AppSidebar · canOpen"]
-    disable["비활성 + 사유<br/>disabledReason"]
-    cardReq["막힘 카드 (요청 가능)<br/>PermissionBlockedPanel<br/>state: request_access"]
-    cardDeny["막힘 카드 (요청 불가)<br/>state: denied 또는<br/>blocked_not_requestable"]
-    start --> nav
-    nav -->|"예"| hide
-    nav -->|"아니오"| action
-    action -->|"예"| disable
-    action -->|"아니오 (직접 URL · Scope · 목록 · 상세)"| req
-    req -->|"예"| cardReq
-    req -->|"아니오"| cardDeny
+    accTitle: 직접 URL의 공간·메뉴 검사와 범위 요청
+    url["직접 주소로 메뉴를 연다<br/>ScreenOutlet"]
+    space{"공간에 들어갈 수 있나요?<br/>currentSpace.permission"}
+    notice["공간 차단 안내를 보여 준다<br/>KernelMessage"]
+    menu{"메뉴를 열 수 있나요?<br/>menuPermissions"}
+    card["메뉴 막힘 카드와 요청 상태를 보여 준다<br/>PermissionBlockedPanel · MenuPending"]
+    scope["범위의 요청 상태를 조회한다<br/>ScopePending"]
+    dialog["막힌 자리에서 범위 요청 창을 연다<br/>AccessRequestSlot.Dialog"]
+    url --> space
+    space -->|"아니오"| notice
+    space -->|"예"| menu
+    menu -->|"아니오"| card
+    menu -->|"진입 후 Scope 차단"| scope
+    scope -->|"요청 가능"| dialog
 ```
 
-`kernel.md` §17(Decided)은 권한 없음과 데이터 없음(Empty State)을 구분하도록 요구합니다. 메뉴 노출, 라우트 접근, 필터 선택지, 조회 결과, Saved View, Export, Drill-through, Context Link, VOC 관련 분석 링크에 같은 권한·Scope 규칙을 적용합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L616-L650" />
+**계약(Decided).** `kernel.md` §17은 데이터 없음과 권한 없음을 별도로 표시하고, 권한과 Scope를 다시 확인하도록 요구합니다. 메뉴, 라우트, 필터, 조회 결과, 저장된 보기, 내보내기, 드릴스루와 링크에 같은 기준을 적용합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L616-L650" />
 
 ## 숨김 · 비활성 · 막힘 카드 구분
 
-| 구분 | 적용 위치 | 구현 방식과 근거 |
-| --- | --- | --- |
-| **숨김 (Hide)** | 사이드바, 레일, 즐겨찾기, 명령 팔레트 | `PlatformProvider`의 `canOpen`이 공간 진입 권한과 `menuPermissions(menu)`를 확인해 `visibleMenus`에서 제외함 <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/kernel/src/platform/PlatformProvider.tsx" lines="L290-L315" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/frame/AppSidebar.tsx" lines="L24-L40" /> |
-| **비활성 (Disable)** | 화면 내 `⋯` 메뉴(`AnalysisActionsSlot`) 등 | 항목을 숨기지 않고 비활성 상태와 사유를 함께 표시함 <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/kernel/src/platform/types.ts" lines="L112-L119" /> |
-| **막힘 카드 · 패널** | 직접 URL, `ScopeGate`, 목록, 상세 드로어 | [PermissionBlockedPanel](/docs/platform-foundation/design-system/components/permission-blocked-panel/)을 `layout="card"` 또는 `layout="panel"`로 렌더링함 <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L8-L49" /> |
+| 화면에서 하는 일 | 구현 예시 |
+| --- | --- |
+| **화면이 열 수 없는 메뉴를 숨깁니다.** `visibleMenus` | 사이드바에는 공간과 메뉴 권한을 만족하는 메뉴만 노출됩니다. <details><summary>근거</summary><EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/kernel/src/platform/PlatformProvider.tsx" lines="L290-L315" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/frame/AppSidebar.tsx" lines="L24-L40" /></details> |
+| **선택지를 비활성화하고 이유를 표시합니다.** `disabledReason` | 화면 내 필터 선택지는 사용할 수 없는 항목과 그 이유를 보여 줍니다. <details><summary>근거</summary><EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/filters/PageConditionCategories.tsx" lines="L266-L279" /></details> |
+| **진입이나 조회를 막고 이유를 설명합니다.** `PermissionBlockedPanel` | 메뉴 직접 URL과 목록은 카드를, Finding 상세는 패널을 표시할 수 있습니다. <details><summary>근거</summary><EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L117-L151" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/components/ScopedListDenialCard.tsx" lines="L58-L95" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx" lines="L127-L138" /></details> |
 
-## 화면별 [막힘 카드](/docs/getting-started/glossary/platform-architecture/) 사용처
+## 화면별 막힘 카드 사용처
 
-- **메뉴 직접 URL 차단 (`ScreenOutlet` → `MenuPermissionBlocked`):** 공간 권한(`currentSpace.permission`)이 없으면 `KernelMessage`로 막고, 메뉴 권한이 부족하면 `MenuPermissionBlocked`가 `AccessRequestSlot.Pending`을 조회해 `layout="card"` `PermissionBlockedPanel`을 렌더링합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L52-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L117-L152" />
-- **Scope 차단 (`PlatformPage` `ScopeGate`):** `scope.status`가 `forbidden`이면 `AccessRequestEntry`와 연결해 요청 가능 시 `request_access`, 불가 시 `blocked_not_requestable` 카드를 띄우며 `none` · `unknown_scope` · `error` 상태와 구분합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/archetypes/PlatformPage.tsx" lines="L415-L467" />
+- **직접 URL은 공간을 먼저 확인합니다.** 구현. 공간 진입 권한이 없으면 안내(`KernelMessage`)를 표시합니다. 공간을 통과하고 메뉴 권한이 없으면 요청 슬롯이 있는 경우 조회한 뒤 메뉴 막힘 카드(`PermissionBlockedPanel`)를 표시합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L52-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L117-L151" />
+- **Scope 차단 (`PlatformPage` `ScopeGate`):** `scope.status`가 `forbidden`이면 `AccessRequestEntry`와 연결해 요청 가능 시 `request_access`, 불가 시 `blocked_not_requestable` 카드를 띄우며 `none` · `unknown_scope` · `error` 상태와 구분합니다. 상태명은 고정 버전 코드 어휘이며 계약의 이름은 Candidate입니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L305-L311" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/archetypes/PlatformPage.tsx" lines="L415-L467" />
 - **목록 · 상세 차단 (`ScopedListDenialCard` · `FindingDetailParts`):** `FindingsScreen`에서 읽기가 거부되면 [목록 막힘 카드](/docs/getting-started/glossary/platform-architecture/)(`ScopedListDenialCard`)가 목록 조작 대신 단독 카드를 그리며, 상세 조회(`FindingDetailParts`)는 `layout="panel"`의 `PermissionBlockedPanel`을 표시합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx" lines="L538-L547" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx" lines="L127-L138" />
 
-## 권한 요청 경로 (`AccessRequestSlot` · `ListAccessRequestPanel`)
+## 권한 요청 경로
 
-- **메뉴 · Scope 요청 슬롯 (`access-request-slot.tsx`):** `AccessRequestSlot`은 `ScopePending`(`GET /permission-requests/mine`)과 `CapabilityPending`(`GET /me/permissions/check` + `GET /permission-requests/mine?status=all`)을 통해 요청 가능 여부와 대기 중(`pending_request`) 상태를 조회하고 `/permission-requests` 상태 화면으로 연결합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/bridge/src/access-request-slot.tsx" lines="L28-L66" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/bridge/src/access-request-slot.tsx" lines="L83-L115" />
+- **범위 요청의 대기 상태를 읽습니다.** 구현. `ScopePending`은 자기 요청 목록에서 해당 Site·room의 진행 상태를 찾습니다. 새 범위 신청은 별도 대화상자(`AccessRequestSlot.Dialog`)에서 엽니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/bridge/src/access-request-slot.tsx" lines="L28-L53" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/bridge/src/access-request-slot.tsx" lines="L160-L169" />
+- **메뉴 거부에서 필요한 경우만 기능 권한을 확인합니다.** 구현. `features:access` 거부에 `requestOnMenuDenial` 선언이 있으면 기능 권한 확인을 시도합니다. 세션·역할·대상 시스템이 준비됐을 때 확인하고, 신청 가능한 상태라면 요청 이력도 읽습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/bridge/src/access-request-slot.tsx" lines="L56-L65" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/bridge/src/access-request-slot.tsx" lines="L83-L115" />
+- **열 수 있는 상태 화면으로 연결합니다.** 구현. Registry에서 메뉴에 도달할 수 있고 링크도 허용될 때 진행 상태를 볼 수 있습니다. 상태 화면의 경로는 `/permission-requests`입니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/bridge/src/access-request-slot.tsx" lines="L33-L53" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/bridge/src/access-request-slot.tsx" lines="L136-L157" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/my-activity/src/index.ts" lines="L50-L55" />
 - **목록 카드 요청 분기 (`ScopedListDenialCard.tsx`):** 요청 가능하면 `ListAccessRequestPanel`(`RequestAccessButton`)로 `state="request_access"` 카드를, 역할 하한(`roleRequired`)이면 `state="blocked_not_requestable"` 카드를, 그 외 `capability` 거부나 보관된 시스템이면 `PermissionDeniedCard`(`state="denied"`)를 렌더링합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/components/ScopedListDenialCard.tsx" lines="L58-L95" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/components/ListAccessRequestPanel.tsx" lines="L7-L31" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/components/PermissionDeniedCard.tsx" lines="L11-L45" />
 
-`PermissionBlockedPanel`의 Props, 4가지 상태(`request_access`, `summary_visible`, `denied`, `blocked_not_requestable`), 접근성 규칙과 Storybook 예시는 [PermissionBlockedPanel 컴포넌트 참고 문서](/docs/platform-foundation/design-system/components/permission-blocked-panel/)에서 확인합니다.
+상태별 표시와 접근성 예시는 [PermissionBlockedPanel 컴포넌트 참고 문서](/docs/platform-foundation/design-system/components/permission-blocked-panel/)에서 확인할 수 있습니다.
 
-> **확인 필요 (계약 ↔ 코드 차이)**
->
-> - **문구와 상태명 차이:** `kernel.md` §17은 예시 문구로 영어(`No matching data` vs `You do not have access to this scope`)를 적고, 백엔드 `state-mapper.ts`는 `blocked_non_requestable`을 반환합니다. 반면 UI 컴포넌트 `PermissionBlockedPanel`은 한국어 기본 문구와 `blocked_not_requestable` 상태명을 사용합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L634-L646" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/state-mapper.ts" lines="L14-L24" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L8-L13" />
+## 확인 필요
+
+- **빈 결과와 권한 없음의 예시 문구는 영어입니다.** 계약(Decided)은 두 상태의 구분을 요구하며 영어 문구를 예시로 듭니다. 구현의 막힘 패널은 한국어와 영어 문구를 제공합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L632-L648" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L59-L79" />
+- **요청 불가 상태명은 API와 화면이 다릅니다.** 구현. API는 `blocked_non_requestable`을 반환합니다. 패널은 `blocked_not_requestable`을 받으며 관리자 화면의 권한 게이트가 이 값을 명시적으로 변환합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/state-mapper.ts" lines="L31-L58" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L8-L12" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/admin/permissions/permission-gate.tsx" lines="L68-L89" />

@@ -11,45 +11,79 @@ verified_at: '2026-11-25'
 
 ```mermaid
 sequenceDiagram
-    accTitle: 화면에서 DB까지 권한 검사 시퀀스
-    participant W as 화면 (Web)
-    participant A as API (Fastify)
-    participant P as 권한 · 범위
-    participant D as DB (Postgres)
-    Note over W: 1. 사이드바 canOpen 숨김<br/>ScreenOutlet · ScopeGate (§17)
-    W->>A: 2. 요청 (세션 · Scope · 필터)
-    A->>A: requireSession<br/>requireWorkspace
-    alt 메뉴 쿼리 (menu-dispatch)
-        A->>P: runQuerySteps:<br/>authorize · judgeRequestScopes
-        P->>D: readActiveSiteScopeGrants<br/>(scope.read)
-        D-->>P: 허용된 site · room
-        P-->>A: allowed / forbidden
-        A->>D: 상류 조회 ·<br/>enforceRowScope
-    else 도메인 API (Finding · Task)
-        A->>P: checkCapability /<br/>actor*ListScope
-        P->>D: permission_denies ·<br/>permission_grants 조회
-        D-->>P: 거부 · 부여 행
-        P-->>A: Decision / allowedSystemIds
-        A->>D: primary_managed_system_id<br/>= ANY(allowedSystemIds)
+    accTitle: 메뉴 조회가 멈추거나 커넥터에 닿는 지점
+    participant W as 메뉴를 여는 화면
+    participant A as 요청을 검사하는 API
+    participant S as 범위 부여 원천
+    participant C as 데이터를 읽는 커넥터
+    W->>A: 조회 요청
+    A->>A: 요청 안에서 인증하고 형식 확인
+    alt 인증 또는 형식 실패
+        A-->>W: 즉시 응답
+    else 요청 확인 완료
+        A->>A: 선언 권한 확인
+        opt 권한 통과 및 Scope 필요
+            A->>S: 로컬 DB 또는 HTTP에서 부여 확인
+        end
+        alt 권한 또는 범위 거부
+            A-->>W: 조회 거부 (forbidden)
+        else 실행 조건 통과
+            opt 개별 키는 본 조회 전 확인 (resolve-keys)
+                A->>C: 키의 Site·room 조회
+            end
+            alt 키 확인 실패
+                A-->>W: 조회 거부 (forbidden)
+            else 읽기 가능
+                A->>C: 본 조회
+                C-->>A: 결과 행
+                A-->>W: 필요한 행을 검증한 결과
+            end
+        end
     end
-    A-->>W: 3. 응답 (200 · 403 · forbidden)
 ```
 
-한 번의 요청은 화면 표시 게이트 → API 인증·권한 판정 → DB/상류 범위 필터 순서로 통과합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L616-L650" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L171-L207" />
+**계약(Decided).** 화면은 권한 없음과 데이터 없음을 구분합니다. 서버가 현재 권한과 Scope를 다시 검사합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L297-L305" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L616-L650" />
 
-## 계층별 검사 지점
+- **화면이 진입과 표시를 확인합니다.** 구현. 사이드바는 열 수 있는 메뉴만 표시합니다. 직접 URL은 Space와 메뉴 권한을 확인합니다. Scope가 필요한 화면의 본문은 유효한 Scope를 확인한 뒤 열립니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/kernel/src/platform/PlatformProvider.tsx" lines="L290-L315" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L52-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/archetypes/PlatformPage.tsx" lines="L415-L467" />
+- **메뉴 조회가 인증·형식·권한을 확인합니다.** 구현. 핸들러 안에서 인증하고 요청 형식을 검사합니다. 선언 권한이 없으면 즉시 조회 거부(`outcome: forbidden`)입니다. `requiresScope` 조회만 토큰과 부여 범위를 확인합니다. 설정된 확인기(`ScopeResolver`)는 로컬 부여 표 또는 HTTP 부여 서비스를 씁니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routes.ts" lines="L44-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L195-L212" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L299-L329" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/menu-declarations.ts" lines="L93-L105" />
+- **커넥터가 읽고 API가 범위를 집행합니다.** 구현. 라우팅된 조회의 개별 키는 `resolve-keys` 조회에서 범위를 먼저 확인합니다. 키가 맞지 않으면 본 조회를 시작하지 않습니다. `verify-rows`와 `drop-rows`는 읽어 온 행을 검사합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/routed-handler.ts" lines="L195-L222" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L16-L29" />
+- **권한 안내 상태는 별도 경로에서 읽습니다.** 구현. `GET /me/permissions/check`가 일반 판정과 관리자 규칙을 화면용 상태에 반영합니다. 도메인 라우트가 집행하는 권한과 구분합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/routes.ts" lines="L198-L289" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/state-mapper.ts" lines="L14-L71" />
 
-- **화면 (UI Gating, `kernel.md` §17):** `PlatformProvider`의 `canOpen`과 `visibleMenus`가 사이드바 노출을 거르고, `ScreenOutlet`이 공간 권한(`currentSpace.permission`)과 `menuPermissions(route.menu)`를 검사합니다. `Scope`가 필요한 메뉴는 `PlatformPage`의 `ScopeGate`가 `scope.status`를 확인한 뒤에만 본문을 마운트합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/kernel/src/platform/PlatformProvider.tsx" lines="L290-L315" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/shell/src/routing/RouteOutlet.tsx" lines="L52-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/archetypes/PlatformPage.tsx" lines="L415-L467" />
-- **API (`checkCapability` · `toFrontendState` · `menu-dispatch`):** 단건·명령 엔드포인트는 `CheckService.checkCapability`로 `Decision`을 얻어 403 `permission.denied`를 반환하고, 화면 힌트(`GET /me/permissions/check`)는 `applyAdminModuleBypass`와 `toFrontendState`를 거쳐 상태를 돌려줍니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/routes.ts" lines="L198-L289" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/permissions/state-mapper.ts" lines="L14-L71" />
-- **DB · 쿼리 범위 (`list-scope` · `scope-check`):** 목록 조회는 `allowedSystemIds` 배열을 만들어 SQL `ANY(...)` 술어로 넘기며, `menu-dispatch`는 `judgeRequestScopes`와 `enforceRowScope`로 응답 행을 검증합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L145-L198" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/menu-dispatch/scope-check.ts" lines="L16-L29" />
+```mermaid
+sequenceDiagram
+    accTitle: Finding과 Task 목록이 멈추거나 Postgres를 읽는 지점
+    participant W as 목록을 여는 화면
+    participant A as 기능 권한을 검사하는 API
+    participant D as 목록을 읽는 Postgres
+    W->>A: 목록 요청
+    A->>A: 세션과 목록을 열 수 있는 역할 확인
+    alt 역할 하한에서 접근 거부
+        A-->>W: HTTP 403
+    else 접근 허용
+        opt 범위 계산에 읽기가 필요한 경우
+            A->>D: 후보 시스템 또는 권한 행 읽기
+            D-->>A: 범위 계산 입력
+        end
+        alt Finding 허용 ID가 빈 배열
+            A-->>W: 최종 목록 조회 없이 빈 결과
+        else 목록 조회
+            A->>D: 범위 제한 시 허용 ID 조건 적용
+            D-->>A: 목록 행
+            A-->>W: 목록 응답
+        end
+    end
+```
+
+- **도메인 API가 목록 접근을 집행합니다.** 구현. Finding과 Task 목록은 각 라우트에서 세션과 Workspace를 확인합니다. 목록 서비스에서 역할 하한을 충족하지 못하면 HTTP 403입니다. 통과한 사용자의 권한과 허용 범위를 계산하면서 후보 시스템과 권한 행을 읽을 수 있습니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L86-L110" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/list-scope.ts" lines="L13-L35" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L79-L100" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L8-L30" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L114-L120" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1117-L1123" />
+- **허용 범위가 제한될 때만 목록 SQL을 좁힙니다.** 구현. Admin의 전체 범위(`kind: all`)에는 허용 ID 조건을 붙이지 않습니다. Finding에서 허용 ID가 빈 배열이면 최종 목록 SQL을 건너뜁니다. 제한된 목록에는 허용 Managed System ID 조건을 적용합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/list-scope.ts" lines="L13-L35" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L120-L146" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L145-L198" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L8-L30" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1142-L1149" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L415-L426" />
 
 ## 실코드 예시 1: Finding (`authorization.ts` · `list-scope.ts`)
 
 - **역할 하한과 단건 판정 (`modules/findings/authorization.ts`):** `hasElevatedFindingRole`은 `admin`과 `developer`만 통과시키고, `user` 역할이면 `findingRoleRequired`가 403 `permission.denied`(`reason: 'role_required'`)를 반환합니다. `checkFindingRead`와 `checkFindingManage`는 `admin`이면 즉시 허용(`adminModuleBypass: 'always'`)하고, `developer`면 `checkService.checkCapability`로 `finding.read` 또는 `finding.manage`를 확인합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L19-L98" />
 - **목록 범위 계산 (`modules/findings/list-scope.ts`):** `actorFindingListScope`는 `admin`에게 `{ kind: 'all' }`을 반환합니다. `developer`는 `listPrimaryManagedSystemIds`로 후보 `Managed System`을 찾은 뒤, 요청 단위 메모이제이션(`memoizeCapabilityChecks`)으로 `canReadFinding`을 검사해 허용된 ID 목록만 추립니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/list-scope.ts" lines="L13-L35" />
-- **SQL 적용 (`record.ts` · `repo-read.ts`):** `listFindings`는 `allowedSystemIds`가 빈 배열이면 DB 조회 없이 빈 목록을 반환하고, 비어 있지 않으면 `listPredicates`가 `f.primary_managed_system_id = ANY(...)` 조건을 추가합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L114-L145" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L145-L198" />
+- **SQL 적용 (`record.ts` · `repo-read.ts`):** `listFindings`는 `allowedSystemIds`가 빈 배열이면 범위 계산에 필요한 읽기 후 최종 목록 SQL을 건너뛰고, 제한된 ID 배열이 비어 있지 않으면 `listPredicates`가 `f.primary_managed_system_id = ANY(...)` 조건을 추가합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L114-L145" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L145-L198" />
 
 ## 실코드 예시 2: Task (`list-scope.ts` · `permission-source-projection.ts`)
 
-- **Finding 관리 권한 재사용 (`modules/tasks/list-scope.ts`):** `actorTaskListScope`는 Task 전용 `capability`를 따로 두지 않고 `findings/authorization.ts`의 `hasElevatedFindingRole`과 `checkFindingManage(..., { requireElevatedRole: true })`를 호출해 시스템별 접근 가능 목록을 계산합니다. `listTasks`와 `tasks/repo.ts`의 `listPredicates`도 `primary_managed_system_id = ANY(...)`로 행을 필터링합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L8-L30" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1117-L1150" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L415-L426" />
+- **Finding 관리 권한 재사용 (`modules/tasks/list-scope.ts`):** `actorTaskListScope`는 Task 전용 `capability`를 따로 두지 않고 `findings/authorization.ts`의 `hasElevatedFindingRole`과 `checkFindingManage(..., { requireElevatedRole: true })`를 호출해 시스템별 접근 가능 목록을 계산합니다. `listTasks`와 `tasks/repo.ts`의 `listPredicates`는 제한된 ID가 있을 때 `primary_managed_system_id = ANY(...)`로 행을 필터링합니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L8-L30" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1117-L1150" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L415-L426" />
 - **출처 요약 투영 (`modules/tasks/permission-source-projection.ts`):** 권한 요청이나 검토 화면이 연결된 원본 Task 정보를 읽을 때, `permissionTaskSourceSummary`는 `user` 역할이면 즉시 `null`을 반환하고, `admin`·`developer`는 해당 Task의 `primary_managed_system_id`에 대해 `checkFindingManage`가 허용될 때만 `{ type: 'task', id, display_id, status }`를 돌려줍니다. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/tasks/permission-source-projection.ts" lines="L8-L42" />
