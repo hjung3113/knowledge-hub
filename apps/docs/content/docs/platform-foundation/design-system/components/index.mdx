@@ -1,0 +1,21 @@
+---
+title: 컴포넌트 참고 문서
+description: Finding 화면에서 사용하는 검증된 Storybook 컴포넌트 다섯 개의 사용 근거, Props, 스토리 색인
+status: verified
+feature_bundle: components-pages
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: '2026-11-25'
+---
+
+고정 커밋 스냅샷과 Storybook `index.json`으로 Props, 상태 스토리, Finding 화면 사용처를 검증한 다섯 개 컴포넌트입니다. 작성 형식은 [컴포넌트 문서 형식](/docs/platform-foundation/design-system/component-docs)을, 전체 라이브 데모는 [플랫폼 Storybook](https://hjung3113.github.io/analytics-platform/storybook/)을 참고합니다.
+
+| 컴포넌트 | 패키지 | Finding 화면 역할 | 문서 |
+| --- | --- | --- | --- |
+| `DetailDrawer` | `@ap/components` | `/flow/findings` 및 `/flow/evidence` 상세 슬롯 드로어 | [DetailDrawer](/docs/platform-foundation/design-system/components/detail-drawer) |
+| `ObjectRow` | `@ap/ui` | Finding 목록의 개별 행 표시 및 선택 | [ObjectRow](/docs/platform-foundation/design-system/components/object-row) |
+| `DetailPanelSectionNav` | `@ap/ui` | Finding 상세 상단 섹션 이동 및 활성 섹션 추적 | [DetailPanelSectionNav](/docs/platform-foundation/design-system/components/detail-panel-section-nav) |
+| `Callout` | `@ap/ui` | 담당자 변경 오류 및 권한 요청 충돌 안내 | [Callout](/docs/platform-foundation/design-system/components/callout) |
+| `PermissionBlockedPanel` | `@ap/ui` | Finding 목록·상세 권한 거부 상태 및 요청 안내 | [PermissionBlockedPanel](/docs/platform-foundation/design-system/components/permission-blocked-panel) |
+
+모든 Props 표는 `component-props.json` 스냅샷에서, 스토리 목록은 `storybook-index.json` 스냅샷에서 빌드 시점에 렌더링합니다.

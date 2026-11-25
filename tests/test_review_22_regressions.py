@@ -38,9 +38,9 @@ class Review22Regressions(unittest.TestCase):
             return "\n".join(validate(root, evidence_root=evidence_root))
 
     def test_bundle_declaration_cannot_be_removed(self):
-        for page in ("flows/finding-status-change.mdx", "data-apis/finding-erd.mdx",
-                     "system-atlas/platform.mdx", "data-apis/db-reference.mdx",
-                     "database/db-reference.mdx", "features/task.mdx", self.PROBE):
+        for page in ("features/finding/flow.mdx", "features/finding/erd.mdx",
+                     "getting-started/map.mdx", "features/finding/components.mdx",
+                     "server-data/database/db-reference.mdx", "features/task.mdx", self.PROBE):
             with self.subTest(page=page):
                 self.assertIn("requires feature_bundle", self.check(self.OUTSIDE, page, bundle=None))
 
@@ -102,7 +102,7 @@ class Review22Regressions(unittest.TestCase):
         self.assertEqual(self.check(f"[navigation]({self.BLOB})\n\n- Claim {badge} {self.INSIDE}"), "")
 
     def test_navigation_exception_is_limited_to_pages_without_evidence(self):
-        page = "flows/index.mdx"
+        page = "features/index.mdx"
         self.assertIn("requires feature_bundle", self.check(self.INSIDE, page, bundle=None, status="draft"))
         self.assertEqual(self.check("[Hub](https://github.com/hjung3113/knowledge-hub)",
                                     page, bundle=None, status="draft"), "")
@@ -116,7 +116,7 @@ class Review22Regressions(unittest.TestCase):
         for text in ("pip install -r requirements-dev.txt", '"bundle_id":', "--collected-at",
                      "meta.json", "source_repository:", "feature_bundle:",
                      '<EvidenceStatus status="verified" />', '<SourceRef kind="git"',
-                     '<SourceRef kind="storybook"', 'batchRev=', '`database/`'):
+                     '<SourceRef kind="storybook"', 'batchRev=', '`server-data/database/`'):
             with self.subTest(text=text):
                 self.assertIn(text, guide)
 
@@ -207,7 +207,7 @@ class Review22Regressions(unittest.TestCase):
         )
         self.assertIn("authored Revision", self.check(revision))
         self.assertIn("authored Revision", self.check(
-            revision, "flows/index.mdx", bundle=None, status="draft",
+            revision, "features/index.mdx", bundle=None, status="draft",
         ))
 
     def test_verified_likec4_node_links_must_resolve_in_the_rendering_pages_bundle(self):

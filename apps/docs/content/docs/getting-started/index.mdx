@@ -1,0 +1,66 @@
+---
+title: 개요
+description: Knowledge Hub에서 플랫폼 구조, 개발 문서, 작업 현황을 찾는 방법
+status: draft
+feature_bundle: finding
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+---
+
+## 문서 지도
+
+- [전체 지도](/docs/getting-started/map/) — 플랫폼 구조 개요와 검증된 Analytics Platform 아틀라스
+- [플랫폼 기반](/docs/platform-foundation/) — SDK 커널, 권한, 셸, 공통 컴포넌트와 디자인 시스템
+- [서버와 데이터](/docs/server-data/) — 데이터베이스와 API 근거를 찾는 곳
+- [메뉴](/docs/menus/) — 플랫폼 기능과 시스템별 메뉴 구성
+- [기능](/docs/features/) — 기능별 화면과 코드 경로를 찾는 곳
+- [메뉴 개발 가이드](/docs/guides/) — 문서와 개발 작업을 시작하는 방법
+- [결정과 운영](/docs/decisions-operations/) — 설계 결정과 운영 문서를 찾는 곳
+- [프로젝트](/docs/decisions-operations/projects/) — 플랫폼 작업 현황을 확인하는 링크
+
+지금은 구조 개요, 시작 안내, 포털 토큰과 도식 샘플에 더해 검증된 Finding 아틀라스와 다섯 개 컴포넌트 참고 문서를 볼 수 있습니다. 다른 기능의 추적 문서는 이후 단계에서 추가할 예정이며, 포털은 아직 외부에 배포되지 않았습니다.
+
+- **Finding 아틀라스:** [Analytics Platform 아틀라스](/docs/getting-started/map), [Finding 추적표](/docs/features/finding/trace/), [Finding 상태 변경 시퀀스](/docs/features/finding/flow), [Finding 부분 ERD](/docs/features/finding/erd), [Finding 컴포넌트](/docs/features/finding/components/)
+- **컴포넌트 참고 문서:** [컴포넌트 목록](/docs/platform-foundation/design-system/components) — [`Callout`](/docs/platform-foundation/design-system/components/callout), [`DetailDrawer`](/docs/platform-foundation/design-system/components/detail-drawer), [`DetailPanelSectionNav`](/docs/platform-foundation/design-system/components/detail-panel-section-nav), [`ObjectRow`](/docs/platform-foundation/design-system/components/object-row), [`PermissionBlockedPanel`](/docs/platform-foundation/design-system/components/permission-blocked-panel)
+
+## 근거 상태
+
+문서 상단에는 문서의 상태가 표시됩니다. 개별 출처와 추적 항목의 근거 상태는 아래와 같이 표시합니다.
+
+- <EvidenceStatus status="verified" /> 인용한 출처에서 확인했습니다.
+- <EvidenceStatus status="inferred" /> 출처를 바탕으로 추론했으며 추가 확인이 필요합니다.
+- <EvidenceStatus status="unknown" /> 확인에 필요한 근거가 부족합니다.
+- <EvidenceStatus status="blocked" /> 접근 제한 등으로 확인을 진행할 수 없습니다.
+
+## 플랫폼 작업 현황
+
+- <SourceRef kind="document" url="https://github.com/hjung3113/analytics-platform/issues" label="플랫폼 이슈" />
+- <SourceRef kind="document" url="https://github.com/hjung3113/analytics-platform/milestones" label="플랫폼 마일스톤" />
+
+포털은 정적 사이트로 내보내므로 문서 검색을 제공하지 않습니다.
+
+## 시스템 아틀라스
+
+현재 [시스템 구조 개요](/docs/getting-started/#시스템-구조)에서 플랫폼 저장소, Storybook, 문서 포털의 역할을 확인할 수 있습니다. [LikeC4 샘플](/docs/atlas-samples/likec4)은 가상 시스템으로 도식을 읽는 방법을 보여 줍니다.
+
+- [Analytics Platform 아틀라스](/docs/getting-started/map/)
+
+## 시스템 구조
+
+### 핵심 시스템
+
+- **플랫폼 저장소:** 제품 코드와 계약 문서·ADR·가이드의 원본
+- **Storybook:** 실제 코드 기반 컴포넌트 카탈로그 및 테스트
+- **AI Documentation Agent (예정):** 근거를 수집해 수정안을 작성하고 독립 검증
+- **Fumadocs:** 사람이 승인한 MDX 문서를 게시하는 UI
+
+### 게시 흐름 (목표)
+
+1. 플랫폼 저장소 main에 머지된 변경을 하루 한 번 묶어 GitHub / Storybook에서 필요한 소스를 수집
+2. 외부 모델 사용이 허가된 자료인지 먼저 분류
+3. Claude가 구조화된 초안을 생성
+4. OpenAI가 근거와 모순을 독립 검토
+5. 검증 도구가 링크, 출처, MDX 빌드 가능성을 확인
+6. 그날의 문서 PR을 사람이 승인한 뒤 Fumadocs에 반영
+
+**주의:** 위 흐름은 목표 아키텍처이고, 현재 AI/MCP 연동이 완료된 것은 아닙니다. 실제 구현 계획은 `docs/roadmap.md`를 따릅니다.

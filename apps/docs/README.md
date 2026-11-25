@@ -42,7 +42,7 @@ The search box is disabled on purpose. There is no backend index or source-groun
 | `StoryList` | Supply `title` matching entries in `atlas/snapshots/analytics-platform/storybook-index.json`. Renders the title's docs page and stories as `SourceRef kind="storybook"` links at build time; fails the build if the title is absent from the snapshot. |
 | `Revision` | Uses the page provenance field names and rules above. The layout already supplies it for each page. |
 
-The live legend is at `/docs/design-system/tokens/`. Storybook links use the deployed build and display the source SHA used to verify the reference. The offline MDX gate checks the locator format. Verify the source and claim before publishing.
+The live legend is at `/docs/platform-foundation/design-system/tokens/`. Storybook links use the deployed build and display the source SHA used to verify the reference. The offline MDX gate checks the locator format. Verify the source and claim before publishing.
 
 ## Static export
 

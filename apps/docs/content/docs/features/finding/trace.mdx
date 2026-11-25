@@ -1,5 +1,5 @@
 ---
-title: Finding
+title: 추적
 description: 전체 Finding 화면에서 API와 데이터베이스까지
 full: true
 status: reviewed
@@ -68,7 +68,7 @@ flowchart LR
 
 </details>
 
-[플랫폼 아틀라스](/docs/system-atlas/platform/) · [상태 변경 시퀀스](/docs/flows/finding-status-change/) · [부분 ERD](/docs/data-apis/finding-erd/) · [상세 컴포넌트 도식](/docs/system-atlas/platform/#finding-컴포넌트)
+[플랫폼 아틀라스](/docs/getting-started/map/) · [상태 변경 시퀀스](/docs/features/finding/flow/) · [부분 ERD](/docs/features/finding/erd/) · [상세 컴포넌트 도식](/docs/features/finding/components/#finding-컴포넌트)
 
 ## 역방향 조회
 
@@ -95,7 +95,7 @@ flowchart LR
 | `survey.outcome_recovery_history` | `finishOutcomeRecovery`에서 이력 추가 | 응답에 연결된 Finding의 새 PATCH → `/flow/findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L349-L373" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/surveys/recovery-presentation.ts" lines="L36-L105" /> |
 | `finding.evidence_highlights` | `listEvidenceHighlightsByFinding` | 별도 `GET /findings/:id/evidence-highlights`로 조회. 위 세 API 추적의 범위 밖입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L346-L370" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/evidence.ts" lines="L331-L350" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo.ts" lines="L301-L316" /> |
 
-소유 테이블의 외래 키로 연결된 객체는 [부분 ERD](/docs/data-apis/finding-erd/#경계-테이블과-뷰)에서 볼 수 있습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
+소유 테이블의 외래 키로 연결된 객체는 [부분 ERD](/docs/features/finding/erd/#경계-테이블과-뷰)에서 볼 수 있습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
 
 </details>
 
@@ -118,7 +118,7 @@ flowchart LR
 <summary>동적 SQL, 사내 분석 핸들러와 상세의 별도 근거 조회 범위를 확인합니다.</summary>
 
 - <TraceLayer layer="untraced" /> <EvidenceStatus status="unknown" /> 정적 소스에서 목록의 조건과 실행 링크 조회 템플릿을 확인했습니다. 실제 SQL과 바인딩 값은 요청 및 권한 범위마다 달라집니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L123-L156" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L158-L186" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/execution-predicate.ts" lines="L3-L11" />
-- <TraceLayer layer="untraced" /> <EvidenceStatus status="unknown" /> [사내 분석 서버](/docs/system-atlas/platform/)는 ADR에서 소유 주체만 확인했습니다. 실제 분석 핸들러는 이 리비전에서 추적할 수 없습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md" lines="L6-L9" />
+- <TraceLayer layer="untraced" /> <EvidenceStatus status="unknown" /> [사내 분석 서버](/docs/getting-started/map/)는 ADR에서 소유 주체만 확인했습니다. 실제 분석 핸들러는 이 리비전에서 추적할 수 없습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md" lines="L6-L9" />
 - 상세의 근거 VOC 표시는 Entity Links와 VOC 조회를 별도로 호출합니다. 이 페이지의 추적표는 위 세 Finding API를 따라갑니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/hooks/useFindingEvidenceVocs.ts" lines="L73-L108" />
 
 </details>

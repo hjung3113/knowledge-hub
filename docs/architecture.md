@@ -55,15 +55,13 @@ The publication job uses source SHAs to reconcile open PRs from this repository'
 
 | Entry point | Current route | Current and planned content |
 | --- | --- | --- |
-| Overview | `/docs` | Section map, work links and evidence legend |
-| System Atlas | `/docs/system-atlas` | Architecture overview at `/docs/system-atlas/architecture` and three LikeC4 views at `/docs/system-atlas/platform`. Deployment view is planned |
-| Features & Screens | `/docs/features` | Finding forward and reverse traces, Storybook evidence and work links at `/docs/features/finding` |
-| Data & APIs | `/docs/data-apis` | Pinned sources and a partial Finding ERD at `/docs/data-apis/finding-erd` |
-| Flows & UML | `/docs/flows` | Finding status-change sequence and numbered evidence at `/docs/flows/finding-status-change`. State and activity diagrams are planned |
-| Design System | `/docs/design-system` | Live legend at `/docs/design-system/tokens`, reference index at `/docs/design-system/components`, and authoring and UX guidance. Verified component references, charts, layouts and patterns are planned |
-| Developer Guide | `/docs/developer-guide` | Onboarding at `/docs/developer-guide/getting-started`. Setup, extension, tests, deployment and domain terms are planned |
-| Decisions & Operations | `/docs/decisions-operations` | Scope link. ADR, runbook, recovery and release links are planned |
-| Projects | `/docs/projects` | Direct platform issue and milestone links. Finding links to issues, PRs, ADRs and its API contract (D5) |
+| 시작하기 | `/docs/getting-started/` | Section map, evidence legend and platform context and container diagrams |
+| 플랫폼 기반 | `/docs/platform-foundation/` | SDK topics and the design system, including tokens and verified Storybook references |
+| 서버와 데이터 | `/docs/server-data/` | Pinned API and database sources, with server connections and a database reference planned |
+| 메뉴 | `/docs/menus/` | Menu and platform feature folders and the system menu index |
+| 기능 | `/docs/features/` | Finding overview, forward and reverse traces, status-change sequence, partial ERD and component views |
+| 메뉴 개발 가이드 | `/docs/guides/` | Getting started with source and docs, with a menu development guide planned |
+| 결정과 운영 | `/docs/decisions-operations/` | Design decisions, sync logs and platform issue and milestone links |
 
 The diagram samples retain their `/docs/atlas-samples/` routes and sample status. Every page shows its status from frontmatter, with source revision metadata when available. Evidence and trace layer chips pair colors with labels and shapes. Search stays disabled for the static export (D4). Each platform diagram has a static element list with pinned references for mobile and no-JavaScript use.
 

@@ -69,7 +69,7 @@ verified_at: '2026-11-25'
 - List shell Storybook example. <SourceRef kind="storybook" storyId="셸·패널-셸--list" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" />
 ```
 
-Save the companion as `apps/docs/content/docs/flows/finding-entrypoint.mdx`. It declares the same bundle even when its body only links to the trace.
+Save the companion as `apps/docs/content/docs/features/finding-entrypoint/flow.mdx`. It declares the same bundle even when its body only links to the trace.
 
 ```mdx
 ---
@@ -85,19 +85,23 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 - [Finding entry point](/docs/features/finding-entrypoint/)
 ```
 
-Append `"finding-entrypoint"` to the existing `pages` array in both section `meta.json` files. This command preserves the existing entries and may be rerun.
+Add `"finding-entrypoint"` to the feature index and register the new folder pages. This command preserves the existing entries and may be rerun.
 
 ```sh
 python - <<'PYTHON'
 import json
 from pathlib import Path
 
-for section in ("features", "flows"):
-    path = Path("apps/docs/content/docs") / section / "meta.json"
-    nav = json.loads(path.read_text(encoding="utf-8"))
-    if "finding-entrypoint" not in nav["pages"]:
-        nav["pages"].append("finding-entrypoint")
-        path.write_text(json.dumps(nav, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+root = Path("apps/docs/content/docs/features")
+index = root / "meta.json"
+nav = json.loads(index.read_text(encoding="utf-8"))
+if "finding-entrypoint" not in nav["pages"]:
+    nav["pages"].append("finding-entrypoint")
+    index.write_text(json.dumps(nav, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+(root / "finding-entrypoint/meta.json").write_text(
+    json.dumps({"title": "Finding entry point", "pages": ["index", "flow"]}, indent=2) + "\n",
+    encoding="utf-8",
+)
 PYTHON
 ```
 
@@ -117,7 +121,7 @@ print(f'<SourceRef kind="storybook" storyId="셸·패널-셸--list" rev="{observ
 PYTHON
 ```
 
-A DB reference presenting evidence needs a bundle in either `data-apis/` or `database/`. Include the relevant DB table or view in the bundle spec and cite a bundled Git excerpt for verified claims about that object. Use the same frontmatter fields as the flow with the bundle that covers the object. Add its filename stem to the section navigation.
+A DB reference presenting evidence needs a bundle under `server-data/database/` or the relevant `features/<feature>/` section. Include the relevant DB table or view in the bundle spec and cite a bundled Git excerpt for verified claims about that object. Use the same frontmatter fields as the flow with the bundle that covers the object. Add its filename stem to the section navigation.
 
 Run the checks from the repository root.
 
