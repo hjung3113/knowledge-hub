@@ -1,0 +1,84 @@
+---
+title: 완료 기준
+description: 플랫폼 계약을 지켰는지 확인하는 메뉴 개발 체크리스트
+status: reviewed
+feature_bundle: menu-guide
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+---
+
+메뉴 요구사항과 수치·CRUD·상태 전이의 정확성은 **Domain Done**에서 확인합니다. 아래는 **Platform Done**의 여섯 가지 항목입니다. §29 자체에는 항목별 결정 상태가 없으므로 각 항목에는 연결된 원칙의 상태를 적었습니다. **Decided**는 정해진 계약, **Candidate**는 후보, **Open**은 아직 결정할 입력입니다. 항목을 PR 본문에 복사해 점검할 때마다 표시하세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L7-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L258-L276" />
+
+- [ ] **공통 계약 위에 올라갔나요?** 등록·조회·URL 책임은 Decided(§5·§6), 일부 필드명은 Candidate입니다. 화면 유형과 레이아웃 상태는 §12.6을 확인하세요. [메뉴 구성](/docs/guides/menu-composition/)을 보며 Registry 입력과 manifest에 경로·권한·지원 Context·페이지 유형이 있는지 검토하고, 개발 화면에서 직접 주소로 열어 공통 슬롯과 패널이 표시되는지 확인하세요.
+
+  <details>
+  <summary>근거</summary>
+
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L269" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L230-L236" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L68-L94" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L356" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/layout.md" lines="L276-L292" />
+
+  </details>
+
+- [ ] **다른 메뉴에도 분석 Context가 이어지나요?** 객체 ID 분리와 URL 메커니즘은 Decided(§6.1·§6.4), 일부 공개 키와 인코딩은 Candidate입니다. [메뉴 간 이동](/docs/guides/menu-composition/#다른-메뉴-열기)을 보며 링크로 이동하고 새로고침·뒤로·앞으로를 실행하세요. 목적지 ID와 Context를 각각 확인하고 미지원 페이지 키, 다른 Site, 조립에 없는 목적지도 확인하세요.
+
+  <details>
+  <summary>근거</summary>
+
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L270" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L250-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L238-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L356" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/cross-menu-links.md" lines="L26-L45" />
+
+  </details>
+
+- [ ] **진입과 데이터 접근에서 권한과 Scope가 일관되나요?** 권한 집행과 Scope 계약은 Decided(§5·§6.2·§17), room_name 아래의 권한 상속은 Open입니다. [권한 점검](/docs/platform-foundation/permissions/checks/)에서 메뉴 진입·읽기·쓰기를 각각 권한이 있는 계정과 없는 계정으로 확인하세요. 목록과 직접 주소, 같은 Scope와 다른 Scope의 요청을 비교하세요.
+
+  <details>
+  <summary>근거</summary>
+
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L271" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L76-L90" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L297-L315" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L616-L640" />
+
+  </details>
+
+- [ ] **로딩·실패·데이터 신뢰 상태를 구분하나요?** 응답 상태의 동작은 Decided(§19), 응답 필드명과 enum 문자열은 Candidate입니다. [공통 컴포넌트·차트](/docs/platform-foundation/components-charts/)와 [패널 만들기](/docs/guides/panels/)를 보며 대기, 빈 결과, 오류, 권한 거부를 각각 만들고 문구와 다음 행동을 확인하세요. 갱신 시각·커버리지·잠정 표시는 원천이 제공하는 값과 대조하세요.
+
+  <details>
+  <summary>근거</summary>
+
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L244-L248" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L272" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L603-L629" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L649-L681" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L730-L747" />
+
+  </details>
+
+- [ ] **재사용할 책임을 공통 컴포넌트로 올렸나요?** 적용 범위는 Decided(§24·ADR-0052). [컴포넌트 레퍼런스](/docs/platform-foundation/design-system/components/)에서 기존 조각을 찾아 재사용하고, 새로 올리는 조각은 PR의 공통화 항목에 이유를 적으세요. 기존 소비자에 영향 없이 선택해서 쓸 수 있는지도 확인하세요.
+
+  <details>
+  <summary>근거</summary>
+
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L273" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L166-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0052-rich-content-stays-in-the-sdk.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path=".github/pull_request_template.md" lines="L7-L15" />
+
+  </details>
+
+- [ ] **메뉴에 남긴 도메인 책임이 드러나나요?** 범용 SDK 조각과 메뉴의 선언 경계는 Decided(§24·ADR-0063). [패널 만들기](/docs/guides/panels/)를 보며 계층·행·제스처·업무 판정이 어느 선언이나 화면 코드에 있는지 PR에 적으세요. 셸이나 공통 컴포넌트에 메뉴별 분기가 생겼는지 변경 내역에서 확인하세요.
+
+  <details>
+  <summary>근거</summary>
+
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L274" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L162-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="AGENTS.md" lines="L15-L20" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" />
+
+  </details>
+
+리뷰에서는 §28의 공통 계약·재사용·데이터 신뢰·상호작용도 같이 봅니다. 차트 제목·단위·텍스트 요약·표 접근, 키보드 포커스, 오래 걸리는 조회의 취소와 오래된 데이터 표시는 §26·§27의 점검 항목입니다. 로컬 패키지 검사와 좁힌 E2E는 [로그 탐색의 테스트 단계](/docs/guides/log-dev-walkthrough/)를 참고하세요.
+
+<details>
+<summary>근거</summary>
+
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L178-L200" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L205-L220" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L224-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="AGENTS.md" lines="L46-L56" />
+
+</details>
+
+## SDK에 올릴지 판단
+
+**Decided, §24·§14·ADR-0052.** 메뉴에서 나온 도메인 패턴은 실제 소비자 2–3곳에서 반복을 확인한 뒤 공통화합니다. 도메인 데이터·문구·권한을 담지 않는 범용 조각은 재사용 여지가 있으면 지금 SDK에 선택 옵션으로 둡니다. Registry·Context·권한과 Scope·감사 같은 커널 책임은 플랫폼 자체의 책임으로 판단합니다. PR에서 어느 경우에 해당하는지 한 줄로 남깁니다.
+
+<details>
+<summary>근거</summary>
+
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L162-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L318-L344" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/adr/0052-rich-content-stays-in-the-sdk.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path=".github/pull_request_template.md" lines="L7-L11" />
+
+</details>

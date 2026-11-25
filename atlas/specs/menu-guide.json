@@ -1,0 +1,911 @@
+{
+  "bundle_id": "menu-guide",
+  "target_doc_id": "guides/menu-composition",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "locators": [
+    {
+      "ref": "guide-001",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 68,
+      "end_line": 94
+    },
+    {
+      "ref": "guide-002",
+      "kind": "git",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 194,
+      "end_line": 198
+    },
+    {
+      "ref": "guide-003",
+      "kind": "git",
+      "path": "docs/contract/layout.md",
+      "start_line": 276,
+      "end_line": 292
+    },
+    {
+      "ref": "guide-004",
+      "kind": "git",
+      "path": "docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md",
+      "start_line": 3,
+      "end_line": 11
+    },
+    {
+      "ref": "guide-005",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 139,
+      "end_line": 146
+    },
+    {
+      "ref": "guide-006",
+      "kind": "git",
+      "path": "docs/contract/layout.md",
+      "start_line": 322,
+      "end_line": 328
+    },
+    {
+      "ref": "guide-007",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 122,
+      "end_line": 124
+    },
+    {
+      "ref": "guide-008",
+      "kind": "git",
+      "path": "docs/contract/cross-menu-links.md",
+      "start_line": 26,
+      "end_line": 45
+    },
+    {
+      "ref": "guide-009",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 238,
+      "end_line": 243
+    },
+    {
+      "ref": "guide-010",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 356,
+      "end_line": 356
+    },
+    {
+      "ref": "guide-011",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 11,
+      "end_line": 16
+    },
+    {
+      "ref": "guide-012",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 79,
+      "end_line": 94
+    },
+    {
+      "ref": "guide-013",
+      "kind": "git",
+      "path": "AGENTS.md",
+      "start_line": 15,
+      "end_line": 20
+    },
+    {
+      "ref": "guide-014",
+      "kind": "git",
+      "path": "docs/adr/0052-rich-content-stays-in-the-sdk.md",
+      "start_line": 3,
+      "end_line": 19
+    },
+    {
+      "ref": "guide-015",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 10,
+      "end_line": 18
+    },
+    {
+      "ref": "guide-016",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 139,
+      "end_line": 147
+    },
+    {
+      "ref": "guide-017",
+      "kind": "git",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 150,
+      "end_line": 196
+    },
+    {
+      "ref": "guide-018",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 29,
+      "end_line": 34
+    },
+    {
+      "ref": "guide-019",
+      "kind": "git",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 420,
+      "end_line": 436
+    },
+    {
+      "ref": "guide-020",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 10,
+      "end_line": 14
+    },
+    {
+      "ref": "guide-021",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 296,
+      "end_line": 300
+    },
+    {
+      "ref": "guide-022",
+      "kind": "git",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 143,
+      "end_line": 149
+    },
+    {
+      "ref": "guide-023",
+      "kind": "git",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 183,
+      "end_line": 197
+    },
+    {
+      "ref": "guide-024",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 290,
+      "end_line": 298
+    },
+    {
+      "ref": "guide-025",
+      "kind": "git",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 363,
+      "end_line": 395
+    },
+    {
+      "ref": "guide-026",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 290,
+      "end_line": 300
+    },
+    {
+      "ref": "guide-027",
+      "kind": "git",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 309,
+      "end_line": 333
+    },
+    {
+      "ref": "guide-028",
+      "kind": "git",
+      "path": "menus/mars/analytics/src/index.ts",
+      "start_line": 44,
+      "end_line": 48
+    },
+    {
+      "ref": "guide-029",
+      "kind": "git",
+      "path": "docs/contract/components.md",
+      "start_line": 371,
+      "end_line": 385
+    },
+    {
+      "ref": "guide-030",
+      "kind": "git",
+      "path": "menus/AGENTS.md",
+      "start_line": 16,
+      "end_line": 18
+    },
+    {
+      "ref": "guide-031",
+      "kind": "git",
+      "path": "packages/sdk/components/src/table/PlatformDataTable.tsx",
+      "start_line": 242,
+      "end_line": 296
+    },
+    {
+      "ref": "guide-032",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 194,
+      "end_line": 196
+    },
+    {
+      "ref": "guide-033",
+      "kind": "git",
+      "path": "docs/contract/components.md",
+      "start_line": 253,
+      "end_line": 276
+    },
+    {
+      "ref": "guide-034",
+      "kind": "git",
+      "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
+      "start_line": 27,
+      "end_line": 74
+    },
+    {
+      "ref": "guide-035",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/ExplorerPanels.tsx",
+      "start_line": 205,
+      "end_line": 210
+    },
+    {
+      "ref": "guide-036",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 154,
+      "end_line": 155
+    },
+    {
+      "ref": "guide-037",
+      "kind": "git",
+      "path": "docs/contract/components.md",
+      "start_line": 603,
+      "end_line": 629
+    },
+    {
+      "ref": "guide-038",
+      "kind": "git",
+      "path": "packages/sdk/components/src/state/DataTrustIndicator.tsx",
+      "start_line": 35,
+      "end_line": 55
+    },
+    {
+      "ref": "guide-039",
+      "kind": "git",
+      "path": "docs/contract/components.md",
+      "start_line": 245,
+      "end_line": 251
+    },
+    {
+      "ref": "guide-040",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 229,
+      "end_line": 235
+    },
+    {
+      "ref": "guide-041",
+      "kind": "git",
+      "path": "packages/sdk/components/src/chart/OrderedIntervalTrack.tsx",
+      "start_line": 195,
+      "end_line": 206
+    },
+    {
+      "ref": "guide-042",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 198,
+      "end_line": 202
+    },
+    {
+      "ref": "guide-043",
+      "kind": "git",
+      "path": "docs/contract/chart.md",
+      "start_line": 65,
+      "end_line": 69
+    },
+    {
+      "ref": "guide-044",
+      "kind": "git",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 302,
+      "end_line": 355
+    },
+    {
+      "ref": "guide-045",
+      "kind": "git",
+      "path": "menus/mars/hw-time/src/shared/panels/TrendPanel.tsx",
+      "start_line": 50,
+      "end_line": 58
+    },
+    {
+      "ref": "guide-046",
+      "kind": "git",
+      "path": "menus/mars/analytics/src/pages/CycleTimeDrilldown.tsx",
+      "start_line": 264,
+      "end_line": 265
+    },
+    {
+      "ref": "guide-047",
+      "kind": "git",
+      "path": "menus/mars/analytics/src/pages/CycleTimeDrilldown.tsx",
+      "start_line": 272,
+      "end_line": 279
+    },
+    {
+      "ref": "guide-048",
+      "kind": "git",
+      "path": "menus/log-dev/log-rules/src/pages/DatasetsPage.tsx",
+      "start_line": 37,
+      "end_line": 37
+    },
+    {
+      "ref": "guide-049",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/index.ts",
+      "start_line": 6,
+      "end_line": 21
+    },
+    {
+      "ref": "guide-050",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/package.json",
+      "start_line": 2,
+      "end_line": 23
+    },
+    {
+      "ref": "guide-051",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/manifest.test.ts",
+      "start_line": 7,
+      "end_line": 23
+    },
+    {
+      "ref": "guide-052",
+      "kind": "git",
+      "path": "docs/guides/standalone-start-kit.md",
+      "start_line": 3,
+      "end_line": 19
+    },
+    {
+      "ref": "guide-053",
+      "kind": "git",
+      "path": "docs/guides/standalone-start-kit.md",
+      "start_line": 24,
+      "end_line": 30
+    },
+    {
+      "ref": "guide-054",
+      "kind": "git",
+      "path": "tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md",
+      "start_line": 23,
+      "end_line": 30
+    },
+    {
+      "ref": "guide-055",
+      "kind": "git",
+      "path": "tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md",
+      "start_line": 55,
+      "end_line": 63
+    },
+    {
+      "ref": "guide-056",
+      "kind": "git",
+      "path": "docs/integration/feature-development.md",
+      "start_line": 1,
+      "end_line": 5
+    },
+    {
+      "ref": "guide-057",
+      "kind": "git",
+      "path": "docs/guides/first-menu-screen.md",
+      "start_line": 13,
+      "end_line": 46
+    },
+    {
+      "ref": "guide-058",
+      "kind": "git",
+      "path": "menus/AGENTS.md",
+      "start_line": 5,
+      "end_line": 9
+    },
+    {
+      "ref": "guide-059",
+      "kind": "git",
+      "path": "menus/AGENTS.md",
+      "start_line": 24,
+      "end_line": 30
+    },
+    {
+      "ref": "guide-060",
+      "kind": "git",
+      "path": "docs/integration/platform-packages.md",
+      "start_line": 119,
+      "end_line": 139
+    },
+    {
+      "ref": "guide-061",
+      "kind": "git",
+      "path": "AGENTS.md",
+      "start_line": 3,
+      "end_line": 15
+    },
+    {
+      "ref": "guide-062",
+      "kind": "git",
+      "path": "menus/log-dev/AGENTS.md",
+      "start_line": 1,
+      "end_line": 6
+    },
+    {
+      "ref": "guide-063",
+      "kind": "git",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 44,
+      "end_line": 44
+    },
+    {
+      "ref": "guide-064",
+      "kind": "git",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 154,
+      "end_line": 155
+    },
+    {
+      "ref": "guide-065",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 94,
+      "end_line": 94
+    },
+    {
+      "ref": "guide-066",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 110,
+      "end_line": 110
+    },
+    {
+      "ref": "guide-067",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 158,
+      "end_line": 169
+    },
+    {
+      "ref": "guide-068",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 186,
+      "end_line": 190
+    },
+    {
+      "ref": "guide-069",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 36,
+      "end_line": 46
+    },
+    {
+      "ref": "guide-070",
+      "kind": "git",
+      "path": "apps/platform-api/src/server.ts",
+      "start_line": 1064,
+      "end_line": 1085
+    },
+    {
+      "ref": "guide-071",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 76,
+      "end_line": 90
+    },
+    {
+      "ref": "guide-072",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/index.ts",
+      "start_line": 8,
+      "end_line": 12
+    },
+    {
+      "ref": "guide-073",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/endpoints.ts",
+      "start_line": 21,
+      "end_line": 24
+    },
+    {
+      "ref": "guide-074",
+      "kind": "git",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 49,
+      "end_line": 50
+    },
+    {
+      "ref": "guide-075",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 117,
+      "end_line": 126
+    },
+    {
+      "ref": "guide-076",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 194,
+      "end_line": 205
+    },
+    {
+      "ref": "guide-077",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/mock/index.ts",
+      "start_line": 21,
+      "end_line": 25
+    },
+    {
+      "ref": "guide-078",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/mock/index.ts",
+      "start_line": 42,
+      "end_line": 42
+    },
+    {
+      "ref": "guide-079",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/mock/index.test.ts",
+      "start_line": 9,
+      "end_line": 24
+    },
+    {
+      "ref": "guide-080",
+      "kind": "git",
+      "path": "apps/platform-web/src/dev/mock-assembly.tsx",
+      "start_line": 57,
+      "end_line": 57
+    },
+    {
+      "ref": "guide-081",
+      "kind": "git",
+      "path": "apps/platform-web/src/dev/mock-assembly.tsx",
+      "start_line": 76,
+      "end_line": 76
+    },
+    {
+      "ref": "guide-082",
+      "kind": "git",
+      "path": "docs/guides/standalone-start-kit.md",
+      "start_line": 82,
+      "end_line": 84
+    },
+    {
+      "ref": "guide-083",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/package.json",
+      "start_line": 15,
+      "end_line": 19
+    },
+    {
+      "ref": "guide-084",
+      "kind": "git",
+      "path": "AGENTS.md",
+      "start_line": 46,
+      "end_line": 53
+    },
+    {
+      "ref": "guide-085",
+      "kind": "git",
+      "path": "apps/platform-web/src/__tests__/query/server-conformance.test.ts",
+      "start_line": 50,
+      "end_line": 58
+    },
+    {
+      "ref": "guide-086",
+      "kind": "git",
+      "path": "apps/platform-web/src/__tests__/query/server-conformance.test.ts",
+      "start_line": 287,
+      "end_line": 293
+    },
+    {
+      "ref": "guide-087",
+      "kind": "git",
+      "path": "tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md",
+      "start_line": 86,
+      "end_line": 92
+    },
+    {
+      "ref": "guide-088",
+      "kind": "git",
+      "path": "AGENTS.md",
+      "start_line": 46,
+      "end_line": 54
+    },
+    {
+      "ref": "guide-089",
+      "kind": "git",
+      "path": "apps/platform-e2e/tests/features-log-explorer.spec.ts",
+      "start_line": 5,
+      "end_line": 18
+    },
+    {
+      "ref": "guide-090",
+      "kind": "git",
+      "path": "AGENTS.md",
+      "start_line": 46,
+      "end_line": 74
+    },
+    {
+      "ref": "guide-091",
+      "kind": "git",
+      "path": ".github/pull_request_template.md",
+      "start_line": 1,
+      "end_line": 18
+    },
+    {
+      "ref": "guide-092",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/log-explorer/read-endpoints.ts",
+      "start_line": 38,
+      "end_line": 55
+    },
+    {
+      "ref": "guide-093",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/platform-port/__tests__/platform-conformance.integration.test.ts",
+      "start_line": 287,
+      "end_line": 297
+    },
+    {
+      "ref": "guide-094",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/package.json",
+      "start_line": 9,
+      "end_line": 14
+    },
+    {
+      "ref": "guide-095",
+      "kind": "git",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 69,
+      "end_line": 69
+    },
+    {
+      "ref": "guide-096",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/index.ts",
+      "start_line": 15,
+      "end_line": 19
+    },
+    {
+      "ref": "guide-097",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/endpoints.ts",
+      "start_line": 21,
+      "end_line": 27
+    },
+    {
+      "ref": "guide-098",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/endpoints.ts",
+      "start_line": 4,
+      "end_line": 5
+    },
+    {
+      "ref": "guide-099",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/endpoints.ts",
+      "start_line": 38,
+      "end_line": 42
+    },
+    {
+      "ref": "guide-100",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/endpoints.ts",
+      "start_line": 52,
+      "end_line": 52
+    },
+    {
+      "ref": "guide-101",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/pages/LogExplorer.tsx",
+      "start_line": 201,
+      "end_line": 206
+    },
+    {
+      "ref": "guide-102",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/mock/index.ts",
+      "start_line": 21,
+      "end_line": 23
+    },
+    {
+      "ref": "guide-103",
+      "kind": "git",
+      "path": "menus/log-dev/log-analysis/src/manifest.test.ts",
+      "start_line": 12,
+      "end_line": 16
+    },
+    {
+      "ref": "guide-104",
+      "kind": "git",
+      "path": "apps/platform-web/src/__tests__/query/server-conformance.test.ts",
+      "start_line": 50,
+      "end_line": 54
+    },
+    {
+      "ref": "guide-105",
+      "kind": "git",
+      "path": ".github/pull_request_template.md",
+      "start_line": 12,
+      "end_line": 16
+    },
+    {
+      "ref": "guide-106",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 7,
+      "end_line": 16
+    },
+    {
+      "ref": "guide-107",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 258,
+      "end_line": 276
+    },
+    {
+      "ref": "guide-108",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 269,
+      "end_line": 269
+    },
+    {
+      "ref": "guide-109",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 230,
+      "end_line": 236
+    },
+    {
+      "ref": "guide-110",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 270,
+      "end_line": 270
+    },
+    {
+      "ref": "guide-111",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 250,
+      "end_line": 254
+    },
+    {
+      "ref": "guide-112",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 271,
+      "end_line": 271
+    },
+    {
+      "ref": "guide-113",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 297,
+      "end_line": 315
+    },
+    {
+      "ref": "guide-114",
+      "kind": "git",
+      "path": "docs/contract/kernel.md",
+      "start_line": 616,
+      "end_line": 640
+    },
+    {
+      "ref": "guide-115",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 244,
+      "end_line": 248
+    },
+    {
+      "ref": "guide-116",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 272,
+      "end_line": 272
+    },
+    {
+      "ref": "guide-117",
+      "kind": "git",
+      "path": "docs/contract/components.md",
+      "start_line": 649,
+      "end_line": 681
+    },
+    {
+      "ref": "guide-118",
+      "kind": "git",
+      "path": "docs/contract/components.md",
+      "start_line": 730,
+      "end_line": 747
+    },
+    {
+      "ref": "guide-119",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 273,
+      "end_line": 273
+    },
+    {
+      "ref": "guide-120",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 166,
+      "end_line": 170
+    },
+    {
+      "ref": "guide-121",
+      "kind": "git",
+      "path": ".github/pull_request_template.md",
+      "start_line": 7,
+      "end_line": 15
+    },
+    {
+      "ref": "guide-122",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 274,
+      "end_line": 274
+    },
+    {
+      "ref": "guide-123",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 162,
+      "end_line": 170
+    },
+    {
+      "ref": "guide-124",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 178,
+      "end_line": 200
+    },
+    {
+      "ref": "guide-125",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 205,
+      "end_line": 220
+    },
+    {
+      "ref": "guide-126",
+      "kind": "git",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 224,
+      "end_line": 254
+    },
+    {
+      "ref": "guide-127",
+      "kind": "git",
+      "path": "AGENTS.md",
+      "start_line": 46,
+      "end_line": 56
+    },
+    {
+      "ref": "guide-128",
+      "kind": "git",
+      "path": "docs/contract/components.md",
+      "start_line": 318,
+      "end_line": 344
+    },
+    {
+      "ref": "guide-129",
+      "kind": "git",
+      "path": ".github/pull_request_template.md",
+      "start_line": 7,
+      "end_line": 11
+    }
+  ]
+}
