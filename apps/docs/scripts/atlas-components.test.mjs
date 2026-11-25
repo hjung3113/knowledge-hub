@@ -36,11 +36,13 @@ const hooks = registerHooks({
     return { format: 'module', source: outputText, shortCircuit: true };
   },
 });
-const [{ ContentTable }, { SourceRef }, { Mermaid }, { StoryList }] = await Promise.all([
+const [{ ContentTable }, { SourceRef }, { Mermaid }, { StoryList }, { TraceLayer }, { EvidenceStatus }] = await Promise.all([
   import('../components/atlas/content-table.tsx'),
   import('../components/atlas/source-ref.tsx'),
   import('../components/atlas/mermaid.tsx'),
   import('../components/atlas/story-list.tsx'),
+  import('../components/atlas/trace-layer.tsx'),
+  import('../components/atlas/evidence-status.tsx'),
 ]);
 hooks.deregister();
 
@@ -84,6 +86,32 @@ test('evidence table links cells to real column headers and adds visual mobile l
     assert.equal(withSource.querySelector('.hub-source-label').textContent, 'one/two/file.ts');
     assert.equal(withSource.querySelectorAll('.hub-source-label wbr').length, 2);
     assert.equal(plain.querySelector('.hub-source-table-label'), null);
+  } finally {
+    window.close();
+  }
+});
+
+test('trace table keeps layer and status badges intact and reserves room for them', () => {
+  const table = h(ContentTable, null,
+    h('thead', null, h('tr', null, h('th', null, '계층과 상태'), h('th', null, '근거'))),
+    h('tbody', null, h('tr', null,
+      h('td', null, h(TraceLayer, { layer: 'frontend' }), ' ', h(EvidenceStatus, { status: 'verified' })),
+      h('td', null, h(SourceRef, { kind: 'git', repo: 'owner/repo', rev: 'a'.repeat(40), path: 'src/view.ts' })),
+    )),
+  );
+  const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+  const { window } = new JSDOM(renderToStaticMarkup(table));
+  try {
+    const { document } = window;
+    const style = document.createElement('style');
+    style.textContent = css.replace(/^@import .*;$/gm, '');
+    document.head.append(style);
+    const [layerCell, sourceCell] = document.querySelectorAll('td');
+    assert.equal(window.getComputedStyle(layerCell).minInlineSize, '128px');
+    assert.equal(window.getComputedStyle(sourceCell).minInlineSize, 'auto');
+    const chips = layerCell.querySelectorAll('.hub-chip');
+    assert.equal(chips.length, 2);
+    for (const chip of chips) assert.equal(window.getComputedStyle(chip).whiteSpace, 'nowrap');
   } finally {
     window.close();
   }
