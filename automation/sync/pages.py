@@ -9,9 +9,10 @@ from pathlib import Path
 import yaml
 
 from automation.collectors.bundle import vc
-from automation.render import attribute, defining_git, escape_text, git_fields, render_proposal, storybook_fields
+from automation.render import attribute, escape_text, render_proposal, storybook_fields
 from automation.sync.inputs import touching_commits
 from automation.sync.artifacts import write_json
+from scripts.source_refs import defining_git, git_fields, git_ref_key
 from scripts.validate_docs import ATX_HEADING, BLOCK_QUOTES, LIST_MARKER, SYNC_LOG, code_span_end, escaped, strip_fences
 
 DOCS = Path("apps/docs/content/docs")
@@ -124,11 +125,7 @@ def claim_tags(body):
 
 def ref_key(fields):
     if fields["kind"] == "git":
-        lines = fields.get("lines")
-        if lines:
-            first, _, last = lines.partition("-")
-            lines = (first, last or first)
-        return ("git", fields["repo"].lower(), fields["rev"].lower(), fields["path"], lines)
+        return git_ref_key(fields)
     return ("storybook", fields["rev"].lower(), fields["storyId"])
 
 
