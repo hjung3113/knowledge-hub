@@ -7,7 +7,7 @@ source_repository: hjung3113/analytics-platform
 source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 ---
 
-화면을 만들 때 도메인 정보와 공통 동작의 경계를 먼저 정합니다. 계약(Decided, ADR-0052·0063). SDK는 범용 조각을 제공하고 메뉴가 계층, 표시할 행, 단계 수, 적용할 제스처를 정합니다. [공통 컴포넌트·차트](/docs/platform-foundation/components-charts/)와 [컴포넌트 레퍼런스](/docs/platform-foundation/design-system/components/)에서 쓸 부품을 찾으세요.
+화면을 만들 때 도메인 정보와 공통 동작의 경계를 먼저 정합니다. 계약(Decided, ADR-0052·0063). SDK는 범용 조각을 제공하고 메뉴가 계층·표시할 행·단계 수처럼 업무마다 달라지는 동작을 선언합니다. [공통 컴포넌트·차트](/docs/platform-foundation/components-charts/)와 [컴포넌트 레퍼런스](/docs/platform-foundation/design-system/components/)에서 쓸 부품을 찾으세요.
 
 <details>
 <summary>근거</summary>
@@ -18,12 +18,21 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 
 ## 차트 틀 (Chart Frame)
 
-계약(Decided, §16 도구 줄 및 차트 조각). SDK의 `AnalysisChartFrame`이 도구 줄과 차트 조작을 제공합니다. 메뉴가 제목·단위·시리즈, 행 이름과 순서, 지점에서 실행할 동작을 정합니다. 확대나 선택은 차트 안에서 조작하고, 전역 기간 적용은 사용자가 명시적으로 합니다.
+계약(Decided, §16 도구 줄 및 차트 조각). SDK의 `AnalysisChartFrame`이 도구 줄과 차트 조작을 제공합니다. 메뉴가 제목·단위·시리즈, 계층과 행, 지점에서 이동할 목적지와 실행할 콜백을 정합니다. 확대나 선택은 차트 안에서 조작하고, 전역 기간 적용은 사용자가 명시적으로 합니다.
 
 <details>
 <summary>근거</summary>
 
 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/chart.md" lines="L10-L18" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/chart.md" lines="L139-L147" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L150-L196" />
+
+</details>
+
+**지점 선택과 실행.** 계약(Decided, §16)과 구현에서 한 번 클릭하면 지점을 선택합니다. 더블클릭·Enter·‘선택 지점 실행’ 버튼은 메뉴가 선언한 콜백을 호출합니다. `pointActivation.on`은 소스 호환용이며 값이 `'click'`이어도 한 번 클릭의 동작은 지점 선택입니다.
+
+<details>
+<summary>근거</summary>
+
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/chart.md" lines="L139-L145" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L178-L181" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L911-L928" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1111-L1111" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1321-L1323" />
 
 </details>
 

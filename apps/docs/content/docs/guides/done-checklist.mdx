@@ -18,12 +18,12 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 
   </details>
 
-- [ ] **다른 메뉴에도 분석 Context가 이어지나요?** 객체 ID 분리와 URL 메커니즘은 Decided(§6.1·§6.4), 일부 공개 키와 인코딩은 Candidate입니다. [메뉴 간 이동](/docs/guides/menu-composition/#다른-메뉴-열기)을 보며 링크로 이동하고 새로고침·뒤로·앞으로를 실행하세요. 목적지 ID와 Context를 각각 확인하고 미지원 페이지 키, 다른 Site, 조립에 없는 목적지도 확인하세요.
+- [ ] **다른 메뉴에도 분석 Context가 이어지나요?** 객체 ID 분리와 URL 메커니즘은 Decided(§6.1·§6.4), 일부 공개 키와 인코딩은 Candidate입니다. [메뉴 간 이동](/docs/guides/menu-composition/#다른-메뉴-열기)을 보며 링크로 이동하고 새로고침·뒤로·앞으로를 실행하세요. 목적지 ID와 Context를 각각 확인하세요. 같은 Site에서는 전역 Context가 유지되고 목적지에 선언된 페이지 키만 전달되어야 합니다. 다른 Site에서는 이전 Site에 종속된 값이 빠져야 합니다. 목적지가 미등록이면 진입점이 생략되고, 등록됐지만 권한이 없으면 이동할 수 없는 사유가 표시되는지 확인하세요.
 
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L270" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L250-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L238-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L356" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/cross-menu-links.md" lines="L26-L45" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L270" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L250-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L238-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/kernel.md" lines="L356" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/cross-menu-links.md" lines="L26-L45" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/cross-menu-links.md" lines="L26-L43" />
 
   </details>
 
@@ -36,12 +36,12 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 
   </details>
 
-- [ ] **로딩·실패·데이터 신뢰 상태를 구분하나요?** 응답 상태의 동작은 Decided(§19), 응답 필드명과 enum 문자열은 Candidate입니다. [공통 컴포넌트·차트](/docs/platform-foundation/components-charts/)와 [패널 만들기](/docs/guides/panels/)를 보며 대기, 빈 결과, 오류, 권한 거부를 각각 만들고 문구와 다음 행동을 확인하세요. 갱신 시각·커버리지·잠정 표시는 원천이 제공하는 값과 대조하세요.
+- [ ] **로딩·실패·데이터 신뢰 상태를 구분하나요?** 응답 상태의 동작은 Decided(§19), 응답 필드명과 enum 문자열은 Candidate입니다. [공통 컴포넌트·차트](/docs/platform-foundation/components-charts/)와 [패널 만들기](/docs/guides/panels/)를 보며 대기, 빈 결과, 오류, 권한 거부를 각각 만들고 문구와 다음 행동을 확인하세요. 이전 결과가 없는 조건으로 새 조회를 시작해 로딩 표시를 확인하세요. 결과가 표시된 뒤 같은 조건으로 다시 조회해 이전 결과와 완료 시각을 유지한 채 ‘같은 조건으로 갱신 중’이 보이는지, 새 응답이 오면 갱신 표시가 사라지는지 확인하세요. 원천 갱신 시각·커버리지·잠정 표시는 원천 값과 대조하세요.
 
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L244-L248" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L272" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L603-L629" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L649-L681" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L730-L747" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L244-L248" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L272" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L603-L629" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L649-L681" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L730-L747" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/components.md" lines="L687-L697" />
 
   </details>
 
@@ -71,6 +71,8 @@ source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L178-L200" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L205-L220" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/contract/platform-ui-contract.md" lines="L224-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="AGENTS.md" lines="L46-L56" />
 
 </details>
+
+**플랫폼 PR 실행 항목.** 공용 lane 도구를 준비하고 `$LANES`를 `~/.agents/skills/issue-wave-conductor/scripts/lanes`로 설정한 뒤, 로그 디렉터리를 지정해 루트에서 `bash $LANES/verify-root.sh --light <log-dir>`를 실행하세요. 메뉴 manifest나 앱 Registry 조립 파일(`menus.ts`)을 바꿨으면 `node tooling/gen-menu/scripts/probe.ts`로 등록을 확인하세요. PROFILE의 §Verify를 기준으로 실행 결과를 남기세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path=".agents/conductor/PROFILE.md" lines="L5-L5" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path=".agents/conductor/PROFILE.md" lines="L74-L81" />
 
 ## SDK에 올릴지 판단
 
