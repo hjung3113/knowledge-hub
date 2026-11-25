@@ -39,7 +39,7 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 - [x] Validate the provider-drafted proposal and independent verdicts end to end with fixture replay and local dry-run publication.
 - [ ] Verify protected preview and human-approved publication with a live provider-drafted proposal.
 - [x] Verify mobile alternative navigation, light/dark readability and diagram detail views. Checked in a browser at 390 px and 1440 px in both themes on the Finding, atlas, flow, ERD, component, token and project pages; evidence tables become row cards on phones, diagrams show an overview with a full-size view, and the mobile sidebar reaches every section.
-- [x] Fit large diagrams in the default frame and retain a full-size detail view. The Finding sequence and partial ERD fit both axes, and the detailed LikeC4 views on the platform atlas have a fitted overview and zoom controls.
+- [x] Fit large diagrams in the default frame and retain a full-size detail view. The Finding sequence and partial ERD fit the frame width up to their native size, and tall diagrams scroll with the page. The detailed LikeC4 views on the platform atlas have a fitted overview and zoom controls.
 - [ ] Implement the planned spare-credit recurring job after the first verified doc-sync run (D6). Scheduling and enablement depend on collectors, validators, the usage journal and owner approval.
 
 Exit gate — The verified vertical slice and five component pages are reviewable against pinned evidence, and one daily docs PR passes validation and human review.
