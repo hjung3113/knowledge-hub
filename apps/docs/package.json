@@ -11,6 +11,7 @@
     "dev": "next dev",
     "prebuild": "npm run check:mdx && npm run check:diagrams && npm run likec4:gen",
     "build": "next build",
+    "postbuild": "node scripts/write-redirects.mjs",
     "check:mdx": "node scripts/check-mdx.mjs",
     "test": "node --test scripts/*.test.mjs",
     "typecheck": "tsc --noEmit",

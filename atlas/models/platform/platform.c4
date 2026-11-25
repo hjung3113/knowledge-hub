@@ -700,43 +700,43 @@ views {
     style analytics { size md; textSize md; padding xs }
   }
   view finding_frontend {
-    title 'Finding 화면에서 API까지'
-    autoLayout TopBottom 120 100
-    style * { size sm; textSize lg; padding xs }
-    style platform.platform_web.finding.finding_drawer,
-      platform.platform_web.finding.finding_detail_parts,
-      platform.platform_api.patch_operation { textSize md }
-    style platform.platform_web.finding.detail_controller,
-      platform.platform_web.finding.status_mutation { size md; textSize md }
+    title 'Finding 목록 화면에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
     include platform.platform_web.finding.finding_screen_route
     include platform.platform_web.finding.feature_findings
     include platform.platform_web.finding.findings_screen
     include platform.platform_web.finding.use_findings_pages
+    include platform.platform_api.list_operation
+  }
+  view finding_frontend_detail {
+    title 'Finding 상세 조회에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.finding.feature_findings
     include platform.platform_web.finding.finding_drawer
     include platform.platform_web.finding.finding_detail_parts
     include platform.platform_web.finding.use_finding_detail
     include platform.platform_web.finding.full_finding_detail
+    include platform.platform_api.detail_operation
+  }
+  view finding_frontend_update {
+    title 'Finding 상세 변경에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.finding.full_finding_detail
     include platform.platform_web.finding.detail_controller
     include platform.platform_web.finding.status_mutation
     include platform.platform_web.finding.owner_field
-    include platform.platform_api.list_operation
-    include platform.platform_api.detail_operation
     include platform.platform_api.patch_operation
   }
-  view finding_api_database {
-    title 'Finding API에서 데이터베이스까지'
-    autoLayout LeftRight 120 100
-    style * { size sm; textSize sm; padding xs }
-    // Keep long identifiers and the Korean bucket label on one line.
-    style platform.platform_api.dynamic_sql,
-      platform.platform_api.patch_handler,
-      platform.platform_api.highlight_query,
-      platform.platform_api.find_source_link,
-      platform.platform_api.list_system_candidates,
-      platform.platform_api.permission_check,
-      platform.postgresql.permission_grants,
-      platform.postgresql.permission_denies,
-      platform.postgresql.evidence_highlights { size md }
+  view finding_api_service {
+    title 'API에서 서비스까지'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.patch_handler { size md; textSize sm }
+    style platform.platform_api.list_handler,
+      platform.platform_api.detail_handler { size sm }
     include platform.platform_api.list_operation
     include platform.platform_api.detail_operation
     include platform.platform_api.patch_operation
@@ -746,32 +746,115 @@ views {
     include platform.platform_api.list_findings
     include platform.platform_api.get_finding
     include platform.platform_api.patch_finding
+  }
+  view finding_service_read {
+    title '조회 서비스에서 저장소까지'
+    autoLayout LeftRight 32 32
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.find_source_link,
+      platform.platform_api.dynamic_sql { size md; textSize sm }
+    style platform.platform_api.list_findings_by_workspace,
+      platform.platform_api.find_by_id,
+      platform.platform_api.execution_predicate { size sm }
+    include platform.platform_api.list_findings
+    include platform.platform_api.get_finding
+    include platform.platform_api.patch_finding
     include platform.platform_api.list_findings_by_workspace
     include platform.platform_api.count_list_rows
     include platform.platform_api.find_by_id
     include platform.platform_api.find_source_link
+    include platform.platform_api.dynamic_sql
+    include platform.platform_api.execution_predicate
+  }
+  view finding_service_write {
+    title '변경 서비스에서 저장소까지'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.update_status,
+      platform.platform_api.insert_comment,
+      platform.platform_api.update_owner,
+      platform.platform_api.lock_recovery { size sm }
+    include platform.platform_api.patch_finding
     include platform.platform_api.lock_finding
     include platform.platform_api.update_status
     include platform.platform_api.insert_comment
     include platform.platform_api.update_owner
+    include platform.platform_api.lock_recovery
+  }
+  view finding_read_tables {
+    title '조회 저장소에서 테이블까지'
+    autoLayout LeftRight 32 32
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.find_source_link { size md; textSize sm }
+    style platform.platform_api.list_findings_by_workspace,
+      platform.platform_api.find_by_id,
+      platform.platform_api.execution_predicate,
+      platform.postgresql.entity_links_app { size sm }
+    include platform.platform_api.list_findings_by_workspace
+    include platform.platform_api.count_list_rows
+    include platform.platform_api.find_by_id
+    include platform.platform_api.find_source_link
+    include platform.platform_api.execution_predicate
+    include platform.postgresql.findings
+    include platform.postgresql.entity_links_app
+  }
+  view finding_write_tables {
+    title '변경 저장소에서 테이블까지'
+    autoLayout TopBottom 32 32
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.update_status,
+      platform.platform_api.insert_comment,
+      platform.platform_api.update_owner,
+      platform.postgresql.finding_comments { size sm }
+    include platform.platform_api.lock_finding
+    include platform.platform_api.update_status
+    include platform.platform_api.insert_comment
+    include platform.platform_api.update_owner
+    include platform.postgresql.findings
+    include platform.postgresql.finding_comments
+  }
+  view finding_authorization {
+    title '권한 확인'
+    autoLayout TopBottom 16 8
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.list_system_candidates,
+      platform.platform_api.permission_check,
+      platform.postgresql.permission_grants,
+      platform.postgresql.permission_denies { size md; textSize sm }
+    include platform.platform_api.list_findings
+    include platform.platform_api.get_finding
+    include platform.platform_api.patch_finding
     include platform.platform_api.finding_auth
     include platform.platform_api.list_system_candidates
     include platform.platform_api.permission_check
     include platform.postgresql.permission_grants
     include platform.postgresql.permission_denies
-    include platform.platform_api.lock_recovery
+    include platform.postgresql.findings
+  }
+  view finding_owner_validation {
+    title '담당자 검증'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.find_owner_team,
+      platform.platform_api.lock_owner_actor { size sm }
+    include platform.platform_api.patch_finding
     include platform.platform_api.validate_owner
     include platform.platform_api.find_owner_team
     include platform.platform_api.lock_owner_actor
     include platform.postgresql.teams
     include platform.postgresql.actors
+  }
+  view finding_supporting_tables {
+    title '멱등성, 감사, 근거 하이라이트'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.highlight_query,
+      platform.postgresql.evidence_highlights { size md; textSize sm }
+    style platform.platform_api.audit,
+      platform.postgresql.idempotency_keys { size sm }
+    include platform.platform_api.patch_finding
     include platform.platform_api.idempotency
     include platform.platform_api.audit
-    include platform.platform_api.dynamic_sql
-    include platform.platform_api.execution_predicate
-    include platform.postgresql.findings
-    include platform.postgresql.finding_comments
-    include platform.postgresql.entity_links_app
     include platform.postgresql.idempotency_keys
     include platform.postgresql.audit_log
     include platform.platform_api.highlight_query

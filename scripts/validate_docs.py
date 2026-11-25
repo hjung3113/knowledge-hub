@@ -263,9 +263,6 @@ def is_hidden(relative: Path) -> bool:
 
 NAVIGATION_PAGES = {
     Path("features/index.mdx"),
-    Path("flows/index.mdx"),
-    Path("system-atlas/index.mdx"),
-    Path("system-atlas/architecture.mdx"),
 }
 CLAIM_NODES = {"listItem", "tableRow"}
 HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
@@ -363,8 +360,8 @@ def legend_badge(label: Path, tree: dict) -> dict | None:
     statuses = ("verified", "inferred", "unknown", "blocked")
     # These two pages explain the badge vocabulary with a fixed list of swatches.
     legend_text = {
-        Path("index.mdx"): [("text", " 인용한 출처에서 확인했습니다.")],
-        Path("design-system/tokens.mdx"): [
+        Path("getting-started/index.mdx"): [("text", " 인용한 출처에서 확인했습니다.")],
+        Path("platform-foundation/design-system/tokens.mdx"): [
             ("text", " "), ("inlineCode", "verified"), ("text", " — 출처에서 확인한 항목"),
         ],
     }
@@ -381,7 +378,7 @@ def legend_badge(label: Path, tree: dict) -> dict | None:
                 if [(entry["type"], entry.get("value")) for entry in rows[0][1:]] == legend_text[label]:
                     return rows[0][0]
         return None
-    if label != Path("system-atlas/platform.mdx"):
+    if label != Path("getting-started/map.mdx"):
         return None
     lines = {}
     for node in children:

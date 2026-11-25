@@ -11,7 +11,7 @@ import ts from 'typescript';
 import { erOverview } from '../lib/er-overview.mjs';
 
 const content = new URL('../content/docs/', import.meta.url);
-const findingErd = frontmatter(readFileSync(new URL('data-apis/finding-erd.mdx', content), 'utf8')).content;
+const findingErd = frontmatter(readFileSync(new URL('features/finding/erd.mdx', content), 'utf8')).content;
 const findingErdChart = findingErd.match(/^```mermaid\n([\s\S]+?)\n```$/m)[1];
 
 const atlas = new URL('../components/atlas/', import.meta.url).href;
@@ -134,7 +134,7 @@ test('Finding diagram frames use the full available page width', () => {
 
   // jsdom does not compute viewport widths. Check the Fumadocs layout and
   // block-frame sizing that let the frame fill the main column in a browser.
-  for (const file of ['data-apis/finding-erd.mdx', 'features/finding/index.mdx', 'flows/finding-status-change.mdx']) {
+  for (const file of ['features/finding/erd.mdx', 'features/finding/trace.mdx', 'features/finding/flow.mdx']) {
     const { data } = frontmatter(readFileSync(new URL(file, content), 'utf8'));
     const html = renderToStaticMarkup(h(DocsPage, {
       full: data.full,

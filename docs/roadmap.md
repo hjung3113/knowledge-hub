@@ -27,7 +27,7 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 
 - [x] Add the three-level LikeC4 model and Finding atlas with both PATCH branches, DB-to-screen and API-to-screen lookups, and bundled refs (D7).
 - [x] Verify the Finding status-change sequence, partial Drizzle ERD and their evidence links with offline gates.
-- [x] Choose and document five real Storybook components, verifying props, states and Story IDs. *(`DetailDrawer`, `ObjectRow`, `DetailPanelSectionNav`, `Callout`, and `PermissionBlockedPanel` documented in Korean under `design-system/components/` using build-time `PropsTable` and `StoryList` from pinned AST `component-props.json` and `storybook-index.json` snapshots, backed by `atlas/bundles/components-pages.json`.)*
+- [x] Choose and document five real Storybook components, verifying props, states and Story IDs. *(`DetailDrawer`, `ObjectRow`, `DetailPanelSectionNav`, `Callout`, and `PermissionBlockedPanel` documented in Korean under `platform-foundation/design-system/components/` using build-time `PropsTable` and `StoryList` from pinned AST `component-props.json` and `storybook-index.json` snapshots, backed by `atlas/bundles/components-pages.json`.)*
 - [x] Link Finding issues, PRs, ADRs and its API contract, and list the platform milestones supplied for 2026-11-25 (D5).
 - [x] Export the pinned Finding bundle with classified and hashed Git ranges, routes, DB objects and the Storybook locator, with offline resolution.
 - [x] Wire schema and pinned-reference checks into the sync job before its first provider call.

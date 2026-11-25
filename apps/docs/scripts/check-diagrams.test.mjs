@@ -39,17 +39,29 @@ test('Finding split keeps the component view coverage and the API handoff', (t) 
   const result = spawnSync(cli, ['export', 'json', '--skip-layout', model, '-o', outfile], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.error?.message ?? result.stderr);
   const { views } = JSON.parse(readFileSync(outfile, 'utf8'));
-  assert.deepEqual(Object.keys(views).sort(), ['finding_api_database', 'finding_frontend', 'index', 'platform_containers', 'platform_context']);
+  const frontendIds = ['finding_frontend', 'finding_frontend_detail', 'finding_frontend_update'];
+  const stepIds = [
+    'finding_api_service', 'finding_service_read', 'finding_service_write',
+    'finding_read_tables', 'finding_write_tables', 'finding_authorization',
+    'finding_owner_validation', 'finding_supporting_tables',
+  ];
+  assert.deepEqual(Object.keys(views).sort(),
+    [...frontendIds, ...stepIds, 'index', 'platform_containers', 'platform_context'].sort());
 
-  const frontend = views.finding_frontend;
-  const backend = views.finding_api_database;
+  const frontend = frontendIds.map((id) => views[id]);
+  const steps = stepIds.map((id) => views[id]);
+  const backend = views.finding_api_service;
   const nodeIds = (view) => view.nodes.map(({ id }) => id);
   const relationIds = (view) => view.edges.flatMap(({ relations }) => relations);
-  assert.equal(new Set([...nodeIds(frontend), ...nodeIds(backend)]).size, 54);
-  assert.equal(new Set([...relationIds(frontend), ...relationIds(backend)]).size, 63);
-  for (const operation of ['list_operation', 'detail_operation', 'patch_operation']) {
+  assert.equal(new Set(frontend.flatMap(nodeIds)).size, 17);
+  assert.equal(new Set(frontend.flatMap(relationIds)).size, 14);
+  assert.equal(new Set(steps.flatMap(nodeIds)).size, 41);
+  assert.equal(new Set(steps.flatMap(relationIds)).size, 49);
+  assert.equal(new Set([...frontend, ...steps].flatMap(nodeIds)).size, 54);
+  assert.equal(new Set([...frontend, ...steps].flatMap(relationIds)).size, 63);
+  for (const [index, operation] of ['list_operation', 'detail_operation', 'patch_operation'].entries()) {
     const id = `platform.platform_api.${operation}`;
-    assert.ok(frontend.edges.some(({ source, target }) => source.startsWith('platform.platform_web.') && target === id), id);
+    assert.ok(frontend[index].edges.some(({ source, target }) => source.startsWith('platform.platform_web.') && target === id), id);
     assert.ok(backend.edges.some(({ source, target }) => source.endsWith('_handler') && target === id), id);
   }
 });
