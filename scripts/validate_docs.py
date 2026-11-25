@@ -7,10 +7,11 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 from posixpath import normpath
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from validate_contracts import FEATURE_SLUG, read_json, read_snapshot, repository_key
 
@@ -260,15 +261,14 @@ def is_hidden(relative: Path) -> bool:
     return any(part.startswith(".") for part in relative.parts)
 
 
-BUNDLE_SECTIONS = {"features", "flows", "data-apis", "system-atlas", "database"}
-COMPONENT_PAGES = Path("design-system/components")
-NO_EVIDENCE_PAGES = {
+NAVIGATION_PAGES = {
     Path("features/index.mdx"),
     Path("flows/index.mdx"),
     Path("system-atlas/index.mdx"),
     Path("system-atlas/architecture.mdx"),
 }
 CLAIM_NODES = {"listItem", "tableRow"}
+HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 JSX_NODES = {"mdxJsxFlowElement", "mdxJsxTextElement"}
 
 
@@ -306,15 +306,12 @@ def literal_attributes(node: dict) -> dict[str, str]:
 
 
 def feature_bundle_name(label: Path, page: dict) -> str | None:
-    required = label.parts[0] in BUNDLE_SECTIONS or label.is_relative_to(COMPONENT_PAGES)
     if "feature_bundle" not in page:
-        if required and label not in NO_EVIDENCE_PAGES:
-            raise ValueError("this route requires feature_bundle")
         return None
     name = page["feature_bundle"]
     if not isinstance(name, str) or FEATURE_SLUG.fullmatch(name) is None:
         raise ValueError("feature_bundle must be a lowercase feature slug")
-    if label.parts[0] == "features" and label not in NO_EVIDENCE_PAGES:
+    if label.parts[0] == "features" and label not in NAVIGATION_PAGES:
         feature = label.parts[1] if len(label.parts) >= 3 else label.stem
         if feature != name:
             raise ValueError(f"feature_bundle must match its feature route: {feature}")
@@ -330,18 +327,65 @@ def platform_file_url(value: str) -> bool:
     return parts[:2] == STORYBOOK_REPOSITORY.split("/") and parts[2:3] in (["blob"], ["tree"])
 
 
-def platform_legend_badge(label: Path, tree: dict) -> dict | None:
+def platform_storybook_url(value: str) -> bool:
+    url = urlsplit(value.replace("\\", "/"))
+    if unquote(url.hostname or "").rstrip(".").lower() != "hjung3113.github.io":
+        return False
+    path = normpath(unquote(url.path).replace("\\", "/"))
+    query = parse_qs(url.query)
+    if path in {"/analytics-platform/storybook", "/analytics-platform/storybook/index.html"}:
+        return any(re.fullmatch(r"/(?:docs|story)/[^/]+/?", item) for item in query.get("path", []))
+    return path == "/analytics-platform/storybook/iframe.html" and bool(query.get("id"))
+
+
+def diagram_git_ref(value: str) -> dict[str, str]:
+    url = urlsplit(value)
+    match = re.fullmatch(r"/([^/]+/[^/]+)/blob/([0-9a-f]{40})/(.+)", unquote(url.path))
+    if url.scheme != "https" or url.netloc != "github.com" or match is None:
+        raise ValueError("verified LikeC4 node links must be pinned GitHub blob URLs")
+    repo, rev, path = match.groups()
+    ref = {"kind": "git", "repo": repo, "rev": rev, "path": path}
+    if url.fragment:
+        ref["lines"] = unquote(url.fragment)
+    return ref
+
+
+def legend_badge(label: Path, tree: dict) -> dict | None:
+    def is_swatch(node, status):
+        return (node.get("name") == "EvidenceStatus" and not node.get("children")
+                and node["attributes"] == [{"type": "mdxJsxAttribute", "name": "status", "value": status}])
+
+    children = tree.get("children", [])
+    statuses = ("verified", "inferred", "unknown", "blocked")
+    # These two pages explain the badge vocabulary with a fixed list of swatches.
+    legend_text = {
+        Path("index.mdx"): [("text", " 인용한 출처에서 확인했습니다.")],
+        Path("design-system/tokens.mdx"): [
+            ("text", " "), ("inlineCode", "verified"), ("text", " — 출처에서 확인한 항목"),
+        ],
+    }
+    if label in legend_text:
+        for node in children:
+            items = node.get("children", [])
+            if node["type"] != "list" or len(items) != len(statuses):
+                continue
+            paragraphs = [item.get("children", []) for item in items]
+            if not all(len(entries) == 1 and entries[0]["type"] == "paragraph" for entries in paragraphs):
+                continue
+            rows = [entries[0].get("children", []) for entries in paragraphs]
+            if all(row and is_swatch(row[0], status) for row, status in zip(rows, statuses)):
+                if [(entry["type"], entry.get("value")) for entry in rows[0][1:]] == legend_text[label]:
+                    return rows[0][0]
+        return None
     if label != Path("system-atlas/platform.mdx"):
         return None
     lines = {}
-    for node in tree.get("children", []):
+    for node in children:
         lines.setdefault(node.get("line"), []).append(node)
     for entries in lines.values():
-        if len(entries) == 4 and all(
-            node["type"] == "mdxJsxFlowElement" and node.get("name") == "EvidenceStatus"
-            and not node.get("children")
-            and node["attributes"] == [{"type": "mdxJsxAttribute", "name": "status", "value": status}]
-            for node, status in zip(entries, ("verified", "inferred", "unknown", "blocked"))
+        if len(entries) == len(statuses) and all(
+            node["type"] == "mdxJsxFlowElement" and is_swatch(node, status)
+            for node, status in zip(entries, statuses)
         ):
             return entries[0]
     return None
@@ -356,6 +400,35 @@ class SourceResolver:
         self.snapshots = {}
         self.bundles = {}
         self.component_props = None
+        self.diagram_models = {}
+
+    def verified_view_nodes(self, model: str, view_id: str):
+        if model not in {"sample", "platform"}:
+            raise ValueError(f"unknown LikeC4 model: {model}")
+        if model not in self.diagram_models:
+            cli = ROOT / "apps/docs/node_modules/.bin/likec4"
+            directory = self.atlas / "models" / model
+            with tempfile.TemporaryDirectory() as scratch:
+                output = Path(scratch) / "model.json"
+                result = subprocess.run(
+                    [str(cli), "export", "json", "--skip-layout", str(directory), "-o", str(output)],
+                    capture_output=True, encoding="utf-8", check=False,
+                )
+                if result.returncode:
+                    raise ValueError(f"LikeC4 model export failed: {model}")
+                self.diagram_models[model] = read_json(output)
+
+        data = self.diagram_models[model]
+        if view_id not in data["views"]:
+            raise ValueError(f"unknown LikeC4 view: {model}/{view_id}")
+        for node in data["views"][view_id]["nodes"]:
+            element = data["elements"].get(node.get("modelRef"), {})
+            if any(entry.get("metadata", {}).get("evidenceStatus") == "verified" for entry in (node, element)):
+                # Check both the model's locators and any links resolved on the rendered node.
+                links = dict.fromkeys(
+                    link["url"] for entry in (element, node) for link in entry.get("links", [])
+                )
+                yield node["id"], links
 
     def load_bundle(self, name: str, page: dict) -> list[dict]:
         if name not in self.bundles:
@@ -520,28 +593,27 @@ class SourceResolver:
             raise ValueError("expected a frontmatter mapping")
         name = feature_bundle_name(label, page)
         sources = self.load_bundle(name, page) if name is not None else None
-        navigation_only = name is None and label in NO_EVIDENCE_PAGES
-        if navigation_only and page.get("status") == "verified":
-            raise ValueError("a page without evidence cannot have verified status")
-
-        issues = []
         historical = label.is_relative_to(SYNC_LOG)
+        historical_unbound = historical and sources is None
+        needs_bundle = not historical_unbound and page.get("status") == "verified"
+        issues = []
         definitions = {}
         for node in mdx_nodes(tree):
             if node["type"] == "definition":
                 definitions.setdefault(node["identifier"], node["url"])
 
-        badges, supported, file_links = [], set(), []
-        legend_badge = platform_legend_badge(label, tree)
+        badges, supported, evidence_links = [], set(), []
+        swatch = legend_badge(label, tree)
 
         def issue(node, message):
             issues.append(f"{label}:{node.get('line', '?')}: {message}")
 
         def visit(node, claim=None, block=None):
+            nonlocal needs_bundle
             kind, tag = node["type"], node.get("name")
-            if kind in CLAIM_NODES or tag == "details":
+            if kind in CLAIM_NODES or kind == "heading" or tag in HEADING_TAGS or tag == "details":
                 claim = id(node)
-            if kind in {"paragraph", "heading"} or tag in {"summary", "h1", "h2", "h3", "h4", "h5", "h6"}:
+            if kind == "paragraph" or tag == "summary":
                 block = id(node)
                 if claim is None and kind == "paragraph" and any(
                     child.get("name") == "TraceLayer" for child in node.get("children", [])
@@ -551,51 +623,76 @@ class SourceResolver:
             link = node.get("url") if kind == "link" else None
             if kind == "linkReference":
                 link = definitions.get(node["identifier"])
-            if kind in JSX_NODES and tag in {"SourceRef", "PropsTable", "StoryList", "EvidenceStatus", "a", "Card"}:
+            if kind in JSX_NODES and tag == "Revision":
+                issue(node, "authored Revision is forbidden. Page provenance is rendered from frontmatter")
+                return
+            if node.get("leaf") and node.get("children"):
+                issue(node, f"{tag} cannot have children")
+
+            if kind in JSX_NODES and tag in {"SourceRef", "PropsTable", "StoryList", "EvidenceStatus",
+                                             "LikeC4", "a", "Card"}:
                 try:
                     attrs = literal_attributes(node)
                     if tag in {"a", "Card"}:
                         link = attrs.get("href")
                     elif tag == "EvidenceStatus" and attrs.get("status") == "verified":
-                        if navigation_only:
-                            raise ValueError("a page without evidence cannot display a verified badge")
-                        if sources is not None and node is not legend_badge:
+                        needs_bundle |= not historical_unbound
+                        if sources is not None and node is not swatch:
                             badges.append((node, claim, block))
                     elif tag == "SourceRef":
                         ref_kind = attrs.get("kind")
-                        if navigation_only and (ref_kind != "document" or attrs.get("status") == "verified"
-                                                or platform_file_url(attrs.get("url", ""))):
-                            raise ValueError("a navigation page with evidence requires feature_bundle")
-                        self.check(attrs, page, sources, historical=historical)
-                        if claim is not None and ref_kind in {"git", "storybook"}:
-                            supported.add(claim)
+                        typed = ref_kind in {"git", "storybook"}
+                        evidence = typed or attrs.get("status") == "verified"
+                        if ref_kind == "document":
+                            link = attrs.get("url")
+                            evidence |= bool(link and platform_file_url(link))
+                        needs_bundle |= evidence and not historical_unbound
+                        if sources is not None or historical_unbound or not evidence:
+                            self.check(attrs, page, sources, historical=historical)
+                            if sources is not None and claim is not None and typed:
+                                supported.add(claim)
                     elif tag in {"PropsTable", "StoryList"}:
-                        if navigation_only:
-                            raise ValueError("a navigation page with evidence requires feature_bundle")
+                        needs_bundle = True
                         if sources is not None:
                             refs = (self.component_refs(attrs["component"]) if tag == "PropsTable"
                                     else self.story_refs(attrs["title"]))
                             for ref in refs:
                                 self.check_rendered_ref(ref, page, sources)
+                    elif tag == "LikeC4":
+                        for node_id, links in self.verified_view_nodes(attrs.get("model", "sample"), attrs["viewId"]):
+                            needs_bundle = True
+                            if sources is None:
+                                continue
+                            if not links:
+                                issue(node, f"verified LikeC4 node {node_id} needs a pinned GitHub blob link")
+                            for url in links:
+                                try:
+                                    self.check(diagram_git_ref(url), page, sources)
+                                except (OSError, ValueError, KeyError, TypeError) as exc:
+                                    issue(node, f"LikeC4 node {node_id}: {exc}")
                 except (OSError, ValueError, KeyError, TypeError) as exc:
                     issue(node, exc)
-            if link and (sources is not None or navigation_only):
+            if link and not historical_unbound:
                 try:
                     if platform_file_url(link):
-                        if navigation_only:
-                            issue(node, "a navigation page with evidence requires feature_bundle")
-                        else:
-                            file_links.append((node, claim, block))
+                        needs_bundle = True
+                        evidence_links.append((node, claim, block, "a platform blob or tree URL", "git"))
+                    elif platform_storybook_url(link):
+                        evidence_links.append((node, claim, block, "a platform Storybook deep link", "storybook"))
                 except ValueError as exc:
                     issue(node, exc)
-            for child in node.get("children", []):
-                visit(child, claim, block)
+            if not node.get("leaf"):
+                for child in node.get("children", []):
+                    visit(child, claim, block)
 
         visit(tree)
+        if needs_bundle and sources is None:
+            page_kind = "navigation page" if label in NAVIGATION_PAGES else "page"
+            issues.append(f"{label}: a {page_kind} with evidence requires feature_bundle")
         verified_scopes = {claim if claim is not None else block for _, claim, block in badges}
-        for node, claim, block in file_links:
+        for node, claim, block, description, ref_kind in evidence_links:
             if (claim if claim is not None else block) in verified_scopes:
-                issue(node, "a platform blob or tree URL beside a verified badge requires a git SourceRef")
+                issue(node, f"{description} beside a verified badge requires a {ref_kind} SourceRef")
         for node, claim, _ in badges:
             if claim not in supported:
                 issue(node, "verified badge requires bundle-checked evidence in the same claim")

@@ -10,7 +10,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { mdxFromMarkdown } from 'mdast-util-mdx';
 import { mdxjsEsm } from 'micromark-extension-mdxjs-esm';
 import { frontmatterSchema } from '../lib/frontmatter-schema.mjs';
-import { atlasAttributes } from '../lib/atlas-schema.mjs';
+import { atlasAttributes, mdxLeafTags } from '../lib/atlas-schema.mjs';
 
 // Match the parse step of Fumadocs' default MDX compiler. Do not run transforms.
 const parser = createProcessor({ ...await applyMdxPreset()('bundler'), format: 'mdx' });
@@ -43,6 +43,8 @@ function evidenceTree(node) {
   const { type, name, url, identifier, position, attributes, children } = node;
   return {
     type, name, url, identifier, line: position?.start.line,
+    leaf: mdxLeafTags.has(name) || undefined,
+    value: type === 'text' || type === 'inlineCode' ? node.value : undefined,
     attributes: attributes?.map(({ type, name, value }) => ({
       type, name, value: typeof value === 'string' ? value : null,
     })),
@@ -159,6 +161,9 @@ function checkPage(source, allowlist, issue, checkTarget, storybook) {
       case 'mdxJsxTextElement': {
         if (node.name === null) issue('MDX fragments are forbidden', node);
         else if (!allowlist.has(node.name)) issue(`MDX tag ${node.name} is not allowlisted`, node);
+        if (mdxLeafTags.has(node.name) && node.children.length) {
+          issue(`${node.name} cannot have children`, node);
+        }
         if ((node.name === 'details' || node.name === 'summary') && node.attributes.length) {
           issue(`MDX tag ${node.name} does not accept attributes`, node);
         }

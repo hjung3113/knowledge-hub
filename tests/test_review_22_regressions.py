@@ -1,5 +1,6 @@
 """Exact PR #26 review probes against the pinned atlas snapshots."""
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -21,7 +22,8 @@ class Review22Regressions(unittest.TestCase):
     )
     BLOB = f"https://github.com/{REPO}/blob/{REV}/README.md#L1"
 
-    def check(self, body, page=PROBE, *, bundle="finding", repository=REPO, status="verified"):
+    def check(self, body, page=PROBE, *, bundle="finding", repository=REPO, status="verified",
+              evidence_root=ROOT):
         header = (f"---\ntitle: Review probe\nstatus: {status}\nsource_repository: {repository}\n"
                   f"source_revision: {self.REV}\n")
         if status == "verified":
@@ -33,7 +35,7 @@ class Review22Regressions(unittest.TestCase):
             path = root / page
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(header + "---\n\n" + body + "\n", encoding="utf-8")
-            return "\n".join(validate(root))
+            return "\n".join(validate(root, evidence_root=evidence_root))
 
     def test_bundle_declaration_cannot_be_removed(self):
         for page in ("flows/finding-status-change.mdx", "data-apis/finding-erd.mdx",
@@ -117,3 +119,88 @@ class Review22Regressions(unittest.TestCase):
                      '<SourceRef kind="storybook"', 'batchRev=', '`database/`'):
             with self.subTest(text=text):
                 self.assertIn(text, guide)
+
+    def test_evidence_requires_a_bundle_after_a_route_move(self):
+        badge = '<EvidenceStatus status="verified" />'
+        for page in ("index.mdx", "developer-guide/probe.mdx", "platform-foundation/probe.mdx",
+                     "server-data/probe.mdx", "menus/probe.mdx", "guides/probe.mdx",
+                     "getting-started/probe.mdx"):
+            with self.subTest(page=page):
+                self.assertIn("requires feature_bundle", self.check(
+                    f"- Claim {badge} {self.OUTSIDE}", page, bundle=None,
+                ))
+                self.assertIn("missing from the feature bundle", self.check(
+                    f"- Claim {badge} {self.OUTSIDE}", page,
+                ))
+                self.assertIn("requires feature_bundle", self.check(
+                    self.INSIDE, page, bundle=None, status="draft",
+                ))
+                self.assertEqual(self.check(f"- Claim {badge} {self.INSIDE}", page), "")
+
+    def test_generated_and_verified_content_triggers_binding_on_draft_pages(self):
+        badge = '<EvidenceStatus status="verified" />'
+        for body in (
+            badge, '<PropsTable component="Callout" />', '<StoryList title="표시/Callout" />',
+            f'<SourceRef kind="document" status="verified" url="{self.BLOB}" />',
+            f'<SourceRef kind="storybook" storyId="셸·패널-셸--list" rev="{self.REV}" />',
+        ):
+            with self.subTest(body=body):
+                self.assertIn("requires feature_bundle", self.check(
+                    body, "guides/probe.mdx", bundle=None, status="draft",
+                ))
+
+    def test_discarded_children_cannot_support_a_verified_badge(self):
+        self.assertIn("EvidenceStatus cannot have children", self.check(
+            f'- Claim <EvidenceStatus status="verified">{self.INSIDE}</EvidenceStatus>',
+        ))
+        wrapper = '<SourceRef kind="document" url="https://github.com/hjung3113/knowledge-hub/issues/22">'
+        self.assertIn("requires bundle-checked evidence in the same claim", self.check(
+            f'- Claim <EvidenceStatus status="verified" /> {wrapper}{self.INSIDE}</SourceRef>',
+        ))
+
+    def test_heading_claim_cannot_borrow_evidence_from_its_list_item(self):
+        heading = '- ## Claim <EvidenceStatus status="verified" />'
+        self.assertIn("requires bundle-checked evidence in the same claim", self.check(
+            f"{heading}\n\n  {self.INSIDE}",
+        ))
+        self.assertEqual(self.check(f"{heading} {self.INSIDE}"), "")
+
+    def test_authored_revision_cannot_override_frontmatter(self):
+        revision = (
+            '<Revision status="verified" source_repository="other/analytics-platform" '
+            f'source_revision="{self.REV}" verified_at="2026-11-25" />'
+        )
+        self.assertIn("authored Revision", self.check(revision))
+        self.assertIn("authored Revision", self.check(
+            revision, "flows/index.mdx", bundle=None, status="draft",
+        ))
+
+    def test_verified_likec4_node_links_must_resolve_in_the_rendering_pages_bundle(self):
+        view = '<LikeC4 model="platform" viewId="finding_frontend" label="Finding" />'
+        page = "server-data/probe.mdx"
+        self.assertEqual(self.check(view, page), "")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(ROOT / "atlas", root / "atlas")
+            shutil.copytree(ROOT / "automation/policy", root / "automation/policy")
+            model = root / "atlas/models/platform/platform.c4"
+            source = model.read_text(encoding="utf-8")
+            start = source.index("catalogId 'finding_screen_route'")
+            link = f"https://github.com/{self.REPO}/blob/{self.REV}/platform/findings/src/index.ts#L24-L41"
+            model.write_text(source[:start] + source[start:].replace(link, self.BLOB, 1), encoding="utf-8")
+            issues = self.check(view, page, evidence_root=root)
+            self.assertIn("finding_screen_route", issues)
+            self.assertIn("missing from the feature bundle: README.md", issues)
+        self.assertIn("requires feature_bundle", self.check(view, page, bundle=None, status="draft"))
+        self.assertIn("missing from the feature bundle", self.check(view, page, bundle="components-pages"))
+
+    def test_platform_storybook_deep_links_require_typed_refs_in_verified_claims(self):
+        badge = '<EvidenceStatus status="verified" />'
+        story = "https://hjung3113.github.io/analytics-platform/storybook/?path=/story/표시-callout--compact"
+        claim = f"- Claim {badge} {self.INSIDE}"
+        self.assertIn("requires a storybook SourceRef", self.check(f"{claim} [Story]({story})"))
+        self.assertIn("requires a storybook SourceRef", self.check(
+            f"{claim} [Story][ref]\n\n[ref]: {story.replace('/story/', '%2Fdocs%2F')}",
+        ))
+        self.assertEqual(self.check(f"[Story]({story})\n\n{claim}"), "")
+        self.assertEqual(self.check(f"[Story]({story})", "guides/probe.mdx", bundle=None, status="draft"), "")

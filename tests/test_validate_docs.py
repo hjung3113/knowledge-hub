@@ -142,18 +142,31 @@ class SourceRefChecksTests(unittest.TestCase):
         for body, expected in [
             (self.git_ref(path="made-up.ts"), "not a regular blob"),
             (self.git_ref(lines="L2-L13"), "outside the git blob"),
-            (self.git_ref(rev="b" * 40), "does not match the snapshot"),
             (self.git_ref(repo="another/analytics-platform"), "not allowlisted"),
             (self.story_ref(story="widgets--missing"), "Story ID is missing"),
-            (self.story_ref(rev="b" * 40), "does not match the snapshot"),
         ]:
             with self.subTest(body=body):
-                issues = self.check(body)
+                issues = self.check(body, revision=self.REV, bundle="task")
+                self.assertEqual(len(issues), 1)
+                self.assertIn(expected, issues[0])
+
+    def test_rejects_stale_snapshot_revisions(self):
+        snapshots = self.base / "atlas/snapshots/analytics-platform"
+        for filename, body, expected in (
+            ("git-tree.json", self.git_ref(), "does not match the snapshot"),
+            ("storybook-index.json", self.story_ref(), "does not match the snapshot's observed revision"),
+        ):
+            with self.subTest(filename=filename):
+                path = snapshots / filename
+                data = json.loads(path.read_text())
+                data["snapshot"]["revision"] = "b" * 40
+                path.write_text(json.dumps(data))
+                issues = self.check(body, revision=self.REV, bundle="task")
                 self.assertEqual(len(issues), 1)
                 self.assertIn(expected, issues[0])
 
     def test_rejects_page_revision_mismatch(self):
-        issues = self.check(self.git_ref(), revision="b" * 40)
+        issues = self.check(self.git_ref(rev="b" * 40), revision=self.REV, bundle="task")
         self.assertEqual(len(issues), 1)
         self.assertIn("differs from page source_revision", issues[0])
 
@@ -174,7 +187,7 @@ class SourceRefChecksTests(unittest.TestCase):
             with self.subTest(page=page):
                 self.assertEqual(self.check(self.git_ref(), page=page, revision=self.REV, bundle="task"), [])
 
-    def test_requires_feature_directory_bundle_even_without_refs(self):
+    def test_checks_declared_feature_directory_bundle_even_without_refs(self):
         self.assertIn("missing feature bundle: survey", self.check("", page="features/survey/index.mdx", bundle="survey")[0])
         self.assertIn("must match its feature route",
                       self.check("", page="features/survey/index.mdx", revision=self.REV, bundle="task")[0])

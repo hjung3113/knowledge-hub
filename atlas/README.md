@@ -5,9 +5,11 @@ The Finding atlas traces `/flow/findings` and its three Finding REST operations 
 1. Review pinned Git ranges and snapshot locators in [specs](specs/finding.json).
 2. Export the [bundle](bundles/finding.json) from a local platform clone. The collector hashes exact Git ranges and canonical snapshot entries.
 3. Update the [catalog](catalog/finding.json) with evidence-backed relationships and reasons for unknown entries. Use catalog IDs and edges in the [platform model](models/platform/platform.c4). Keep the static list below each diagram in sync with its view.
-4. Update the portal references from the bundle. The docs gate checks feature pages and their declared companion pages against the pinned bundle.
+4. Update the portal references from the bundle. The docs gate checks every evidence-bearing page against its pinned bundle.
 
 ## Add a feature page
+
+Declare `feature_bundle`, `source_repository` and `source_revision` on any page under `apps/docs/content/docs/` that renders Git or Storybook evidence, a generated props or story list, a LikeC4 view with verified nodes, a platform blob or tree link, or a verified badge. The requirement follows the content when a page moves. Use typed Git and Storybook refs inside verified claims and put a heading's citation in the heading itself. Each verified LikeC4 node needs a pinned GitHub blob link covered by the page bundle. Evidence-free navigation may link to Storybook, and historical sync logs retain their historical locators. The page layout derives the revision panel from frontmatter. See the [evidence rules](../docs/contracts.md#feature-bundle-frontmatter).
 
 This example adds a Finding route entry point and a companion flow. Run the commands from the Hub repository root with Python 3.13, Node.js 22.23.3 or newer and a local platform clone containing the pinned commit.
 
@@ -115,7 +117,7 @@ print(f'<SourceRef kind="storybook" storyId="셸·패널-셸--list" rev="{observ
 PYTHON
 ```
 
-A DB reference under `data-apis/` or `database/` is classified as an evidence page. Include the relevant DB table or view in the bundle spec and cite a bundled Git excerpt for verified claims about that object. Use the same frontmatter fields as the flow with the bundle that covers the object. Add its filename stem to the section navigation.
+A DB reference presenting evidence needs a bundle in either `data-apis/` or `database/`. Include the relevant DB table or view in the bundle spec and cite a bundled Git excerpt for verified claims about that object. Use the same frontmatter fields as the flow with the bundle that covers the object. Add its filename stem to the section navigation.
 
 Run the checks from the repository root.
 
