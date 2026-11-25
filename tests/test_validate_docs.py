@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -7,11 +8,67 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from validate_docs import (  # noqa: E402
     github_slug,
+    MDX_ROOT,
+    ROOT,
     SCHEMA,
     heading_slugs,
+    source_attributes,
+    source_tags,
+    strip_fences,
     validate,
     validate_repo_links,
 )
+
+
+class FindingEvidencePreservationTests(unittest.TestCase):
+    def test_collapsed_evidence_preserves_bundled_locators(self):
+        bundle = json.loads((ROOT / "atlas/bundles/finding.json").read_text())
+        bundled = {}
+        for source in bundle["sources"]:
+            revision = source["revision"]
+            if source["kind"] == "git":
+                line = source.get("start_line")
+                end = source.get("end_line", line)
+                lines = None if line is None else f"L{line}-L{end}"
+                bundled[("git", source["repository"], revision, source["path"], lines)] = source["ref"]
+            elif source["kind"] == "storybook":
+                observed = source.get("observed_revision", revision)
+                bundled[("storybook", observed, revision, source["story_id"])] = source["ref"]
+
+        pages = {
+            "features/finding/index.mdx": 76,
+            "flows/finding-status-change.mdx": 34,
+            "data-apis/finding-erd.mdx": 20,
+        }
+        used = set()
+        for page, count in pages.items():
+            with self.subTest(page=page):
+                body = strip_fences((MDX_ROOT / page).read_text())
+                collapsed = re.compile(r"<details>.*?</details>", re.DOTALL)
+                locators = set()
+                for tag in source_tags("\n".join(collapsed.findall(body))):
+                    attrs = source_attributes(tag["attrs"])
+                    if attrs["kind"] == "git":
+                        lines = attrs.get("lines")
+                        if lines and "-" not in lines:
+                            lines = f"{lines}-{lines}"
+                        key = ("git", attrs["repo"], attrs["rev"], attrs["path"], lines)
+                    elif attrs["kind"] == "storybook":
+                        key = ("storybook", attrs["rev"], attrs.get("batchRev", attrs["rev"]), attrs["storyId"])
+                    else:
+                        continue
+                    self.assertIn(key, bundled)
+                    locators.add(bundled[key])
+                self.assertEqual(len(locators), count)
+                self.assertEqual(list(source_tags(collapsed.sub("", body))), [])
+                used.update(locators)
+
+        # These refs supported the catalog or LikeC4 views before #18.
+        elsewhere = {
+            "api-compose", "api-register", "bridge-drawer", "postgres-client",
+            "recovery-capture", "storybook-build", "storybook-deploy", "web-register",
+        }
+        self.assertEqual(used, set(bundled.values()) - elsewhere)
 
 
 class SourceRefChecksTests(unittest.TestCase):

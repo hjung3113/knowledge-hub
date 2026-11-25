@@ -39,6 +39,7 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 - [x] Validate the provider-drafted proposal and independent verdicts end to end with fixture replay and local dry-run publication.
 - [ ] Verify protected preview and human-approved publication with a live provider-drafted proposal.
 - [x] Verify mobile alternative navigation, light/dark readability and diagram detail views. Checked in a browser at 390 px and 1440 px in both themes on the Finding, atlas, flow, ERD, component, token and project pages; evidence tables become row cards on phones, diagrams show an overview with a full-size view, and the mobile sidebar reaches every section.
+- [x] Fit large diagrams in the default frame and retain a full-size detail view. The Finding sequence and partial ERD fit the frame width up to their native size, and tall diagrams scroll with the page. The detailed LikeC4 views on the platform atlas have a fitted overview and zoom controls.
 - [ ] Implement the planned spare-credit recurring job after the first verified doc-sync run (D6). Scheduling and enablement depend on collectors, validators, the usage journal and owner approval.
 
 Exit gate — The verified vertical slice and five component pages are reviewable against pinned evidence, and one daily docs PR passes validation and human review.
@@ -71,7 +72,6 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | Collecting from repositories other than `analytics-platform` | D8 sets the product source for P0 and P1; other local projects (for example the data loader the platform consumes from) are noted as dependencies only ([sources](sources.md#source-scope)) | The owner widens the scope and approves the data classification of the added repository |
 | SQL-template extractor for repository queries | Trace one feature by hand using curated catalog edges backed by line-range evidence. An extractor is unproven work | A second feature is traced or the daily sync shows that hand-maintained query edges go stale |
 | Screen-reader pass on the atlas pages | The readability review checked layout, contrast and keyboard paths in a browser, not assistive technology | Before the portal is opened to colleagues (D4), or on the first accessibility report |
-| Default-zoom legibility of the Finding API-to-database view | The view has 41 elements; labels are complete but small until zoomed, and the evidence list below it carries the same content | A reader reports the view as unusable, or the view grows: split it by endpoint |
 | Diagram payload size | Measured on the spike: the LikeC4 page loads about 2.6 MB of extra JS (726 kB gzip) and the Mermaid page about 2.4 MB (687 kB gzip), only on pages that use them | A page-weight target is set, or pilot load times on real pages are too slow |
 | Vector DB or RAG | Static evidence and direct collection come first | A measured retrieval gap remains after improving search |
 | Separate worker/API, queue, DB, multi-agent orchestration, event bus or always-on scheduler | Scheduled Actions are the initial design | A verified P1 run and sustained workload show Actions are insufficient |

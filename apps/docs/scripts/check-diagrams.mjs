@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
 import { JSDOM } from 'jsdom';
+import { erOverview } from '../lib/er-overview.mjs';
 import { parseMdxBody } from './check-mdx.mjs';
 
 const appDir = fileURLToPath(new URL('..', import.meta.url));
@@ -35,6 +36,8 @@ export async function checkMermaid(root = path.join(appDir, 'content/docs')) {
       for (const block of mermaidBlocks(tree)) {
         try {
           await mermaid.parse(block.value);
+          const overview = erOverview(block.value);
+          if (overview) await mermaid.parse(overview);
         } catch (error) {
           issues.push(`${relative}:${block.position.start.line}:${block.position.start.column}: ${error.message}`);
         }

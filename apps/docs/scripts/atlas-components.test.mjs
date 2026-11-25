@@ -2,10 +2,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { test } from 'node:test';
+import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
+import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
 import { JSDOM } from 'jsdom';
 import { act, createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
+import { erOverview } from '../lib/er-overview.mjs';
+
+const content = new URL('../content/docs/', import.meta.url);
+const findingErd = frontmatter(readFileSync(new URL('data-apis/finding-erd.mdx', content), 'utf8')).content;
+const findingErdChart = findingErd.match(/^```mermaid\n([\s\S]+?)\n```$/m)[1];
 
 const atlas = new URL('../components/atlas/', import.meta.url).href;
 const storybook = {
@@ -16,6 +23,9 @@ const storybook = {
 // Exercise the actual TSX components with the installed test runner.
 const hooks = registerHooks({
   resolve(specifier, context, next) {
+    if (context.parentURL?.startsWith(atlas) && specifier === '@/lib/er-overview.mjs') {
+      return next(new URL('../lib/er-overview.mjs', import.meta.url).href, context);
+    }
     if (context.parentURL?.startsWith(atlas) && specifier === '@/lib/component-snapshots') {
       return { url: `data:text/javascript,${encodeURIComponent(
         `export const getStorybookEntries = () => (${JSON.stringify(storybook)})`
@@ -117,7 +127,46 @@ test('trace table keeps layer and status badges intact and reserves room for the
   }
 });
 
-test('Mermaid reports reduced overviews and opens a keyboard-accessible zoom dialog at natural size', async (t) => {
+test('Finding diagram frames use the full available page width', () => {
+  const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+  const frameRules = css.match(/\.hub-mermaid-overview\s*\{([^}]*)\}/)[1];
+  assert.doesNotMatch(frameRules, /(?:^|[;\s])(?:max-)?(?:inline-size|width):/);
+
+  // jsdom does not compute viewport widths. Check the Fumadocs layout and
+  // block-frame sizing that let the frame fill the main column in a browser.
+  for (const file of ['data-apis/finding-erd.mdx', 'features/finding/index.mdx', 'flows/finding-status-change.mdx']) {
+    const { data } = frontmatter(readFileSync(new URL(file, content), 'utf8'));
+    const html = renderToStaticMarkup(h(DocsPage, {
+      full: data.full,
+      breadcrumb: { enabled: false },
+      footer: { enabled: false },
+      slots: { toc: { provider: ({ children }) => children, main: () => h('aside') } },
+    }, h('div', { className: 'hub-mermaid-overview' })));
+    const { window } = new JSDOM(html);
+    try {
+      const frame = window.document.querySelector('[data-layout-content][data-full="true"] .hub-mermaid-overview');
+      assert.ok(frame, file);
+      assert.ok(frame.closest('article').classList.contains('w-full'), file);
+      assert.ok(frame.closest('article').classList.contains('max-w-[1168px]'), file);
+      assert.equal(window.document.querySelector('aside'), null, file);
+    } finally {
+      window.close();
+    }
+  }
+});
+
+test('Finding ERD overview keeps table names and relationships without attribute rows', () => {
+  const overview = erOverview(findingErdChart);
+  assert.ok(overview);
+  const entities = (chart) => chart.match(/^\s*\w+\["[^"]+"\]/gm);
+  const relationships = (chart) => chart.match(/^\s*\w+ [|o{}.-]+ \w+(?= : )/gm);
+  assert.deepEqual(entities(overview), entities(findingErdChart));
+  assert.deepEqual(relationships(overview), relationships(findingErdChart));
+  assert.match(findingErdChart, /\bworkspace_id FK\b/);
+  assert.doesNotMatch(overview, /(?:\s\{$|\b(?:PK|FK)\b|workspace_id)/m);
+});
+
+test('Mermaid fits the frame width without capping height or upscaling and opens at natural size', async (t) => {
   const { window } = new JSDOM('<main></main>', { pretendToBeVisual: true });
   let resizeOverview;
   const globals = {
@@ -139,7 +188,10 @@ test('Mermaid reports reduced overviews and opens a keyboard-accessible zoom dia
   }
   const { default: mermaid } = await import('mermaid');
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 1200 900" width="100%"></svg>';
-  t.mock.method(mermaid, 'render', async () => ({ svg }));
+  const detailSvg = svg.replace('1200 900', '3400 1800');
+  const render = t.mock.method(mermaid, 'render', async (_id, chart) => ({
+    svg: chart.includes('uuid workspace_id FK') ? detailSvg : svg,
+  }));
   const { createRoot } = await import('react-dom/client');
   const { document } = window;
   const root = createRoot(document.querySelector('main'));
@@ -159,7 +211,19 @@ test('Mermaid reports reduced overviews and opens a keyboard-accessible zoom dia
       ['축소', '확대', '화면에 맞춤', '닫기']);
     assert.equal(document.getElementById(dialog.getAttribute('aria-labelledby')).textContent, 'Finding 시퀀스');
     assert.equal(decodeURIComponent(image.getAttribute('src').split(',')[1]), svg);
-    assert.equal(inline.querySelector('svg').parentElement.style.inlineSize, '1200px');
+    const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+    const art = inline.querySelector('svg').parentElement;
+    assert.equal(art.style.inlineSize, '1200px');
+    const artRules = css.match(/\.hub-mermaid-art\s*\{([^}]*)\}/)[1];
+    const svgRules = css.match(/\.hub-mermaid-art > svg\s*\{([^}]*)\}/)[1];
+    const frameRules = css.match(/\.hub-mermaid-overview\s*\{([^}]*)\}/)[1];
+    assert.match(artRules, /(?:^|[;\s])max-inline-size: 100%;/);
+    assert.match(svgRules, /(?:^|[;\s])inline-size: 100%;/);
+    assert.match(svgRules, /(?:^|[;\s])block-size: auto;/);
+    for (const rules of [artRules, svgRules, frameRules]) {
+      assert.doesNotMatch(rules, /(?:^|[;\s])max-(?:block-size|height):/);
+      assert.doesNotMatch(rules, /(?:^|[;\s])overflow(?:-[\w-]+)?:\s*(?:auto|scroll|hidden|clip)\b/);
+    }
     await act(async () => resizeOverview([{ contentRect: { width: 720 } }]));
     assert.equal(document.querySelector('.hub-mermaid-note'), null);
     await act(async () => resizeOverview([{ contentRect: { width: 719 } }]));
@@ -212,6 +276,15 @@ test('Mermaid reports reduced overviews and opens a keyboard-accessible zoom dia
     close.click();
     assert.equal(dialog.open, false);
     assert.equal(document.activeElement, opener);
+
+    await act(async () => root.render(h(Mermaid, { chart: findingErdChart })));
+    const [, overviewCall, detailCall] = render.mock.calls;
+    assert.match(overviewCall.arguments[1], /direction LR/);
+    assert.doesNotMatch(overviewCall.arguments[1], /uuid workspace_id FK/);
+    assert.match(detailCall.arguments[1], /uuid workspace_id FK/);
+    assert.equal(art.style.inlineSize, '1200px');
+    assert.equal(decodeURIComponent(image.getAttribute('src').split(',')[1]), detailSvg);
+    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['3400px', '1800px']);
   } finally {
     await act(async () => root.unmount());
     window.close();

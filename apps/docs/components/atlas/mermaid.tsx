@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { erOverview } from '@/lib/er-overview.mjs';
 import { useDiagramTheme } from './use-diagram-theme';
 
 const palettes = {
@@ -14,6 +15,7 @@ const minZoom = 0.125;
 const maxZoom = 4;
 
 type Diagram = { svg: string; width: number; height: number };
+type DiagramViews = { inline: Diagram; detail: Diagram };
 
 function readDiagram(svg: string): Diagram {
   const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
@@ -24,7 +26,7 @@ function readDiagram(svg: string): Diagram {
   return { svg, width, height };
 }
 
-function renderSource(chart: string, theme: keyof typeof palettes) {
+function renderSource(chart: string, theme: keyof typeof palettes, compactEr = false) {
   const { text, surface, accent, line } = palettes[theme];
   const variables = {
     darkMode: theme === 'dark',
@@ -44,7 +46,12 @@ function renderSource(chart: string, theme: keyof typeof palettes) {
     '---', 'config:', '  theme: base',
     `  themeVariables: ${JSON.stringify(variables)}`,
     '  sequence: { useMaxWidth: false }',
-    '  er: { useMaxWidth: false }',
+    ...(compactEr
+      ? [
+        '  layout: dagre',
+        '  er: { useMaxWidth: false, diagramPadding: 8, nodeSpacing: 12, rankSpacing: 24, minEntityWidth: 0 }',
+      ]
+      : ['  er: { useMaxWidth: false }']),
     '---', chart,
   ].join('\n');
 }
@@ -53,7 +60,7 @@ export function Mermaid({ chart }: { chart: string }) {
   const id = `mermaid-${useId().replace(/[^\w-]/g, '')}`;
   const label = chart.match(/^\s*accTitle\s*:\s*(.+)$/m)?.[1].trim() ?? 'Mermaid 도식';
   const theme = useDiagramTheme();
-  const [result, setResult] = useState<Diagram | { error: true }>();
+  const [result, setResult] = useState<DiagramViews | { error: true }>();
   const [overviewWidth, setOverviewWidth] = useState<number>();
   const [zoom, setZoom] = useState(1);
   const overview = useRef<HTMLDivElement>(null);
@@ -61,7 +68,8 @@ export function Mermaid({ chart }: { chart: string }) {
   const opener = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const detail = useRef<HTMLDivElement>(null);
-  const diagram = result && 'svg' in result ? result : undefined;
+  const diagram = result && 'inline' in result ? result.inline : undefined;
+  const detailDiagram = result && 'detail' in result ? result.detail : undefined;
   const hasDiagram = Boolean(diagram);
   const reducedOverview = diagram && overviewWidth !== undefined && overviewWidth / diagram.width < overviewThreshold;
 
@@ -79,8 +87,14 @@ export function Mermaid({ chart }: { chart: string }) {
           fontFamily: 'sans-serif',
           htmlLabels: false,
         });
-        const { svg } = await mermaid.render(`${id}-${theme}`, renderSource(chart, theme));
-        if (active) setResult(readDiagram(svg));
+        const inlineChart = erOverview(chart);
+        const { svg } = await mermaid.render(`${id}-${theme}`, renderSource(inlineChart ?? chart, theme, Boolean(inlineChart)));
+        if (!active) return;
+        const inline = readDiagram(svg);
+        const detail = inlineChart
+          ? readDiagram((await mermaid.render(`${id}-${theme}-detail`, renderSource(chart, theme))).svg)
+          : inline;
+        if (active) setResult({ inline, detail });
       } catch {
         if (active) setResult({ error: true });
       }
@@ -91,11 +105,11 @@ export function Mermaid({ chart }: { chart: string }) {
   }, [chart, id, theme]);
 
   useEffect(() => {
-    const frame = overview.current;
-    if (!frame) return;
-    setOverviewWidth(frame.clientWidth);
+    const art = overview.current;
+    if (!art) return;
+    setOverviewWidth(art.clientWidth);
     const observer = new ResizeObserver(([entry]) => setOverviewWidth(entry.contentRect.width));
-    observer.observe(frame);
+    observer.observe(art);
     return () => observer.disconnect();
   }, [hasDiagram]);
 
@@ -107,16 +121,16 @@ export function Mermaid({ chart }: { chart: string }) {
   }
 
   function fitDetail() {
-    if (!diagram || !detail.current) return;
+    if (!detailDiagram || !detail.current) return;
     const { clientWidth, clientHeight } = detail.current;
     if (!clientWidth || !clientHeight) return;
-    setZoom(Math.min(1, clientWidth / diagram.width, clientHeight / diagram.height));
+    setZoom(Math.min(1, clientWidth / detailDiagram.width, clientHeight / detailDiagram.height));
     detail.current.scrollTo(0, 0);
   }
 
   return (
     <div className="hub-mermaid not-prose">
-      {diagram ? (
+      {diagram && detailDiagram ? (
         <>
           <div className="hub-mermaid-actions">
             <button type="button" ref={opener} aria-haspopup="dialog" aria-controls={id}
@@ -126,10 +140,8 @@ export function Mermaid({ chart }: { chart: string }) {
           </div>
           <div className="hub-mermaid-overview" role="region" aria-label={label} tabIndex={0}
             aria-describedby={reducedOverview ? `${id}-overview-note` : undefined}>
-            <div ref={overview}>
-              <div className="hub-mermaid-art" style={{ inlineSize: diagram.width }}
-                dangerouslySetInnerHTML={{ __html: diagram.svg }} />
-            </div>
+            <div ref={overview} className="hub-mermaid-art" style={{ inlineSize: diagram.width }}
+              dangerouslySetInnerHTML={{ __html: diagram.svg }} />
           </div>
           {reducedOverview && (
             <p id={`${id}-overview-note`} className="hub-mermaid-note">축소된 도식입니다. ‘크게 보기’로 원래 크기를 확인하세요.</p>
@@ -152,8 +164,8 @@ export function Mermaid({ chart }: { chart: string }) {
             <div ref={detail} className="hub-mermaid-scroll" role="region" aria-label={label} tabIndex={0}>
               {/* An image keeps the same rendering in a separate SVG ID namespace. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt={label} src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(diagram.svg)}`}
-                style={{ inlineSize: diagram.width * zoom, blockSize: diagram.height * zoom }} />
+              <img alt={label} src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(detailDiagram.svg)}`}
+                style={{ inlineSize: detailDiagram.width * zoom, blockSize: detailDiagram.height * zoom }} />
             </div>
           </dialog>
         </>

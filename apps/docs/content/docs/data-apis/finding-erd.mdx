@@ -1,16 +1,16 @@
 ---
 title: Finding 부분 ERD
 description: Drizzle에 선언된 Finding 테이블과 외래 키
+full: true
 status: verified
 source_repository: hjung3113/analytics-platform
 source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
 verified_at: 2026-11-25
 ---
 
-Finding 소유 테이블의 열과 Drizzle 외래 키를 표시합니다. 대상 경계 테이블과 조회 뷰는 이름만 표시했습니다. `core.entity_links_app`은 `core.entity_links`를 읽는 뷰입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
-
 ```mermaid
 erDiagram
+    %% atlas: er-overview
     accTitle: Finding 부분 ERD
     finding_findings["finding.findings"] {
         uuid id PK "NOT NULL · 무작위 UUID"
@@ -95,15 +95,95 @@ erDiagram
     core_actors ||..o{ finding_evidence_highlights : created_by
 ```
 
+테이블 열과 외래 키 이름은 ‘크게 보기’ 또는 아래 테이블별 근거에서 확인할 수 있습니다.
+
 ## 소유 테이블
 
-- `finding.findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" />
-- `finding.finding_comments` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" />
-- `finding.evidence_highlights` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
+<details>
+<summary>`finding.findings` · Finding 본문과 상태, 담당자를 저장합니다.</summary>
+
+`finding.findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" />
+
+| 열 | 타입 | 제약 및 기본값 |
+| --- | --- | --- |
+| `id` | `uuid` | PK · NOT NULL · 무작위 UUID |
+| `workspace_id` | `uuid` | FK · NOT NULL |
+| `display_id` | `text` | NOT NULL |
+| `primary_managed_system_id` | `uuid` | FK · NOT NULL |
+| `title` | `text` | NOT NULL |
+| `owner_actor_id` | `uuid` | FK · NULL |
+| `owner_team_id` | `uuid` | FK · NULL |
+| `summary` | `text` | NOT NULL |
+| `source_type` | `text` | NOT NULL |
+| `source_id` | `uuid` | NULL |
+| `evidence_count` | `integer` | NOT NULL · 기본값 0 |
+| `severity` | `text` | NOT NULL |
+| `confidence` | `text` | NULL |
+| `status` | `text` | NOT NULL · 기본값 draft |
+| `analytics_area_id` | `uuid` | FK · NULL |
+| `linked_task_id` | `uuid` | NULL |
+| `linked_milestone_id` | `uuid` | FK · NULL · 삭제 제한 |
+| `created_by` | `uuid` | FK · NOT NULL |
+| `created_at` | `timestamptz` | NOT NULL · 기본값 now() |
+| `updated_at` | `timestamptz` | NOT NULL · 기본값 now() |
+
+</details>
+
+<details>
+<summary>`finding.finding_comments` · Finding 댓글과 상태 변경 기록을 저장합니다.</summary>
+
+`finding.finding_comments` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" />
+
+| 열 | 타입 | 제약 및 기본값 |
+| --- | --- | --- |
+| `id` | `uuid` | PK · NOT NULL · 무작위 UUID |
+| `workspace_id` | `uuid` | FK · NOT NULL |
+| `finding_id` | `uuid` | FK · NOT NULL · 삭제 시 CASCADE |
+| `actor_id` | `uuid` | FK · NOT NULL |
+| `kind` | `text` | NOT NULL · 기본값 note |
+| `from_status` | `text` | NULL |
+| `to_status` | `text` | NULL |
+| `body_rich_content` | `jsonb` | NOT NULL |
+| `created_at` | `timestamptz` | NOT NULL · 기본값 now() |
+
+</details>
+
+<details>
+<summary>`finding.evidence_highlights` · Finding에 연결된 근거 하이라이트를 저장합니다.</summary>
+
+`finding.evidence_highlights` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
+
+| 열 | 타입 | 제약 및 기본값 |
+| --- | --- | --- |
+| `id` | `uuid` | PK · NOT NULL · 무작위 UUID |
+| `workspace_id` | `uuid` | FK · NOT NULL |
+| `finding_id` | `uuid` | FK · NOT NULL |
+| `primary_managed_system_id` | `uuid` | FK · NOT NULL |
+| `source_type` | `text` | NOT NULL |
+| `source_id` | `uuid` | NULL |
+| `approved_excerpt_id` | `uuid` | FK · NULL |
+| `quote_or_summary` | `text` | NULL |
+| `analytics_area_id` | `uuid` | FK · NULL |
+| `sentiment` | `text` | NULL |
+| `importance` | `text` | NULL |
+| `created_by` | `uuid` | FK · NOT NULL |
+| `created_at` | `timestamptz` | NOT NULL · 기본값 now() |
+
+</details>
+
+<details>
+<summary>외래 키, 표시 ID 고유성과 담당자 제약을 확인합니다.</summary>
 
 `source_id`와 `linked_task_id`는 이 Drizzle 선언에 외래 키가 없습니다. `findings`의 워크스페이스·표시 ID 조합은 고유하며, 담당자 Actor와 팀 중 하나 이상이 비어야 합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
 
+</details>
+
 ## 경계 테이블과 뷰
+
+<details>
+<summary>Finding과 연결되는 외래 키 및 조회 경계의 스키마를 확인합니다.</summary>
+
+Finding 소유 테이블의 열과 Drizzle 외래 키를 표시합니다. 대상 경계 테이블과 조회 뷰는 이름만 표시했습니다. `core.entity_links_app`은 `core.entity_links`를 읽는 뷰입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
 
 - `core.audit_log` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L249-L255" />
 - `core.idempotency_keys` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" lines="L591-L602" />
@@ -123,4 +203,6 @@ erDiagram
 - `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L72" />
 - `permission.permission_denies` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L125" />
 
-[Finding 추적표](/docs/features/finding/) · [상태 변경 시퀀스](/docs/flows/finding-status-change/)
+</details>
+
+[Finding 추적표](/docs/features/finding/) · [상태 변경 시퀀스](/docs/flows/finding-status-change/) · [상세 컴포넌트 도식](/docs/system-atlas/platform/#finding-컴포넌트)
