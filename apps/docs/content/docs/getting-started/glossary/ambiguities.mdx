@@ -1,0 +1,19 @@
+---
+title: "헷갈리기 쉬운 용어"
+description: "혼용을 피하기 위해 정리한 모호성 해소 목록"
+full: true
+status: reviewed
+feature_bundle: glossary
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+---
+
+## 헷갈리기 쉬운 용어 (Flagged Ambiguities)
+
+| 용어 | 정의 | 해결 | 원문 | 허브 페이지 |
+| --- | --- | --- | --- | --- |
+| **Reporter** | "Reporter" was used like a role and also like a customer person. | Resolved: in MVP, **Reporter** is the **Actor** who submitted a specific **VOC**, not a standalone role or external **Contact**. | [#L1273](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/GLOSSARY.md#L1273) |  |
+| **Customer** | "Customer" was used for the people who provide VOC. | Resolved: this product is internal-only, so use **User** for the lowest internal role level; avoid external-customer language in MVP domain docs. | [#L1274](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/GLOSSARY.md#L1274) |  |
+| **Project** | "Project" can be confused with **Managed System** when users say things like "Tableau project" or "Power BI project." | Resolved for MVP discussion: Tableau, Power BI, and Looker-like independent analytics programs are **Managed Systems**, and every **VOC** must select one. | [#L1275](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/GLOSSARY.md#L1275) |  |
+| **Project Registry** | "Project Registry" was carrying Managed System responsibilities such as scope, defaults, and filters. | Resolved: MVP uses **Managed System Registry** for those responsibilities; broader execution grouping should use **Work Initiative** only if it becomes necessary. | [#L1276](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/GLOSSARY.md#L1276) |  |
+| **Occurrence** · **Template** · **Coverage** | "Occurrence", "Template" and "Coverage" were used by the equipment-visualization (EV) repository with other meanings than AP. | Resolved: AP keeps its definitions; the EV meanings are **EV Occurrence**, **EV Template**, **EV Coverage** (section 설비 시각화(EV)). **Carrier** agrees in both (a physical wafer container; EV adds that its wafers sit in the LoadPort Holding Site). | [#L1277](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/GLOSSARY.md#L1277) |  |

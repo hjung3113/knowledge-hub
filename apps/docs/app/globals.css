@@ -252,6 +252,47 @@
   overflow-wrap: anywhere;
 }
 
+.hub-glossary table {
+  inline-size: 100%;
+}
+
+.hub-glossary th {
+  white-space: nowrap;
+}
+
+.hub-glossary td {
+  overflow-wrap: anywhere;
+}
+
+.hub-glossary td:has(> a[href*='/GLOSSARY.md#L']) {
+  white-space: nowrap;
+}
+
+.hub-glossary tr:has(> :nth-child(5)) > :first-child {
+  inline-size: 23%;
+}
+
+.hub-glossary tr:has(> :nth-child(5)) > td:first-child {
+  white-space: pre-line;
+}
+
+.hub-glossary td:first-child > code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.hub-glossary tr:has(> :nth-child(5)) > :nth-child(2) {
+  inline-size: 30%;
+}
+
+.hub-glossary tr > :nth-child(5) {
+  inline-size: 18%;
+}
+
+.hub-glossary td:nth-child(5) > a {
+  display: block;
+}
+
 .hub-props-table thead th {
   font-size: 0.75rem;
   font-weight: 600;

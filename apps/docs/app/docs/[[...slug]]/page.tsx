@@ -32,7 +32,7 @@ export default async function Page({ params }: Props) {
         <DocsDescription>{page.data.description}</DocsDescription>
       ) : null}
       <Revision {...{ status, source_repository, source_revision, verified_at }} />
-      <DocsBody>
+      <DocsBody className={page.data.feature_bundle === 'glossary' ? 'hub-glossary' : undefined}>
         <MdxContent components={getMDXComponents()} />
       </DocsBody>
     </DocsPage>
