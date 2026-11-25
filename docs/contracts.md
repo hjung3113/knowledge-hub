@@ -73,9 +73,15 @@ Model and deterministic verdicts are recommendations. A `verified` verdict from 
 
 1. Collect the source bundle, classify sources, and hash the collected material before drafting.
 2. Validate schemas, revisions, bundle IDs and source references.
-3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates, repository links and anchors, and `SourceRef` resolution against committed snapshots. The Finding pages require exact locator matches in the Finding bundle. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
+3. Generate MDX using allowlisted static components. Run `python scripts/validate_docs.py` from the repository root to check the content file set, navigation JSON, proposal schema gates, repository links and anchors, and `SourceRef` resolution against committed snapshots and feature bundles. In `apps/docs`, run `npm run check:mdx` to check MDX syntax, frontmatter and local content links. The Node gate also runs before every `npm run build` and `npm run dev`.
 4. Submit a PR showing the source revision and review notes.
 5. Merge after human review and publish the approved static export.
+
+### Feature bundle frontmatter
+
+Every MDX page under `features/<feature>/` uses `atlas/bundles/<feature>.json`. On that route, an explicit `feature_bundle` must match the directory. A feature flow, ERD or other companion page declares the same bundle with `feature_bundle: <feature>`. Use a lowercase alphanumeric slug with optional single hyphens or underscores between segments. A missing bundle or a `source_revision` that differs from its revision fails even on a page with no SourceRefs.
+
+Every Git SourceRef on a bundle-bound page must match a bundled repository, revision and path. A line range must fit within one bundled excerpt or a whole-file item. A Git reference without lines requires a whole-file item. Storybook SourceRefs match an exact bundled Story ID and its pinned revisions. GitHub issue and PR document links are navigation. See [Add a feature page](../atlas/README.md#add-a-feature-page) for the writer workflow.
 
 ### Daily sync artifact
 

@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import yaml
-from validate_contracts import read_json, read_snapshot, repository_key
+from validate_contracts import FEATURE_SLUG, read_json, read_snapshot, repository_key
 
 ROOT = Path(__file__).resolve().parents[1]
 MDX_ROOT = ROOT / "apps/docs/content/docs"
@@ -42,7 +42,6 @@ SOURCE_TOKEN = re.compile(
 )
 SOURCE_ATTRIBUTE = re.compile(r"""\s+([A-Za-z][\w-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 SOURCE_LINES = re.compile(r"L([1-9][0-9]*)(?:-L([1-9][0-9]*))?")
-FINDING_PAGES = {"system-atlas/platform.mdx", "flows/finding-status-change.mdx", "data-apis/finding-erd.mdx"}
 STORYBOOK_REPOSITORY = "hjung3113/analytics-platform"
 
 
@@ -291,11 +290,16 @@ def source_tags(text: str):
             offset = closer.end()
 
 
-def source_key(source: dict) -> tuple:
-    identity = source.get("story_id") if source["kind"] == "storybook" else (
-        source["path"], source.get("start_line"), source.get("end_line", source.get("start_line"))
-    )
-    return source["kind"], repository_key(source["repository"]), source["revision"], identity, source.get("observed_revision")
+def feature_bundle_name(label: Path, page: dict) -> str | None:
+    feature = label.parts[1] if len(label.parts) >= 3 and label.parts[0] == "features" else None
+    name = page.get("feature_bundle", feature)
+    if name is None and "feature_bundle" not in page:
+        return None
+    if not isinstance(name, str) or FEATURE_SLUG.fullmatch(name) is None:
+        raise ValueError("feature_bundle must be a lowercase feature slug")
+    if feature is not None and feature != name:
+        raise ValueError(f"feature_bundle must match its feature directory: {feature}")
+    return name
 
 
 class SourceResolver:
@@ -305,9 +309,25 @@ class SourceResolver:
             repository_key(repo) for repo in read_json(root / "automation/policy/sources.json")["repositories"]
         }
         self.snapshots = {}
-        self.finding_keys = None
+        self.bundles = {}
 
-    def check(self, attrs: dict, page: dict, bundled: bool, *, historical: bool = False) -> None:
+    def load_bundle(self, name: str, page: dict) -> list[dict]:
+        if name not in self.bundles:
+            path = self.atlas / "bundles" / f"{name}.json"
+            if symlinked_path(path, self.atlas.parent):
+                raise ValueError(f"feature bundle must be a regular file: {name}")
+            try:
+                self.bundles[name] = read_json(path)
+            except FileNotFoundError as exc:
+                raise ValueError(f"missing feature bundle: {name}") from exc
+        bundle = self.bundles[name]
+        if page.get("source_revision") != bundle["revision"]:
+            raise ValueError(f"page source_revision differs from feature bundle revision: {name}")
+        return bundle["sources"]
+
+    def check(
+        self, attrs: dict, page: dict, sources: list[dict] | None, *, historical: bool = False,
+    ) -> None:
         kind = attrs.get("kind")
         if kind == "document":
             if historical and not re.fullmatch(r"https://github\.com/[^\s\\\x00-\x1f\x7f]+", attrs.get("url", "")):
@@ -327,6 +347,7 @@ class SourceResolver:
             raise ValueError("invalid Storybook batch revision")
         if page.get("source_revision") is not None and page["source_revision"] != batch:
             raise ValueError("SourceRef revision differs from page source_revision")
+        start = end = None
         if kind == "git":
             path = attrs.get("path", "")
             if re.search(r"[\x00-\x1f\x7f]", path) or any(part in {"", ".", ".."} for part in path.split("/")):
@@ -340,7 +361,7 @@ class SourceResolver:
             story_id = attrs.get("storyId", "")
             if re.fullmatch(r"[^\s/?#\\\x00-\x1f\x7f]+", story_id) is None:
                 raise ValueError("invalid SourceRef Story ID")
-        if historical:
+        if historical and sources is None:
             return
         cache_key = (repo, kind)
         if cache_key not in self.snapshots:
@@ -350,30 +371,38 @@ class SourceResolver:
             raise ValueError("Storybook SourceRef does not match the snapshot's observed revision")
         if repository_key(snapshot.repository) != repo or snapshot.revision != batch:
             raise ValueError("SourceRef revision or repository does not match the snapshot")
-        source = {"kind": kind, "repository": repo, "revision": batch}
         if kind == "git":
             entry = snapshot.entries.get((path,))
             if entry is None or entry.get("is_symlink"):
                 raise ValueError(f"SourceRef git path is not a regular blob in the snapshot: {path}")
-            source["path"] = path
-            if "lines" in attrs:
-                if end > (entry.get("line_count") or 0):
-                    raise ValueError("SourceRef line range is outside the git blob")
-                source.update(start_line=start, end_line=end)
+            if end is not None and end > (entry.get("line_count") or 0):
+                raise ValueError("SourceRef line range is outside the git blob")
         else:
             if (story_id,) not in snapshot.entries:
                 raise ValueError(f"SourceRef Story ID is missing from the snapshot: {story_id}")
-            source["story_id"] = story_id
-            if rev != batch:
-                source["observed_revision"] = rev
-        if bundled:
-            if self.finding_keys is None:
-                self.finding_keys = {
-                    source_key(item) for item in read_json(self.atlas / "bundles/finding.json")["sources"]
-                    if item["kind"] in {"git", "storybook"}
-                }
-            if source_key(source) not in self.finding_keys:
-                raise ValueError("SourceRef is missing from the Finding bundle")
+
+        if sources is None:
+            return
+        matches = (
+            item for item in sources if item["kind"] == kind
+            and repository_key(item["repository"]) == repo and item["revision"] == batch
+        )
+        if kind == "git":
+            excerpts = [item for item in matches if item["path"] == path]
+            if not excerpts:
+                raise ValueError(f"SourceRef git path is missing from the feature bundle: {path}")
+            if not any(
+                "start_line" not in item
+                or (start is not None and item["start_line"] <= start <= end
+                    <= item.get("end_line", item["start_line"]))
+                for item in excerpts
+            ):
+                raise ValueError(f"SourceRef line range is outside the feature bundle excerpts: {path}")
+        elif not any(
+            item["story_id"] == story_id and item.get("observed_revision", batch) == rev
+            for item in matches
+        ):
+            raise ValueError(f"SourceRef Story ID is missing from the feature bundle: {story_id}")
 
     def validate_page(self, path: Path, label: Path) -> list[str]:
         text = path.read_text(encoding="utf-8")
@@ -385,11 +414,12 @@ class SourceResolver:
         if frontmatter:
             body = "\n" * text[:frontmatter.end()].count("\n") + text[frontmatter.end():]
         body = strip_fences(body)
-        bundled = label.parts[:2] == ("features", "finding") or label.as_posix() in FINDING_PAGES
+        name = feature_bundle_name(label, page)
+        sources = self.load_bundle(name, page) if name is not None else None
         issues = []
         for tag in source_tags(body):
             try:
-                self.check(source_attributes(tag["attrs"]), page, bundled, historical=label.is_relative_to(SYNC_LOG))
+                self.check(source_attributes(tag["attrs"]), page, sources, historical=label.is_relative_to(SYNC_LOG))
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 issues.append(f"{label}:{body.count(chr(10), 0, tag.start()) + 1}: {exc}")
         return issues
@@ -428,7 +458,7 @@ def validate(
             page_count += 1
             try:
                 issues.extend(resolver.validate_page(entry, label))
-            except (OSError, ValueError, yaml.YAMLError) as exc:
+            except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
                 issues.append(f"{label}: could not read page evidence: {exc}")
         else:
             issues.append(f"{label}: unsupported content file")

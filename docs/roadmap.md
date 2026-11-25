@@ -14,7 +14,7 @@ Priority is measured by verified documentation quality.
 - [x] Decide external-model source classification (D3). Committed platform content is `public`. In-house menus and company data stay excluded. The owner allowed calls only for allowlisted sources classified `public` on 2026-11-25. No key is configured.
 - [x] ADR-0003 and v0.3 design alignment. Record the pinned platform, Storybook, API and DB evidence, including the missing OpenAPI source.
 - [x] Catalog node, edge, evidence and sensitivity schemas, source bundle, review verdict and usage journal schemas, validator and pinned offline fixtures ([contracts](contracts.md)). Negative fixtures cover fabricated Story IDs and component props, nonexistent endpoints and tables, unresolved refs, revision mismatches and unsupported verified relationships.
-- [x] MDX component allowlist, frontmatter contract (`status`, `source_revision`, `verified_at`), repository Markdown link and anchor checks, CI on `docs/**`.
+- [x] MDX component allowlist, frontmatter contract (`status`, `source_revision`, `verified_at`, `feature_bundle`), repository Markdown link and anchor checks, CI on `docs/**`.
 - [x] LikeC4 client embed (generated React component, client-only) and Mermaid render spike on two hand-written sample pages. Light/dark and static export verified locally (`output: 'export'`, D4).
 - [x] Add the nine Epic §1 portal entries, light/dark evidence and trace tokens, allowlisted SourceRef and revision components, and automatic page provenance.
 - [x] Research and recommend a `platform-api` feature for the P1 slice (D7): **Finding**, screen `/flow/findings` with three endpoints, runner-up Task. [Slice research](research/p1-slice-candidates.md)
@@ -77,6 +77,7 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | Separate worker/API, queue, DB, multi-agent orchestration, event bus or always-on scheduler | Scheduled Actions are the initial design | A verified P1 run and sustained workload show Actions are insufficient |
 | Automatic release of unused sync-journal reservations | An interrupted attempt can leave the send state unknown. The remote reserve remains charged until a valid settlement arrives | Reopen when trusted pre-call proof of no request can be recorded durably and retry semantics can preserve both budget caps |
 | Automatic handling of a missing source | Sync holds and identifies the citation for manual re-pin | Repeated missing evidence warrants a deterministic replacement rule with testable identity |
+| Daily sync re-pin of Git subranges without an exact spec locator | The page gate accepts subranges, and sync maps exact spec locators | A sync-managed feature needs subranges without individual spec entries |
 | Re-verifying Story IDs at head | The deployed index has no revision. Sync carries forward the observed deployment index. | Storybook supplies a revision-bound index that inspection can verify for the selected head |
 | Patching curated page prose | Sync re-pins evidence and adds a change summary. A human reconciles the prose during review. | A reviewed structured proposal flow can validate and attribute prose changes |
 | Unattended publishing | Approval is the current publication gate | A separate ADR approves narrowly scoped deterministic changes |

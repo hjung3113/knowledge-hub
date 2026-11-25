@@ -54,6 +54,8 @@ test('validates title, status and provenance using the shared schema', () => {
     ['title: Page\nstatus: draft\n' + metadata, /frontmatter verified_at.*Forbidden/],
     ['title: Page\nstatus: sample\n' + metadata, /frontmatter verified_at.*Forbidden/],
     [frontmatter + 'full: sample\n', /frontmatter full/],
+    [frontmatter + 'feature_bundle: ../task\n', /frontmatter feature_bundle/],
+    [frontmatter + 'feature_bundle: task\n', /frontmatter source_revision.*Required/],
     [frontmatter + 'title: Duplicate\n', /invalid YAML frontmatter/],
   ];
   for (const [header, expected] of cases) {
@@ -61,6 +63,7 @@ test('validates title, status and provenance using the shared schema', () => {
   }
   assert.deepEqual(checkFiles({
     'index.mdx': page(),
+    'flow.mdx': page('', frontmatter + `feature_bundle: task\nsource_repository: owner/repo\nsource_revision: ${revision}\n`),
     'verified.mdx': page('', `title: Page\nstatus: 'verified' # provenance\n${metadata}source_revision: ${revision}\n`),
     'multiline.mdx': page('', 'title: >-\n  A multi-line\n  YAML title\nstatus: sample\nfull: true\n'),
   }), []);
