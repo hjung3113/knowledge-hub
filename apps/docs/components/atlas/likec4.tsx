@@ -27,8 +27,8 @@ type LikeC4Props = { label: string; frame?: 'tall' | 'dense'; children?: ReactNo
 
 const frameSizes = {
   standard: 'h-96',
-  tall: 'h-[28rem] sm:h-[36rem]',
-  dense: 'h-[32rem] sm:h-[50rem]',
+  tall: 'h-[32rem] sm:h-[44rem]',
+  dense: 'h-[40rem] sm:h-[80rem]',
 };
 
 const mobileQuery = '(width < 40rem)';

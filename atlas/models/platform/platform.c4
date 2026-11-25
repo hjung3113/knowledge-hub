@@ -683,13 +683,14 @@ model {
 views {
   view platform_context {
     title '시스템 컨텍스트'
+    autoLayout TopBottom 120 100
     include platform
     include analytics
     style analytics { padding xs }
   }
   view platform_containers {
     title '컨테이너'
-    autoLayout TopBottom 35 25
+    autoLayout TopBottom 120 100
     style * { size sm; textSize xl }
     include platform.platform_web
     include platform.platform_api
@@ -700,7 +701,7 @@ views {
   }
   view finding_frontend {
     title 'Finding 화면에서 API까지'
-    autoLayout TopBottom 35 25
+    autoLayout TopBottom 120 100
     style * { size sm; textSize lg; padding xs }
     style platform.platform_web.finding.finding_drawer,
       platform.platform_web.finding.finding_detail_parts,
@@ -724,7 +725,7 @@ views {
   }
   view finding_api_database {
     title 'Finding API에서 데이터베이스까지'
-    autoLayout LeftRight 35 25
+    autoLayout LeftRight 120 100
     style * { size sm; textSize sm; padding xs }
     // Keep long identifiers and the Korean bucket label on one line.
     style platform.platform_api.dynamic_sql,

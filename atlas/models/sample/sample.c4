@@ -30,12 +30,14 @@ views {
   view index {
     title 'Sample overview'
     description 'Hand-written sample. It does not represent the platform architecture.'
+    autoLayout TopBottom 120 100
     include *
   }
 
   view services of sample {
     title 'Sample services'
     description 'Hand-written sample. It does not represent the platform architecture.'
+    autoLayout LeftRight 120 100
     include *
   }
 }
