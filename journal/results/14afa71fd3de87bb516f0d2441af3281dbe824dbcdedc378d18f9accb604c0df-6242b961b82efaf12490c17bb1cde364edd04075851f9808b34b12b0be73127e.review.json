@@ -1,0 +1,96 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-featurefindings-l11-l20"
+      ],
+      "note": "변경 전에는 두 번째 인자에서 isInList만 구조 분해했고, 변경 후에는 listFocusRef도 구조 분해해 사용합니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:b4d8bc6baa887b0d0f078754f8436f99c16423b760426f8eb7d2fe35d90f510e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-featurefindings-l11-l20"
+      ],
+      "note": "변경 후 listFocusRef를 FindingDetailDrawer에 전달합니다. id가 null일 때 undefined를 반환하는 분기와 isInList가 false일 때 닫기 호출에 { replace: true }를 넘기는 동작은 그대로입니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:b4d8bc6baa887b0d0f078754f8436f99c16423b760426f8eb7d2fe35d90f510e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-findingdrawer-l8-l13"
+      ],
+      "note": "변경 후 props 타입에 선택적 표기 없이 listFocusRef: RefObject<HTMLElement | null>가 추가되었습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:b4d8bc6baa887b0d0f078754f8436f99c16423b760426f8eb7d2fe35d90f510e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-findingdrawer-l8-l13"
+      ],
+      "note": "받은 listFocusRef를 FeatureDetailDrawer에 그대로 넘기며, parts, onClose, isInList 전달은 변경 전과 같습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:b4d8bc6baa887b0d0f078754f8436f99c16423b760426f8eb7d2fe35d90f510e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-permissionblockedpanel-test-l286-l304"
+      ],
+      "note": "영어 대기 상태의 카드 테스트에서 미표시 검사 대상만 'In review'에서 'Under review'로 바뀌었고, status 문구와 'Required access' 표시 기대값은 그대로입니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:b4d8bc6baa887b0d0f078754f8436f99c16423b760426f8eb7d2fe35d90f510e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "FindingsScreen에서 listFocusRef를 생성하거나 할당하고 renderDetail의 두 번째 인자로 넘기는 구현 본문.",
+    "FeatureDetailDrawer가 listFocusRef를 하위로 전달하는 코드와 DetailDrawer가 이를 포커스 복귀 또는 목록 이탈 처리에 사용하는지 확인할 수 있는 구현 본문.",
+    "필수 prop 추가의 영향을 확인할 수 있는 FindingDetailDrawer 전체 호출처 검색 결과와 대상 리비전의 타입 검사 결과.",
+    "테스트의 미표시 기대값 변경이 실제 구현 변경을 반영하는지 확인할 수 있는 PermissionBlockedPanel의 영어 대기 상태 렌더링 코드 또는 번역 리소스의 변경 전후 본문.",
+    "대상 리비전의 관련 테스트 실행 결과와 배포 여부를 확인할 수 있는 빌드·배포 기록."
+  ]
+}

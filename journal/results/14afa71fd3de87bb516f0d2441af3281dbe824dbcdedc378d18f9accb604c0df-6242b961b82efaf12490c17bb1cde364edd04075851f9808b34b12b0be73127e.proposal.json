@@ -1,0 +1,62 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "DetailDrawer 목록 포커스 ref 전달 및 PermissionBlockedPanel 테스트 문구 변경 요약",
+  "status": "draft",
+  "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+  "sections": [
+    {
+      "heading": "FeatureFindings: renderDetail에서 listFocusRef 전달",
+      "claims": [
+        {
+          "text": "FindingsScreen의 renderDetail 콜백이 이제 두 번째 인자에서 isInList와 함께 listFocusRef를 구조 분해해 사용합니다. 기존에는 isInList만 사용했습니다.",
+          "source_refs": [
+            "git-featurefindings-l11-l20"
+          ]
+        },
+        {
+          "text": "FeatureFindings는 받은 listFocusRef를 FindingDetailDrawer에 listFocusRef prop으로 전달합니다. id가 null이면 undefined를 반환하고, isInList가 false이면 닫을 때 replace: true 옵션으로 setPage({ focus: null })를 호출하는 동작은 변경되지 않았습니다.",
+          "source_refs": [
+            "git-featurefindings-l11-l20"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "FindingDetailDrawer: listFocusRef prop 추가",
+      "claims": [
+        {
+          "text": "FindingDetailDrawer의 props 타입에 listFocusRef: RefObject<HTMLElement | null>가 추가되었습니다. 이 필드는 선택적(optional) 표기 없이 선언되어 있습니다.",
+          "source_refs": [
+            "git-findingdrawer-l8-l13"
+          ]
+        },
+        {
+          "text": "FindingDetailDrawer는 listFocusRef를 FeatureDetailDrawer에 그대로 전달합니다. parts, onClose, isInList 전달 방식은 이전과 같습니다.",
+          "source_refs": [
+            "git-findingdrawer-l8-l13"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PermissionBlockedPanel 테스트 기대값 변경",
+      "claims": [
+        {
+          "text": "card 레이아웃의 lang=\"en\", requestStatus=\"pending\" 케이스에서 렌더링되지 않아야 하는 텍스트 기대값이 'In review'에서 'Under review'로 변경되었습니다. status 역할 요소의 문구 'Your access request is under review.'와 'Required access' 표시 기대값은 그대로입니다.",
+          "source_refs": [
+            "git-permissionblockedpanel-test-l286-l304"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "FeatureDetailDrawer와 DetailDrawer가 listFocusRef를 실제로 어떻게 사용하는지(포커스 복귀, 목록 이탈 처리 등)는 변경된 발췌에 포함되어 있지 않아 확인할 수 없습니다.",
+    "FindingsScreen이 renderDetail 콜백에 listFocusRef를 어떤 값으로 제공하는지는 변경된 발췌에서 확인할 수 없습니다.",
+    "FindingDetailDrawer의 listFocusRef가 필수 prop이 되었으므로, 다른 호출처에 미치는 영향은 제공된 소스만으로 판단할 수 없습니다.",
+    "PermissionBlockedPanel 테스트 기대값이 'Under review'로 바뀐 것이 컴포넌트 구현 문구 변경에 따른 것인지는 구현 발췌가 없어 확인할 수 없습니다.",
+    "이번 변경이 테스트 실행이나 배포를 통해 검증되었는지는 소스만으로 알 수 없습니다."
+  ],
+  "review_required": true
+}

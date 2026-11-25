@@ -1,0 +1,100 @@
+{
+  "doc_id": "features/finding",
+  "bundle_id": "finding-p1",
+  "title": "Finding p1 변경 요약: 목록 포커스 ref 전달, 빈 목록 권한 재확인 정책, 권한 행 로더 주입",
+  "status": "draft",
+  "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+  "sections": [
+    {
+      "heading": "웹: Finding 상세 드로어",
+      "claims": [
+        {
+          "text": "FeatureFindings의 renderDetail 콜백이 두 번째 인자에서 isInList와 함께 listFocusRef를 구조 분해하고, 이를 FindingDetailDrawer에 listFocusRef prop으로 전달한다.",
+          "source_refs": [
+            "web-page"
+          ]
+        },
+        {
+          "text": "FindingDetailDrawer의 props에 listFocusRef가 추가되었다. 타입은 RefObject<HTMLElement | null>이며 선택적 prop이 아니다. 받은 값은 FeatureDetailDrawer에 그대로 전달된다.",
+          "source_refs": [
+            "web-drawer"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "웹: Findings 목록 화면",
+      "claims": [
+        {
+          "text": "FindingsScreen이 useScopedEmptyListPermission을 호출할 때 recheckPolicy: 'hold-request' 옵션을 추가로 넘긴다. capability, managedSystemId, empty 인자는 이전과 같다.",
+          "source_refs": [
+            "web-screen"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "API: Finding 읽기 범위 권한",
+      "claims": [
+        {
+          "text": "actorFindingReadScope에 선택 인자 readRows(CapabilityRowsReader 타입)가 추가되었다. 이 값은 actorScopeForCapability(db, actor, 'finding.read', readRows)로 전달된다. requireElevatedRole 조건에서 빈 scoped 범위를 반환하는 분기는 바뀌지 않았다.",
+          "source_refs": [
+            "auth-boundary"
+          ]
+        },
+        {
+          "text": "checkFindingRead와 checkFindingManage의 로직은 변경되지 않았다. admin 우회, developer 외 역할에 대한 elevated 거부, checkService.checkCapability 위임이 모두 그대로다.",
+          "source_refs": [
+            "auth-boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "API: 권한 판정(checkCapability)",
+      "claims": [
+        {
+          "text": "checkCapability의 options 타입이 { tx?: Tx }에서 CheckOptions로 바뀌었다. 함수 안에서 options.tx ?? deps.db로 db 핸들을 직접 고르던 코드가 제거되었다.",
+          "source_refs": [
+            "permission-decision"
+          ]
+        },
+        {
+          "text": "권한 행을 읽는 경로가 바뀌었다. 이전에는 loadDenyAndGrantRows(db, actor, capability, capabilities)를 호출했다. 이제 options.tx가 있거나 options.readRows가 없으면 loadCapabilityRows(actor, capability, options)를 호출하고, 그 밖의 경우에는 options.readRows()의 결과를 사용한다.",
+          "source_refs": [
+            "permission-decision"
+          ]
+        },
+        {
+          "text": "토큰 거부, workspace_mismatch 검사, decideFromRows로 최종 판정하는 순서는 유지된다.",
+          "source_refs": [
+            "permission-decision"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "E2E 테스트",
+      "claims": [
+        {
+          "text": "features-findings.spec.ts가 expect와 test를 '@playwright/test' 대신 './origin-guard'에서 가져온다. '@playwright/test'에서는 Page 타입만 가져온다. 이 발췌 범위의 테스트 본문은 바뀌지 않았다.",
+          "source_refs": [
+            "rail-test"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "FeatureDetailDrawer가 listFocusRef로 무엇을 하는지(예: 닫힐 때 목록으로 포커스 복귀)는 변경 발췌에 없어 확인할 수 없다.",
+    "FindingsScreen의 renderDetail 콜백이 listFocusRef를 실제로 어떤 값으로 채우는지는 확인되지 않았다.",
+    "useScopedEmptyListPermission의 recheckPolicy 'hold-request'가 어떻게 동작하는지, 기본값과 무엇이 다른지는 확인되지 않았다.",
+    "CheckOptions와 CapabilityRowsReader의 정의, loadCapabilityRows가 deps.db를 대체 핸들로 쓰는지 여부는 발췌에 없다.",
+    "loadCapabilityRows가 이전 loadDenyAndGrantRows처럼 현재 역할이 행사할 수 없는 grant를 제외하는지 확인할 수 없다.",
+    "readRows로 주입된 결과에도 같은 역할 필터링이 적용되는지 확인할 수 없다.",
+    "actorFindingReadScope나 checkCapability에 readRows를 실제로 넘기는 호출자가 어디인지는 변경 발췌에 없다.",
+    "'./origin-guard'가 export하는 test/expect에 어떤 추가 검사가 있는지 확인되지 않았다.",
+    "이 변경이 배포되었는지, 런타임 테스트로 검증되었는지는 소스만으로 판단할 수 없다."
+  ],
+  "review_required": true
+}

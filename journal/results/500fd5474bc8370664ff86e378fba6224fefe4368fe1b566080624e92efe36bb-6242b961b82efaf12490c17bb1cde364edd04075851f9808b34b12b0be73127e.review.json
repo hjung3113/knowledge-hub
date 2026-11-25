@@ -1,0 +1,166 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "web-page"
+      ],
+      "note": "변경 후 콜백은 두 번째 인자에서 isInList와 listFocusRef를 구조 분해하고 listFocusRef를 FindingDetailDrawer에 전달한다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "web-drawer"
+      ],
+      "note": "RefObject<HTMLElement | null> 타입의 필수 prop이 추가되었고, 받은 값을 FeatureDetailDrawer에 그대로 전달한다. 드로어 내부의 사용 방식은 이 발췌에 없다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "web-screen"
+      ],
+      "note": "호출에 recheckPolicy: 'hold-request'가 추가되었고 capability, managedSystemId, empty 표현식은 그대로다. 정책의 동작은 이 발췌로 확인할 수 없다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "auth-boundary"
+      ],
+      "note": "선택 인자 readRows?: CapabilityRowsReader가 추가되어 actorScopeForCapability의 네 번째 인자로 전달된다. 역할 조건에 따라 빈 범위를 반환하는 분기는 그대로다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "auth-boundary"
+      ],
+      "note": "두 함수의 본문에서 admin 즉시 허용, 역할 제한이 켜진 경우 developer가 아닌 나머지 역할 거부, checkCapability 위임 분기가 동일하다. 위임된 판정의 동작까지 동일하다는 뜻은 아니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-decision"
+      ],
+      "note": "options 타입이 CheckOptions로 바뀌었고 함수 본문에서 options.tx ?? deps.db로 핸들을 직접 선택하던 선언이 제거되었다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-decision"
+      ],
+      "note": "이전에는 loadDenyAndGrantRows를 직접 호출했다. 변경 후에는 tx가 있거나 readRows가 없으면 loadCapabilityRows를, 그 외에는 readRows()를 호출한다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-decision"
+      ],
+      "note": "토큰 거부, 워크스페이스 불일치 검사, 권한 행 조회 후 decideFromRows 호출의 순서가 두 발췌에서 같다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "rail-test"
+      ],
+      "note": "expect와 test의 가져오기 경로가 './origin-guard'로 바뀌었고 '@playwright/test'에서는 Page 타입만 가져온다. 제시된 범위의 테스트 본문은 동일하다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "2cd85925b807c1774cd307200b9c51b2cf0cfae9",
+      "proposal_hash": "sha256:d67d67ca873948bf917d5dd0a831ab2cf312cd30f19e2fda21e46764d94750aa",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "FindingsScreen이 renderDetail을 호출할 때 listFocusRef를 생성하거나 채워 넘기는 구현과, FeatureDetailDrawer가 해당 ref를 사용하는 구현 및 닫기 후 포커스 동작 테스트.",
+    "useScopedEmptyListPermission의 recheckPolicy 타입, 기본값, 'hold-request' 처리 분기 및 동작 테스트.",
+    "CheckOptions와 CapabilityRowsReader의 정의, 그리고 트랜잭션이 없을 때 loadCapabilityRows가 사용하는 DB 핸들을 확인할 수 있는 구현.",
+    "기본 로더와 주입된 readRows 경로 각각에서 현재 역할로 행사할 수 없는 grant가 제외되는지 확인할 수 있는 구현과 권한 테스트.",
+    "actorFindingReadScope 또는 checkCapability에 readRows를 실제로 제공하는 호출부와 해당 리더가 반환하는 데이터의 출처.",
+    "'./origin-guard'가 내보내는 test와 expect의 정의 및 추가 검사 동작.",
+    "대상 리비전의 배포 기록과 런타임 테스트 실행 결과. 제시된 모의 어댑터 테스트 본문은 드로어 동작을 검증하지 않는다."
+  ]
+}
