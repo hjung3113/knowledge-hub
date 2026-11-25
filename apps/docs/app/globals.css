@@ -574,6 +574,12 @@
   #nd-docs-layout:has(> [data-sidebar-placeholder]) {
     --fd-sidebar-width: 232px;
   }
+
+  #nd-sidebar[data-collapsed='false'] {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    width: var(--fd-sidebar-width);
+  }
 }
 
 #nd-sidebar > .min-h-0 > :first-child > :first-child,
