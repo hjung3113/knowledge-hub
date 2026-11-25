@@ -45,13 +45,14 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
   return [
     '---', 'config:', '  theme: base',
     `  themeVariables: ${JSON.stringify(variables)}`,
-    '  sequence: { useMaxWidth: false }',
+    '  layout: dagre',
+    '  flowchart: { useMaxWidth: false, nodeSpacing: 60, rankSpacing: 70, padding: 18, diagramPadding: 16, wrappingWidth: 260 }',
+    '  sequence: { useMaxWidth: false, actorMargin: 70, messageMargin: 48, boxMargin: 16, boxTextMargin: 8, noteMargin: 14, diagramMarginY: 16 }',
     ...(compactEr
       ? [
-        '  layout: dagre',
-        '  er: { useMaxWidth: false, diagramPadding: 8, nodeSpacing: 12, rankSpacing: 24, minEntityWidth: 0 }',
+        '  er: { useMaxWidth: false, diagramPadding: 24, nodeSpacing: 45, rankSpacing: 68, entityPadding: 16, minEntityWidth: 0 }',
       ]
-      : ['  er: { useMaxWidth: false }']),
+      : ['  er: { useMaxWidth: false, diagramPadding: 24, nodeSpacing: 120, rankSpacing: 85, entityPadding: 18 }']),
     '---', chart,
   ].join('\n');
 }
