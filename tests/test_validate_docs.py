@@ -1,5 +1,4 @@
 import json
-import re
 import sys
 import tempfile
 import unittest
@@ -12,9 +11,9 @@ from validate_docs import (  # noqa: E402
     ROOT,
     SCHEMA,
     heading_slugs,
-    source_attributes,
-    source_tags,
-    strip_fences,
+    extract_mdx,
+    literal_attributes,
+    mdx_nodes,
     validate,
     validate_repo_links,
 )
@@ -41,13 +40,17 @@ class FindingEvidencePreservationTests(unittest.TestCase):
             "data-apis/finding-erd.mdx": 20,
         }
         used = set()
-        for page, count in pages.items():
+        parsed = extract_mdx([(MDX_ROOT / page).read_text() for page in pages])
+        for (page, count), document in zip(pages.items(), parsed):
             with self.subTest(page=page):
-                body = strip_fences((MDX_ROOT / page).read_text())
-                collapsed = re.compile(r"<details>.*?</details>", re.DOTALL)
+                all_nodes = list(mdx_nodes(document["tree"]))
+                tags = [node for node in all_nodes if node.get("name") == "SourceRef"]
+                collapsed = {id(child) for node in all_nodes if node.get("name") == "details"
+                             for child in mdx_nodes(node)}
                 locators = set()
-                for tag in source_tags("\n".join(collapsed.findall(body))):
-                    attrs = source_attributes(tag["attrs"])
+                for tag in tags:
+                    self.assertIn(id(tag), collapsed)
+                    attrs = literal_attributes(tag)
                     if attrs["kind"] == "git":
                         lines = attrs.get("lines")
                         if lines and "-" not in lines:
@@ -60,7 +63,6 @@ class FindingEvidencePreservationTests(unittest.TestCase):
                     self.assertIn(key, bundled)
                     locators.add(bundled[key])
                 self.assertEqual(len(locators), count)
-                self.assertEqual(list(source_tags(collapsed.sub("", body))), [])
                 used.update(locators)
 
         # These refs supported the catalog or LikeC4 views before #18.
@@ -100,7 +102,7 @@ class SourceRefChecksTests(unittest.TestCase):
                 "entries": [entry, {"path": "outside.ts", "line_count": 12}] if kind == "git_tree" else [entry],
             }))
         (atlas / "bundles").mkdir()
-        (atlas / "bundles/task.json").write_text(json.dumps({"revision": self.REV, "sources": [
+        (atlas / "bundles/task.json").write_text(json.dumps({"repository": self.REPO, "revision": self.REV, "sources": [
             {"kind": "git", "repository": self.REPO, "revision": self.REV,
              "path": "real.ts", "start_line": 2, "end_line": 4},
             {"kind": "git", "repository": self.REPO, "revision": self.REV,
@@ -116,7 +118,7 @@ class SourceRefChecksTests(unittest.TestCase):
         return f"<SourceRef kind='storybook' storyId='{story}' rev='{rev}' />"
 
     def check(self, body, page="index.mdx", revision=None, bundle=None):
-        header = f"source_revision: {revision}\n" if revision else ""
+        header = f"source_repository: {self.REPO}\nsource_revision: {revision}\n" if revision else ""
         if bundle is not None:
             header += f"feature_bundle: {bundle}\n"
         return self.check_page(f"---\n{header}---\n\n{body}\n" if header else body, page)
@@ -133,7 +135,7 @@ class SourceRefChecksTests(unittest.TestCase):
     def test_resolves_multiline_git_and_storybook_refs_with_bundle_membership(self):
         self.assertEqual(self.check(
             self.git_ref(lines="L3-L4") + "\n\n" + self.git_ref(lines="L5") + "\n\n" + self.story_ref(),
-            page="features/task/nested/index.mdx", revision=self.REV,
+            page="features/task/nested/index.mdx", revision=self.REV, bundle="task",
         ), [])
 
     def test_rejects_unresolvable_git_or_storybook_locators(self):
@@ -173,15 +175,15 @@ class SourceRefChecksTests(unittest.TestCase):
                 self.assertEqual(self.check(self.git_ref(), page=page, revision=self.REV, bundle="task"), [])
 
     def test_requires_feature_directory_bundle_even_without_refs(self):
-        self.assertIn("missing feature bundle: survey", self.check("", page="features/survey/index.mdx")[0])
-        self.assertIn("must match its feature directory",
+        self.assertIn("missing feature bundle: survey", self.check("", page="features/survey/index.mdx", bundle="survey")[0])
+        self.assertIn("must match its feature route",
                       self.check("", page="features/survey/index.mdx", revision=self.REV, bundle="task")[0])
         self.assertIn("source_revision differs from feature bundle revision",
-                      self.check("", page="features/task/index.mdx")[0])
+                      self.check("", page="features/task/index.mdx", bundle="task")[0])
 
     def test_whole_file_reference_requires_whole_file_evidence(self):
         ref = self.git_ref().replace(' lines="L2-L4"', "")
-        issues = self.check(ref, page="features/task/index.mdx", revision=self.REV)
+        issues = self.check(ref, page="features/task/index.mdx", revision=self.REV, bundle="task")
         self.assertEqual(len(issues), 1)
         self.assertIn("outside the feature bundle excerpts", issues[0])
 

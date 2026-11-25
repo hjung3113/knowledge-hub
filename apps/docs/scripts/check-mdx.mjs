@@ -32,6 +32,24 @@ export function parseMdxBody(content, lineOffset) {
   return parser.parse('\n'.repeat(lineOffset) + content);
 }
 
+function parsePage(source) {
+  const { data, content, matter } = frontmatter(source);
+  const lineOffset = matter.split('\n').length - 1;
+  // Fumadocs pads the stripped frontmatter to preserve source line numbers.
+  return { data, content, lineOffset, parseBody: () => parseMdxBody(content, lineOffset) };
+}
+
+function evidenceTree(node) {
+  const { type, name, url, identifier, position, attributes, children } = node;
+  return {
+    type, name, url, identifier, line: position?.start.line,
+    attributes: attributes?.map(({ type, name, value }) => ({
+      type, name, value: typeof value === 'string' ? value : null,
+    })),
+    children: children?.map(evidenceTree),
+  };
+}
+
 function readAllowlist() {
   const names = JSON.parse(readFileSync(allowlistFile, 'utf8'));
   if (!Array.isArray(names) || !names.every((name) => typeof name === 'string' && name.length > 0)
@@ -95,13 +113,13 @@ function targetExists(url, page, root, files) {
 function checkPage(source, allowlist, issue, checkTarget, storybook) {
   let parsed;
   try {
-    parsed = frontmatter(source);
+    parsed = parsePage(source);
   } catch {
     issue('invalid YAML frontmatter');
     return;
   }
 
-  const { data, content, matter } = parsed;
+  const { data, content, lineOffset, parseBody } = parsed;
   const validated = frontmatterSchema.safeParse(data);
   if (!validated.success) {
     for (const error of validated.error.issues) {
@@ -118,11 +136,9 @@ function checkPage(source, allowlist, issue, checkTarget, storybook) {
     }
   }
 
-  const lineOffset = matter.split('\n').length - 1;
   let tree;
   try {
-    // Fumadocs pads the stripped frontmatter to preserve source line numbers.
-    tree = parseMdxBody(content, lineOffset);
+    tree = parseBody();
   } catch (error) {
     issue(`MDX parse error at ${error.line ?? '?'}:${error.column ?? '?'}: ${error.reason ?? error.message}`);
     return;
@@ -291,8 +307,24 @@ export function checkContent(root = defaultRoot, anchor, storybook) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const issues = checkContent();
-  for (const issue of issues) console.error(issue);
-  if (issues.length) process.exitCode = 1;
-  else console.log('MDX, frontmatter and content links passed.');
+  if (process.argv[2] === '--extract-evidence') {
+    process.stdin.setEncoding('utf8');
+    let input = '';
+    for await (const chunk of process.stdin) input += chunk;
+    const sources = JSON.parse(input);
+    const pages = sources.map((source) => {
+      try {
+        const { data, parseBody } = parsePage(source);
+        return { data, tree: evidenceTree(parseBody()) };
+      } catch (error) {
+        return { error: error.reason ?? error.message };
+      }
+    });
+    console.log(JSON.stringify(pages));
+  } else {
+    const issues = checkContent();
+    for (const issue of issues) console.error(issue);
+    if (issues.length) process.exitCode = 1;
+    else console.log('MDX, frontmatter and content links passed.');
+  }
 }

@@ -9,10 +9,123 @@ The Finding atlas traces `/flow/findings` and its three Finding REST operations 
 
 ## Add a feature page
 
-1. Create a reviewed `atlas/specs/<feature>.json` using the [bundle spec schema](../apps/agent/contracts/bundle_spec.schema.json) and the [Finding spec](specs/finding.json) as a reference. Set `target_doc_id` to `features/<feature>` and use the snapshot revision. List the platform Git paths and line ranges, API route method/path or endpoint IDs, and DB table schema/name pairs that the feature covers. Include the Git locators used in the page for claims about routes, endpoints, or tables.
-2. From the repository root, set `PLATFORM_REPO` to the local platform clone containing the pinned commit. Run `python -m automation.collectors.bundle --feature <feature> --repo-dir "$PLATFORM_REPO"` to write `atlas/bundles/<feature>.json` from the reviewed spec and committed platform snapshots. Use `--spec` for a spec at a different path and `--collected-at` to reproduce a previous collection timestamp. The collector runs offline.
-3. Write the page under `apps/docs/content/docs/features/<feature>/`. Set its `source_repository` and `source_revision` from the bundle. Declare `feature_bundle: <feature>` on companion flow and ERD pages. Cite Git evidence within the bundled excerpts and use whole-file links only for whole-file entries. For a page consumed by daily sync, record each cited range exactly in the spec so the existing automatic re-pin can map it.
-4. Run `python scripts/validate_docs.py`, `python scripts/validate_contracts.py`, `python scripts/check_workflows.py`, and `python -m unittest discover -s tests` from the root after installing the pinned dependencies. In `apps/docs`, run `npm ci && npm run build && npm run typecheck && npm test && npm run check:mdx`.
+This example adds a Finding route entry point and a companion flow. Run the commands from the Hub repository root with Python 3.13, Node.js 22.23.3 or newer and a local platform clone containing the pinned commit.
+
+```sh
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+npm --prefix apps/docs ci
+```
+
+Save this [bundle spec](../apps/agent/contracts/bundle_spec.schema.json) as `atlas/specs/finding-entrypoint.json`. The locators come from the pinned Finding bundle. When the daily sync manages a page, use the exact Git range in the spec so it can re-pin the citation.
+
+```json
+{
+  "bundle_id": "finding-entrypoint",
+  "target_doc_id": "features/finding-entrypoint",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "locators": [
+    {
+      "ref": "web-route",
+      "kind": "git",
+      "path": "platform/findings/src/index.ts",
+      "start_line": 24,
+      "end_line": 41
+    },
+    {
+      "ref": "list-story",
+      "kind": "storybook",
+      "story_id": "셸·패널-셸--list"
+    }
+  ]
+}
+```
+
+Set `PLATFORM_REPO` to that local clone. Export the bundle using a pinned collection timestamp.
+
+```sh
+python -m automation.collectors.bundle --feature finding-entrypoint \
+  --repo-dir "$PLATFORM_REPO" --collected-at 2026-11-25T00:00:00Z
+```
+
+Save this page as `apps/docs/content/docs/features/finding-entrypoint/index.mdx`. The same bundle and page can use the flat `features/finding-entrypoint.mdx` layout instead.
+
+```mdx
+---
+title: Finding entry point
+description: The Finding route and a related list shell story
+status: verified
+feature_bundle: finding-entrypoint
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: '2026-11-25'
+---
+
+- The Finding module registers the `/flow/findings` route. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/index.ts" lines="L24-L41" />
+- List shell Storybook example. <SourceRef kind="storybook" storyId="셸·패널-셸--list" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" />
+```
+
+Save the companion as `apps/docs/content/docs/flows/finding-entrypoint.mdx`. It declares the same bundle even when its body only links to the trace.
+
+```mdx
+---
+title: Finding entry flow
+description: Entry point for the Finding module
+status: reviewed
+feature_bundle: finding-entrypoint
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+---
+
+- Enter Finding through `/flow/findings`. <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/index.ts" lines="L24-L41" />
+- [Finding entry point](/docs/features/finding-entrypoint/)
+```
+
+Append `"finding-entrypoint"` to the existing `pages` array in both section `meta.json` files. This command preserves the existing entries and may be rerun.
+
+```sh
+python - <<'PYTHON'
+import json
+from pathlib import Path
+
+for section in ("features", "flows"):
+    path = Path("apps/docs/content/docs") / section / "meta.json"
+    nav = json.loads(path.read_text(encoding="utf-8"))
+    if "finding-entrypoint" not in nav["pages"]:
+        nav["pages"].append("finding-entrypoint")
+        path.write_text(json.dumps(nav, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PYTHON
+```
+
+When a later batch carries forward the Storybook index, use the snapshot's `observed_revision` as `rev` and its current `revision` as `batchRev`. The page and bundle use the batch revision. Run this command against the regenerated snapshot to print the copyable reference for that batch.
+
+```sh
+python - <<'PYTHON'
+import json
+from pathlib import Path
+
+snapshot_path = Path("atlas/snapshots/analytics-platform/storybook-index.json")
+snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))["snapshot"]
+batch = snapshot["revision"]
+observed = snapshot.get("observed_revision", batch)
+batch_attr = f' batchRev="{batch}"' if observed != batch else ""
+print(f'<SourceRef kind="storybook" storyId="셸·패널-셸--list" rev="{observed}"{batch_attr} />')
+PYTHON
+```
+
+A DB reference under `data-apis/` or `database/` is classified as an evidence page. Include the relevant DB table or view in the bundle spec and cite a bundled Git excerpt for verified claims about that object. Use the same frontmatter fields as the flow with the bundle that covers the object. Add its filename stem to the section navigation.
+
+Run the checks from the repository root.
+
+```sh
+python scripts/validate_docs.py
+python scripts/validate_contracts.py
+python scripts/check_workflows.py
+python -m unittest discover -s tests
+(cd apps/docs && npm run build && npm run typecheck && npm test && npm run check:mdx)
+```
 
 ## Regenerate and check
 
