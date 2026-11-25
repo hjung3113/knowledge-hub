@@ -252,6 +252,22 @@
   overflow-wrap: anywhere;
 }
 
+.prose table {
+  inline-size: 100%;
+}
+
+.prose table th {
+  white-space: nowrap;
+}
+
+.prose table td {
+  overflow-wrap: anywhere;
+}
+
+.prose table td:has(> a[href*='/GLOSSARY.md#L']) {
+  white-space: nowrap;
+}
+
 .hub-props-table thead th {
   font-size: 0.75rem;
   font-weight: 600;
