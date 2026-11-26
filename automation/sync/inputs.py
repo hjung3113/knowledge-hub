@@ -1,11 +1,10 @@
 """Git facts and source-level impact calculations."""
 
-import hashlib
 import re
 import subprocess
 from functools import lru_cache
 
-from automation.collectors._git import split_lines_keepends
+from automation.verification import excerpt_hash
 from automation.collectors.bundle import vc
 from automation.collectors.snapshot import build_db_views_snapshot
 from automation.render import defining_git
@@ -61,10 +60,6 @@ def range_commits(repo, base, head):
     return commits
 
 
-def _hash(data):
-    return "sha256:" + hashlib.sha256(data).hexdigest()
-
-
 @lru_cache(maxsize=128)
 def hunks(repo, old_id, new_id):
     diff = git(repo, "diff", "--no-ext-diff", "--no-textconv", "--text", "--unified=0",
@@ -106,12 +101,9 @@ def git_impact(repo, loc, base_blobs, head_blobs, renames):
     start, end = loc["start_line"], loc.get("end_line", loc["start_line"])
     if old.is_binary or not 1 <= start <= end <= old.line_count:
         raise ValueError(f"invalid base line range for {loc['ref']}")
-    old_lines = split_lines_keepends(old.data)
-    cited = old_lines[start - 1:end]
-    before = _hash(b"".join(cited))
+    before = excerpt_hash(old.data, start, end)
     if not new or new.is_symlink or new.is_binary:
         return before, None, None
-    new_lines = split_lines_keepends(new.data)
     mapped = mapped_range(start, end, old.line_count, hunks(repo, old.blob_id, new.blob_id))
     if not mapped:
         return before, None, None
@@ -119,7 +111,7 @@ def git_impact(repo, loc, base_blobs, head_blobs, renames):
     result = dict(loc, path=new_path, start_line=first)
     if first != last or "end_line" in loc:
         result["end_line"] = last
-    return before, _hash(b"".join(new_lines[first - 1:last])), result
+    return before, excerpt_hash(new.data, first, last), result
 
 
 def source_locator(loc, headers, entry=None):

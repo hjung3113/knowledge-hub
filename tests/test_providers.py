@@ -22,7 +22,6 @@ from automation.providers.transport import Exchange, provider_client, replay_fix
 from automation.sync.artifacts import input_hash, managed_path, write_json
 from automation.sync.draft import draft, main as draft_main
 from automation.sync.evidence import digest, manifest_digest
-from automation.sync.inspect import inspect
 from automation.sync.journal import (
     Budget, amount, branch_entries, cycle_start, journal_history, local_entries, now, remote_journal_tip,
 )
@@ -169,7 +168,7 @@ def make_run(fixture, name="run"):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / relative, target)
     run = fixture.path / name
-    inspect(fixture.repo, sync_fixture.REPOSITORY, fixture.head, fixture.hub, run, sync_fixture.BATCH)
+    sync_fixture.inspect(fixture.repo, sync_fixture.REPOSITORY, fixture.head, fixture.hub, run, sync_fixture.BATCH)
     return run
 
 
@@ -480,7 +479,7 @@ class DraftTests(unittest.TestCase):
     def test_next_day_reuses_proposal_from_an_unmerged_batch(self):
         self.run_draft()
         tomorrow = self.fixture.path / "tomorrow"
-        inspect(self.fixture.repo, sync_fixture.REPOSITORY, self.fixture.head, self.hub,
+        sync_fixture.inspect(self.fixture.repo, sync_fixture.REPOSITORY, self.fixture.head, self.hub,
                 tomorrow, "2026-11-26")
         self.assertEqual(vc.read_json(tomorrow / "impact.json")["input_hash"],
                          vc.read_json(self.run / "impact.json")["input_hash"])

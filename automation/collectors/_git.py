@@ -75,12 +75,12 @@ def is_binary_bytes(data: bytes) -> bool:
 
 
 def read_tree_blobs(
-    repo_dir: Path, revision: str, *, uncitable_paths: set[str] | None = None,
+    repo_dir: Path, revision: str, *, uncitable_paths: set[str] | None = None, pathspecs=(),
 ) -> dict[str, TreeBlob]:
     """Read blobs with citable UTF-8 paths, including symlinks, at a commit SHA."""
     rev = validate_revision(revision)
     ls_proc = subprocess.run(
-        ["git", "-C", str(repo_dir), "ls-tree", "-r", "-z", "-l", rev],
+        ["git", "--no-replace-objects", "-C", str(repo_dir), "ls-tree", "-r", "-z", "-l", rev, "--", *pathspecs],
         capture_output=True,
         check=True,
     )
@@ -108,7 +108,7 @@ def read_tree_blobs(
     if unique_oids:
         batch_input = ("\n".join(unique_oids) + "\n").encode("ascii")
         cat_proc = subprocess.run(
-            ["git", "-C", str(repo_dir), "cat-file", "--batch"],
+            ["git", "--no-replace-objects", "-C", str(repo_dir), "cat-file", "--batch"],
             input=batch_input,
             capture_output=True,
             check=True,

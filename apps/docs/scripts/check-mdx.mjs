@@ -49,9 +49,10 @@ function parsePage(source) {
 }
 
 function evidenceTree(node) {
-  const { type, name, url, identifier, position, attributes, children } = node;
+  const { type, name, url, title, identifier, depth, position, attributes, children } = node;
   return {
-    type, name, url, identifier, line: position?.start.line,
+    type, name, url, title, identifier, depth, line: position?.start.line,
+    column: position?.start.column, endLine: position?.end.line, endColumn: position?.end.column,
     leaf: mdxLeafTags.has(name) || undefined,
     value: type === 'text' || type === 'inlineCode' ? node.value : undefined,
     attributes: attributes?.map(({ type, name, value }) => ({

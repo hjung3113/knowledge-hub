@@ -17,13 +17,13 @@ from unittest.mock import patch
 import yaml
 
 from automation.collectors.bundle import export_bundle, vc
-from automation.collectors.db_schema import regenerate as regenerate_database
+from automation.collectors.db_schema import regenerate as regenerate_database_from_baseline
 from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DOCS, mark_verified
-from automation.collectors.glossary import parse_glossary, render_glossary_files
+from automation.collectors.glossary import main as glossary_main, parse_glossary, render_glossary_files
 from automation.collectors.snapshot import collect_snapshots
-from automation.render import one_line, render_proposal
+from automation.render import escape_text, one_line, render_proposal
 from automation.sync.artifacts import input_hash, write_json
-from automation.sync.inspect import inspect
+from automation.sync.inspect import inspect as inspect_from_baseline
 from automation.sync.pages import DOCS, index_refs
 from automation.sync.publish import Runner, artifact_files, pr_body, publish
 from scripts.validate_docs import validate
@@ -35,6 +35,14 @@ BATCH = "2026-11-25"
 SNAPSHOTS = Path("atlas/snapshots/analytics-platform")
 POLICY = Path("automation/policy/sources.json")
 PLATFORM_MODEL = Path("atlas/models/platform/platform.c4")
+
+
+def inspect(repo, repository, head, root, out, batch_date):
+    return inspect_from_baseline(repo, repository, head, root, out, batch_date, directory_baseline=True)
+
+
+def regenerate_database(*args, **kwargs):
+    return regenerate_database_from_baseline(*args, directory_baseline=True, **kwargs)
 
 
 def page_verification(root, name):
@@ -79,7 +87,8 @@ class InspectTests(unittest.TestCase):
         steps = workflow["jobs"]["inspect"]["steps"]
         setup = next(step for step in steps if step.get("uses", "").startswith("actions/setup-node@"))
         install = next(step for step in steps if step.get("run") == "npm ci --ignore-scripts")
-        for path in ("atlas/specs/database.json", SNAPSHOTS / "component-props.json", PLATFORM_MODEL):
+        for path in ("atlas/specs/database.json", SNAPSHOTS / "component-props.json", PLATFORM_MODEL,
+                     DOCS / "features/test.mdx"):
             with self.subTest(input=path), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 write(root, path, "")
@@ -124,11 +133,21 @@ class InspectTests(unittest.TestCase):
             "revision": self.base, "locators": locators,
         })
 
+    def published_bundle(self, name):
+        return export_bundle(self.hub / f"atlas/specs/{name}.json", self.repo, self.hub / SNAPSHOTS,
+                             self.hub / f"atlas/bundles/{name}.json", policy_path=self.hub / POLICY)
+
+    def test_inspect_requires_explicit_directory_baseline_for_fixtures(self):
+        with self.assertRaisesRegex(ValueError, "no Git metadata.*--directory-baseline"):
+            inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, self.path / "out", BATCH)
+
     def test_inspect_regenerates_glossary_from_new_blob_and_projected_docs(self):
         folder = DOCS / "getting-started/glossary"
         old = "## Language\n\n### 플랫폼 구성\n\n**Kernel**:\nOld definition.\n"
         new = old.replace("**Kernel**", "\n**Kernel**").replace("Old definition.", "New definition.")
         new += "\n- **ProjectedMarker** — Appears in the projected sync log.\n"
+        new += "\n- **demotionmarker** — Appears in the demotion report.\n"
+        new += "\n- **ModelMarker** — Appears only in model output.\n"
         write(self.repo, "GLOSSARY.md", old)
         self.base = commit(self.repo, "add glossary")
         for filename in ("storybook-index.json", "storybook-index.raw.json"):
@@ -138,8 +157,19 @@ class InspectTests(unittest.TestCase):
         self.spec("glossary", [locator("glossary-md", "GLOSSARY.md")])
         write_json(spec_path, dict(vc.read_json(spec_path), target_doc_id="getting-started/glossary"))
         self.spec("anchor", [locator("anchor", "edited.ts", 2)])
+        self.published_bundle("anchor")
+        self.published_bundle("glossary")
         for name, content in render_glossary_files(parse_glossary(old), repository=REPOSITORY, revision=self.base).items():
-            write(self.hub, folder / name, content)
+            write(self.hub, folder / name, content.replace("status: draft", "status: reviewed"))
+        write(self.hub, DOCS / "demotionmarker.mdx", (
+            f"---\ntitle: Reviewed page\nstatus: reviewed\nfeature_bundle: anchor\n"
+            f"source_repository: {REPOSITORY}\nsource_revision: {self.base}\n---\n\n"
+            f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="edited.ts" lines="L2" />\n'
+        ))
+        # A published page can outlive a missing approval bundle.
+        git(self.hub, "init", "-b", "main")
+        (self.hub / "atlas/bundles/glossary.json").unlink()
+        commit(self.hub, "publish reviewed glossary without its bundle")
 
         write(self.repo, "GLOSSARY.md", new)
         write(self.repo, "edited.ts", "prefix\nnext\nstay\nend\n")
@@ -147,7 +177,8 @@ class InspectTests(unittest.TestCase):
         git(self.repo, "update-ref", "refs/remotes/origin/main", head)
         write(self.repo, "GLOSSARY.md", old)  # A dirty checkout must not leak into the generation.
         out = self.path / "glossary-sync"
-        self.assertEqual(inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)["decision"], "publish")
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "publish")
         tree = out / "tree"
         bundle = vc.read_json(tree / "atlas/bundles/glossary.json")
         spec = vc.read_json(tree / "atlas/specs/glossary.json")
@@ -160,7 +191,23 @@ class InspectTests(unittest.TestCase):
         self.assertNotIn("Old definition.", topic)
         self.assertIn("Appears in the projected sync log.", topic)
         self.assertIn("](/docs/decisions-operations/sync-log/", topic)
+        demotion_term = next(line for line in topic.splitlines() if line.startswith("| **demotionmarker** "))
+        self.assertIn("](/docs/decisions-operations/sync-log/", demotion_term)
+        self.assertIn("status: draft", topic)
+        self.assertIn({
+            "page": (folder / "platform-architecture.mdx").as_posix(),
+            "reason": "invalid prior status record",
+            "citations": [],
+        }, impact["page_demotions"])
         self.assertIn("Old definition.", (self.hub / folder / "platform-architecture.mdx").read_text())
+        shutil.copytree(tree, self.hub, dirs_exist_ok=True)
+        log = self.hub / DOCS / f"decisions-operations/sync-log/{BATCH}-features-anchor.mdx"
+        log.write_text(log.read_text().replace("\n</details>\n", "\n## 모델 초안\n\nModelMarker\n\n</details>\n"))
+        commit(self.hub, "publish glossary projection and sync logs")
+        args = ["--repo-dir", str(self.repo), "--hub-root", str(self.hub)]
+        self.assertEqual(glossary_main([*args, "--check"]), 0)
+        self.assertEqual(glossary_main(args), 0)
+        self.assertEqual((self.hub / folder / "platform-architecture.mdx").read_text(), topic)
 
     def database_fixture(self):
         schema = "apps/platform-api/src/db/schema/finding.ts"
@@ -239,6 +286,35 @@ export function register(app) {
         self.assertEqual(page_verification(tree, "finding.mdx"), ("draft", None))
         self.assertEqual(page_verification(tree, "core.mdx"), ("verified", "2026-11-24"))
         self.assertIn("Database reference inputs changed (1 paths)", (out / "summary.md").read_text())
+        log, = (tree / DOCS / "decisions-operations/sync-log").glob("*.mdx")
+        self.assertEqual(log.stem, f"{BATCH}-status-review-{head}")
+        self.assertIn("finding.mdx", html.unescape(log.read_text()))
+        self.assertFalse((out / "proposals").exists())
+        projected = self.path / "migration-projection"
+        shutil.copytree(self.hub, projected)
+        shutil.copytree(tree, projected, dirs_exist_ok=True)
+        self.assertEqual(validate(projected / DOCS, evidence_root=projected), [])
+
+    def test_database_worktree_approval_cannot_upgrade_a_committed_draft(self):
+        self.database_fixture()
+        finding = self.hub / DATABASE_DOCS / "finding.mdx"
+        draft = finding.read_text().replace("status: verified", "status: draft")
+        draft = re.sub(r"(?m)^verified_at: .*\n", "", draft)
+        finding.write_text(draft)
+        git(self.hub, "init", "-b", "main")
+        published = commit(self.hub, "publish draft")
+        finding.write_text(mark_verified(draft, "2026-11-24"))
+
+        write(self.repo, "apps/platform-api/migrations/9999_fixture.sql", "SELECT 1;\n")
+        head = commit(self.repo, "trigger database regeneration")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "database-draft"
+        outputs = self.path / "workflow-outputs"
+        impact = inspect_from_baseline(self.repo, REPOSITORY, head, self.hub, out, BATCH, github_output=outputs)
+        self.assertEqual(impact["decision"], "publish")
+        self.assertIn(f"hub_sha={published}", outputs.read_text().splitlines())
+        self.assertEqual(page_verification(out / "tree", "finding.mdx"), ("draft", None))
+        self.assertEqual(page_verification(out / "tree", "core.mdx"), ("verified", "2026-11-24"))
 
     def test_database_changed_route_drafts_only_its_page_and_stays_draft_on_replay(self):
         self.database_fixture()
@@ -514,6 +590,8 @@ export function register(app) {
         self.spec("stable", [locator("moved", "rename.ts", 2, 2), locator("same", "unchanged.ts", 1),
                              dict(ref="story", kind="storybook", story_id="test--default")])
         self.spec("review", [locator("edit", "edited.ts", 2), dict(ref="endpoint", kind="endpoint", endpoint_id="find")])
+        self.published_bundle("stable")
+        self.published_bundle("review")
         catalog = {"catalog_id": "review", "bundle_id": "review", "repository": REPOSITORY, "revision": self.base,
                    "edges": [], "nodes": [{
                        "id": "node", "kind": "document", "title": "Example", "description": "Fixture",
@@ -532,9 +610,11 @@ export function register(app) {
         stable_text = opening + examples + f"{moved}\r\n{story}\r\n"
         stable_page = self.hub / DOCS / "features/stable/index.mdx"
         stable_page.parent.mkdir(parents=True)
-        stable_page.write_bytes(stable_text.encode())
+        stable_opening = opening.replace("status: verified", "status: verified\r\nfeature_bundle: stable")
+        stable_page.write_bytes(stable_text.replace(opening, stable_opening).encode())
         review_page = self.hub / DOCS / "features/review.mdx"
-        review_page.write_bytes((opening + changed + "\r\n").encode())
+        review_opening = opening.replace("status: verified", "status: verified\r\nfeature_bundle: review")
+        review_page.write_bytes((review_opening + changed + "\r\n").encode())
 
         result = self.path / "result"
         impact = inspect(self.repo, REPOSITORY, self.head, self.hub, result, BATCH)
@@ -546,12 +626,12 @@ export function register(app) {
         self.assertFalse(impact["storybook"]["reverified"])
         tree = result / "tree"
         self.assertEqual((tree / stable_page.relative_to(self.hub)).read_bytes().decode(),
-                         opening.replace(self.base, self.head)
+                         stable_opening.replace(self.base, self.head)
                          + examples
                          + moved.replace(self.base, self.head).replace("rename.ts", "moved.ts").replace("L2-L2", "L3-L3")
                          + "\r\n" + story.replace(" />", f' batchRev="{self.head}" />') + "\r\n")
         self.assertEqual((tree / review_page.relative_to(self.hub)).read_bytes().decode(),
-                         opening.replace("status: verified", "status: draft").replace(self.base, self.head)
+                         review_opening.replace("status: verified", "status: draft").replace(self.base, self.head)
                          .replace("verified_at: '2026-11-24'\r\n", "") + changed.replace(self.base, self.head)
                          .replace('status="verified"', 'status="unknown"') + "\r\n")
         node = vc.read_json(tree / "atlas/catalog/review.json")["nodes"][0]
@@ -631,8 +711,39 @@ export function register(app) {
         self.assertIn(f"source_revision: {self.head}", (projected / page).read_text())
         self.assertEqual(validate(projected / DOCS, evidence_root=projected), [])
         self.assertEqual(files[PLATFORM_MODEL].decode(), model.replace(
-            f"{self.base}/rename.ts?plain=1#L2", f"{self.head}/moved%20file.ts?plain=1#L3", 2,
+            f"{self.base}/rename.ts?plain=1#L2", f"{self.head}/moved%20file.ts?plain=1#L3", 3,
         ))
+        impact = vc.read_json(out / "impact.json")
+        self.assertIn({"page": page.as_posix(), "citations": [f"LikeC4 platform/index · analytics · {changed}"]},
+                      impact["unresolved_diagram_evidence"])
+
+    def test_likec4_compares_the_published_view_and_advances_unknown_node_evidence(self):
+        page = self.likec4_fixture("rename.ts", 2)
+        self.published_bundle("review")
+        model = self.hub / PLATFORM_MODEL
+        diagram = model.read_text().replace("evidenceStatus 'verified'", "evidenceStatus 'unknown'")
+        model.write_text(diagram.replace("  }\n}\nviews", "  }\n  target = system\n  example -> target 'Reads'\n}\nviews"))
+        mdx = self.hub / page
+        citation = f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="rename.ts" lines="L2" />'
+        mdx.write_text(mdx.read_text().replace("status: draft", "status: reviewed") + "\n" + citation + "\n")
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the view and its citation")
+
+        clean = self.path / "clean-diagram"
+        stable = inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, clean, BATCH)
+        self.assertNotIn("page_demotions", stable)
+        new_url = f"https://github.com/{REPOSITORY}/blob/{self.head}/moved.ts#L3"
+        self.assertIn(new_url, (clean / "tree" / PLATFORM_MODEL).read_text())
+        content = (clean / "tree" / page).read_text()
+        self.assertIn("status: reviewed", content)
+        self.assertIn(f'rev="{self.head}" path="moved.ts" lines="L3"', content)
+
+        model.write_text(model.read_text().replace("'Example'", "'Changed node title'"))
+        dirty = self.path / "dirty-diagram"
+        changed = inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, dirty, BATCH)
+        self.assertIn("status: draft", (dirty / "tree" / page).read_text())
+        self.assertIn({"page": page.as_posix(), "reason": "cited evidence changed",
+                       "citations": ["LikeC4 platform/index"]}, changed["page_demotions"])
 
     def test_inspect_leaves_other_repository_link_on_verified_node(self):
         self.likec4_fixture("rename.ts", 2)
@@ -648,6 +759,68 @@ export function register(app) {
         self.assertEqual(files[PLATFORM_MODEL].decode(), model.replace(
             f"{self.base}/rename.ts#L2", f"{self.head}/moved.ts#L3",
         ))
+
+    def test_source_bound_page_uses_default_sample_likec4_model(self):
+        page = self.likec4_fixture("rename.ts", 2)
+        (self.hub / PLATFORM_MODEL).unlink()
+        sample = Path("atlas/models/sample/sample.c4")
+        write(self.hub, sample, (ROOT / sample).read_text())
+        mdx = self.hub / page
+        mdx.write_text(mdx.read_text().replace(' model="platform"', "").replace("status: draft", "status: reviewed"))
+        self.published_bundle("review")
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the sample view")
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+
+        out = self.path / "sample-view"
+        impact = inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        projected = (out / "tree" / page).read_text()
+        self.assertIn("status: reviewed", projected)
+        self.assertIn(f"source_revision: {self.head}", projected)
+        self.assertNotIn("page_demotions", impact)
+
+    def test_unresolved_optional_likec4_link_does_not_repeat_a_demotion(self):
+        write(self.repo, "optional.ts", "original evidence\n")
+        self.database_fixture()
+        page = self.likec4_fixture("optional.ts", 1)
+        self.spec("review", [locator("stable", "unchanged.ts", 1)])
+        self.published_bundle("review")
+        model = self.hub / PLATFORM_MODEL
+        model.write_text(model.read_text().replace("evidenceStatus 'verified'", "evidenceStatus 'unknown'"))
+        mdx = self.hub / page
+        mdx.write_text(mdx.read_text().replace("status: draft", "status: reviewed"))
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the page with a resolvable optional link")
+        url = f"https://github.com/{REPOSITORY}/blob/{self.base}/optional.ts#L1"
+        citation = f"LikeC4 platform/index · example · {url}"
+        migration = "apps/platform-api/migrations"
+        log = DOCS / "decisions-operations/sync-log"
+
+        write(self.repo, "optional.ts", "changed evidence\n")
+        write(self.repo, f"{migration}/9998_first.sql", "-- first migration\n")
+        head = commit(self.repo, "change the optional evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "first-pin"
+        first = inspect_from_baseline(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        tree = out / "tree"
+        self.assertIn("status: draft", (tree / page).read_text())
+        self.assertIn({"page": page.as_posix(), "reason": "citation could not be resolved", "citations": [citation]},
+                      first["page_demotions"])
+        self.assertTrue((tree / log / f"{BATCH}-status-review-{head}.mdx").is_file())
+        shutil.copytree(tree, self.hub, dirs_exist_ok=True)
+        commit(self.hub, "publish the first pin")
+
+        write(self.repo, f"{migration}/9999_second.sql", "-- second migration\n")
+        head = commit(self.repo, "advance the migration pin")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "second-pin"
+        second = inspect_from_baseline(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(second["decision"], "publish")
+        self.assertIn("status: draft", (out / "tree" / page).read_text())
+        self.assertNotIn("page_demotions", second)
+        self.assertEqual(second["unresolved_diagram_evidence"], [{"page": page.as_posix(), "citations": [citation]}])
+        self.assertIn(escape_text(citation), (out / "summary.md").read_text())
+        self.assertFalse((out / "tree" / log).exists())
 
     def test_inspect_refuses_required_link_outside_managed_model_file(self):
         self.likec4_fixture("rename.ts", 2)
@@ -677,6 +850,13 @@ export function register(app) {
     def test_missing_overrides_review_and_writes_only_reports(self):
         self.spec("missing", [locator("gone", "edited.ts", 4)])
         self.spec("changed", [locator("edit", "edited.ts", 2)])
+        self.published_bundle("missing")
+        page = DOCS / "features/missing.mdx"
+        write(self.hub, page, (
+            f"---\ntitle: Missing\nstatus: verified\nfeature_bundle: missing\nsource_repository: {REPOSITORY}\n"
+            f"source_revision: {self.base}\nverified_at: '2026-11-24'\n---\n"
+            f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="edited.ts" lines="L4" />\n'
+        ))
         out = self.path / "result"
         report = inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
         self.assertEqual(report["decision"], "hold")
@@ -684,6 +864,9 @@ export function register(app) {
         summary = (out / "summary.md").read_text()
         self.assertIn("A maintainer must re-pin this document by hand", summary)
         self.assertIn("gone: missing", summary)
+        self.assertEqual(report["page_demotions"], [{
+            "page": page.as_posix(), "reason": "citation could not be resolved (batch held)", "citations": ["edited.ts#L4"],
+        }])
 
     def test_deleted_snapshot_entry_is_missing(self):
         write_json(self.repo / self.endpoint, [])
@@ -719,10 +902,12 @@ export function register(app) {
 
     def test_badges_follow_changed_evidence_in_the_same_claim(self):
         self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1)])
+        self.published_bundle("review")
         badge = "<EvidenceStatus status = 'verified' />"
         changed = f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="edited.ts" lines="L2" />'
         unchanged = changed.replace("edited.ts", "unchanged.ts").replace("L2", "L1")
-        intro = "---\ntitle: Test\nstatus: draft\n---\n"
+        intro = (f"---\ntitle: Test\nstatus: draft\nfeature_bundle: review\n"
+                 f"source_repository: {REPOSITORY}\nsource_revision: {self.base}\n---\n")
         layouts = {
             "features/finding/index.mdx": (
                 f"| Status | Source |\n| --- | --- |\n| {badge} | {changed} |\n| {badge} | {unchanged} |\n"
@@ -795,6 +980,7 @@ export function register(app) {
     def test_verification_dates_require_prior_catalog_verification_and_head_evidence(self):
         self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1),
                              dict(ref="story", kind="storybook", story_id="test--default")])
+        self.published_bundle("review")
         unknown = dict(id="unknown", kind="document", title="Example", description="Fixture",
                        owner={"repository": REPOSITORY}, status="unknown", evidence_refs=["stable"],
                        revision=self.base, sensitivity="public", verified_at=None, reason="Not checked")
@@ -803,7 +989,7 @@ export function register(app) {
                    dict(catalog_id="review", bundle_id="review", repository=REPOSITORY, revision=self.base,
                         edges=[], nodes=[unknown, verified]))
         opening = (f"---\ntitle: Example\nstatus: verified\nsource_repository: {REPOSITORY}\n"
-                   f"source_revision: {self.base}\nverified_at: '2026-11-24'\n---\n")
+                   f"source_revision: {self.base}\nverified_at: '2026-11-24'\nfeature_bundle: review\n---\n")
         refs = {
             "no-source": "",
             "story-only": f'<SourceRef kind="storybook" storyId="test--default" rev="{self.base}" />',
@@ -816,14 +1002,224 @@ export function register(app) {
         tree = out / "tree"
         nodes = vc.read_json(tree / "atlas/catalog/review.json")["nodes"]
         with self.subTest(item="catalog"):
-            self.assertEqual([node["verified_at"] for node in nodes], [None, BATCH + "T00:00:00Z"])
-        for name, expected in (("no-source", "2026-11-24"), ("story-only", "2026-11-24"), ("checked", BATCH)):
+            self.assertEqual([node["verified_at"] for node in nodes], [None, "2026-11-24T00:00:00Z"])
+        for name, expected in (("no-source", "2026-11-24"), ("story-only", "2026-11-24"), ("checked", "2026-11-24")):
             with self.subTest(name=name):
                 self.assertIn(f"verified_at: '{expected}'", (tree / DOCS / f"{name}.mdx").read_text())
+
+    def test_shared_bundle_preserves_only_published_claims_with_unchanged_evidence(self):
+        self.spec("review", [locator("edit", "edited.ts", 2), locator("move", "rename.ts", 2)])
+        self.published_bundle("review")
+        git(self.hub, "init", "-b", "main")
+        page_dir = DOCS / "features/review"
+        intro = (
+            f"---\ntitle: Test\nstatus: verified\nfeature_bundle: review\n"
+            f"source_repository: {REPOSITORY}\nsource_revision: {self.base}\nverified_at: '2026-11-24'\n---\n\n"
+        )
+        badge = '<EvidenceStatus status="verified" />'
+        for name in ("moved", "changed", "edited-prose", "missing-date"):
+            citation = "edited.ts" if name == "changed" else "rename.ts"
+            source = f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="{citation}" lines="L2" />'
+            text = intro + f"<details>\n<summary>Claim</summary>\n\n😀 Original {badge}\n\n{source}\n\n</details>\n"
+            if name == "missing-date":
+                text = text.replace("verified_at: '2026-11-24'\n", "")
+            write(self.hub, page_dir / f"{name}.mdx", text)
+        commit(self.hub, "publish baseline review")
+        edited_path = self.hub / page_dir / "edited-prose.mdx"
+        edited_path.write_text(edited_path.read_text().replace("Original", "Revised"))
+
+        out = self.path / "mixed"
+        impact = inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        projected = out / "tree" / page_dir
+        stable = (projected / "moved.mdx").read_text()
+        self.assertIn("verified_at: '2026-11-24'", stable)
+        self.assertIn(badge, stable)
+        self.assertIn('path="moved.ts" lines="L3"', stable)
+        for name in ("changed", "edited-prose", "missing-date"):
+            text = (projected / f"{name}.mdx").read_text()
+            self.assertIn("status: draft", text)
+            self.assertNotIn("verified_at:", text)
+        for name in ("changed", "edited-prose"):
+            self.assertIn('<EvidenceStatus status="unknown" />', (projected / f"{name}.mdx").read_text())
+        reported = {(Path(row["page"]).stem, row["reason"]): row["citations"] for row in impact["page_demotions"]}
+        self.assertEqual(reported["changed", "cited evidence changed"], ["edited.ts#L2"])
+        self.assertIn(("edited-prose", "published claim text changed"), reported)
+        self.assertIn(("missing-date", "invalid prior status record"), reported)
+
+        shutil.copytree(out / "tree", self.hub, dirs_exist_ok=True)
+        commit(self.hub, "publish mixed statuses")
+        write(self.repo, "edited.ts", "prefix\nthird version\nstay\nend\n")
+        head = commit(self.repo, "change the already drafted claim again")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        replay = self.path / "mixed-again"
+        later = inspect(self.repo, REPOSITORY, head, self.hub, replay, BATCH)
+        self.assertNotIn("page_demotions", later)
+        for page in projected.glob("*.mdx"):
+            base_fields = yaml.safe_load(page.read_text().split("---", 2)[1])
+            head_fields = yaml.safe_load((replay / "tree" / page_dir / page.name).read_text().split("---", 2)[1])
+            for key in ("status", "verified_at"):
+                self.assertEqual(base_fields.get(key), head_fields.get(key))
+
+    def test_verified_badges_compare_resolved_reference_links_in_document_context(self):
+        self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1)])
+        self.published_bundle("review")
+        relative = DOCS / "features/review.mdx"
+        source = f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="unchanged.ts" lines="L1" />'
+        badge = '<EvidenceStatus status="verified" />'
+        page = write(self.hub, relative, (
+            f"---\ntitle: Claims\nstatus: reviewed\nfeature_bundle: review\n"
+            f"source_repository: {REPOSITORY}\nsource_revision: {self.base}\n---\n\n"
+            f"## Resolved destination\n\n- Claim [policy][policy] {badge} {source}\n\n"
+            f"## Unchanged claim\n\n- Repeated claim {badge} {source}\n\n"
+            f"## Original context\n\n- Repeated claim {badge} {source}\n\n"
+            "[policy]: https://example.com/old-policy\n"
+        ))
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the claims")
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+        original = page.read_text()
+        page.write_text(original.replace("/old-policy", "/new-policy"))
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+        out = self.path / "new-definition"
+        inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        text = (out / "tree" / relative).read_text()
+        self.assertIn("status: draft", text)
+        self.assertIn('Claim [policy][policy] <EvidenceStatus status="unknown" />', text)
+        self.assertEqual(text.count(badge), 2)
+
+        page.write_text(original.replace("## Original context", "## Different context"))
+        out = self.path / "new-context"
+        inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        text = (out / "tree" / relative).read_text()
+        self.assertIn('## Different context\n\n- Repeated claim <EvidenceStatus status="unknown" />', text)
+        self.assertEqual(text.count(badge), 2)
+
+        page.write_text(original.replace("## Resolved destination", "Independent introduction.\n\n## Resolved destination"))
+        out = self.path / "new-introduction"
+        inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        text = (out / "tree" / relative).read_text()
+        self.assertIn("status: draft", text)
+        self.assertEqual(text.count(badge), 3)
+
+    def test_visible_menus_badge_compares_claim_outside_disclosure(self):
+        relative = DOCS / "platform-foundation/permissions/blocked-screen.mdx"
+        original = (ROOT / relative).read_text()
+        row = next(line for line in original.splitlines() if line.startswith("|") and "`visibleMenus`" in line)
+        refs = re.findall(r'rev="([0-9a-f]{40})" path="([^"]+)" lines="L(\d+)-L(\d+)"', row)
+        locators = [locator(f"source-{index}", path, int(first), int(last))
+                    for index, (_, path, first, last) in enumerate(refs)]
+        for _, path, _, last in refs:
+            write(self.repo, path, "fixture evidence\n" * int(last))
+        self.base = commit(self.repo, "record the visibleMenus citation fixtures")
+        for filename in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / filename).unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("permissions", [*locators, locator("trigger", "edited.ts", 2)])
+        self.published_bundle("permissions")
+        opening = original.split("---", 2)[1].replace(refs[0][0], self.base)
+        row = row.replace(refs[0][0], self.base)
+
+        def disclosure(text):
+            return re.search(r"<details>.*?</details>", text)[0]
+
+        page = write(self.hub, relative, f"---{opening}---\n\n| 화면에서 하는 일 | 구현 예시 |\n| --- | --- |\n{row}\n")
+        item = write(self.hub, relative.with_name("menu-list.mdx"),
+                     f"---{opening}---\n\n- Menu visibility\n\n  The sidebar hides inaccessible menus. {disclosure(row)}\n")
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the visibleMenus disclosures")
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+
+        for path, before, after in (
+            (page, "화면이 열 수 없는 메뉴를 숨깁니다.", "화면이 모든 메뉴를 숨깁니다."),
+            (item, "hides inaccessible menus", "hides all menus"),
+        ):
+            original = path.read_text()
+            changed = original.replace(before, after)
+            self.assertNotEqual(changed, original)
+            self.assertEqual(disclosure(changed), disclosure(original))
+            path.write_text(changed)
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+        write(self.repo, "edited.ts", "prefix\ntrigger a publish\nstay\nend\n")
+        head = commit(self.repo, "trigger a pin change with independent evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "changed-row"
+        impact = inspect_from_baseline(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        for path in (page, item):
+            relative = path.relative_to(self.hub)
+            with self.subTest(page=relative):
+                projected = (out / "tree" / relative).read_text()
+                self.assertIn('<EvidenceStatus status="unknown" />', disclosure(projected))
+                self.assertIn({"page": relative.as_posix(), "reason": "published claim text changed", "citations": []},
+                              impact["page_demotions"])
+
+    def test_only_page_rendering_changed_props_consumes_the_prop_snapshot(self):
+        source = "Card.tsx"
+        code = ("export interface CardProps {\n  tone: 'blue';\n  label: string;\n}\n"
+                "export function Card(props: CardProps) {}\n")
+        write(self.repo, source, code)
+        self.base = commit(self.repo, "add component")
+        for name in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / name).unlink()
+        extraction = self.hub / "atlas/specs/components.json"
+        write_json(extraction, dict(repository=REPOSITORY, revision=self.base, components=[
+            dict(name="Card", package="@example/ui", source_path=source, props_type="CardProps"),
+        ]))
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS, components_spec=extraction)
+        snapshot_path = self.hub / SNAPSHOTS / "component-props.json"
+        snapshot = vc.read_json(snapshot_path)
+        snapshot["snapshot"]["locator"] = extraction.relative_to(self.hub).as_posix()
+        write_json(snapshot_path, snapshot)
+        self.spec("review", [
+            locator("export", source, 5),
+            dict(ref="tone", kind="component_prop", component="Card", prop="tone"),
+            dict(ref="label", kind="component_prop", component="Card", prop="label"),
+        ])
+        spec = self.hub / "atlas/specs/review.json"
+        write_json(spec, dict(vc.read_json(spec), bundle_id="review-v1"))
+        self.published_bundle("review")
+        write_json(self.hub / "atlas/catalog/review.json", dict(
+            catalog_id="review", bundle_id="review-v1", repository=REPOSITORY, revision=self.base, edges=[],
+            nodes=[dict(id=ref, kind="document", title=ref, description="fixture", owner={"repository": REPOSITORY},
+                        status="verified", evidence_refs=[ref], revision=self.base, sensitivity="public",
+                        verified_at="2026-11-24T00:00:00Z") for ref in ("tone", "label")],
+        ))
+        intro = (
+            f"---\ntitle: Card\nstatus: verified\nfeature_bundle: review\n"
+            f"source_repository: {REPOSITORY}\nsource_revision: {self.base}\nverified_at: '2026-11-24'\n---\n\n"
+        )
+        pages = DOCS / "features/review"
+        write(self.hub, pages / "with-props.mdx", intro + '<PropsTable component="Card" />\n')
+        write(self.hub, pages / "export-only.mdx", intro +
+              f'<SourceRef kind="git" repo="{REPOSITORY}" rev="{self.base}" path="{source}" lines="L5" />\n')
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve component evidence")
+        snapshot_path.write_text("Dirty worktree snapshot")
+        write(self.repo, source, "// shifted\n" + code.replace("'blue'", "'red'"))
+        self.head = commit(self.repo, "move export and change one prop")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
+        out = self.path / "props"
+        result = inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        projected = out / "tree" / pages
+        self.assertIn("status: draft", (projected / "with-props.mdx").read_text())
+        self.assertIn("status: verified", (projected / "export-only.mdx").read_text())
+        self.assertIn('lines="L6"', (projected / "export-only.mdx").read_text())
+        tone, label = vc.read_json(out / "tree/atlas/catalog/review.json")["nodes"]
+        self.assertEqual((tone["status"], tone["verified_at"]), ("unknown", None))
+        self.assertEqual((label["status"], label["verified_at"]), ("verified", "2026-11-24T00:00:00Z"))
+        self.assertIn({
+            "page": (pages / "with-props.mdx").as_posix(), "reason": "cited evidence changed", "citations": ["Card.tone"],
+        }, result["page_demotions"])
+        catalog, = [row for row in result["page_demotions"] if row.get("claim_id")]
+        self.assertEqual((catalog["page"], catalog["claim_id"]), ("atlas/catalog/review.json", "tone"))
+        self.assertEqual(catalog["citations"], ["tone: Card.tsx#L2 → Card.tsx#L3"])
+        self.assertIn("§ tone", html.unescape((out / "summary.md").read_text()))
+        log, = (out / "tree" / DOCS / "decisions-operations/sync-log").glob("*.mdx")
+        self.assertIn("§ tone", html.unescape(log.read_text()))
 
     def test_carried_storybook_tags_keep_observed_verification_and_validate(self):
         self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1),
                              dict(ref="story", kind="storybook", story_id="test--default")])
+        self.published_bundle("review")
         page = DOCS / "storybook.mdx"
         opening = (f"---\ntitle: Example\nstatus: verified\nsource_repository: {REPOSITORY}\n"
                    f"source_revision: {self.base}\nverified_at: '2026-11-24'\nfeature_bundle: review\n---\n")
@@ -856,6 +1252,7 @@ export function register(app) {
     def test_carried_storybook_catalog_item_keeps_observed_verification(self):
         self.spec("review", [locator("edit", "edited.ts", 2),
                              dict(ref="story", kind="storybook", story_id="test--default")])
+        self.published_bundle("review")
         node = dict(id="story", kind="story", title="Example", description="Fixture",
                     owner={"repository": REPOSITORY}, status="verified", evidence_refs=["story"],
                     revision=self.base, sensitivity="public", verified_at="2026-11-24T00:00:00Z")
@@ -899,7 +1296,7 @@ export function register(app) {
         self.assertEqual(later["changed_paths"], [])
         self.assertIn("1 uncitable non-UTF-8 path", (next_out / "summary.md").read_text())
 
-    def test_conflicting_snapshot_locator_still_invalidates_the_git_claim(self):
+    def test_git_ref_uses_its_exact_locator_when_a_snapshot_ref_overlaps(self):
         old = dict(kind="git", repository=REPOSITORY, revision=self.base, path="edited.ts", start_line=2)
         old_route = dict(old, kind="route", locator="edited.ts#L2")
         git_source = dict(kind="git", old=old, new=dict(old, revision=self.head, start_line=3), classification="moved")
@@ -907,8 +1304,8 @@ export function register(app) {
                         classification="changed")
         for sources in ([git_source, snapshot], [snapshot, git_source]):
             with self.subTest(sources=sources):
-                [(locator_fields, changed, authority)] = index_refs([{"sources": sources}]).values()
-                self.assertEqual((locator_fields["lines"], changed, authority), ("L3", True, "git"))
+                [(locator_fields, authority)] = index_refs([{"sources": sources}]).values()
+                self.assertEqual((locator_fields["lines"], authority), ("L3", "git"))
 
 
 class RenderTests(unittest.TestCase):

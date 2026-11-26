@@ -272,6 +272,11 @@ TAB_TAGS = {"Tabs", "Tab", "CodeBlockTabs", "CodeBlockTab"}
 HIDDEN_ATTRIBUTES = {"hidden", "aria-hidden"}
 
 
+def starts_claim(node):
+    return (node["type"] in CLAIM_NODES or node["type"] == "heading"
+            or node.get("name") in HEADING_TAGS or node.get("name") == "details")
+
+
 def extract_mdx(sources: list[str]) -> list[dict]:
     """Use the Node gate's frontmatter and MDX parser for the entire batch."""
     parser = ROOT / "apps/docs/scripts/check-mdx.mjs"
@@ -406,23 +411,27 @@ def export_diagram_model(directory: Path, model: str) -> dict:
         return read_json(output)
 
 
-def verified_diagram_nodes(data: dict, model: str, view_id: str):
+def diagram_nodes(data: dict, model: str, view_id: str):
     if view_id not in data["views"]:
         raise ValueError(f"unknown LikeC4 view: {model}/{view_id}")
     for node in data["views"][view_id]["nodes"]:
         model_ref = node.get("modelRef")
         element = data["elements"].get(model_ref, {})
-        if any(entry.get("metadata", {}).get("evidenceStatus") == "verified" for entry in (node, element)):
-            # Check both the model's locators and any links resolved on the rendered node.
-            links = dict.fromkeys(
-                link["url"] for entry in (element, node) for link in entry.get("links", [])
-            )
-            yield node["id"], model_ref, links
+        verified = any(entry.get("metadata", {}).get("evidenceStatus") == "verified" for entry in (node, element))
+        links = dict.fromkeys(link["url"] for entry in (element, node) for link in entry.get("links") or ())
+        yield node["id"], model_ref, links, verified
+
+
+def verified_diagram_nodes(data: dict, model: str, view_id: str):
+    for node_id, model_ref, links, verified in diagram_nodes(data, model, view_id):
+        if verified:
+            yield node_id, model_ref, links
 
 
 class SourceResolver:
     def __init__(self, root: Path):
         self.atlas = root / "atlas"
+        self.models = self.atlas / "models"
         self.repositories = {
             repository_key(repo) for repo in read_json(root / "automation/policy/sources.json")["repositories"]
         }
@@ -431,12 +440,15 @@ class SourceResolver:
         self.component_props = None
         self.diagram_models = {}
 
-    def verified_view_nodes(self, model: str, view_id: str):
+    def diagram_model(self, model: str):
         if model not in {"sample", "platform"}:
             raise ValueError(f"unknown LikeC4 model: {model}")
         if model not in self.diagram_models:
-            self.diagram_models[model] = export_diagram_model(self.atlas / "models" / model, model)
-        for node_id, _, links in verified_diagram_nodes(self.diagram_models[model], model, view_id):
+            self.diagram_models[model] = export_diagram_model(self.models / model, model)
+        return self.diagram_models[model]
+
+    def verified_view_nodes(self, model: str, view_id: str):
+        for node_id, _, links in verified_diagram_nodes(self.diagram_model(model), model, view_id):
             yield node_id, links
 
     def load_bundle(self, name: str, page: dict) -> list[dict]:
@@ -621,7 +633,7 @@ class SourceResolver:
                     (attribute.get("name") or "").lower() in HIDDEN_ATTRIBUTES
                     for attribute in node.get("attributes", [])
                 )
-            if kind in CLAIM_NODES or kind == "heading" or tag in HEADING_TAGS or tag == "details":
+            if starts_claim(node):
                 claim = id(node)
             if kind == "paragraph" or tag == "summary":
                 block = id(node)

@@ -14,6 +14,9 @@ import re
 import subprocess
 import sys
 
+from automation.published import published_tree
+from automation.verification import compare_claims, record_demotion
+
 from ._db_migrations import apply_migrations
 from ._db_routes import TRACE_INPUT, trace_routes
 from ._git import validate_revision
@@ -640,19 +643,20 @@ def is_database_input(path):
                           and path.endswith(".ts") and "/__tests__/" not in path and not path.endswith(".test.ts")))
 
 
-def verification_for(repo, baseline, catalog, bundle, pages):
+def verification_for(repo, baseline, catalog, bundle, pages, *, demotions=None):
     prior_bundle_path = baseline / "atlas/bundles/database.json"
     prior_catalog_path = baseline / CATALOG_DIR / "catalog.json"
-    if not prior_bundle_path.is_file() or not prior_catalog_path.is_file():
-        return {}, []
-    prior_bundle = json.loads(prior_bundle_path.read_text(encoding="utf-8"))
-    prior_catalog = json.loads(prior_catalog_path.read_text(encoding="utf-8"))
-    if any(prior_catalog[key] != prior_bundle[key] for key in ("repository", "revision")):
+    prior_bundle = json.loads(prior_bundle_path.read_text(encoding="utf-8")) if prior_bundle_path.is_file() else None
+    prior_catalog = json.loads(prior_catalog_path.read_text(encoding="utf-8")) if prior_catalog_path.is_file() else None
+    if prior_catalog and prior_bundle and any(prior_catalog[key] != prior_bundle[key] for key in ("repository", "revision")):
         raise ValueError("Database baseline catalog and bundle disagree")
 
     @cache
     def blob(revision, path):
-        return read_pinned(repo, revision, path).encode("utf-8")
+        try:
+            return read_pinned(repo, revision, path).encode("utf-8")
+        except subprocess.CalledProcessError as exc:
+            raise FileNotFoundError(path) from exc
 
     verification = {}
     for name, candidate in pages.items():
@@ -660,11 +664,20 @@ def verification_for(repo, baseline, catalog, bundle, pages):
         if not name.endswith(".mdx") or not prior_page.is_file():
             continue
         published = prior_page.read_text(encoding="utf-8")
-        date = verified_date(published, prior_bundle)
-        if date and page_claim(published, prior_catalog, blob) == page_claim(candidate, catalog, blob):
+        date = verified_date(published, prior_bundle) if prior_catalog else None
+        if not date:
+            if re.search(r"(?m)^status: verified$", published.split("\n---\n", 1)[0]):
+                record_demotion(demotions, DOC_DIR / name, {"invalid prior status record": []})
+            continue
+        before, after = [], []
+        old_claim = page_claim(published, prior_catalog, blob, citations=before)
+        new_claim = page_claim(candidate, catalog, blob, citations=after)
+        if changes := compare_claims(old_claim, new_claim, before, after):
+            record_demotion(demotions, DOC_DIR / name, changes)
+        else:
             verification[name] = date
 
-    if prior_bundle["revision"] == bundle["revision"]:
+    if not prior_bundle or not prior_catalog or prior_bundle["revision"] == bundle["revision"]:
         return verification, []
     # Recollect the old routes with the current collector for the route-change summary.
     prior_snapshots = baseline / "atlas/snapshots" / bundle["repository"].split("/")[1]
@@ -679,12 +692,13 @@ def verification_for(repo, baseline, catalog, bundle, pages):
     return verification, route_changes
 
 
-def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None):
+def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None, directory_baseline=False, demotions=None):
     """Validate both output directories before writing generated assets."""
     catalog = collect(repo, snapshots, bundle["revision"])
     root = baseline if baseline is not None else out
     pages = render(catalog, bundle)
-    verification, route_changes = verification_for(repo, root, catalog, bundle, pages)
+    with published_tree(root, allow_directory=directory_baseline) as (published, _):
+        verification, route_changes = verification_for(repo, published, catalog, bundle, pages, demotions=demotions)
     for name, date in verification.items():
         pages[name] = mark_verified(pages[name], date)
     outputs = {
@@ -710,12 +724,15 @@ def main(argv=None):
     parser.add_argument("--bundle", type=Path, default=ROOT / "atlas/bundles/database.json")
     parser.add_argument("--out-dir", type=Path, default=ROOT, help="Hub root for generated outputs")
     parser.add_argument("--baseline", type=Path, help="Hub root containing the prior database bundle, snapshots and pages")
+    parser.add_argument("--directory-baseline", action="store_true",
+                        help="Use a trusted fixture directory when Hub Git metadata is absent")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     try:
         bundle = json.loads(args.bundle.read_text(encoding="utf-8"))
         catalog, route_changes = regenerate(args.repo_dir, args.snapshot_dir, bundle, args.out_dir,
-                                           check=args.check, baseline=args.baseline)
+                                           check=args.check, baseline=args.baseline,
+                                           directory_baseline=args.directory_baseline)
     except (KeyError, ValueError, OSError, subprocess.CalledProcessError) as exc:
         print(f"Database generation failed: {exc}", file=sys.stderr)
         return 1

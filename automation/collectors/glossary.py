@@ -7,16 +7,24 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
+
+import yaml
+
+from automation.collectors.db_schema_docs import normalize_evidence
+from automation.published import published_tree
+from automation.verification import compare_claims, record_demotion, reviewed_status, set_page_fields
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DOCS_DIR = ROOT / "apps/docs/content/docs"
 GLOSSARY_DIR = Path("getting-started/glossary")
-DEFAULT_OUT_DIR = DEFAULT_DOCS_DIR / GLOSSARY_DIR
 DEFAULT_SPEC_PATH = ROOT / "atlas/specs/glossary.json"
+GLOSSARY_BUNDLE = Path("atlas/bundles/glossary.json")
 DEFAULT_REPOSITORY = "hjung3113/analytics-platform"
 DEFAULT_REVISION = "5f443aeff4ab5bba800ba19374b51366f81b370d"
 GLOSSARY_PATH = "GLOSSARY.md"
+SYNC_LOG_DIR = Path("decisions-operations/sync-log")
 
 WORD_CHAR = r"A-Za-z0-9_가-힣"
 KOREAN_PARTICLES = (
@@ -453,6 +461,9 @@ def load_hub_pages(docs_dir: Path, *, overlay_dir: Path | None = None) -> list[H
         if relative.suffix != ".mdx" or relative == GLOSSARY_DIR.with_suffix(".mdx") or relative.is_relative_to(GLOSSARY_DIR):
             continue
         meta, body = _extract_frontmatter_and_body(path.read_text(encoding="utf-8"))
+        if relative.is_relative_to(SYNC_LOG_DIR):
+            # Publish can append model output after deterministic sync has finished.
+            body = body.partition("\n## 모델 초안\n")[0]
         title = meta.get("title") or path.stem
         description = meta.get("description", "")
         title_counts[title] = title_counts.get(title, 0) + 1
@@ -551,7 +562,7 @@ def _render_frontmatter(
         lines.append("full: true")
     lines.extend(
         [
-            "status: reviewed",
+            "status: draft",
             f"feature_bundle: {bundle_id}",
             f"source_repository: {repository}",
             f"source_revision: {revision}",
@@ -677,6 +688,50 @@ def default_revision_from_spec(spec_path: Path = DEFAULT_SPEC_PATH) -> tuple[str
     return DEFAULT_REPOSITORY, DEFAULT_REVISION, "glossary"
 
 
+def glossary_claim(text, bundle, read_blob):
+    matter, _, body = text[4:].partition("\n---\n")
+    fields = yaml.load(matter, Loader=yaml.BaseLoader)
+    # Generated Hub navigation and line labels do not change the verified prose.
+    body = re.sub(r"(?m)^(\| .*\[#L\d+\]\(https://github\.com/[^\n]+?\) \|)[^\n]*\|$", r"\1", body)
+    body = re.sub(r"\[#L\d+\]\(https://github\.com/", "[source](https://github.com/", body)
+    citations = []
+    normalized = normalize_evidence(body, bundle, read_blob, citations=citations)
+    prose = {key: value for key, value in fields.items() if key not in {"status", "verified_at", "source_revision"}}
+    return (prose, normalized), citations
+
+
+def glossary_statuses(published, files, bundle, read_blob, *, demotions=None):
+    prior_path = published / GLOSSARY_BUNDLE
+    prior_bundle = json.loads(prior_path.read_text(encoding="utf-8")) if prior_path.is_file() else None
+    statuses = {}
+    for name, candidate in files.items():
+        if not name.endswith(".mdx"):
+            continue
+        relative = DEFAULT_DOCS_DIR.relative_to(ROOT) / GLOSSARY_DIR / name
+        path = published / relative
+        statuses[name] = ("draft", None)
+        if not path.is_file():
+            continue
+        prior = path.read_text(encoding="utf-8")
+        fields = yaml.load(prior[4:].partition("\n---\n")[0], Loader=yaml.BaseLoader)
+        status = reviewed_status(fields, prior_bundle, bundle["bundle_id"])
+        if status:
+            old_claim, old_citations = glossary_claim(prior, prior_bundle, read_blob)
+            new_claim, new_citations = glossary_claim(candidate, bundle, read_blob)
+            changes = compare_claims(old_claim, new_claim, old_citations, new_citations)
+            if not changes:
+                statuses[name] = status
+        else:
+            changes = {"invalid prior status record": []} if fields.get("status") in {"reviewed", "verified"} else {}
+        record_demotion(demotions, relative, changes)
+    return statuses
+
+
+def apply_glossary_statuses(files, statuses):
+    for name, (status, verified_at) in statuses.items():
+        files[name] = set_page_fields(files[name], {"status": status, "verified_at": verified_at})
+
+
 def write_or_check(files: dict[str, str], out_dir: Path, *, check: bool, label: str = "glossary", preflight: bool = False) -> list[str]:
     """Check the output directory before writing, or report drift in check mode."""
     if out_dir.is_symlink() or (out_dir.exists() and not out_dir.is_dir()):
@@ -712,30 +767,47 @@ def write_or_check(files: dict[str, str], out_dir: Path, *, check: bool, label: 
 
 
 def main(argv: list[str] | None = None) -> int:
-    default_repo, default_rev, default_bundle = default_revision_from_spec()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-dir", type=Path, required=True, help="Local analytics-platform clone")
-    parser.add_argument("--repository", default=default_repo)
-    parser.add_argument("--revision", default=default_rev)
-    parser.add_argument("--bundle-id", default=default_bundle)
-    parser.add_argument("--docs-dir", type=Path, default=DEFAULT_DOCS_DIR)
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument("--hub-root", type=Path, default=ROOT)
+    parser.add_argument("--repository")
+    parser.add_argument("--revision")
+    parser.add_argument("--bundle-id")
+    parser.add_argument("--docs-dir", type=Path)
+    parser.add_argument("--out-dir", type=Path)
+    parser.add_argument("--directory-baseline", action="store_true",
+                        help="Use a trusted fixture directory when Hub Git metadata is absent")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
+    default_repo, default_rev, default_bundle = default_revision_from_spec(
+        args.hub_root / DEFAULT_SPEC_PATH.relative_to(ROOT))
+    repository = args.repository or default_repo
+    revision = args.revision or default_rev
+    bundle_id = args.bundle_id or default_bundle
+    hub_docs = args.hub_root / DEFAULT_DOCS_DIR.relative_to(ROOT)
+    docs_dir = args.docs_dir or hub_docs
+    out_dir = args.out_dir or hub_docs / GLOSSARY_DIR
 
     try:
-        raw_glossary = read_glossary_from_git(args.repo_dir, args.revision)
+        @cache
+        def read_blob(pin, path):
+            return read_glossary_from_git(args.repo_dir, pin, path).encode("utf-8")
+
+        raw_glossary = read_blob(revision, GLOSSARY_PATH).decode("utf-8")
         parsed = parse_glossary(raw_glossary)
-        hub_pages = load_hub_pages(args.docs_dir)
         files = render_glossary_files(
             parsed,
-            repository=args.repository,
-            revision=args.revision,
-            bundle_id=args.bundle_id,
-            hub_pages=hub_pages,
+            repository=repository,
+            revision=revision,
+            bundle_id=bundle_id,
+            hub_pages=load_hub_pages(docs_dir),
         )
-        issues = write_or_check(files, args.out_dir, check=args.check)
-    except (OSError, ValueError, RuntimeError) as exc:
+        with published_tree(args.hub_root, allow_directory=args.directory_baseline) as (published, _):
+            statuses = glossary_statuses(published, files, dict(repository=repository, revision=revision,
+                                                                bundle_id=bundle_id), read_blob)
+        apply_glossary_statuses(files, statuses)
+        issues = write_or_check(files, out_dir, check=args.check)
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError, yaml.YAMLError) as exc:
         print(f"glossary generation failed: {exc}", file=sys.stderr)
         return 1
 
@@ -744,7 +816,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"- {issue}", file=sys.stderr)
         return 1
     action = "verified" if args.check else "wrote"
-    print(f"Glossary {action} ({parsed.total_terms} terms across {len(TOPIC_SPECS)} pages) at {args.out_dir}")
+    print(f"Glossary {action} ({parsed.total_terms} terms across {len(TOPIC_SPECS)} pages) at {out_dir}")
     return 0
 
 
