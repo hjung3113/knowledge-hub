@@ -44,6 +44,9 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
   const databaseReference = /^\s*%% atlas: db-reference\s*$/m.test(chart);
   // Grouped schema diagrams carry more foreign-key labels, so their ranks sit closer and stay unscaled at 1280.
   const erGroup = /^\s*%% atlas: er-group\s*$/m.test(chart);
+  // Dagre uses extra ranks for self-loops, so these diagrams need tighter spacing.
+  const erSelfReference = /^\s*%% atlas: er-self-reference\s*$/m.test(chart);
+  const erRankSpacing = erSelfReference ? 75 : erGroup ? 300 : 375;
   const wrappingWidth = /^\s*%% atlas: nowrap-labels\s*$/m.test(chart) ? 360 : 260;
   // Keep the palette and sizing with each render when multiple diagrams update together.
   return [
@@ -60,7 +63,7 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
         '  er: { useMaxWidth: false, diagramPadding: 24, nodeSpacing: 45, rankSpacing: 68, entityPadding: 16, minEntityWidth: 0 }',
       ]
       : databaseReference
-        ? [`  er: { useMaxWidth: false, diagramPadding: 36, nodeSpacing: 84, rankSpacing: ${erGroup ? 300 : 375}, entityPadding: 20, minEntityWidth: 180, minEntityHeight: 42 }`]
+        ? [`  er: { useMaxWidth: false, diagramPadding: 36, nodeSpacing: 84, rankSpacing: ${erRankSpacing}, entityPadding: 20, minEntityWidth: 180, minEntityHeight: 42 }`]
         : ['  er: { useMaxWidth: false, diagramPadding: 24, nodeSpacing: 120, rankSpacing: 85, entityPadding: 18 }']),
     '---', chart,
   ].join('\n');

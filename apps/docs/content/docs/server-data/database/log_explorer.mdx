@@ -1,0 +1,121 @@
+---
+title: log_explorer 스키마
+description: 로그 조사와 조회 조건을 저장하는 테이블
+full: true
+status: verified
+feature_bundle: database
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: 2026-11-25
+---
+
+역할 설명은 고정 커밋 ` 5f443ae `의 구현을 기준으로 합니다.
+
+로그를 탐색하는 조사 기록과 조회에 필요한 조건을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/log-explorer.ts" />
+
+## 테이블 관계
+
+이 스키마의 테이블 사이에는 외래 키가 없습니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+- [로그 조사](#investigation)
+
+사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
+
+## 로그 조사 [#investigation]
+
+` investigation ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L16-L58)
+
+로그 조사의 제목, 소유자, 출처, 샘플 집합, 조회 조건, 근거와 상태를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/log-explorer.ts" lines="L16-L58" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | 자동으로 ID 생성 (` defaultRandom() `) |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` title ` | ` text ` | 불가 | — |
+| ` owner_actor_id ` | ` uuid ` | 불가 | — |
+| ` origin ` | ` text ` | 불가 | — |
+| ` round_id ` | ` uuid ` | 가능 | — |
+| ` sample_set ` | ` jsonb ` | 가능 | — |
+| ` filters ` | ` jsonb ` | 불가 | `` sql`'{}'::jsonb` `` |
+| ` evidence ` | ` jsonb ` | 불가 | `` sql`'[]'::jsonb` `` |
+| ` status ` | ` text ` | 불가 | ` 'open' ` |
+| ` row_version ` | ` integer ` | 불가 | ` 1 ` |
+| ` created_at ` | ` timestamp with time zone ` | 불가 | 현재 시각 (` defaultNow() `) |
+| ` updated_at ` | ` timestamp with time zone ` | 불가 | 현재 시각 (` defaultNow() `) |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L19-L19) ` .primaryKey() `
+
+- 고유 제약 ` investigation_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L39-L39) ` unique('investigation_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 체크 제약 ` investigation_title_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L41-L44)
+
+```ts
+check(
+      'investigation_title_check',
+      sql`char_length(${t.title}) between 1 and ${sql.raw(String(TITLE_MAX))}`,
+    )
+```
+
+
+- 체크 제약 ` investigation_origin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L45-L45) `` check('investigation_origin_check', sql`${t.origin} in ${sql.raw(ORIGINS)}`) ``
+
+- 체크 제약 ` investigation_origin_shape_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L46-L49)
+
+```ts
+check(
+      'investigation_origin_shape_check',
+      sql`(${t.origin} = 'round' and ${t.roundId} is not null and ${t.sampleSet} is null) or (${t.origin} = 'standalone' and ${t.roundId} is null and ${t.sampleSet} is not null and jsonb_typeof(${t.sampleSet}) = 'object')`,
+    )
+```
+
+
+- 체크 제약 ` investigation_filters_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L50-L50) `` check('investigation_filters_check', sql`jsonb_typeof(${t.filters}) = 'object'`) ``
+
+- 체크 제약 ` investigation_evidence_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L51-L54)
+
+```ts
+check(
+      'investigation_evidence_check',
+      sql`jsonb_typeof(${t.evidence}) = 'array' and jsonb_array_length(${t.evidence}) <= ${sql.raw(String(EVIDENCE_MAX))}`,
+    )
+```
+
+
+- 체크 제약 ` investigation_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L55-L55) `` check('investigation_status_check', sql`${t.status} in ${sql.raw(STATUSES)}`) ``
+
+- 체크 제약 ` investigation_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/log-explorer.ts#L56-L56) `` check('investigation_row_version_check', sql`${t.rowVersion} >= 1`) ``
+
+- 인덱스 ` investigation_owner_idx ` · ` workspace_id `, ` owner_actor_id `, ` updated_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L29-L29) ` CREATE INDEX "investigation_owner_idx" ON "log_explorer"."investigation" USING btree ("workspace_id","owner_actor_id","updated_at"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L27-L27)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` owner_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L28-L28)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 추출 못 함 [#investigation-unresolved]
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L18-L18) ` CONSTRAINT "investigation_title_check" CHECK (char_length("log_explorer"."investigation"."title") between 1 and 200) `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L19-L19) ` CONSTRAINT "investigation_origin_check" CHECK ("log_explorer"."investigation"."origin" in ('standalone','round')) `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L22-L22) ` CONSTRAINT "investigation_evidence_check" CHECK (jsonb_typeof("log_explorer"."investigation"."evidence") = 'array' and jsonb_array_length("log_explorer"."investigation"."evidence") <= 100) `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L23-L23) ` CONSTRAINT "investigation_status_check" CHECK ("log_explorer"."investigation"."status" in ('open','archived')) `
+
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L62-L62) ` CREATE TRIGGER investigation_guard BEFORE UPDATE ON log_explorer.investigation FOR EACH ROW EXECUTE FUNCTION log_explorer.investigation_guard(); `
+
+### 사용처 [#investigation-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#investigation-migrations]
+
+- [` 0109_log_explorer_investigation.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql)

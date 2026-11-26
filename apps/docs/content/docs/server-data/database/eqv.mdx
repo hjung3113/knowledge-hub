@@ -39,8 +39,8 @@ erDiagram
     mapping_version["매핑 버전"]
     baseline_inventory["기준 인벤토리"]
     binding["바인딩"]
-    mapping_version ||..o| baseline_inventory : "workspace_id, equipment_id, mapping_hash"
-    mapping_version ||..o{ binding : "workspace_id, equipment_id, mapping_hash"
+    mapping_version ||..o| baseline_inventory : "workspace_id,<br>equipment_id,<br>mapping_hash"
+    mapping_version ||..o{ binding : "workspace_id,<br>equipment_id,<br>mapping_hash"
 ```
 
 ### 화면 배치 버전을 참조하는 테이블 (3/4)
@@ -55,9 +55,9 @@ erDiagram
     binding["바인딩"]
     mapping_version["매핑 버전"]
     template["EV 템플릿"]
-    layout_revision ||..o{ binding : "workspace_id, layout_id, layout_revision"
-    layout_revision ||..o{ mapping_version : "workspace_id, layout_id, layout_revision"
-    layout_revision ||..o{ template : "workspace_id, promoted_from_layout_id, promoted_from_revision"
+    layout_revision ||..o{ binding : "workspace_id,<br>layout_id,<br>layout_revision"
+    layout_revision ||..o{ mapping_version : "workspace_id,<br>layout_id,<br>layout_revision"
+    layout_revision ||..o{ template : "workspace_id,<br>promoted_from_layout_id,<br>promoted_from_revision"
 ```
 
 ### 설비 식별을 참조하는 테이블 (4/4)

@@ -329,7 +329,7 @@ CREATE INDEX "tasks_milestone_id_idx" ON "task"."tasks" ("milestone_id")
 ### 참조하는 쪽 테이블
 
 - [` task.task_comments `](#task_comments) (` task_id `) → ` id ` · 삭제 동작 ` cascade ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L139-L139)
-- ` voc.public_update_review_candidates ` (` source_task_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L339-L339)
+- [` voc.public_update_review_candidates `](/docs/server-data/database/voc/#public_update_review_candidates) (` source_task_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L339-L339)
 
 ### 추출 못 함 [#tasks-unresolved]
 

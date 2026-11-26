@@ -110,13 +110,13 @@ CREATE INDEX "evidence_highlights_workspace_finding_idx"
 - [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L140-L140)
 - [` finding.findings `](#findings) (` id `) ← ` finding_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L143-L143)
 - [` core.managed_systems `](/docs/server-data/database/core/#managed_systems) (` id `) ← ` primary_managed_system_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L146-L146)
-- ` survey.survey_response_excerpt_approvals ` (` id `) ← ` approved_excerpt_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L149-L151)
+- [` survey.survey_response_excerpt_approvals `](/docs/server-data/database/survey/#survey_response_excerpt_approvals) (` id `) ← ` approved_excerpt_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L149-L151)
 - [` core.analytics_areas `](/docs/server-data/database/core/#analytics_areas) (` id `) ← ` analytics_area_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L153-L153)
 - [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L158-L158)
 
 ### 참조하는 쪽 테이블
 
-- ` survey.highlight_response_bindings ` (` workspace_id `, ` highlight_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql#L78-L78)
+- [` survey.highlight_response_bindings `](/docs/server-data/database/survey/#highlight_response_bindings) (` workspace_id `, ` highlight_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql#L78-L78)
 
 ### 추출 못 함 [#evidence_highlights-unresolved]
 
@@ -343,7 +343,7 @@ ALTER TABLE "finding"."findings"
 
 - [` finding.evidence_highlights `](#evidence_highlights) (` finding_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L143-L143)
 - [` finding.finding_comments `](#finding_comments) (` finding_id `) → ` id ` · 삭제 동작 ` cascade ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L103-L103)
-- ` survey.finding_response_bindings ` (` workspace_id `, ` finding_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql#L76-L76)
+- [` survey.finding_response_bindings `](/docs/server-data/database/survey/#finding_response_bindings) (` workspace_id `, ` finding_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql#L76-L76)
 
 ### 추출 못 함 [#findings-unresolved]
 

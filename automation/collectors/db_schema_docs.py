@@ -13,8 +13,11 @@ CATALOG_DIR = Path("atlas/db")
 PROSE_PATH = Path(__file__).with_name("db_schema_prose.json")
 HUB = "/docs/server-data/database/"
 FINDING_FEATURE = "/docs/features/finding/erd/"
-# Schemas with their own page, in navigation order. Batch B joins this tuple later.
-PAGES = ("core", "dashboard", "eqv", "finding", "improvement", "permission", "platform", "task", "task_request")
+# Schemas with their own page, in navigation order.
+PAGES = (
+    "core", "dashboard", "eqv", "finding", "improvement", "knowledge", "log_datasets", "log_explorer",
+    "log_lifecycle", "log_rules", "permission", "platform", "survey", "task", "task_request", "voc", "voc_cluster",
+)
 ERD_CHILDREN = 5
 # Mermaid wraps an ER edge label near 200 px and breaks a longer word anywhere.
 EDGE_COLUMN_CHARS = 26
@@ -232,18 +235,24 @@ def erd_groups(schema, tables):
         return [], loose
     if len(hubs) == 1 and len(linked) <= ERD_CHILDREN + 1:
         return [(None, [table["name"] for table in tables if table["name"] in linked])], loose
-    groups = [(hub, [hub, *children[hub][offset:offset + ERD_CHILDREN]])
+    groups = [(hub, list(dict.fromkeys([hub, *children[hub][offset:offset + ERD_CHILDREN]])))
               for hub in hubs for offset in range(0, len(children[hub]), ERD_CHILDREN)]
     return groups, loose
 
 
 def edge_label(columns):
-    """Foreign-key columns for an ER edge; one long column breaks at an underscore instead of mid-word."""
-    if len(columns) > 1 or len(columns[0]) <= EDGE_COLUMN_CHARS:
+    """Break long ER labels between columns or at an underscore."""
+    if len(", ".join(columns)) <= EDGE_COLUMN_CHARS:
         return ", ".join(columns)
-    words = columns[0].split("_")
-    cut = min(range(1, len(words)), key=lambda cut: abs(len("_".join(words[:cut])) - len(columns[0]) / 2))
-    return "<br>".join(("_".join(words[:cut]), "_".join(words[cut:])))
+    lines = []
+    for column in columns:
+        if len(column) <= EDGE_COLUMN_CHARS or "_" not in column:
+            lines.append(column)
+            continue
+        cuts = [index + 1 for index, char in enumerate(column) if char == "_"]
+        cut = min(cuts, key=lambda index: abs(index - len(column) / 2))
+        lines.append(f"{column[:cut]}<br>{column[cut:]}")
+    return ",<br>".join(lines)
 
 
 def erd_lines(schema, names, members, roles, hub=None):
@@ -269,13 +278,18 @@ def erd_sections(schema, tables, roles):
     groups, loose = erd_groups(schema, tables)
     for index, (hub, names) in enumerate(groups, 1):
         lines = erd_lines(schema, names, members, roles, hub)
+        self_reference = any(
+            fk["target_table"] == f"{schema}.{name}"
+            for name in names if hub in (None, name) for fk in members[name]["foreign_keys"]
+        )
+        markers = ("er-self-reference",) if self_reference else ()
         if hub is None:
-            yield "", diagram("erDiagram", f"{schema} 스키마 내부의 테이블 관계", lines)
+            yield "", diagram("erDiagram", f"{schema} 스키마 내부의 테이블 관계", lines, *markers)
             continue
         subject = f"{roles[hub]['label']}{object_particle(roles[hub]['label'])} 참조하는 테이블"
         yield (f"### {subject} ({index}/{len(groups)})",
                diagram("erDiagram", f"{schema} 스키마 내부의 테이블 관계 · {subject} ({index}/{len(groups)})",
-                       lines, "er-group"))
+                       lines, "er-group", *markers))
 
 
 def view_notes(catalog, schema):
