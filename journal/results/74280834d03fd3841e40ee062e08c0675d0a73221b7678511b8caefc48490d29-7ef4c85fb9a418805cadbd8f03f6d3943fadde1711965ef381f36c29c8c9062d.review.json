@@ -1,0 +1,62 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "변경 전후 계약을 비교하면 `analytics.cycle.dist`의 `paramKeys`가 `[]`에서 `[\"tableEquipment\"]`로 바뀌었습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:3e7bc28c65c6a55b8f3662ccf1eaed8d5fc6d3cf7ee263ba6eb24ce5e872fc10",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "열거된 계약 필드의 값은 모두 변경 전후 동일합니다. `permission`과 `requiresScope`는 계약 선언이며, 런타임 권한 집행을 확인한 것은 아닙니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:3e7bc28c65c6a55b8f3662ccf1eaed8d5fc6d3cf7ee263ba6eb24ce5e872fc10",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "`analytics.cycle.export`, `analytics.cycle.kpi`, `analytics.cycle.slow`, `analytics.cycle.trend`의 `paramKeys`는 모두 그대로이며, 어느 목록에도 `tableEquipment`가 없습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:3e7bc28c65c6a55b8f3662ccf1eaed8d5fc6d3cf7ee263ba6eb24ce5e872fc10",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`tableEquipment`의 타입, 허용 값, 필수 여부를 명시한 요청 스키마 또는 입력 검증 코드",
+    "`tableEquipment`가 분포 계산과 응답에 미치는 영향을 확인할 수 있는 서버 핸들러 구현 또는 파라미터 유무를 비교한 테스트",
+    "대상 리비전의 SDK 요청 직렬화 코드와 프런트엔드 호출부",
+    "`portal-db-guide`의 관련 본문과 `endpoints.json` 외 관련 변경을 확인할 수 있는 리비전 비교 자료",
+    "대상 리비전의 배포 기록 및 배포 환경에서 파라미터 처리와 권한 집행을 확인한 테스트 결과"
+  ]
+}

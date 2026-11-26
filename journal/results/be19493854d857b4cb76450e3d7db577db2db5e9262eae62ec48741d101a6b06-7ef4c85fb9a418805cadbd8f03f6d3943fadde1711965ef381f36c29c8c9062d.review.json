@@ -1,0 +1,332 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-006"
+      ],
+      "note": "변경 후 계약에 작업 영역 내 `QueryView.panel`의 상태 표시와 복구가 공통 컴포넌트 §19를 따른다는 문장이 추가됐다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-006"
+      ],
+      "note": "변경 후 계약은 `persistKey`의 기존 정규식을 유지하고, 패널 ID에는 같은 문자 규칙과 별도의 1,024자 상한을 적용한다. v1 인스턴스 ID와 이스케이프한 칸 ID의 한도도 명시한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-131"
+      ],
+      "note": "이전 계약은 작업 영역에서 일반 `QueryView`를 쓰도록 했고, 변경 후 계약은 패널 본문 하나에 선언 조회 하나를 허용한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-131"
+      ],
+      "note": "탭 제목의 출처, 활성 패널 머리와 기존 더보기의 상태·복구 표시, 같은 조건 재조회 시 결과 흐림, 원천 푸터의 Data Trust 표시가 모두 명시돼 있다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-131"
+      ],
+      "note": "작업 영역 본문은 할당된 높이를 쓰고, `panel.height`는 페이지 흐름의 최솟값으로 쓰인다고 명시한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-015",
+        "guide-020"
+      ],
+      "note": "두 발췌는 도킹 여부와 무관하게 표시 중인 결과의 Trust가 차트 Trust와 같을 때만 원천 줄을 생략하고 지표 버전을 남긴다는 계약을 보여 준다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-015",
+        "guide-020"
+      ],
+      "note": "흐린 이전 결과가 표시되는 동안 도킹 머리의 네 동작을 숨기지 않고 비활성화하며, 이유를 `aria-describedby`로 제공한다고 명시한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-015",
+        "guide-020"
+      ],
+      "note": "공간이 좁으면 «표로 보기»를 같은 접근 이름의 아이콘으로 바꾸고, 더 좁으면 제목을 줄여 최대화와 더보기를 유지한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-025"
+      ],
+      "note": "변경 후 코드에 `const rangeLockReasonId = useId();`가 추가됐다. 이 발췌에는 사용처가 없다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-027",
+        "guide-044",
+        "chart-frame-basis-drill-target"
+      ],
+      "note": "코드는 훅 반환값이 `undefined`일 때만 메뉴 선언을 조회하며, `selectionOutput`이 있으면 그 값의 shape와 dimension을 host에 전달한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-027",
+        "guide-044"
+      ],
+      "note": "인스턴스 출력이 있으면 `panelId`와 `key`를 주장대로 바꾼 `resolvedOutput`을 `FrameBody`에 전달한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-027",
+        "guide-044"
+      ],
+      "note": "훅이 `null`을 반환하면 출력 prop으로 `undefined`를 넘기고 host에 `outputRejected: true`를 설정한다. 이후 동작은 이 코드에 나오지 않는다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-027",
+        "chart-frame-basis-drill-target"
+      ],
+      "note": "`outputLevel`은 인스턴스 출력이 없고 메뉴 선언의 shape가 `set`인 경우에만 그 선언의 `drillLevel`을 사용한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-028"
+      ],
+      "note": "`CYCLE_EQUIPMENT_OUTPUT.key`가 기존 두 키 목록에 추가됐고, 같은 키를 담은 `repeatedPageKeys`가 신설됐다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-058"
+      ],
+      "note": "두 패키지 경로 모두에서 동작이나 화면이 바뀌면 변경 조각을 추가하고 같은 PR에서는 `version`과 `CHANGELOG.md`를 수정하지 않는다는 규칙을 명시한다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-058"
+      ],
+      "note": "첫 줄의 bump 값과 이후 항목의 형식, 릴리스 문서 PR에서 명시된 명령으로 각 조각을 한 번씩 반영한다는 규칙을 확인했다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-091",
+        "guide-121",
+        "guide-129"
+      ],
+      "note": "이전 확인 목록에서 항목이 빠졌으며, 전체 변경 후 템플릿은 새 위치와 «없음 — 이유» 안내를 보여 준다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 5,
+      "claim_index": 0,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "guide-052",
+        "guide-053",
+        "guide-057",
+        "guide-139"
+      ],
+      "note": "백틱 제거 외에도 스타트 키트 가이드 첫 문단에서 원본 픽스처 README로 연결되던 링크가 일반 경로 표기로 바뀌었다.",
+      "suggested_correction": "두 가이드의 해당 경로에서 백틱이 제거됐다. 스타트 키트 가이드 첫 문단에서는 원본 픽스처 README 링크도 일반 경로 표기로 바뀌었다. 제공된 발췌에서 설치·생성 절차의 변경은 확인되지 않는다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:98ba586df544031ee6d5ba2f1964026c2fcab0e09d7e56b10f93a7c353923320",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`useChartInstanceSelectionOutput` 훅의 구현과 `undefined`·`null`을 각각 반환하는 조건을 보여 주는 코드 또는 테스트.",
+    "`FrameBody` 또는 하위 컴포넌트에서 `outputRejected`를 사용해 UI나 동작을 변경하는 코드 또는 테스트.",
+    "`rangeLockReasonId`가 도킹 머리 도구의 `aria-describedby`와 비활성 이유 요소에 실제로 연결되는지 확인할 렌더링 코드 또는 접근성 테스트.",
+    "`CYCLE_EQUIPMENT_OUTPUT.key`의 실제 값을 정의한 코드와 `repeatedPageKeys`의 URL 처리 의미를 설명하는 계약 또는 테스트.",
+    "공통 컴포넌트 §19 중 `guide-131` 발췌 밖의 상태 분류 및 복구 규칙 본문.",
+    "log-analysis 등 기존 메뉴가 작업 영역에서 `QueryView`를 어떻게 구성하는지 확인할 해당 리비전의 호출부와 관련 통합 테스트."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 전후를 비교하면 «기준»과 «패널 좁히기» 사이에 여섯 항목이 추가됐으며, 기존 용어 정의는 그대로다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:6d3fb5c98d6b135e3d25eb2cc0e9f442990771bcc598023fcbb69a9d72e2bda3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집은 «모양»(Shape)을 차트 패널 설정 구역으로 정의하고, 초안 종류에 맞는 행 표시·즉시 저장·출력 불변을 명시한다. 초안과 출력의 구체적 범위는 설명하지 않는다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:6d3fb5c98d6b135e3d25eb2cc0e9f442990771bcc598023fcbb69a9d72e2bda3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«쌓기»(Stack)는 기준별 선을 쌓는 선택이며, 더할 수 없는 지표에는 적용되지 않는다. 가산성 판정 기준은 명시되지 않았다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:6d3fb5c98d6b135e3d25eb2cc0e9f442990771bcc598023fcbb69a9d72e2bda3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«영역 채우기»(Area fill)의 자동은 차트가 결정하고, 끔은 채우지 않으며, 켬은 모든 선 아래를 채운다고 적혀 있다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:6d3fb5c98d6b135e3d25eb2cc0e9f442990771bcc598023fcbb69a9d72e2bda3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«막대 방향»(Bar direction)은 막대를 세로 또는 가로로 그리는 선택으로 정의된다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:6d3fb5c98d6b135e3d25eb2cc0e9f442990771bcc598023fcbb69a9d72e2bda3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«색 계열»(Color series)은 막대 지표 하나의 색을 계열 토큰에서 고르는 선택으로 정의된다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:6d3fb5c98d6b135e3d25eb2cc0e9f442990771bcc598023fcbb69a9d72e2bda3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 5,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«소수 자리»(Decimal places)는 숫자 서식의 소수 자리를 뜻하며, 자동일 때는 차트가 정한다고 적혀 있다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "a3577d6b8ee23f365082f0c522ac5e96bee0f4ec",
+      "proposal_hash": "sha256:6d3fb5c98d6b135e3d25eb2cc0e9f442990771bcc598023fcbb69a9d72e2bda3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "새 용어에 대응하는 타입·prop·저장 필드를 확인할 수 있는 해당 리비전의 스키마 또는 타입 선언",
+    "한국어·영어 표기와 동작의 결정 근거를 확인할 수 있는 ADR, 이슈 또는 소유자 결정 기록",
+    "«초안 종류»의 의미와 종류별 노출 행을 명시한 차트 패널 설정 계약",
+    "«출력은 바꾸지 않는다»가 분석 선택 출력 키, 조회 결과, 내보내기 중 어디까지를 뜻하는지 명시한 계약 또는 테스트",
+    "지표의 가산성 판정 기준과 선언 위치를 보여 주는 지표 계약 또는 코드",
+    "해당 리비전에서 실제 화면 표기와 즉시 저장 동작을 확인할 수 있는 UI 코드, 화면 테스트 또는 실행 기록"
+  ]
+}
