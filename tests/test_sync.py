@@ -1294,3 +1294,23 @@ class PublishTests(unittest.TestCase):
         self.assertIn("no model call", output)
         self.assertEqual(git(self.remote, "branch", "--list", "docs-sync/*"), "")
         self.assertEqual(vc.read_json(self.state)["calls"], [])
+
+
+class RepinHelperInputTest(unittest.TestCase):
+    def test_helper_reads_a_multi_chunk_replacement_map(self):
+        docs = ROOT / "apps/docs"
+        if not (docs / "node_modules").is_dir():
+            self.skipTest("apps/docs/node_modules is absent; LikeC4 parser is unavailable")
+        source = ROOT / "atlas/models/platform/platform.c4"
+        # Far larger than one pipe chunk; unknown owners leave the model unchanged.
+        replacements = {f"absent.owner_{index}": {"https://example.invalid/a": "https://example.invalid/b"}
+                        for index in range(8000)}
+        payload = json.dumps(replacements).encode()
+        self.assertGreater(len(payload), 256 * 1024)
+        with tempfile.TemporaryDirectory() as temp:
+            model = Path(temp).resolve() / "platform.c4"
+            shutil.copyfile(source, model)
+            result = subprocess.run(["node", str(docs / "scripts/repin-likec4.mjs"), str(model)],
+                                    input=payload, capture_output=True, check=False, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stdout.decode(), source.read_text(encoding="utf-8"))

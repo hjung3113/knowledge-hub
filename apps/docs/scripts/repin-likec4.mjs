@@ -1,9 +1,13 @@
-import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { LikeC4 } from 'likec4';
 
 const path = process.argv[2];
-const replacements = new Map(Object.entries(JSON.parse(readFileSync(0, 'utf8'))));
+// Read stdin as a stream: readFileSync(0) fails with EAGAIN on a non-blocking pipe
+// once the map spans more than one chunk.
+process.stdin.setEncoding('utf8');
+let input = '';
+for await (const chunk of process.stdin) input += chunk;
+const replacements = new Map(Object.entries(JSON.parse(input)));
 const workspace = await LikeC4.fromWorkspace(dirname(path), { logger: false, throwIfInvalid: true });
 
 // LikeC4's computed export supplies the evidence set. Its parser supplies the
