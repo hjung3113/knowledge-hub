@@ -42,6 +42,8 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
   };
 
   const databaseReference = /^\s*%% atlas: db-reference\s*$/m.test(chart);
+  // Grouped schema diagrams carry more foreign-key labels, so their ranks sit closer and stay unscaled at 1280.
+  const erGroup = /^\s*%% atlas: er-group\s*$/m.test(chart);
   const wrappingWidth = /^\s*%% atlas: nowrap-labels\s*$/m.test(chart) ? 360 : 260;
   // Keep the palette and sizing with each render when multiple diagrams update together.
   return [
@@ -49,7 +51,8 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
     `  themeVariables: ${JSON.stringify(variables)}`,
     '  layout: dagre',
     databaseReference
-      ? '  flowchart: { useMaxWidth: false, nodeSpacing: 16, rankSpacing: 64, padding: 12, diagramPadding: 16 }'
+      ? // A generous wrap width keeps table aliases on one line.
+        '  flowchart: { useMaxWidth: false, nodeSpacing: 16, rankSpacing: 64, padding: 12, diagramPadding: 16, wrappingWidth: 600 }'
       : `  flowchart: { useMaxWidth: false, nodeSpacing: 60, rankSpacing: 70, padding: 18, diagramPadding: 16, wrappingWidth: ${wrappingWidth} }`,
     '  sequence: { useMaxWidth: false, actorMargin: 70, messageMargin: 48, boxMargin: 16, boxTextMargin: 8, noteMargin: 14, diagramMarginY: 16 }',
     ...(compactEr
@@ -57,7 +60,7 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
         '  er: { useMaxWidth: false, diagramPadding: 24, nodeSpacing: 45, rankSpacing: 68, entityPadding: 16, minEntityWidth: 0 }',
       ]
       : databaseReference
-        ? ['  er: { useMaxWidth: false, diagramPadding: 36, nodeSpacing: 84, rankSpacing: 375, entityPadding: 20, minEntityWidth: 180, minEntityHeight: 42 }']
+        ? [`  er: { useMaxWidth: false, diagramPadding: 36, nodeSpacing: 84, rankSpacing: ${erGroup ? 300 : 375}, entityPadding: 20, minEntityWidth: 180, minEntityHeight: 42 }`]
         : ['  er: { useMaxWidth: false, diagramPadding: 24, nodeSpacing: 120, rankSpacing: 85, entityPadding: 18 }']),
     '---', chart,
   ].join('\n');

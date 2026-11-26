@@ -282,6 +282,126 @@
       "path": "apps/platform-api/migrations/0059_survey_finding_provenance.sql",
       "start_line": 144,
       "end_line": 144
+    },
+    {
+      "ref": "database-contract-managed-system-columns",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "docs/product/features/15-data-contracts.md#L25-L39",
+      "content_hash": "sha256:879e00b9911ff195624077fa0f8733ee191fbf1f34df325dd05523bf59c50975",
+      "path": "docs/product/features/15-data-contracts.md",
+      "start_line": 25,
+      "end_line": 39
+    },
+    {
+      "ref": "database-managed-system-voc-create-mode",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L419-L428",
+      "content_hash": "sha256:6860d100f3cc7ef1d49f8c73b776bf52169670f768dca2ec827551216c857dd1",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 419,
+      "end_line": 428
+    },
+    {
+      "ref": "database-contract-permission-request-columns",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "docs/product/features/15-data-contracts.md#L486-L503",
+      "content_hash": "sha256:bf2f31313adc0f789773bb18377648d17f774a5c146181c29459b032f7115ccc",
+      "path": "docs/product/features/15-data-contracts.md",
+      "start_line": 486,
+      "end_line": 503
+    },
+    {
+      "ref": "database-permission-request-scope-columns",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L145-L151",
+      "content_hash": "sha256:56af5981d1f103f2e29c663257df7a1e9e3452832769ca84cc170d0a3acea4de",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 145,
+      "end_line": 151
+    },
+    {
+      "ref": "database-contract-entity-link-managed-system",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "docs/product/features/15-data-contracts.md#L533-L533",
+      "content_hash": "sha256:2866009b46e954737fcc9cbad551cfd04d439a3477f49a9715823c5fac6bd499",
+      "path": "docs/product/features/15-data-contracts.md",
+      "start_line": 533,
+      "end_line": 533
+    },
+    {
+      "ref": "database-entity-link-managed-system-column",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L507-L508",
+      "content_hash": "sha256:7480aebfb4794ecc8ade9602aaefe79dfbc8c3e6398f4cb374c3089499fecbed",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 507,
+      "end_line": 508
+    },
+    {
+      "ref": "database-entity-link-managed-system-check",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L523-L527",
+      "content_hash": "sha256:784bd0327634698c1220220be5edff7c6683e01876b2e1dfeae8ddd88002db3a",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 523,
+      "end_line": 527
+    },
+    {
+      "ref": "database-contract-entity-link-types",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "docs/product/features/15-data-contracts.md#L546-L546",
+      "content_hash": "sha256:86937ed44bc5ce1e65691a608db0e6c36ade3276da13625ebe1db6f653a53562",
+      "path": "docs/product/features/15-data-contracts.md",
+      "start_line": 546,
+      "end_line": 546
+    },
+    {
+      "ref": "database-entity-link-tuple-check",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L519-L522",
+      "content_hash": "sha256:e61f49856c09709a1b692bb8f5e28dd91b0903e441ffd11a492b090c256f423c",
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "start_line": 519,
+      "end_line": 522
+    },
+    {
+      "ref": "database-improvement-event-changes",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/improvement-items/repositories/item-write.ts#L155-L172",
+      "content_hash": "sha256:9b356e3d42d2f915f2fa142783416b0896a2977571874eeda6fc2013bf487e86",
+      "path": "apps/platform-api/src/modules/improvement-items/repositories/item-write.ts",
+      "start_line": 155,
+      "end_line": 172
     }
   ]
 }

@@ -1,4 +1,4 @@
-"""Render the two database reference pages from the catalog and reviewed prose."""
+"""Render the database reference pages from the catalog and reviewed prose."""
 
 from collections import Counter, defaultdict
 from html import escape
@@ -12,8 +12,12 @@ DOC_DIR = Path("apps/docs/content/docs/server-data/database")
 CATALOG_DIR = Path("atlas/db")
 PROSE_PATH = Path(__file__).with_name("db_schema_prose.json")
 HUB = "/docs/server-data/database/"
-FINDING = HUB + "finding/"
-FINDING_FEATURE = "/docs/features/finding/"
+FINDING_FEATURE = "/docs/features/finding/erd/"
+# Schemas with their own page, in navigation order. Batch B joins this tuple later.
+PAGES = ("core", "dashboard", "eqv", "finding", "improvement", "permission", "platform", "task", "task_request")
+ERD_CHILDREN = 5
+# Mermaid wraps an ER edge label near 200 px and breaks a longer word anywhere.
+EDGE_COLUMN_CHARS = 26
 KINDS = {
     "primary_key": "기본 키", "foreign_key": "외래 키", "unique": "고유 제약",
     "unique_index": "고유 인덱스", "index": "인덱스", "check": "체크 제약",
@@ -55,9 +59,9 @@ def frontmatter(title, description, catalog, status, date):
     ])
 
 
-def diagram(kind, title, lines):
-    return "\n".join([f"```mermaid", kind, "    %% atlas: db-reference", f"    accTitle: {title}",
-                      *(f"    {line}" for line in lines), "```"])
+def diagram(kind, title, lines, *markers):
+    return "\n".join([f"```mermaid", kind, "    %% atlas: db-reference", *(f"    %% atlas: {marker}" for marker in markers),
+                      f"    accTitle: {title}", *(f"    {line}" for line in lines), "```"])
 
 
 def cross_schema_counts(catalog):
@@ -83,16 +87,28 @@ def cross_schema_diagram(counts, schemas):
         yield ", ".join(isolated) + " 스키마는 이 도식에 표시할 공통 스키마 외의 연결이 없습니다."
 
 
-def slug_link(table, catalog):
-    schema, name = table.split(".")
-    if schema == "finding" and table in catalog["tables"]:
-        return f"[{code(table)}](#{name})"
+def page_path(schema):
+    return HUB + schema + "/"
+
+
+def pages_of(catalog):
+    """Page schemas in navigation order, limited to the schemas the catalog holds."""
+    return [schema for schema in PAGES if schema in catalog["schemas"]]
+
+
+def slug_link(table, catalog, schema):
+    """Link a table to its section: a page anchor on the same page, the schema page otherwise."""
+    target_schema, name = table.split(".")
+    if target_schema in pages_of(catalog) and table in catalog["tables"]:
+        anchor = "" if target_schema == schema else page_path(target_schema)
+        return f"[{code(table)}]({anchor}#{name})"
     return code(table)
 
 
 def source_link(label, row, catalog):
     path = row["path"]
-    lines = f"#L{row['line']}-L{row['end_line']}" if "line" in row else ""
+    lines = f"#L{row['line']}-L{row['end_line']}" if "end_line" in row else (
+        f"#L{row['line']}" if "line" in row else "")
     return f"[{label}](https://github.com/{catalog['repository']}/blob/{catalog['revision']}/{path}{lines})"
 
 
@@ -102,14 +118,14 @@ def snippet(raw, language="ts"):
     return " " + code(raw)
 
 
-def fk_text(fk, reverse, catalog):
+def fk_text(fk, reverse, catalog, schema):
     source = fk["source_table"] if reverse else fk["target_table"]
     label = "마이그레이션" if fk["path"].endswith(".sql") else "선언"
     columns = fk["columns"]
     target = fk["target_columns"]
     from_cols, to_cols = (columns, target) if reverse else (target, columns)
     action = f" · 삭제 동작 {code(fk['on_delete'])}" if fk["on_delete"] else ""
-    return (f"- {slug_link(source, catalog)} ({', '.join(map(code, from_cols))}) "
+    return (f"- {slug_link(source, catalog, schema)} ({', '.join(map(code, from_cols))}) "
             f"{'→' if reverse else '←'} {', '.join(map(code, to_cols))}{action} "
             f"{source_link(label, fk, catalog)}")
 
@@ -128,7 +144,7 @@ def default_text(default):
     return "아래 선언 참조" if "\n" in raw else code(raw)
 
 
-def table_section(table, role, catalog, sources):
+def table_section(table, role, catalog, sources, schema):
     name = table["name"]
     rows = [
         (code(c["name"]), code(c["type"] or c["type_declaration"]),
@@ -154,7 +170,7 @@ def table_section(table, role, catalog, sources):
         source_label = "마이그레이션" if language == "sql" else "선언"
         blocks.append(f"- {KINDS[row['kind']]} {label}{columns} {source_link(source_label, row, catalog)}{snippet(row['raw'], language)}")
     for label, field, reverse in [("참조하는 테이블", "foreign_keys", False), ("참조하는 쪽 테이블", "referenced_by", True)]:
-        blocks.extend([f"### {label}", "\n".join(fk_text(fk, reverse, catalog) for fk in table[field]) or "추출된 외래 키 없음"])
+        blocks.extend([f"### {label}", "\n".join(fk_text(fk, reverse, catalog, schema) for fk in table[field]) or "추출된 외래 키 없음"])
     unresolved = [row for row in table["unparsed"] if row.get("status", "active") == "active"]
     if unresolved:
         blocks.append(f"### 추출 못 함 [#{name}-unresolved]")
@@ -163,7 +179,8 @@ def table_section(table, role, catalog, sources):
             language = "sql" if row["path"].endswith(".sql") else "ts"
             blocks.append(f"- {reason} {source_link('근거', row, catalog)}{snippet(row['raw'], language)}")
     blocks.append(f"### 사용처 [#{name}-api]")
-    blocks.append(f"[Finding 기능 ERD]({FINDING_FEATURE}erd/)")
+    if schema == "finding":
+        blocks.append(f"[Finding 기능 ERD]({FINDING_FEATURE})")
     routes = defaultdict(list)
     for row in table["apis"]:
         routes[row["method"], row["route"]].append(row)
@@ -183,10 +200,159 @@ def table_section(table, role, catalog, sources):
         blocks.extend(["\n".join(rows),
                        "<details>\n<summary>테이블 쿼리까지의 호출 경로</summary>\n\n"
                        + "\n".join(chains) + "\n\n</details>"])
+    else:
+        blocks.append("등록된 API 중에서 호출 경로를 따라간 사용처 없음")
     blocks.append(f"### 관련 마이그레이션 [#{name}-migrations]")
     blocks.append("\n".join(f"- {source_link(code(Path(path).name), {'path': path}, catalog)}"
                             for path in table["migrations"]) or "이 테이블 이름을 명시한 SQL 파일 없음")
     return "\n\n".join(blocks)
+
+
+def object_particle(word):
+    """Korean object particle for a label that ends in a Hangul syllable."""
+    syllable = ord(word[-1]) - 0xAC00
+    return "를" if 0 <= syllable < 11172 and syllable % 28 == 0 else "을"
+
+
+def erd_groups(schema, tables):
+    """Split a schema into ER diagrams: each keeps one referenced table and the tables referencing it.
+
+    Returns `(groups, loose)`: a small schema keeps one group without a hub, and `loose` names the
+    tables that no foreign key of this schema links to another one.
+    """
+    children = defaultdict(list)
+    for table in tables:
+        for parent in dict.fromkeys(fk["target_table"] for fk in table["foreign_keys"]
+                                    if fk["target_table"].split(".")[0] == schema):
+            children[parent.split(".")[1]].append(table["name"])
+    hubs = sorted(children, key=lambda hub: (len(children[hub]), hub))
+    linked = set(hubs) | {name for names in children.values() for name in names}
+    loose = [table["name"] for table in tables if table["name"] not in linked]
+    if not hubs:
+        return [], loose
+    if len(hubs) == 1 and len(linked) <= ERD_CHILDREN + 1:
+        return [(None, [table["name"] for table in tables if table["name"] in linked])], loose
+    groups = [(hub, [hub, *children[hub][offset:offset + ERD_CHILDREN]])
+              for hub in hubs for offset in range(0, len(children[hub]), ERD_CHILDREN)]
+    return groups, loose
+
+
+def edge_label(columns):
+    """Foreign-key columns for an ER edge; one long column breaks at an underscore instead of mid-word."""
+    if len(columns) > 1 or len(columns[0]) <= EDGE_COLUMN_CHARS:
+        return ", ".join(columns)
+    words = columns[0].split("_")
+    cut = min(range(1, len(words)), key=lambda cut: abs(len("_".join(words[:cut])) - len(columns[0]) / 2))
+    return "<br>".join(("_".join(words[:cut]), "_".join(words[cut:])))
+
+
+def erd_lines(schema, names, members, roles, hub=None):
+    """Entity lines and the foreign keys inside `names`; a `hub` keeps only the keys that point at it."""
+    lines = ["direction LR", *(f'{name}["{roles[name]["label"]}"]' for name in names)]
+    for name in names:
+        table = members[name]
+        unique_keys = [set(row["columns"]) for row in table["constraints"]
+                       if row["kind"] in {"primary_key", "unique", "unique_index"} and row.get("columns") and not row.get("predicate")]
+        required = {c["name"] for c in table["columns"] if c["not_null"]}
+        for fk in table["foreign_keys"]:
+            parent = fk["target_table"].split(".")[1]
+            if fk["target_table"].split(".")[0] == schema and parent in names and hub in (None, parent):
+                left = "||" if set(fk["columns"]) <= required else "|o"
+                right = "o|" if any(key <= set(fk["columns"]) for key in unique_keys) else "o{"
+                lines.append(f'{parent} {left}..{right} {name} : "{edge_label(fk["columns"])}"')
+    return lines
+
+
+def erd_sections(schema, tables, roles):
+    """Yield `(heading, diagram)` pairs; the heading is empty for a schema that fits one diagram."""
+    members = {table["name"]: table for table in tables}
+    groups, loose = erd_groups(schema, tables)
+    for index, (hub, names) in enumerate(groups, 1):
+        lines = erd_lines(schema, names, members, roles, hub)
+        if hub is None:
+            yield "", diagram("erDiagram", f"{schema} 스키마 내부의 테이블 관계", lines)
+            continue
+        subject = f"{roles[hub]['label']}{object_particle(roles[hub]['label'])} 참조하는 테이블"
+        yield (f"### {subject} ({index}/{len(groups)})",
+               diagram("erDiagram", f"{schema} 스키마 내부의 테이블 관계 · {subject} ({index}/{len(groups)})",
+                       lines, "er-group"))
+
+
+def view_notes(catalog, schema):
+    """Say which view reads count as uses of a table of this schema, linking the view definition."""
+    for view, definition in catalog.get("views", {}).items():
+        if definition["table"].split(".")[0] == schema:
+            yield (f"{code(view)} 뷰를 읽거나 쓰는 쿼리는 {code(definition['table'])} 테이블의 사용으로 표시합니다. "
+                   f"{source_link('뷰 선언', definition, catalog)}")
+
+
+def schema_page(schema, catalog, sources, prose, status, date):
+    tables = [table for table in catalog["tables"].values() if table["schema"] == schema]
+    roles = {table["name"]: prose.get(f"{schema}_tables", {}).get(table["name"], {"label": table["name"], "text": ""})
+             for table in tables}
+    role = prose["schemas"].get(schema, ("", "—", ()))[0]
+    questions = prose.get("questions" if schema == "finding" else f"{schema}_questions", [])
+    sections = list(erd_sections(schema, tables, roles))
+    loose = erd_groups(schema, tables)[1]
+    grouped = len(sections) > 1
+    relations = [
+        "## 테이블 관계",
+        *(part for heading, chart in sections for part in (heading, chart) if part),
+    ]
+    cross_links = "다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다."
+    if not sections:
+        relations.append(f"이 스키마의 테이블 사이에는 외래 키가 없습니다. {cross_links}")
+    elif grouped:
+        relations.append("참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, "
+                         f"같은 테이블이 여러 도식에 다시 나옵니다. {cross_links}")
+    else:
+        relations.append(f"같은 스키마 안의 외래 키를 표시합니다. {cross_links}")
+    if loose and sections:
+        names = ", ".join(f"{roles[name]['label']}({code(name)})" for name in loose)
+        relations.append(f"외래 키로 이어지지 않는 테이블은 {names}입니다.")
+    trace = catalog.get("route_trace", {"total": 0, "traced": 0, "skipped": {}, "partial": {}})
+    skipped_kinds = {
+        "menu_dispatch": "메뉴 포트",
+        "outside_modules": "수집 범위 밖 등록",
+        "unresolved_registration": "핸들러 등록 미해결",
+        "unresolved_call_or_branch": "호출·분기 미해결",
+        "no_table_operation": "확인된 테이블 연산 없음",
+    }
+    partial_kinds = {
+        "analysis_budget": "분석 한도",
+        "dynamic_loop": "동적 반복",
+        "exception_handler": "예외 처리 분기",
+        "recursive_call": "재귀 호출",
+        "unresolved_branch": "분기 미해결",
+        "unresolved_call": "호출 미해결",
+        "unsupported_effect": "할당·부수 효과 미해결",
+        "unsupported_statement": "지원 밖 구문",
+    }
+    skipped = ", ".join(f"{skipped_kinds[kind]} {count}개" for kind, count in sorted(trace["skipped"].items()))
+    partial = ", ".join(f"{partial_kinds[kind]} {count}개" for kind, count in sorted(trace["partial"].items()))
+    usage = [
+        "사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, "
+        "서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, "
+        "트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. "
+        "대기·반환·명시적으로 실행된 쿼리만 집계합니다. "
+        f"메뉴 포트({code('POST /api/v1/menu-query')}, {code('POST /api/v1/menu-action')})는 추적 범위에서 제외합니다. "
+        f"전체 API {trace['total']}개 중 {trace['traced']}개에서 테이블 연산을 확인했고 "
+        f"{trace['total'] - trace['traced']}개는 사용처에서 생략했습니다"
+        f"{f'({skipped})' if skipped else ''}. "
+        + (f"연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: {partial}). " if partial else "")
+        + "이 수치는 전체 API 카탈로그 기준입니다.",
+        *view_notes(catalog, schema),
+    ]
+    return "\n\n".join([
+        frontmatter(f"{schema} 스키마", prose["page_descriptions"][schema], catalog, status, date),
+        "역할 설명은 고정 커밋 " + code(catalog['revision'][:7]) + "의 구현을 기준으로 합니다.",
+        *([cited(role, prose["schemas"][schema][2], sources)] if role else []),
+        *relations,
+        "\n".join(f"- [{roles[table['name']]['label']}](#{table['name']})" for table in tables),
+        *usage,
+        *(table_section(table, roles[table["name"]], catalog, sources, schema) for table in tables),
+        *(["## 확인 필요", *(cited(q["text"], q["sources"], sources) for q in questions)] if questions else []),
+    ]) + "\n"
 
 
 def render(catalog, bundle, *, status="verified", verified_at=None):
@@ -199,11 +365,12 @@ def render(catalog, bundle, *, status="verified", verified_at=None):
     counts = Counter(row["schema"] for row in tables.values())
     summary = prose["database"]
     relations = cross_schema_counts(catalog)
+    pages = pages_of(catalog)
     role_basis = f"역할 설명은 고정 커밋 {code(catalog['revision'][:7])}의 구현을 기준으로 합니다."
     rows = []
     for schema in catalog["schemas"]:
         role, owner, refs = prose["schemas"].get(schema, ("", "—", ()))
-        name = f"[{code(schema)}]({FINDING})" if schema == "finding" else code(schema)
+        name = f"[{code(schema)}]({page_path(schema)})" if schema in pages else code(schema)
         rows.append((name, cited(role, refs, sources, compact=True) if role else "—",
                      owner.replace(" ", "\u00a0"), str(counts[schema]),
                      "—" if schema == "core" else str(relations[schema, "core"])))
@@ -218,36 +385,11 @@ def render(catalog, bundle, *, status="verified", verified_at=None):
         "화살표는 참조하는 스키마에서 참조를 받는 스키마로 향합니다. 표와 도식의 숫자는 테이블 선언과 수집기가 해석한 SQL 마이그레이션을 반영한 스키마 간 외래 키 수이며, 복합 키는 한 건으로 세고 해석하지 못한 DDL은 집계에서 제외합니다.",
         *cross_schema_diagram(relations, catalog["schemas"]),
     ]
-
-    pilot = [table for table in tables.values() if table["schema"] == "finding"]
-    roles = {table["name"]: prose["finding_tables"].get(table["name"], {"label": table["name"], "text": ""})
-             for table in pilot}
-    relation_lines = ["direction LR", *(f'{name}["{role["label"]}"]' for name, role in roles.items())]
-    for table in pilot:
-        unique_keys = [set(row["columns"]) for row in table["constraints"]
-                       if row["kind"] in {"primary_key", "unique", "unique_index"} and row.get("columns") and not row.get("predicate")]
-        required = {c["name"] for c in table["columns"] if c["not_null"]}
-        for fk in table["foreign_keys"]:
-            if fk["target_table"].startswith("finding."):
-                parent = "||" if set(fk["columns"]) <= required else "|o"
-                children = "o|" if any(key <= set(fk["columns"]) for key in unique_keys) else "o{"
-                relation_lines.append(f'{fk["target_table"].split(".")[1]} {parent}..{children} {table["name"]} : "{", ".join(fk["columns"])}"')
-
-    finding = [
-        frontmatter("Finding 스키마", "문제 기록과 댓글, 근거 하이라이트를 저장하는 테이블", catalog, status, date),
-        role_basis,
-        cited(prose["schemas"]["finding"][0], prose["schemas"]["finding"][2], sources),
-        "## 테이블 관계",
-        diagram("erDiagram", "Finding 스키마 내부의 테이블 관계", relation_lines),
-        "같은 스키마 안의 외래 키를 표시합니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.",
-        "\n".join(f"- [{roles[table['name']]['label']}](#{table['name']})" for table in pilot),
-        "사용처에는 Finding, VOC, 설문, VOC 클러스터, 작업 요청의 등록된 API 중에서 테이블 쿼리까지 호출 경로를 코드로 따라갈 수 있는 경우를 표시합니다.",
-        *(table_section(table, roles[table["name"]], catalog, sources) for table in pilot),
-        "## 확인 필요",
-        *(cited(q["text"], q["sources"], sources) for q in prose["questions"]),
-    ]
-    return {"index.mdx": "\n\n".join(overview) + "\n", "finding.mdx": "\n\n".join(finding) + "\n",
-            "meta.json": '{\n  "title": "데이터베이스",\n  "pages": ["finding"]\n}\n'}
+    return {
+        "index.mdx": "\n\n".join(overview) + "\n",
+        **{f"{schema}.mdx": schema_page(schema, catalog, sources, prose, status, date) for schema in pages},
+        "meta.json": "{\n  \"title\": \"데이터베이스\",\n  \"pages\": " + json.dumps(pages) + "\n}\n",
+    }
 
 
 def page_verification(root):

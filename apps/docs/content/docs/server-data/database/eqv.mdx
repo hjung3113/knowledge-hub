@@ -1,0 +1,716 @@
+---
+title: eqv 스키마
+description: 설비 식별, 바인딩, 매핑 버전과 화면 배치를 저장하는 테이블
+full: true
+status: verified
+feature_bundle: database
+source_repository: hjung3113/analytics-platform
+source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
+verified_at: 2026-11-25
+---
+
+역할 설명은 고정 커밋 ` 5f443ae `의 구현을 기준으로 합니다.
+
+설비 식별, 바인딩, 매핑 버전과 화면 배치를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+## 테이블 관계
+
+### 샘플 윈도를 참조하는 테이블 (1/4)
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-group
+    accTitle: eqv 스키마 내부의 테이블 관계 · 샘플 윈도를 참조하는 테이블 (1/4)
+    direction LR
+    sample_window["샘플 윈도"]
+    baseline_inventory["기준 인벤토리"]
+    sample_window |o..o{ baseline_inventory : "workspace_id, window_id"
+```
+
+### 매핑 버전을 참조하는 테이블 (2/4)
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-group
+    accTitle: eqv 스키마 내부의 테이블 관계 · 매핑 버전을 참조하는 테이블 (2/4)
+    direction LR
+    mapping_version["매핑 버전"]
+    baseline_inventory["기준 인벤토리"]
+    binding["바인딩"]
+    mapping_version ||..o| baseline_inventory : "workspace_id, equipment_id, mapping_hash"
+    mapping_version ||..o{ binding : "workspace_id, equipment_id, mapping_hash"
+```
+
+### 화면 배치 버전을 참조하는 테이블 (3/4)
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-group
+    accTitle: eqv 스키마 내부의 테이블 관계 · 화면 배치 버전을 참조하는 테이블 (3/4)
+    direction LR
+    layout_revision["화면 배치 버전"]
+    binding["바인딩"]
+    mapping_version["매핑 버전"]
+    template["EV 템플릿"]
+    layout_revision ||..o{ binding : "workspace_id, layout_id, layout_revision"
+    layout_revision ||..o{ mapping_version : "workspace_id, layout_id, layout_revision"
+    layout_revision ||..o{ template : "workspace_id, promoted_from_layout_id, promoted_from_revision"
+```
+
+### 설비 식별을 참조하는 테이블 (4/4)
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-group
+    accTitle: eqv 스키마 내부의 테이블 관계 · 설비 식별을 참조하는 테이블 (4/4)
+    direction LR
+    equipment["설비 식별"]
+    alias_rules["별칭 규칙"]
+    binding["바인딩"]
+    mapping_version["매핑 버전"]
+    sample_window["샘플 윈도"]
+    equipment |o..o{ alias_rules : "workspace_id, equipment_id"
+    equipment ||..o{ binding : "workspace_id, equipment_id"
+    equipment ||..o{ mapping_version : "workspace_id, equipment_id"
+    equipment ||..o{ sample_window : "workspace_id, equipment_id"
+```
+
+참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, 같은 테이블이 여러 도식에 다시 나옵니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+외래 키로 이어지지 않는 테이블은 화면 배치 초안(` layout_draft `), 타입 사전(` type_dictionary `)입니다.
+
+- [별칭 규칙](#alias_rules)
+- [기준 인벤토리](#baseline_inventory)
+- [바인딩](#binding)
+- [설비 식별](#equipment)
+- [화면 배치 초안](#layout_draft)
+- [화면 배치 버전](#layout_revision)
+- [매핑 버전](#mapping_version)
+- [샘플 윈도](#sample_window)
+- [EV 템플릿](#template)
+- [타입 사전](#type_dictionary)
+
+사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
+
+## 별칭 규칙 [#alias_rules]
+
+` alias_rules ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L120-L155)
+
+범위(`level`: `global`, `maker`, `model`, `equipment`)별 별칭 규칙 문서와 버전을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` level ` | ` text ` | 불가 | — |
+| ` vendor_id ` | ` uuid ` | 가능 | — |
+| ` model_id ` | ` uuid ` | 가능 | — |
+| ` equipment_id ` | ` text ` | 가능 | — |
+| ` document ` | ` jsonb ` | 불가 | — |
+| ` version ` | ` integer ` | 불가 | ` 1 ` |
+| ` created_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` created_by ` | ` uuid ` | 불가 | — |
+| ` updated_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` updated_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L123-L123) ` .primaryKey() `
+
+- 고유 제약 ` alias_rules_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L137-L137) ` unique('alias_rules_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` alias_rules_workspace_scope_uq ` · ` workspace_id `, ` level `, ` vendor_id `, ` model_id `, ` equipment_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L138-L138) ` unique('alias_rules_workspace_scope_uq').on(t.workspaceId, t.level, t.vendorId, t.modelId, t.equipmentId).nullsNotDistinct() `
+
+- 체크 제약 ` alias_rules_level_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L144-L144) `` check('alias_rules_level_check', sql`${t.level} in ('global', 'maker', 'model', 'equipment')`) ``
+
+- 체크 제약 ` alias_rules_scope_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L145-L151)
+
+```ts
+check(
+      'alias_rules_scope_check',
+      sql`(${t.level} = 'global' and ${t.vendorId} is null and ${t.modelId} is null and ${t.equipmentId} is null)
+        or (${t.level} = 'maker' and ${t.vendorId} is not null and ${t.modelId} is null and ${t.equipmentId} is null)
+        or (${t.level} = 'model' and ${t.vendorId} is not null and ${t.modelId} is not null and ${t.equipmentId} is null)
+        or (${t.level} = 'equipment' and ${t.vendorId} is null and ${t.modelId} is null and ${t.equipmentId} is not null)`,
+    )
+```
+
+
+- 체크 제약 ` alias_rules_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L152-L152) `` check('alias_rules_version_check', sql`${t.version} >= 1`) ``
+
+- 체크 제약 ` alias_rules_document_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L153-L153) `` check('alias_rules_document_check', sql`jsonb_typeof(${t.document}) = 'object'`) ``
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L95-L95)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L96-L96)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L97-L97)
+- [` eqv.equipment `](#equipment) (` workspace_id `, ` equipment_id `) ← ` workspace_id `, ` equipment_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L98-L98)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 사용처 [#alias_rules-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#alias_rules-migrations]
+
+- [` 0124_eqv_onboarding.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql)
+
+## 기준 인벤토리 [#baseline_inventory]
+
+` baseline_inventory ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L265-L294)
+
+매핑 버전을 발행할 때 기준으로 삼은 인벤토리와 그 샘플 윈도(`window_id`)를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` equipment_id ` | ` text ` | 불가 | — |
+| ` mapping_hash ` | ` text ` | 불가 | — |
+| ` document ` | ` jsonb ` | 불가 | — |
+| ` window_id ` | ` uuid ` | 가능 | — |
+| ` created_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` created_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L268-L268) ` .primaryKey() `
+
+- 고유 제약 ` baseline_inventory_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L285-L285) ` unique('baseline_inventory_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` baseline_inventory_workspace_equipment_hash_uq ` · ` workspace_id `, ` equipment_id `, ` mapping_hash ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L286-L286) ` unique('baseline_inventory_workspace_equipment_hash_uq').on(t.workspaceId, t.equipmentId, t.mappingHash) `
+
+- 체크 제약 ` baseline_inventory_document_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L292-L292) `` check('baseline_inventory_document_check', sql`jsonb_typeof(${t.document}) = 'object'`) ``
+
+- 인덱스 ` baseline_inventory_workspace_window_idx ` · ` workspace_id `, ` window_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L37-L37) ` CREATE INDEX "baseline_inventory_workspace_window_idx" ON "eqv"."baseline_inventory" USING btree ("workspace_id","window_id"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L99-L99)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L100-L100)
+- [` eqv.mapping_version `](#mapping_version) (` workspace_id `, ` equipment_id `, ` hash `) ← ` workspace_id `, ` equipment_id `, ` mapping_hash ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L101-L101)
+- [` eqv.sample_window `](#sample_window) (` workspace_id `, ` id `) ← ` workspace_id `, ` window_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L36-L36)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 사용처 [#baseline_inventory-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#baseline_inventory-migrations]
+
+- [` 0124_eqv_onboarding.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql)
+- [` 0125_eqv_sample_window.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql)
+
+## 바인딩 [#binding]
+
+` binding ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L297-L336)
+
+설비에 적용되는 화면 배치 버전과 매핑을 유효 기간(`effective_from`, `effective_to`)과 함께 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` equipment_id ` | ` text ` | 불가 | — |
+| ` layout_id ` | ` text ` | 불가 | — |
+| ` layout_revision ` | ` text ` | 불가 | — |
+| ` mapping_hash ` | ` text ` | 불가 | — |
+| ` effective_from ` | ` text ` | 불가 | — |
+| ` effective_to ` | ` text ` | 가능 | — |
+| ` created_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` created_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L300-L300) ` .primaryKey() `
+
+- 고유 제약 ` binding_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L312-L312) ` unique('binding_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` binding_workspace_equipment_from_uq ` · ` workspace_id `, ` equipment_id `, ` effective_from ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L313-L313) ` unique('binding_workspace_equipment_from_uq').on(t.workspaceId, t.equipmentId, t.effectiveFrom) `
+
+- 체크 제약 ` binding_effective_from_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L329-L329) `` check('binding_effective_from_check', sql`${t.effectiveFrom} ~ ${sql.raw(WALL_CLOCK_PATTERN)}`) ``
+
+- 체크 제약 ` binding_effective_to_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L330-L333)
+
+```ts
+check(
+      'binding_effective_to_check',
+      sql`${t.effectiveTo} is null or (${t.effectiveTo} ~ ${sql.raw(WALL_CLOCK_PATTERN)} and ${t.effectiveFrom} < ${t.effectiveTo})`,
+    )
+```
+
+
+- 체크 제약 ` binding_layout_revision_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L334-L334) `` check('binding_layout_revision_check', sql`${t.layoutRevision} ~ ${sql.raw(REVISION_PATTERN)}`) ``
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L102-L102)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L103-L103)
+- [` eqv.equipment `](#equipment) (` workspace_id `, ` equipment_id `) ← ` workspace_id `, ` equipment_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L104-L104)
+- [` eqv.layout_revision `](#layout_revision) (` workspace_id `, ` layout_id `, ` revision `) ← ` workspace_id `, ` layout_id `, ` layout_revision ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L105-L105)
+- [` eqv.mapping_version `](#mapping_version) (` workspace_id `, ` equipment_id `, ` hash `) ← ` workspace_id `, ` equipment_id `, ` mapping_hash ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L106-L106)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 추출 못 함 [#binding-unresolved]
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L51-L51) ` CONSTRAINT "binding_effective_from_check" CHECK ("eqv"."binding"."effective_from" ~ '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}$') `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L52-L52) ` CONSTRAINT "binding_effective_to_check" CHECK ("eqv"."binding"."effective_to" is null or ("eqv"."binding"."effective_to" ~ '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}$' and "eqv"."binding"."effective_from" < "eqv"."binding"."effective_to")) `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L53-L53) ` CONSTRAINT "binding_layout_revision_check" CHECK ("eqv"."binding"."layout_revision" ~ '^sha256:[0-9a-f]{64}$') `
+
+### 사용처 [#binding-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#binding-migrations]
+
+- [` 0124_eqv_onboarding.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql)
+
+## 설비 식별 [#equipment]
+
+` equipment ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L99-L113)
+
+설비의 ID(`equipment_id`)와 표시 이름, Hub 모델 ID(`model_id`)를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` equipment_id ` | ` text ` | 불가 | — |
+| ` label ` | ` text ` | 불가 | — |
+| ` model_id ` | ` uuid ` | 불가 | — |
+| ` created_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+
+### 제약과 인덱스
+
+- 기본 키 ` equipment_pk ` · ` workspace_id `, ` equipment_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L109-L109) ` primaryKey({ name: 'equipment_pk', columns: [t.workspaceId, t.equipmentId] }) `
+
+- 체크 제약 ` equipment_label_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L111-L111) `` check('equipment_label_check', sql`char_length(btrim(${t.label})) between 1 and 200`) ``
+
+- 인덱스 ` equipment_workspace_model_idx ` · ` workspace_id `, ` model_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L71-L71) ` CREATE INDEX "equipment_workspace_model_idx" ON "eqv"."equipment" USING btree ("workspace_id","model_id"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L62-L62)
+
+### 참조하는 쪽 테이블
+
+- [` eqv.alias_rules `](#alias_rules) (` workspace_id `, ` equipment_id `) → ` workspace_id `, ` equipment_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L98-L98)
+- [` eqv.binding `](#binding) (` workspace_id `, ` equipment_id `) → ` workspace_id `, ` equipment_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L104-L104)
+- [` eqv.mapping_version `](#mapping_version) (` workspace_id `, ` equipment_id `) → ` workspace_id `, ` equipment_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L109-L109)
+- [` eqv.sample_window `](#sample_window) (` workspace_id `, ` equipment_id `) → ` workspace_id `, ` equipment_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L34-L34)
+
+### 사용처 [#equipment-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#equipment-migrations]
+
+- [` 0121_eqv_layouts.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql)
+- [` 0124_eqv_onboarding.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql)
+- [` 0125_eqv_sample_window.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql)
+
+## 화면 배치 초안 [#layout_draft]
+
+` layout_draft ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L27-L47)
+
+화면 배치(`layout_id`)의 초안 문서(`document`)와 버전, 작성·수정 정보를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` layout_id ` | ` text ` | 불가 | — |
+| ` document ` | ` jsonb ` | 불가 | — |
+| ` version ` | ` integer ` | 불가 | ` 1 ` |
+| ` created_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` created_by ` | ` uuid ` | 불가 | — |
+| ` updated_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` updated_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L30-L30) ` .primaryKey() `
+
+- 고유 제약 ` layout_draft_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L41-L41) ` unique('layout_draft_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` layout_draft_workspace_layout_uq ` · ` workspace_id `, ` layout_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L42-L42) ` unique('layout_draft_workspace_layout_uq').on(t.workspaceId, t.layoutId) `
+
+- 체크 제약 ` layout_draft_layout_id_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L43-L43) `` check('layout_draft_layout_id_check', sql`${t.layoutId} ~ ${sql.raw(ID_PATTERN)}`) ``
+
+- 체크 제약 ` layout_draft_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L44-L44) `` check('layout_draft_version_check', sql`${t.version} >= 1`) ``
+
+- 체크 제약 ` layout_draft_document_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L45-L45) `` check('layout_draft_document_check', sql`jsonb_typeof(${t.document}) = 'object'`) ``
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L63-L63)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L64-L64)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L65-L65)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 추출 못 함 [#layout_draft-unresolved]
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L25-L25) ` CONSTRAINT "layout_draft_layout_id_check" CHECK ("eqv"."layout_draft"."layout_id" ~ '^[a-z][a-z0-9]*(-[a-z0-9]+)*$') `
+
+### 사용처 [#layout_draft-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#layout_draft-migrations]
+
+- [` 0121_eqv_layouts.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql)
+
+## 화면 배치 버전 [#layout_revision]
+
+` layout_revision ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L49-L68)
+
+발행한 화면 배치 버전의 문서와 해시(`revision`), 발행 시각·사용자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` layout_id ` | ` text ` | 불가 | — |
+| ` revision ` | ` text ` | 불가 | — |
+| ` document ` | ` jsonb ` | 불가 | — |
+| ` published_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` published_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L52-L52) ` .primaryKey() `
+
+- 고유 제약 ` layout_revision_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L61-L61) ` unique('layout_revision_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` layout_revision_workspace_layout_revision_uq ` · ` workspace_id `, ` layout_id `, ` revision ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L62-L62) ` unique('layout_revision_workspace_layout_revision_uq').on(t.workspaceId, t.layoutId, t.revision) `
+
+- 체크 제약 ` layout_revision_layout_id_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L64-L64) `` check('layout_revision_layout_id_check', sql`${t.layoutId} ~ ${sql.raw(ID_PATTERN)}`) ``
+
+- 체크 제약 ` layout_revision_revision_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L65-L65) `` check('layout_revision_revision_check', sql`${t.revision} ~ ${sql.raw(REVISION_PATTERN)}`) ``
+
+- 체크 제약 ` layout_revision_document_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L66-L66) `` check('layout_revision_document_check', sql`jsonb_typeof(${t.document}) = 'object'`) ``
+
+- 인덱스 ` layout_revision_workspace_layout_published_idx ` · ` workspace_id `, ` layout_id `, ` published_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L72-L72) ` CREATE INDEX "layout_revision_workspace_layout_published_idx" ON "eqv"."layout_revision" USING btree ("workspace_id","layout_id","published_at"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L66-L66)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` published_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L67-L67)
+
+### 참조하는 쪽 테이블
+
+- [` eqv.binding `](#binding) (` workspace_id `, ` layout_id `, ` layout_revision `) → ` workspace_id `, ` layout_id `, ` revision ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L105-L105)
+- [` eqv.mapping_version `](#mapping_version) (` workspace_id `, ` layout_id `, ` layout_revision `) → ` workspace_id `, ` layout_id `, ` revision ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L110-L110)
+- [` eqv.template `](#template) (` workspace_id `, ` promoted_from_layout_id `, ` promoted_from_revision `) → ` workspace_id `, ` layout_id `, ` revision ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L70-L70)
+
+### 추출 못 함 [#layout_revision-unresolved]
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L40-L40) ` CONSTRAINT "layout_revision_layout_id_check" CHECK ("eqv"."layout_revision"."layout_id" ~ '^[a-z][a-z0-9]*(-[a-z0-9]+)*$') `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L41-L41) ` CONSTRAINT "layout_revision_revision_check" CHECK ("eqv"."layout_revision"."revision" ~ '^sha256:[0-9a-f]{64}$') `
+
+### 사용처 [#layout_revision-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#layout_revision-migrations]
+
+- [` 0121_eqv_layouts.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql)
+- [` 0124_eqv_onboarding.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql)
+
+## 매핑 버전 [#mapping_version]
+
+` mapping_version ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L231-L262)
+
+설비에 발행한 매핑의 해시와 문서, 처음 발행된 화면 배치 버전, 발행 시각·사용자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` equipment_id ` | ` text ` | 불가 | — |
+| ` layout_id ` | ` text ` | 불가 | — |
+| ` layout_revision ` | ` text ` | 불가 | — |
+| ` hash ` | ` text ` | 불가 | — |
+| ` document ` | ` jsonb ` | 불가 | — |
+| ` published_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` published_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L234-L234) ` .primaryKey() `
+
+- 고유 제약 ` mapping_version_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L245-L245) ` unique('mapping_version_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` mapping_version_workspace_equipment_hash_uq ` · ` workspace_id `, ` equipment_id `, ` hash ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L246-L246) ` unique('mapping_version_workspace_equipment_hash_uq').on(t.workspaceId, t.equipmentId, t.hash) `
+
+- 체크 제약 ` mapping_version_hash_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L258-L258) `` check('mapping_version_hash_check', sql`${t.hash} ~ ${sql.raw(REVISION_PATTERN)}`) ``
+
+- 체크 제약 ` mapping_version_layout_revision_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L259-L259) `` check('mapping_version_layout_revision_check', sql`${t.layoutRevision} ~ ${sql.raw(REVISION_PATTERN)}`) ``
+
+- 체크 제약 ` mapping_version_document_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L260-L260) `` check('mapping_version_document_check', sql`jsonb_typeof(${t.document}) = 'object'`) ``
+
+- 인덱스 ` mapping_version_workspace_equipment_published_idx ` · ` workspace_id `, ` equipment_id `, ` published_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L114-L114) ` CREATE INDEX "mapping_version_workspace_equipment_published_idx" ON "eqv"."mapping_version" USING btree ("workspace_id","equipment_id","published_at"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L107-L107)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` published_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L108-L108)
+- [` eqv.equipment `](#equipment) (` workspace_id `, ` equipment_id `) ← ` workspace_id `, ` equipment_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L109-L109)
+- [` eqv.layout_revision `](#layout_revision) (` workspace_id `, ` layout_id `, ` revision `) ← ` workspace_id `, ` layout_id `, ` layout_revision ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L110-L110)
+
+### 참조하는 쪽 테이블
+
+- [` eqv.baseline_inventory `](#baseline_inventory) (` workspace_id `, ` equipment_id `, ` mapping_hash `) → ` workspace_id `, ` equipment_id `, ` hash ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L101-L101)
+- [` eqv.binding `](#binding) (` workspace_id `, ` equipment_id `, ` mapping_hash `) → ` workspace_id `, ` equipment_id `, ` hash ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L106-L106)
+
+### 추출 못 함 [#mapping_version-unresolved]
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L68-L68) ` CONSTRAINT "mapping_version_hash_check" CHECK ("eqv"."mapping_version"."hash" ~ '^sha256:[0-9a-f]{64}$') `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L69-L69) ` CONSTRAINT "mapping_version_layout_revision_check" CHECK ("eqv"."mapping_version"."layout_revision" ~ '^sha256:[0-9a-f]{64}$') `
+
+### 사용처 [#mapping_version-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#mapping_version-migrations]
+
+- [` 0124_eqv_onboarding.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql)
+
+## 샘플 윈도 [#sample_window]
+
+` sample_window ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L190-L228)
+
+설비별 샘플 기간의 해시와 기간, 검증된 배치(`batch`)와 가져올 때 만든 인벤토리(`inventory`)를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` equipment_id ` | ` text ` | 불가 | — |
+| ` hash ` | ` text ` | 불가 | — |
+| ` from_at ` | ` text ` | 불가 | — |
+| ` to_at ` | ` text ` | 불가 | — |
+| ` data_generation ` | ` text ` | 불가 | — |
+| ` time_domain ` | ` text ` | 불가 | — |
+| ` occurrences ` | ` integer ` | 불가 | — |
+| ` state ` | ` text ` | 불가 | — |
+| ` counterpart_hash ` | ` text ` | 가능 | — |
+| ` batch ` | ` jsonb ` | 불가 | — |
+| ` inventory ` | ` jsonb ` | 불가 | — |
+| ` imported_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` imported_by ` | ` uuid ` | 불가 | — |
+| ` updated_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` updated_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L193-L193) ` .primaryKey() `
+
+- 고유 제약 ` sample_window_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L212-L212) ` unique('sample_window_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` sample_window_workspace_equipment_hash_uq ` · ` workspace_id `, ` equipment_id `, ` hash ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L213-L213) ` unique('sample_window_workspace_equipment_hash_uq').on(t.workspaceId, t.equipmentId, t.hash) `
+
+- 체크 제약 ` sample_window_hash_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L220-L220) `` check('sample_window_hash_check', sql`${t.hash} ~ ${sql.raw(REVISION_PATTERN)}`) ``
+
+- 체크 제약 ` sample_window_counterpart_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L221-L221) `` check('sample_window_counterpart_check', sql`${t.counterpartHash} is null or ${t.counterpartHash} ~ ${sql.raw(REVISION_PATTERN)}`) ``
+
+- 체크 제약 ` sample_window_from_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L222-L222) `` check('sample_window_from_check', sql`${t.fromAt} ~ ${sql.raw(WALL_CLOCK_PATTERN)}`) ``
+
+- 체크 제약 ` sample_window_to_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L223-L223) `` check('sample_window_to_check', sql`${t.toAt} ~ ${sql.raw(WALL_CLOCK_PATTERN)} and ${t.fromAt} < ${t.toAt}`) ``
+
+- 체크 제약 ` sample_window_state_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L224-L224) `` check('sample_window_state_check', sql`${t.state} in ('active', 'staged', 'replaced', 'retired')`) ``
+
+- 체크 제약 ` sample_window_occurrences_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L225-L225) `` check('sample_window_occurrences_check', sql`${t.occurrences} >= 0`) ``
+
+- 체크 제약 ` sample_window_batch_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L226-L226) `` check('sample_window_batch_check', sql`jsonb_typeof(${t.batch}) = 'object' and jsonb_typeof(${t.inventory}) = 'object'`) ``
+
+- 인덱스 ` sample_window_workspace_equipment_from_idx ` · ` workspace_id `, ` equipment_id `, ` from_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L35-L35) ` CREATE INDEX "sample_window_workspace_equipment_from_idx" ON "eqv"."sample_window" USING btree ("workspace_id","equipment_id","from_at"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L31-L31)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` imported_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L32-L32)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L33-L33)
+- [` eqv.equipment `](#equipment) (` workspace_id `, ` equipment_id `) ← ` workspace_id `, ` equipment_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L34-L34)
+
+### 참조하는 쪽 테이블
+
+- [` eqv.baseline_inventory `](#baseline_inventory) (` workspace_id `, ` window_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L36-L36)
+
+### 추출 못 함 [#sample_window-unresolved]
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L21-L21) ` CONSTRAINT "sample_window_hash_check" CHECK ("eqv"."sample_window"."hash" ~ '^sha256:[0-9a-f]{64}$') `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L22-L22) ` CONSTRAINT "sample_window_counterpart_check" CHECK ("eqv"."sample_window"."counterpart_hash" is null or "eqv"."sample_window"."counterpart_hash" ~ '^sha256:[0-9a-f]{64}$') `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L23-L23) ` CONSTRAINT "sample_window_from_check" CHECK ("eqv"."sample_window"."from_at" ~ '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}$') `
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql#L24-L24) ` CONSTRAINT "sample_window_to_check" CHECK ("eqv"."sample_window"."to_at" ~ '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}$' and "eqv"."sample_window"."from_at" < "eqv"."sample_window"."to_at") `
+
+### 사용처 [#sample_window-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#sample_window-migrations]
+
+- [` 0125_eqv_sample_window.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0125_eqv_sample_window.sql)
+
+## EV 템플릿 [#template]
+
+` template ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L70-L96)
+
+템플릿의 이름과 문서, 가져온 화면 배치와 그 버전(`promoted_from_layout_id`, `promoted_from_revision`)을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` template_id ` | ` text ` | 불가 | — |
+| ` name ` | ` text ` | 불가 | — |
+| ` document ` | ` jsonb ` | 불가 | — |
+| ` promoted_from_layout_id ` | ` text ` | 불가 | — |
+| ` promoted_from_revision ` | ` text ` | 불가 | — |
+| ` created_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` created_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L73-L73) ` .primaryKey() `
+
+- 고유 제약 ` template_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L84-L84) ` unique('template_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` template_workspace_template_uq ` · ` workspace_id `, ` template_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L85-L85) ` unique('template_workspace_template_uq').on(t.workspaceId, t.templateId) `
+
+- 체크 제약 ` template_template_id_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L92-L92) `` check('template_template_id_check', sql`${t.templateId} ~ ${sql.raw(ID_PATTERN)}`) ``
+
+- 체크 제약 ` template_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L93-L93) `` check('template_name_check', sql`char_length(btrim(${t.name})) between 1 and 200`) ``
+
+- 체크 제약 ` template_document_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L94-L94) `` check('template_document_check', sql`jsonb_typeof(${t.document}) = 'object'`) ``
+
+- 인덱스 ` template_workspace_source_idx ` · ` workspace_id `, ` promoted_from_layout_id `, ` promoted_from_revision ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L73-L73) ` CREATE INDEX "template_workspace_source_idx" ON "eqv"."template" USING btree ("workspace_id","promoted_from_layout_id","promoted_from_revision"); `
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L68-L68)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L69-L69)
+- [` eqv.layout_revision `](#layout_revision) (` workspace_id `, ` layout_id `, ` revision `) ← ` workspace_id `, ` promoted_from_layout_id `, ` promoted_from_revision ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L70-L70)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 추출 못 함 [#template-unresolved]
+
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql#L57-L57) ` CONSTRAINT "template_template_id_check" CHECK ("eqv"."template"."template_id" ~ '^[a-z][a-z0-9]*(-[a-z0-9]+)*$') `
+
+### 사용처 [#template-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#template-migrations]
+
+- [` 0121_eqv_layouts.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0121_eqv_layouts.sql)
+
+## 타입 사전 [#type_dictionary]
+
+` type_dictionary ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L158-L186)
+
+범위(`level`: `global`, `maker`, `model`)별 타입 사전 문서와 버전을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/eqv.ts" />
+
+### 열
+
+| SQL 열 | 타입 | 빈 값 | 기본값 |
+| --- | --- | --- | --- |
+| ` id ` | ` uuid ` | 불가 | `` sql`gen_random_uuid()` `` |
+| ` workspace_id ` | ` uuid ` | 불가 | — |
+| ` level ` | ` text ` | 불가 | — |
+| ` vendor_id ` | ` uuid ` | 가능 | — |
+| ` model_id ` | ` uuid ` | 가능 | — |
+| ` document ` | ` jsonb ` | 불가 | — |
+| ` version ` | ` integer ` | 불가 | ` 1 ` |
+| ` created_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` created_by ` | ` uuid ` | 불가 | — |
+| ` updated_at ` | ` timestamp with time zone ` | 불가 | `` sql`now()` `` |
+| ` updated_by ` | ` uuid ` | 불가 | — |
+
+### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L161-L161) ` .primaryKey() `
+
+- 고유 제약 ` type_dictionary_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L174-L174) ` unique('type_dictionary_workspace_id_id_uq').on(t.workspaceId, t.id) `
+
+- 고유 제약 ` type_dictionary_workspace_scope_uq ` · ` workspace_id `, ` level `, ` vendor_id `, ` model_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L175-L175) ` unique('type_dictionary_workspace_scope_uq').on(t.workspaceId, t.level, t.vendorId, t.modelId).nullsNotDistinct() `
+
+- 체크 제약 ` type_dictionary_level_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L176-L176) `` check('type_dictionary_level_check', sql`${t.level} in ('global', 'maker', 'model')`) ``
+
+- 체크 제약 ` type_dictionary_scope_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L177-L182)
+
+```ts
+check(
+      'type_dictionary_scope_check',
+      sql`(${t.level} = 'global' and ${t.vendorId} is null and ${t.modelId} is null)
+        or (${t.level} = 'maker' and ${t.vendorId} is not null and ${t.modelId} is null)
+        or (${t.level} = 'model' and ${t.vendorId} is not null and ${t.modelId} is not null)`,
+    )
+```
+
+
+- 체크 제약 ` type_dictionary_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L183-L183) `` check('type_dictionary_version_check', sql`${t.version} >= 1`) ``
+
+- 체크 제약 ` type_dictionary_document_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/eqv.ts#L184-L184) `` check('type_dictionary_document_check', sql`jsonb_typeof(${t.document}) = 'object'`) ``
+
+### 참조하는 테이블
+
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L111-L111)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L112-L112)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql#L113-L113)
+
+### 참조하는 쪽 테이블
+
+추출된 외래 키 없음
+
+### 사용처 [#type_dictionary-api]
+
+등록된 API 중에서 호출 경로를 따라간 사용처 없음
+
+### 관련 마이그레이션 [#type_dictionary-migrations]
+
+- [` 0124_eqv_onboarding.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0124_eqv_onboarding.sql)

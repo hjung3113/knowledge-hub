@@ -7,14 +7,39 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from automation.collectors._db_migrations import apply_migrations
+from automation.collectors._db_routes import MODULE_ROOT, sql_operation_tables, trace_routes
 from automation.collectors.db_schema import (
-    FINDINGS_MODULE, MODULE_ROOT, cross_check, migration_mentions, parse_tables, rebuild_reverse_references, trace_finding_apis,
+    cross_check, migration_mentions, parse_tables, rebuild_reverse_references, view_base_tables,
 )
-from automation.collectors.db_schema_docs import cross_schema_counts, cross_schema_diagram
+from automation.collectors.db_schema_docs import (
+    cross_schema_counts, cross_schema_diagram, edge_label, erd_groups, erd_lines, erd_sections, slug_link,
+)
 from automation.collectors.glossary import write_or_check
 
 
+FINDINGS_MODULE = MODULE_ROOT + "findings/"
 SCHEMA = "apps/platform-api/src/db/schema/"
+SERVER = "apps/platform-api/src/server.ts"
+# Keep fixture registration and query line offsets tied to the embedded source.
+DB = "import { drizzle } from 'drizzle-orm/node-postgres'; import { sql } from 'drizzle-orm'; const db = drizzle({}); "
+
+
+def mounted(module, plugin, options="{}", imports="", *, before="", after=""):
+    return {SERVER: f"""
+import Fastify from 'fastify';
+import {{ drizzle }} from 'drizzle-orm/node-postgres';
+import {{ {plugin} }} from './{module}.js';
+{imports}
+export function buildServer() {{
+  const app = Fastify();
+  const db = drizzle({{}});
+  {before}
+  app.register({plugin}, {options});
+  {after}
+}}
+"""}
+
+
 PARENT = """\
 export const app = pgSchema('app');
 export const people = app.table('people', {
@@ -314,8 +339,10 @@ CREATE CONSTRAINT TRIGGER guard AFTER UPDATE ON app.people FOR EACH ROW EXECUTE 
             routes_file: """\
 import type { FindingsService } from '../findings/index.js';
 type Options = { findingsService: FindingsService };
-const handler = (opts: Options) => opts.findingsService.read();
+export const plugin = (app, opts: Options) => app.get('/inventory', () => opts.findingsService.read());
 """,
+            **mounted("modules/voc/routes", "plugin", "{ findingsService: createFindingsService(db) }",
+                      "import { createFindingsService } from './modules/findings/service.js';"),
             FINDINGS_MODULE + "index.ts": "export { type FindingsService } from './service.js';",
             FINDINGS_MODULE + "service.ts": """\
 import { makeEvidence } from './evidence.js';
@@ -340,7 +367,7 @@ export function makeInventory(deps) {
 }
 """,
             FINDINGS_MODULE + "repo.ts": """\
-import { people as persons } from '../../db/schema/parent.js';
+import { people as persons } from '../../db/schema/parent.js'; import { sql } from 'drizzle-orm';
 export async function getItems(db) {
   const decoy = "sql`SELECT * FROM finding.extras`";
   return db.execute(sql
@@ -354,7 +381,7 @@ export async function getItems(db) {
         })
         routes = [{"file": routes_file, "start_line": 3, "end_line": 3,
                    "method": "GET", "path": "/inventory"}]
-        trace_finding_apis({"tables": tables}, routes, files)
+        trace_routes({"tables": tables}, routes, files)
         for key in ("finding.items", "finding.people"):
             row, = tables[key]["apis"]
             self.assertEqual(row["route"], "/inventory")
@@ -363,6 +390,524 @@ export async function getItems(db) {
                              ["service.ts", "evidence.ts", "inventory.ts", "inventory.ts", "repo.ts"])
             self.assertEqual(row["operation"], dict(path=FINDINGS_MODULE + "repo.ts", line=4, end_line=5))
         self.assertEqual(tables["finding.extras"]["apis"], [])
+
+    def test_route_trace_lists_a_composed_factory_once_in_the_call_path(self):
+        routes_file = MODULE_ROOT + "voc/routes.ts"
+        files = {
+            routes_file: """\
+import type { ClusterService } from '../voc-clusters/service.js';
+type Options = { clusterService: ClusterService };
+export const plugin = (app, opts: Options) => app.get('/clusters', () => opts.clusterService.list());
+""",
+            **mounted("modules/voc/routes", "plugin", "{ clusterService: createVocClusterService(db) }",
+                      "import { createVocClusterService } from './modules/voc-clusters/service.js';"),
+            MODULE_ROOT + "voc-clusters/service.ts": """\
+import { createReader } from './reader.js';
+export function createVocClusterService(deps) {
+  const reader = createReader(deps);
+  return { list: reader.list };
+}
+export type ClusterService = ReturnType<typeof createVocClusterService>;
+""",
+            MODULE_ROOT + "voc-clusters/reader.ts": """\
+import { items } from '../../db/schema/child.js';
+export function createReader(deps) {
+  async function list() {
+    return deps.select().from(items);
+  }
+  return { list };
+}
+""",
+        }
+        _, tables = parse_tables({SCHEMA + "child.ts": CHILD})
+        routes = [{"file": routes_file, "start_line": 3, "end_line": 3, "method": "GET", "path": "/clusters"}]
+        trace_routes({"tables": tables}, routes, files)
+        row, = tables["child.items"]["apis"]
+        self.assertEqual([Path(step["path"]).name for step in row["chain"]], ["service.ts", "reader.ts", "reader.ts"])
+
+    def test_route_trace_follows_destructured_pick_deps_and_reads_views_through_their_base_table(self):
+        routes_file = MODULE_ROOT + "notifications/routes.ts"
+        files = {
+            routes_file: """\
+import type { FastifyPluginAsync } from 'fastify';
+import type { NotificationService } from './service.js';
+
+export const notificationRoutes: FastifyPluginAsync<{
+  notificationService: Pick<NotificationService, 'sendNote'>;
+}> = async (app, opts) => {
+  const { notificationService } = opts;
+  app.post('/notes', async () => notificationService.sendNote());
+};
+""",
+            **mounted("modules/notifications/routes", "notificationRoutes",
+                      "{ notificationService: createNotificationService({ auditService: createAuditService() }) }",
+                      "import { createNotificationService } from './modules/notifications/service.js'; "
+                      "import { createAuditService } from './modules/core/audit.js';"),
+            MODULE_ROOT + "notifications/service.ts": """\
+import type { AuditService } from '../core/audit.js';
+export interface NotificationDeps { auditService: AuditService; }
+export function createNotificationService(deps: NotificationDeps) {
+  async function sendNote(): Promise<{ ok: boolean; count: number }> {
+    await deps.auditService.record();
+    return { ok: true, count: 1 };
+  }
+  return { sendNote };
+}
+export type NotificationService = ReturnType<typeof createNotificationService>;
+""",
+            MODULE_ROOT + "core/audit.ts": DB + """\
+export function createAuditService() {
+  async function record<T>(): Promise<{ ok: boolean }> {
+    return saveAudit();
+  }
+  return { record };
+}
+export type AuditService = ReturnType<typeof createAuditService>;
+async function saveAudit() {
+  return db.execute(sql`SELECT 1 FROM core.entity_links_app`);
+}
+""",
+        }
+        schema = """\
+import { pgSchema, uuid } from 'drizzle-orm/pg-core';
+export const coreSchema = pgSchema('core');
+export const entityLinks = coreSchema.table('entity_links', { id: uuid('id').primaryKey() });
+"""
+        routes = [{"file": routes_file, "start_line": 8, "end_line": 8, "method": "POST", "path": "/notes"}]
+        for views, expected in (({"core.entity_links_app": {"table": "core.entity_links"}}, ["/notes"]), ({}, [])):
+            _, tables = parse_tables({SCHEMA + "core.ts": schema})
+            trace_routes({"tables": tables, "views": views}, routes, files)
+            self.assertEqual([r["route"] for r in tables["core.entity_links"]["apis"]], expected)
+
+    def test_table_alias_yields_to_shadowing_declarations_and_parameters(self):
+        routes_file = MODULE_ROOT + "eqv/repo.ts"
+        files = {**mounted("modules/eqv/repo", "register"), routes_file: DB + """\
+import { aliasRules, typeDictionaries } from '../../db/schema/eqv.js';
+const t = aliasRules;
+export async function first() {
+  const t = typeDictionaries;
+  return db.select().from(t);
+}
+export async function second(kind: 'rules' | 'other') {
+  if (kind === 'rules') {
+    const t = aliasRules;
+    return db.select().from(t);
+  }
+  const t = pick(kind);
+  return db.select().from(t);
+}
+export async function third(t) {
+  return db.select().from(t);
+}
+export async function fourth() {
+  return db.select().from(t);
+}
+export function register(app) {
+  app.get('/first', first);
+  app.get('/second', () => second('rules'));
+  app.get('/third', third);
+  app.get('/fourth', fourth);
+}
+"""}
+        eqv_src = """\
+import { pgSchema, uuid } from 'drizzle-orm/pg-core';
+export const eqvSchema = pgSchema('eqv');
+export const aliasRules = eqvSchema.table('alias_rules', { id: uuid('id').primaryKey() });
+export const typeDictionaries = eqvSchema.table('type_dictionary', { id: uuid('id').primaryKey() });
+"""
+        _, tables = parse_tables({SCHEMA + "eqv.ts": eqv_src})
+        routes = [{"file": routes_file, "start_line": first, "end_line": last, "method": "GET", "path": f"/{name}"}
+                  for name, first, last in (("first", 22, 22), ("second", 23, 23), ("third", 24, 24), ("fourth", 25, 25))]
+        trace_routes({"tables": tables}, routes, files)
+        self.assertEqual([r["route"] for r in tables["eqv.alias_rules"]["apis"]], ["/second", "/fourth"])
+        self.assertEqual([r["route"] for r in tables["eqv.type_dictionary"]["apis"]], ["/first"])
+
+    def test_view_reads_map_to_their_only_base_table(self):
+        views = view_base_tables({
+            "0001.sql": """\
+-- app.people inside a comment
+CREATE VIEW "app"."people_app" WITH (security_barrier = true) AS (
+  select "id" from "app"."people" where "app"."people"."ref" is null
+);
+CREATE VIEW app.mixed AS select 1 from app.people join child.items on true;
+CREATE VIEW app.extra AS select 1 from app.extras;
+DROP VIEW app.extra;
+""",
+            "0002.sql": "CREATE VIEW app.renamed AS select 1 from app.extras;\nALTER VIEW app.renamed RENAME TO moved;\n",
+        }, self.tables)
+        self.assertEqual(views, {"app.people_app": {"table": "app.people", "path": "0001.sql", "line": 2}})
+
+    def test_table_links_reach_schema_pages_and_same_page_anchors(self):
+        catalog = {"schemas": ["core", "finding", "survey"],
+                   "tables": {"core.actors": {}, "finding.findings": {}, "survey.surveys": {}}}
+        self.assertEqual(slug_link("core.actors", catalog, "finding"), "[` core.actors `](/docs/server-data/database/core/#actors)")
+        self.assertEqual(slug_link("finding.findings", catalog, "finding"), "[` finding.findings `](#findings)")
+        self.assertEqual(slug_link("core.actors", catalog, "core"), "[` core.actors `](#actors)")
+        self.assertEqual(slug_link("survey.surveys", catalog, "finding"), "` survey.surveys `")
+
+    def test_erd_groups_draw_each_foreign_key_once_around_its_referenced_table(self):
+        head = """\
+import { pgSchema, uuid } from 'drizzle-orm/pg-core';
+export const app = pgSchema('app');
+export const people = app.table('people', { id: uuid('id').primaryKey() });
+export const a_teams = app.table('a_teams', { id: uuid('id').primaryKey(), lead: uuid('lead').references(() => people.id) });
+"""
+        team_fk = ", team: uuid('team').references(() => a_teams.id)"
+        children = "\n".join(
+            f"export const t{n} = app.table('t{n}', {{ id: uuid('id').primaryKey(), owner: uuid('owner').references(() => people.id)"
+            f"{team_fk if n < 3 else ''} }});"
+            for n in range(1, 9))
+        _, tables = parse_tables({SCHEMA + "app.ts": head + children})
+        schema_tables = list(tables.values())
+        groups, loose = erd_groups("app", schema_tables)
+        self.assertEqual(loose, [])
+        keys = {(fk["target_table"].split(".")[1], table["name"]) for table in schema_tables for fk in table["foreign_keys"]}
+        self.assertEqual({(hub, name) for hub, names in groups for name in names[1:]}, keys)
+        self.assertEqual({name for _, names in groups for name in names}, {table["name"] for table in schema_tables})
+        roles = {table["name"]: {"label": table["name"]} for table in schema_tables}
+        members = {table["name"]: table for table in schema_tables}
+        hub, names = next(group for group in groups if group[0] == "people")
+        self.assertTrue(all(line.startswith("people ") for line in erd_lines("app", names, members, roles, hub) if ".." in line))
+        self.assertIn('a_teams |o..o{ t1 : "team"', erd_lines("app", names, members, roles))
+        pair = ("export const app = pgSchema('app');\n"
+                "export const a = app.table('a', { id: uuid('id').primaryKey() });\n"
+                "export const b = app.table('b', { id: uuid('id').primaryKey(), a: uuid('a').notNull().references(() => a.id) });\n")
+        _, tables = parse_tables({SCHEMA + "pair.ts": pair})
+        self.assertEqual(erd_groups("app", list(tables.values())), ([(None, ["a", "b"])], []))
+        self.assertEqual(edge_label(["finding_id", "actor_id"]), "finding_id, actor_id")
+        self.assertEqual(edge_label(["default_survey_operator_actor_id"]), "default_survey<br>operator_actor_id")
+        lone = ("export const app = pgSchema('app');\n"
+                "export const a = app.table('a', { id: uuid('id').primaryKey() });\n"
+                "export const b = app.table('b', { id: uuid('id').primaryKey() });\n")
+        _, tables = parse_tables({SCHEMA + "lone.ts": lone})
+        self.assertEqual(erd_groups("app", list(tables.values())), ([], ["a", "b"]))
+        roles = {table["name"]: {"label": table["name"]} for table in tables.values()}
+        self.assertEqual(list(erd_sections("app", list(tables.values()), roles)), [])
+        unlinked = lone + "export const c = app.table('c', { id: uuid('id').primaryKey(), a: uuid('a').references(() => a.id) });\n"
+        _, tables = parse_tables({SCHEMA + "unlinked.ts": unlinked})
+        self.assertEqual(erd_groups("app", list(tables.values())), ([(None, ["a", "c"])], ["b"]))
+        chain = pair + "export const c = app.table('c', { id: uuid('id').primaryKey(), b: uuid('b').references(() => b.id) });\n"
+        _, tables = parse_tables({SCHEMA + "chain.ts": chain})
+        self.assertEqual(erd_groups("app", list(tables.values())), ([("a", ["a", "b"]), ("b", ["b", "c"])], []))
+
+    def test_route_trace_handles_union_literal_returns_inner_arrows_object_return_types_and_callbacks(self):
+        routes_file = MODULE_ROOT + "admin/routes.ts"
+        files = {
+            routes_file: """\
+import type { AdminService } from './service.js';
+export const adminRoutes = async (app, opts: { adminService: AdminService }) => {
+  const { adminService } = opts;
+  app.post('/items', async () => adminService.save());
+  for (const r of [{ read: adminService.list }]) {
+    app.get('/items', async () => r.read());
+  }
+};
+""",
+            **mounted("modules/admin/routes", "adminRoutes", "{ adminService: createAdminService() }",
+                      "import { createAdminService } from './modules/admin/service.js';"),
+            MODULE_ROOT + "admin/service.ts": DB + """\
+import { items } from '../../db/schema/child.js';
+export function statusOf(): 'ok' | 'missing' {
+  return 'ok';
+}
+export function createAdminService() {
+  async function save() {
+    const run = async () => {
+      return db.insert(items).values({});
+    };
+    return run();
+  }
+  return {
+    save,
+    async list(): Promise<{ rows: unknown[] }> {
+      return { rows: await db.select().from(items) };
+    },
+  };
+}
+export type AdminService = ReturnType<typeof createAdminService>;
+""",
+        }
+        _, tables = parse_tables({SCHEMA + "child.ts": CHILD})
+        routes = [
+            {"file": routes_file, "start_line": 4, "end_line": 4, "method": "POST", "path": "/items"},
+            {"file": routes_file, "start_line": 5, "end_line": 7, "method": "GET", "path": "/items"},
+        ]
+        trace_routes({"tables": tables}, routes, files)
+        self.assertEqual([(r["method"], r["route"]) for r in tables["child.items"]["apis"]],
+                         [("POST", "/items"), ("GET", "/items")])
+
+    def trace_fixture(self, source, registrations, *, mounts=None):
+        file = MODULE_ROOT + "example/routes.ts"
+        _, tables = parse_tables({SCHEMA + "parent.ts": PARENT, SCHEMA + "child.ts": CHILD})
+        catalog = {"tables": tables}
+        routes = []
+        for marker, method, path in registrations:
+            line, text = next((number, text) for number, text in enumerate(source.splitlines(), 1)
+                              if marker in text)
+            self.assertIn("app.", text)
+            routes.append(dict(file=file, start_line=line, end_line=line, method=method, path=path))
+        trace_routes(catalog, routes, {**(mounted("modules/example/routes", "register") if mounts is None else mounts),
+                                       file: DB + source})
+        return catalog
+
+    def test_notice_save_delete_only_reach_their_own_write_operations(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+function parse(operation, body) {
+  if (body.invalid) return { ok: false };
+  if (operation === 'delete') return { ok: true, input: { kind: 'delete' } };
+  if (body.id) return { ok: true, input: { kind: 'update' } };
+  return { ok: true, input: { kind: 'create' } };
+}
+function write(operation, body) {
+  const result = parse(operation, body);
+  if (!result.ok) return;
+  const { input } = result;
+  return db.transaction(() => {
+    if (input.kind === 'delete') return db.delete(items); // delete
+    if (input.kind === 'update') return db.update(items).set({}); // update
+    return db.insert(items).values({}); // insert
+  });
+}
+export function register(app) {
+  for (const [path, operation] of [['/notices/save', 'save'], ['/notices/delete', 'delete']] as const) {
+    app.post(path, (req) => write(operation, req.body));
+  }
+}
+""", [("app.post(path", "POST", f"/notices/{kind}") for kind in ("save", "delete")])
+        by_route = {}
+        for row in catalog["tables"]["child.items"]["apis"]:
+            by_route.setdefault(row["route"], set()).add(row["operation"]["line"])
+        self.assertEqual(by_route, {"/notices/save": {14, 15}, "/notices/delete": {13}})
+
+    def test_archive_never_reaches_share_mutations_and_share_never_reaches_archive(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+function write(action) {
+  return db.transaction(async (tx) => {
+    if (action === 'share') {
+      await tx.delete(items);
+      await tx.insert(items).values({});
+    }
+    if (action === 'archive') await tx.update(people).set({});
+  });
+}
+export function register(app) {
+  for (const route of [
+    { method: 'POST', url: '/archive', action: 'archive' },
+    { method: 'PUT', url: '/shares', action: 'share' },
+  ]) {
+    app.route({ method: route.method, url: route.url, handler: () => write(route.action) });
+  }
+}
+""", [("app.route", "POST", "/archive"), ("app.route", "PUT", "/shares")])
+        self.assertEqual([r["route"] for r in catalog["tables"]["child.items"]["apis"]], ["/shares", "/shares"])
+        self.assertEqual([r["route"] for r in catalog["tables"]["app.people"]["apis"]], ["/archive"])
+
+    def test_descriptor_selection_resolves_callbacks_by_method_and_path_without_cross_attribution(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+const service = { items: () => db.select().from(items), people: () => db.select().from(people) };
+export function register(app) {
+  const routes = [
+    { method: 'GET', url: '/items', read: service.items },
+    { method: 'POST', url: '/items', read: service.people },
+  ];
+  for (const route of routes) {
+    app.route({ method: route.method, url: route.url, handler: () => route.read() });
+  }
+}
+""", [("app.route", method, "/items") for method in ("GET", "POST", "PUT")]
+     + [("app.route", "GET", "/missing")])
+        self.assertEqual([r["method"] for r in catalog["tables"]["child.items"]["apis"]], ["GET"])
+        self.assertEqual([r["method"] for r in catalog["tables"]["app.people"]["apis"]], ["POST"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_registration": 2})
+
+    def test_shadowed_receivers_and_bare_callback_references_do_not_count_as_calls(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export function createService() { return { read: () => db.select().from(items) }; }
+type Options = { service: ReturnType<typeof createService> };
+export function register(app, opts: Options) {
+  const { service } = opts;
+  app.get('/direct', () => service.read());
+  app.get('/shadowed', () => { const service = { read: () => 42 }; return service.read(); });
+  app.get('/reference', () => ({ read: opts.service.read }));
+  app.get('/unknown', () => notResolved(opts.service.read));
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("direct", "shadowed", "reference", "unknown")],
+            mounts=mounted("modules/example/routes", "register", "{ service: createService() }",
+                           "import { createService } from './modules/example/routes.js';"))
+        self.assertEqual([r["route"] for r in catalog["tables"]["child.items"]["apis"]], ["/direct"])
+        self.assertEqual(catalog["route_trace"]["skipped"],
+                         {"no_table_operation": 2, "unresolved_call_or_branch": 1})
+
+    def test_nested_mount_excludes_relative_menu_port_and_requires_exact_path(self):
+        routes = [("app.post('/',", "POST", "/"), ("app.get('/items'", "GET", "/api/v1/menu-query/items"),
+                  ("app.get('/items'", "GET", "/items")]
+        mounts = mounted("modules/example/wrapper", "wrapper", "{ prefix }",
+                         "const prefix = '/api/v1/menu-query';")
+        mounts[MODULE_ROOT + "example/wrapper.ts"] = """\
+import { register } from './routes.js';
+export async function wrapper(app) { await app.register(register); }
+"""
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export function register(app) {
+  app.post('/', () => db.delete(items));
+  app.get('/items', () => db.select().from(items));
+}
+""", routes, mounts=mounts)
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]],
+                         ["/api/v1/menu-query/items"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"menu_dispatch": 1, "unresolved_registration": 1})
+
+    def test_dynamic_mount_prefix_withholds_relative_registration(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export const register = (app) => app.get('/items', () => db.select().from(items));
+""", [("app.get", "GET", "/items")],
+            mounts=mounted("modules/example/routes", "register", "{ prefix: getPrefix() }"))
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_registration": 1})
+
+    def test_short_circuits_skip_query_execution(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export function register(app) {
+  app.get('/nullish', async () => 'present' ?? await db.delete(items));
+  app.get('/or', async () => true || await db.delete(items));
+  app.get('/and', async () => false && await db.delete(items));
+  app.get('/fallback', async () => null ?? await db.delete(items));
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("nullish", "or", "and", "fallback")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/fallback"])
+
+    def test_assignments_and_unsupported_effects_invalidate_dependent_branches(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+export function register(app) {
+  app.get('/field', () => { const state = { action: 'delete' }; state.action = 'read'; if (state.action === 'delete') return db.delete(items); });
+  app.get('/array', () => { const state = ['delete']; state[0] = 'read'; if (state[0] === 'delete') return db.delete(items); });
+  app.get('/binding', () => { let action = 'delete'; action = 'read'; if (action === 'delete') return db.delete(items); });
+  app.get('/compound', () => { const state = { action: 'delete' }; state.action += 'x'; if (state.action === 'delete') return db.delete(items); });
+  app.get('/opaque', () => { const state = { action: 'delete' }; unknown(state); if (state.action === 'delete') return db.delete(items); });
+  app.get('/unknown-rhs', () => { let action = 'delete'; unknown() ?? (action = 'read'); if (action === 'delete') return db.delete(items); });
+  app.get('/capture', () => { let action = 'delete'; const mutate = () => { action = 'read'; }; mutate(); if (action === 'delete') return db.delete(items); });
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("field", "array", "binding", "compound", "opaque", "unknown-rhs", "capture")])
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"no_table_operation": 3, "unresolved_call_or_branch": 4})
+
+    def test_registered_options_select_the_configured_service_and_withhold_unknown_service(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+function createDefaultService() { return { read: () => db.select().from(items) }; }
+export function createConfiguredService() { return { read: () => db.select().from(people) }; }
+export function register(app, opts: { service: ReturnType<typeof createDefaultService> }) {
+  app.get('/read', () => opts.service.read());
+}
+""", [("app.get", "GET", "/configured/read"), ("app.get", "GET", "/unknown/read")],
+            mounts=mounted("modules/example/routes", "register",
+                           "{ prefix: '/configured', service: configured }",
+                           "import { createConfiguredService } from './modules/example/routes.js';",
+                           before="const configured = createConfiguredService();",
+                           after="app.register(register, { prefix: '/unknown', service: loadService() });"))
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/configured/read"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_call_or_branch": 1})
+
+    def test_only_consumed_proven_drizzle_builders_emit_operations(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+function getMap() { return new Map(); } function getQueue() { return new Queue(); }
+function query() { return db.select().from(items).leftJoin(people, true); }
+export function register(app) {
+  app.get('/map', async () => await getMap().delete(items));
+  app.get('/queue', async () => await getQueue().execute(sql`SELECT * FROM child.items`));
+  app.get('/abandoned', () => { const unused = db.delete(items); query(); return 204; });
+  app.get('/raw-abandoned', () => { db.execute(sql`SELECT * FROM child.items`); return 204; });
+  app.get('/wrapped', () => ({ query: query() }));
+  app.get('/awaited', async () => { const q = query(); return await q; });
+  app.get('/returned', () => query());
+  app.get('/executed', () => { db.delete(items).where(true).execute(); });
+  app.get('/transaction', () => db.transaction(async (tx) => tx.insert(items).values({})));
+  app.get('/raw', () => db.execute(sql`SELECT * FROM child.items`));
+  app.get('/parallel', () => Promise.all([db.select().from(items)]));
+  app.get('/prepared', () => query().prepare('items').execute());
+  app.get('/prepared-only', async () => await query().prepare('items'));
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in
+          ("map", "queue", "abandoned", "raw-abandoned", "wrapped", "awaited", "returned", "executed",
+           "transaction", "raw", "parallel", "prepared", "prepared-only")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]],
+                         ["/awaited", "/returned", "/executed", "/transaction", "/raw", "/parallel", "/prepared"])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]],
+                         ["/awaited", "/returned", "/prepared"])
+
+    def test_api_token_service_registration_folds_constant_template_urls(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+const API_TOKEN_ROUTE_PREFIX = '/api-tokens';
+export function register(app) {
+  app.route({ method: 'GET', url: `${API_TOKEN_ROUTE_PREFIX}/service`, handler: () => db.select().from(items) });
+  app.route({ method: 'POST', url: `${API_TOKEN_ROUTE_PREFIX}/service`, handler: () => db.insert(items).values({}) });
+  app.route({ method: 'POST', url: `${API_TOKEN_ROUTE_PREFIX}/service/:id/revoke`, handler: () => db.delete(items) });
+  app.route({ method: 'GET', url: `${API_TOKEN_ROUTE_PREFIX}/${2}/${true}`, handler: () => db.select().from(items) });
+}
+""", [("method: 'GET', url:", "GET", "/api-tokens/service"),
+        ("method: 'POST', url:", "POST", "/api-tokens/service"),
+        ("/:id/revoke", "POST", "/api-tokens/service/:id/revoke"),
+        ("${2}", "GET", "/api-tokens/2/true")])
+        self.assertEqual([(row["method"], row["route"]) for row in catalog["tables"]["child.items"]["apis"]],
+                         [("GET", "/api-tokens/service"), ("POST", "/api-tokens/service"),
+                          ("POST", "/api-tokens/service/:id/revoke"), ("GET", "/api-tokens/2/true")])
+
+    def test_unresolved_dispatch_does_not_emit_either_write(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { resolveAction } from './outside-trace.js';
+export function register(app) {
+  app.post('/choose', () => { if (resolveAction() === 'delete') return db.delete(items); return db.insert(items); });
+}
+""", [("app.post", "POST", "/choose")])
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_call_or_branch": 1})
+
+    def test_uninvoked_closures_and_unexecuted_sql_do_not_emit_queries(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+function createService() {
+  db.insert(items);
+  return { read: () => db.select().from(items) };
+}
+export function register(app) {
+  const service = createService();
+  app.get('/reference', () => ({ read: service.read, query: sql`SELECT * FROM child.items` }));
+}
+""", [("app.get", "GET", "/reference")])
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+
+    def test_sql_extraction_ignores_non_operation_names_and_resolves_views(self):
+        sql = """SELECT 'JOIN app.decoy' AS "JOIN app.quoted_decoy" FROM "App" . "report.view"
+                 JOIN app.people p ON true -- FROM app.comment
+                 /* JOIN app.block_comment */ WHERE p.name = 'app.name'"""
+        self.assertEqual(list(sql_operation_tables(sql, {"App.report.view": "app.reports"})),
+                         ["app.reports", "app.people"])
+
+    def test_sql_relation_positions_exclude_distinct_and_function_expression_operands(self):
+        sql = """SELECT app.x IS DISTINCT FROM app.items,
+                        app.y IS NOT DISTINCT FROM app.people,
+                        EXTRACT(YEAR FROM app.created),
+                        SUBSTRING(app.name FROM app.offset)
+                 FROM another.table AS app
+                 WHERE EXISTS (SELECT 1 FROM app.real_items)"""
+        self.assertEqual(list(sql_operation_tables(sql, {})), ["another.table", "app.real_items"])
+        self.assertEqual(list(sql_operation_tables("INSERT INTO app.items (id) VALUES (1)", {})),
+                         ["app.items"])
 
     def test_output_check_refuses_extra_files_and_reports_drift(self):
         with TemporaryDirectory() as tmp:
