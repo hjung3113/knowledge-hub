@@ -14,7 +14,7 @@ import yaml
 from automation.collectors._git import read_tree_blobs, verify_commit_exists
 from automation.collectors.bundle import export_bundle, load_policy, vc
 from automation.collectors.db_schema import regenerate as regenerate_database
-from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DIR, page_verification
+from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DIR
 from automation.collectors.glossary import (
     GLOSSARY_DIR, load_hub_pages, parse_glossary, read_glossary_from_git, render_glossary_files, write_or_check,
 )
@@ -146,7 +146,7 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
         if bundle["bundle_id"] == "glossary":
             glossary_bundle = bundle
         if bundle["bundle_id"] == "database":
-            database = document, bundle
+            database = bundle
         catalog = ATLAS / "catalog" / path.name
         if (root / catalog).is_file():
             repin_catalog(root / catalog, tree / catalog, document, impact)
@@ -173,12 +173,9 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
     slugs = [change_summary(root, tree, impact, document, bundle, out) for document, bundle in reviews]
     if slugs:
         sync_log_navigation(root, tree, slugs)
+    route_changes = []
     if database:
-        document, bundle = database
-        status, verified_at = page_verification(root)
-        if document["decision"] == "review" or database_input_changes(impact):
-            status = "draft"
-        regenerate_database(repo, snapshots, bundle, tree, baseline=root, status=status, verified_at=verified_at)
+        _, route_changes = regenerate_database(repo, snapshots, database, tree, baseline=root)
     if glossary_bundle:
         source, = glossary_bundle["sources"]
         revision = glossary_bundle["revision"]
@@ -192,9 +189,10 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
     for path in tree.rglob("*"):
         if path.is_file():
             checked_relative(path.relative_to(tree).as_posix())
+    return route_changes
 
 
-def write_summary(out, impact):
+def write_summary(out, impact, route_changes=()):
     lines = [
         f"# Docs sync · {impact['batch_date']} · {impact['decision']}",
         "",
@@ -225,6 +223,11 @@ def write_summary(out, impact):
             lines.append("  - A maintainer must re-pin this document by hand.")
     if inputs := database_input_changes(impact):
         lines.extend(["", f"Database reference inputs changed ({len(inputs)} paths). See changed_paths in impact.json."])
+    if route_changes:
+        lines.extend(["", "Database route use changed. See the usage sections of these schema pages.", ""])
+        for table, route, change in route_changes:
+            schema, name = table.split(".")
+            lines.append(f"- {schema}.mdx § {name}-api · {escape_text(route)} · {change}")
     if impact["storybook"]["carried_forward"]:
         lines.extend(["", f"Storybook index carried forward from {impact['storybook']['observed_revision'][:7]}. "
                       "Story IDs were not re-verified at head."])
@@ -309,9 +312,11 @@ def inspect(repo, repository, head, root, out, batch_date):
         validate_impact(impact)
         result = work / "result"
         result.mkdir()
+        route_changes = []
         if decision == "publish":
             repin_platform_model(root, result / "tree", impact, repo, base_blobs, head_blobs, renames)
-            prepare_tree(root, result, snapshots, relative_snapshots, specs, impact, repo, policy, components)
+            route_changes = prepare_tree(root, result, snapshots, relative_snapshots, specs,
+                                         impact, repo, policy, components)
             old_snapshots = snapshot_directory(result, impact, "old")
             shutil.copytree(base_dir, old_snapshots)
             if views := before.get("db_view"):
@@ -325,7 +330,7 @@ def inspect(repo, repository, head, root, out, batch_date):
                 if document["decision"] == "review":
                     write_excerpts(result, document, before, after, base_blobs, head_blobs)
         write_json(result / "impact.json", impact)
-        write_summary(result, impact)
+        write_summary(result, impact, route_changes)
         result.rename(out)
     return impact
 

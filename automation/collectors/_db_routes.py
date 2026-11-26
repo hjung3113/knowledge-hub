@@ -16,6 +16,35 @@ TRACE_INPUT = re.compile(
 SQL_TOKEN = re.compile(rf"{SQL_IDENTIFIER}|[^\s]", re.I)
 SQL_NAME = re.compile(SQL_IDENTIFIER, re.I)
 
+# Use the relevant wiring at these factory steps. The following chain step
+# still cites the implementation that reaches the table.
+FACTORY_ANCHORS = {
+    ("dashboard", "dashboard/service.ts"): (
+        "function createRecoveryReader(", "return { list, detail, patchPresentation, history };",
+    ),
+    ("platform", "voc/read-service.ts"): (
+        "export function createVocReadService(", "const detailReaders = createVocDetailReaders(deps);",
+    ),
+    ("task", "findings/record.ts"): (
+        "export function createFindingRecord(", "linkTask,",
+    ),
+}
+
+
+def route_chain(chain, schema, files):
+    for step in chain:
+        path = step["path"]
+        selector = FACTORY_ANCHORS.get((schema, path.removeprefix(MODULE_ROOT)))
+        if selector:
+            opening, anchor = selector
+            first, last = step["line"], step["end_line"]
+            lines = files[path].split("\n")[first - 1:last]
+            if lines and lines[0].lstrip().startswith(opening):
+                matches = [line for line, text in enumerate(lines, first) if text.strip() == anchor]
+                if len(matches) == 1:
+                    step = dict(path=path, line=matches[0], end_line=matches[0])
+        yield step
+
 
 def sql_operation_tables(sql, views):
     """Read qualified relations in recognized PostgreSQL statement positions."""
@@ -98,7 +127,8 @@ def trace_routes(catalog, routes, files):
                 tables[key]["apis"].append({
                     "method": route["method"], "route": route["path"],
                     "handler": dict(path=route["file"], line=start, end_line=end),
-                    "chain": entry["chain"], "operation": operation,
+                    "chain": list(route_chain(entry["chain"], key.split(".")[0], files)),
+                    "operation": operation,
                 })
         if seen:
             traced += 1

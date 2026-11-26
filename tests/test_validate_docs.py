@@ -35,7 +35,7 @@ class FindingEvidencePreservationTests(unittest.TestCase):
                 bundled[("storybook", observed, revision, source["story_id"])] = source["ref"]
 
         pages = {
-            "features/finding/trace.mdx": 76,
+            "features/finding/trace.mdx": 77,
             "features/finding/flow.mdx": 34,
             "features/finding/erd.mdx": 20,
         }

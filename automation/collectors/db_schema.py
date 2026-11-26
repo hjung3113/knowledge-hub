@@ -6,6 +6,7 @@ import argparse
 from bisect import bisect_right
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import cache
 import json
 from pathlib import Path
 import posixpath
@@ -18,7 +19,7 @@ from ._db_routes import TRACE_INPUT, trace_routes
 from ._git import validate_revision
 from ._sql_views import CREATE_VIEW_RE, _mask_sql, _statement_end, extract_views
 from .glossary import ROOT, write_or_check
-from .db_schema_docs import CATALOG_DIR, DOC_DIR, page_verification, render
+from .db_schema_docs import CATALOG_DIR, DOC_DIR, evidence_comparison, page_verification, pages_of, render
 from .snapshot import dump_json
 
 SCHEMA_DIR = "apps/platform-api/src/db/schema"
@@ -639,15 +640,46 @@ def is_database_input(path):
                           and path.endswith(".ts") and "/__tests__/" not in path and not path.endswith(".test.ts")))
 
 
-def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None, status="verified", verified_at=None):
+def verification_for(repo, baseline, catalog, bundle):
+    names = ["index.mdx", *(f"{schema}.mdx" for schema in pages_of(catalog))]
+    verification = {name: state for name in names if (state := page_verification(baseline, name))}
+    prior_bundle_path = baseline / "atlas/bundles/database.json"
+    if not prior_bundle_path.is_file():
+        return verification, []
+    prior_bundle = json.loads(prior_bundle_path.read_text(encoding="utf-8"))
+    if prior_bundle["revision"] == bundle["revision"]:
+        return verification, []
+    prior_snapshots = baseline / "atlas/snapshots" / bundle["repository"].split("/")[1]
+    prior_catalog = collect(repo, prior_snapshots, prior_bundle["revision"])
+
+    @cache
+    def blob(revision, path):
+        return read_pinned(repo, revision, path).encode("utf-8")
+
+    old_pages, old_routes = evidence_comparison(prior_catalog, prior_bundle, blob)
+    new_pages, new_routes = evidence_comparison(catalog, bundle, blob)
+    for name in names:
+        if name not in old_pages or old_pages[name] != new_pages[name]:
+            verification[name] = ("draft", None)
+    route_changes = []
+    for table, route in sorted(old_routes.keys() | new_routes.keys()):
+        key = table, route
+        if old_routes.get(key) != new_routes.get(key):
+            change = "added" if key not in old_routes else "removed" if key not in new_routes else "changed"
+            route_changes.append((table, route, change))
+    return verification, route_changes
+
+
+def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None):
     """Validate both output directories before writing generated assets."""
     catalog = collect(repo, snapshots, bundle["revision"])
+    root = baseline if baseline is not None else out
+    verification, route_changes = verification_for(repo, root, catalog, bundle)
     outputs = {
-        DOC_DIR: render(catalog, bundle, status=status, verified_at=verified_at),
+        DOC_DIR: render(catalog, bundle, verification=verification),
         CATALOG_DIR: {"catalog.json": dump_json(catalog)},
     }
     if baseline is not None or not check:
-        root = baseline if baseline is not None else out
         issues = [issue for path, files in outputs.items()
                   for issue in write_or_check(files, root / path, check=False, label="database", preflight=True)]
         if issues:
@@ -656,7 +688,7 @@ def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None, stat
               for issue in write_or_check(files, out / path, check=check, label="database")]
     if issues:
         raise ValueError("; ".join(issues))
-    return catalog
+    return catalog, route_changes
 
 
 def main(argv=None):
@@ -665,19 +697,21 @@ def main(argv=None):
     parser.add_argument("--snapshot-dir", type=Path, default=ROOT / "atlas/snapshots/analytics-platform")
     parser.add_argument("--bundle", type=Path, default=ROOT / "atlas/bundles/database.json")
     parser.add_argument("--out-dir", type=Path, default=ROOT, help="Hub root for generated outputs")
+    parser.add_argument("--baseline", type=Path, help="Hub root containing the prior database bundle, snapshots and pages")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     try:
         bundle = json.loads(args.bundle.read_text(encoding="utf-8"))
-        status, verified_at = page_verification(args.out_dir)
-        catalog = regenerate(args.repo_dir, args.snapshot_dir, bundle, args.out_dir, check=args.check,
-                             status=status, verified_at=verified_at)
+        catalog, route_changes = regenerate(args.repo_dir, args.snapshot_dir, bundle, args.out_dir,
+                                           check=args.check, baseline=args.baseline)
     except (KeyError, ValueError, OSError, subprocess.CalledProcessError) as exc:
         print(f"Database generation failed: {exc}", file=sys.stderr)
         return 1
     result = "verified" if args.check else "generated"
     print(f"Database {result}: {len(catalog['schemas'])} schemas, {len(catalog['tables'])} tables, "
           f"{len(catalog['migrations'])} migrations")
+    for table, route, change in route_changes:
+        print(f"{table}: {route} ({change})")
     return 0
 
 

@@ -843,13 +843,14 @@
       "id": "permission_check",
       "kind": "use_case",
       "title": "CheckService.checkCapability",
-      "description": "Loads managed-system permission rows for applicable point checks.",
+      "description": "Evaluates applicable point checks using delegated permission rows, which a read-only caller can supply for reuse.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "status": "verified",
       "evidence_refs": [
         "permission-decision",
+        "permission-rows-wrapper",
         "permission-loader"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
@@ -2477,10 +2478,12 @@
       "id": "permission_check-reads-permission_grants",
       "kind": "reads",
       "to": "permission_grants",
-      "description": "CheckService.checkCapability reads permission.permission_grants.",
+      "description": "CheckService.checkCapability delegates the permission.permission_grants read through loadCapabilityRows to loadDenyAndGrantRows, or uses supplied rows for a read-only check.",
       "from": "permission_check",
       "status": "verified",
       "evidence_refs": [
+        "permission-decision",
+        "permission-rows-wrapper",
         "permission-loader",
         "permission-grants-schema"
       ],
@@ -2492,10 +2495,12 @@
       "id": "permission_check-reads-permission_denies",
       "kind": "reads",
       "to": "permission_denies",
-      "description": "CheckService.checkCapability reads permission.permission_denies.",
+      "description": "CheckService.checkCapability delegates the permission.permission_denies read through loadCapabilityRows to loadDenyAndGrantRows, or uses supplied rows for a read-only check.",
       "from": "permission_check",
       "status": "verified",
       "evidence_refs": [
+        "permission-decision",
+        "permission-rows-wrapper",
         "permission-loader",
         "permission-denies-schema"
       ],

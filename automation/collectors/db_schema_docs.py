@@ -1,12 +1,13 @@
 """Render the database reference pages from the catalog and reviewed prose."""
 
 from collections import Counter, defaultdict
-from html import escape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
 
 from scripts.source_refs import git_fields
+from ._git import content_hash, split_lines_keepends
 
 DOC_DIR = Path("apps/docs/content/docs/server-data/database")
 CATALOG_DIR = Path("atlas/db")
@@ -25,6 +26,11 @@ KINDS = {
     "primary_key": "기본 키", "foreign_key": "외래 키", "unique": "고유 제약",
     "unique_index": "고유 인덱스", "index": "인덱스", "check": "체크 제약",
 }
+SOURCE_LINK = re.compile(
+    r'https://github\.com/[^/]+/[^/]+/blob/[a-f0-9]{40}/([^\s)#]+)(?:#L(\d+)(?:-L(\d+))?)?'
+    r'|<SourceRef kind="git" repo="[^"]+" rev="[a-f0-9]{40}" path="([^"]+)"'
+    r'(?: lines="L(\d+)(?:-L(\d+))?")? />'
+)
 
 
 def code(text):
@@ -184,31 +190,35 @@ def table_section(table, role, catalog, sources, schema):
     blocks.append(f"### 사용처 [#{name}-api]")
     if schema == "finding":
         blocks.append(f"[Finding 기능 ERD]({FINDING_FEATURE})")
-    routes = defaultdict(list)
-    for row in table["apis"]:
-        routes[row["method"], row["route"]].append(row)
+    routes = route_usage(table, catalog)
     if routes:
-        rows = []
-        chains = []
-        for (method, route), matches in sorted(routes.items()):
-            route_name = code(f"{method} {route}")
-            handler = source_link("라우트", matches[0]["handler"], catalog)
-            rows.append(f"- {route_name} · {handler}")
-            chains.append(f"- {route_name}")
-            for match in matches:
-                chain = [source_link(f"호출 {index}", location, catalog)
-                         for index, location in enumerate(match["chain"], 1)]
-                chain.append(source_link("테이블 쿼리", match["operation"], catalog))
-                chains.append("  - " + " → ".join(chain))
-        blocks.extend(["\n".join(rows),
+        blocks.extend(["\n".join(f"- {label} · {handler}" for label, handler, _ in routes.values()),
                        "<details>\n<summary>테이블 쿼리까지의 호출 경로</summary>\n\n"
-                       + "\n".join(chains) + "\n\n</details>"])
+                       + "\n".join(f"- {label}\n" + "\n".join(chains)
+                                   for label, _, chains in routes.values()) + "\n\n</details>"])
     else:
         blocks.append("등록된 API 중에서 호출 경로를 따라간 사용처 없음")
     blocks.append(f"### 관련 마이그레이션 [#{name}-migrations]")
     blocks.append("\n".join(f"- {source_link(code(Path(path).name), {'path': path}, catalog)}"
                             for path in table["migrations"]) or "이 테이블 이름을 명시한 SQL 파일 없음")
     return "\n\n".join(blocks)
+
+
+def route_usage(table, catalog):
+    routes = defaultdict(list)
+    for row in table["apis"]:
+        routes[row["method"], row["route"]].append(row)
+    rendered = {}
+    for (method, route), matches in sorted(routes.items()):
+        chains = []
+        for match in matches:
+            chain = [source_link(f"호출 {index}", location, catalog)
+                     for index, location in enumerate(match["chain"], 1)]
+            chain.append(source_link("테이블 쿼리", match["operation"], catalog))
+            chains.append("  - " + " → ".join(chain))
+        route_name = f"{method} {route}"
+        rendered[route_name] = code(route_name), source_link("라우트", matches[0]["handler"], catalog), chains
+    return rendered
 
 
 def erd_groups(schema, tables):
@@ -387,12 +397,13 @@ def schema_page(schema, catalog, sources, prose, status, date):
     ]) + "\n"
 
 
-def render(catalog, bundle, *, status="verified", verified_at=None):
+def render(catalog, bundle, *, verification=None):
     prose = json.loads(PROSE_PATH.read_text(encoding="utf-8"))
     if bundle["revision"] != catalog["revision"] or bundle["repository"] != catalog["repository"]:
         raise ValueError("Database bundle revision/repository disagrees with the catalog")
     sources = {row["ref"]: row for row in bundle["sources"] if row["kind"] == "git"}
-    date = verified_at or bundle["collected_at"].split("T")[0]
+    default = ("verified", bundle["collected_at"].split("T")[0])
+    verification = verification or {}
     tables = catalog["tables"]
     counts = Counter(row["schema"] for row in tables.values())
     summary = prose["database"]
@@ -407,7 +418,8 @@ def render(catalog, bundle, *, status="verified", verified_at=None):
                      owner.replace(" ", "\u00a0"), str(counts[schema]),
                      "—" if schema == "core" else str(relations[schema, "core"])))
     overview = [
-        frontmatter("데이터베이스", "플랫폼 데이터베이스의 스키마와 테이블 관계", catalog, status, date),
+        frontmatter("데이터베이스", "플랫폼 데이터베이스의 스키마와 테이블 관계", catalog,
+                    *verification.get("index.mdx", default)),
         cited(summary["text"], summary["sources"], sources),
         "## 스키마 목록",
         f"스키마 {len(catalog['schemas'])}개 · 테이블 {len(tables)}개 · SQL 마이그레이션 {len(catalog['migrations'])}개",
@@ -419,22 +431,52 @@ def render(catalog, bundle, *, status="verified", verified_at=None):
     ]
     return {
         "index.mdx": "\n\n".join(overview) + "\n",
-        **{f"{schema}.mdx": schema_page(schema, catalog, sources, prose, status, date) for schema in pages},
+        **{f"{schema}.mdx": schema_page(schema, catalog, sources, prose,
+                                      *verification.get(f"{schema}.mdx", default)) for schema in pages},
         "meta.json": "{\n  \"title\": \"데이터베이스\",\n  \"pages\": " + json.dumps(pages) + "\n}\n",
     }
 
 
-def page_verification(root):
+def page_verification(root, name):
     """Preserve the sync workflow's review status in later regenerations."""
-    overview = root / DOC_DIR / "index.mdx"
-    if not overview.is_file():
-        return "verified", None
-    text = overview.read_text(encoding="utf-8")
-    matter = text.split("---", 2)[1]
-    revision = re.search(r"(?m)^source_revision: [a-f0-9]{40}$", matter)
-    if revision:
-        status = re.search(r"(?m)^status: (draft|verified)$", matter)
-        verified_at = re.search(r"(?m)^verified_at: (\d{4}-\d{2}-\d{2})$", matter)
-        if status:
-            return status[1], verified_at[1] if verified_at else None
-    return "verified", None
+    page = root / DOC_DIR / name
+    if not page.is_file():
+        return None
+    matter = page.read_text(encoding="utf-8").split("---", 2)[1]
+    status = re.search(r"(?m)^status: (draft|verified)$", matter)
+    verified_at = re.search(r"(?m)^verified_at: (\d{4}-\d{2}-\d{2})$", matter)
+    if not status or (status[1] == "verified" and not verified_at):
+        raise ValueError(f"Invalid database verification metadata: {name}")
+    return status[1], verified_at[1] if verified_at else None
+
+
+def evidence_comparison(catalog, bundle, read_blob):
+    """Compare generated claims and cited bytes without their Git coordinates."""
+    revision = catalog["revision"]
+
+    def cite(match):
+        url_path, first, last, typed_path, typed_first, typed_last = match.groups()
+        path = url_path or unescape(typed_path)
+        first, last = first or typed_first, last or typed_last
+        data = read_blob(revision, path)
+        if first:
+            lines = split_lines_keepends(data)
+            end = int(last or first)
+            if not 1 <= int(first) <= end <= len(lines):
+                raise ValueError(f"Database citation outside {path} at {revision}")
+            data = b"".join(lines[int(first) - 1:end])
+        return content_hash(data)
+
+    # The shared collector coverage counter is informational and independent of
+    # the evidence for each schema. Only the page's own route rows are compared.
+    pages = render(dict(catalog, route_trace={"total": 0, "traced": 0, "skipped": {}, "partial": {}}), bundle)
+    page_evidence = {
+        name: SOURCE_LINK.sub(cite, content.split("---", 2)[2]).replace(code(revision[:7]), code("revision"))
+        for name, content in pages.items() if name.endswith(".mdx")
+    }
+    routes = {
+        (table, route): SOURCE_LINK.sub(cite, "\n".join([handler, *chains]))
+        for table, row in catalog["tables"].items() if row["schema"] in pages_of(catalog)
+        for route, (_, handler, chains) in route_usage(row, catalog).items()
+    }
+    return page_evidence, routes
