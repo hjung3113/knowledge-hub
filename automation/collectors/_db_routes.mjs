@@ -204,7 +204,10 @@ class RouteTrace {
       return result;
     }
 
-    if (Array.isArray(value)) return this.invalidObjects.has(value) ? OPAQUE : value[key];
+    if (Array.isArray(value)) {
+      if (!this.invalidObjects.has(value)) return value[key];
+      return key === 'length' ? DATA : OPAQUE;
+    }
     if (value === undefined || value === null) return undefined;
     if (value?.fields) return this.invalidObjects.has(value.fields) ? OPAQUE : value.open ? DATA : undefined;
     return value === OPAQUE ? OPAQUE : DATA;
@@ -231,6 +234,7 @@ class RouteTrace {
         if (specifier === 'drizzle-orm' && (name === 'sql' || name === 'alias')) return { intrinsic: name };
         if (specifier === 'fastify' && ['default', 'fastify'].includes(name)) return { intrinsic: 'fastify' };
         if (specifier === 'drizzle-orm/node-postgres' && name === 'drizzle') return { intrinsic: 'drizzle' };
+        if (specifier === 'drizzle-orm/pg-core' && name === 'pgSchema') return { intrinsic: 'pgSchema' };
         return DATA;
       }
       return ts.isNamespaceImport(declaration) ? { module }
@@ -464,6 +468,16 @@ class RouteTrace {
     const visit = (part) => {
       const target = writeTarget(part);
       if (target) mark(target);
+      // A call skipped with the surrounding statement can still mutate the
+      // receiver. The array is no longer the concrete value seen so far.
+      const called = ts.isCallExpression(part) ? unwrapped(part.expression) : undefined;
+      if (called && ts.isPropertyAccessExpression(called)
+        && ['push', 'pop', 'shift', 'unshift', 'splice', 'sort', 'reverse', 'fill', 'copyWithin']
+          .includes(called.name.text)) {
+        const root = bindingRoot(called.expression);
+        const object = root && context.env.get(this.bindings.symbol(root));
+        if (Array.isArray(object)) this.invalidObjects.add(object);
+      }
       ts.forEachChild(part, visit);
     };
     visit(node);
@@ -520,22 +534,45 @@ class RouteTrace {
     const left = this.value(node.left, context);
     if ([ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(op)) {
       const nullish = op === ts.SyntaxKind.QuestionQuestionToken;
-      const tests = alternatives(left).map((item) => {
+      const items = alternatives(left);
+      const tests = items.map((item) => {
         if (item === OPAQUE || item === DATA) return item;
         return nullish ? item == null : truth(item) === (op === ts.SyntaxKind.AmpersandAmpersandToken);
       });
-      if (tests.includes(OPAQUE)) {
+      // One unresolved alternative must not erase a proven boolean. It also
+      // must not open a side that no proven alternative selects.
+      const proven = tests.flatMap((test, index) => test === OPAQUE ? [] : [[test, items[index]]]);
+      if (!proven.length) {
+        if (nullish) {
+          // The fallback can run when the left side is nullish, but an
+          // unresolved left side does not prove that. Keep the fallback's
+          // writes, record none of its queries, and return an unknown value.
+          this.evaluateUnproven(node.right, context);
+          return DATA;
+        }
         this.unresolvedWrites(node.right, context);
         return this.limit('unresolved_branch');
       }
-      if (tests.every((test) => test === true)) return this.value(node.right, context);
-      if (tests.every((test) => test === false)) return left;
+      if (proven.length !== tests.length) this.limits.add('unresolved_branch');
+      const provenTests = proven.map(([test]) => test);
+      const provenItems = proven.map(([, item]) => item);
+      if (provenTests.every((test) => test === true)) return this.value(node.right, context);
+      if (provenTests.every((test) => test === false)) return choice(provenItems);
+      if (!provenTests.includes(true)) {
+        // && / || with a runtime-unknown operand can still select the other
+        // side, so that side's query is reachable. ?? only runs for nullish,
+        // which an unknown value does not prove.
+        if (nullish || !provenTests.some((test) => test === DATA)) {
+          this.evaluateUnproven(node.right, context);
+          return DATA;
+        }
+      }
       const right = this.fork(context);
       const result = this.value(node.right, right);
       this.merge(context, [context, right]);
       // Keep only the alternatives for which the left operand is selected.
-      const retained = alternatives(left).flatMap((item, index) => {
-        if (tests[index] === true) return [];
+      const retained = provenItems.flatMap((item, index) => {
+        if (provenTests[index] === true) return [];
         if (item !== DATA || nullish) return [item];
         return [op === ts.SyntaxKind.AmpersandAmpersandToken ? FALSY_DATA : TRUTHY_DATA];
       });
@@ -550,6 +587,16 @@ class RouteTrace {
       })));
     }
     return [...alternatives(left), ...alternatives(right)].includes(OPAQUE) ? OPAQUE : DATA;
+  }
+
+  evaluateUnproven(node, context) {
+    const collect = context.collect;
+    context.collect = false;
+    try {
+      return this.value(node, context);
+    } finally {
+      context.collect = collect;
+    }
   }
 
   consume(value, context) {
@@ -617,16 +664,38 @@ class RouteTrace {
     if (value?.intrinsic === 'fastify') return FASTIFY;
     if (value?.intrinsic === 'drizzle') return DB;
     if (value?.intrinsic === 'alias') return args[0]?.table ? args[0] : OPAQUE;
+    if (value?.intrinsic === 'pgSchema') return typeof args[0] === 'string' ? { pgSchema: args[0] } : OPAQUE;
     if (value?.fn) return this.invoke(value, args, context);
     if (ts.isPropertyAccessExpression(callee)) {
       const method = callee.name.text;
-      if (Array.isArray(receiver) && this.invalidObjects.has(receiver)) return this.limit('unresolved_call');
+      if (Array.isArray(receiver) && this.invalidObjects.has(receiver)) {
+        // The elements are unknown, not an analysis failure: a later length
+        // check must still reach the non-empty query.
+        if (['map', 'flatMap', 'filter'].includes(method)) {
+          if (args[0]?.fn) this.unresolvedWrites(args[0].fn.body, { env: args[0].env });
+          this.limits.add('dynamic_loop');
+          return DATA;
+        }
+        return this.limit('unresolved_call');
+      }
       if (receiver === FASTIFY && method === 'withTypeProvider' && !args.length) return FASTIFY;
       if (receiver === DB || receiver?.query) return this.queryCall(receiver, method, args, node, context);
       if (PROMISE_CONSUMERS.has(method) && ts.isIdentifier(callee.expression) && callee.expression.text === 'Promise'
         && !this.bindings.symbol(callee.expression) && Array.isArray(args[0])) {
         for (const item of args[0]) this.consume(item, context);
         return DATA;
+      }
+      if (receiver?.pgSchema && method === 'view' && typeof args[0] === 'string') {
+        return { table: `${receiver.pgSchema}.${args[0]}` };
+      }
+      // `.with().as()` configures a view; the relation name stays on the symbol.
+      if (receiver?.table && (method === 'with' || method === 'as')) return receiver;
+      if (receiver?.intrinsic === 'sql' && method === 'join') return this.sqlJoin(args, node);
+      if (Array.isArray(receiver) && method === 'push' && !this.invalidObjects.has(receiver)) {
+        // Reachable branches share the array. Keeping every pushed fragment
+        // records the relations an execution of this statement can read.
+        for (const arg of args) receiver.push(arg);
+        return receiver.length;
       }
       if (Array.isArray(receiver) && method === 'includes' && args[0] !== DATA && args[0] !== OPAQUE) {
         return receiver.includes(args[0]);
@@ -645,6 +714,7 @@ class RouteTrace {
       if (Array.isArray(receiver) && ARRAY_CALLBACKS.has(method)
         && args[0]?.fn) {
         if (receiver.length > 32) return this.limit('analysis_budget');
+        const results = [];
         // some/every can short-circuit before reaching later elements.
         for (const [index, item] of receiver.entries()) {
           const result = this.invoke(args[0], [item, index, receiver], context);
@@ -653,6 +723,27 @@ class RouteTrace {
             if (test === OPAQUE) return this.limit('unresolved_branch');
             if (test === (method === 'some')) return test;
           }
+          results.push(result);
+        }
+        if (method === 'map') return results;
+        if (method === 'forEach') return undefined;
+        if (method === 'filter') {
+          const kept = [];
+          for (const [index, item] of receiver.entries()) {
+            const test = truth(results[index]);
+            if (test !== true && test !== false) return DATA;
+            if (test) kept.push(item);
+          }
+          return kept;
+        }
+        if (method === 'flatMap') {
+          const flat = [];
+          for (const result of results) {
+            if (Array.isArray(result) && !this.invalidObjects.has(result)) flat.push(...result);
+            else if (result?.choice || result === DATA || result === OPAQUE) return DATA;
+            else flat.push(result);
+          }
+          return flat;
         }
         return DATA;
       }
@@ -678,14 +769,31 @@ class RouteTrace {
     return DATA;
   }
 
+  sqlText(value) {
+    if (value?.choice) return value.choice.map((item) => this.sqlText(item)).join(' ');
+    if (typeof value?.sql === 'string') return value.sql;
+    if (typeof value?.table === 'string') return value.table;
+    return '__dynamic_value__';
+  }
+
+  sqlJoin(args, node) {
+    const separator = typeof args[1]?.sql === 'string' ? args[1].sql : '';
+    // A predicate can be null on one reachable branch and an array on another.
+    // Join every concrete array; a null alternative runs no statement.
+    const lists = alternatives(args[0]).filter((item) => Array.isArray(item) && !this.invalidObjects.has(item));
+    const sql = lists.length
+      ? lists.map((parts) => parts.map((part) => this.sqlText(part)).join(separator)).join(separator)
+      : '__dynamic_value__';
+    return { sql, source: location(node) };
+  }
+
   sql(node, context) {
     const tag = this.value(node.tag, context);
     if (tag?.intrinsic !== 'sql') return OPAQUE;
     const template = node.template;
     let sql = ts.isTemplateExpression(template) ? template.head.text : template.text;
     for (const span of template.templateSpans ?? []) {
-      const value = this.value(span.expression, context);
-      sql += (value?.table ?? '__dynamic_value__') + span.literal.text;
+      sql += this.sqlText(this.value(span.expression, context)) + span.literal.text;
     }
     return { sql, source: location(node) };
   }

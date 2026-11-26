@@ -883,6 +883,117 @@ export function register(app) {
                          [("GET", "/api-tokens/service"), ("POST", "/api-tokens/service"),
                           ("POST", "/api-tokens/service/:id/revoke"), ("GET", "/api-tokens/2/true")])
 
+    def test_batched_concrete_map_keeps_query_objects_for_the_following_count(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+function query(view, tab) {
+  return { view, ...(tab !== undefined ? { tab } : {}) };
+}
+function count(args) {
+  if (args.tab !== 'no-link') return 0;
+  return db.select().from(items);
+}
+function build() {
+  const entries = [['voc.inbox', 'inbox'], ['voc.inbox.no-link', 'inbox', 'no-link']];
+  return entries.map(([, view, tab]) => query(view, tab));
+}
+export function register(app) {
+  app.get('/counts', () => Promise.all(build().map((args) => count(args))));
+}
+""", [("app.get", "GET", "/counts")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/counts"])
+
+    def test_joined_predicate_fragments_map_a_view_to_its_base_table(self):
+        file = MODULE_ROOT + "example/routes.ts"
+        source = DB + """\
+import { pgSchema } from 'drizzle-orm/pg-core';
+import { items } from '../../db/schema/child.js';
+const childSchema = pgSchema('child');
+const itemsApp = childSchema.view('items_app').with({ securityBarrier: true }).as((qb) => qb.select().from(items));
+function predicate(tab) {
+  const wheres = [sql`flag IS TRUE`];
+  if (tab === 'no-link') {
+    wheres.push(sql`NOT EXISTS (SELECT 1 FROM ${itemsApp} a) AND NOT EXISTS (SELECT 1 FROM app.people p)`);
+  }
+  return wheres;
+}
+function count(tab) {
+  return db.execute(sql`SELECT count(*) FROM ${items} WHERE ${sql.join(predicate(tab), sql` AND `)}`);
+}
+export function register(app) {
+  app.get('/counts', () => count('no-link'));
+}
+"""
+        line = next(number for number, text in enumerate(source.splitlines(), 1) if "app.get" in text)
+        _, tables = parse_tables({SCHEMA + "parent.ts": PARENT, SCHEMA + "child.ts": CHILD})
+        trace_routes({"tables": tables, "views": {"child.items_app": {"table": "child.items"}}},
+                     [{"file": file, "start_line": line, "end_line": line, "method": "GET", "path": "/counts"}],
+                     {**mounted("modules/example/routes", "register"), file: source})
+        self.assertEqual([row["route"] for row in tables["child.items"]["apis"]], ["/counts"])
+        self.assertEqual([row["route"] for row in tables["app.people"]["apis"]], ["/counts"])
+
+    def test_unresolved_nullish_fallback_reaches_a_later_delegated_read(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+function createService() { return { check: () => db.select().from(items) }; }
+async function readFallback() { return db.select().from(people); }
+export function register(app, opts) {
+  const registries = [...new Set((opts.items ?? []).flatMap((item) => item.registry ? [item.registry] : []))];
+  const capabilities = registries[0] ?? { has: () => true };
+  const service = createService();
+  app.get('/check', () => { if (!capabilities.has('known')) return; return service.check(); });
+  app.get('/fallback-only', async () => unknown() ?? readFallback());
+}
+""", [("app.get('/check'", "GET", "/check"), ("app.get('/fallback-only'", "GET", "/fallback-only")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/check"])
+        self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
+
+    def test_nullish_scope_fallback_still_runs_the_count_after_an_empty_scope_guard(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+function loadRows() { return { kind: 'all', managedSystemIds: [] }; }
+function scopeOf(readRows) {
+  return readRows?.() ?? loadRows();
+}
+function count(scope) {
+  if (scope.kind === 'scoped' && scope.managedSystemIds.length === 0) return 0;
+  return db.execute(sql`SELECT count(*) FROM child.items`);
+}
+const bucket = { current: undefined };
+const readRows = () => (bucket.current ??= loadRows());
+export function register(app) {
+  app.get('/clusters', () => count(scopeOf(readRows)));
+}
+""", [("app.get", "GET", "/clusters")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/clusters"])
+
+    def test_runtime_unknown_and_or_still_reaches_the_other_side(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+export function register(app) {
+  app.get('/and', async () => { const row = await db.select().from(items); return row && await db.execute(sql`SELECT 1 FROM app.people`); });
+  app.get('/or', async () => { const row = await db.select().from(items); return row.id === null || await db.execute(sql`SELECT 1 FROM app.people`); });
+  app.get('/unknown-and', async () => unknown() && await db.execute(sql`SELECT 1 FROM app.people`));
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("and", "or", "unknown-and")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/and", "/or"])
+
+    def test_concrete_map_of_a_proven_empty_array_skips_the_query(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+function count(ids) {
+  if (ids.length === 0) return 0;
+  return db.execute(sql`SELECT count(*) FROM child.items`);
+}
+export function register(app) {
+  app.get('/empty', () => count([].map((row) => row.id)));
+  app.get('/filled', async () => { const visible = []; for (const row of await loadRows()) if (row.allow) visible.push(row); return count(visible.map((row) => row.id)); });
+}
+""", [("app.get('/empty'", "GET", "/empty"), ("app.get('/filled'", "GET", "/filled")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/filled"])
+
     def test_unresolved_dispatch_does_not_emit_either_write(self):
         catalog = self.trace_fixture("""\
 import { items } from '../../db/schema/child.js';
