@@ -55,7 +55,7 @@ erDiagram
 
 이 스키마 안에서 외래 키로 연결되지 않는 테이블은 화면 오류(` client_errors `), 공지(` notices `), 사용자 설정(` preferences `), 보기 가져오기 기록(` saved_view_imports `), 사용 기록(` usage_events `)입니다.
 
-사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 176개에서 테이블 연산을 확인했고 48개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 39개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 171개, 예외 처리 분기 50개, 분기 미해결 154개, 호출 미해결 176개, 할당·부수 효과 미해결 134개, 지원 밖 구문 6개). 이 수치는 전체 API 카탈로그 기준입니다.
+사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 184개에서 테이블 연산을 확인했고 40개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 31개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 178개, 예외 처리 분기 50개, 분기 미해결 161개, 호출 미해결 184개, 할당·부수 효과 미해결 141개, 지원 밖 구문 6개). 이 수치는 전체 API 카탈로그 기준입니다.
 
 ## 화면 오류 [#client_errors]
 
@@ -178,7 +178,15 @@ erDiagram
 
 ### 사용처 [#notices-api]
 
-등록된 API 중에서 호출 경로를 따라간 사용처 없음
+- ` GET /api/v1/platform/notices ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/routes.ts#L51-L56)
+
+<details>
+<summary>테이블 쿼리까지의 호출 경로</summary>
+
+- ` GET /api/v1/platform/notices `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/service.ts#L73-L230) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/service.ts#L91-L99) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/notice-store.ts#L87-L94) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/notice-store.ts#L90-L90)
+
+</details>
 
 ### 관련 마이그레이션 [#notices-migrations]
 
@@ -225,7 +233,15 @@ check(
 
 ### 사용처 [#preferences-api]
 
-등록된 API 중에서 호출 경로를 따라간 사용처 없음
+- ` GET /api/v1/platform/preferences ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/routes.ts#L211-L215)
+
+<details>
+<summary>테이블 쿼리까지의 호출 경로</summary>
+
+- ` GET /api/v1/platform/preferences `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/preferences.ts#L67-L154) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/preferences.ts#L108-L119) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/preferences.ts#L111-L111)
+
+</details>
 
 ### 관련 마이그레이션 [#preferences-migrations]
 
@@ -618,7 +634,17 @@ check(
 
 ### 사용처 [#usage_events-api]
 
-등록된 API 중에서 호출 경로를 따라간 사용처 없음
+- ` GET /api/v1/platform/usage-summary ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/routes.ts#L187-L191)
+
+<details>
+<summary>테이블 쿼리까지의 호출 경로</summary>
+
+- ` GET /api/v1/platform/usage-summary `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L259-L620) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L326-L450) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L344-L416) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L369-L369)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L259-L620) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L326-L450) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L344-L416) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L387-L387)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L259-L620) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L326-L450) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L344-L416) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/usage.ts#L404-L404)
+
+</details>
 
 ### 관련 마이그레이션 [#usage_events-migrations]
 

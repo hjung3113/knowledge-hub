@@ -338,6 +338,7 @@ def route_coverage(catalog):
         "outside_modules": "수집 범위 밖 등록",
         "unresolved_registration": "핸들러 등록 미해결",
         "unresolved_call_or_branch": "호출·분기 미해결",
+        "analysis_budget": "분석 한도",
         "no_table_operation": "확인된 테이블 연산 없음",
     }
     partial_kinds = {

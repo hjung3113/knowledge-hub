@@ -1101,6 +1101,96 @@ export function register(app) {
 """, [("app.get", "GET", "/reference")])
         self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
 
+    def test_boot_config_fallback_keeps_both_sides_and_other_spreads_stay_evaluated(self):
+        entry = "apps/platform-api/src/index.ts"
+        mounts = {
+            SERVER: """
+import Fastify from 'fastify';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { register } from './modules/example/routes.js';
+export function buildServer(opts) {
+  const app = Fastify();
+  const db = drizzle({});
+  app.register(register, { db, enabled: opts.enabled });
+}
+""",
+            entry: """
+import { buildServer } from './server.js';
+import { loadMenuDeclarationSetup } from './menu-declarations.js';
+const menuDeclarations = loadMenuDeclarationSetup();
+const app = buildServer({
+  ...(menuDeclarations ? { enabled: menuDeclarations.enabled } : {}),
+});
+const other = configure({
+  ...(menuDeclarations ? { enabled: true } : {}),
+});
+""",
+        }
+        catalog = self.trace_fixture("""\
+import { people } from '../../db/schema/parent.js';
+import { loadMenuDeclarationSetup } from '../../../menu-declarations.js';
+export function register(app, opts) {
+  app.get('/absent', () => { if (opts.enabled) return; return opts.db.select().from(people); });
+  app.get('/present', () => { if (!opts.enabled) return; return opts.db.select().from(people); });
+  app.get('/local', () => { const box = { ...(loadMenuDeclarationSetup() ? { enabled: true } : {}) }; if (box.enabled) return opts.db.select().from(people); });
+  app.get('/proven', () => { const on = false; const box = { ...(on ? { enabled: true } : {}) }; if (box.enabled) return opts.db.select().from(people); });
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("absent", "present", "local", "proven")],
+            mounts=mounts)
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/absent", "/present"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"no_table_operation": 1, "unresolved_call_or_branch": 1})
+
+    def test_shared_setup_survives_boot_forks_on_every_mount_and_reports_overrun(self):
+        entry = "apps/platform-api/src/index.ts"
+        depth = 14
+        chain = "\n  ".join(
+            ["const step0 = opts.flag ? { db } : { db };"]
+            + [f"const step{index} = opts.flag ? step{index - 1} : step{index - 1};" for index in range(1, depth)]
+        )
+        burn = "\n  ".join(["x = x + 1;"] * 4500)
+        mounts = {
+            SERVER: f"""
+import Fastify from 'fastify';
+import {{ drizzle }} from 'drizzle-orm/node-postgres';
+import {{ readRoutes }} from './modules/example/routes.js';
+function burn() {{
+  let x = 0;
+  {burn}
+  return x;
+}}
+export function buildServer(opts) {{
+  const app = Fastify();
+  const db = drizzle({{}});
+  {chain}
+  app.register(readRoutes, {{ prefix: '/a', via: step{depth - 1}.db, db: step{depth - 1}.db }});
+  app.register(readRoutes, {{ prefix: '/b', via: step{depth - 1}.db, db: step{depth - 1}.db }});
+  app.register(readRoutes, {{ prefix: '/c', via: step{depth - 1}.db, db: step{depth - 1}.db }});
+  app.register(readRoutes, {{ prefix: '/over', extra: burn(), db }});
+}}
+""",
+            entry: """
+import { buildServer } from './server.js';
+import { loadMenuDeclarationSetup } from './menu-declarations.js';
+const menuDeclarations = loadMenuDeclarationSetup();
+const app = buildServer({
+  ...(menuDeclarations ? { flag: menuDeclarations.flag } : {}),
+});
+""",
+        }
+        catalog = self.trace_fixture("""\
+import { people } from '../../db/schema/parent.js';
+export function readRoutes(app, opts) {
+  app.get('/people', () => opts.db.select().from(people));
+  app.post('/api/v1/menu-query', () => {});
+}
+""", [("app.get('/people'", "GET", f"/{name}/people") for name in ("a", "b", "c", "over")]
+            + [("app.post('/api/v1/menu-query'", "POST", "/api/v1/menu-query")],
+            mounts=mounts)
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]],
+                         ["/a/people", "/b/people", "/c/people"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"analysis_budget": 1, "menu_dispatch": 1})
+        self.assertNotIn("analysis_budget", catalog["route_trace"]["partial"])
+
     def test_sql_extraction_ignores_non_operation_names_and_resolves_views(self):
         sql = """SELECT 'JOIN app.decoy' AS "JOIN app.quoted_decoy" FROM "App" . "report.view"
                  JOIN app.people p ON true -- FROM app.comment

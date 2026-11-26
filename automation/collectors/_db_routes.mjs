@@ -176,6 +176,9 @@ class RouteTrace {
     this.invalidBindings = new Set();
     this.invalidObjects = new WeakSet();
     this.supersets = new WeakSet();
+    this.setupCache = new Map();
+    this.setupCached = new Set();
+    this.stepsExhausted = false;
     this.remaining = 16000;
   }
 
@@ -186,6 +189,7 @@ class RouteTrace {
 
   step() {
     if (--this.remaining >= 0) return true;
+    this.stepsExhausted = true;
     this.limit('analysis_budget');
     return false;
   }
@@ -300,6 +304,9 @@ class RouteTrace {
     if (context.env.has(symbol)) return context.env.get(symbol);
     if (node.text === 'undefined' && !symbol?.declarations?.length) return undefined;
     if (!symbol) return DATA;
+    // Consts seeded for mount setup keep the value from their declaration.
+    // Later registers must not pay to re-walk the same initializer.
+    if (this.setupCached.has(symbol) && this.setupCache.has(symbol)) return this.setupCache.get(symbol);
     if (this.active.has(symbol)) return OPAQUE;
     this.active.add(symbol);
     try {
@@ -310,7 +317,9 @@ class RouteTrace {
         && (!owner || owner.pos <= node.pos && node.end <= owner.end))) return OPAQUE;
       if (declaration && ts.isVariableDeclaration(declaration) && declaration.getSourceFile() === node.getSourceFile()
         && declaration.pos > node.pos) return OPAQUE;
-      return this.declaration(declaration, { ...context, collect: false });
+      const result = this.declaration(declaration, { ...context, collect: false });
+      if (this.setupCached.has(symbol)) this.setupCache.set(symbol, result);
+      return result;
     } finally {
       this.active.delete(symbol);
     }
@@ -1293,12 +1302,56 @@ class RouteTrace {
     return contexts;
   }
 
+  controlGated(node) {
+    for (let parent = node.parent; parent && !ts.isFunctionLike(parent); parent = parent.parent) {
+      if (ts.isIterationStatement(parent, false) || ts.isIfStatement(parent)
+        || ts.isSwitchStatement(parent) || ts.isTryStatement(parent)) return true;
+    }
+    return false;
+  }
+
+  bindingNames(name, names) {
+    if (ts.isIdentifier(name)) names.push(name);
+    else if (ts.isObjectBindingPattern(name) || ts.isArrayBindingPattern(name)) {
+      for (const element of name.elements) {
+        if (ts.isBindingElement(element)) this.bindingNames(element.name, names);
+      }
+    }
+  }
+
+  seedSetup(fn, context) {
+    // One evaluation of the function's consts, shared by every register.
+    // Option evaluation used to re-walk each initializer, so a later mount
+    // paid for every earlier branch and could exhaust its own step budget.
+    if (!fn?.body || !ts.isBlock(fn.body)) return;
+    const names = [];
+    const walk = (node) => {
+      if (node !== fn && ts.isFunctionLike(node)) return;
+      if (ts.isVariableDeclaration(node) && node.initializer
+        && (node.parent.flags & ts.NodeFlags.Const) && !this.controlGated(node)) {
+        this.bindingNames(node.name, names);
+      }
+      ts.forEachChild(node, walk);
+    };
+    walk(fn.body);
+    for (const name of names) {
+      const symbol = this.bindings.symbol(name);
+      if (symbol && !this.bindings.writes.get(symbol)?.length) this.setupCached.add(symbol);
+    }
+    for (const name of names) {
+      if (!this.step()) return;
+      const symbol = this.bindings.symbol(name);
+      if (!symbol || !this.setupCached.has(symbol) || this.setupCache.has(symbol)) continue;
+      this.identifier(name, { ...context, collect: false, setupPoint: name });
+    }
+  }
+
   mountPlugins() {
     const root = this.bindings.exported(SERVER, 'buildServer');
     const mounts = new Map();
     if (!root || !ts.isFunctionDeclaration(root)) return mounts;
 
-    const visit = (fn, context, prefix, ancestors) => {
+    const visit = (fn, context, prefix, ancestors, inheritedOverrun) => {
       if (ancestors.has(fn) || ancestors.size >= 16) return;
       const parents = new Set([...ancestors, fn]);
       for (const call of this.bindings.mountCalls.get(fn) ?? []) {
@@ -1308,25 +1361,33 @@ class RouteTrace {
         if (ts.isAwaitExpression(statement)) statement = statement.parent;
         if (!ts.isExpressionStatement(statement) || statement.parent !== fn.body) continue;
         this.remaining = 16000;
+        this.stepsExhausted = false;
         if (this.value(call.expression.expression, context) !== FASTIFY) continue;
         const plugin = this.value(call.arguments[0], context);
         if (!plugin?.fn || parents.has(plugin.fn)) continue;
-        const setup = { ...context, setupPoint: call };
+        const setup = { ...context, collect: false, setupPoint: call };
         const options = call.arguments[1] ? this.value(call.arguments[1], setup) : { fields: new Map() };
         const suffix = this.member(options, 'prefix', context);
         if (suffix !== undefined && (typeof suffix !== 'string' || suffix && !suffix.startsWith('/'))) continue;
         const mounted = prefix + (suffix ?? '').replace(/\/$/, '');
+        const overrun = inheritedOverrun || this.stepsExhausted;
         const child = { env: new Map(plugin.env), chain: [], collect: false };
         if (plugin.fn.parameters[0]) this.bind(plugin.fn.parameters[0].name, FASTIFY, child);
         if (plugin.fn.parameters[1]) this.bind(plugin.fn.parameters[1].name, options, child);
         if (!mounts.has(plugin.fn)) mounts.set(plugin.fn, []);
-        mounts.get(plugin.fn).push({ prefix: mounted, context: child });
-        visit(plugin.fn, child, mounted, parents);
+        mounts.get(plugin.fn).push({ prefix: mounted, context: child, overrun });
+        visit(plugin.fn, child, mounted, parents, overrun);
       }
     };
     const context = { env: new Map(), chain: [], collect: false };
+    this.remaining = 16000;
+    this.stepsExhausted = false;
     if (root.parameters[0]) this.bind(root.parameters[0].name, this.serverOptions(root, context), context);
-    visit(root, context, '', new Set());
+    const entryOverrun = this.stepsExhausted;
+    this.remaining = 16000;
+    this.stepsExhausted = false;
+    this.seedSetup(root, context);
+    visit(root, context, '', new Set(), entryOverrun || this.stepsExhausted);
     return mounts;
   }
 
@@ -1334,6 +1395,7 @@ class RouteTrace {
     if (MENU_PORTS.has(route.path)) return 'menu_dispatch';
     if (!this.bindings.files.has(route.file)) return 'outside_modules';
     const matches = [];
+    let setupOverrun = false;
     for (const node of this.bindings.registrations.get(route.file)) {
       const at = location(node);
       if (at.line < route.start_line || at.end_line > route.end_line) continue;
@@ -1355,16 +1417,23 @@ class RouteTrace {
           if (route.path !== fullPath) continue;
           const handler = descriptor ? this.member(descriptor, 'handler', context)
             : this.value(node.arguments.at(-1), context);
+          if (mount.overrun) setupOverrun = true;
           matches.push({ handler, context });
         }
       }
     }
     // Discard setup-time evaluation. Only execution from the chosen handler
-    // can contribute table operations to this route.
+    // can contribute table operations to this route. A step-budget overrun is
+    // the exception: every route under that mount keeps it.
     this.operations.clear();
     this.limits.clear();
-    if (matches.length !== 1 || !matches[0].handler?.fn) return 'unresolved_registration';
+    this.stepsExhausted = false;
+    if (matches.length !== 1 || !matches[0].handler?.fn) {
+      if (setupOverrun) this.limit('analysis_budget');
+      return 'unresolved_registration';
+    }
     this.invoke(matches[0].handler, [DATA, DATA], { chain: [], collect: true }, true);
+    if (setupOverrun) this.limit('analysis_budget');
     return null;
   }
 }
