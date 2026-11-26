@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 
+from automation.published import published_tree
 from automation.verification import compare_claims, record_demotion
 
 from ._db_migrations import apply_migrations
@@ -691,12 +692,13 @@ def verification_for(repo, baseline, catalog, bundle, pages, *, demotions=None):
     return verification, route_changes
 
 
-def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None, demotions=None):
+def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None, directory_baseline=False, demotions=None):
     """Validate both output directories before writing generated assets."""
     catalog = collect(repo, snapshots, bundle["revision"])
     root = baseline if baseline is not None else out
     pages = render(catalog, bundle)
-    verification, route_changes = verification_for(repo, root, catalog, bundle, pages, demotions=demotions)
+    with published_tree(root, allow_directory=directory_baseline) as (published, _):
+        verification, route_changes = verification_for(repo, published, catalog, bundle, pages, demotions=demotions)
     for name, date in verification.items():
         pages[name] = mark_verified(pages[name], date)
     outputs = {
@@ -722,12 +724,15 @@ def main(argv=None):
     parser.add_argument("--bundle", type=Path, default=ROOT / "atlas/bundles/database.json")
     parser.add_argument("--out-dir", type=Path, default=ROOT, help="Hub root for generated outputs")
     parser.add_argument("--baseline", type=Path, help="Hub root containing the prior database bundle, snapshots and pages")
+    parser.add_argument("--directory-baseline", action="store_true",
+                        help="Use a trusted fixture directory when Hub Git metadata is absent")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     try:
         bundle = json.loads(args.bundle.read_text(encoding="utf-8"))
         catalog, route_changes = regenerate(args.repo_dir, args.snapshot_dir, bundle, args.out_dir,
-                                           check=args.check, baseline=args.baseline)
+                                           check=args.check, baseline=args.baseline,
+                                           directory_baseline=args.directory_baseline)
     except (KeyError, ValueError, OSError, subprocess.CalledProcessError) as exc:
         print(f"Database generation failed: {exc}", file=sys.stderr)
         return 1

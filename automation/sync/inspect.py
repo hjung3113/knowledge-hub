@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import re
 import shutil
 import subprocess
 import sys
@@ -16,24 +15,25 @@ import yaml
 from automation.collectors._git import read_tree_blobs, verify_commit_exists
 from automation.collectors.bundle import export_bundle, load_policy, vc
 from automation.collectors.db_schema import regenerate as regenerate_database
-from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DIR, normalize_evidence
+from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DIR
 from automation.collectors.glossary import (
-    GLOSSARY_DIR, load_hub_pages, parse_glossary, read_glossary_from_git, render_glossary_files, write_or_check,
+    GLOSSARY_DIR, load_hub_pages, parse_glossary, read_glossary_from_git, render_glossary_files, glossary_statuses, apply_glossary_statuses, write_or_check,
 )
 from automation.collectors.snapshot import collect_snapshots, dump_json
+from automation.published import published_tree
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import (
     ATLAS, batch_decision, checked_relative, database_input_changes, input_hash, validate_impact, write_json,
 )
 from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
 from automation.sync.inputs import analyze_source, changed_paths, git, range_commits, with_legacy_view_hashes
-from automation.sync.likec4 import repin_platform_model
+from automation.sync.likec4 import repin_platform_model, repin_url
 from automation.sync.page_evidence import PageSource, catalog_evidence
 from automation.sync.pages import (
-    DOCS, LOG, change_summary, demotion_lines, index_refs, render_sync_log, repin_page, set_page_fields,
+    DOCS, LOG, batch_demotion_log, change_summary, demotion_lines, index_refs, repin_page,
     sync_log_navigation,
 )
-from automation.verification import compare_claims, record_demotion, reviewed_status
+from automation.verification import record_demotion
 from scripts.validate_docs import SourceResolver, extract_mdx, is_hidden
 
 
@@ -110,8 +110,8 @@ def regenerate(repo, repository, head, base_dir, base_headers, target, component
     return regenerated, storybook
 
 
-def repin_catalog(path, target, document, impact, prior, prior_bundle, before, after):
-    catalog = vc.read_json(path)
+def repin_catalog(root, relative, target, document, impact, prior, prior_bundle, before, after, demotions):
+    catalog = vc.read_json(root / relative)
     sources = {source["ref"]: source for source in document["sources"]}
     affected = {
         ref for ref, source in sources.items()
@@ -144,6 +144,17 @@ def repin_catalog(path, target, document, impact, prior, prior_bundle, before, a
                 reason = (f"evidence changed in {impact['base'][:7]}..{impact['head'][:7]}" if changed
                           else "no valid prior verification for this catalog claim")
                 item.update(status="unknown", reason=reason, verified_at=None)
+                report_refs = affected.intersection(refs) if changed and valid else refs
+                citations = []
+                for ref in report_refs:
+                    source = sources.get(ref, {})
+                    locators = [entry["locator"] for key in ("old", "new") if (entry := source.get(key))]
+                    citations.append(f"{ref}: " + " → ".join(dict.fromkeys(locators)) if locators else ref)
+                record_demotion(demotions, relative, {reason: citations}, claim_id=item["id"])
+            elif old and old["status"] == "verified" and not verified:
+                record_demotion(demotions, relative, {"published catalog claim status changed": [
+                    recorded.get(ref, {}).get("locator", ref) for ref in old["evidence_refs"]
+                ]}, claim_id=item["id"])
             elif changed:
                 item["verified_at"] = None
             elif verified and impact["storybook"]["carried_forward"] and any(
@@ -153,30 +164,27 @@ def repin_catalog(path, target, document, impact, prior, prior_bundle, before, a
     write_json(target, catalog)
 
 
-def published_text(root, path, text):
-    if not (root / ".git").exists():
-        return text
-    try:
-        return git(root, "show", f"HEAD:{path.as_posix()}")
-    except subprocess.CalledProcessError:
-        return None
+def optional_text(path):
+    return path.read_bytes().decode("utf-8") if path.is_file() else None
 
 
-def published_json(root, relative):
-    path = root / relative
-    text = published_text(root, relative, path.read_text(encoding="utf-8")) if path.is_file() else None
+def optional_json(path):
+    text = optional_text(path)
     return json.loads(text) if text else None
 
 
-def inspect_pages(root, tree, specs, impact, base_blobs, head_blobs):
+def inspect_pages(root, published, tree, specs, impact, base_blobs, head_blobs, *,
+                  diagram=None, relocate_diagram=None):
     report_only = tree is None
-    old_resolver, new_resolver = SourceResolver(root), SourceResolver(root)
+    old_resolver, new_resolver = SourceResolver(published), SourceResolver(root)
     if tree:
         new_resolver.atlas = tree / ATLAS
+    if diagram is not None:
+        new_resolver.diagram_models["platform"] = diagram
     bundles = {}
     for path, spec, document in specs:
         relative = ATLAS / "bundles" / path.name
-        old = published_json(root, relative)
+        old = optional_json(published / relative)
         if old and any(old.get(key) != spec[key] for key in ("bundle_id", "repository", "revision")):
             old = None
         new = vc.read_json(tree / relative) if tree else None
@@ -200,7 +208,7 @@ def inspect_pages(root, tree, specs, impact, base_blobs, head_blobs):
         if "source_repository" not in text and "<SourceRef" not in text:
             continue
         paths.append(relative)
-        prior = published_text(root, relative, text)
+        prior = optional_text(published / relative)
         texts[relative] = text, prior
     unique = dict.fromkeys(text for pair in texts.values() for text in pair if text is not None)
     parsed = dict(zip(unique, extract_mdx(list(unique)))) if unique else {}
@@ -211,7 +219,8 @@ def inspect_pages(root, tree, specs, impact, base_blobs, head_blobs):
         baseline = PageSource(prior, parsed[prior]) if prior is not None else None
         old, new, refs = bundles.get(page.fields.get("feature_bundle"), (None, None, unbound))
         result = repin_page(page, baseline, relative, refs, impact,
-                            (old_resolver, old, base_blobs), (new_resolver, new, head_blobs), report_only=report_only)
+                            (old_resolver, old, base_blobs), (new_resolver, new, head_blobs),
+                            relocate_diagram=relocate_diagram, report_only=report_only)
         if report_only:
             if locators := result.get("citation could not be resolved"):
                 record_demotion(demotions, relative, {"citation could not be resolved (batch held)": locators})
@@ -225,51 +234,15 @@ def inspect_pages(root, tree, specs, impact, base_blobs, head_blobs):
     return demotions
 
 
-def glossary_claim(text, bundle, blobs):
-    matter, _, body = text[4:].partition("\n---\n")
-    fields = yaml.load(matter, Loader=yaml.BaseLoader)
-    # The last topic-table column contains generated Hub navigation. Source
-    # anchor labels show line positions, which move with the pinned links.
-    body = re.sub(r"(?m)^(\| .*\[#L\d+\]\(https://github\.com/[^\n]+?\) \|)[^\n]*\|$", r"\1", body)
-    body = re.sub(r"\[#L\d+\]\(https://github\.com/", "[source](https://github.com/", body)
-    citations = []
-    normalized = normalize_evidence(body, bundle, lambda _, path: blobs[path].data, citations=citations)
-    prose = {key: value for key, value in fields.items() if key not in {"status", "verified_at", "source_revision"}}
-    return (prose, normalized), citations, fields
-
-
-def retain_glossary_status(root, files, bundle, base_blobs, head_blobs, demotions):
-    bundle_path = ATLAS / "bundles/glossary.json"
-    prior_bundle = published_json(root, bundle_path)
-    for name, candidate in files.items():
-        if not name.endswith(".mdx"):
-            continue
-        relative = DOCS / GLOSSARY_DIR / name
-        path = root / relative
-        prior = published_text(root, relative, path.read_text(encoding="utf-8")) if path.is_file() else None
-        status, changes = None, {}
-        if prior and prior_bundle:
-            old_claim, old_citations, fields = glossary_claim(prior, prior_bundle, base_blobs)
-            status = reviewed_status(fields, prior_bundle, bundle_path.stem)
-            if status:
-                new_claim, new_citations, _ = glossary_claim(candidate, bundle, head_blobs)
-                changes = compare_claims(old_claim, new_claim, old_citations, new_citations)
-            elif fields["status"] in {"reviewed", "verified"}:
-                changes = {"invalid prior status record": []}
-        if changes:
-            record_demotion(demotions, relative, changes)
-        page_status, verified_at = status if status and not changes else ("draft", None)
-        files[name] = set_page_fields(candidate, {"status": page_status, "verified_at": verified_at})
-
-
-def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, policy, components,
-                 before, after, base_blobs, head_blobs):
+def prepare_tree(root, published, out, snapshots, relative_snapshots, specs, impact, repo, policy, components,
+                 before, after, base_blobs, head_blobs, *, diagram=None, relocate_diagram=None):
     tree = out / "tree"
     shutil.copytree(snapshots, tree / relative_snapshots)
     if components:
         relative, spec = components
         write_json(tree / relative, spec)
     reviews = []
+    demotions = []
     glossary_bundle = None
     database = None
     for path, spec, document in specs:
@@ -289,12 +262,12 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
             database = bundle
         catalog = ATLAS / "catalog" / path.name
         if (root / catalog).is_file():
-            prior = published_json(root, catalog)
-            prior_bundle = published_json(root, ATLAS / "bundles" / path.name)
+            prior = optional_json(published / catalog)
+            prior_bundle = optional_json(published / ATLAS / "bundles" / path.name)
             if prior and any(prior.get(key) != spec[key] for key in ("bundle_id", "repository", "revision")):
                 prior = None
-            repin_catalog(root / catalog, tree / catalog, document, impact, prior, prior_bundle,
-                          (before, base_blobs), (after, head_blobs))
+            repin_catalog(root, catalog, tree / catalog, document, impact, prior, prior_bundle,
+                          (before, base_blobs), (after, head_blobs), demotions)
             checks = vc.validate_contracts(tree / ATLAS / "bundles" / path.name,
                                            catalog=tree / catalog, snapshots=snapshots)
             if checks.issues:
@@ -303,31 +276,32 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
         if document["decision"] == "review":
             reviews.append((document, bundle))
 
-    demotions = inspect_pages(root, tree, specs, impact, base_blobs, head_blobs)
+    demotions.extend(inspect_pages(root, published, tree, specs, impact, base_blobs, head_blobs,
+                                  diagram=diagram, relocate_diagram=relocate_diagram))
     route_changes = []
     if database:
-        _, route_changes = regenerate_database(repo, snapshots, database, tree, baseline=root, demotions=demotions)
-    slugs = [change_summary(root, tree, impact, document, bundle, out) for document, bundle in reviews]
-    if slugs:
-        sync_log_navigation(root, tree, slugs)
+        _, route_changes = regenerate_database(repo, snapshots, database, tree, baseline=published, directory_baseline=True, demotions=demotions)
     if glossary_bundle:
         source, = glossary_bundle["sources"]
         revision = glossary_bundle["revision"]
-        raw = read_glossary_from_git(repo, revision, source["path"])
-        files = render_glossary_files(
-            parse_glossary(raw), repository=glossary_bundle["repository"], revision=revision,
-            hub_pages=load_hub_pages(root / DOCS, overlay_dir=tree / DOCS), source_path=source["path"],
-        )
-        retain_glossary_status(root, files, glossary_bundle, base_blobs, head_blobs, demotions)
+        parsed = parse_glossary(read_glossary_from_git(repo, revision, source["path"]))
+        options = dict(repository=glossary_bundle["repository"], revision=revision,
+                       bundle_id=glossary_bundle["bundle_id"], source_path=source["path"])
+        blobs = {impact["base"]: base_blobs, revision: head_blobs}
+        statuses = glossary_statuses(published, render_glossary_files(parsed, **options), glossary_bundle,
+                                     lambda pin, path: blobs[pin][path].data, demotions=demotions)
+    if demotions:
+        impact["page_demotions"] = sorted(demotions, key=lambda item: (item["page"], item.get("claim_id", ""), item["reason"]))
+    slugs = [change_summary(root, tree, impact, document, bundle, out) for document, bundle in reviews]
+    if demotions and not slugs:
+        slugs.append(batch_demotion_log(root, tree, impact))
+    if slugs:
+        sync_log_navigation(root, tree, slugs)
+    if glossary_bundle:
+        files = render_glossary_files(parsed, hub_pages=load_hub_pages(root / DOCS, overlay_dir=tree / DOCS), **options)
+        apply_glossary_statuses(files, statuses)
         if issues := write_or_check(files, tree / DOCS / GLOSSARY_DIR, check=False):
             raise ValueError("glossary regeneration failed: " + ", ".join(issues))
-    if demotions:
-        impact["page_demotions"] = sorted(demotions, key=lambda item: (item["page"], item["reason"]))
-        for slug in slugs:
-            artifact = out / "proposals" / slug
-            proposal = vc.read_json(artifact / "proposal.json")
-            bundle = vc.read_json(artifact / "bundle.json")
-            (tree / DOCS / LOG / f"{slug}.mdx").write_text(render_sync_log(impact, proposal, bundle), encoding="utf-8")
     for path in tree.rglob("*"):
         if path.is_file():
             checked_relative(path.relative_to(tree).as_posix())
@@ -379,7 +353,18 @@ def write_summary(out, impact, route_changes=()):
     (out / "summary.md").write_text("\n".join(lines), encoding="utf-8")
 
 
-def inspect(repo, repository, head, root, out, batch_date):
+def inspect(repo, repository, head, root, out, batch_date, *, directory_baseline=False, github_output=None):
+    with published_tree(root, allow_directory=directory_baseline) as (published, hub_sha):
+        impact = inspect_batch(repo, repository, head, root, published, out, batch_date)
+    if github_output:
+        with github_output.open("a", encoding="utf-8") as output:
+            print(f"manifest_digest={manifest_digest(impact)}", file=output)
+            if hub_sha:
+                print(f"hub_sha={hub_sha}", file=output)
+    return impact
+
+
+def inspect_batch(repo, repository, head, root, published, out, batch_date):
     if date.fromisoformat(batch_date).isoformat() != batch_date:
         raise ValueError("batch date must use YYYY-MM-DD")
     if out.exists() and (not out.is_dir() or out.is_symlink() or any(out.iterdir())):
@@ -390,7 +375,7 @@ def inspect(repo, repository, head, root, out, batch_date):
         raise ValueError("repository is not on the source allowlist")
     head = verify_commit_exists(repo, head)
     relative_snapshots = ATLAS / "snapshots" / repository.split("/")[1]
-    base_dir = root / relative_snapshots
+    base_dir = published / relative_snapshots
     base_headers = headers_in(base_dir)
     if not base_headers or {vc.repository_key(h["repository"]) for h in base_headers.values()} != {repository.lower()}:
         raise ValueError("committed snapshot headers do not match the repository")
@@ -415,7 +400,7 @@ def inspect(repo, repository, head, root, out, batch_date):
         views["unresolved_view_changes"] = with_legacy_view_hashes(
             views["unresolved_view_changes"], base_blobs, repository, base,
         )
-    components = component_spec(root, base_headers, repository, base, head, head_blobs, renames)
+    components = component_spec(published, base_headers, repository, base, head, head_blobs, renames)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".sync-", dir=out.parent) as work:
         work = Path(work)
@@ -458,9 +443,14 @@ def inspect(repo, repository, head, root, out, batch_date):
         result.mkdir()
         route_changes = []
         if decision == "publish":
-            repin_platform_model(root, result / "tree", impact, repo, base_blobs, head_blobs, renames)
-            route_changes = prepare_tree(root, result, snapshots, relative_snapshots, specs,
-                                         impact, repo, policy, components, before, after, base_blobs, head_blobs)
+            diagram = repin_platform_model(root, result / "tree", impact, repo, base_blobs, head_blobs, renames)
+
+            def relocate_diagram(url):
+                return repin_url(url, impact, repo, base_blobs, head_blobs, renames)
+
+            route_changes = prepare_tree(root, published, result, snapshots, relative_snapshots, specs,
+                                         impact, repo, policy, components, before, after, base_blobs, head_blobs,
+                                         diagram=diagram, relocate_diagram=relocate_diagram)
             old_snapshots = snapshot_directory(result, impact, "old")
             shutil.copytree(base_dir, old_snapshots)
             if views := before.get("db_view"):
@@ -474,7 +464,7 @@ def inspect(repo, repository, head, root, out, batch_date):
                 if document["decision"] == "review":
                     write_excerpts(result, document, before, after, base_blobs, head_blobs)
         elif decision == "hold":
-            if demotions := inspect_pages(root, None, specs, impact, base_blobs, head_blobs):
+            if demotions := inspect_pages(root, published, None, specs, impact, base_blobs, head_blobs):
                 impact["page_demotions"] = demotions
         validate_impact(impact)
         write_json(result / "impact.json", impact)
@@ -490,12 +480,12 @@ def main():
     for name in ("repository", "head", "batch-date"):
         parser.add_argument(f"--{name}", required=True)
     parser.add_argument("--github-output", type=Path, help="Emit the inspect manifest digest as a job output")
+    parser.add_argument("--directory-baseline", action="store_true",
+                        help="Use a trusted fixture directory when Hub Git metadata is absent")
     args = parser.parse_args()
     try:
-        impact = inspect(args.repo_dir, args.repository, args.head, args.hub_root, args.out, args.batch_date)
-        if args.github_output:
-            with args.github_output.open("a", encoding="utf-8") as output:
-                print(f"manifest_digest={manifest_digest(impact)}", file=output)
+        impact = inspect(args.repo_dir, args.repository, args.head, args.hub_root, args.out, args.batch_date,
+                         directory_baseline=args.directory_baseline, github_output=args.github_output)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError, yaml.YAMLError) as exc:
         print(f"inspect failed: {one_line(str(exc))}", file=sys.stderr)
         return 2

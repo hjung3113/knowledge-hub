@@ -1,8 +1,11 @@
 """Compare published claims and their pinned evidence without minting approval."""
 
+import re
 from datetime import date
 from difflib import SequenceMatcher
 from itertools import zip_longest
+
+import yaml
 
 from automation.collectors._git import content_hash, split_lines_keepends
 
@@ -69,9 +72,55 @@ def compare_claims(prior_prose, candidate_prose, prior_evidence, candidate_evide
     return claim_changes(prior_prose, candidate_prose, pairs())
 
 
-def record_demotion(report, page, changes):
+def record_demotion(report, page, changes, *, claim_id=None):
     if report is not None:
         report.extend(
-            {"page": str(page), "reason": reason, "citations": sorted(set(citations))}
+            {"page": str(page), "reason": reason, "citations": sorted(set(citations)),
+             **({"claim_id": claim_id} if claim_id is not None else {})}
             for reason, citations in sorted(changes.items())
         )
+
+
+def patches(text, edits):
+    for start, end, value in sorted(edits, reverse=True):
+        text = text[:start] + value + text[end:]
+    return text
+
+
+def update_frontmatter(matter, node, updates, newline):
+    edits = []
+    for key, value in node.value:
+        if key.value not in updates:
+            continue
+        replacement = updates.pop(key.value)
+        start, end = value.start_mark.index, value.end_mark.index
+        if replacement is None:
+            start = matter.rfind("\n", 0, key.start_mark.index) + 1
+            if end and matter[end - 1] == "\n":
+                line_end = end
+            else:
+                next_line = matter.find("\n", end)
+                line_end = len(matter) if next_line < 0 else next_line + 1
+            edits.append((start, line_end, ""))
+        else:
+            if not isinstance(value, yaml.ScalarNode) or value.start_mark.line != value.end_mark.line:
+                raise ValueError(f"expected single-line frontmatter field {key.value}")
+            quote = value.style if value.style in {"'", '"'} else ""
+            edits.append((start, end, quote + replacement + quote))
+    matter = patches(matter, edits)
+    return matter + "".join(f"{key}: {val}{newline}" for key, val in updates.items() if val is not None)
+
+
+def set_page_fields(text, updates):
+    opening = re.match(r"\A---(\r?\n)", text)
+    if not opening:
+        return text
+    closing = re.compile(r"(?m)^---(?:\r?\n|$)").search(text, opening.end())
+    if not closing:
+        return text
+    matter = text[opening.end():closing.start()]
+    node = yaml.compose(matter, Loader=yaml.SafeLoader)
+    if not isinstance(node, yaml.MappingNode):
+        raise ValueError("expected frontmatter mapping")
+    matter = update_frontmatter(matter, node, updates, opening[1])
+    return text[:opening.end()] + matter + text[closing.start():]

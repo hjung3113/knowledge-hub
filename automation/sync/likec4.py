@@ -13,7 +13,7 @@ from automation.sync.inputs import git_impact
 from automation.sync.pages import DOCS
 from scripts.source_refs import git_fields
 from scripts.validate_docs import (
-    JSX_NODES, ROOT, SOURCE_LINES, diagram_git_ref, export_diagram_model, extract_mdx, is_hidden,
+    JSX_NODES, ROOT, SOURCE_LINES, diagram_git_ref, diagram_nodes, export_diagram_model, extract_mdx, is_hidden,
     literal_attributes, mdx_nodes, verified_diagram_nodes,
 )
 
@@ -81,15 +81,23 @@ def repin_platform_model(root, tree, impact, repo, base_blobs, head_blobs, renam
     data = export_diagram_model(path.parent, "platform")
     replacements, checked, expected = {}, {}, {}
     for view in views:
-        for node, model_ref, links in verified_diagram_nodes(data, "platform", view):
-            if not links:
+        for node, model_ref, links, verified in diagram_nodes(data, "platform", view):
+            if verified and not links:
                 raise ValueError(f"LikeC4 platform/{view}: verified node {node} needs a pinned GitHub blob link")
-            expected[view, node] = set()
+            if verified:
+                expected[view, node] = set()
             for url in links:
-                if url not in checked:
-                    checked[url] = repin_url(url, impact, repo, base_blobs, head_blobs, renames)
+                # The page comparison reports unresolved optional links. Verified links still hold the batch.
+                try:
+                    if url not in checked:
+                        checked[url] = repin_url(url, impact, repo, base_blobs, head_blobs, renames)
+                except ValueError:
+                    if verified:
+                        raise
+                    continue
                 updated = checked[url]
-                expected[view, node].add(updated)
+                if verified:
+                    expected[view, node].add(updated)
                 if updated != url and model_ref is not None:
                     replacements.setdefault(model_ref, {})[url] = updated
 
@@ -125,3 +133,4 @@ def repin_platform_model(root, tree, impact, repo, base_blobs, head_blobs, renam
         target = tree / PLATFORM_MODEL
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(result.stdout)
+    return data

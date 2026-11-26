@@ -82,7 +82,7 @@ jobs:
             --head "$head" --hub-root . --out "$RUN_DIR" --batch-date "$batch_date" --github-output "$GITHUB_OUTPUT"
           cat "$RUN_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
           decision="$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["decision"])' "$RUN_DIR/impact.json")"
-          printf 'decision=%s\nhub_sha=%s\nplatform_main=%s\n' "$decision" "$(git rev-parse HEAD)" "$platform_main" >> "$GITHUB_OUTPUT"
+          printf 'decision=%s\nplatform_main=%s\n' "$decision" "$platform_main" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: docs-sync

@@ -1,10 +1,13 @@
 """Evidence selected by the page's parsed MDX and its bound snapshots."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import accumulate
+from urllib.parse import unquote, urlsplit
 
 from scripts.source_refs import defining_git, git_fields
-from scripts.validate_docs import JSX_NODES, SOURCE_LINES, literal_attributes, starts_claim
+from scripts.validate_docs import (
+    JSX_NODES, SOURCE_LINES, diagram_git_ref, literal_attributes, mdx_nodes, starts_claim,
+)
 
 from automation.collectors.bundle import vc
 from automation.render import storybook_fields
@@ -22,6 +25,37 @@ class PageSource:
         self.lines = [line + "\n" for line in self.lines[:-1]] + self.lines[-1:]
         self.offsets = [0, *accumulate(map(len, self.lines))]
         self.text = text
+        self.definitions = {}
+        for node in mdx_nodes(self.tree):
+            if node["type"] == "definition":
+                self.definitions.setdefault(node["identifier"], (node["url"], node.get("title")))
+        self.contexts = {}
+        self.index_context(self.tree, (), ())
+
+    def index_context(self, node, path, headings):
+        self.contexts[id(node)] = path, headings
+        children = node.get("children", ())
+        # Wrappers and container labels give otherwise identical occurrences different meaning.
+        wrapper = (node.get("name"), node.get("attributes")) if node["type"] in JSX_NODES else None
+        scope = vc.canonical_json_hash(wrapper) if wrapper else None
+        label = next((child for child in children if child.get("name") == "summary"), None)
+        if node["type"] in {"table", "listItem"} and children:
+            label = children[0]
+        label_text = self.resolved_text(label) if label is not None else None
+        section_occurrences = Counter()
+        for child in children:
+            kind = child["type"]
+            if kind == "definition":
+                continue
+            if kind == "heading":
+                depth = child["depth"]
+                headings = tuple(heading for heading in headings if heading[0] < depth)
+            context = label_text if label is not child else None
+            self.index_context(child, (*path, (kind, scope, context)), headings)
+            if kind == "heading":
+                section = (depth, self.resolved_text(child))
+                section_occurrences[headings, section] += 1
+                headings = (*headings, (*section, section_occurrences[headings, section]))
 
     def offset(self, line, column):
         start = self.offsets[line - 1]
@@ -38,7 +72,7 @@ class PageSource:
             if starts_claim(node) or (claim is None and node["type"] == "paragraph"):
                 claim = node
             if node["type"] in JSX_NODES and node.get("name") in {
-                "EvidenceStatus", "SourceRef", "PropsTable", "StoryList",
+                "EvidenceStatus", "SourceRef", "PropsTable", "StoryList", "LikeC4",
             }:
                 yield claim or node, node
             for child in node.get("children", ()):
@@ -46,9 +80,26 @@ class PageSource:
 
         return visit(self.tree)
 
-    def claim_text(self, node):
+    def resolved_text(self, node):
         start, end = self.bounds(node)
-        return self.text[start:end]
+        links = tuple(
+            self.definitions.get(child["identifier"])
+            for child in mdx_nodes(node) if child["type"] in {"linkReference", "imageReference"}
+        )
+        return self.text[start:end], links
+
+    def claim_approvals(self):
+        occurrences = defaultdict(list)
+        for claim, node in self.elements():
+            if node["name"] in {"EvidenceStatus", "SourceRef"} and literal_attributes(node).get("status") == "verified":
+                offset = self.bounds(node)[0] - self.bounds(claim)[0]
+                identity = self.contexts[id(node)], self.resolved_text(claim), offset
+                occurrences[identity].append(id(node))
+        # A changed duplicate count makes the corresponding occurrences ambiguous.
+        return {
+            node: (identity, index, len(nodes))
+            for identity, nodes in occurrences.items() for index, node in enumerate(nodes)
+        }
 
 
 def citation_label(fields):
@@ -103,6 +154,58 @@ def snapshot_content(entry):
     if "variants" in content:
         content["variants"] = [{k: v for k, v in row.items() if k != "line"} for row in content["variants"]]
     return vc.canonical_json_hash(content)
+
+
+def diagram_evidence(attrs, resolver, repository, revision, blobs, *, relocate=None):
+    model, view_id = attrs["model"], attrs["viewId"]
+    label = f"LikeC4 {model}/{view_id}"
+    if model not in resolver.diagram_models and not (resolver.models / model).is_dir():
+        return [(label, None)]
+    data = resolver.diagram_model(model)
+    view = data["views"].get(view_id)
+    if view is None:
+        return [(label, None)]
+
+    def structure(entry, *fields):
+        return {key: value for key, value in entry.items() if key not in fields}
+
+    nodes = view["nodes"]
+    # LikeC4's underlying relationship IDs depend on the model's directory.
+    # The published and candidate models live in different directories.
+    edges = [
+        dict(edge, relations=[structure(data["relations"][ref], "id") for ref in edge["relations"]])
+        for edge in view["edges"]
+    ]
+    body = dict(structure(view, "hash", "sourcePath", "links", "nodes", "edges"),
+                nodes=[structure(node, "links") for node in nodes], edges=edges)
+    evidence = [(label, vc.canonical_json_hash(body))]
+    for entry in (view, *nodes):
+        for link in entry.get("links") or ():
+            url = link["url"]
+            location = f"{label} · {entry['id']} · {url}"
+            identity = url
+            parts = urlsplit(url)
+            if (parts.hostname == "github.com"
+                    and unquote(parts.path).lower().startswith(f"/{repository.lower()}/blob/")):
+                try:
+                    fields = diagram_git_ref(url)
+                except ValueError:
+                    evidence.append((location, None))
+                    continue
+                digest = git_identity(fields, blobs) if fields["rev"] == revision else None
+                if digest is None:
+                    evidence.append((location, None))
+                    continue
+                coordinate = fields
+                if relocate:
+                    # Compare the exact expected destination on a byte-equivalent move.
+                    try:
+                        coordinate = diagram_git_ref(relocate(url))
+                    except ValueError:
+                        pass
+                identity = (repository.lower(), coordinate["path"], coordinate.get("lines"), digest, parts.query)
+            evidence.append((location, (entry["id"], identity, vc.canonical_json_hash(structure(link, "url")))))
+    return evidence
 
 
 def rendered_evidence(tag, attrs, resolver, bundle, blobs):

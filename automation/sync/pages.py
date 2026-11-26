@@ -5,13 +5,11 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import yaml
-
 from automation.collectors.bundle import vc
 from automation.render import attribute, escape_text, render_proposal, storybook_fields
 from automation.sync.inputs import touching_commits
-from automation.sync.page_evidence import (citation_identity, citation_label, rendered_evidence)
-from automation.verification import bound_to_bundle, claim_changes, compare_claims, reviewed_status
+from automation.sync.page_evidence import citation_identity, citation_label, diagram_evidence, rendered_evidence
+from automation.verification import bound_to_bundle, claim_changes, compare_claims, patches, reviewed_status, set_page_fields
 from automation.sync.artifacts import write_json
 from scripts.source_refs import defining_git, git_fields, git_ref_key
 from scripts.validate_docs import SYNC_LOG, legend_badge, literal_attributes
@@ -39,12 +37,6 @@ GIT_LAYERS = (
     ("테스트", ("apps/platform-e2e/",)),
 )
 EVIDENCE_STATES = {"changed": "변경", "moved": "이동", "unchanged": "그대로", "missing": "누락"}
-
-
-def patches(text, edits):
-    for start, end, value in sorted(edits, reverse=True):
-        text = text[:start] + value + text[end:]
-    return text
 
 
 def ref_key(fields):
@@ -83,30 +75,6 @@ def index_refs(documents):
     return refs
 
 
-def update_frontmatter(matter, node, updates, newline):
-    edits = []
-    for key, value in node.value:
-        if key.value not in updates:
-            continue
-        replacement = updates.pop(key.value)
-        start, end = value.start_mark.index, value.end_mark.index
-        if replacement is None:
-            start = matter.rfind("\n", 0, key.start_mark.index) + 1
-            if end and matter[end - 1] == "\n":
-                line_end = end
-            else:
-                next_line = matter.find("\n", end)
-                line_end = len(matter) if next_line < 0 else next_line + 1
-            edits.append((start, line_end, ""))
-        else:
-            if not isinstance(value, yaml.ScalarNode) or value.start_mark.line != value.end_mark.line:
-                raise ValueError(f"expected single-line frontmatter field {key.value}")
-            quote = value.style if value.style in {"'", '"'} else ""
-            edits.append((start, end, quote + replacement + quote))
-    matter = patches(matter, edits)
-    return matter + "".join(f"{key}: {val}{newline}" for key, val in updates.items() if val is not None)
-
-
 def source_edits(page, node, updates):
     start, end = page.bounds(node)
     tag = page.text[start:end]
@@ -123,21 +91,6 @@ def source_edits(page, node, updates):
     return edits
 
 
-def set_page_fields(text, updates):
-    opening = re.match(r"\A---(\r?\n)", text)
-    if not opening:
-        return text
-    closing = re.compile(r"(?m)^---(?:\r?\n|$)").search(text, opening.end())
-    if not closing:
-        return text
-    matter = text[opening.end():closing.start()]
-    node = yaml.compose(matter, Loader=yaml.SafeLoader)
-    if not isinstance(node, yaml.MappingNode):
-        raise ValueError("expected frontmatter mapping")
-    matter = update_frontmatter(matter, node, updates, opening[1])
-    return text[:opening.end()] + matter + text[closing.start():]
-
-
 def authored_claim(page):
     body = re.split(r"(?m)^---\r?\n", page.text, maxsplit=2)[-1]
     prose = {key: value for key, value in page.fields.items()
@@ -145,7 +98,7 @@ def authored_claim(page):
     return prose, body
 
 
-def repin_page(page, prior, relative, refs, impact, before, after, *, report_only=False):
+def repin_page(page, prior, relative, refs, impact, before, after, *, relocate_diagram=None, report_only=False):
     """Patch only this page's consumed evidence and its affected claim badges."""
     fields = page.fields
     repository, base, head = (impact[k] for k in ("repository", "base", "head"))
@@ -162,15 +115,24 @@ def repin_page(page, prior, relative, refs, impact, before, after, *, report_onl
             old_keys[ref_key(attrs)].append(source)
     feature = fields.get("feature_bundle")
     prior_bound = prior and bound_to_bundle(prior.fields, old_bundle, feature)
-    prior_claims = {prior.claim_text(claim) for claim, _ in prior.elements()} if prior_bound else set()
+    prior_claims = set(prior.claim_approvals().values()) if prior_bound else set()
+    candidate_claims = page.claim_approvals()
     swatch = legend_badge(relative.relative_to(DOCS), page.tree)
     claims = defaultdict(list)
+    diagram_issues = []
     elements = []
     found = bool(page_repo)
     for claim, node in page.elements():
         tag = node["name"]
         props = literal_attributes(node)
         claim_id = id(claim)
+        if tag == "LikeC4":
+            if found and not report_only:
+                old = diagram_evidence(props, old_resolver, repository, base, base_blobs, relocate=relocate_diagram)
+                new = diagram_evidence(props, new_resolver, repository, head, head_blobs)
+                claims[claim_id].extend(compare_claims(None, None, old, new).items())
+                diagram_issues.extend(label for label, identity in new if identity is None)
+            continue
         if tag in {"StoryList", "PropsTable"}:
             if not found:
                 continue
@@ -219,7 +181,7 @@ def repin_page(page, prior, relative, refs, impact, before, after, *, report_onl
     for claim, node, props, updates, changed_source in elements:
         affected = claims[id(claim)] if node["name"] == "EvidenceStatus" or changed_source else []
         if (props.get("status") == "verified"
-                and (page.claim_text(claim) not in prior_claims or not old_bundle)):
+                and candidate_claims.get(id(node)) not in prior_claims):
             reason = "published claim text changed" if prior_bound else "invalid prior status record"
             affected = [*affected, (reason, [])]
         if affected and (props.get("status") == "verified" or changed_source):
@@ -248,6 +210,8 @@ def repin_page(page, prior, relative, refs, impact, before, after, *, report_onl
             updates["verified_at"] = status[1]
     elif "verified_at" in fields:
         updates["verified_at"] = None
+    if diagram_issues:
+        page_changes["citation could not be resolved"].extend(diagram_issues)
     if report_only:
         return page_changes
     return set_page_fields(patches(page.text, edits), updates), page_changes
@@ -305,6 +269,12 @@ def render_sync_log(impact, proposal, bundle, model_sections=""):
     """Render the inspected batch summary above closed evidence and model details."""
     rendered = render_proposal(proposal, bundle)
     frontmatter, boundary, detail = rendered.partition("\n---\n")
+    return (frontmatter + boundary + "\n" + sync_overview(impact)
+            + "\n<details>\n<summary>근거 상세와 검토 의견</summary>\n"
+            + detail + model_sections + "\n</details>\n")
+
+
+def sync_overview(impact):
     decision = impact["decision"]
     lines = [
         "## 동기화 요약", "",
@@ -324,15 +294,17 @@ def render_sync_log(impact, proposal, bundle, model_sections=""):
             lines.append(f"  - {layer} · {totals}")
     if demotions := impact.get("page_demotions"):
         lines.extend(["", "### 재검토할 페이지", "", *demotion_lines(demotions)])
-    lines.extend(["", f"**담당자가 할 일** {NEXT_STEPS[decision]}", "",
-                  "<details>", "<summary>근거 상세와 검토 의견</summary>", ""])
-    return frontmatter + boundary + "\n" + "\n".join(lines) + detail + model_sections + "\n</details>\n"
+    lines.extend(["", f"**담당자가 할 일** {NEXT_STEPS[decision]}", ""])
+    return "\n".join(lines)
 
 
 def demotion_lines(demotions):
     lines = []
     for item in demotions:
-        lines.append(f"- {escape_text(item['page'])} · {escape_text(item['reason'])}")
+        location = item["page"]
+        if claim_id := item.get("claim_id"):
+            location += f" § {claim_id}"
+        lines.append(f"- {escape_text(location)} · {escape_text(item['reason'])}")
         lines.extend(f"  - {escape_text(locator)}" for locator in item["citations"])
     return lines
 
@@ -351,6 +323,22 @@ def change_summary(root, tree, impact, document, bundle, run_dir):
     page.write_text(render_sync_log(impact, proposal, proposal_bundle), encoding="utf-8")
     write_json(artifact / "proposal.json", proposal)
     write_json(artifact / "bundle.json", proposal_bundle)
+    return slug
+
+
+def batch_demotion_log(root, tree, impact):
+    batch, head = impact["batch_date"], impact["head"]
+    slug = f"{batch}-status-review-{head}"
+    relative = DOCS / LOG / f"{slug}.mdx"
+    if (root / relative).exists():
+        raise ValueError("sync-log slugs collide")
+    page = tree / relative
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text(
+        f"---\ntitle: {batch} 상태 검토\nstatus: draft\nsource_revision: {head}\n"
+        f"source_repository: {impact['repository']}\n---\n\n" + sync_overview(impact),
+        encoding="utf-8",
+    )
     return slug
 
 
