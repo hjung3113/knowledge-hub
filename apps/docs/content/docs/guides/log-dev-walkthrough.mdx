@@ -1,10 +1,11 @@
 ---
 title: log-dev로 처음부터 끝까지
 description: 로그 탐색으로 패키지, 등록, 조회·권한, 패널, mock과 테스트까지 따라가기
-status: draft
+status: reviewed
 feature_bundle: menu-guide
 source_repository: hjung3113/analytics-platform
 source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+verified_at: 2026-11-26
 ---
 
 **따라갈 메뉴는 로그 분석 패키지 `@ap/menu-log-analysis`의 로그 탐색입니다.** 실제 화면으로 연결된 진입 경로와 저장한 조사 경로가 있고, 같은 패키지에서 선언·화면·mock·테스트를 함께 볼 수 있어 골랐습니다. [log-dev 용어집](/docs/getting-started/glossary/log-dev/).
@@ -12,7 +13,7 @@ source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="menus/log-dev/log-analysis/src/index.ts" lines="L6-L21" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="menus/log-dev/log-analysis/package.json" lines="L2-L23" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="menus/log-dev/log-analysis/src/manifest.test.ts" lines="L7-L23" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="menus/log-dev/log-analysis/src/index.ts" lines="L6-L21" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="menus/log-dev/log-analysis/package.json" lines="L2-L14" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="menus/log-dev/log-analysis/src/manifest.test.ts" lines="L7-L23" />
 
 </details>
 
@@ -32,7 +33,7 @@ source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/guides/standalone-start-kit.md" lines="L3-L19" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/guides/standalone-start-kit.md" lines="L24-L30" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md" lines="L24-L31" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md" lines="L56-L64" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md" lines="L43-L54" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/guides/standalone-start-kit.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/guides/standalone-start-kit.md" lines="L24-L30" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md" lines="L24-L31" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md" lines="L56-L64" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md" lines="L43-L54" />
 
   </details>
 - **플랫폼 저장소 안.** 앱 조립 파일 `apps/platform-web/src/menus.ts`의 `GROUPS`에 그룹이 있는지 확인하고, 없으면 먼저 추가합니다. 루트에서 `pnpm gen:menu`에 선택한 `--page-type` 값을 넣어 골격을 만든 뒤 `pnpm install`을 실행합니다. 이어 `pnpm dev`를 실행하고 브라우저에서 생성할 때 지정한 경로를 열어 화면 제목과 콘텐츠 자리를 확인합니다. 생성된 골격에서 `src/endpoints.ts`는 조회 선언, `src/pages/`는 화면, `src/mock/`은 합성 응답을 담습니다. `src/index.ts`는 `manifests`만 내보내며 화면은 지연 로딩합니다. 아래는 로그 분석 패키지가 실제로 노출하는 진입점입니다.
