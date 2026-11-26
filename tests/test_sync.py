@@ -67,16 +67,16 @@ def locator(ref, path, first=None, last=None):
 
 
 class InspectTests(unittest.TestCase):
-    def test_inspect_installs_typescript_with_only_the_database_spec(self):
+    def test_inspect_installs_parsers_when_any_input_requires_them(self):
         workflow = yaml.safe_load((ROOT / ".github/workflows/docs-sync.yml").read_text())
         steps = workflow["jobs"]["inspect"]["steps"]
         setup = next(step for step in steps if step.get("uses", "").startswith("actions/setup-node@"))
         install = next(step for step in steps if step.get("run") == "npm ci --ignore-scripts")
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            write(root, "atlas/specs/database.json", "{}")
-            for step in (setup, install):
-                with self.subTest(step=step.get("name", step.get("uses"))):
+        for path in ("atlas/specs/database.json", SNAPSHOTS / "component-props.json", PLATFORM_MODEL):
+            with self.subTest(input=path), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                write(root, path, "")
+                for step in (setup, install):
                     condition = step["if"]
                     self.assertRegex(condition, r"^hashFiles\('[^']+'(?:, '[^']+')*\) != ''$")
                     patterns = re.findall(r"'([^']+)'", condition)
@@ -472,6 +472,23 @@ class InspectTests(unittest.TestCase):
 
     def test_publish_repins_likec4_citation_with_the_page(self):
         page = self.likec4_fixture("rename.ts", 2)
+        (self.repo / "moved.ts").rename(self.repo / "moved file.ts")
+        self.head = commit(self.repo, "rename to a path that needs URL encoding")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
+        url = f"https://github.com/{REPOSITORY}/blob/{self.base}/rename.ts?plain=1#L2"
+        changed = f"https://github.com/{REPOSITORY}/blob/{self.base}/edited.ts#L2"
+        external = "https://github.com/Other/Repo/blob/main/README.md"
+        declarations = (
+            "  inline = system { metadata { evidenceStatus 'verified' } link " + url + "\n  }\n"
+            "  wrapped = system { metadata { evidenceStatus 'verified' }\n"
+            "    link\n      " + url + "\n  }\n"
+            "  analytics = system { metadata { evidenceStatus 'unknown' }\n"
+            f"    link {changed}\n    link {url}\n    link {external}\n  }}\n"
+        )
+        model = write(self.hub, PLATFORM_MODEL, (
+            "specification { element system }\nmodel {\n" + declarations
+            + "}\nviews { view index { include * } }\n"
+        )).read_text()
         out = self.path / "result"
         inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
         _, files, removals = artifact_files(out)
@@ -484,10 +501,36 @@ class InspectTests(unittest.TestCase):
             target.write_bytes(content)
         self.assertIn(f"source_revision: {self.head}", (projected / page).read_text())
         self.assertEqual(validate(projected / DOCS, evidence_root=projected), [])
-        model = (self.hub / PLATFORM_MODEL).read_bytes()
-        self.assertEqual(files[PLATFORM_MODEL], model.replace(
-            f"{self.base}/rename.ts#L2".encode(), f"{self.head}/moved.ts#L3".encode(),
+        self.assertEqual(files[PLATFORM_MODEL].decode(), model.replace(
+            f"{self.base}/rename.ts?plain=1#L2", f"{self.head}/moved%20file.ts?plain=1#L3", 2,
         ))
+
+    def test_inspect_leaves_other_repository_link_on_verified_node(self):
+        self.likec4_fixture("rename.ts", 2)
+        path = self.hub / PLATFORM_MODEL
+        external = "https://github.com/Other/Repo/blob/main/README.md"
+        model = path.read_text().replace(
+            "/rename.ts#L2\n", f"/rename.ts#L2\n    link {external}\n",
+        )
+        path.write_text(model)
+        out = self.path / "result"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        _, files, _ = artifact_files(out)
+        self.assertEqual(files[PLATFORM_MODEL].decode(), model.replace(
+            f"{self.base}/rename.ts#L2", f"{self.head}/moved.ts#L3",
+        ))
+
+    def test_inspect_refuses_required_link_outside_managed_model_file(self):
+        self.likec4_fixture("rename.ts", 2)
+        path = self.hub / PLATFORM_MODEL
+        url = f"https://github.com/{REPOSITORY}/blob/{self.base}/rename.ts#L2"
+        path.write_text(path.read_text().replace(f"    link {url}\n", ""))
+        write(self.hub, PLATFORM_MODEL.with_name("extra.c4"), f"model {{ extend example {{ link {url}\n }} }}\n")
+
+        out = self.path / "result"
+        with self.assertRaisesRegex(ValueError, r"could not re-pin verified node example: .*moved\.ts#L3"):
+            inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertFalse(out.exists())
 
     def test_publish_refuses_changed_or_missing_likec4_evidence(self):
         self.likec4_fixture("edited.ts", 2)

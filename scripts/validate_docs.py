@@ -393,6 +393,33 @@ def legend_badge(label: Path, tree: dict) -> dict | None:
     return None
 
 
+def export_diagram_model(directory: Path, model: str) -> dict:
+    cli = ROOT / "apps/docs/node_modules/.bin/likec4"
+    with tempfile.TemporaryDirectory() as scratch:
+        output = Path(scratch) / "model.json"
+        result = subprocess.run(
+            [str(cli), "export", "json", "--skip-layout", str(directory), "-o", str(output)],
+            capture_output=True, encoding="utf-8", check=False,
+        )
+        if result.returncode:
+            raise ValueError(f"LikeC4 model export failed: {model}")
+        return read_json(output)
+
+
+def verified_diagram_nodes(data: dict, model: str, view_id: str):
+    if view_id not in data["views"]:
+        raise ValueError(f"unknown LikeC4 view: {model}/{view_id}")
+    for node in data["views"][view_id]["nodes"]:
+        model_ref = node.get("modelRef")
+        element = data["elements"].get(model_ref, {})
+        if any(entry.get("metadata", {}).get("evidenceStatus") == "verified" for entry in (node, element)):
+            # Check both the model's locators and any links resolved on the rendered node.
+            links = dict.fromkeys(
+                link["url"] for entry in (element, node) for link in entry.get("links", [])
+            )
+            yield node["id"], model_ref, links
+
+
 class SourceResolver:
     def __init__(self, root: Path):
         self.atlas = root / "atlas"
@@ -408,29 +435,9 @@ class SourceResolver:
         if model not in {"sample", "platform"}:
             raise ValueError(f"unknown LikeC4 model: {model}")
         if model not in self.diagram_models:
-            cli = ROOT / "apps/docs/node_modules/.bin/likec4"
-            directory = self.atlas / "models" / model
-            with tempfile.TemporaryDirectory() as scratch:
-                output = Path(scratch) / "model.json"
-                result = subprocess.run(
-                    [str(cli), "export", "json", "--skip-layout", str(directory), "-o", str(output)],
-                    capture_output=True, encoding="utf-8", check=False,
-                )
-                if result.returncode:
-                    raise ValueError(f"LikeC4 model export failed: {model}")
-                self.diagram_models[model] = read_json(output)
-
-        data = self.diagram_models[model]
-        if view_id not in data["views"]:
-            raise ValueError(f"unknown LikeC4 view: {model}/{view_id}")
-        for node in data["views"][view_id]["nodes"]:
-            element = data["elements"].get(node.get("modelRef"), {})
-            if any(entry.get("metadata", {}).get("evidenceStatus") == "verified" for entry in (node, element)):
-                # Check both the model's locators and any links resolved on the rendered node.
-                links = dict.fromkeys(
-                    link["url"] for entry in (element, node) for link in entry.get("links", [])
-                )
-                yield node["id"], links
+            self.diagram_models[model] = export_diagram_model(self.atlas / "models" / model, model)
+        for node_id, _, links in verified_diagram_nodes(self.diagram_models[model], model, view_id):
+            yield node_id, links
 
     def load_bundle(self, name: str, page: dict) -> list[dict]:
         if name not in self.bundles:
