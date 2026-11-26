@@ -10,6 +10,7 @@ from automation.collectors.snapshot import dump_json
 from automation.render import validate_shape
 
 ATLAS = Path("atlas")
+PLATFORM_MODEL = ATLAS / "models/platform/platform.c4"
 CONTENT = Path("apps/docs/content/docs")
 JOURNAL_RESULTS = Path("journal/results")
 JOURNAL_RESULT_NAME = re.compile(r"[0-9a-f]{64}-[0-9a-f]{64}\.(?:proposal|review)\.json")
@@ -93,6 +94,8 @@ def managed_directory(relative):
     roots = [ATLAS / name for name in ("snapshots", "specs", "bundles", "catalog", "proposals")] + [CONTENT]
     if relative in (JOURNAL_RESULTS.parent, JOURNAL_RESULTS, ATLAS / "db"):
         return True
+    if parts and relative in PLATFORM_MODEL.parents:
+        return True
     return bool(parts) and valid_segments(relative) and any(
         relative.is_relative_to(root) or root.is_relative_to(relative) for root in roots
     )
@@ -110,7 +113,7 @@ def managed_path(relative):
         return False
     if relative.parent == JOURNAL_RESULTS:
         return bool(JOURNAL_RESULT_NAME.fullmatch(relative.name))
-    if relative == ATLAS / "db/catalog.json":
+    if relative in (ATLAS / "db/catalog.json", PLATFORM_MODEL):
         return True
     if relative.is_relative_to(ATLAS):
         return (len(relative.parts) >= 3 and relative.parts[1] in {"snapshots", "specs", "bundles", "catalog", "proposals"}

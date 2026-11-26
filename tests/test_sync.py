@@ -24,7 +24,7 @@ from automation.render import one_line, render_proposal
 from automation.sync.artifacts import input_hash, write_json
 from automation.sync.inspect import inspect
 from automation.sync.pages import DOCS, index_refs
-from automation.sync.publish import Runner, pr_body, publish
+from automation.sync.publish import Runner, artifact_files, pr_body, publish
 from scripts.validate_docs import validate
 
 
@@ -33,6 +33,7 @@ REPOSITORY = "hjung3113/analytics-platform"
 BATCH = "2026-11-25"
 SNAPSHOTS = Path("atlas/snapshots/analytics-platform")
 POLICY = Path("automation/policy/sources.json")
+PLATFORM_MODEL = Path("atlas/models/platform/platform.c4")
 
 
 def git(root, *args):
@@ -66,16 +67,16 @@ def locator(ref, path, first=None, last=None):
 
 
 class InspectTests(unittest.TestCase):
-    def test_inspect_installs_typescript_with_only_the_database_spec(self):
+    def test_inspect_installs_parsers_when_any_input_requires_them(self):
         workflow = yaml.safe_load((ROOT / ".github/workflows/docs-sync.yml").read_text())
         steps = workflow["jobs"]["inspect"]["steps"]
         setup = next(step for step in steps if step.get("uses", "").startswith("actions/setup-node@"))
         install = next(step for step in steps if step.get("run") == "npm ci --ignore-scripts")
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            write(root, "atlas/specs/database.json", "{}")
-            for step in (setup, install):
-                with self.subTest(step=step.get("name", step.get("uses"))):
+        for path in ("atlas/specs/database.json", SNAPSHOTS / "component-props.json", PLATFORM_MODEL):
+            with self.subTest(input=path), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                write(root, path, "")
+                for step in (setup, install):
                     condition = step["if"]
                     self.assertRegex(condition, r"^hashFiles\('[^']+'(?:, '[^']+')*\) != ''$")
                     patterns = re.findall(r"'([^']+)'", condition)
@@ -450,6 +451,99 @@ class InspectTests(unittest.TestCase):
         inspect(self.repo, REPOSITORY, self.head, self.hub, second, BATCH)
         self.assertEqual({path.relative_to(result): path.read_bytes() for path in result.rglob("*") if path.is_file()},
                          {path.relative_to(second): path.read_bytes() for path in second.rglob("*") if path.is_file()})
+
+    def likec4_fixture(self, path, line):
+        self.spec("review", [locator("edit", "edited.ts", 2), locator("diagram", path, line)])
+        page = DOCS / "features/review.mdx"
+        write(self.hub, page, (
+            f"---\ntitle: Diagram\nstatus: draft\nsource_repository: {REPOSITORY}\n"
+            f"source_revision: {self.base}\nfeature_bundle: review\n---\n\n"
+            '<LikeC4 model="platform" viewId="index" label="Diagram" />\n'
+        ))
+        url = f"https://github.com/{REPOSITORY}/blob/{self.base}/{path}#L{line}"
+        write(self.hub, PLATFORM_MODEL, (
+            "specification {\n  element system\n}\n"
+            "model {\n  example = system 'Example' {\n"
+            "    metadata {\n      evidenceStatus 'verified'\n    }\n"
+            f"    link {url}\n"
+            "  }\n}\nviews {\n  view index {\n    include *\n  }\n}\n"
+        ))
+        return page
+
+    def test_publish_repins_likec4_citation_with_the_page(self):
+        page = self.likec4_fixture("rename.ts", 2)
+        (self.repo / "moved.ts").rename(self.repo / "moved file.ts")
+        self.head = commit(self.repo, "rename to a path that needs URL encoding")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
+        url = f"https://github.com/{REPOSITORY}/blob/{self.base}/rename.ts?plain=1#L2"
+        changed = f"https://github.com/{REPOSITORY}/blob/{self.base}/edited.ts#L2"
+        external = "https://github.com/Other/Repo/blob/main/README.md"
+        declarations = (
+            "  inline = system { metadata { evidenceStatus 'verified' } link " + url + "\n  }\n"
+            "  wrapped = system { metadata { evidenceStatus 'verified' }\n"
+            "    link\n      " + url + "\n  }\n"
+            "  analytics = system { metadata { evidenceStatus 'unknown' }\n"
+            f"    link {changed}\n    link {url}\n    link {external}\n  }}\n"
+        )
+        model = write(self.hub, PLATFORM_MODEL, (
+            "specification { element system }\nmodel {\n" + declarations
+            + "}\nviews { view index { include * } }\n"
+        )).read_text()
+        out = self.path / "result"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        _, files, removals = artifact_files(out)
+        self.assertFalse(removals)
+        projected = self.path / "projected"
+        shutil.copytree(self.hub, projected)
+        for path, content in files.items():
+            target = projected / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+        self.assertIn(f"source_revision: {self.head}", (projected / page).read_text())
+        self.assertEqual(validate(projected / DOCS, evidence_root=projected), [])
+        self.assertEqual(files[PLATFORM_MODEL].decode(), model.replace(
+            f"{self.base}/rename.ts?plain=1#L2", f"{self.head}/moved%20file.ts?plain=1#L3", 2,
+        ))
+
+    def test_inspect_leaves_other_repository_link_on_verified_node(self):
+        self.likec4_fixture("rename.ts", 2)
+        path = self.hub / PLATFORM_MODEL
+        external = "https://github.com/Other/Repo/blob/main/README.md"
+        model = path.read_text().replace(
+            "/rename.ts#L2\n", f"/rename.ts#L2\n    link {external}\n",
+        )
+        path.write_text(model)
+        out = self.path / "result"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        _, files, _ = artifact_files(out)
+        self.assertEqual(files[PLATFORM_MODEL].decode(), model.replace(
+            f"{self.base}/rename.ts#L2", f"{self.head}/moved.ts#L3",
+        ))
+
+    def test_inspect_refuses_required_link_outside_managed_model_file(self):
+        self.likec4_fixture("rename.ts", 2)
+        path = self.hub / PLATFORM_MODEL
+        url = f"https://github.com/{REPOSITORY}/blob/{self.base}/rename.ts#L2"
+        path.write_text(path.read_text().replace(f"    link {url}\n", ""))
+        write(self.hub, PLATFORM_MODEL.with_name("extra.c4"), f"model {{ extend example {{ link {url}\n }} }}\n")
+
+        out = self.path / "result"
+        with self.assertRaisesRegex(ValueError, r"could not re-pin verified node example: .*moved\.ts#L3"):
+            inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertFalse(out.exists())
+
+    def test_publish_refuses_changed_or_missing_likec4_evidence(self):
+        self.likec4_fixture("edited.ts", 2)
+        out = self.path / "result"
+        with self.assertRaisesRegex(ValueError, r"LikeC4.*edited\.ts#L2.*cited bytes changed"):
+            inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertFalse(out.exists())
+
+        self.likec4_fixture("edited.ts", 4)
+        self.spec("review", [locator("edit", "edited.ts", 2)])
+        with self.assertRaisesRegex(ValueError, r"LikeC4.*edited\.ts#L4.*citation is missing"):
+            inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertFalse(out.exists())
 
     def test_missing_overrides_review_and_writes_only_reports(self):
         self.spec("missing", [locator("gone", "edited.ts", 4)])
@@ -1200,3 +1294,23 @@ class PublishTests(unittest.TestCase):
         self.assertIn("no model call", output)
         self.assertEqual(git(self.remote, "branch", "--list", "docs-sync/*"), "")
         self.assertEqual(vc.read_json(self.state)["calls"], [])
+
+
+class RepinHelperInputTest(unittest.TestCase):
+    def test_helper_reads_a_multi_chunk_replacement_map(self):
+        docs = ROOT / "apps/docs"
+        if not (docs / "node_modules").is_dir():
+            self.skipTest("apps/docs/node_modules is absent; LikeC4 parser is unavailable")
+        source = ROOT / "atlas/models/platform/platform.c4"
+        # Far larger than one pipe chunk; unknown owners leave the model unchanged.
+        replacements = {f"absent.owner_{index}": {"https://example.invalid/a": "https://example.invalid/b"}
+                        for index in range(8000)}
+        payload = json.dumps(replacements).encode()
+        self.assertGreater(len(payload), 256 * 1024)
+        with tempfile.TemporaryDirectory() as temp:
+            model = Path(temp).resolve() / "platform.c4"
+            shutil.copyfile(source, model)
+            result = subprocess.run(["node", str(docs / "scripts/repin-likec4.mjs"), str(model)],
+                                    input=payload, capture_output=True, check=False, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(result.stdout.decode(), source.read_text(encoding="utf-8"))
