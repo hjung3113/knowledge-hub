@@ -13,153 +13,9 @@ verified_at: 2026-11-25
 
 작업공간, 사용자, 팀, 관리 시스템과 공통 감사 기록을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/space-links.ts" />
 
-## 테이블 관계
+[테이블 목록으로 이동](#table-index)
 
-### 팀을 참조하는 테이블 (1/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 팀을 참조하는 테이블 (1/7)
-    direction LR
-    teams["팀"]
-    analytics_areas["분석 영역"]
-    managed_systems["관리 시스템"]
-    teams |o..o{ analytics_areas : "owner_team_id"
-    teams |o..o{ managed_systems : "default_owner_team_id"
-    teams |o..o{ managed_systems : "default_reviewer_team_id"
-```
-
-### 관리 시스템을 참조하는 테이블 (2/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 관리 시스템을 참조하는 테이블 (2/7)
-    direction LR
-    managed_systems["관리 시스템"]
-    analytics_areas["분석 영역"]
-    entity_links["엔티티 연결"]
-    responsibility_default_failures["기본 배정 실패 진단"]
-    space_links["업무 시스템 연결"]
-    managed_systems ||..o{ analytics_areas : "managed_system_id"
-    managed_systems |o..o{ entity_links : "managed_system_id"
-    managed_systems ||..o{ responsibility_default_failures : "managed_system_id"
-    managed_systems ||..o{ space_links : "managed_system_id"
-```
-
-### 사용자를 참조하는 테이블 (3/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 사용자를 참조하는 테이블 (3/7)
-    direction LR
-    actors["사용자"]
-    analytics_areas["분석 영역"]
-    api_tokens["API 토큰"]
-    audit_log["감사 기록"]
-    entity_links["엔티티 연결"]
-    idempotency_keys["멱등 키"]
-    actors |o..o{ analytics_areas : "archived_by_actor_id"
-    actors ||..o{ api_tokens : "actor_id"
-    actors |o..o{ api_tokens : "revoked_by"
-    actors ||..o{ api_tokens : "created_by"
-    actors ||..o{ audit_log : "actor_id"
-    actors ||..o{ entity_links : "created_by"
-    actors |o..o{ entity_links : "detached_by"
-    actors ||..o{ idempotency_keys : "actor_id"
-```
-
-### 사용자를 참조하는 테이블 (4/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 사용자를 참조하는 테이블 (4/7)
-    direction LR
-    actors["사용자"]
-    managed_systems["관리 시스템"]
-    notifications["알림"]
-    saved_views["목록 저장 필터"]
-    sessions["로그인 세션"]
-    teams["팀"]
-    actors |o..o{ managed_systems : "default_survey<br>operator_actor_id"
-    actors |o..o{ managed_systems : "default_owner_actor_id"
-    actors |o..o{ managed_systems : "archived_by_actor_id"
-    actors |o..o{ managed_systems : "default_reviewer_actor_id"
-    actors ||..o{ notifications : "actor_id"
-    actors ||..o{ saved_views : "actor_id"
-    actors ||..o{ sessions : "actor_id"
-    actors |o..o{ teams : "archived_by_actor_id"
-```
-
-### 작업공간을 참조하는 테이블 (5/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 작업공간을 참조하는 테이블 (5/7)
-    direction LR
-    workspaces["작업공간"]
-    actors["사용자"]
-    analytics_areas["분석 영역"]
-    api_tokens["API 토큰"]
-    audit_log["감사 기록"]
-    entity_links["엔티티 연결"]
-    workspaces ||..o{ actors : "workspace_id"
-    workspaces ||..o{ analytics_areas : "workspace_id"
-    workspaces ||..o{ api_tokens : "workspace_id"
-    workspaces ||..o{ audit_log : "workspace_id"
-    workspaces ||..o{ entity_links : "workspace_id"
-```
-
-### 작업공간을 참조하는 테이블 (6/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 작업공간을 참조하는 테이블 (6/7)
-    direction LR
-    workspaces["작업공간"]
-    managed_systems["관리 시스템"]
-    notifications["알림"]
-    responsibility_default_failures["기본 배정 실패 진단"]
-    saved_views["목록 저장 필터"]
-    sessions["로그인 세션"]
-    workspaces ||..o{ managed_systems : "workspace_id"
-    workspaces ||..o{ notifications : "workspace_id"
-    workspaces ||..o{ responsibility_default_failures : "workspace_id"
-    workspaces ||..o{ saved_views : "workspace_id"
-    workspaces ||..o{ sessions : "workspace_id"
-```
-
-### 작업공간을 참조하는 테이블 (7/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 작업공간을 참조하는 테이블 (7/7)
-    direction LR
-    workspaces["작업공간"]
-    space_links["업무 시스템 연결"]
-    teams["팀"]
-    workspace_settings["작업공간 설정"]
-    workspaces ||..o{ space_links : "workspace_id"
-    workspaces ||..o{ teams : "workspace_id"
-    workspaces ||..o| workspace_settings : "workspace_id"
-```
-
-참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, 같은 테이블이 여러 도식에 다시 나옵니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
-
-외래 키로 이어지지 않는 테이블은 표시 ID 카운터(` display_counters `), 요청 제한(` rate_limits `)입니다.
+## 테이블 목록 [#table-index]
 
 - [사용자](#actors)
 - [분석 영역](#analytics_areas)
@@ -178,6 +34,127 @@ erDiagram
 - [팀](#teams)
 - [작업공간 설정](#workspace_settings)
 - [작업공간](#workspaces)
+
+## 테이블 관계
+
+### 사용자 (분석 영역 등) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 사용자 (분석 영역 등)
+    direction LR
+    actors["사용자"]
+    analytics_areas["분석 영역"]
+    api_tokens["API 토큰"]
+    audit_log["감사 기록"]
+    entity_links["엔티티 연결"]
+    idempotency_keys["멱등 키"]
+    managed_systems["관리 시스템"]
+    actors |o..o{ analytics_areas : "archived_by_actor_id"
+    actors ||..o{ api_tokens : "actor_id"
+    actors |o..o{ api_tokens : "revoked_by"
+    actors ||..o{ api_tokens : "created_by"
+    actors ||..o{ audit_log : "actor_id"
+    actors ||..o{ entity_links : "created_by"
+    actors |o..o{ entity_links : "detached_by"
+    actors ||..o{ idempotency_keys : "actor_id"
+    actors |o..o{ managed_systems : "default_survey_<br>operator_actor_id"
+    actors |o..o{ managed_systems : "default_owner_actor_<br>id"
+    actors |o..o{ managed_systems : "archived_by_actor_id"
+    actors |o..o{ managed_systems : "default_reviewer_<br>actor_id"
+```
+
+### 사용자 (알림 등) · 작업공간 (작업공간 설정) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 사용자 (알림 등) · 작업공간 (작업공간 설정)
+    direction LR
+    actors["사용자"]
+    notifications["알림"]
+    saved_views["목록 저장 필터"]
+    sessions["로그인 세션"]
+    teams["팀"]
+    workspace_settings["작업공간 설정"]
+    workspaces["작업공간"]
+    actors ||..o{ notifications : "actor_id"
+    actors ||..o{ saved_views : "actor_id"
+    actors ||..o{ sessions : "actor_id"
+    actors |o..o{ teams : "archived_by_actor_id"
+    workspaces ||..o| workspace_settings : "workspace_id"
+```
+
+### 관리 시스템 · 팀 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 관리 시스템 · 팀
+    direction LR
+    analytics_areas["분석 영역"]
+    entity_links["엔티티 연결"]
+    managed_systems["관리 시스템"]
+    responsibility_default_failures["기본 배정 실패 진단"]
+    space_links["업무 시스템 연결"]
+    teams["팀"]
+    managed_systems ||..o{ analytics_areas : "managed_system_id"
+    managed_systems |o..o{ entity_links : "managed_system_id"
+    managed_systems ||..o{ responsibility_default_failures : "managed_system_id"
+    managed_systems ||..o{ space_links : "managed_system_id"
+    teams |o..o{ analytics_areas : "owner_team_id"
+    teams |o..o{ managed_systems : "default_owner_team_<br>id"
+    teams |o..o{ managed_systems : "default_reviewer_<br>team_id"
+```
+
+### 작업공간 (사용자 등) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 작업공간 (사용자 등)
+    direction LR
+    actors["사용자"]
+    analytics_areas["분석 영역"]
+    api_tokens["API 토큰"]
+    audit_log["감사 기록"]
+    entity_links["엔티티 연결"]
+    managed_systems["관리 시스템"]
+    workspaces["작업공간"]
+    workspaces ||..o{ actors : "workspace_id"
+    workspaces ||..o{ analytics_areas : "workspace_id"
+    workspaces ||..o{ api_tokens : "workspace_id"
+    workspaces ||..o{ audit_log : "workspace_id"
+    workspaces ||..o{ entity_links : "workspace_id"
+    workspaces ||..o{ managed_systems : "workspace_id"
+```
+
+### 작업공간 (알림 등) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 작업공간 (알림 등)
+    direction LR
+    notifications["알림"]
+    responsibility_default_failures["기본 배정 실패 진단"]
+    saved_views["목록 저장 필터"]
+    sessions["로그인 세션"]
+    space_links["업무 시스템 연결"]
+    teams["팀"]
+    workspaces["작업공간"]
+    workspaces ||..o{ notifications : "workspace_id"
+    workspaces ||..o{ responsibility_default_failures : "workspace_id"
+    workspaces ||..o{ saved_views : "workspace_id"
+    workspaces ||..o{ sessions : "workspace_id"
+    workspaces ||..o{ space_links : "workspace_id"
+    workspaces ||..o{ teams : "workspace_id"
+```
+
+외래 키를 여러 도식으로 나누어 표시합니다. 테이블은 여러 도식에 나타날 수 있습니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+이 스키마 안에서 외래 키로 연결되지 않는 테이블은 표시 ID 카운터(` display_counters `), 요청 제한(` rate_limits `)입니다.
 
 사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
 
@@ -276,84 +253,84 @@ check(
 - [` improvement.item `](/docs/server-data/database/improvement/#item) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0093_improvement_items.sql#L89-L89)
 - [` improvement.item `](/docs/server-data/database/improvement/#item) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0093_improvement_items.sql#L90-L90)
 - [` improvement.item_event `](/docs/server-data/database/improvement/#item_event) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0093_improvement_items.sql#L83-L83)
-- ` knowledge.catalog_import_job ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L61-L61)
-- ` knowledge.catalog_import_job ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L62-L62)
-- ` knowledge.catalog_import_resolution ` (` resolved_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L64-L64)
-- ` knowledge.common_concept ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L67-L67)
-- ` knowledge.draft ` (` submitter_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L56-L56)
-- ` knowledge.draft ` (` closed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L57-L57)
-- ` knowledge.draft ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L58-L58)
-- ` knowledge.draft ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L59-L59)
-- ` knowledge.draft_review ` (` reviewer_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0103_knowledge_draft_review.sql#L23-L23)
-- ` knowledge.draft_revision ` (` author_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L53-L53)
-- ` knowledge.equipment_model ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L109-L109)
-- ` knowledge.equipment_model ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L110-L110)
-- ` knowledge.external_identity_map ` (` accepted_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L113-L113)
-- ` knowledge.external_identity_map ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L114-L114)
-- ` knowledge.external_identity_map ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L115-L115)
-- ` knowledge.item_assessment_event ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L103-L103)
-- ` knowledge.item_link ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L108-L108)
-- ` knowledge.knowledge_item ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L118-L118)
-- ` knowledge.knowledge_item ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L119-L119)
-- ` knowledge.knowledge_item_revision ` (` published_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L115-L115)
-- ` knowledge.model_process ` (` assigned_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L117-L117)
-- ` knowledge.model_spec_revision ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L71-L71)
-- ` knowledge.model_spec_revision ` (` published_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L72-L72)
-- ` knowledge.model_topview_link ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0123_hub_model_topview.sql#L18-L18)
-- ` knowledge.model_topview_link ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0123_hub_model_topview.sql#L19-L19)
-- ` knowledge.object_access_rule ` (` grantee_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0118_object_access_rules.sql#L25-L25)
-- ` knowledge.object_access_rule ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0118_object_access_rules.sql#L26-L26)
-- ` knowledge.object_access_rule ` (` revoked_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0118_object_access_rules.sql#L27-L27)
-- ` knowledge.process_category ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L121-L121)
-- ` knowledge.process_category ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L122-L122)
-- ` knowledge.software_version ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L124-L124)
-- ` knowledge.software_version ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L125-L125)
-- ` knowledge.spec_concept_mapping ` (` proposed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L72-L72)
-- ` knowledge.spec_concept_mapping ` (` reviewed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L73-L73)
-- ` knowledge.spec_sw_change ` (` retired_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0096_spec_sw_change.sql#L41-L41)
-- ` knowledge.spec_sw_change ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0096_spec_sw_change.sql#L44-L44)
-- ` knowledge.vendor ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L128-L128)
-- ` knowledge.vendor ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L129-L129)
-- ` log_datasets.baseline_event ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L49-L49)
-- ` log_datasets.dataset ` (` owner_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L80-L80)
-- ` log_datasets.dataset ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L81-L81)
-- ` log_datasets.dataset ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L82-L82)
-- ` log_datasets.dataset_candidate ` (` proposed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L73-L73)
-- ` log_datasets.dataset_candidate ` (` reviewer_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L74-L74)
-- ` log_datasets.dataset_revision ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L77-L77)
-- ` log_datasets.expected_baseline ` (` author_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L52-L52)
-- ` log_datasets.expected_baseline ` (` approved_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L53-L53)
-- ` log_datasets.regression_suite ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L64-L64)
-- ` log_datasets.regression_suite ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L65-L65)
-- ` log_datasets.suite_review_label ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0115_log_review_labels.sql#L17-L17)
-- ` log_datasets.suite_run ` (` requested_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L72-L72)
-- ` log_explorer.investigation ` (` owner_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L28-L28)
-- ` log_lifecycle.attempt_diagnostic ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0134_attempt_diagnostic.sql#L43-L43)
-- ` log_lifecycle.attempt_opinion ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0126_attempt_opinion.sql#L25-L25)
-- ` log_lifecycle.development_event ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L74-L74)
-- ` log_lifecycle.development_project ` (` owner_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L77-L77)
-- ` log_lifecycle.development_project ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L78-L78)
-- ` log_lifecycle.development_project ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L79-L79)
-- ` log_lifecycle.excerpt_reader ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L118-L118)
-- ` log_lifecycle.excerpt_reader ` (` granted_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L119-L119)
-- ` log_lifecycle.execution_attempt ` (` worker_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L121-L121)
-- ` log_lifecycle.execution_request ` (` requested_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L124-L124)
-- ` log_lifecycle.execution_request ` (` claimed_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L125-L125)
-- ` log_lifecycle.gate_decision ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0113_gate_decision.sql#L22-L22)
-- ` log_lifecycle.queue_settings ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L128-L128)
-- ` log_lifecycle.round_comment ` (` author_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L103-L103)
-- ` log_lifecycle.round_evidence_ref ` (` handed_off_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0116_round_evidence_ref.sql#L27-L27)
-- ` log_lifecycle.validation_issue ` (` reporter_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L147-L147)
-- ` log_lifecycle.validation_issue_comment ` (` author_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L111-L111)
-- ` log_lifecycle.validation_issue_event ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L119-L119)
-- ` log_lifecycle.validation_issue_evidence_ref ` (` linker_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L127-L127)
-- ` log_lifecycle.validation_issue_occurrence ` (` linker_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L133-L133)
-- ` log_lifecycle.validation_issue_transition ` (` assignee_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0130_validation_issue_states.sql#L29-L29)
-- ` log_lifecycle.validation_issue_transition ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0130_validation_issue_states.sql#L30-L30)
-- ` log_lifecycle.validation_round ` (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L81-L81)
-- ` log_lifecycle.validation_round ` (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L82-L82)
-- ` log_lifecycle.validation_round ` (` closed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L83-L83)
-- ` log_rules.catalog_report ` (` reported_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L78-L78)
+- [` knowledge.catalog_import_job `](/docs/server-data/database/knowledge/#catalog_import_job) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L61-L61)
+- [` knowledge.catalog_import_job `](/docs/server-data/database/knowledge/#catalog_import_job) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L62-L62)
+- [` knowledge.catalog_import_resolution `](/docs/server-data/database/knowledge/#catalog_import_resolution) (` resolved_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L64-L64)
+- [` knowledge.common_concept `](/docs/server-data/database/knowledge/#common_concept) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L67-L67)
+- [` knowledge.draft `](/docs/server-data/database/knowledge/#draft) (` submitter_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L56-L56)
+- [` knowledge.draft `](/docs/server-data/database/knowledge/#draft) (` closed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L57-L57)
+- [` knowledge.draft `](/docs/server-data/database/knowledge/#draft) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L58-L58)
+- [` knowledge.draft `](/docs/server-data/database/knowledge/#draft) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L59-L59)
+- [` knowledge.draft_review `](/docs/server-data/database/knowledge/#draft_review) (` reviewer_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0103_knowledge_draft_review.sql#L23-L23)
+- [` knowledge.draft_revision `](/docs/server-data/database/knowledge/#draft_revision) (` author_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L53-L53)
+- [` knowledge.equipment_model `](/docs/server-data/database/knowledge/#equipment_model) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L109-L109)
+- [` knowledge.equipment_model `](/docs/server-data/database/knowledge/#equipment_model) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L110-L110)
+- [` knowledge.external_identity_map `](/docs/server-data/database/knowledge/#external_identity_map) (` accepted_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L113-L113)
+- [` knowledge.external_identity_map `](/docs/server-data/database/knowledge/#external_identity_map) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L114-L114)
+- [` knowledge.external_identity_map `](/docs/server-data/database/knowledge/#external_identity_map) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L115-L115)
+- [` knowledge.item_assessment_event `](/docs/server-data/database/knowledge/#item_assessment_event) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L103-L103)
+- [` knowledge.item_link `](/docs/server-data/database/knowledge/#item_link) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L108-L108)
+- [` knowledge.knowledge_item `](/docs/server-data/database/knowledge/#knowledge_item) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L118-L118)
+- [` knowledge.knowledge_item `](/docs/server-data/database/knowledge/#knowledge_item) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L119-L119)
+- [` knowledge.knowledge_item_revision `](/docs/server-data/database/knowledge/#knowledge_item_revision) (` published_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L115-L115)
+- [` knowledge.model_process `](/docs/server-data/database/knowledge/#model_process) (` assigned_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L117-L117)
+- [` knowledge.model_spec_revision `](/docs/server-data/database/knowledge/#model_spec_revision) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L71-L71)
+- [` knowledge.model_spec_revision `](/docs/server-data/database/knowledge/#model_spec_revision) (` published_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L72-L72)
+- [` knowledge.model_topview_link `](/docs/server-data/database/knowledge/#model_topview_link) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0123_hub_model_topview.sql#L18-L18)
+- [` knowledge.model_topview_link `](/docs/server-data/database/knowledge/#model_topview_link) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0123_hub_model_topview.sql#L19-L19)
+- [` knowledge.object_access_rule `](/docs/server-data/database/knowledge/#object_access_rule) (` grantee_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0118_object_access_rules.sql#L25-L25)
+- [` knowledge.object_access_rule `](/docs/server-data/database/knowledge/#object_access_rule) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0118_object_access_rules.sql#L26-L26)
+- [` knowledge.object_access_rule `](/docs/server-data/database/knowledge/#object_access_rule) (` revoked_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0118_object_access_rules.sql#L27-L27)
+- [` knowledge.process_category `](/docs/server-data/database/knowledge/#process_category) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L121-L121)
+- [` knowledge.process_category `](/docs/server-data/database/knowledge/#process_category) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L122-L122)
+- [` knowledge.software_version `](/docs/server-data/database/knowledge/#software_version) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L124-L124)
+- [` knowledge.software_version `](/docs/server-data/database/knowledge/#software_version) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L125-L125)
+- [` knowledge.spec_concept_mapping `](/docs/server-data/database/knowledge/#spec_concept_mapping) (` proposed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L72-L72)
+- [` knowledge.spec_concept_mapping `](/docs/server-data/database/knowledge/#spec_concept_mapping) (` reviewed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L73-L73)
+- [` knowledge.spec_sw_change `](/docs/server-data/database/knowledge/#spec_sw_change) (` retired_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0096_spec_sw_change.sql#L41-L41)
+- [` knowledge.spec_sw_change `](/docs/server-data/database/knowledge/#spec_sw_change) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0096_spec_sw_change.sql#L44-L44)
+- [` knowledge.vendor `](/docs/server-data/database/knowledge/#vendor) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L128-L128)
+- [` knowledge.vendor `](/docs/server-data/database/knowledge/#vendor) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L129-L129)
+- [` log_datasets.baseline_event `](/docs/server-data/database/log_datasets/#baseline_event) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L49-L49)
+- [` log_datasets.dataset `](/docs/server-data/database/log_datasets/#dataset) (` owner_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L80-L80)
+- [` log_datasets.dataset `](/docs/server-data/database/log_datasets/#dataset) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L81-L81)
+- [` log_datasets.dataset `](/docs/server-data/database/log_datasets/#dataset) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L82-L82)
+- [` log_datasets.dataset_candidate `](/docs/server-data/database/log_datasets/#dataset_candidate) (` proposed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L73-L73)
+- [` log_datasets.dataset_candidate `](/docs/server-data/database/log_datasets/#dataset_candidate) (` reviewer_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L74-L74)
+- [` log_datasets.dataset_revision `](/docs/server-data/database/log_datasets/#dataset_revision) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L77-L77)
+- [` log_datasets.expected_baseline `](/docs/server-data/database/log_datasets/#expected_baseline) (` author_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L52-L52)
+- [` log_datasets.expected_baseline `](/docs/server-data/database/log_datasets/#expected_baseline) (` approved_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L53-L53)
+- [` log_datasets.regression_suite `](/docs/server-data/database/log_datasets/#regression_suite) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L64-L64)
+- [` log_datasets.regression_suite `](/docs/server-data/database/log_datasets/#regression_suite) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L65-L65)
+- [` log_datasets.suite_review_label `](/docs/server-data/database/log_datasets/#suite_review_label) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0115_log_review_labels.sql#L17-L17)
+- [` log_datasets.suite_run `](/docs/server-data/database/log_datasets/#suite_run) (` requested_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L72-L72)
+- [` log_explorer.investigation `](/docs/server-data/database/log_explorer/#investigation) (` owner_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L28-L28)
+- [` log_lifecycle.attempt_diagnostic `](/docs/server-data/database/log_lifecycle/#attempt_diagnostic) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0134_attempt_diagnostic.sql#L43-L43)
+- [` log_lifecycle.attempt_opinion `](/docs/server-data/database/log_lifecycle/#attempt_opinion) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0126_attempt_opinion.sql#L25-L25)
+- [` log_lifecycle.development_event `](/docs/server-data/database/log_lifecycle/#development_event) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L74-L74)
+- [` log_lifecycle.development_project `](/docs/server-data/database/log_lifecycle/#development_project) (` owner_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L77-L77)
+- [` log_lifecycle.development_project `](/docs/server-data/database/log_lifecycle/#development_project) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L78-L78)
+- [` log_lifecycle.development_project `](/docs/server-data/database/log_lifecycle/#development_project) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L79-L79)
+- [` log_lifecycle.excerpt_reader `](/docs/server-data/database/log_lifecycle/#excerpt_reader) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L118-L118)
+- [` log_lifecycle.excerpt_reader `](/docs/server-data/database/log_lifecycle/#excerpt_reader) (` granted_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L119-L119)
+- [` log_lifecycle.execution_attempt `](/docs/server-data/database/log_lifecycle/#execution_attempt) (` worker_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L121-L121)
+- [` log_lifecycle.execution_request `](/docs/server-data/database/log_lifecycle/#execution_request) (` requested_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L124-L124)
+- [` log_lifecycle.execution_request `](/docs/server-data/database/log_lifecycle/#execution_request) (` claimed_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L125-L125)
+- [` log_lifecycle.gate_decision `](/docs/server-data/database/log_lifecycle/#gate_decision) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0113_gate_decision.sql#L22-L22)
+- [` log_lifecycle.queue_settings `](/docs/server-data/database/log_lifecycle/#queue_settings) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L128-L128)
+- [` log_lifecycle.round_comment `](/docs/server-data/database/log_lifecycle/#round_comment) (` author_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L103-L103)
+- [` log_lifecycle.round_evidence_ref `](/docs/server-data/database/log_lifecycle/#round_evidence_ref) (` handed_off_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0116_round_evidence_ref.sql#L27-L27)
+- [` log_lifecycle.validation_issue `](/docs/server-data/database/log_lifecycle/#validation_issue) (` reporter_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L147-L147)
+- [` log_lifecycle.validation_issue_comment `](/docs/server-data/database/log_lifecycle/#validation_issue_comment) (` author_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L111-L111)
+- [` log_lifecycle.validation_issue_event `](/docs/server-data/database/log_lifecycle/#validation_issue_event) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L119-L119)
+- [` log_lifecycle.validation_issue_evidence_ref `](/docs/server-data/database/log_lifecycle/#validation_issue_evidence_ref) (` linker_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L127-L127)
+- [` log_lifecycle.validation_issue_occurrence `](/docs/server-data/database/log_lifecycle/#validation_issue_occurrence) (` linker_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L133-L133)
+- [` log_lifecycle.validation_issue_transition `](/docs/server-data/database/log_lifecycle/#validation_issue_transition) (` assignee_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0130_validation_issue_states.sql#L29-L29)
+- [` log_lifecycle.validation_issue_transition `](/docs/server-data/database/log_lifecycle/#validation_issue_transition) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0130_validation_issue_states.sql#L30-L30)
+- [` log_lifecycle.validation_round `](/docs/server-data/database/log_lifecycle/#validation_round) (` created_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L81-L81)
+- [` log_lifecycle.validation_round `](/docs/server-data/database/log_lifecycle/#validation_round) (` updated_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L82-L82)
+- [` log_lifecycle.validation_round `](/docs/server-data/database/log_lifecycle/#validation_round) (` closed_by `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L83-L83)
+- [` log_rules.catalog_report `](/docs/server-data/database/log_rules/#catalog_report) (` reported_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L78-L78)
 - [` permission.permission_denies `](/docs/server-data/database/permission/#permission_denies) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0003_modern_shadow_king.sql#L53-L56)
 - [` permission.permission_denies `](/docs/server-data/database/permission/#permission_denies) (` created_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0003_modern_shadow_king.sql#L58-L61)
 - [` permission.permission_denies `](/docs/server-data/database/permission/#permission_denies) (` revoked_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0003_modern_shadow_king.sql#L63-L66)
@@ -373,11 +350,11 @@ check(
 - [` platform.saved_view_people `](/docs/server-data/database/platform/#saved_view_people) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L84-L84)
 - [` platform.saved_views `](/docs/server-data/database/platform/#saved_views) (` owner_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L71-L71)
 - [` platform.usage_events `](/docs/server-data/database/platform/#usage_events) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L43-L43)
-- ` survey.outcome_follow_up_decisions ` (` decided_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0052_outcome_follow_up_decisions.sql#L41-L41)
-- ` survey.survey_response_excerpt_approvals ` (` approved_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L210-L210)
-- ` survey.survey_responses ` (` respondent_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L144-L144)
-- ` survey.surveys ` (` operator_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L41-L41)
-- ` survey.surveys ` (` created_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L45-L45)
+- [` survey.outcome_follow_up_decisions `](/docs/server-data/database/survey/#outcome_follow_up_decisions) (` decided_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0052_outcome_follow_up_decisions.sql#L41-L41)
+- [` survey.survey_response_excerpt_approvals `](/docs/server-data/database/survey/#survey_response_excerpt_approvals) (` approved_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L210-L210)
+- [` survey.survey_responses `](/docs/server-data/database/survey/#survey_responses) (` respondent_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L144-L144)
+- [` survey.surveys `](/docs/server-data/database/survey/#surveys) (` operator_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L41-L41)
+- [` survey.surveys `](/docs/server-data/database/survey/#surveys) (` created_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L45-L45)
 - [` task.milestones `](/docs/server-data/database/task/#milestones) (` owner_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L36-L36)
 - [` task.milestones `](/docs/server-data/database/task/#milestones) (` created_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L42-L42)
 - [` task.task_comments `](/docs/server-data/database/task/#task_comments) (` actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L142-L142)
@@ -386,26 +363,26 @@ check(
 - [` task_request.task_requests `](/docs/server-data/database/task_request/#task_requests) (` requester_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task-request.ts#L25-L25)
 - [` task_request.task_requests `](/docs/server-data/database/task_request/#task_requests) (` reviewer_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task-request.ts#L27-L27)
 - [` task_request.task_requests `](/docs/server-data/database/task_request/#task_requests) (` assigned_reviewer_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0060_responsibility_defaults.sql#L30-L30)
-- ` voc.no_follow_up_decisions ` (` decided_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0072_normal_captain_marvel.sql#L18-L18)
-- ` voc.public_update_review_candidates ` (` triggered_by_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L347-L347)
-- ` voc.public_update_review_candidates ` (` resolved_by_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L349-L349)
-- ` voc.voc_attachments ` (` uploaded_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L310-L311)
-- ` voc.voc_attachments ` (` archived_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0011_slice3_voc_integrity_followups.sql#L110-L112)
-- ` voc.voc_cluster_suggestions ` (` discarded_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L77-L77)
-- ` voc.voc_cluster_suggestions ` (` confirmed_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L78-L78)
-- ` voc.voc_internal_comments ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L267-L268)
-- ` voc.voc_public_updates ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L215-L216)
-- ` voc.voc_recommendation_decisions ` (` decided_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L201-L201)
-- ` voc.voc_reporter_replies ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L232-L233)
-- ` voc.voc_similarity_preview_budgets ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L38-L38)
-- ` voc.voc_similarity_preview_requests ` (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L40-L40)
-- ` voc.vocs ` (` reporter_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L99-L101)
-- ` voc.vocs ` (` owner_user_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L103-L105)
-- ` voc.vocs ` (` archived_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L111-L113)
-- ` voc_cluster.voc_cluster_members ` (` added_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L76-L76)
-- ` voc_cluster.voc_clusters ` (` owner_user_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L31-L31)
-- ` voc_cluster.voc_clusters ` (` created_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L38-L38)
-- ` voc_cluster.voc_clusters ` (` confirmed_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L39-L39)
+- [` voc.no_follow_up_decisions `](/docs/server-data/database/voc/#no_follow_up_decisions) (` decided_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0072_normal_captain_marvel.sql#L18-L18)
+- [` voc.public_update_review_candidates `](/docs/server-data/database/voc/#public_update_review_candidates) (` triggered_by_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L347-L347)
+- [` voc.public_update_review_candidates `](/docs/server-data/database/voc/#public_update_review_candidates) (` resolved_by_actor_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L349-L349)
+- [` voc.voc_attachments `](/docs/server-data/database/voc/#voc_attachments) (` uploaded_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L310-L311)
+- [` voc.voc_attachments `](/docs/server-data/database/voc/#voc_attachments) (` archived_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0011_slice3_voc_integrity_followups.sql#L110-L112)
+- [` voc.voc_cluster_suggestions `](/docs/server-data/database/voc/#voc_cluster_suggestions) (` discarded_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L77-L77)
+- [` voc.voc_cluster_suggestions `](/docs/server-data/database/voc/#voc_cluster_suggestions) (` confirmed_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L78-L78)
+- [` voc.voc_internal_comments `](/docs/server-data/database/voc/#voc_internal_comments) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L267-L268)
+- [` voc.voc_public_updates `](/docs/server-data/database/voc/#voc_public_updates) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L215-L216)
+- [` voc.voc_recommendation_decisions `](/docs/server-data/database/voc/#voc_recommendation_decisions) (` decided_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L201-L201)
+- [` voc.voc_reporter_replies `](/docs/server-data/database/voc/#voc_reporter_replies) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L232-L233)
+- [` voc.voc_similarity_preview_budgets `](/docs/server-data/database/voc/#voc_similarity_preview_budgets) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L38-L38)
+- [` voc.voc_similarity_preview_requests `](/docs/server-data/database/voc/#voc_similarity_preview_requests) (` actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L40-L40)
+- [` voc.vocs `](/docs/server-data/database/voc/#vocs) (` reporter_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L99-L101)
+- [` voc.vocs `](/docs/server-data/database/voc/#vocs) (` owner_user_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L103-L105)
+- [` voc.vocs `](/docs/server-data/database/voc/#vocs) (` archived_by_actor_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L111-L113)
+- [` voc_cluster.voc_cluster_members `](/docs/server-data/database/voc_cluster/#voc_cluster_members) (` added_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L76-L76)
+- [` voc_cluster.voc_clusters `](/docs/server-data/database/voc_cluster/#voc_clusters) (` owner_user_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L31-L31)
+- [` voc_cluster.voc_clusters `](/docs/server-data/database/voc_cluster/#voc_clusters) (` created_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L38-L38)
+- [` voc_cluster.voc_clusters `](/docs/server-data/database/voc_cluster/#voc_clusters) (` confirmed_by `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L39-L39)
 
 ### 사용처 [#actors-api]
 
@@ -659,10 +636,10 @@ CREATE INDEX "analytics_areas_workspace_archived_by_idx"
 
 - [` finding.evidence_highlights `](/docs/server-data/database/finding/#evidence_highlights) (` analytics_area_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L153-L153)
 - [` finding.findings `](/docs/server-data/database/finding/#findings) (` analytics_area_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L42-L42)
-- ` survey.surveys ` (` analytics_area_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L38-L38)
+- [` survey.surveys `](/docs/server-data/database/survey/#surveys) (` analytics_area_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L38-L38)
 - [` task.milestones `](/docs/server-data/database/task/#milestones) (` analytics_area_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L37-L37)
 - [` task.tasks `](/docs/server-data/database/task/#tasks) (` analytics_area_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L83-L83)
-- ` voc.vocs ` (` analytics_area_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L95-L97)
+- [` voc.vocs `](/docs/server-data/database/voc/#vocs) (` analytics_area_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L95-L97)
 
 ### 사용처 [#analytics_areas-api]
 
@@ -1204,7 +1181,7 @@ CREATE INDEX IF NOT EXISTS "entity_links_workspace_relation_idx"
 
 ### 참조하는 쪽 테이블
 
-- ` voc.public_update_review_candidates ` (` source_entity_link_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L342-L342)
+- [` voc.public_update_review_candidates `](/docs/server-data/database/voc/#public_update_review_candidates) (` source_entity_link_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L342-L342)
 
 ### 사용처 [#entity_links-api]
 
@@ -1700,18 +1677,18 @@ CREATE INDEX "managed_systems_workspace_archived_by_idx"
 - [` permission.permission_denies `](/docs/server-data/database/permission/#permission_denies) (` managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0006_permission_managed_system_fks.sql#L19-L22)
 - [` permission.permission_grants `](/docs/server-data/database/permission/#permission_grants) (` managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0006_permission_managed_system_fks.sql#L14-L17)
 - [` permission.permission_requests `](/docs/server-data/database/permission/#permission_requests) (` requested_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0006_permission_managed_system_fks.sql#L24-L27)
-- ` survey.outcome_follow_up_decisions ` (` managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0052_outcome_follow_up_decisions.sql#L40-L40)
-- ` survey.surveys ` (` primary_managed_system_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L37-L37)
+- [` survey.outcome_follow_up_decisions `](/docs/server-data/database/survey/#outcome_follow_up_decisions) (` managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0052_outcome_follow_up_decisions.sql#L40-L40)
+- [` survey.surveys `](/docs/server-data/database/survey/#surveys) (` primary_managed_system_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L37-L37)
 - [` task.milestones `](/docs/server-data/database/task/#milestones) (` primary_managed_system_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L29-L29)
 - [` task.tasks `](/docs/server-data/database/task/#tasks) (` primary_managed_system_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L73-L73)
 - [` task_request.task_requests `](/docs/server-data/database/task_request/#task_requests) (` primary_managed_system_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task-request.ts#L20-L20)
-- ` voc.voc_cluster_autogen_shadow_candidates ` (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0051_voc_cluster_autogen_shadow.sql#L31-L31)
-- ` voc.voc_cluster_suggestion_admissions ` (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L69-L69)
-- ` voc.voc_cluster_suggestion_cursors ` (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L72-L72)
-- ` voc.voc_cluster_suggestions ` (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L74-L74)
-- ` voc.voc_similarity_preview_requests ` (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L41-L41)
-- ` voc.vocs ` (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L91-L93)
-- ` voc_cluster.voc_clusters ` (` primary_managed_system_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L35-L35)
+- [` voc.voc_cluster_autogen_shadow_candidates `](/docs/server-data/database/voc/#voc_cluster_autogen_shadow_candidates) (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0051_voc_cluster_autogen_shadow.sql#L31-L31)
+- [` voc.voc_cluster_suggestion_admissions `](/docs/server-data/database/voc/#voc_cluster_suggestion_admissions) (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L69-L69)
+- [` voc.voc_cluster_suggestion_cursors `](/docs/server-data/database/voc/#voc_cluster_suggestion_cursors) (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L72-L72)
+- [` voc.voc_cluster_suggestions `](/docs/server-data/database/voc/#voc_cluster_suggestions) (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L74-L74)
+- [` voc.voc_similarity_preview_requests `](/docs/server-data/database/voc/#voc_similarity_preview_requests) (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L41-L41)
+- [` voc.vocs `](/docs/server-data/database/voc/#vocs) (` primary_managed_system_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L91-L93)
+- [` voc_cluster.voc_clusters `](/docs/server-data/database/voc_cluster/#voc_clusters) (` primary_managed_system_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L35-L35)
 
 ### 사용처 [#managed_systems-api]
 
@@ -2375,7 +2352,7 @@ CREATE INDEX "teams_workspace_archived_by_idx"
 - [` finding.findings `](/docs/server-data/database/finding/#findings) (` owner_team_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0060_responsibility_defaults.sql#L27-L27)
 - [` task.tasks `](/docs/server-data/database/task/#tasks) (` assignee_team_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0060_responsibility_defaults.sql#L32-L32)
 - [` task_request.task_requests `](/docs/server-data/database/task_request/#task_requests) (` assigned_reviewer_team_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0060_responsibility_defaults.sql#L31-L31)
-- ` voc.vocs ` (` owner_team_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L107-L109)
+- [` voc.vocs `](/docs/server-data/database/voc/#vocs) (` owner_team_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L107-L109)
 
 ### 사용처 [#teams-api]
 
@@ -2573,73 +2550,73 @@ check(
 - [` improvement.item_counter `](/docs/server-data/database/improvement/#item_counter) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0093_improvement_items.sql#L81-L81)
 - [` improvement.item_event `](/docs/server-data/database/improvement/#item_event) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0093_improvement_items.sql#L82-L82)
 - [` improvement.item_target `](/docs/server-data/database/improvement/#item_target) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0093_improvement_items.sql#L85-L85)
-- ` knowledge.catalog_import_job ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L60-L60)
-- ` knowledge.catalog_import_resolution ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L63-L63)
-- ` knowledge.catalog_import_row ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L66-L66)
-- ` knowledge.common_concept ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L66-L66)
-- ` knowledge.draft ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L55-L55)
-- ` knowledge.draft_review ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0103_knowledge_draft_review.sql#L22-L22)
-- ` knowledge.draft_revision ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L52-L52)
-- ` knowledge.equipment_model ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L108-L108)
-- ` knowledge.external_identity_map ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L112-L112)
-- ` knowledge.item_assessment_event ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L102-L102)
-- ` knowledge.item_counter ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L106-L106)
-- ` knowledge.item_event_relation_record ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0117_item_event_relation_record.sql#L20-L20)
-- ` knowledge.item_link ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L107-L107)
-- ` knowledge.item_revision_evidence ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L112-L112)
-- ` knowledge.item_revision_subject ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L68-L68)
-- ` knowledge.knowledge_item ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L117-L117)
-- ` knowledge.knowledge_item_revision ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L114-L114)
-- ` knowledge.model_process ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L116-L116)
-- ` knowledge.model_spec_revision ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L70-L70)
-- ` knowledge.model_topview_link ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0123_hub_model_topview.sql#L17-L17)
-- ` knowledge.object_access_rule ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0118_object_access_rules.sql#L24-L24)
-- ` knowledge.process_category ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L120-L120)
-- ` knowledge.search_backfill_progress ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0120_search_index.sql#L69-L69)
-- ` knowledge.search_index_pointer ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0120_search_index.sql#L71-L71)
-- ` knowledge.software_version ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L123-L123)
-- ` knowledge.spec_concept_mapping ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L71-L71)
-- ` knowledge.spec_event ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L78-L78)
-- ` knowledge.spec_event_relation ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L74-L74)
-- ` knowledge.spec_module ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L81-L81)
-- ` knowledge.spec_sw_change ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0096_spec_sw_change.sql#L40-L40)
-- ` knowledge.vendor ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L127-L127)
-- ` log_datasets.baseline_event ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L48-L48)
-- ` log_datasets.dataset ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L79-L79)
-- ` log_datasets.dataset_candidate ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L72-L72)
-- ` log_datasets.dataset_revision ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L76-L76)
-- ` log_datasets.expected_baseline ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L51-L51)
-- ` log_datasets.regression_suite ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L63-L63)
-- ` log_datasets.suite_review_label ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0115_log_review_labels.sql#L16-L16)
-- ` log_datasets.suite_run ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L71-L71)
-- ` log_datasets.suite_run_item ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L66-L66)
-- ` log_explorer.investigation ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L27-L27)
-- ` log_lifecycle.attempt_diagnostic ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0134_attempt_diagnostic.sql#L42-L42)
-- ` log_lifecycle.attempt_diagnostic_item ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0134_attempt_diagnostic.sql#L39-L39)
-- ` log_lifecycle.attempt_opinion ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0126_attempt_opinion.sql#L24-L24)
-- ` log_lifecycle.development_event ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L73-L73)
-- ` log_lifecycle.development_project ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L76-L76)
-- ` log_lifecycle.excerpt_reader ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L117-L117)
-- ` log_lifecycle.execution_attempt ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L120-L120)
-- ` log_lifecycle.execution_request ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L123-L123)
-- ` log_lifecycle.gate_decision ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0113_gate_decision.sql#L21-L21)
-- ` log_lifecycle.queue_settings ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L127-L127)
-- ` log_lifecycle.round_comment ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L101-L101)
-- ` log_lifecycle.round_evidence_ref ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0116_round_evidence_ref.sql#L26-L26)
-- ` log_lifecycle.rule_result ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L131-L131)
-- ` log_lifecycle.rule_result_evidence ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0111_rule_result_evidence.sql#L13-L13)
-- ` log_lifecycle.rule_result_excerpt ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L129-L129)
-- ` log_lifecycle.validation_issue ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L145-L145)
-- ` log_lifecycle.validation_issue_comment ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L109-L109)
-- ` log_lifecycle.validation_issue_event ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L117-L117)
-- ` log_lifecycle.validation_issue_evidence_ref ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L125-L125)
-- ` log_lifecycle.validation_issue_occurrence ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L131-L131)
-- ` log_lifecycle.validation_issue_transition ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0130_validation_issue_states.sql#L28-L28)
-- ` log_lifecycle.validation_round ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L80-L80)
-- ` log_rules.catalog_report ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L77-L77)
-- ` log_rules.rule ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L84-L84)
-- ` log_rules.rule_set_revision ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L80-L80)
-- ` log_rules.rule_target ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L82-L82)
+- [` knowledge.catalog_import_job `](/docs/server-data/database/knowledge/#catalog_import_job) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L60-L60)
+- [` knowledge.catalog_import_resolution `](/docs/server-data/database/knowledge/#catalog_import_resolution) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L63-L63)
+- [` knowledge.catalog_import_row `](/docs/server-data/database/knowledge/#catalog_import_row) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0087_ancient_korvac.sql#L66-L66)
+- [` knowledge.common_concept `](/docs/server-data/database/knowledge/#common_concept) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L66-L66)
+- [` knowledge.draft `](/docs/server-data/database/knowledge/#draft) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L55-L55)
+- [` knowledge.draft_review `](/docs/server-data/database/knowledge/#draft_review) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0103_knowledge_draft_review.sql#L22-L22)
+- [` knowledge.draft_revision `](/docs/server-data/database/knowledge/#draft_revision) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0102_knowledge_drafts.sql#L52-L52)
+- [` knowledge.equipment_model `](/docs/server-data/database/knowledge/#equipment_model) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L108-L108)
+- [` knowledge.external_identity_map `](/docs/server-data/database/knowledge/#external_identity_map) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L112-L112)
+- [` knowledge.item_assessment_event `](/docs/server-data/database/knowledge/#item_assessment_event) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L102-L102)
+- [` knowledge.item_counter `](/docs/server-data/database/knowledge/#item_counter) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L106-L106)
+- [` knowledge.item_event_relation_record `](/docs/server-data/database/knowledge/#item_event_relation_record) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0117_item_event_relation_record.sql#L20-L20)
+- [` knowledge.item_link `](/docs/server-data/database/knowledge/#item_link) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L107-L107)
+- [` knowledge.item_revision_evidence `](/docs/server-data/database/knowledge/#item_revision_evidence) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L112-L112)
+- [` knowledge.item_revision_subject `](/docs/server-data/database/knowledge/#item_revision_subject) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L68-L68)
+- [` knowledge.knowledge_item `](/docs/server-data/database/knowledge/#knowledge_item) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L117-L117)
+- [` knowledge.knowledge_item_revision `](/docs/server-data/database/knowledge/#knowledge_item_revision) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0082_knowledge_items.sql#L114-L114)
+- [` knowledge.model_process `](/docs/server-data/database/knowledge/#model_process) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L116-L116)
+- [` knowledge.model_spec_revision `](/docs/server-data/database/knowledge/#model_spec_revision) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L70-L70)
+- [` knowledge.model_topview_link `](/docs/server-data/database/knowledge/#model_topview_link) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0123_hub_model_topview.sql#L17-L17)
+- [` knowledge.object_access_rule `](/docs/server-data/database/knowledge/#object_access_rule) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0118_object_access_rules.sql#L24-L24)
+- [` knowledge.process_category `](/docs/server-data/database/knowledge/#process_category) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L120-L120)
+- [` knowledge.search_backfill_progress `](/docs/server-data/database/knowledge/#search_backfill_progress) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0120_search_index.sql#L69-L69)
+- [` knowledge.search_index_pointer `](/docs/server-data/database/knowledge/#search_index_pointer) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0120_search_index.sql#L71-L71)
+- [` knowledge.software_version `](/docs/server-data/database/knowledge/#software_version) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L123-L123)
+- [` knowledge.spec_concept_mapping `](/docs/server-data/database/knowledge/#spec_concept_mapping) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0098_concept_mapping_item_subject.sql#L71-L71)
+- [` knowledge.spec_event `](/docs/server-data/database/knowledge/#spec_event) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L78-L78)
+- [` knowledge.spec_event_relation `](/docs/server-data/database/knowledge/#spec_event_relation) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L74-L74)
+- [` knowledge.spec_module `](/docs/server-data/database/knowledge/#spec_module) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0091_model_spec.sql#L81-L81)
+- [` knowledge.spec_sw_change `](/docs/server-data/database/knowledge/#spec_sw_change) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0096_spec_sw_change.sql#L40-L40)
+- [` knowledge.vendor `](/docs/server-data/database/knowledge/#vendor) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0080_knowledge_catalog.sql#L127-L127)
+- [` log_datasets.baseline_event `](/docs/server-data/database/log_datasets/#baseline_event) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L48-L48)
+- [` log_datasets.dataset `](/docs/server-data/database/log_datasets/#dataset) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L79-L79)
+- [` log_datasets.dataset_candidate `](/docs/server-data/database/log_datasets/#dataset_candidate) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L72-L72)
+- [` log_datasets.dataset_revision `](/docs/server-data/database/log_datasets/#dataset_revision) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0110_log_datasets.sql#L76-L76)
+- [` log_datasets.expected_baseline `](/docs/server-data/database/log_datasets/#expected_baseline) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L51-L51)
+- [` log_datasets.regression_suite `](/docs/server-data/database/log_datasets/#regression_suite) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L63-L63)
+- [` log_datasets.suite_review_label `](/docs/server-data/database/log_datasets/#suite_review_label) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0115_log_review_labels.sql#L16-L16)
+- [` log_datasets.suite_run `](/docs/server-data/database/log_datasets/#suite_run) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L71-L71)
+- [` log_datasets.suite_run_item `](/docs/server-data/database/log_datasets/#suite_run_item) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0114_log_suite_runs.sql#L66-L66)
+- [` log_explorer.investigation `](/docs/server-data/database/log_explorer/#investigation) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0109_log_explorer_investigation.sql#L27-L27)
+- [` log_lifecycle.attempt_diagnostic `](/docs/server-data/database/log_lifecycle/#attempt_diagnostic) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0134_attempt_diagnostic.sql#L42-L42)
+- [` log_lifecycle.attempt_diagnostic_item `](/docs/server-data/database/log_lifecycle/#attempt_diagnostic_item) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0134_attempt_diagnostic.sql#L39-L39)
+- [` log_lifecycle.attempt_opinion `](/docs/server-data/database/log_lifecycle/#attempt_opinion) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0126_attempt_opinion.sql#L24-L24)
+- [` log_lifecycle.development_event `](/docs/server-data/database/log_lifecycle/#development_event) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L73-L73)
+- [` log_lifecycle.development_project `](/docs/server-data/database/log_lifecycle/#development_project) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L76-L76)
+- [` log_lifecycle.excerpt_reader `](/docs/server-data/database/log_lifecycle/#excerpt_reader) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L117-L117)
+- [` log_lifecycle.execution_attempt `](/docs/server-data/database/log_lifecycle/#execution_attempt) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L120-L120)
+- [` log_lifecycle.execution_request `](/docs/server-data/database/log_lifecycle/#execution_request) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L123-L123)
+- [` log_lifecycle.gate_decision `](/docs/server-data/database/log_lifecycle/#gate_decision) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0113_gate_decision.sql#L21-L21)
+- [` log_lifecycle.queue_settings `](/docs/server-data/database/log_lifecycle/#queue_settings) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L127-L127)
+- [` log_lifecycle.round_comment `](/docs/server-data/database/log_lifecycle/#round_comment) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L101-L101)
+- [` log_lifecycle.round_evidence_ref `](/docs/server-data/database/log_lifecycle/#round_evidence_ref) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0116_round_evidence_ref.sql#L26-L26)
+- [` log_lifecycle.rule_result `](/docs/server-data/database/log_lifecycle/#rule_result) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L131-L131)
+- [` log_lifecycle.rule_result_evidence `](/docs/server-data/database/log_lifecycle/#rule_result_evidence) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0111_rule_result_evidence.sql#L13-L13)
+- [` log_lifecycle.rule_result_excerpt `](/docs/server-data/database/log_lifecycle/#rule_result_excerpt) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0108_validation_request_queue.sql#L129-L129)
+- [` log_lifecycle.validation_issue `](/docs/server-data/database/log_lifecycle/#validation_issue) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L145-L145)
+- [` log_lifecycle.validation_issue_comment `](/docs/server-data/database/log_lifecycle/#validation_issue_comment) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L109-L109)
+- [` log_lifecycle.validation_issue_event `](/docs/server-data/database/log_lifecycle/#validation_issue_event) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L117-L117)
+- [` log_lifecycle.validation_issue_evidence_ref `](/docs/server-data/database/log_lifecycle/#validation_issue_evidence_ref) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L125-L125)
+- [` log_lifecycle.validation_issue_occurrence `](/docs/server-data/database/log_lifecycle/#validation_issue_occurrence) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0128_validation_issues.sql#L131-L131)
+- [` log_lifecycle.validation_issue_transition `](/docs/server-data/database/log_lifecycle/#validation_issue_transition) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0130_validation_issue_states.sql#L28-L28)
+- [` log_lifecycle.validation_round `](/docs/server-data/database/log_lifecycle/#validation_round) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0100_log_lifecycle.sql#L80-L80)
+- [` log_rules.catalog_report `](/docs/server-data/database/log_rules/#catalog_report) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L77-L77)
+- [` log_rules.rule `](/docs/server-data/database/log_rules/#rule) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L84-L84)
+- [` log_rules.rule_set_revision `](/docs/server-data/database/log_rules/#rule_set_revision) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L80-L80)
+- [` log_rules.rule_target `](/docs/server-data/database/log_rules/#rule_target) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0106_log_rules.sql#L82-L82)
 - [` permission.permission_denies `](/docs/server-data/database/permission/#permission_denies) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0003_modern_shadow_king.sql#L48-L51)
 - [` permission.permission_grants `](/docs/server-data/database/permission/#permission_grants) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0003_modern_shadow_king.sql#L26-L29)
 - [` permission.permission_groups `](/docs/server-data/database/permission/#permission_groups) (` workspace_id `) → ` id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0139_permission_groups.sql#L37-L37)
@@ -2652,32 +2629,32 @@ check(
 - [` platform.saved_view_imports `](/docs/server-data/database/platform/#saved_view_imports) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L81-L81)
 - [` platform.saved_views `](/docs/server-data/database/platform/#saved_views) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L70-L70)
 - [` platform.usage_events `](/docs/server-data/database/platform/#usage_events) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L42-L42)
-- ` survey.outcome_follow_up_decisions ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0052_outcome_follow_up_decisions.sql#L38-L38)
-- ` survey.outcome_recovery_history ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L81-L81)
-- ` survey.outcome_recovery_identities ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L83-L83)
-- ` survey.outcome_recovery_presentations ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L85-L85)
-- ` survey.survey_questions ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L82-L82)
-- ` survey.survey_response_answers ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L165-L165)
-- ` survey.survey_response_excerpt_approvals ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L201-L201)
-- ` survey.survey_responses ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L138-L138)
-- ` survey.surveys ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L29-L29)
+- [` survey.outcome_follow_up_decisions `](/docs/server-data/database/survey/#outcome_follow_up_decisions) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0052_outcome_follow_up_decisions.sql#L38-L38)
+- [` survey.outcome_recovery_history `](/docs/server-data/database/survey/#outcome_recovery_history) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L81-L81)
+- [` survey.outcome_recovery_identities `](/docs/server-data/database/survey/#outcome_recovery_identities) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L83-L83)
+- [` survey.outcome_recovery_presentations `](/docs/server-data/database/survey/#outcome_recovery_presentations) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0068_recovery_presentation_history.sql#L85-L85)
+- [` survey.survey_questions `](/docs/server-data/database/survey/#survey_questions) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L82-L82)
+- [` survey.survey_response_answers `](/docs/server-data/database/survey/#survey_response_answers) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L165-L165)
+- [` survey.survey_response_excerpt_approvals `](/docs/server-data/database/survey/#survey_response_excerpt_approvals) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L201-L201)
+- [` survey.survey_responses `](/docs/server-data/database/survey/#survey_responses) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L138-L138)
+- [` survey.surveys `](/docs/server-data/database/survey/#surveys) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/survey.ts#L29-L29)
 - [` task.milestones `](/docs/server-data/database/task/#milestones) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L25-L25)
 - [` task.task_comments `](/docs/server-data/database/task/#task_comments) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L136-L136)
 - [` task.tasks `](/docs/server-data/database/task/#tasks) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task.ts#L69-L69)
 - [` task_request.task_requests `](/docs/server-data/database/task_request/#task_requests) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/task-request.ts#L14-L14)
-- ` voc.no_follow_up_decisions ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0072_normal_captain_marvel.sql#L16-L16)
-- ` voc.public_update_review_candidates ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L333-L333)
-- ` voc.voc_cluster_autogen_shadow_candidates ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0051_voc_cluster_autogen_shadow.sql#L30-L30)
-- ` voc.voc_cluster_suggestion_admissions ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L68-L68)
-- ` voc.voc_cluster_suggestion_counters ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L70-L70)
-- ` voc.voc_cluster_suggestion_cursors ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L71-L71)
-- ` voc.voc_cluster_suggestions ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L73-L73)
-- ` voc.voc_embeddings ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L142-L142)
-- ` voc.voc_recommendation_decisions ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L188-L188)
-- ` voc.voc_similarity_preview_budgets ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L37-L37)
-- ` voc.voc_similarity_preview_requests ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L39-L39)
-- ` voc.vocs ` (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L87-L89)
-- ` voc_cluster.voc_clusters ` (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L24-L24)
+- [` voc.no_follow_up_decisions `](/docs/server-data/database/voc/#no_follow_up_decisions) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0072_normal_captain_marvel.sql#L16-L16)
+- [` voc.public_update_review_candidates `](/docs/server-data/database/voc/#public_update_review_candidates) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L333-L333)
+- [` voc.voc_cluster_autogen_shadow_candidates `](/docs/server-data/database/voc/#voc_cluster_autogen_shadow_candidates) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0051_voc_cluster_autogen_shadow.sql#L30-L30)
+- [` voc.voc_cluster_suggestion_admissions `](/docs/server-data/database/voc/#voc_cluster_suggestion_admissions) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L68-L68)
+- [` voc.voc_cluster_suggestion_counters `](/docs/server-data/database/voc/#voc_cluster_suggestion_counters) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L70-L70)
+- [` voc.voc_cluster_suggestion_cursors `](/docs/server-data/database/voc/#voc_cluster_suggestion_cursors) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L71-L71)
+- [` voc.voc_cluster_suggestions `](/docs/server-data/database/voc/#voc_cluster_suggestions) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0062_cluster_suggestion_storage.sql#L73-L73)
+- [` voc.voc_embeddings `](/docs/server-data/database/voc/#voc_embeddings) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L142-L142)
+- [` voc.voc_recommendation_decisions `](/docs/server-data/database/voc/#voc_recommendation_decisions) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc.ts#L188-L188)
+- [` voc.voc_similarity_preview_budgets `](/docs/server-data/database/voc/#voc_similarity_preview_budgets) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L37-L37)
+- [` voc.voc_similarity_preview_requests `](/docs/server-data/database/voc/#voc_similarity_preview_requests) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0070_voc_similarity_preview.sql#L39-L39)
+- [` voc.vocs `](/docs/server-data/database/voc/#vocs) (` workspace_id `) → ` id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0010_slice3_voc_foundation.sql#L87-L89)
+- [` voc_cluster.voc_clusters `](/docs/server-data/database/voc_cluster/#voc_clusters) (` workspace_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/voc-cluster.ts#L24-L24)
 
 ### 사용처 [#workspaces-api]
 

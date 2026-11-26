@@ -13,11 +13,14 @@ CATALOG_DIR = Path("atlas/db")
 PROSE_PATH = Path(__file__).with_name("db_schema_prose.json")
 HUB = "/docs/server-data/database/"
 FINDING_FEATURE = "/docs/features/finding/erd/"
-# Schemas with their own page, in navigation order. Batch B joins this tuple later.
-PAGES = ("core", "dashboard", "eqv", "finding", "improvement", "permission", "platform", "task", "task_request")
-ERD_CHILDREN = 5
+# Schemas with their own page, in navigation order.
+PAGES = (
+    "core", "dashboard", "eqv", "finding", "improvement", "knowledge", "log_datasets", "log_explorer",
+    "log_lifecycle", "log_rules", "permission", "platform", "survey", "task", "task_request", "voc", "voc_cluster",
+)
+ERD_TABLE_LIMIT = 7
 # Mermaid wraps an ER edge label near 200 px and breaks a longer word anywhere.
-EDGE_COLUMN_CHARS = 26
+EDGE_COLUMN_CHARS = 20
 KINDS = {
     "primary_key": "기본 키", "foreign_key": "외래 키", "unique": "고유 제약",
     "unique_index": "고유 인덱스", "index": "인덱스", "check": "체크 제약",
@@ -208,74 +211,102 @@ def table_section(table, role, catalog, sources, schema):
     return "\n\n".join(blocks)
 
 
-def object_particle(word):
-    """Korean object particle for a label that ends in a Hangul syllable."""
-    syllable = ord(word[-1]) - 0xAC00
-    return "를" if 0 <= syllable < 11172 and syllable % 28 == 0 else "을"
-
-
 def erd_groups(schema, tables):
-    """Split a schema into ER diagrams: each keeps one referenced table and the tables referencing it.
-
-    Returns `(groups, loose)`: a small schema keeps one group without a hub, and `loose` names the
-    tables that no foreign key of this schema links to another one.
-    """
+    """Pack hub chunks, preferring shared tables before filling space with independent groups."""
     children = defaultdict(list)
     for table in tables:
-        for parent in dict.fromkeys(fk["target_table"] for fk in table["foreign_keys"]
-                                    if fk["target_table"].split(".")[0] == schema):
-            children[parent.split(".")[1]].append(table["name"])
-    hubs = sorted(children, key=lambda hub: (len(children[hub]), hub))
-    linked = set(hubs) | {name for names in children.values() for name in names}
+        for target in dict.fromkeys(fk["target_table"] for fk in table["foreign_keys"]):
+            target_schema, hub = target.split(".")
+            if target_schema == schema:
+                children[hub].append(table["name"])
+
+    groups = []
+    linked = set()
+    for hub, sources in sorted(children.items()):
+        referring = [name for name in sources if name != hub]
+        linked.update([hub, *referring])
+        chunk_size = ERD_TABLE_LIMIT - 1
+        for offset in range(0, len(referring) or 1, chunk_size):
+            chunk = referring[offset:offset + chunk_size]
+            # The hub is displayed in every chunk, but only the first owns its self-FKs.
+            owners = [hub, *chunk] if offset == 0 and hub in sources else chunk
+            groups.append(({hub, *chunk}, [(hub, owners)]))
+
+    while True:
+        best = None
+        best_score = (0, 0)
+        for index, (names, _) in enumerate(groups):
+            for other_index in range(index + 1, len(groups)):
+                other_names, _ = groups[other_index]
+                combined = names | other_names
+                if len(combined) <= ERD_TABLE_LIMIT:
+                    score = (len(names & other_names), len(combined))
+                    if score > best_score:
+                        best = (index, other_index, combined)
+                        best_score = score
+        if best is None:
+            break
+        index, other_index, names = best
+        _, chunks = groups.pop(other_index)
+        groups[index] = (names, groups[index][1] + chunks)
+
     loose = [table["name"] for table in tables if table["name"] not in linked]
-    if not hubs:
-        return [], loose
-    if len(hubs) == 1 and len(linked) <= ERD_CHILDREN + 1:
-        return [(None, [table["name"] for table in tables if table["name"] in linked])], loose
-    groups = [(hub, [hub, *children[hub][offset:offset + ERD_CHILDREN]])
-              for hub in hubs for offset in range(0, len(children[hub]), ERD_CHILDREN)]
     return groups, loose
 
 
 def edge_label(columns):
-    """Foreign-key columns for an ER edge; one long column breaks at an underscore instead of mid-word."""
-    if len(columns) > 1 or len(columns[0]) <= EDGE_COLUMN_CHARS:
+    """Break long ER labels between columns or at an underscore."""
+    if len(", ".join(columns)) <= EDGE_COLUMN_CHARS:
         return ", ".join(columns)
-    words = columns[0].split("_")
-    cut = min(range(1, len(words)), key=lambda cut: abs(len("_".join(words[:cut])) - len(columns[0]) / 2))
-    return "<br>".join(("_".join(words[:cut]), "_".join(words[cut:])))
+    lines = []
+    for column in columns:
+        parts = []
+        while len(column) > EDGE_COLUMN_CHARS:
+            cut = column.rfind("_", 0, EDGE_COLUMN_CHARS) + 1
+            if not cut:
+                break
+            parts.append(column[:cut])
+            column = column[cut:]
+        lines.append("<br>".join([*parts, column]))
+    return ",<br>".join(lines)
 
 
-def erd_lines(schema, names, members, roles, hub=None):
-    """Entity lines and the foreign keys inside `names`; a `hub` keeps only the keys that point at it."""
-    lines = ["direction LR", *(f'{name}["{roles[name]["label"]}"]' for name in names)]
-    for name in names:
-        table = members[name]
-        unique_keys = [set(row["columns"]) for row in table["constraints"]
-                       if row["kind"] in {"primary_key", "unique", "unique_index"} and row.get("columns") and not row.get("predicate")]
-        required = {c["name"] for c in table["columns"] if c["not_null"]}
-        for fk in table["foreign_keys"]:
-            parent = fk["target_table"].split(".")[1]
-            if fk["target_table"].split(".")[0] == schema and parent in names and hub in (None, parent):
-                left = "||" if set(fk["columns"]) <= required else "|o"
-                right = "o|" if any(key <= set(fk["columns"]) for key in unique_keys) else "o{"
-                lines.append(f'{parent} {left}..{right} {name} : "{edge_label(fk["columns"])}"')
+def erd_lines(schema, names, members, roles, chunks):
+    """Render the FKs owned by the chunks, including parallel edges."""
+    lines = ["direction LR", *(f'{name}["{roles[name]["label"]}"]' for name in sorted(names))]
+    for hub, owners in chunks:
+        for name in owners:
+            table = members[name]
+            unique_keys = [set(row["columns"]) for row in table["constraints"]
+                           if row["kind"] in {"primary_key", "unique", "unique_index"} and row.get("columns") and not row.get("predicate")]
+            required = {c["name"] for c in table["columns"] if c["not_null"]}
+            for fk in table["foreign_keys"]:
+                if fk["target_table"] == f"{schema}.{hub}":
+                    left = "||" if set(fk["columns"]) <= required else "|o"
+                    right = "o|" if any(key <= set(fk["columns"]) for key in unique_keys) else "o{"
+                    lines.append(f'{hub} {left}..{right} {name} : "{edge_label(fk["columns"])}"')
     return lines
 
 
-def erd_sections(schema, tables, roles):
-    """Yield `(heading, diagram)` pairs; the heading is empty for a schema that fits one diagram."""
+def erd_sections(schema, tables, roles, groups):
+    """Yield a heading and diagram for each packed group."""
     members = {table["name"]: table for table in tables}
-    groups, loose = erd_groups(schema, tables)
-    for index, (hub, names) in enumerate(groups, 1):
-        lines = erd_lines(schema, names, members, roles, hub)
-        if hub is None:
-            yield "", diagram("erDiagram", f"{schema} 스키마 내부의 테이블 관계", lines)
-            continue
-        subject = f"{roles[hub]['label']}{object_particle(roles[hub]['label'])} 참조하는 테이블"
-        yield (f"### {subject} ({index}/{len(groups)})",
-               diagram("erDiagram", f"{schema} 스키마 내부의 테이블 관계 · {subject} ({index}/{len(groups)})",
-                       lines, "er-group"))
+    hub_counts = Counter(hub for _, chunks in groups for hub, _ in chunks)
+    for names, chunks in groups:
+        lines = erd_lines(schema, names, members, roles, chunks)
+        markers = ("er-self-reference",) if any(hub in owners for hub, owners in chunks) else ()
+        subjects = []
+        for hub, owners in sorted(chunks):
+            label = roles[hub]["label"]
+            if hub_counts[hub] > 1:
+                first, *rest = (name for name in owners if name != hub)
+                suffix = " 등" if rest else ""
+                label += f" ({roles[first]['label']}{suffix})"
+            subjects.append(label)
+        subject = " · ".join(subjects)
+        yield (f"### {subject} 관련 외래 키",
+               diagram("erDiagram", f"{schema} 스키마 내부의 테이블 관계 · {subject}",
+                       lines, *markers))
 
 
 def view_notes(catalog, schema):
@@ -292,8 +323,8 @@ def schema_page(schema, catalog, sources, prose, status, date):
              for table in tables}
     role = prose["schemas"].get(schema, ("", "—", ()))[0]
     questions = prose.get("questions" if schema == "finding" else f"{schema}_questions", [])
-    sections = list(erd_sections(schema, tables, roles))
-    loose = erd_groups(schema, tables)[1]
+    groups, loose = erd_groups(schema, tables)
+    sections = list(erd_sections(schema, tables, roles, groups))
     grouped = len(sections) > 1
     relations = [
         "## 테이블 관계",
@@ -303,13 +334,12 @@ def schema_page(schema, catalog, sources, prose, status, date):
     if not sections:
         relations.append(f"이 스키마의 테이블 사이에는 외래 키가 없습니다. {cross_links}")
     elif grouped:
-        relations.append("참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, "
-                         f"같은 테이블이 여러 도식에 다시 나옵니다. {cross_links}")
+        relations.append(f"외래 키를 여러 도식으로 나누어 표시합니다. 테이블은 여러 도식에 나타날 수 있습니다. {cross_links}")
     else:
         relations.append(f"같은 스키마 안의 외래 키를 표시합니다. {cross_links}")
     if loose and sections:
         names = ", ".join(f"{roles[name]['label']}({code(name)})" for name in loose)
-        relations.append(f"외래 키로 이어지지 않는 테이블은 {names}입니다.")
+        relations.append(f"이 스키마 안에서 외래 키로 연결되지 않는 테이블은 {names}입니다.")
     trace = catalog.get("route_trace", {"total": 0, "traced": 0, "skipped": {}, "partial": {}})
     skipped_kinds = {
         "menu_dispatch": "메뉴 포트",
@@ -347,8 +377,10 @@ def schema_page(schema, catalog, sources, prose, status, date):
         frontmatter(f"{schema} 스키마", prose["page_descriptions"][schema], catalog, status, date),
         "역할 설명은 고정 커밋 " + code(catalog['revision'][:7]) + "의 구현을 기준으로 합니다.",
         *([cited(role, prose["schemas"][schema][2], sources)] if role else []),
-        *relations,
+        "[테이블 목록으로 이동](#table-index)",
+        "## 테이블 목록 [#table-index]",
         "\n".join(f"- [{roles[table['name']]['label']}](#{table['name']})" for table in tables),
+        *relations,
         *usage,
         *(table_section(table, roles[table["name"]], catalog, sources, schema) for table in tables),
         *(["## 확인 필요", *(cited(q["text"], q["sources"], sources) for q in questions)] if questions else []),

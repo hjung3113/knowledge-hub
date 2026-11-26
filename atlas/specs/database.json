@@ -216,6 +216,720 @@
       "path": "apps/platform-api/src/modules/improvement-items/repositories/item-write.ts",
       "start_line": 155,
       "end_line": 172
+    },
+    {
+      "ref": "database-table-knowledge-catalog-import-job",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 561,
+      "end_line": 607
+    },
+    {
+      "ref": "database-table-knowledge-catalog-import-resolution",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 653,
+      "end_line": 683
+    },
+    {
+      "ref": "database-table-knowledge-catalog-import-row",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 609,
+      "end_line": 651
+    },
+    {
+      "ref": "database-table-knowledge-common-concept",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 979,
+      "end_line": 1010
+    },
+    {
+      "ref": "database-table-knowledge-draft",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1175,
+      "end_line": 1253
+    },
+    {
+      "ref": "database-table-knowledge-draft-review",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1291,
+      "end_line": 1351
+    },
+    {
+      "ref": "database-table-knowledge-draft-revision",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1255,
+      "end_line": 1285
+    },
+    {
+      "ref": "database-table-knowledge-equipment-model",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 102,
+      "end_line": 150
+    },
+    {
+      "ref": "database-table-knowledge-external-identity-map",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 241,
+      "end_line": 286
+    },
+    {
+      "ref": "database-table-knowledge-item-assessment-event",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 455,
+      "end_line": 499
+    },
+    {
+      "ref": "database-table-knowledge-item-counter",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 296,
+      "end_line": 301
+    },
+    {
+      "ref": "database-table-knowledge-item-event-relation-record",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1127,
+      "end_line": 1168
+    },
+    {
+      "ref": "database-table-knowledge-item-link",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 501,
+      "end_line": 548
+    },
+    {
+      "ref": "database-table-knowledge-item-revision-evidence",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 411,
+      "end_line": 453
+    },
+    {
+      "ref": "database-table-knowledge-item-revision-subject",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1084,
+      "end_line": 1121
+    },
+    {
+      "ref": "database-table-knowledge-knowledge-item",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 303,
+      "end_line": 362
+    },
+    {
+      "ref": "database-table-knowledge-knowledge-item-revision",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 364,
+      "end_line": 409
+    },
+    {
+      "ref": "database-table-knowledge-model-process",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 152,
+      "end_line": 182
+    },
+    {
+      "ref": "database-table-knowledge-model-spec-revision",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 689,
+      "end_line": 752
+    },
+    {
+      "ref": "database-table-knowledge-model-topview-link",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1514,
+      "end_line": 1556
+    },
+    {
+      "ref": "database-table-knowledge-object-access-rule",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1357,
+      "end_line": 1391
+    },
+    {
+      "ref": "database-table-knowledge-process-category",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 66,
+      "end_line": 100
+    },
+    {
+      "ref": "database-table-knowledge-search-backfill-progress",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1489,
+      "end_line": 1509
+    },
+    {
+      "ref": "database-table-knowledge-search-document",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1403,
+      "end_line": 1429
+    },
+    {
+      "ref": "database-table-knowledge-search-index-pointer",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1465,
+      "end_line": 1486
+    },
+    {
+      "ref": "database-table-knowledge-search-outbox",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1432,
+      "end_line": 1462
+    },
+    {
+      "ref": "database-table-knowledge-software-version",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 184,
+      "end_line": 239
+    },
+    {
+      "ref": "database-table-knowledge-spec-concept-mapping",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 1012,
+      "end_line": 1080
+    },
+    {
+      "ref": "database-table-knowledge-spec-event",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 790,
+      "end_line": 833
+    },
+    {
+      "ref": "database-table-knowledge-spec-event-relation",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 835,
+      "end_line": 878
+    },
+    {
+      "ref": "database-table-knowledge-spec-module",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 754,
+      "end_line": 788
+    },
+    {
+      "ref": "database-table-knowledge-spec-sw-change",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 886,
+      "end_line": 969
+    },
+    {
+      "ref": "database-table-knowledge-vendor",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "start_line": 30,
+      "end_line": 64
+    },
+    {
+      "ref": "database-table-log-datasets-baseline-event",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 239,
+      "end_line": 272
+    },
+    {
+      "ref": "database-table-log-datasets-dataset",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 34,
+      "end_line": 77
+    },
+    {
+      "ref": "database-table-log-datasets-dataset-candidate",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 121,
+      "end_line": 167
+    },
+    {
+      "ref": "database-table-log-datasets-dataset-revision",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 79,
+      "end_line": 119
+    },
+    {
+      "ref": "database-table-log-datasets-expected-baseline",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 176,
+      "end_line": 234
+    },
+    {
+      "ref": "database-table-log-datasets-regression-suite",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 280,
+      "end_line": 315
+    },
+    {
+      "ref": "database-table-log-datasets-suite-review-label",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 408,
+      "end_line": 448
+    },
+    {
+      "ref": "database-table-log-datasets-suite-run",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 317,
+      "end_line": 347
+    },
+    {
+      "ref": "database-table-log-datasets-suite-run-item",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "start_line": 349,
+      "end_line": 402
+    },
+    {
+      "ref": "database-table-log-explorer-investigation",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-explorer.ts",
+      "start_line": 16,
+      "end_line": 58
+    },
+    {
+      "ref": "database-table-log-lifecycle-attempt-diagnostic",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 793,
+      "end_line": 811
+    },
+    {
+      "ref": "database-table-log-lifecycle-attempt-diagnostic-item",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 813,
+      "end_line": 835
+    },
+    {
+      "ref": "database-table-log-lifecycle-attempt-opinion",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 468,
+      "end_line": 514
+    },
+    {
+      "ref": "database-table-log-lifecycle-development-event",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 77,
+      "end_line": 112
+    },
+    {
+      "ref": "database-table-log-lifecycle-development-project",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 36,
+      "end_line": 74
+    },
+    {
+      "ref": "database-table-log-lifecycle-excerpt-reader",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 517,
+      "end_line": 538
+    },
+    {
+      "ref": "database-table-log-lifecycle-execution-attempt",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 277,
+      "end_line": 330
+    },
+    {
+      "ref": "database-table-log-lifecycle-execution-request",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 192,
+      "end_line": 275
+    },
+    {
+      "ref": "database-table-log-lifecycle-gate-decision",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 546,
+      "end_line": 590
+    },
+    {
+      "ref": "database-table-log-lifecycle-queue-settings",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 434,
+      "end_line": 461
+    },
+    {
+      "ref": "database-table-log-lifecycle-round-comment",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 719,
+      "end_line": 734
+    },
+    {
+      "ref": "database-table-log-lifecycle-round-evidence-ref",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 596,
+      "end_line": 633
+    },
+    {
+      "ref": "database-table-log-lifecycle-rule-result",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 332,
+      "end_line": 367
+    },
+    {
+      "ref": "database-table-log-lifecycle-rule-result-evidence",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 373,
+      "end_line": 396
+    },
+    {
+      "ref": "database-table-log-lifecycle-rule-result-excerpt",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 399,
+      "end_line": 431
+    },
+    {
+      "ref": "database-table-log-lifecycle-validation-issue",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 636,
+      "end_line": 656
+    },
+    {
+      "ref": "database-table-log-lifecycle-validation-issue-comment",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 702,
+      "end_line": 717
+    },
+    {
+      "ref": "database-table-log-lifecycle-validation-issue-event",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 736,
+      "end_line": 755
+    },
+    {
+      "ref": "database-table-log-lifecycle-validation-issue-evidence-ref",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 685,
+      "end_line": 700
+    },
+    {
+      "ref": "database-table-log-lifecycle-validation-issue-occurrence",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 658,
+      "end_line": 683
+    },
+    {
+      "ref": "database-table-log-lifecycle-validation-issue-transition",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 762,
+      "end_line": 790
+    },
+    {
+      "ref": "database-table-log-lifecycle-validation-round",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "start_line": 114,
+      "end_line": 181
+    },
+    {
+      "ref": "database-table-log-rules-catalog-report",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-rules.ts",
+      "start_line": 29,
+      "end_line": 76
+    },
+    {
+      "ref": "database-table-log-rules-rule",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-rules.ts",
+      "start_line": 118,
+      "end_line": 150
+    },
+    {
+      "ref": "database-table-log-rules-rule-set-revision",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-rules.ts",
+      "start_line": 78,
+      "end_line": 116
+    },
+    {
+      "ref": "database-table-log-rules-rule-target",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/log-rules.ts",
+      "start_line": 152,
+      "end_line": 183
+    },
+    {
+      "ref": "database-table-survey-finding-response-bindings",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 280,
+      "end_line": 310
+    },
+    {
+      "ref": "database-table-survey-highlight-response-bindings",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 312,
+      "end_line": 355
+    },
+    {
+      "ref": "database-table-survey-outcome-follow-up-decisions",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 236,
+      "end_line": 277
+    },
+    {
+      "ref": "database-table-survey-outcome-recovery-history",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
+      "start_line": 54,
+      "end_line": 89
+    },
+    {
+      "ref": "database-table-survey-outcome-recovery-identities",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
+      "start_line": 17,
+      "end_line": 53
+    },
+    {
+      "ref": "database-table-survey-outcome-recovery-presentations",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
+      "start_line": 90,
+      "end_line": 114
+    },
+    {
+      "ref": "database-table-survey-survey-questions",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 76,
+      "end_line": 130
+    },
+    {
+      "ref": "database-table-survey-survey-response-answers",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 159,
+      "end_line": 193
+    },
+    {
+      "ref": "database-table-survey-survey-response-excerpt-approvals",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 195,
+      "end_line": 234
+    },
+    {
+      "ref": "database-table-survey-survey-responses",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 132,
+      "end_line": 157
+    },
+    {
+      "ref": "database-table-survey-surveys",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "start_line": 23,
+      "end_line": 74
+    },
+    {
+      "ref": "database-table-voc-no-follow-up-decisions",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 763,
+      "end_line": 787
+    },
+    {
+      "ref": "database-table-voc-public-update-review-candidates",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 327,
+      "end_line": 379
+    },
+    {
+      "ref": "database-table-voc-reporter-facing-status-transitions",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 524,
+      "end_line": 551
+    },
+    {
+      "ref": "database-table-voc-voc-attachments",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 436,
+      "end_line": 498
+    },
+    {
+      "ref": "database-table-voc-voc-cluster-autogen-shadow-candidates",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 239,
+      "end_line": 283
+    },
+    {
+      "ref": "database-table-voc-voc-cluster-suggestion-admissions",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 637,
+      "end_line": 660
+    },
+    {
+      "ref": "database-table-voc-voc-cluster-suggestion-counters",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 620,
+      "end_line": 635
+    },
+    {
+      "ref": "database-table-voc-voc-cluster-suggestion-cursors",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 662,
+      "end_line": 685
+    },
+    {
+      "ref": "database-table-voc-voc-cluster-suggestions",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 555,
+      "end_line": 618
+    },
+    {
+      "ref": "database-table-voc-voc-embeddings",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 134,
+      "end_line": 170
+    },
+    {
+      "ref": "database-table-voc-voc-internal-comments",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 409,
+      "end_line": 425
+    },
+    {
+      "ref": "database-table-voc-voc-permission-decisions-seed-fixture",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 507,
+      "end_line": 515
+    },
+    {
+      "ref": "database-table-voc-voc-public-updates",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 289,
+      "end_line": 325
+    },
+    {
+      "ref": "database-table-voc-voc-recommendation-decisions",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 182,
+      "end_line": 232
+    },
+    {
+      "ref": "database-table-voc-voc-reporter-replies",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 386,
+      "end_line": 402
+    },
+    {
+      "ref": "database-table-voc-voc-similarity-preview-budgets",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 735,
+      "end_line": 760
+    },
+    {
+      "ref": "database-table-voc-voc-similarity-preview-requests",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 688,
+      "end_line": 734
+    },
+    {
+      "ref": "database-table-voc-vocs",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "start_line": 53,
+      "end_line": 127
+    },
+    {
+      "ref": "database-table-voc-cluster-voc-cluster-members",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc-cluster.ts",
+      "start_line": 65,
+      "end_line": 83
+    },
+    {
+      "ref": "database-table-voc-cluster-voc-clusters",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/voc-cluster.ts",
+      "start_line": 18,
+      "end_line": 63
+    },
+    {
+      "ref": "database-contract-vocs-columns",
+      "kind": "git",
+      "path": "docs/product/features/15-data-contracts.md",
+      "start_line": 149,
+      "end_line": 170
+    },
+    {
+      "ref": "database-contract-voc-clusters-member-count",
+      "kind": "git",
+      "path": "docs/product/features/15-data-contracts.md",
+      "start_line": 266,
+      "end_line": 283
     }
   ]
 }

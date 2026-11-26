@@ -1,5 +1,6 @@
 """Fixtures for the Drizzle database reference collector."""
 
+from collections import Counter
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -543,13 +544,13 @@ DROP VIEW app.extra;
         self.assertEqual(slug_link("core.actors", catalog, "finding"), "[` core.actors `](/docs/server-data/database/core/#actors)")
         self.assertEqual(slug_link("finding.findings", catalog, "finding"), "[` finding.findings `](#findings)")
         self.assertEqual(slug_link("core.actors", catalog, "core"), "[` core.actors `](#actors)")
-        self.assertEqual(slug_link("survey.surveys", catalog, "finding"), "` survey.surveys `")
+        self.assertEqual(slug_link("survey.surveys", catalog, "finding"), "[` survey.surveys `](/docs/server-data/database/survey/#surveys)")
 
-    def test_erd_groups_draw_each_foreign_key_once_around_its_referenced_table(self):
+    def test_erd_groups_pack_connected_hubs_and_draw_every_foreign_key_once(self):
         head = """\
 import { pgSchema, uuid } from 'drizzle-orm/pg-core';
 export const app = pgSchema('app');
-export const people = app.table('people', { id: uuid('id').primaryKey() });
+export const people = app.table('people', { id: uuid('id').primaryKey(), parent: uuid('parent').references(() => people.id) });
 export const a_teams = app.table('a_teams', { id: uuid('id').primaryKey(), lead: uuid('lead').references(() => people.id) });
 """
         team_fk = ", team: uuid('team').references(() => a_teams.id)"
@@ -562,33 +563,49 @@ export const a_teams = app.table('a_teams', { id: uuid('id').primaryKey(), lead:
         groups, loose = erd_groups("app", schema_tables)
         self.assertEqual(loose, [])
         keys = {(fk["target_table"].split(".")[1], table["name"]) for table in schema_tables for fk in table["foreign_keys"]}
-        self.assertEqual({(hub, name) for hub, names in groups for name in names[1:]}, keys)
-        self.assertEqual({name for _, names in groups for name in names}, {table["name"] for table in schema_tables})
+        self.assertEqual(Counter((hub, name) for _, chunks in groups for hub, owners in chunks for name in owners),
+                         Counter(keys))
+        self.assertEqual({name for names, _ in groups for name in names}, {table["name"] for table in schema_tables})
         roles = {table["name"]: {"label": table["name"]} for table in schema_tables}
         members = {table["name"]: table for table in schema_tables}
-        hub, names = next(group for group in groups if group[0] == "people")
-        self.assertTrue(all(line.startswith("people ") for line in erd_lines("app", names, members, roles, hub) if ".." in line))
-        self.assertIn('a_teams |o..o{ t1 : "team"', erd_lines("app", names, members, roles))
+        self.assertEqual(len(groups), 2)
+        self.assertTrue(all(len(names) <= 7 for names, _ in groups))
+        names, chunks = next(group for group in groups if "a_teams" in dict(group[1]))
+        self.assertIn("people", dict(chunks))
+        self.assertIn('a_teams |o..o{ t1 : "team"', erd_lines("app", names, members, roles, chunks))
+
+        diagrams = [chart for _, chart in erd_sections("app", schema_tables, roles, groups)]
+        self.assertEqual(sum('people |o..o{ people : "parent"' in chart for chart in diagrams), 1)
+        self.assertEqual(sum("%% atlas: er-self-reference" in chart for chart in diagrams), 1)
+        for chart in diagrams:
+            self.assertEqual("%% atlas: er-self-reference" in chart, 'people |o..o{ people : "parent"' in chart)
+
         pair = ("export const app = pgSchema('app');\n"
                 "export const a = app.table('a', { id: uuid('id').primaryKey() });\n"
                 "export const b = app.table('b', { id: uuid('id').primaryKey(), a: uuid('a').notNull().references(() => a.id) });\n")
         _, tables = parse_tables({SCHEMA + "pair.ts": pair})
-        self.assertEqual(erd_groups("app", list(tables.values())), ([(None, ["a", "b"])], []))
+        self.assertEqual(erd_groups("app", list(tables.values())), ([({"a", "b"}, [("a", ["b"])])], []))
         self.assertEqual(edge_label(["finding_id", "actor_id"]), "finding_id, actor_id")
-        self.assertEqual(edge_label(["default_survey_operator_actor_id"]), "default_survey<br>operator_actor_id")
+        self.assertEqual(edge_label(["default_survey_operator_actor_id"]), "default_survey_<br>operator_actor_id")
+        self.assertEqual(edge_label(["survey_id", "branch_parent_question_id"]), "survey_id,<br>branch_parent_<br>question_id")
         lone = ("export const app = pgSchema('app');\n"
                 "export const a = app.table('a', { id: uuid('id').primaryKey() });\n"
                 "export const b = app.table('b', { id: uuid('id').primaryKey() });\n")
         _, tables = parse_tables({SCHEMA + "lone.ts": lone})
         self.assertEqual(erd_groups("app", list(tables.values())), ([], ["a", "b"]))
         roles = {table["name"]: {"label": table["name"]} for table in tables.values()}
-        self.assertEqual(list(erd_sections("app", list(tables.values()), roles)), [])
+        self.assertEqual(list(erd_sections("app", list(tables.values()), roles, [])), [])
         unlinked = lone + "export const c = app.table('c', { id: uuid('id').primaryKey(), a: uuid('a').references(() => a.id) });\n"
         _, tables = parse_tables({SCHEMA + "unlinked.ts": unlinked})
-        self.assertEqual(erd_groups("app", list(tables.values())), ([(None, ["a", "c"])], ["b"]))
+        self.assertEqual(erd_groups("app", list(tables.values())), ([({"a", "c"}, [("a", ["c"])])], ["b"]))
         chain = pair + "export const c = app.table('c', { id: uuid('id').primaryKey(), b: uuid('b').references(() => b.id) });\n"
         _, tables = parse_tables({SCHEMA + "chain.ts": chain})
-        self.assertEqual(erd_groups("app", list(tables.values())), ([("a", ["a", "b"]), ("b", ["b", "c"])], []))
+        self.assertEqual(erd_groups("app", list(tables.values())), ([({"a", "b", "c"}, [("a", ["b"]), ("b", ["c"])])], []))
+        self_ref = chain + "export const d = app.table('d', { id: uuid('id').primaryKey(), parent: uuid('parent').references(() => d.id) });\n"
+        _, tables = parse_tables({SCHEMA + "self_ref.ts": self_ref})
+        self.assertEqual(erd_groups("app", list(tables.values())), (
+            [({"a", "b", "c", "d"}, [("a", ["b"]), ("b", ["c"]), ("d", ["d"])])], [],
+        ))
 
     def test_route_trace_handles_union_literal_returns_inner_arrows_object_return_types_and_callbacks(self):
         routes_file = MODULE_ROOT + "admin/routes.ts"

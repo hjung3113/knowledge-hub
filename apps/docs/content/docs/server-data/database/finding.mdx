@@ -13,12 +13,22 @@ verified_at: 2026-11-25
 
 업무에서 발견한 문제와 개선 단서를 기록합니다. 본문, 댓글, 근거 하이라이트를 별도 테이블에 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/finding.ts" />
 
+[테이블 목록으로 이동](#table-index)
+
+## 테이블 목록 [#table-index]
+
+- [근거 하이라이트](#evidence_highlights)
+- [댓글·상태 변경](#finding_comments)
+- [문제 기록](#findings)
+
 ## 테이블 관계
+
+### 문제 기록 관련 외래 키
 
 ```mermaid
 erDiagram
     %% atlas: db-reference
-    accTitle: finding 스키마 내부의 테이블 관계
+    accTitle: finding 스키마 내부의 테이블 관계 · 문제 기록
     direction LR
     evidence_highlights["근거 하이라이트"]
     finding_comments["댓글·상태 변경"]
@@ -28,10 +38,6 @@ erDiagram
 ```
 
 같은 스키마 안의 외래 키를 표시합니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
-
-- [근거 하이라이트](#evidence_highlights)
-- [댓글·상태 변경](#finding_comments)
-- [문제 기록](#findings)
 
 사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
 
@@ -110,13 +116,13 @@ CREATE INDEX "evidence_highlights_workspace_finding_idx"
 - [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L140-L140)
 - [` finding.findings `](#findings) (` id `) ← ` finding_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L143-L143)
 - [` core.managed_systems `](/docs/server-data/database/core/#managed_systems) (` id `) ← ` primary_managed_system_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L146-L146)
-- ` survey.survey_response_excerpt_approvals ` (` id `) ← ` approved_excerpt_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L149-L151)
+- [` survey.survey_response_excerpt_approvals `](/docs/server-data/database/survey/#survey_response_excerpt_approvals) (` id `) ← ` approved_excerpt_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L149-L151)
 - [` core.analytics_areas `](/docs/server-data/database/core/#analytics_areas) (` id `) ← ` analytics_area_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L153-L153)
 - [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L158-L158)
 
 ### 참조하는 쪽 테이블
 
-- ` survey.highlight_response_bindings ` (` workspace_id `, ` highlight_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql#L78-L78)
+- [` survey.highlight_response_bindings `](/docs/server-data/database/survey/#highlight_response_bindings) (` workspace_id `, ` highlight_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql#L78-L78)
 
 ### 추출 못 함 [#evidence_highlights-unresolved]
 
@@ -343,7 +349,7 @@ ALTER TABLE "finding"."findings"
 
 - [` finding.evidence_highlights `](#evidence_highlights) (` finding_id `) → ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L143-L143)
 - [` finding.finding_comments `](#finding_comments) (` finding_id `) → ` id ` · 삭제 동작 ` cascade ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/finding.ts#L103-L103)
-- ` survey.finding_response_bindings ` (` workspace_id `, ` finding_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql#L76-L76)
+- [` survey.finding_response_bindings `](/docs/server-data/database/survey/#finding_response_bindings) (` workspace_id `, ` finding_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0059_survey_finding_provenance.sql#L76-L76)
 
 ### 추출 못 함 [#findings-unresolved]
 
