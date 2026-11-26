@@ -968,7 +968,7 @@ export function register(app) {
 """, [("app.get", "GET", "/clusters")])
         self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/clusters"])
 
-    def test_runtime_unknown_and_or_still_reaches_the_other_side(self):
+    def test_mixed_opaque_alternative_does_not_open_an_unselected_side(self):
         catalog = self.trace_fixture("""\
 import { items } from '../../db/schema/child.js';
 import { people } from '../../db/schema/parent.js';
@@ -976,10 +976,59 @@ export function register(app) {
   app.get('/and', async () => { const row = await db.select().from(items); return row && await db.execute(sql`SELECT 1 FROM app.people`); });
   app.get('/or', async () => { const row = await db.select().from(items); return row.id === null || await db.execute(sql`SELECT 1 FROM app.people`); });
   app.get('/unknown-and', async () => unknown() && await db.execute(sql`SELECT 1 FROM app.people`));
+  app.get('/opaque-or-data', async () => (flag ? unknown() : await db.select().from(items)) && await db.execute(sql`SELECT 1 FROM app.people`));
+  app.get('/opaque-or-false', async () => (flag ? unknown() : false) && await db.execute(sql`SELECT 1 FROM app.people`));
 }
-""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("and", "or", "unknown-and")])
-        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/and", "/or"])
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("and", "or", "unknown-and", "opaque-or-data", "opaque-or-false")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/and", "/or", "/opaque-or-data"])
 
+    def test_unresolved_nullish_is_not_runtime_data(self):
+        catalog = self.trace_fixture("""\
+import { people } from '../../db/schema/parent.js';
+export function register(app) {
+  app.get('/wrapped', async () => (unknown() ?? false) && await db.execute(sql`SELECT 1 FROM app.people`));
+  app.get('/mode', async () => { const mode = unknown() ?? null; if (mode) return db.select().from(people); });
+}
+""", [("app.get('/wrapped'", "GET", "/wrapped"), ("app.get('/mode'", "GET", "/mode")])
+        self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
+
+    def test_unproven_nullish_fallback_does_not_apply_its_assignment(self):
+        catalog = self.trace_fixture("""\
+import { people } from '../../db/schema/parent.js';
+export function register(app) {
+  app.get('/assign', () => { let ok = false; unknown() ?? (ok = true); if (ok) return db.select().from(people); });
+}
+""", [("app.get('/assign'", "GET", "/assign")])
+        self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
+
+    def test_runtime_data_nullish_fallback_records_the_read(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+export function register(app) {
+  app.get('/data-fallback', async () => { const [row] = await db.select().from(items); return row.cached ?? await db.select().from(people); });
+  app.get('/if-null', async () => { const [row] = await db.select().from(items); if (row.cached == null) return db.select().from(people); });
+}
+""", [("app.get('/data-fallback'", "GET", "/data-fallback"), ("app.get('/if-null'", "GET", "/if-null")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/data-fallback", "/if-null"])
+
+    def test_exclusive_pushes_do_not_prove_a_combined_length(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+function union() {
+  const parts = [sql`SELECT 1`];
+  if (flag) parts.push(sql`SELECT 1 FROM app.people`);
+  else parts.push(sql`SELECT 1 FROM child.items`);
+  return db.execute(sql`SELECT * FROM (${sql.join(parts, sql` UNION ALL `)}) AS q`);
+}
+export function register(app) {
+  app.get('/never', () => { const xs = []; if (flag) xs.push('a'); else xs.push('b'); if (xs.length === 2) return db.select().from(people); });
+  app.get('/union', () => union());
+}
+""", [("app.get('/never'", "GET", "/never"), ("app.get('/union'", "GET", "/union")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/union"])
+        self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/union"])
     def test_concrete_map_of_a_proven_empty_array_skips_the_query(self):
         catalog = self.trace_fixture("""\
 import { items } from '../../db/schema/child.js';

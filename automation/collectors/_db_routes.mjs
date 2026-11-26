@@ -40,6 +40,35 @@ const choice = (values) => {
   const unique = [...new Set(values.flatMap(alternatives))];
   return unique.length === 1 ? unique[0] : unique.length ? { choice: unique } : OPAQUE;
 };
+const ARRAY_CHOICE_LIMIT = 8;
+
+function rootIdentifier(node) {
+  let cursor = unwrapped(node);
+  while (cursor && !ts.isIdentifier(cursor)) {
+    if (ts.isPropertyAccessExpression(cursor) || ts.isElementAccessExpression(cursor)
+      || ts.isNonNullExpression(cursor) || ts.isParenthesizedExpression(cursor)
+      || ts.isAsExpression(cursor) || ts.isTypeAssertionExpression(cursor)
+      || ts.isSatisfiesExpression(cursor)) cursor = unwrapped(cursor.expression);
+    else if (ts.isPrefixUnaryExpression(cursor) && cursor.operator === ts.SyntaxKind.ExclamationToken) {
+      cursor = unwrapped(cursor.operand);
+    } else if (ts.isCallExpression(cursor)) {
+      const callee = unwrapped(cursor.expression);
+      cursor = ts.isPropertyAccessExpression(callee) || ts.isElementAccessExpression(callee)
+        ? unwrapped(callee.expression) : undefined;
+    } else return undefined;
+  }
+  return cursor && ts.isIdentifier(cursor) ? cursor : undefined;
+}
+
+function callInitialized(bindings, node) {
+  const root = rootIdentifier(node);
+  const declaration = root && bindings.symbol(root)?.valueDeclaration;
+  if (!declaration || !ts.isVariableDeclaration(declaration) || !(declaration.parent.flags & ts.NodeFlags.Const)
+    || !declaration.initializer) return false;
+  let init = unwrapped(declaration.initializer);
+  if (ts.isAwaitExpression(init)) init = unwrapped(init.expression);
+  return Boolean(init && (ts.isCallExpression(init) || ts.isNewExpression(init)));
+}
 const nameOf = (node) => node && (ts.isIdentifier(node) || ts.isStringLiteralLike(node)
   || ts.isNumericLiteral(node)) ? node.text : undefined;
 
@@ -173,6 +202,7 @@ class RouteTrace {
     this.active = new Set();
     this.invalidBindings = new Set();
     this.invalidObjects = new WeakSet();
+    this.supersets = new WeakSet();
     this.remaining = 16000;
   }
 
@@ -205,8 +235,10 @@ class RouteTrace {
     }
 
     if (Array.isArray(value)) {
-      if (!this.invalidObjects.has(value)) return value[key];
-      return key === 'length' ? DATA : OPAQUE;
+      if (this.invalidObjects.has(value)) return key === 'length' ? DATA : OPAQUE;
+      // A superset holds fragments from exclusive branches. Length and index are not that union.
+      if (this.supersets.has(value) && (key === 'length' || typeof key === 'number')) return DATA;
+      return value[key];
     }
     if (value === undefined || value === null) return undefined;
     if (value?.fields) return this.invalidObjects.has(value.fields) ? OPAQUE : value.open ? DATA : undefined;
@@ -322,10 +354,7 @@ class RouteTrace {
     if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
     if (node.kind === ts.SyntaxKind.NullKeyword) return null;
     if (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) return { fn: node, env: context.env };
-    if (ts.isArrayLiteralExpression(node)) {
-      if (node.elements.some(ts.isSpreadElement)) return OPAQUE;
-      return node.elements.map((item) => this.value(item, context));
-    }
+    if (ts.isArrayLiteralExpression(node)) return this.arrayLiteral(node, context);
     if (ts.isObjectLiteralExpression(node)) return this.object(node, context);
     if (ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
       const key = ts.isPropertyAccessExpression(node) ? node.name.text : this.value(node.argumentExpression, context);
@@ -362,10 +391,7 @@ class RouteTrace {
       this.assign(ts.isDeleteExpression(node) ? node.expression : node.operand, OPAQUE, context);
       return this.limit('unsupported_effect');
     }
-    if (ts.isNewExpression(node)) {
-      for (const arg of node.arguments ?? []) this.value(arg, context);
-      return DATA;
-    }
+    if (ts.isNewExpression(node)) return this.construct(node, context);
     if (ts.isTemplateExpression(node)) {
       const values = node.templateSpans.map((span) => this.value(span.expression, context));
       if (values.some((value) => value === DATA || value === OPAQUE || value != null
@@ -381,6 +407,26 @@ class RouteTrace {
     let open = false;
     for (const property of node.properties) {
       if (ts.isSpreadAssignment(property)) {
+        // A call-initialized const is not evaluated here: the factory would run
+        // again for every route, and its result is not a literal object.
+        const expression = unwrapped(property.expression);
+        if (ts.isConditionalExpression(expression) && callInitialized(this.bindings, expression.condition)) {
+          const objects = [expression.whenTrue, expression.whenFalse].map(unwrapped);
+          if (objects.every((item) => ts.isObjectLiteralExpression(item)
+            && item.properties.every((entry) => nameOf(entry.name) !== undefined))) {
+            const present = new Map();
+            for (const item of objects) {
+              for (const entry of item.properties) {
+                const key = nameOf(entry.name);
+                present.set(key, (present.get(key) ?? 0) + 1);
+              }
+            }
+            for (const [key, count] of present) {
+              fields.set(key, count < objects.length ? choice([DATA, undefined]) : DATA);
+            }
+            continue;
+          }
+        }
         const value = this.value(property.expression, context);
         const variants = alternatives(value);
         const known = variants.every((item) => item?.fields && !item.open
@@ -393,14 +439,39 @@ class RouteTrace {
           }
         } else {
           // Conditional spreads with fixed keys cannot overwrite other fields.
-          const expression = unwrapped(property.expression);
+          // A key present on one side only is absent on the other.
           if (ts.isConditionalExpression(expression)) {
             const objects = [expression.whenTrue, expression.whenFalse].map(unwrapped);
             if (objects.every((item) => ts.isObjectLiteralExpression(item)
               && item.properties.every((entry) => nameOf(entry.name) !== undefined))) {
+              const test = truth(this.value(expression.condition, context));
+              if (test === true || test === false) {
+                const chosen = this.value(test ? expression.whenTrue : expression.whenFalse, context);
+                if (chosen?.fields && !chosen.open) {
+                  for (const [key, field] of chosen.fields) fields.set(key, field);
+                  continue;
+                }
+              } else if (test !== OPAQUE) {
+                const left = this.fork(context);
+                const right = this.fork(context);
+                const present = this.value(expression.whenTrue, left);
+                const absent = this.value(expression.whenFalse, right);
+                this.merge(context, [left, right]);
+                if (present?.fields && absent?.fields && !present.open && !absent.open) {
+                  const keys = new Set([...present.fields.keys(), ...absent.fields.keys()]);
+                  for (const key of keys) {
+                    fields.set(key, choice([
+                      present.fields.has(key) ? present.fields.get(key) : undefined,
+                      absent.fields.has(key) ? absent.fields.get(key) : undefined,
+                    ]));
+                  }
+                  continue;
+                }
+              }
               for (const item of objects) {
                 for (const entry of item.properties) fields.set(nameOf(entry.name), OPAQUE);
               }
+              if (test === OPAQUE) this.limits.add('unresolved_branch');
               continue;
             }
           }
@@ -429,11 +500,163 @@ class RouteTrace {
     return { ...context, env: new Map(context.env), speculative: true };
   }
 
+  arrayAlternatives(value) {
+    if (Array.isArray(value)) return [value];
+    if (value?.choice && value.choice.every((item) => Array.isArray(item))) return [...value.choice];
+    return null;
+  }
+
+  arrayLiteral(node, context) {
+    // Each alternative is one concrete array. A spread of an unresolved value
+    // makes the whole literal unresolved; a spread of runtime data makes that
+    // alternative runtime data rather than a guessed list of elements.
+    let arrays = [[]];
+    for (const element of node.elements) {
+      if (ts.isSpreadElement(element)) {
+        const spread = this.value(element.expression, context);
+        if (alternatives(spread).some((item) => item === OPAQUE)) return OPAQUE;
+        const next = [];
+        for (const array of arrays) {
+          for (const item of alternatives(spread)) {
+            if (array === DATA || isRuntime(item)
+              || (Array.isArray(item) && (this.supersets.has(item) || this.invalidObjects.has(item)))) {
+              next.push(DATA);
+            } else if (Array.isArray(item)) next.push([...array, ...item]);
+            else if (item == null) next.push(array);
+            else next.push(DATA);
+          }
+        }
+        arrays = next.length ? next : [DATA];
+      } else {
+        const item = this.value(element, context);
+        arrays = arrays.map((array) => array === DATA ? DATA : [...array, item]);
+      }
+    }
+    return choice(arrays);
+  }
+
+  construct(node, context) {
+    const callee = unwrapped(node.expression);
+    const args = [...(node.arguments ?? [])];
+    if (ts.isIdentifier(callee) && callee.text === 'Set' && !this.bindings.symbol(callee)) {
+      const arg = args.length ? this.value(args[0], context) : undefined;
+      for (const extra of args.slice(1)) this.value(extra, context);
+      return this.setOf(arg);
+    }
+    for (const arg of args) this.value(arg, context);
+    return DATA;
+  }
+
+  setOf(value) {
+    if (value === undefined) return [];
+    if (value === OPAQUE) return OPAQUE;
+    if (value?.choice) return choice(value.choice.map((item) => this.setOf(item)));
+    if (Array.isArray(value) && !this.invalidObjects.has(value) && !this.supersets.has(value)) {
+      return [...new Set(value)];
+    }
+    return DATA;
+  }
+
+  replaceValue(context, from, to) {
+    const seen = new Set();
+    const visit = (value) => {
+      if (value === from) return to;
+      if (!value || typeof value !== 'object' || seen.has(value)) return value;
+      seen.add(value);
+      if (value.choice) {
+        let changed = false;
+        const next = value.choice.map((item) => {
+          const replaced = visit(item);
+          if (replaced !== item) changed = true;
+          return replaced;
+        });
+        return changed ? choice(next) : value;
+      }
+      if (value.fields) {
+        let changed = false;
+        const fields = new Map();
+        for (const [key, field] of value.fields) {
+          const replaced = visit(field);
+          if (replaced !== field) changed = true;
+          fields.set(key, replaced);
+        }
+        return changed ? { ...value, fields } : value;
+      }
+      if (Array.isArray(value)) {
+        let changed = false;
+        const next = value.map((item) => {
+          const replaced = visit(item);
+          if (replaced !== item) changed = true;
+          return replaced;
+        });
+        if (!changed) return value;
+        if (this.supersets.has(value)) this.supersets.add(next);
+        if (this.invalidObjects.has(value)) this.invalidObjects.add(next);
+        return next;
+      }
+      return value;
+    };
+    for (const [key, value] of context.env) {
+      const next = visit(value);
+      if (next !== value) context.env.set(key, next);
+    }
+  }
+
+  pushArray(receiver, args, context) {
+    // A speculative push must not land on an array shared with another branch.
+    // The copy replaces the binding; a branch that returns keeps its copy out
+    // of the later merge. A superset's length is not the exact size.
+    if (this.supersets.has(receiver)) {
+      const append = (array) => {
+        for (const arg of args) if (!array.includes(arg)) array.push(arg);
+      };
+      if (!context.speculative) {
+        append(receiver);
+        return DATA;
+      }
+      const copy = receiver.slice();
+      this.supersets.add(copy);
+      append(copy);
+      this.replaceValue(context, receiver, copy);
+      return DATA;
+    }
+    if (context.speculative) {
+      const copy = receiver.slice();
+      for (const arg of args) copy.push(arg);
+      this.replaceValue(context, receiver, copy);
+      return copy.length;
+    }
+    for (const arg of args) receiver.push(arg);
+    return receiver.length;
+  }
+
   merge(context, branches) {
     const keys = new Set(branches.flatMap(({ env }) => [...env.keys()]));
     for (const key of keys) {
       const values = branches.map(({ env }) => env.has(key) ? env.get(key) : context.env.get(key));
-      context.env.set(key, values.every((value) => value === values[0]) ? values[0] : OPAQUE);
+      if (values.every((value) => value === values[0])) {
+        context.env.set(key, values[0]);
+        continue;
+      }
+      const arrays = values.map((value) => this.arrayAlternatives(value));
+      if (arrays.every(Boolean)) {
+        const flat = arrays.flat();
+        if (flat.length > ARRAY_CHOICE_LIMIT || flat.some((array) => this.supersets.has(array))) {
+          const union = [];
+          const seen = new Set();
+          for (const array of flat) {
+            for (const item of array) {
+              if (seen.has(item)) continue;
+              seen.add(item);
+              union.push(item);
+            }
+          }
+          this.supersets.add(union);
+          context.env.set(key, union);
+        } else context.env.set(key, choice(flat));
+        continue;
+      }
+      context.env.set(key, OPAQUE);
     }
   }
 
@@ -527,6 +750,7 @@ class RouteTrace {
     const op = node.operatorToken.kind;
     if (op >= ts.SyntaxKind.FirstAssignment && op <= ts.SyntaxKind.LastAssignment) {
       if (op === ts.SyntaxKind.EqualsToken) return this.assign(node.left, this.value(node.right, context), context);
+      if (op === ts.SyntaxKind.QuestionQuestionEqualsToken) return this.nullishAssign(node, context);
       this.assign(node.left, OPAQUE, context);
       this.unresolvedWrites(node.right, context);
       return this.limit('unsupported_effect');
@@ -543,13 +767,8 @@ class RouteTrace {
       // must not open a side that no proven alternative selects.
       const proven = tests.flatMap((test, index) => test === OPAQUE ? [] : [[test, items[index]]]);
       if (!proven.length) {
-        if (nullish) {
-          // The fallback can run when the left side is nullish, but an
-          // unresolved left side does not prove that. Keep the fallback's
-          // writes, record none of its queries, and return an unknown value.
-          this.evaluateUnproven(node.right, context);
-          return DATA;
-        }
+        // A fully unresolved operand stays unresolved. It is not runtime data,
+        // and its fallback's assignments are not facts.
         this.unresolvedWrites(node.right, context);
         return this.limit('unresolved_branch');
       }
@@ -558,15 +777,9 @@ class RouteTrace {
       const provenItems = proven.map(([, item]) => item);
       if (provenTests.every((test) => test === true)) return this.value(node.right, context);
       if (provenTests.every((test) => test === false)) return choice(provenItems);
-      if (!provenTests.includes(true)) {
-        // && / || with a runtime-unknown operand can still select the other
-        // side, so that side's query is reachable. ?? only runs for nullish,
-        // which an unknown value does not prove.
-        if (nullish || !provenTests.some((test) => test === DATA)) {
-          this.evaluateUnproven(node.right, context);
-          return DATA;
-        }
-      }
+      // && / || with a runtime-unknown operand can still select the other side.
+      // ?? does too when that operand is not proven non-nullish: an unknown
+      // value can be null, the same way if (DATA) takes both branches.
       const right = this.fork(context);
       const result = this.value(node.right, right);
       this.merge(context, [context, right]);
@@ -589,14 +802,32 @@ class RouteTrace {
     return [...alternatives(left), ...alternatives(right)].includes(OPAQUE) ? OPAQUE : DATA;
   }
 
-  evaluateUnproven(node, context) {
-    const collect = context.collect;
-    context.collect = false;
-    try {
-      return this.value(node, context);
-    } finally {
-      context.collect = collect;
+  nullishAssign(node, context) {
+    const current = this.value(node.left, context);
+    const items = alternatives(current);
+    const tests = items.map((item) => item === OPAQUE || item === DATA ? item : item == null);
+    const proven = tests.flatMap((test, index) => test === OPAQUE ? [] : [[test, items[index]]]);
+    if (!proven.length) {
+      this.unresolvedWrites(node.right, context);
+      this.assign(node.left, OPAQUE, context);
+      return this.limit('unresolved_branch');
     }
+    if (proven.length !== tests.length) this.limits.add('unresolved_branch');
+    const provenTests = proven.map(([test]) => test);
+    const provenItems = proven.map(([, item]) => item);
+    if (provenTests.every((test) => test === false)) return choice(provenItems);
+    if (provenTests.every((test) => test === true)) {
+      const assigned = this.value(node.right, context);
+      this.assign(node.left, assigned, context);
+      return assigned;
+    }
+    const rightContext = this.fork(context);
+    const assigned = this.value(node.right, rightContext);
+    this.merge(context, [context, rightContext]);
+    const retained = provenItems.flatMap((item, index) => provenTests[index] === true ? [] : [item]);
+    const result = choice([...retained, assigned]);
+    this.assign(node.left, result, context);
+    return result;
   }
 
   consume(value, context) {
@@ -650,15 +881,65 @@ class RouteTrace {
     return this.limit('unresolved_call');
   }
 
-  call(node, context) {
+  call(node, context, known) {
     const callee = unwrapped(node.expression);
-    const receiver = ts.isPropertyAccessExpression(callee) ? this.value(callee.expression, context) : undefined;
-    const value = ts.isPropertyAccessExpression(callee) ? this.member(receiver, callee.name.text, context)
+    const property = ts.isPropertyAccessExpression(callee) || ts.isElementAccessExpression(callee);
+    // `known` boxes a receiver that may itself be undefined. A default
+    // parameter would treat that undefined as "not passed" and evaluate the
+    // same choice again.
+    const receiver = property
+      ? (known ? known.receiver : this.value(callee.expression, context))
+      : undefined;
+    // One call on a choice is one call on each alternative. Narrow the binding
+    // in the fork first so a later push merges the copies, not the stale ones.
+    if (property && !known && receiver?.choice) {
+      const forks = receiver.choice.map((item) => {
+        const fork = this.fork(context);
+        this.replaceValue(fork, receiver, item);
+        return { fork, result: this.call(node, fork, { receiver: item }) };
+      });
+      this.merge(context, forks.map(({ fork }) => fork));
+      return choice(forks.map(({ result }) => result));
+    }
+    const key = property
+      ? (ts.isPropertyAccessExpression(callee) ? callee.name.text : this.value(callee.argumentExpression, context))
+      : undefined;
+    const value = known && Object.hasOwn(known, 'value') ? known.value
+      : property ? (typeof key === 'string' || typeof key === 'number' ? this.member(receiver, key, context) : OPAQUE)
       : this.value(callee, context);
     if (node.questionDotToken || callee.questionDotToken) {
       const checked = node.questionDotToken ? value : receiver;
       if (checked == null) return undefined;
-      if (checked === OPAQUE || checked?.choice) return this.limit('unresolved_call');
+      if (checked === OPAQUE) {
+        // The receiver may be missing. ?? can still take a proven nullish
+        // fallback; the call itself stays unresolved, not runtime data.
+        this.limits.add('unresolved_call');
+        return choice([undefined, OPAQUE]);
+      }
+      if (checked?.choice && !(known && Object.hasOwn(known, 'value'))) {
+        const results = [];
+        const forks = [];
+        for (const item of checked.choice) {
+          if (item == null) {
+            results.push(undefined);
+            continue;
+          }
+          if (item === OPAQUE) {
+            this.limits.add('unresolved_call');
+            results.push(choice([undefined, OPAQUE]));
+            continue;
+          }
+          const fork = this.fork(context);
+          if (node.questionDotToken) results.push(this.call(node, fork, { receiver, value: item }));
+          else {
+            this.replaceValue(fork, receiver, item);
+            results.push(this.call(node, fork, { receiver: item }));
+          }
+          forks.push(fork);
+        }
+        if (forks.length) this.merge(context, [context, ...forks]);
+        return choice(results);
+      }
     }
     const args = node.arguments.map((arg) => this.value(arg, context));
     if (value?.intrinsic === 'fastify') return FASTIFY;
@@ -692,13 +973,17 @@ class RouteTrace {
       if (receiver?.table && (method === 'with' || method === 'as')) return receiver;
       if (receiver?.intrinsic === 'sql' && method === 'join') return this.sqlJoin(args, node);
       if (Array.isArray(receiver) && method === 'push' && !this.invalidObjects.has(receiver)) {
-        // Reachable branches share the array. Keeping every pushed fragment
-        // records the relations an execution of this statement can read.
-        for (const arg of args) receiver.push(arg);
-        return receiver.length;
+        return this.pushArray(receiver, args, context);
       }
       if (Array.isArray(receiver) && method === 'includes' && args[0] !== DATA && args[0] !== OPAQUE) {
+        // A superset may contain the element because another branch pushed it.
+        if (this.supersets.has(receiver)) return receiver.includes(args[0]) ? DATA : false;
         return receiver.includes(args[0]);
+      }
+      if (Array.isArray(receiver) && this.supersets.has(receiver) && ARRAY_CALLBACKS.has(method)) {
+        if (args[0]?.fn) this.unresolvedWrites(args[0].fn.body, { env: args[0].env });
+        this.limits.add('dynamic_loop');
+        return DATA;
       }
       if (Array.isArray(receiver) && method === 'find' && args[0]?.fn) {
         if (receiver.length > 32) return this.limit('analysis_budget');
@@ -890,7 +1175,7 @@ class RouteTrace {
       return finalizer && !finalizer.next ? finalizer : body;
     } else if (ts.isForOfStatement(node) && ts.isVariableDeclarationList(node.initializer)) {
       const list = this.value(node.expression, context);
-      if (Array.isArray(list) && !this.invalidObjects.has(list) && list.length <= 32) {
+      if (Array.isArray(list) && !this.invalidObjects.has(list) && !this.supersets.has(list) && list.length <= 32) {
         const returns = [];
         for (const item of list) {
           const child = { ...context, env: new Map(context.env) };
@@ -969,7 +1254,7 @@ class RouteTrace {
         || !(loop.initializer.flags & ts.NodeFlags.Const)) return [];
       contexts = contexts.flatMap((context) => {
         const list = this.value(loop.expression, context);
-        if (!Array.isArray(list) || list.length > 32) return [];
+        if (!Array.isArray(list) || this.supersets.has(list) || list.length > 32) return [];
         return list.map((item) => {
           const child = { env: new Map(context.env), chain: [] };
           this.bind(loop.initializer.declarations[0].name, item, child);
