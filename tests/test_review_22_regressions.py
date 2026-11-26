@@ -6,12 +6,12 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from validate_docs import ROOT, validate  # noqa: E402
+from validate_docs import ROOT, read_json, validate  # noqa: E402
 
 
 class Review22Regressions(unittest.TestCase):
     REPO = "hjung3113/analytics-platform"
-    REV = "5f443aeff4ab5bba800ba19374b51366f81b370d"
+    REV = read_json(ROOT / "atlas/bundles/finding.json")["revision"]
     PROBE = "features/finding/probe.mdx"
     OUTSIDE = (
         f'<SourceRef kind="git" repo="{REPO}" rev="{REV}" path="README.md" lines="L1" />'

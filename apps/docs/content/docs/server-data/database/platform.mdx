@@ -2,16 +2,15 @@
 title: platform 스키마
 description: 사용 기록, 화면 오류와 공지, 사용자 설정과 저장한 보기를 저장하는 테이블
 full: true
-status: verified
+status: draft
 feature_bundle: database
 source_repository: hjung3113/analytics-platform
-source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
-verified_at: 2026-11-25
+source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
 ---
 
-역할 설명은 고정 커밋 ` 5f443ae `의 구현을 기준으로 합니다.
+역할 설명은 고정 커밋 ` 2fc1c61 `의 구현을 기준으로 합니다.
 
-사용 기록, 화면 오류와 공지를 관리하고 사용자 설정과 저장한 보기를 보관합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-preferences.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-saved-views.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform.ts" />
+사용 기록, 화면 오류와 공지를 관리하고 사용자 설정과 저장한 보기를 보관합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-preferences.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-saved-views.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform.ts" />
 
 [테이블 목록으로 이동](#table-index)
 
@@ -59,9 +58,9 @@ erDiagram
 
 ## 화면 오류 [#client_errors]
 
-` client_errors ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L71-L97)
+` client_errors ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L71-L97)
 
-클라이언트가 보고한 오류의 이름과 발생 화면의 메뉴·경로, 상관 ID를 저장합니다. 테이블이 속한 파일의 주석은 URL, 쿼리, 메시지, 스택을 이 테이블들에 저장하지 않는다고 적습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform.ts" />
+클라이언트가 보고한 오류의 이름과 발생 화면의 메뉴·경로, 상관 ID를 저장합니다. 테이블이 속한 파일의 주석은 URL, 쿼리, 메시지, 스택을 이 테이블들에 저장하지 않는다고 적습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform.ts" />
 
 ### 열
 
@@ -80,14 +79,14 @@ erDiagram
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L74-L74) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L74-L74) ` .primaryKey() `
 
-- 인덱스 ` client_errors_workspace_correlation_idx ` · ` workspace_id `, ` correlation_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0090_voc_trace_id.sql#L2-L2) ` CREATE INDEX "client_errors_workspace_correlation_idx" ON "platform"."client_errors" USING btree ("workspace_id","correlation_id"); `
+- 인덱스 ` client_errors_workspace_correlation_idx ` · ` workspace_id `, ` correlation_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0090_voc_trace_id.sql#L2-L2) ` CREATE INDEX "client_errors_workspace_correlation_idx" ON "platform"."client_errors" USING btree ("workspace_id","correlation_id"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L40-L40)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L41-L41)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L40-L40)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L41-L41)
 
 ### 참조하는 쪽 테이블
 
@@ -95,35 +94,35 @@ erDiagram
 
 ### 사용처 [#client_errors-api]
 
-- ` DELETE /vocs/:id/no-follow-up ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/routes/no-follow-up.ts#L12-L52)
-- ` GET /vocs/:id ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/routes/crud.ts#L354-L391)
-- ` POST /vocs/:id/no-follow-up ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/routes/no-follow-up.ts#L12-L52)
-- ` POST /vocs/:id/reporter-replies ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/routes/conversation.ts#L74-L115)
+- ` DELETE /vocs/:id/no-follow-up ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/no-follow-up.ts#L12-L52)
+- ` GET /vocs/:id ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/crud.ts#L354-L391)
+- ` POST /vocs/:id/no-follow-up ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/no-follow-up.ts#L12-L52)
+- ` POST /vocs/:id/reporter-replies ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/conversation.ts#L74-L115)
 
 <details>
 <summary>테이블 쿼리까지의 호출 경로</summary>
 
 - ` DELETE /vocs/:id/no-follow-up `
-  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/service.ts#L85-L101) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L15-L83) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L16-L81) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L77) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L55-L76) → [호출 6](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L32-L79) → [호출 7](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read-service.ts#L57-L76) → [호출 8](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L49-L492) → [호출 9](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L354-L484) → [호출 10](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L30-L47) → [호출 11](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/read-projections.ts#L19-L38) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/read-projections.ts#L31-L31)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/service.ts#L85-L101) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L15-L83) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L16-L81) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L77) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L55-L76) → [호출 6](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L32-L79) → [호출 7](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read-service.ts#L57-L77) → [호출 8](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L49-L492) → [호출 9](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L354-L484) → [호출 10](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L30-L47) → [호출 11](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/read-projections.ts#L19-L38) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/read-projections.ts#L31-L31)
 - ` GET /vocs/:id `
-  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read-service.ts#L57-L76) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L49-L492) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L182-L321) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L30-L47) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/read-projections.ts#L19-L38) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/read-projections.ts#L31-L31)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read-service.ts#L57-L77) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L49-L492) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L182-L321) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L30-L47) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/read-projections.ts#L19-L38) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/read-projections.ts#L31-L31)
 - ` POST /vocs/:id/no-follow-up `
-  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/service.ts#L85-L101) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L15-L83) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L16-L81) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L77) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L55-L76) → [호출 6](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L32-L79) → [호출 7](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read-service.ts#L57-L76) → [호출 8](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L49-L492) → [호출 9](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L354-L484) → [호출 10](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L30-L47) → [호출 11](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/read-projections.ts#L19-L38) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/read-projections.ts#L31-L31)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/service.ts#L85-L101) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L15-L83) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L16-L81) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L77) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L55-L76) → [호출 6](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/commands/no-follow-up.ts#L32-L79) → [호출 7](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read-service.ts#L57-L77) → [호출 8](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L49-L492) → [호출 9](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L354-L484) → [호출 10](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L30-L47) → [호출 11](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/read-projections.ts#L19-L38) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/read-projections.ts#L31-L31)
 - ` POST /vocs/:id/reporter-replies `
-  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/conversation-service.ts#L107-L649) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/conversation-service.ts#L604-L620) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/conversation/frame.ts#L39-L49) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L77) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L55-L76) → [호출 6](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/conversation-service.ts#L618-L618) → [호출 7](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/conversation-service.ts#L324-L448) → [호출 8](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read-service.ts#L57-L76) → [호출 9](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L49-L492) → [호출 10](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L354-L484) → [호출 11](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/voc/read/detail.ts#L30-L47) → [호출 12](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/read-projections.ts#L19-L38) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/read-projections.ts#L31-L31)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/conversation-service.ts#L107-L649) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/conversation-service.ts#L604-L620) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/conversation/frame.ts#L39-L49) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L77) → [호출 5](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L55-L76) → [호출 6](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/conversation-service.ts#L618-L618) → [호출 7](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/conversation-service.ts#L324-L448) → [호출 8](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read-service.ts#L57-L77) → [호출 9](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L49-L492) → [호출 10](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L354-L484) → [호출 11](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L30-L47) → [호출 12](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/read-projections.ts#L19-L38) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/read-projections.ts#L31-L31)
 
 </details>
 
 ### 관련 마이그레이션 [#client_errors-migrations]
 
-- [` 0075_platform_usage_client_errors.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql)
-- [` 0090_voc_trace_id.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0090_voc_trace_id.sql)
+- [` 0075_platform_usage_client_errors.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql)
+- [` 0090_voc_trace_id.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0090_voc_trace_id.sql)
 
 ## 공지 [#notices]
 
-` notices ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L104-L132)
+` notices ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L104-L132)
 
-한국어와 영어의 제목·내용, 대상 범위(`scope_id`), `until` 시각, 개정 번호(`revision`)을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform.ts" />
+한국어와 영어의 제목·내용, 대상 범위(`scope_id`), `until` 시각, 개정 번호(`revision`)을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform.ts" />
 
 ### 열
 
@@ -144,24 +143,24 @@ erDiagram
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L107-L107) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L107-L107) ` .primaryKey() `
 
-- 체크 제약 ` notices_revision_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L126-L126) `` check('notices_revision_check', sql`${t.revision} >= 1`) ``
+- 체크 제약 ` notices_revision_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L126-L126) `` check('notices_revision_check', sql`${t.revision} >= 1`) ``
 
-- 체크 제약 ` notices_title_ko_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L127-L127) `` check('notices_title_ko_check', sql`char_length(${t.titleKo}) <= 200`) ``
+- 체크 제약 ` notices_title_ko_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L127-L127) `` check('notices_title_ko_check', sql`char_length(${t.titleKo}) <= 200`) ``
 
-- 체크 제약 ` notices_title_en_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L128-L128) `` check('notices_title_en_check', sql`char_length(${t.titleEn}) <= 200`) ``
+- 체크 제약 ` notices_title_en_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L128-L128) `` check('notices_title_en_check', sql`char_length(${t.titleEn}) <= 200`) ``
 
-- 체크 제약 ` notices_content_ko_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L129-L129) `` check('notices_content_ko_check', sql`char_length(${t.contentKo}) <= 10000`) ``
+- 체크 제약 ` notices_content_ko_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L129-L129) `` check('notices_content_ko_check', sql`char_length(${t.contentKo}) <= 10000`) ``
 
-- 체크 제약 ` notices_content_en_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L130-L130) `` check('notices_content_en_check', sql`char_length(${t.contentEn}) <= 10000`) ``
+- 체크 제약 ` notices_content_en_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L130-L130) `` check('notices_content_en_check', sql`char_length(${t.contentEn}) <= 10000`) ``
 
-- 인덱스 ` notices_workspace_until_idx ` · ` workspace_id `, ` until ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0079_platform_notices.sql#L23-L23) ` CREATE INDEX "notices_workspace_until_idx" ON "platform"."notices" USING btree ("workspace_id","until"); `
+- 인덱스 ` notices_workspace_until_idx ` · ` workspace_id `, ` until ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0079_platform_notices.sql#L23-L23) ` CREATE INDEX "notices_workspace_until_idx" ON "platform"."notices" USING btree ("workspace_id","until"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0079_platform_notices.sql#L21-L21)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` author_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0079_platform_notices.sql#L22-L22)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0079_platform_notices.sql#L21-L21)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` author_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0079_platform_notices.sql#L22-L22)
 
 ### 참조하는 쪽 테이블
 
@@ -169,25 +168,25 @@ erDiagram
 
 ### 사용처 [#notices-api]
 
-- ` GET /api/v1/platform/notices ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-notices/routes.ts#L51-L56)
+- ` GET /api/v1/platform/notices ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/routes.ts#L51-L56)
 
 <details>
 <summary>테이블 쿼리까지의 호출 경로</summary>
 
 - ` GET /api/v1/platform/notices `
-  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-notices/service.ts#L73-L230) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-notices/service.ts#L91-L99) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-notices/notice-store.ts#L87-L94) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-notices/notice-store.ts#L90-L90)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/service.ts#L73-L230) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/service.ts#L91-L99) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/notice-store.ts#L87-L94) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-notices/notice-store.ts#L90-L90)
 
 </details>
 
 ### 관련 마이그레이션 [#notices-migrations]
 
-- [` 0079_platform_notices.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0079_platform_notices.sql)
+- [` 0079_platform_notices.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0079_platform_notices.sql)
 
 ## 사용자 설정 [#preferences]
 
-` preferences ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-preferences.ts#L8-L28)
+` preferences ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-preferences.ts#L8-L28)
 
-작업공간의 사용자별 설정 값을 키와 JSON의 묶음(`values`)으로 저장하고, 브라우저에서 가져온 시각(`imported_at`)을 함께 둡니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-preferences.ts" />
+작업공간의 사용자별 설정 값을 키와 JSON의 묶음(`values`)으로 저장하고, 브라우저에서 가져온 시각(`imported_at`)을 함께 둡니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-preferences.ts" />
 
 ### 열
 
@@ -201,9 +200,9 @@ erDiagram
 
 ### 제약과 인덱스
 
-- 기본 키 ` preferences_pk ` · ` workspace_id `, ` actor_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-preferences.ts#L22-L22) ` primaryKey({ name: 'preferences_pk', columns: [t.workspaceId, t.actorId] }) `
+- 기본 키 ` preferences_pk ` · ` workspace_id `, ` actor_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-preferences.ts#L22-L22) ` primaryKey({ name: 'preferences_pk', columns: [t.workspaceId, t.actorId] }) `
 
-- 체크 제약 ` preferences_values_object_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-preferences.ts#L23-L26)
+- 체크 제약 ` preferences_values_object_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-preferences.ts#L23-L26)
 
 ```ts
 check(
@@ -215,8 +214,8 @@ check(
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0077_platform_preferences.sql#L14-L14)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0077_platform_preferences.sql#L15-L15)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0077_platform_preferences.sql#L14-L14)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0077_platform_preferences.sql#L15-L15)
 
 ### 참조하는 쪽 테이블
 
@@ -224,25 +223,25 @@ check(
 
 ### 사용처 [#preferences-api]
 
-- ` GET /api/v1/platform/preferences ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/routes.ts#L211-L215)
+- ` GET /api/v1/platform/preferences ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/routes.ts#L211-L215)
 
 <details>
 <summary>테이블 쿼리까지의 호출 경로</summary>
 
 - ` GET /api/v1/platform/preferences `
-  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/preferences.ts#L67-L154) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/preferences.ts#L108-L119) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/modules/platform-port/preferences.ts#L111-L111)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/preferences.ts#L67-L154) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/preferences.ts#L108-L119) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/platform-port/preferences.ts#L111-L111)
 
 </details>
 
 ### 관련 마이그레이션 [#preferences-migrations]
 
-- [` 0077_platform_preferences.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0077_platform_preferences.sql)
+- [` 0077_platform_preferences.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0077_platform_preferences.sql)
 
 ## 기본 보기 [#saved_view_defaults]
 
-` saved_view_defaults ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L128-L143)
+` saved_view_defaults ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L128-L143)
 
-사용자별로 메뉴마다 기본으로 쓰는 저장한 보기를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
+사용자별로 메뉴마다 기본으로 쓰는 저장한 보기를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
 
 ### 열
 
@@ -255,13 +254,13 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` workspace_id `, ` actor_id `, ` menu_key ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L142-L142) ` primaryKey({ columns: [t.workspaceId, t.actorId, t.menuKey] }) `
+- 기본 키  · ` workspace_id `, ` actor_id `, ` menu_key ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L142-L142) ` primaryKey({ columns: [t.workspaceId, t.actorId, t.menuKey] }) `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L72-L72)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L73-L73)
-- [` platform.saved_views `](#saved_views) (` id `) ← ` view_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L74-L74)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L72-L72)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L73-L73)
+- [` platform.saved_views `](#saved_views) (` id `) ← ` view_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L74-L74)
 
 ### 참조하는 쪽 테이블
 
@@ -273,13 +272,13 @@ check(
 
 ### 관련 마이그레이션 [#saved_view_defaults-migrations]
 
-- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql)
+- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql)
 
 ## 그룹 구성원 [#saved_view_group_members]
 
-` saved_view_group_members ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L95-L112)
+` saved_view_group_members ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L95-L112)
 
-보기 그룹의 구성원과 관리자 여부(`is_member`, `is_manager`)를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
+보기 그룹의 구성원과 관리자 여부(`is_member`, `is_manager`)를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
 
 ### 열
 
@@ -292,16 +291,16 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` group_id `, ` actor_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L108-L108) ` primaryKey({ columns: [t.groupId, t.actorId] }) `
+- 기본 키  · ` group_id `, ` actor_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L108-L108) ` primaryKey({ columns: [t.groupId, t.actorId] }) `
 
-- 체크 제약 ` saved_view_group_members_any_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L110-L110) `` check('saved_view_group_members_any_check', sql`${t.isMember} or ${t.isManager}`) ``
+- 체크 제약 ` saved_view_group_members_any_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L110-L110) `` check('saved_view_group_members_any_check', sql`${t.isMember} or ${t.isManager}`) ``
 
-- 인덱스 ` saved_view_group_members_actor_idx ` · ` actor_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L87-L87) ` CREATE INDEX "saved_view_group_members_actor_idx" ON "platform"."saved_view_group_members" USING btree ("actor_id"); `
+- 인덱스 ` saved_view_group_members_actor_idx ` · ` actor_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L87-L87) ` CREATE INDEX "saved_view_group_members_actor_idx" ON "platform"."saved_view_group_members" USING btree ("actor_id"); `
 
 ### 참조하는 테이블
 
-- [` platform.saved_view_groups `](#saved_view_groups) (` id `) ← ` group_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L75-L75)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L76-L76)
+- [` platform.saved_view_groups `](#saved_view_groups) (` id `) ← ` group_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L75-L75)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L76-L76)
 
 ### 참조하는 쪽 테이블
 
@@ -313,13 +312,13 @@ check(
 
 ### 관련 마이그레이션 [#saved_view_group_members-migrations]
 
-- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql)
+- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql)
 
 ## 그룹 공유 보기 [#saved_view_group_shares]
 
-` saved_view_group_shares ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L114-L125)
+` saved_view_group_shares ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L114-L125)
 
-어떤 저장한 보기가 어떤 보기 그룹에 공유되었는지 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
+어떤 저장한 보기가 어떤 보기 그룹에 공유되었는지 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
 
 ### 열
 
@@ -330,12 +329,12 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` view_id `, ` group_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L124-L124) ` primaryKey({ columns: [t.viewId, t.groupId] }) `
+- 기본 키  · ` view_id `, ` group_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L124-L124) ` primaryKey({ columns: [t.viewId, t.groupId] }) `
 
 ### 참조하는 테이블
 
-- [` platform.saved_views `](#saved_views) (` id `) ← ` view_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L77-L77)
-- [` platform.saved_view_groups `](#saved_view_groups) (` id `) ← ` group_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L78-L78)
+- [` platform.saved_views `](#saved_views) (` id `) ← ` view_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L77-L77)
+- [` platform.saved_view_groups `](#saved_view_groups) (` id `) ← ` group_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L78-L78)
 
 ### 참조하는 쪽 테이블
 
@@ -347,13 +346,13 @@ check(
 
 ### 관련 마이그레이션 [#saved_view_group_shares-migrations]
 
-- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql)
+- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql)
 
 ## 보기 그룹 [#saved_view_groups]
 
-` saved_view_groups ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L78-L92)
+` saved_view_groups ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L78-L92)
 
-저장한 보기를 공유하는 그룹의 이름과 만든 사용자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
+저장한 보기를 공유하는 그룹의 이름과 만든 사용자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
 
 ### 열
 
@@ -367,19 +366,19 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L81-L81) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L81-L81) ` .primaryKey() `
 
-- 인덱스 ` saved_view_groups_workspace_idx ` · ` workspace_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L88-L88) ` CREATE INDEX "saved_view_groups_workspace_idx" ON "platform"."saved_view_groups" USING btree ("workspace_id"); `
+- 인덱스 ` saved_view_groups_workspace_idx ` · ` workspace_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L88-L88) ` CREATE INDEX "saved_view_groups_workspace_idx" ON "platform"."saved_view_groups" USING btree ("workspace_id"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L79-L79)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L80-L80)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L79-L79)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L80-L80)
 
 ### 참조하는 쪽 테이블
 
-- [` platform.saved_view_group_members `](#saved_view_group_members) (` group_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L75-L75)
-- [` platform.saved_view_group_shares `](#saved_view_group_shares) (` group_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L78-L78)
+- [` platform.saved_view_group_members `](#saved_view_group_members) (` group_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L75-L75)
+- [` platform.saved_view_group_shares `](#saved_view_group_shares) (` group_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L78-L78)
 
 ### 사용처 [#saved_view_groups-api]
 
@@ -387,13 +386,13 @@ check(
 
 ### 관련 마이그레이션 [#saved_view_groups-migrations]
 
-- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql)
+- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql)
 
 ## 보기 가져오기 기록 [#saved_view_imports]
 
-` saved_view_imports ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L147-L166)
+` saved_view_imports ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L147-L166)
 
-저장한 보기를 가져온 기록과 이전 키(`legacy_key`), 내용 해시, 만들어진 보기의 ID를 저장합니다. 테이블 선언의 주석은 보기가 삭제된 뒤에도 행을 남겨 같은 가져오기를 다시 실행해도 보기를 다시 만들지 않는다고 적습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
+저장한 보기를 가져온 기록과 이전 키(`legacy_key`), 내용 해시, 만들어진 보기의 ID를 저장합니다. 테이블 선언의 주석은 보기가 삭제된 뒤에도 행을 남겨 같은 가져오기를 다시 실행해도 보기를 다시 만들지 않는다고 적습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
 
 ### 열
 
@@ -409,14 +408,14 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` workspace_id `, ` actor_id `, ` import_token `, ` legacy_key ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L163-L163) ` primaryKey({ columns: [t.workspaceId, t.actorId, t.importToken, t.legacyKey] }) `
+- 기본 키  · ` workspace_id `, ` actor_id `, ` import_token `, ` legacy_key ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L163-L163) ` primaryKey({ columns: [t.workspaceId, t.actorId, t.importToken, t.legacyKey] }) `
 
-- 고유 인덱스 ` saved_view_imports_view_uq ` · ` view_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L89-L89) ` CREATE UNIQUE INDEX "saved_view_imports_view_uq" ON "platform"."saved_view_imports" USING btree ("view_id"); `
+- 고유 인덱스 ` saved_view_imports_view_uq ` · ` view_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L89-L89) ` CREATE UNIQUE INDEX "saved_view_imports_view_uq" ON "platform"."saved_view_imports" USING btree ("view_id"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L81-L81)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L82-L82)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L81-L81)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L82-L82)
 
 ### 참조하는 쪽 테이블
 
@@ -428,13 +427,13 @@ check(
 
 ### 관련 마이그레이션 [#saved_view_imports-migrations]
 
-- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql)
+- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql)
 
 ## 보기 공유 사용자 [#saved_view_people]
 
-` saved_view_people ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L65-L76)
+` saved_view_people ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L65-L76)
 
-저장한 보기를 함께 쓰는 사용자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
+저장한 보기를 함께 쓰는 사용자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
 
 ### 열
 
@@ -445,12 +444,12 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` view_id `, ` actor_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L75-L75) ` primaryKey({ columns: [t.viewId, t.actorId] }) `
+- 기본 키  · ` view_id `, ` actor_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L75-L75) ` primaryKey({ columns: [t.viewId, t.actorId] }) `
 
 ### 참조하는 테이블
 
-- [` platform.saved_views `](#saved_views) (` id `) ← ` view_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L83-L83)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L84-L84)
+- [` platform.saved_views `](#saved_views) (` id `) ← ` view_id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L83-L83)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L84-L84)
 
 ### 참조하는 쪽 테이블
 
@@ -462,13 +461,13 @@ check(
 
 ### 관련 마이그레이션 [#saved_view_people-migrations]
 
-- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql)
+- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql)
 
 ## 저장한 보기 [#saved_views]
 
-` saved_views ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L22-L63)
+` saved_views ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L22-L63)
 
-저장한 보기의 종류(`condition-set`, `menu-view`, `custom-group`), 메뉴, 이름, 본문(`content`), 공개 범위(`visibility_kind`), 승인 상태(`approval`)와 대기 중인 변경(`pending`)을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
+저장한 보기의 종류(`condition-set`, `menu-view`, `custom-group`), 메뉴, 이름, 본문(`content`), 공개 범위(`visibility_kind`), 승인 상태(`approval`)와 대기 중인 변경(`pending`)을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform-saved-views.ts" />
 
 ### 열
 
@@ -491,9 +490,9 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L25-L25) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L25-L25) ` .primaryKey() `
 
-- 체크 제약 ` saved_views_menu_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L50-L53)
+- 체크 제약 ` saved_views_menu_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L50-L53)
 
 ```ts
 check(
@@ -503,7 +502,7 @@ check(
 ```
 
 
-- 체크 제약 ` saved_views_visibility_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L54-L57)
+- 체크 제약 ` saved_views_visibility_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L54-L57)
 
 ```ts
 check(
@@ -513,7 +512,7 @@ check(
 ```
 
 
-- 체크 제약 ` saved_views_approval_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform-saved-views.ts#L58-L61)
+- 체크 제약 ` saved_views_approval_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform-saved-views.ts#L58-L61)
 
 ```ts
 check(
@@ -523,11 +522,11 @@ check(
 ```
 
 
-- 인덱스 ` saved_views_list_idx ` · ` workspace_id `, ` menu_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L85-L85) ` CREATE INDEX "saved_views_list_idx" ON "platform"."saved_views" USING btree ("workspace_id","menu_id"); `
+- 인덱스 ` saved_views_list_idx ` · ` workspace_id `, ` menu_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L85-L85) ` CREATE INDEX "saved_views_list_idx" ON "platform"."saved_views" USING btree ("workspace_id","menu_id"); `
 
-- 인덱스 ` saved_views_owner_idx ` · ` workspace_id `, ` owner_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L86-L86) ` CREATE INDEX "saved_views_owner_idx" ON "platform"."saved_views" USING btree ("workspace_id","owner_id"); `
+- 인덱스 ` saved_views_owner_idx ` · ` workspace_id `, ` owner_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L86-L86) ` CREATE INDEX "saved_views_owner_idx" ON "platform"."saved_views" USING btree ("workspace_id","owner_id"); `
 
-- 체크 제약 ` saved_views_kind_check ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0138_saved_view_custom_groups.sql#L5-L6)
+- 체크 제약 ` saved_views_kind_check ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0138_saved_view_custom_groups.sql#L5-L6)
 
 ```sql
 ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
@@ -537,14 +536,14 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L70-L70)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` owner_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L71-L71)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L70-L70)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` owner_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L71-L71)
 
 ### 참조하는 쪽 테이블
 
-- [` platform.saved_view_defaults `](#saved_view_defaults) (` view_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L74-L74)
-- [` platform.saved_view_group_shares `](#saved_view_group_shares) (` view_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L77-L77)
-- [` platform.saved_view_people `](#saved_view_people) (` view_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql#L83-L83)
+- [` platform.saved_view_defaults `](#saved_view_defaults) (` view_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L74-L74)
+- [` platform.saved_view_group_shares `](#saved_view_group_shares) (` view_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L77-L77)
+- [` platform.saved_view_people `](#saved_view_people) (` view_id `) → ` id ` · 삭제 동작 ` cascade ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql#L83-L83)
 
 ### 사용처 [#saved_views-api]
 
@@ -552,14 +551,14 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 
 ### 관련 마이그레이션 [#saved_views-migrations]
 
-- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0078_platform_saved_views.sql)
-- [` 0138_saved_view_custom_groups.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0138_saved_view_custom_groups.sql)
+- [` 0078_platform_saved_views.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0078_platform_saved_views.sql)
+- [` 0138_saved_view_custom_groups.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0138_saved_view_custom_groups.sql)
 
 ## 사용 기록 [#usage_events]
 
-` usage_events ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L19-L69)
+` usage_events ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L19-L69)
 
-화면 진입과 체류 사용 기록을 사용자, 메뉴, 경로(`path`), 체류 시간과 함께 저장합니다. 이름(`name`)은 `entry` 또는 `dwell`입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/platform.ts" />
+화면 진입과 체류 사용 기록을 사용자, 메뉴, 경로(`path`), 체류 시간과 함께 저장합니다. 이름(`name`)은 `entry` 또는 `dwell`입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/platform.ts" />
 
 ### 열
 
@@ -584,13 +583,13 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L22-L22) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L22-L22) ` .primaryKey() `
 
-- 체크 제약 ` usage_events_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L57-L57) `` check('usage_events_name_check', sql`${t.name} in ('entry', 'dwell')`) ``
+- 체크 제약 ` usage_events_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L57-L57) `` check('usage_events_name_check', sql`${t.name} in ('entry', 'dwell')`) ``
 
-- 체크 제약 ` usage_events_source_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L58-L58) `` check('usage_events_source_check', sql`${t.source} in ('main', 'board')`) ``
+- 체크 제약 ` usage_events_source_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L58-L58) `` check('usage_events_source_check', sql`${t.source} in ('main', 'board')`) ``
 
-- 체크 제약 ` usage_events_dwell_ms_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L63-L66)
+- 체크 제약 ` usage_events_dwell_ms_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L63-L66)
 
 ```ts
 check(
@@ -600,24 +599,24 @@ check(
 ```
 
 
-- 체크 제약 ` usage_events_stay_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/src/db/schema/platform.ts#L67-L67) `` check('usage_events_stay_check', sql`${t.stayId} is null or ${t.source} = 'board'`) ``
+- 체크 제약 ` usage_events_stay_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/platform.ts#L67-L67) `` check('usage_events_stay_check', sql`${t.stayId} is null or ${t.source} = 'board'`) ``
 
-- 인덱스 ` usage_events_summary_time_idx ` · ` workspace_id `, ` name `, ` received_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L44-L44) ` CREATE INDEX "usage_events_summary_time_idx" ON "platform"."usage_events" USING btree ("workspace_id","name","received_at"); `
+- 인덱스 ` usage_events_summary_time_idx ` · ` workspace_id `, ` name `, ` received_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L44-L44) ` CREATE INDEX "usage_events_summary_time_idx" ON "platform"."usage_events" USING btree ("workspace_id","name","received_at"); `
 
-- 인덱스 ` usage_events_summary_menu_idx ` · ` workspace_id `, ` name `, ` menu_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L45-L45) ` CREATE INDEX "usage_events_summary_menu_idx" ON "platform"."usage_events" USING btree ("workspace_id","name","menu_id"); `
+- 인덱스 ` usage_events_summary_menu_idx ` · ` workspace_id `, ` name `, ` menu_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L45-L45) ` CREATE INDEX "usage_events_summary_menu_idx" ON "platform"."usage_events" USING btree ("workspace_id","name","menu_id"); `
 
-- 고유 인덱스 ` usage_events_dwell_entered_uq ` · ` workspace_id `, ` actor_id `, ` session_id `, ` menu_id `, ` entered_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L46-L46) ` CREATE UNIQUE INDEX "usage_events_dwell_entered_uq" ON "platform"."usage_events" USING btree ("workspace_id","actor_id","session_id","menu_id","entered_at") WHERE "platform"."usage_events"."name" = 'dwell' and "platform"."usage_events"."stay_id" is null; `
+- 고유 인덱스 ` usage_events_dwell_entered_uq ` · ` workspace_id `, ` actor_id `, ` session_id `, ` menu_id `, ` entered_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L46-L46) ` CREATE UNIQUE INDEX "usage_events_dwell_entered_uq" ON "platform"."usage_events" USING btree ("workspace_id","actor_id","session_id","menu_id","entered_at") WHERE "platform"."usage_events"."name" = 'dwell' and "platform"."usage_events"."stay_id" is null; `
 
-- 고유 인덱스 ` usage_events_dwell_stay_uq ` · ` workspace_id `, ` actor_id `, ` session_id `, ` menu_id `, ` stay_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L47-L47) ` CREATE UNIQUE INDEX "usage_events_dwell_stay_uq" ON "platform"."usage_events" USING btree ("workspace_id","actor_id","session_id","menu_id","stay_id") WHERE "platform"."usage_events"."name" = 'dwell' and "platform"."usage_events"."stay_id" is not null; `
+- 고유 인덱스 ` usage_events_dwell_stay_uq ` · ` workspace_id `, ` actor_id `, ` session_id `, ` menu_id `, ` stay_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L47-L47) ` CREATE UNIQUE INDEX "usage_events_dwell_stay_uq" ON "platform"."usage_events" USING btree ("workspace_id","actor_id","session_id","menu_id","stay_id") WHERE "platform"."usage_events"."name" = 'dwell' and "platform"."usage_events"."stay_id" is not null; `
 
-- 체크 제약 ` usage_events_via_check ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0089_secret_paladin.sql#L2-L2) ` ALTER TABLE "platform"."usage_events" ADD CONSTRAINT "usage_events_via_check" CHECK ("platform"."usage_events"."via" is null or "platform"."usage_events"."via" in ('sidebar', 'switcher', 'palette', 'board', 'return', 'crossLink', 'drill', 'history', 'direct', 'link', 'paneOpen', 'paneReplace')); `
+- 체크 제약 ` usage_events_via_check ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0089_secret_paladin.sql#L2-L2) ` ALTER TABLE "platform"."usage_events" ADD CONSTRAINT "usage_events_via_check" CHECK ("platform"."usage_events"."via" is null or "platform"."usage_events"."via" in ('sidebar', 'switcher', 'palette', 'board', 'return', 'crossLink', 'drill', 'history', 'direct', 'link', 'paneOpen', 'paneReplace')); `
 
-- 인덱스 ` usage_events_next_from_idx ` · ` workspace_id `, ` name `, ` source `, ` from_menu_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0095_usage_events_next_from_idx.sql#L1-L1) ` CREATE INDEX "usage_events_next_from_idx" ON "platform"."usage_events" USING btree ("workspace_id","name","source","from_menu_id"); `
+- 인덱스 ` usage_events_next_from_idx ` · ` workspace_id `, ` name `, ` source `, ` from_menu_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0095_usage_events_next_from_idx.sql#L1-L1) ` CREATE INDEX "usage_events_next_from_idx" ON "platform"."usage_events" USING btree ("workspace_id","name","source","from_menu_id"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L42-L42)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L43-L43)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L42-L42)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql#L43-L43)
 
 ### 참조하는 쪽 테이블
 
@@ -629,6 +628,6 @@ check(
 
 ### 관련 마이그레이션 [#usage_events-migrations]
 
-- [` 0075_platform_usage_client_errors.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0075_platform_usage_client_errors.sql)
-- [` 0089_secret_paladin.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0089_secret_paladin.sql)
-- [` 0095_usage_events_next_from_idx.sql `](https://github.com/hjung3113/analytics-platform/blob/5f443aeff4ab5bba800ba19374b51366f81b370d/apps/platform-api/migrations/0095_usage_events_next_from_idx.sql)
+- [` 0075_platform_usage_client_errors.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0075_platform_usage_client_errors.sql)
+- [` 0089_secret_paladin.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0089_secret_paladin.sql)
+- [` 0095_usage_events_next_from_idx.sql `](https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0095_usage_events_next_from_idx.sql)

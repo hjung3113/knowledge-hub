@@ -2,7 +2,7 @@
   "bundle_id": "finding-p1",
   "target_doc_id": "features/finding",
   "repository": "hjung3113/analytics-platform",
-  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
   "locators": [
     {
       "ref": "web-route",
@@ -16,14 +16,14 @@
       "kind": "git",
       "path": "platform/findings/src/pages/FeatureFindings.tsx",
       "start_line": 11,
-      "end_line": 20
+      "end_line": 21
     },
     {
       "ref": "web-screen",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
-      "start_line": 211,
-      "end_line": 232
+      "start_line": 219,
+      "end_line": 238
     },
     {
       "ref": "web-list",
@@ -57,8 +57,8 @@
       "ref": "patch-transaction",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 168,
-      "end_line": 190
+      "start_line": 180,
+      "end_line": 202
     },
     {
       "ref": "list-repo",
@@ -92,7 +92,7 @@
       "ref": "rail-test",
       "kind": "git",
       "path": "apps/platform-e2e/tests/features-findings.spec.ts",
-      "start_line": 1,
+      "start_line": 14,
       "end_line": 25
     },
     {
@@ -169,15 +169,15 @@
       "ref": "list-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 127,
-      "end_line": 165
+      "start_line": 128,
+      "end_line": 166
     },
     {
       "ref": "detail-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 65,
-      "end_line": 81
+      "start_line": 66,
+      "end_line": 82
     },
     {
       "ref": "detail-repo",
@@ -190,36 +190,36 @@
       "ref": "patch-auth",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 199,
-      "end_line": 212
+      "start_line": 211,
+      "end_line": 224
     },
     {
       "ref": "owner-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 233,
-      "end_line": 256
+      "start_line": 245,
+      "end_line": 268
     },
     {
       "ref": "patch-owner-return",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 257,
-      "end_line": 272
+      "start_line": 269,
+      "end_line": 284
     },
     {
       "ref": "status-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 300,
-      "end_line": 329
+      "start_line": 312,
+      "end_line": 341
     },
     {
       "ref": "status-audit",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 331,
-      "end_line": 347
+      "start_line": 343,
+      "end_line": 359
     },
     {
       "ref": "lock-row",
@@ -246,8 +246,8 @@
       "ref": "web-drawer",
       "kind": "git",
       "path": "platform/findings/src/pages/FindingDrawer.tsx",
-      "start_line": 8,
-      "end_line": 13
+      "start_line": 9,
+      "end_line": 15
     },
     {
       "ref": "web-parts-query",
@@ -267,8 +267,8 @@
       "ref": "same-status",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 287,
-      "end_line": 298
+      "start_line": 299,
+      "end_line": 310
     },
     {
       "ref": "status-contract",
@@ -337,8 +337,8 @@
       "ref": "web-list-shell",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
-      "start_line": 353,
-      "end_line": 365
+      "start_line": 367,
+      "end_line": 379
     },
     {
       "ref": "web-evidence-links",
@@ -386,15 +386,15 @@
       "ref": "list-auth",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 100,
-      "end_line": 126
+      "start_line": 101,
+      "end_line": 127
     },
     {
       "ref": "auth-boundary",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/authorization.ts",
-      "start_line": 18,
-      "end_line": 98
+      "start_line": 19,
+      "end_line": 99
     },
     {
       "ref": "list-scope",
@@ -421,15 +421,15 @@
       "ref": "permission-decision",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 171,
-      "end_line": 194
+      "start_line": 220,
+      "end_line": 243
     },
     {
       "ref": "permission-loader",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 330,
-      "end_line": 363
+      "start_line": 394,
+      "end_line": 427
     },
     {
       "ref": "list-predicates",
@@ -456,22 +456,22 @@
       "ref": "status-check",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 274,
-      "end_line": 313
+      "start_line": 286,
+      "end_line": 325
     },
     {
       "ref": "patch-finish",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 349,
-      "end_line": 373
+      "start_line": 361,
+      "end_line": 385
     },
     {
       "ref": "before-replay",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 361,
-      "end_line": 369
+      "start_line": 373,
+      "end_line": 381
     },
     {
       "ref": "http-error-status",
@@ -484,8 +484,8 @@
       "ref": "owner-validate-call",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
-      "start_line": 214,
-      "end_line": 232
+      "start_line": 226,
+      "end_line": 244
     },
     {
       "ref": "owner-validate",

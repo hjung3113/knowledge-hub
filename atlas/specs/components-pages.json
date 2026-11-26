@@ -2,20 +2,20 @@
   "bundle_id": "components-pages-p1",
   "target_doc_id": "design-system/components",
   "repository": "hjung3113/analytics-platform",
-  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
   "locators": [
     {
       "ref": "git-index-l20",
       "kind": "git",
       "path": "packages/sdk/components/src/index.ts",
-      "start_line": 20
+      "start_line": 23
     },
     {
       "ref": "git-detaildrawer-l61-l77",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 61,
-      "end_line": 77
+      "start_line": 63,
+      "end_line": 88
     },
     {
       "ref": "git-detaildrawer-stories-l20",
@@ -35,14 +35,14 @@
       "kind": "git",
       "path": "platform/findings/src/pages/FeatureFindings.tsx",
       "start_line": 11,
-      "end_line": 20
+      "end_line": 21
     },
     {
       "ref": "git-findingdrawer-l8-l13",
       "kind": "git",
       "path": "platform/findings/src/pages/FindingDrawer.tsx",
-      "start_line": 8,
-      "end_line": 13
+      "start_line": 9,
+      "end_line": 15
     },
     {
       "ref": "git-featureevidence-l7-l14",
@@ -56,14 +56,14 @@
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
       "start_line": 32,
-      "end_line": 62
+      "end_line": 64
     },
     {
       "ref": "git-detaildrawer-l62-l98",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 62,
-      "end_line": 98
+      "start_line": 64,
+      "end_line": 109
     },
     {
       "ref": "git-detaildrawer-stories-l41-l45",
@@ -81,8 +81,8 @@
       "ref": "git-detaildrawer-l227-l230",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 227,
-      "end_line": 230
+      "start_line": 239,
+      "end_line": 242
     },
     {
       "ref": "git-detaildrawer-stories-l47-l48",
@@ -100,14 +100,14 @@
       "ref": "git-detaildrawer-l215",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 215
+      "start_line": 227
     },
     {
       "ref": "git-detaildrawer-l140-l150",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 140,
-      "end_line": 150
+      "start_line": 151,
+      "end_line": 162
     },
     {
       "ref": "git-detaildrawer-confirmclose-test-l46-l48",
@@ -120,7 +120,7 @@
       "ref": "git-detaildrawer-l101",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 101
+      "start_line": 112
     },
     {
       "ref": "git-detaildrawer-expansion-test-l18",
@@ -138,8 +138,8 @@
       "ref": "git-detaildrawer-l233-l247",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 233,
-      "end_line": 247
+      "start_line": 245,
+      "end_line": 259
     },
     {
       "ref": "git-detaildrawer-tabs-test-l67-l78",
@@ -152,8 +152,8 @@
       "ref": "git-detaildrawer-l255-l299",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 255,
-      "end_line": 299
+      "start_line": 267,
+      "end_line": 311
     },
     {
       "ref": "story-detail-drawer-docs",
@@ -164,13 +164,19 @@
       "ref": "git-detaildrawer-export",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 62
+      "start_line": 64
     },
     {
       "ref": "git-detaildrawer-l58",
       "kind": "git",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "start_line": 58
+      "start_line": 60
+    },
+    {
+      "ref": "prop-detaildrawer-closeonsuperseded",
+      "kind": "component_prop",
+      "component": "DetailDrawer",
+      "prop": "closeOnSuperseded"
     },
     {
       "ref": "prop-detaildrawer-context",
@@ -308,7 +314,7 @@
       "ref": "git-index-l100",
       "kind": "git",
       "path": "packages/sdk/ui/src/index.ts",
-      "start_line": 100
+      "start_line": 101
     },
     {
       "ref": "git-objectrow-l103-l149",
@@ -327,14 +333,14 @@
       "ref": "git-findingsscreen-l47",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
-      "start_line": 47
+      "start_line": 48
     },
     {
       "ref": "git-findingsscreen-l621-l655",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
-      "start_line": 621,
-      "end_line": 655
+      "start_line": 635,
+      "end_line": 669
     },
     {
       "ref": "git-objectrow-l9-l71",
@@ -537,7 +543,7 @@
       "ref": "git-index-l85",
       "kind": "git",
       "path": "packages/sdk/ui/src/index.ts",
-      "start_line": 85
+      "start_line": 86
     },
     {
       "ref": "git-detailpanelsectionnav-l24-l53",
@@ -672,7 +678,7 @@
       "ref": "git-index-l82",
       "kind": "git",
       "path": "packages/sdk/ui/src/index.ts",
-      "start_line": 82
+      "start_line": 83
     },
     {
       "ref": "git-callout-l4-l15",
@@ -710,8 +716,8 @@
       "ref": "git-request-access-button-l624-l643",
       "kind": "git",
       "path": "packages/feature/screens/src/components/request-access-button.tsx",
-      "start_line": 624,
-      "end_line": 643
+      "start_line": 662,
+      "end_line": 681
     },
     {
       "ref": "git-callout-l6-l65",
@@ -859,7 +865,7 @@
       "ref": "git-index-l102",
       "kind": "git",
       "path": "packages/sdk/ui/src/index.ts",
-      "start_line": 102
+      "start_line": 103
     },
     {
       "ref": "git-permissionblockedpanel-l8-l17",
@@ -892,15 +898,15 @@
       "ref": "git-findingsscreen-l538-l547",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
-      "start_line": 538,
-      "end_line": 547
+      "start_line": 552,
+      "end_line": 561
     },
     {
       "ref": "git-scopedlistdenialcard-l60-l88",
       "kind": "git",
       "path": "packages/feature/screens/src/components/ScopedListDenialCard.tsx",
-      "start_line": 60,
-      "end_line": 88
+      "start_line": 72,
+      "end_line": 100
     },
     {
       "ref": "git-permissionblockedpanel-l14-l102",
