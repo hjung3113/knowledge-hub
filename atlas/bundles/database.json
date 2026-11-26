@@ -1710,6 +1710,66 @@
       "path": "apps/platform-api/src/modules/voc-clusters/repo.ts",
       "start_line": 234,
       "end_line": 243
+    },
+    {
+      "ref": "database-permission-check-route",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L197-L230",
+      "content_hash": "sha256:245938a3adef24addfe820887e5268ca9aadf010774ba686842a013c66db4e37",
+      "path": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 197,
+      "end_line": 230
+    },
+    {
+      "ref": "database-permission-check-service-delegation",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L921-L924",
+      "content_hash": "sha256:f8d92b6bcc1dfb181f70753967201a93f5a004f14c8ccf466bf785fe03b11728",
+      "path": "apps/platform-api/src/modules/permissions/request-service.ts",
+      "start_line": 921,
+      "end_line": 924
+    },
+    {
+      "ref": "database-permission-check-target-state",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/request-target.ts#L61-L87",
+      "content_hash": "sha256:5b6c4cdf0233b6f2524a07cad19e09ce7df9a15d583d649331f9877d0633011d",
+      "path": "apps/platform-api/src/modules/permissions/request-target.ts",
+      "start_line": 61,
+      "end_line": 87
+    },
+    {
+      "ref": "database-permission-check-open-request-query",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/request-target.ts#L17-L39",
+      "content_hash": "sha256:112a49e96255ac0d1da5b1dc816788906288556d7c58422326bfc12341c49cfc",
+      "path": "apps/platform-api/src/modules/permissions/request-target.ts",
+      "start_line": 17,
+      "end_line": 39
+    },
+    {
+      "ref": "database-permission-requests-table-name",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L135-L140",
+      "content_hash": "sha256:5268d576b782756e85c8eed6b727b47a24b1ee84d17ee4acb8a65d40b7b4e84b",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 135,
+      "end_line": 140
     }
   ]
 }
