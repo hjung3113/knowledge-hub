@@ -1111,18 +1111,20 @@ import { register } from './modules/example/routes.js';
 export function buildServer(opts) {
   const app = Fastify();
   const db = drizzle({});
-  app.register(register, { db, enabled: opts.enabled });
+  app.register(register, { db, enabled: opts.enabled, other: opts.other });
 }
 """,
             entry: """
 import { buildServer } from './server.js';
 import { loadMenuDeclarationSetup } from './menu-declarations.js';
+function configure(value) { return value; }
 const menuDeclarations = loadMenuDeclarationSetup();
-const app = buildServer({
-  ...(menuDeclarations ? { enabled: menuDeclarations.enabled } : {}),
-});
 const other = configure({
   ...(menuDeclarations ? { enabled: true } : {}),
+});
+const app = buildServer({
+  ...(menuDeclarations ? { enabled: menuDeclarations.enabled } : {}),
+  other,
 });
 """,
         }
@@ -1134,11 +1136,12 @@ export function register(app, opts) {
   app.get('/present', () => { if (!opts.enabled) return; return opts.db.select().from(people); });
   app.get('/local', () => { const box = { ...(loadMenuDeclarationSetup() ? { enabled: true } : {}) }; if (box.enabled) return opts.db.select().from(people); });
   app.get('/proven', () => { const on = false; const box = { ...(on ? { enabled: true } : {}) }; if (box.enabled) return opts.db.select().from(people); });
+  app.get('/other', () => { if (opts.other.enabled) return opts.db.select().from(people); });
 }
-""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("absent", "present", "local", "proven")],
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("absent", "present", "local", "proven", "other")],
             mounts=mounts)
         self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/absent", "/present"])
-        self.assertEqual(catalog["route_trace"]["skipped"], {"no_table_operation": 1, "unresolved_call_or_branch": 1})
+        self.assertEqual(catalog["route_trace"]["skipped"], {"no_table_operation": 1, "unresolved_call_or_branch": 2})
 
     def test_shared_setup_survives_boot_forks_on_every_mount_and_reports_overrun(self):
         entry = "apps/platform-api/src/index.ts"
@@ -1166,6 +1169,9 @@ export function buildServer(opts) {{
   app.register(readRoutes, {{ prefix: '/b', via: step{depth - 1}.db, db: step{depth - 1}.db }});
   app.register(readRoutes, {{ prefix: '/c', via: step{depth - 1}.db, db: step{depth - 1}.db }});
   app.register(readRoutes, {{ prefix: '/over', extra: burn(), db }});
+  app.register(readRoutes, {{ extra: burn(), prefix: '/late', db }});
+  app.register(burn() ? readRoutes : readRoutes, {{ prefix: '/plugin', db }});
+  (burn() ? app : app).register(readRoutes, {{ prefix: '/recv', db }});
 }}
 """,
             entry: """
@@ -1182,14 +1188,51 @@ import { people } from '../../db/schema/parent.js';
 export function readRoutes(app, opts) {
   app.get('/people', () => opts.db.select().from(people));
   app.post('/api/v1/menu-query', () => {});
+  app.register(childRoutes, { prefix: '/child' });
 }
-""", [("app.get('/people'", "GET", f"/{name}/people") for name in ("a", "b", "c", "over")]
-            + [("app.post('/api/v1/menu-query'", "POST", "/api/v1/menu-query")],
+export function childRoutes(app, opts) {
+  app.get('/kid', () => opts.db.select().from(people));
+}
+""", [("app.get('/people'", "GET", f"/{name}/people") for name in ("a", "b", "c", "over", "late", "plugin", "recv")]
+            + [("app.get('/kid'", "GET", "/late/kid"),
+               ("app.post('/api/v1/menu-query'", "POST", "/api/v1/menu-query")],
             mounts=mounts)
         self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]],
                          ["/a/people", "/b/people", "/c/people"])
-        self.assertEqual(catalog["route_trace"]["skipped"], {"analysis_budget": 1, "menu_dispatch": 1})
+        self.assertEqual(catalog["route_trace"]["skipped"], {"analysis_budget": 5, "menu_dispatch": 1})
         self.assertNotIn("analysis_budget", catalog["route_trace"]["partial"])
+
+    def test_setup_cache_does_not_keep_a_later_property_write(self):
+        mounts = {SERVER: """
+import Fastify from 'fastify';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { register } from './modules/example/routes.js';
+export function buildServer() {
+  const app = Fastify();
+  const db = drizzle({});
+  const holder = { on: true };
+  const mid = { holder };
+  const deps = { holder };
+  const wrapped = { mid };
+  app.register(register, { prefix: '/before', db, deps, wrapped });
+  holder.on = false;
+  app.register(register, { prefix: '/after', db, deps, wrapped });
+}
+"""}
+        catalog = self.trace_fixture("""\
+import { people } from '../../db/schema/parent.js';
+export function register(app, opts) {
+  app.get('/later-write', () => opts.deps.holder.on ? opts.db.select().from(people) : 0);
+  app.get('/wrapped', () => opts.wrapped.mid.holder.on ? opts.db.select().from(people) : 0);
+}
+""", [("app.get('/later-write'", "GET", "/before/later-write"),
+      ("app.get('/wrapped'", "GET", "/before/wrapped"),
+      ("app.get('/later-write'", "GET", "/after/later-write"),
+      ("app.get('/wrapped'", "GET", "/after/wrapped")],
+            mounts=mounts)
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]],
+                         ["/before/later-write", "/before/wrapped"])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_call_or_branch": 2})
 
     def test_sql_extraction_ignores_non_operation_names_and_resolves_views(self):
         sql = """SELECT 'JOIN app.decoy' AS "JOIN app.quoted_decoy" FROM "App" . "report.view"

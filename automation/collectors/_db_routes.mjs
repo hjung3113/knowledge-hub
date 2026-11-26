@@ -178,6 +178,7 @@ class RouteTrace {
     this.supersets = new WeakSet();
     this.setupCache = new Map();
     this.setupCached = new Set();
+    this.overrunFiles = new Set();
     this.stepsExhausted = false;
     this.remaining = 16000;
   }
@@ -305,7 +306,8 @@ class RouteTrace {
     if (node.text === 'undefined' && !symbol?.declarations?.length) return undefined;
     if (!symbol) return DATA;
     // Consts seeded for mount setup keep the value from their declaration.
-    // Later registers must not pay to re-walk the same initializer.
+    // Later registers must not pay to re-walk the same initializer. The first
+    // read stores the value, including a read after the seed stopped early.
     if (this.setupCached.has(symbol) && this.setupCache.has(symbol)) return this.setupCache.get(symbol);
     if (this.active.has(symbol)) return OPAQUE;
     this.active.add(symbol);
@@ -1319,10 +1321,154 @@ class RouteTrace {
     }
   }
 
+  isBindingName(node) {
+    const parent = node.parent;
+    if (!parent || parent.name !== node) return false;
+    return ts.isVariableDeclaration(parent) || ts.isParameter(parent) || ts.isBindingElement(parent)
+      || ts.isFunctionDeclaration(parent) || ts.isFunctionExpression(parent)
+      || ts.isClassDeclaration(parent) || ts.isClassExpression(parent)
+      || ts.isCatchClause(parent) || ts.isTypeParameterDeclaration(parent);
+  }
+
+  isPropertyName(node) {
+    const parent = node.parent;
+    if (!parent || parent.name !== node) return false;
+    return ts.isPropertyAccessExpression(parent) || ts.isPropertyAssignment(parent)
+      || ts.isMethodDeclaration(parent) || ts.isGetAccessor(parent) || ts.isSetAccessor(parent)
+      || ts.isPropertyDeclaration(parent) || ts.isEnumMember(parent);
+  }
+
+  readSymbols(node) {
+    const reads = new Set();
+    const walk = (current) => {
+      if (!current || ts.isTypeNode(current)) return;
+      if (ts.isIdentifier(current)) {
+        if (!this.isBindingName(current) && !this.isPropertyName(current)) {
+          const symbol = this.bindings.symbol(current);
+          if (symbol) reads.add(symbol);
+        }
+        return;
+      }
+      ts.forEachChild(current, walk);
+    };
+    walk(node);
+    return reads;
+  }
+
+  symbolWrittenIn(symbol, fn) {
+    return this.bindings.writes.get(symbol)?.some(({ node }) => node.getSourceFile() === fn.getSourceFile()
+      && fn.pos <= node.pos && node.end <= fn.end) ?? false;
+  }
+
+  constInitializers(declaration, fn) {
+    if (!declaration || declaration.getSourceFile() !== fn.getSourceFile()) return undefined;
+    if (declaration.pos < fn.pos || declaration.end > fn.end) return undefined;
+    if (ts.isVariableDeclaration(declaration)) {
+      if (!(declaration.parent.flags & ts.NodeFlags.Const) || !declaration.initializer) return undefined;
+      return [declaration.initializer];
+    }
+    if (!ts.isBindingElement(declaration)) return undefined;
+    const variable = declaration.parent?.parent;
+    if (!variable || !ts.isVariableDeclaration(variable) || !(variable.parent.flags & ts.NodeFlags.Const)) {
+      return undefined;
+    }
+    if (variable.pos < fn.pos || variable.end > fn.end) return undefined;
+    const initializers = [];
+    if (variable.initializer) initializers.push(variable.initializer);
+    if (declaration.initializer) initializers.push(declaration.initializer);
+    return initializers.length ? initializers : undefined;
+  }
+
+  // A cached const is the value at its declaration. A later property write to
+  // an object it holds would stay invisible, so such a const is not cached.
+  setupDependsOnWrite(symbol, fn, seen) {
+    if (!symbol || seen.has(symbol)) return false;
+    seen.add(symbol);
+    if (this.symbolWrittenIn(symbol, fn)) return true;
+    const initializers = this.constInitializers(symbol.valueDeclaration ?? symbol.declarations?.[0], fn);
+    if (!initializers) return false;
+    for (const initializer of initializers) {
+      for (const read of this.readSymbols(initializer)) {
+        if (this.setupDependsOnWrite(read, fn, seen)) return true;
+      }
+    }
+    return false;
+  }
+
+  declarationOf(node) {
+    const symbol = this.bindings.symbol(node);
+    return symbol?.valueDeclaration ?? symbol?.declarations?.[0];
+  }
+
+  importedFunction(declaration) {
+    if (!(ts.isImportSpecifier(declaration) || ts.isImportClause(declaration))) return undefined;
+    const clause = ts.isImportSpecifier(declaration) ? declaration.parent.parent : declaration;
+    if (declaration.isTypeOnly || clause.isTypeOnly) return undefined;
+    const { module } = this.imported(declaration);
+    if (!module) return undefined;
+    const name = ts.isImportClause(declaration) ? 'default' : (declaration.propertyName ?? declaration.name).text;
+    return this.bindings.exported(module, name);
+  }
+
+  functionFromIdentifier(node) {
+    let declaration = this.declarationOf(node);
+    const seen = new Set();
+    while (declaration && !seen.has(declaration) && seen.size < 8) {
+      seen.add(declaration);
+      if (ts.isFunctionDeclaration(declaration) || ts.isFunctionExpression(declaration)
+        || ts.isArrowFunction(declaration)) return declaration;
+      if (ts.isVariableDeclaration(declaration)) {
+        const init = declaration.initializer && unwrapped(declaration.initializer);
+        if (init && (ts.isFunctionExpression(init) || ts.isArrowFunction(init))) return init;
+        if (init && ts.isIdentifier(init)) {
+          declaration = this.declarationOf(init);
+          continue;
+        }
+        return undefined;
+      }
+      if (ts.isExportSpecifier(declaration)) {
+        const local = this.bindings.checker.getExportSpecifierLocalTargetSymbol(declaration);
+        declaration = local?.valueDeclaration ?? local?.declarations?.[0];
+        continue;
+      }
+      const imported = this.importedFunction(declaration);
+      if (imported) {
+        declaration = imported;
+        continue;
+      }
+      return undefined;
+    }
+    return undefined;
+  }
+
+  syntacticPlugins(expression, seen = new Set()) {
+    const node = unwrapped(expression);
+    if (!node || seen.has(node)) return [];
+    seen.add(node);
+    if (ts.isFunctionExpression(node) || ts.isArrowFunction(node)) return [node];
+    if (ts.isIdentifier(node)) {
+      const fn = this.functionFromIdentifier(node);
+      return fn ? [fn] : [];
+    }
+    if (ts.isConditionalExpression(node)) {
+      return [...this.syntacticPlugins(node.whenTrue, seen), ...this.syntacticPlugins(node.whenFalse, seen)];
+    }
+    if (ts.isBinaryExpression(node) && [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.AmpersandAmpersandToken,
+      ts.SyntaxKind.QuestionQuestionToken].includes(node.operatorToken.kind)) {
+      return [...this.syntacticPlugins(node.left, seen), ...this.syntacticPlugins(node.right, seen)];
+    }
+    return [];
+  }
+
   seedSetup(fn, context) {
     // One evaluation of the function's consts, shared by every register.
     // Option evaluation used to re-walk each initializer, so a later mount
     // paid for every earlier branch and could exhaust its own step budget.
+    // A const whose initializer reads a symbol this function writes — directly,
+    // or through an object another const holds, including a property write —
+    // is not cached. The cache can also fill on the first later read, from a
+    // mount or a handler, when the seed stops early. That overrun still flags
+    // every mount.
     if (!fn?.body || !ts.isBlock(fn.body)) return;
     const names = [];
     const walk = (node) => {
@@ -1336,7 +1482,8 @@ class RouteTrace {
     walk(fn.body);
     for (const name of names) {
       const symbol = this.bindings.symbol(name);
-      if (symbol && !this.bindings.writes.get(symbol)?.length) this.setupCached.add(symbol);
+      if (symbol && !this.bindings.writes.get(symbol)?.length
+        && !this.setupDependsOnWrite(symbol, fn, new Set())) this.setupCached.add(symbol);
     }
     for (const name of names) {
       if (!this.step()) return;
@@ -1351,6 +1498,37 @@ class RouteTrace {
     const mounts = new Map();
     if (!root || !ts.isFunctionDeclaration(root)) return mounts;
 
+    const noteUnresolved = (fn, seen) => {
+      if (!fn || seen.has(fn)) return;
+      seen.add(fn);
+      if (!mounts.has(fn)) mounts.set(fn, []);
+      const list = mounts.get(fn);
+      if (!list.some((mount) => mount.prefixUnresolved)) {
+        list.push({
+          prefix: '',
+          context: { env: new Map(), chain: [], collect: false },
+          overrun: true,
+          prefixUnresolved: true,
+        });
+      }
+      for (const nested of this.bindings.mountCalls.get(fn) ?? []) {
+        if (!nested.arguments[0]) continue;
+        for (const child of this.syntacticPlugins(nested.arguments[0])) noteUnresolved(child, seen);
+      }
+    };
+    // The step budget ran out before this mount's receiver, plugin or prefix
+    // was known. Record the plugin (or, if it cannot be named, the call's
+    // file) so its routes stay analysis_budget instead of disappearing.
+    const noteBudget = (call, pluginFn, ancestors) => {
+      const found = (pluginFn ? [pluginFn] : this.syntacticPlugins(call.arguments[0]))
+        .filter((target) => target && !ancestors.has(target));
+      if (!found.length) {
+        this.overrunFiles.add(call.getSourceFile().fileName);
+        return;
+      }
+      const seen = new Set();
+      for (const target of found) noteUnresolved(target, seen);
+    };
     const visit = (fn, context, prefix, ancestors, inheritedOverrun) => {
       if (ancestors.has(fn) || ancestors.size >= 16) return;
       const parents = new Set([...ancestors, fn]);
@@ -1362,13 +1540,22 @@ class RouteTrace {
         if (!ts.isExpressionStatement(statement) || statement.parent !== fn.body) continue;
         this.remaining = 16000;
         this.stepsExhausted = false;
-        if (this.value(call.expression.expression, context) !== FASTIFY) continue;
+        if (this.value(call.expression.expression, context) !== FASTIFY) {
+          if (this.stepsExhausted) noteBudget(call, undefined, parents);
+          continue;
+        }
         const plugin = this.value(call.arguments[0], context);
-        if (!plugin?.fn || parents.has(plugin.fn)) continue;
+        if (!plugin?.fn || parents.has(plugin.fn)) {
+          if (this.stepsExhausted) noteBudget(call, plugin?.fn, parents);
+          continue;
+        }
         const setup = { ...context, collect: false, setupPoint: call };
         const options = call.arguments[1] ? this.value(call.arguments[1], setup) : { fields: new Map() };
         const suffix = this.member(options, 'prefix', context);
-        if (suffix !== undefined && (typeof suffix !== 'string' || suffix && !suffix.startsWith('/'))) continue;
+        if (suffix !== undefined && (typeof suffix !== 'string' || suffix && !suffix.startsWith('/'))) {
+          if (this.stepsExhausted) noteBudget(call, plugin.fn, parents);
+          continue;
+        }
         const mounted = prefix + (suffix ?? '').replace(/\/$/, '');
         const overrun = inheritedOverrun || this.stepsExhausted;
         const child = { env: new Map(plugin.env), chain: [], collect: false };
@@ -1396,6 +1583,7 @@ class RouteTrace {
     if (!this.bindings.files.has(route.file)) return 'outside_modules';
     const matches = [];
     let setupOverrun = false;
+    let unresolvedOverrun = false;
     for (const node of this.bindings.registrations.get(route.file)) {
       const at = location(node);
       if (at.line < route.start_line || at.end_line > route.end_line) continue;
@@ -1404,6 +1592,10 @@ class RouteTrace {
       const binding = this.bindings.symbol(receiver)?.valueDeclaration;
       if (!binding || !ts.isParameter(binding) || binding.parent.parameters[0] !== binding) continue;
       for (const mount of mounts.get(binding.parent) ?? []) {
+        if (mount.prefixUnresolved) {
+          unresolvedOverrun = true;
+          continue;
+        }
         const initial = { ...mount.context, env: new Map(mount.context.env), setupPoint: node };
         for (const context of this.registrationContexts(node, initial)) {
           const method = node.expression.name.text;
@@ -1429,7 +1621,7 @@ class RouteTrace {
     this.limits.clear();
     this.stepsExhausted = false;
     if (matches.length !== 1 || !matches[0].handler?.fn) {
-      if (setupOverrun) this.limit('analysis_budget');
+      if (setupOverrun || unresolvedOverrun || this.overrunFiles.has(route.file)) this.limit('analysis_budget');
       return 'unresolved_registration';
     }
     this.invoke(matches[0].handler, [DATA, DATA], { chain: [], collect: true }, true);
