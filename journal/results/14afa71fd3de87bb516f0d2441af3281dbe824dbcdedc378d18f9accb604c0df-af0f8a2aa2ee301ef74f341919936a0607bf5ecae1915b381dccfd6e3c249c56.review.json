@@ -1,0 +1,223 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l32-l62"
+      ],
+      "note": "변경 후 타입 선언에 선택적 boolean prop과 다른 등록자가 슬롯을 가져갈 때 닫는다는 JSDoc이 추가됐습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "prop-detaildrawer-onclose",
+        "prop-detaildrawer-isinlist",
+        "prop-detaildrawer-listfocusref",
+        "prop-detaildrawer-tabs",
+        "prop-detaildrawer-title",
+        "prop-detaildrawer-id",
+        "prop-detaildrawer-missing",
+        "prop-detaildrawer-identity",
+        "prop-detaildrawer-copypage",
+        "prop-detaildrawer-returnfocus",
+        "prop-detaildrawer-returnfocusref",
+        "prop-detaildrawer-onlistleave",
+        "prop-detaildrawer-tab",
+        "prop-detaildrawer-ontabchange",
+        "prop-detaildrawer-ontabrecover",
+        "prop-detaildrawer-titlelines",
+        "prop-detaildrawer-subtitle",
+        "prop-detaildrawer-headeractions",
+        "prop-detaildrawer-context",
+        "prop-detaildrawer-footer",
+        "prop-detaildrawer-fullpagehref"
+      ],
+      "note": "인용된 prop 메타데이터에서 선언 위치가 모두 2줄씩 내려갔으며, 타입과 선택 여부 및 분기별 필수·금지 조건은 그대로입니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l61-l77"
+      ],
+      "note": "변경 전에는 paneId가 null이나 undefined가 아닐 때만 옵션을 넘겼고, 콜백은 호출되면 조건 없이 최신 onClose를 실행했습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l61-l77",
+        "git-detaildrawer-l62-l98"
+      ],
+      "note": "변경 후 옵션 전달 조건과 localExpansion·scope 값이 일치합니다. 콜백은 superseded를 먼저 설정한 뒤, 명시적 닫기 옵션이 켜져 있거나 범위가 다르면 onClose를 호출하고 그 외에는 handedOff를 설정합니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "git-detaildrawer-l62-l98"
+      ],
+      "note": "같은 pane에서의 재개는 주석으로 설명되며, host가 있고 handedOff가 설정됐을 때 두 플래그를 초기화하는 코드는 확인됩니다. 재개 후 포커스 복귀와 목록 기반 닫기의 실제 동작은 이 발췌만으로 확인되지 않습니다.",
+      "suggested_correction": "주석은 같은 pane의 detail이 기본적으로 슬롯을 넘겨주고 다시 표시된다고 설명합니다(#3002). host가 있고 handedOff가 설정돼 있으면 useInsertionEffect가 handedOff와 superseded를 초기화합니다. 주석상 이 초기화는 새 content 수명에서 포커스 복귀와 목록 기반 닫기를 다시 허용하기 위한 것입니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l61-l77"
+      ],
+      "note": "변경 후 paneId 초기화에 `?? undefined`가 추가되어 null도 undefined로 정규화됩니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l140-l150"
+      ],
+      "note": "변경 전에는 해당 효과가 실행될 때마다 opener에 returnFocusRef의 현재 값을 우선 사용하고, 없으면 당시의 document.activeElement를 사용했습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l62-l98",
+        "git-detaildrawer-l140-l150",
+        "git-detaildrawer-l61-l77"
+      ],
+      "note": "부모가 소유한 opener ref를 DetailContent가 firstOpener로 받습니다. 값이 undefined일 때만 활성 요소를 저장하고, 복귀 대상은 returnFocusRef를 우선합니다. 부모 ref는 content 재마운트에도 유지됩니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-featurefindings-l11-l20"
+      ],
+      "note": "renderDetail의 두 번째 인자에서 listFocusRef를 구조 분해해, id가 null이 아닐 때 FindingDetailDrawer에 전달합니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-findingdrawer-l8-l13"
+      ],
+      "note": "listFocusRef는 선택 표시가 없는 RefObject<HTMLElement | null> prop이며, FeatureDetailDrawer에 같은 값이 전달됩니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-permissionblockedpanel-test-l286-l304"
+      ],
+      "note": "pending 카드 테스트의 부재 단언 대상만 ‘In review’에서 ‘Under review’로 바뀌었습니다. 상태 메시지 단언은 그대로입니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+      "proposal_hash": "sha256:3b69f9052facf2c442f8dc93bdce64abd2fd1c60ff791d0ea5f48910b14c05df",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "같은 범위와 다른 범위를 판정하는 useDetailPanelSlot의 scope 비교 및 sameScope 전달 구현, 그리고 #3002 이슈 본문.",
+    "closeOnSuperseded의 생성된 prop 메타데이터와 해당 동작을 소개하는 Storybook 항목이 있다면 대상 빌드의 index.json에 기록된 실제 Story ID.",
+    "같은 pane에서 슬롯을 넘긴 뒤 재개하는 경우, 다른 범위에서 슬롯을 가져가는 경우, closeOnSuperseded를 켠 경우를 검증하는 테스트와 대상 리비전의 실행 결과.",
+    "슬롯 재개 후 최초 트리거로 포커스를 복귀시키고 목록 이탈 시 다시 자동으로 닫는지 확인할 수 있는 DetailContent 구현 및 테스트 결과.",
+    "FindingsScreen이 listFocusRef를 생성·제공하는 코드와 FeatureDetailDrawer가 이를 최종 DetailDrawer에 전달하는 코드.",
+    "PermissionBlockedPanel의 pending 문구 변경 여부를 확인할 수 있는 렌더링 코드 또는 번역 리소스의 전후 내용과 해당 테스트 실행 결과."
+  ]
+}

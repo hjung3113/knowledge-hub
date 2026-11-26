@@ -1,0 +1,133 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "DetailDrawer 슬롯 핸드오프·포커스 복귀 변경 및 Findings listFocusRef 전달",
+  "status": "draft",
+  "source_revision": "97ffbe92262a4e89e3f6385c229a484b1d124344",
+  "sections": [
+    {
+      "heading": "DetailDrawer: 새 prop closeOnSuperseded",
+      "claims": [
+        {
+          "text": "DetailDrawerProps에 선택적 prop `closeOnSuperseded?: boolean`이 추가되었습니다. JSDoc 설명은 \"다른 등록자가 detail 슬롯을 가져가면 이 drawer를 닫는다\"입니다.",
+          "source_refs": [
+            "git-detaildrawer-l32-l62"
+          ]
+        },
+        {
+          "text": "이 prop 추가로 이후 prop 선언이 2줄씩 아래로 이동했습니다(예: onClose L55→L57, isInList L39→L41). 각 prop의 타입과 optional 여부는 변하지 않았습니다.",
+          "source_refs": [
+            "prop-detaildrawer-onclose",
+            "prop-detaildrawer-isinlist",
+            "prop-detaildrawer-listfocusref",
+            "prop-detaildrawer-tabs",
+            "prop-detaildrawer-title",
+            "prop-detaildrawer-id",
+            "prop-detaildrawer-missing",
+            "prop-detaildrawer-identity",
+            "prop-detaildrawer-copypage",
+            "prop-detaildrawer-returnfocus",
+            "prop-detaildrawer-returnfocusref",
+            "prop-detaildrawer-onlistleave",
+            "prop-detaildrawer-tab",
+            "prop-detaildrawer-ontabchange",
+            "prop-detaildrawer-ontabrecover",
+            "prop-detaildrawer-titlelines",
+            "prop-detaildrawer-subtitle",
+            "prop-detaildrawer-headeractions",
+            "prop-detaildrawer-context",
+            "prop-detaildrawer-footer",
+            "prop-detaildrawer-fullpagehref"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 슬롯 대체(superseded) 동작",
+      "claims": [
+        {
+          "text": "이전에는 paneId가 있을 때만 useDetailPanelSlot에 옵션을 넘겼고, onSuperseded가 호출되면 항상 drawer를 닫았습니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77"
+          ]
+        },
+        {
+          "text": "이제는 paneId가 있거나 closeOnSuperseded가 참이면 옵션을 넘깁니다. 옵션은 `localExpansion: paneId != null`, `scope: paneId`이며, onSuperseded는 `{ sameScope }` 인자를 받습니다. closeOnSuperseded가 참이거나 sameScope가 거짓이면 닫고, 그렇지 않으면 handedOff 상태로 표시만 합니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "git-detaildrawer-l62-l98"
+          ]
+        },
+        {
+          "text": "주석에 따르면 같은 pane의 detail은 기본적으로 슬롯을 넘겨주고 다시 이어서 표시됩니다(#3002). 슬롯이 돌아오면(host 존재 + handedOff) useInsertionEffect에서 handedOff와 superseded를 초기화합니다. 그 결과 새 content 수명 동안 포커스 복귀와 목록 기반 닫기가 다시 동작합니다.",
+          "source_refs": [
+            "git-detaildrawer-l62-l98"
+          ]
+        },
+        {
+          "text": "paneId는 이제 `useHostPlatformOptional()?.paneId ?? undefined`로 null을 undefined로 정규화합니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 포커스 복귀 대상(opener) 유지",
+      "claims": [
+        {
+          "text": "이전에는 content 효과 안에서 opener를 `returnFocusRef?.current ?? document.activeElement`로 매번 계산했습니다.",
+          "source_refs": [
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "이제 DetailDrawer가 `opener` ref를 소유하고 DetailContent에 `opener` prop(내부명 firstOpener)으로 전달합니다. 최초 열림 시 한 번만 document.activeElement를 저장하며, opener는 `returnFocusRef?.current ?? firstOpener.current`로 결정됩니다. 주석에 따르면 이 값은 핸드오프 후 content가 다시 마운트되어도 유지됩니다.",
+          "source_refs": [
+            "git-detaildrawer-l62-l98",
+            "git-detaildrawer-l140-l150",
+            "git-detaildrawer-l61-l77"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Findings 페이지: listFocusRef 전달",
+      "claims": [
+        {
+          "text": "FeatureFindings의 renderDetail 콜백이 두 번째 인자에서 `listFocusRef`를 꺼내 FindingDetailDrawer에 전달합니다.",
+          "source_refs": [
+            "git-featurefindings-l11-l20"
+          ]
+        },
+        {
+          "text": "FindingDetailDrawer는 필수 prop `listFocusRef: RefObject<HTMLElement | null>`을 받아 FeatureDetailDrawer에 그대로 넘깁니다.",
+          "source_refs": [
+            "git-findingdrawer-l8-l13"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PermissionBlockedPanel 테스트",
+      "claims": [
+        {
+          "text": "card 레이아웃 pending 상태 테스트에서 화면에 없어야 하는 텍스트 단언이 'In review'에서 'Under review'로 바뀌었습니다.",
+          "source_refs": [
+            "git-permissionblockedpanel-test-l286-l304"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "useDetailPanelSlot의 `scope` 옵션과 onSuperseded의 `sameScope` 값이 어떻게 계산되는지는 제공된 소스에 없습니다.",
+    "closeOnSuperseded에 대한 prop 메타데이터 ref, Story ID, 테스트는 제공되지 않았습니다.",
+    "FeatureDetailDrawer가 listFocusRef를 받아 DetailDrawer로 전달하는지는 변경된 발췌에 없어 확인할 수 없습니다.",
+    "FindingsScreen의 renderDetail이 listFocusRef를 어디서 제공하는지는 확인할 수 없습니다.",
+    "#3002 이슈의 내용은 소스에 없습니다.",
+    "PermissionBlockedPanel 테스트 문구 변경이 컴포넌트 문구 변경을 반영한 것인지는 알 수 없습니다.",
+    "이 변경들의 런타임 동작이나 테스트 통과 여부는 소스만으로 확인할 수 없습니다."
+  ],
+  "review_required": true
+}
