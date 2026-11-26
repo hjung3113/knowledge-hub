@@ -1,6 +1,7 @@
 """Render the database reference pages from the catalog and reviewed prose."""
 
 from collections import Counter, defaultdict
+from datetime import date
 from html import escape, unescape
 import json
 from pathlib import Path
@@ -27,10 +28,14 @@ KINDS = {
     "unique_index": "고유 인덱스", "index": "인덱스", "check": "체크 제약",
 }
 SOURCE_LINK = re.compile(
-    r'https://github\.com/[^/]+/[^/]+/blob/[a-f0-9]{40}/([^\s)#]+)(?:#L(\d+)(?:-L(\d+))?)?'
-    r'|<SourceRef kind="git" repo="[^"]+" rev="[a-f0-9]{40}" path="([^"]+)"'
+    r'https://github\.com/([^/]+/[^/]+)/blob/([a-f0-9]{40})/([^\s)#]+)(?:#L(\d+)(?:-L(\d+))?)?'
+    r'|<SourceRef kind="git" repo="([^"]+)" rev="([a-f0-9]{40})" path="([^"]+)"'
     r'(?: lines="L(\d+)(?:-L(\d+))?")? />'
 )
+PAGE = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.S)
+STATUS_FIELDS = re.compile(r"(?m)^(status|verified_at|feature_bundle|source_repository|source_revision): (.*)$")
+CARRY_METADATA = re.compile(r"(?m)^(?:status|verified_at|source_revision): .*\n?")
+
 
 
 def code(text):
@@ -59,12 +64,12 @@ def cited(text, refs, sources, *, compact=False):
     return text + " " + links
 
 
-def frontmatter(title, description, catalog, status, date):
+def frontmatter(title, description, catalog):
     return "\n".join([
         "---", f"title: {title}", f"description: {description}", "full: true",
-        f"status: {status}", "feature_bundle: database",
+        "status: draft", "feature_bundle: database",
         f"source_repository: {catalog['repository']}", f"source_revision: {catalog['revision']}",
-        *([f"verified_at: {date}"] if status == "verified" else []), "---",
+        "---",
     ])
 
 
@@ -327,7 +332,37 @@ def view_notes(catalog, schema):
                    f"{source_link('뷰 선언', definition, catalog)}")
 
 
-def schema_page(schema, catalog, sources, prose, status, date):
+def route_coverage(catalog):
+    trace = catalog.get("route_trace", {"total": 0, "traced": 0, "skipped": {}, "partial": {}})
+    skipped_kinds = {
+        "menu_dispatch": "메뉴 포트",
+        "outside_modules": "수집 범위 밖 등록",
+        "unresolved_registration": "핸들러 등록 미해결",
+        "unresolved_call_or_branch": "호출·분기 미해결",
+        "no_table_operation": "확인된 테이블 연산 없음",
+    }
+    partial_kinds = {
+        "analysis_budget": "분석 한도",
+        "dynamic_loop": "동적 반복",
+        "exception_handler": "예외 처리 분기",
+        "recursive_call": "재귀 호출",
+        "unresolved_branch": "분기 미해결",
+        "unresolved_call": "호출 미해결",
+        "unsupported_effect": "할당·부수 효과 미해결",
+        "unsupported_statement": "지원 밖 구문",
+    }
+    skipped = ", ".join(f"{skipped_kinds[kind]} {count}개" for kind, count in sorted(trace["skipped"].items()))
+    partial = ", ".join(f"{partial_kinds[kind]} {count}개" for kind, count in sorted(trace["partial"].items()))
+    return (
+        f"전체 API {trace['total']}개 중 {trace['traced']}개에서 테이블 연산을 확인했고 "
+        f"{trace['total'] - trace['traced']}개는 사용처에서 생략했습니다"
+        f"{f'({skipped})' if skipped else ''}. "
+        + (f"연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: {partial}). " if partial else "")
+        + "이 수치는 전체 API 카탈로그 기준입니다."
+    )
+
+
+def schema_page(schema, catalog, sources, prose):
     tables = [table for table in catalog["tables"].values() if table["schema"] == schema]
     roles = {table["name"]: prose.get(f"{schema}_tables", {}).get(table["name"], {"label": table["name"], "text": ""})
              for table in tables}
@@ -350,41 +385,17 @@ def schema_page(schema, catalog, sources, prose, status, date):
     if loose and sections:
         names = ", ".join(f"{roles[name]['label']}({code(name)})" for name in loose)
         relations.append(f"이 스키마 안에서 외래 키로 연결되지 않는 테이블은 {names}입니다.")
-    trace = catalog.get("route_trace", {"total": 0, "traced": 0, "skipped": {}, "partial": {}})
-    skipped_kinds = {
-        "menu_dispatch": "메뉴 포트",
-        "outside_modules": "수집 범위 밖 등록",
-        "unresolved_registration": "핸들러 등록 미해결",
-        "unresolved_call_or_branch": "호출·분기 미해결",
-        "no_table_operation": "확인된 테이블 연산 없음",
-    }
-    partial_kinds = {
-        "analysis_budget": "분석 한도",
-        "dynamic_loop": "동적 반복",
-        "exception_handler": "예외 처리 분기",
-        "recursive_call": "재귀 호출",
-        "unresolved_branch": "분기 미해결",
-        "unresolved_call": "호출 미해결",
-        "unsupported_effect": "할당·부수 효과 미해결",
-        "unsupported_statement": "지원 밖 구문",
-    }
-    skipped = ", ".join(f"{skipped_kinds[kind]} {count}개" for kind, count in sorted(trace["skipped"].items()))
-    partial = ", ".join(f"{partial_kinds[kind]} {count}개" for kind, count in sorted(trace["partial"].items()))
     usage = [
         "사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, "
         "서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, "
         "트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. "
         "대기·반환·명시적으로 실행된 쿼리만 집계합니다. "
         f"메뉴 포트({code('POST /api/v1/menu-query')}, {code('POST /api/v1/menu-action')})는 추적 범위에서 제외합니다. "
-        f"전체 API {trace['total']}개 중 {trace['traced']}개에서 테이블 연산을 확인했고 "
-        f"{trace['total'] - trace['traced']}개는 사용처에서 생략했습니다"
-        f"{f'({skipped})' if skipped else ''}. "
-        + (f"연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: {partial}). " if partial else "")
-        + "이 수치는 전체 API 카탈로그 기준입니다.",
+        + route_coverage(catalog),
         *view_notes(catalog, schema),
     ]
     return "\n\n".join([
-        frontmatter(f"{schema} 스키마", prose["page_descriptions"][schema], catalog, status, date),
+        frontmatter(f"{schema} 스키마", prose["page_descriptions"][schema], catalog),
         "역할 설명은 고정 커밋 " + code(catalog['revision'][:7]) + "의 구현을 기준으로 합니다.",
         *([cited(role, prose["schemas"][schema][2], sources)] if role else []),
         "[테이블 목록으로 이동](#table-index)",
@@ -397,13 +408,11 @@ def schema_page(schema, catalog, sources, prose, status, date):
     ]) + "\n"
 
 
-def render(catalog, bundle, *, verification=None):
+def render(catalog, bundle):
     prose = json.loads(PROSE_PATH.read_text(encoding="utf-8"))
     if bundle["revision"] != catalog["revision"] or bundle["repository"] != catalog["repository"]:
         raise ValueError("Database bundle revision/repository disagrees with the catalog")
     sources = {row["ref"]: row for row in bundle["sources"] if row["kind"] == "git"}
-    default = ("verified", bundle["collected_at"].split("T")[0])
-    verification = verification or {}
     tables = catalog["tables"]
     counts = Counter(row["schema"] for row in tables.values())
     summary = prose["database"]
@@ -418,8 +427,7 @@ def render(catalog, bundle, *, verification=None):
                      owner.replace(" ", "\u00a0"), str(counts[schema]),
                      "—" if schema == "core" else str(relations[schema, "core"])))
     overview = [
-        frontmatter("데이터베이스", "플랫폼 데이터베이스의 스키마와 테이블 관계", catalog,
-                    *verification.get("index.mdx", default)),
+        frontmatter("데이터베이스", "플랫폼 데이터베이스의 스키마와 테이블 관계", catalog),
         cited(summary["text"], summary["sources"], sources),
         "## 스키마 목록",
         f"스키마 {len(catalog['schemas'])}개 · 테이블 {len(tables)}개 · SQL 마이그레이션 {len(catalog['migrations'])}개",
@@ -431,33 +439,48 @@ def render(catalog, bundle, *, verification=None):
     ]
     return {
         "index.mdx": "\n\n".join(overview) + "\n",
-        **{f"{schema}.mdx": schema_page(schema, catalog, sources, prose,
-                                      *verification.get(f"{schema}.mdx", default)) for schema in pages},
+        **{f"{schema}.mdx": schema_page(schema, catalog, sources, prose) for schema in pages},
         "meta.json": "{\n  \"title\": \"데이터베이스\",\n  \"pages\": " + json.dumps(pages) + "\n}\n",
     }
 
 
-def page_verification(root, name):
-    """Preserve the sync workflow's review status in later regenerations."""
-    page = root / DOC_DIR / name
-    if not page.is_file():
+def mark_verified(content, verified_at):
+    matter, body = PAGE.fullmatch(content).groups()
+    matter = matter.replace("\nstatus: draft\n", "\nstatus: verified\n", 1)
+    return f"---\n{matter}\nverified_at: {verified_at}\n---\n{body}"
+
+
+def verified_date(content, bundle):
+    """Read an explicit reviewed status from a page at the prior bundle pin."""
+    page = PAGE.fullmatch(content)
+    if not page:
         return None
-    matter = page.read_text(encoding="utf-8").split("---", 2)[1]
-    status = re.search(r"(?m)^status: (draft|verified)$", matter)
-    verified_at = re.search(r"(?m)^verified_at: (\d{4}-\d{2}-\d{2})$", matter)
-    if not status or (status[1] == "verified" and not verified_at):
-        raise ValueError(f"Invalid database verification metadata: {name}")
-    return status[1], verified_at[1] if verified_at else None
+    fields = STATUS_FIELDS.findall(page[1])
+    metadata = dict(fields)
+    if len(metadata) != len(fields) or any(metadata.get(key) != value for key, value in {
+        "status": "verified",
+        "feature_bundle": "database",
+        "source_repository": bundle["repository"],
+        "source_revision": bundle["revision"],
+    }.items()):
+        return None
+    value = metadata.get("verified_at", "")
+    try:
+        return value if date.fromisoformat(value).isoformat() == value else None
+    except ValueError:
+        return None
 
 
-def evidence_comparison(catalog, bundle, read_blob):
-    """Compare generated claims and cited bytes without their Git coordinates."""
+def normalize_evidence(text, catalog, read_blob):
+    """Replace locators at this pin with citation hashes so true moves compare equal."""
     revision = catalog["revision"]
 
     def cite(match):
-        url_path, first, last, typed_path, typed_first, typed_last = match.groups()
-        path = url_path or unescape(typed_path)
-        first, last = first or typed_first, last or typed_last
+        url_repo, url_rev, url_path, url_first, url_last, repo, rev, path, first, last = match.groups()
+        if (url_repo or repo, url_rev or rev) != (catalog["repository"], revision):
+            return match[0]
+        path = url_path or unescape(path)
+        first, last = url_first or first, url_last or last
         data = read_blob(revision, path)
         if first:
             lines = split_lines_keepends(data)
@@ -465,18 +488,25 @@ def evidence_comparison(catalog, bundle, read_blob):
             if not 1 <= int(first) <= end <= len(lines):
                 raise ValueError(f"Database citation outside {path} at {revision}")
             data = b"".join(lines[int(first) - 1:end])
-        return content_hash(data)
+        return f"[git evidence: {content_hash(data)}]"
 
-    # The shared collector coverage counter is informational and independent of
-    # the evidence for each schema. Only the page's own route rows are compared.
-    pages = render(dict(catalog, route_trace={"total": 0, "traced": 0, "skipped": {}, "partial": {}}), bundle)
-    page_evidence = {
-        name: SOURCE_LINK.sub(cite, content.split("---", 2)[2]).replace(code(revision[:7]), code("revision"))
-        for name, content in pages.items() if name.endswith(".mdx")
-    }
-    routes = {
-        (table, route): SOURCE_LINK.sub(cite, "\n".join([handler, *chains]))
+    return SOURCE_LINK.sub(cite, text)
+
+
+def page_claim(content, catalog, read_blob):
+    """Compare published prose and evidence, including the title and description."""
+    matter, body = PAGE.fullmatch(content).groups()
+    revision = catalog["revision"][:7]
+    basis = "역할 설명은 고정 커밋 {}의 구현을 기준으로 합니다."
+    body = body.replace(basis.format(code(revision)), basis.format(code("revision")), 1)
+    # This exact generated rollup describes the whole API, independent of this page's route rows.
+    body = body.replace(route_coverage(catalog), "[API coverage totals]", 1)
+    return CARRY_METADATA.sub("", matter), normalize_evidence(body, catalog, read_blob)
+
+
+def route_evidence(catalog, read_blob):
+    return {
+        (table, route): normalize_evidence("\n".join([handler, *chains]), catalog, read_blob)
         for table, row in catalog["tables"].items() if row["schema"] in pages_of(catalog)
         for route, (_, handler, chains) in route_usage(row, catalog).items()
     }
-    return page_evidence, routes

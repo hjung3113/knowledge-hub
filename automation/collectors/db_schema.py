@@ -19,7 +19,7 @@ from ._db_routes import TRACE_INPUT, trace_routes
 from ._git import validate_revision
 from ._sql_views import CREATE_VIEW_RE, _mask_sql, _statement_end, extract_views
 from .glossary import ROOT, write_or_check
-from .db_schema_docs import CATALOG_DIR, DOC_DIR, evidence_comparison, page_verification, pages_of, render
+from .db_schema_docs import CATALOG_DIR, DOC_DIR, mark_verified, page_claim, render, route_evidence, verified_date
 from .snapshot import dump_json
 
 SCHEMA_DIR = "apps/platform-api/src/db/schema"
@@ -640,27 +640,36 @@ def is_database_input(path):
                           and path.endswith(".ts") and "/__tests__/" not in path and not path.endswith(".test.ts")))
 
 
-def verification_for(repo, baseline, catalog, bundle):
-    names = ["index.mdx", *(f"{schema}.mdx" for schema in pages_of(catalog))]
-    verification = {name: state for name in names if (state := page_verification(baseline, name))}
+def verification_for(repo, baseline, catalog, bundle, pages):
     prior_bundle_path = baseline / "atlas/bundles/database.json"
-    if not prior_bundle_path.is_file():
-        return verification, []
+    prior_catalog_path = baseline / CATALOG_DIR / "catalog.json"
+    if not prior_bundle_path.is_file() or not prior_catalog_path.is_file():
+        return {}, []
     prior_bundle = json.loads(prior_bundle_path.read_text(encoding="utf-8"))
-    if prior_bundle["revision"] == bundle["revision"]:
-        return verification, []
-    prior_snapshots = baseline / "atlas/snapshots" / bundle["repository"].split("/")[1]
-    prior_catalog = collect(repo, prior_snapshots, prior_bundle["revision"])
+    prior_catalog = json.loads(prior_catalog_path.read_text(encoding="utf-8"))
+    if any(prior_catalog[key] != prior_bundle[key] for key in ("repository", "revision")):
+        raise ValueError("Database baseline catalog and bundle disagree")
 
     @cache
     def blob(revision, path):
         return read_pinned(repo, revision, path).encode("utf-8")
 
-    old_pages, old_routes = evidence_comparison(prior_catalog, prior_bundle, blob)
-    new_pages, new_routes = evidence_comparison(catalog, bundle, blob)
-    for name in names:
-        if name not in old_pages or old_pages[name] != new_pages[name]:
-            verification[name] = ("draft", None)
+    verification = {}
+    for name, candidate in pages.items():
+        prior_page = baseline / DOC_DIR / name
+        if not name.endswith(".mdx") or not prior_page.is_file():
+            continue
+        published = prior_page.read_text(encoding="utf-8")
+        date = verified_date(published, prior_bundle)
+        if date and page_claim(published, prior_catalog, blob) == page_claim(candidate, catalog, blob):
+            verification[name] = date
+
+    if prior_bundle["revision"] == bundle["revision"]:
+        return verification, []
+    # Recollect the old routes with the current collector for the route-change summary.
+    prior_snapshots = baseline / "atlas/snapshots" / bundle["repository"].split("/")[1]
+    old_routes = route_evidence(collect(repo, prior_snapshots, prior_bundle["revision"]), blob)
+    new_routes = route_evidence(catalog, blob)
     route_changes = []
     for table, route in sorted(old_routes.keys() | new_routes.keys()):
         key = table, route
@@ -674,9 +683,12 @@ def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None):
     """Validate both output directories before writing generated assets."""
     catalog = collect(repo, snapshots, bundle["revision"])
     root = baseline if baseline is not None else out
-    verification, route_changes = verification_for(repo, root, catalog, bundle)
+    pages = render(catalog, bundle)
+    verification, route_changes = verification_for(repo, root, catalog, bundle, pages)
+    for name, date in verification.items():
+        pages[name] = mark_verified(pages[name], date)
     outputs = {
-        DOC_DIR: render(catalog, bundle, verification=verification),
+        DOC_DIR: pages,
         CATALOG_DIR: {"catalog.json": dump_json(catalog)},
     }
     if baseline is not None or not check:
