@@ -24,7 +24,7 @@ from automation.render import one_line, render_proposal
 from automation.sync.artifacts import input_hash, write_json
 from automation.sync.inspect import inspect
 from automation.sync.pages import DOCS, index_refs
-from automation.sync.publish import Runner, pr_body, publish
+from automation.sync.publish import Runner, artifact_files, pr_body, publish
 from scripts.validate_docs import validate
 
 
@@ -33,6 +33,7 @@ REPOSITORY = "hjung3113/analytics-platform"
 BATCH = "2026-11-25"
 SNAPSHOTS = Path("atlas/snapshots/analytics-platform")
 POLICY = Path("automation/policy/sources.json")
+PLATFORM_MODEL = Path("atlas/models/platform/platform.c4")
 
 
 def git(root, *args):
@@ -450,6 +451,56 @@ class InspectTests(unittest.TestCase):
         inspect(self.repo, REPOSITORY, self.head, self.hub, second, BATCH)
         self.assertEqual({path.relative_to(result): path.read_bytes() for path in result.rglob("*") if path.is_file()},
                          {path.relative_to(second): path.read_bytes() for path in second.rglob("*") if path.is_file()})
+
+    def likec4_fixture(self, path, line):
+        self.spec("review", [locator("edit", "edited.ts", 2), locator("diagram", path, line)])
+        page = DOCS / "features/review.mdx"
+        write(self.hub, page, (
+            f"---\ntitle: Diagram\nstatus: draft\nsource_repository: {REPOSITORY}\n"
+            f"source_revision: {self.base}\nfeature_bundle: review\n---\n\n"
+            '<LikeC4 model="platform" viewId="index" label="Diagram" />\n'
+        ))
+        url = f"https://github.com/{REPOSITORY}/blob/{self.base}/{path}#L{line}"
+        write(self.hub, PLATFORM_MODEL, (
+            "specification {\n  element system\n}\n"
+            "model {\n  example = system 'Example' {\n"
+            "    metadata {\n      evidenceStatus 'verified'\n    }\n"
+            f"    link {url}\n"
+            "  }\n}\nviews {\n  view index {\n    include *\n  }\n}\n"
+        ))
+        return page
+
+    def test_publish_repins_likec4_citation_with_the_page(self):
+        page = self.likec4_fixture("rename.ts", 2)
+        out = self.path / "result"
+        inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        _, files, removals = artifact_files(out)
+        self.assertFalse(removals)
+        projected = self.path / "projected"
+        shutil.copytree(self.hub, projected)
+        for path, content in files.items():
+            target = projected / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+        self.assertIn(f"source_revision: {self.head}", (projected / page).read_text())
+        self.assertEqual(validate(projected / DOCS, evidence_root=projected), [])
+        model = (self.hub / PLATFORM_MODEL).read_bytes()
+        self.assertEqual(files[PLATFORM_MODEL], model.replace(
+            f"{self.base}/rename.ts#L2".encode(), f"{self.head}/moved.ts#L3".encode(),
+        ))
+
+    def test_publish_refuses_changed_or_missing_likec4_evidence(self):
+        self.likec4_fixture("edited.ts", 2)
+        out = self.path / "result"
+        with self.assertRaisesRegex(ValueError, r"LikeC4.*edited\.ts#L2.*cited bytes changed"):
+            inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertFalse(out.exists())
+
+        self.likec4_fixture("edited.ts", 4)
+        self.spec("review", [locator("edit", "edited.ts", 2)])
+        with self.assertRaisesRegex(ValueError, r"LikeC4.*edited\.ts#L4.*citation is missing"):
+            inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertFalse(out.exists())
 
     def test_missing_overrides_review_and_writes_only_reports(self):
         self.spec("missing", [locator("gone", "edited.ts", 4)])

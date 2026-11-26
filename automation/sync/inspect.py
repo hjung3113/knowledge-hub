@@ -25,6 +25,7 @@ from automation.sync.artifacts import (
 )
 from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
 from automation.sync.inputs import analyze_source, changed_paths, git, range_commits, with_legacy_view_hashes
+from automation.sync.likec4 import repin_platform_model
 from automation.sync.pages import DOCS, LOG, change_summary, index_refs, repin_page, sync_log_navigation
 
 
@@ -309,6 +310,7 @@ def inspect(repo, repository, head, root, out, batch_date):
         result = work / "result"
         result.mkdir()
         if decision == "publish":
+            repin_platform_model(root, result / "tree", impact, repo, base_blobs, head_blobs, renames)
             prepare_tree(root, result, snapshots, relative_snapshots, specs, impact, repo, policy, components)
             old_snapshots = snapshot_directory(result, impact, "old")
             shutil.copytree(base_dir, old_snapshots)
