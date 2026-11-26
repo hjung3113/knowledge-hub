@@ -42,33 +42,6 @@ const choice = (values) => {
 };
 const ARRAY_CHOICE_LIMIT = 8;
 
-function rootIdentifier(node) {
-  let cursor = unwrapped(node);
-  while (cursor && !ts.isIdentifier(cursor)) {
-    if (ts.isPropertyAccessExpression(cursor) || ts.isElementAccessExpression(cursor)
-      || ts.isNonNullExpression(cursor) || ts.isParenthesizedExpression(cursor)
-      || ts.isAsExpression(cursor) || ts.isTypeAssertionExpression(cursor)
-      || ts.isSatisfiesExpression(cursor)) cursor = unwrapped(cursor.expression);
-    else if (ts.isPrefixUnaryExpression(cursor) && cursor.operator === ts.SyntaxKind.ExclamationToken) {
-      cursor = unwrapped(cursor.operand);
-    } else if (ts.isCallExpression(cursor)) {
-      const callee = unwrapped(cursor.expression);
-      cursor = ts.isPropertyAccessExpression(callee) || ts.isElementAccessExpression(callee)
-        ? unwrapped(callee.expression) : undefined;
-    } else return undefined;
-  }
-  return cursor && ts.isIdentifier(cursor) ? cursor : undefined;
-}
-
-function callInitialized(bindings, node) {
-  const root = rootIdentifier(node);
-  const declaration = root && bindings.symbol(root)?.valueDeclaration;
-  if (!declaration || !ts.isVariableDeclaration(declaration) || !(declaration.parent.flags & ts.NodeFlags.Const)
-    || !declaration.initializer) return false;
-  let init = unwrapped(declaration.initializer);
-  if (ts.isAwaitExpression(init)) init = unwrapped(init.expression);
-  return Boolean(init && (ts.isCallExpression(init) || ts.isNewExpression(init)));
-}
 const nameOf = (node) => node && (ts.isIdentifier(node) || ts.isStringLiteralLike(node)
   || ts.isNumericLiteral(node)) ? node.text : undefined;
 
@@ -407,26 +380,9 @@ class RouteTrace {
     let open = false;
     for (const property of node.properties) {
       if (ts.isSpreadAssignment(property)) {
-        // A call-initialized const is not evaluated here: the factory would run
-        // again for every route, and its result is not a literal object.
         const expression = unwrapped(property.expression);
-        if (ts.isConditionalExpression(expression) && callInitialized(this.bindings, expression.condition)) {
-          const objects = [expression.whenTrue, expression.whenFalse].map(unwrapped);
-          if (objects.every((item) => ts.isObjectLiteralExpression(item)
-            && item.properties.every((entry) => nameOf(entry.name) !== undefined))) {
-            const present = new Map();
-            for (const item of objects) {
-              for (const entry of item.properties) {
-                const key = nameOf(entry.name);
-                present.set(key, (present.get(key) ?? 0) + 1);
-              }
-            }
-            for (const [key, count] of present) {
-              fields.set(key, count < objects.length ? choice([DATA, undefined]) : DATA);
-            }
-            continue;
-          }
-        }
+        const sides = this.fixedSpreadSides(expression);
+        if (sides && this.spreadFixedConditional(expression, sides, fields, context, node)) continue;
         const value = this.value(property.expression, context);
         const variants = alternatives(value);
         const known = variants.every((item) => item?.fields && !item.open
@@ -438,43 +394,6 @@ class RouteTrace {
               item?.fields?.has(key) ? this.member(item, key, context) : fields.get(key))));
           }
         } else {
-          // Conditional spreads with fixed keys cannot overwrite other fields.
-          // A key present on one side only is absent on the other.
-          if (ts.isConditionalExpression(expression)) {
-            const objects = [expression.whenTrue, expression.whenFalse].map(unwrapped);
-            if (objects.every((item) => ts.isObjectLiteralExpression(item)
-              && item.properties.every((entry) => nameOf(entry.name) !== undefined))) {
-              const test = truth(this.value(expression.condition, context));
-              if (test === true || test === false) {
-                const chosen = this.value(test ? expression.whenTrue : expression.whenFalse, context);
-                if (chosen?.fields && !chosen.open) {
-                  for (const [key, field] of chosen.fields) fields.set(key, field);
-                  continue;
-                }
-              } else if (test !== OPAQUE) {
-                const left = this.fork(context);
-                const right = this.fork(context);
-                const present = this.value(expression.whenTrue, left);
-                const absent = this.value(expression.whenFalse, right);
-                this.merge(context, [left, right]);
-                if (present?.fields && absent?.fields && !present.open && !absent.open) {
-                  const keys = new Set([...present.fields.keys(), ...absent.fields.keys()]);
-                  for (const key of keys) {
-                    fields.set(key, choice([
-                      present.fields.has(key) ? present.fields.get(key) : undefined,
-                      absent.fields.has(key) ? absent.fields.get(key) : undefined,
-                    ]));
-                  }
-                  continue;
-                }
-              }
-              for (const item of objects) {
-                for (const entry of item.properties) fields.set(nameOf(entry.name), OPAQUE);
-              }
-              if (test === OPAQUE) this.limits.add('unresolved_branch');
-              continue;
-            }
-          }
           // An opaque spread can overwrite earlier properties.
           for (const key of fields.keys()) fields.set(key, OPAQUE);
           open = true;
@@ -494,6 +413,91 @@ class RouteTrace {
       }
     }
     return { fields, open };
+  }
+
+  fixedSpreadSides(expression) {
+    if (!ts.isConditionalExpression(expression)) return null;
+    const sides = [expression.whenTrue, expression.whenFalse].map(unwrapped);
+    return sides.every((item) => ts.isObjectLiteralExpression(item)
+      && item.properties.every((entry) => nameOf(entry.name) !== undefined)) ? sides : null;
+  }
+
+  spreadFixedConditional(expression, sides, fields, context, node) {
+    // Evaluate the condition before inventing keys. A proven side contributes
+    // its field values; runtime data forks. Only an unresolved condition can
+    // fall back, and only for the entry file's buildServer argument.
+    const test = truth(this.value(expression.condition, context));
+    if (test === true || test === false) {
+      const chosen = this.value(test ? expression.whenTrue : expression.whenFalse, context);
+      if (chosen?.fields && !chosen.open) {
+        for (const [key, field] of chosen.fields) fields.set(key, field);
+        return true;
+      }
+    } else if (test !== OPAQUE) {
+      const left = this.fork(context);
+      const right = this.fork(context);
+      const present = this.value(expression.whenTrue, left);
+      const absent = this.value(expression.whenFalse, right);
+      this.merge(context, [left, right]);
+      if (present?.fields && absent?.fields && !present.open && !absent.open) {
+        const keys = new Set([...present.fields.keys(), ...absent.fields.keys()]);
+        for (const key of keys) {
+          fields.set(key, choice([
+            present.fields.has(key) ? present.fields.get(key) : undefined,
+            absent.fields.has(key) ? absent.fields.get(key) : undefined,
+          ]));
+        }
+        return true;
+      }
+    } else if (this.isBootConfig(node, context)) {
+      this.spreadBootConfig(sides, fields, context);
+      return true;
+    } else {
+      this.unresolvedWrites(expression.whenTrue, context);
+      this.unresolvedWrites(expression.whenFalse, context);
+    }
+    for (const item of sides) {
+      for (const entry of item.properties) fields.set(nameOf(entry.name), OPAQUE);
+    }
+    if (test === OPAQUE) this.limits.add('unresolved_branch');
+    return true;
+  }
+
+  isBootConfig(node, context) {
+    const parent = node.parent;
+    if (node.getSourceFile().fileName !== ENTRY || !ts.isCallExpression(parent) || parent.arguments[0] !== node) {
+      return false;
+    }
+    const root = this.bindings.exported(SERVER, 'buildServer');
+    return Boolean(root && this.value(unwrapped(parent.expression), context)?.fn === root);
+  }
+
+  spreadBootConfig(sides, fields, context) {
+    // loadMenuDeclarationSetup lives outside the traced module set and reads
+    // MENU_DECLARATIONS_FILE. On the buildServer argument the four conditions
+    // menuDeclarations and menuDeclarations?.scopeCatalog / scopeResolver /
+    // timeDomainAssertions stay unresolved. Each key is that deployment
+    // configuration or absent, not a proven value. sourceAssembly.sourceReadPort
+    // is traced and takes the general fork above, not this fallback. Not a
+    // pattern for any other call-initialized spread.
+    const present = new Map();
+    for (const side of sides) {
+      const value = this.value(side, context);
+      const entries = value?.fields && !value.open
+        ? [...value.fields]
+        : side.properties.flatMap((entry) => {
+          const key = nameOf(entry.name);
+          return key === undefined ? [] : [[key, DATA]];
+        });
+      for (const [key, field] of entries) {
+        if (!present.has(key)) present.set(key, []);
+        present.get(key).push(field === OPAQUE ? DATA : field);
+      }
+    }
+    for (const [key, values] of present) {
+      const field = choice(values);
+      fields.set(key, values.length < sides.length ? choice([field, undefined]) : field);
+    }
   }
 
   fork(context) {
@@ -656,8 +660,33 @@ class RouteTrace {
         } else context.env.set(key, choice(flat));
         continue;
       }
-      context.env.set(key, OPAQUE);
+      context.env.set(key, this.mergeValue(values));
     }
+  }
+
+  mergeValue(values, stack = new Set()) {
+    if (values.every((value) => value === values[0])) return values[0];
+    // One unresolved alternative blocks the binding. A resolved fork must not.
+    if (values.some((value) => alternatives(value).some((item) => item === OPAQUE))) return OPAQUE;
+    if (values.some((value) => value?.fields && this.invalidObjects.has(value.fields))) return OPAQUE;
+    if (values.every((value) => value?.fields && !value.open)) {
+      if (values.some((value) => stack.has(value))) return choice(values);
+      for (const value of values) stack.add(value);
+      try {
+        const fields = new Map();
+        for (const name of new Set(values.flatMap((value) => [...value.fields.keys()]))) {
+          fields.set(name, this.mergeValue(values.map((value) =>
+            value.fields.has(name) ? value.fields.get(name) : undefined), stack));
+        }
+        const origin = values[0].origin;
+        const sameOrigin = origin && values.every((value) =>
+          JSON.stringify(value.origin ?? null) === JSON.stringify(origin));
+        return sameOrigin ? { fields, open: false, origin } : { fields, open: false };
+      } finally {
+        for (const value of values) stack.delete(value);
+      }
+    }
+    return choice(values);
   }
 
   invalidate(value, seen = new Set()) {
@@ -911,10 +940,9 @@ class RouteTrace {
       const checked = node.questionDotToken ? value : receiver;
       if (checked == null) return undefined;
       if (checked === OPAQUE) {
-        // The receiver may be missing. ?? can still take a proven nullish
-        // fallback; the call itself stays unresolved, not runtime data.
-        this.limits.add('unresolved_call');
-        return choice([undefined, OPAQUE]);
+        // `?.` says the author considered a missing receiver. It is not proof
+        // that an unresolved receiver is nullish, so ?? must not take a fallback.
+        return this.limit('unresolved_call');
       }
       if (checked?.choice && !(known && Object.hasOwn(known, 'value'))) {
         const results = [];
@@ -925,8 +953,7 @@ class RouteTrace {
             continue;
           }
           if (item === OPAQUE) {
-            this.limits.add('unresolved_call');
-            results.push(choice([undefined, OPAQUE]));
+            results.push(this.limit('unresolved_call'));
             continue;
           }
           const fork = this.fork(context);

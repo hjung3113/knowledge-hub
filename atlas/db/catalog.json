@@ -3543,6 +3543,149 @@
           }
         },
         {
+          "method": "PATCH",
+          "route": "/vocs/:id",
+          "handler": {
+            "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+            "line": 130,
+            "end_line": 210
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/voc/service.ts",
+              "line": 85,
+              "end_line": 101
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 22,
+              "end_line": 456
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 435,
+              "end_line": 454
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 50,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 55,
+              "end_line": 76
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 452,
+              "end_line": 452
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 33,
+              "end_line": 434
+            },
+            {
+              "path": "apps/platform-api/src/modules/auth/actor-lookup.ts",
+              "line": 41,
+              "end_line": 47
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/auth/actor-lookup.ts",
+            "line": 44,
+            "end_line": 44
+          }
+        },
+        {
+          "method": "PATCH",
+          "route": "/vocs/:id",
+          "handler": {
+            "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+            "line": 130,
+            "end_line": 210
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/voc/service.ts",
+              "line": 85,
+              "end_line": 101
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 22,
+              "end_line": 456
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 435,
+              "end_line": 454
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 50,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 55,
+              "end_line": 76
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 452,
+              "end_line": 452
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 33,
+              "end_line": 434
+            },
+            {
+              "path": "apps/platform-api/src/modules/notifications/dispatcher.ts",
+              "line": 27,
+              "end_line": 70
+            },
+            {
+              "path": "apps/platform-api/src/modules/notifications/dispatcher.ts",
+              "line": 30,
+              "end_line": 69
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/notifications/dispatcher.ts",
+            "line": 43,
+            "end_line": 46
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api-tokens/service",
+          "handler": {
+            "path": "apps/platform-api/src/modules/api-tokens/routes.ts",
+            "line": 96,
+            "end_line": 114
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 85,
+              "end_line": 458
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 120,
+              "end_line": 182
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+            "line": 136,
+            "end_line": 136
+          }
+        },
+        {
           "method": "POST",
           "route": "/api/v1/log-explorer/export",
           "handler": {
@@ -8174,6 +8317,37 @@
         },
         {
           "method": "POST",
+          "route": "/api-tokens",
+          "handler": {
+            "path": "apps/platform-api/src/modules/api-tokens/routes.ts",
+            "line": 57,
+            "end_line": 74
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 85,
+              "end_line": 458
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 120,
+              "end_line": 182
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 146,
+              "end_line": 180
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+            "line": 148,
+            "end_line": 148
+          }
+        },
+        {
+          "method": "POST",
           "route": "/api-tokens/:id/revoke",
           "handler": {
             "path": "apps/platform-api/src/modules/api-tokens/routes.ts",
@@ -8232,6 +8406,37 @@
             "path": "apps/platform-api/src/modules/api-tokens/service.ts",
             "line": 282,
             "end_line": 282
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api-tokens/service",
+          "handler": {
+            "path": "apps/platform-api/src/modules/api-tokens/routes.ts",
+            "line": 96,
+            "end_line": 114
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 85,
+              "end_line": 458
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 120,
+              "end_line": 182
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 146,
+              "end_line": 180
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+            "line": 148,
+            "end_line": 148
           }
         },
         {
@@ -9177,6 +9382,67 @@
           }
         },
         {
+          "method": "PATCH",
+          "route": "/vocs/:id",
+          "handler": {
+            "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+            "line": 130,
+            "end_line": 210
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/voc/service.ts",
+              "line": 85,
+              "end_line": 101
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 22,
+              "end_line": 456
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 435,
+              "end_line": 454
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 50,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 55,
+              "end_line": 76
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 452,
+              "end_line": 452
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 33,
+              "end_line": 434
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+              "line": 38,
+              "end_line": 65
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+              "line": 39,
+              "end_line": 62
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+            "line": 53,
+            "end_line": 53
+          }
+        },
+        {
           "method": "POST",
           "route": "/analytics-areas",
           "handler": {
@@ -9300,6 +9566,47 @@
         },
         {
           "method": "POST",
+          "route": "/api-tokens",
+          "handler": {
+            "path": "apps/platform-api/src/modules/api-tokens/routes.ts",
+            "line": 57,
+            "end_line": 74
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 85,
+              "end_line": 458
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 120,
+              "end_line": 182
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 146,
+              "end_line": 180
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+              "line": 38,
+              "end_line": 65
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+              "line": 39,
+              "end_line": 62
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+            "line": 53,
+            "end_line": 53
+          }
+        },
+        {
+          "method": "POST",
           "route": "/api-tokens/:id/revoke",
           "handler": {
             "path": "apps/platform-api/src/modules/api-tokens/routes.ts",
@@ -9321,6 +9628,47 @@
               "path": "apps/platform-api/src/modules/api-tokens/service.ts",
               "line": 263,
               "end_line": 301
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+              "line": 38,
+              "end_line": 65
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+              "line": 39,
+              "end_line": 62
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+            "line": 53,
+            "end_line": 53
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api-tokens/service",
+          "handler": {
+            "path": "apps/platform-api/src/modules/api-tokens/routes.ts",
+            "line": 96,
+            "end_line": 114
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 85,
+              "end_line": 458
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 120,
+              "end_line": 182
+            },
+            {
+              "path": "apps/platform-api/src/modules/api-tokens/service.ts",
+              "line": 146,
+              "end_line": 180
             },
             {
               "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
@@ -13550,6 +13898,68 @@
             "path": "apps/platform-api/src/modules/entity-links/repo.ts",
             "line": 330,
             "end_line": 341
+          }
+        },
+        {
+          "method": "GET",
+          "route": "/tasks",
+          "handler": {
+            "path": "apps/platform-api/src/modules/tasks/routes.ts",
+            "line": 80,
+            "end_line": 104
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 375,
+              "end_line": 1309
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 1117,
+              "end_line": 1199
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/repo.ts",
+              "line": 428,
+              "end_line": 442
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/tasks/repo.ts",
+            "line": 434,
+            "end_line": 440
+          }
+        },
+        {
+          "method": "GET",
+          "route": "/tasks",
+          "handler": {
+            "path": "apps/platform-api/src/modules/tasks/routes.ts",
+            "line": 80,
+            "end_line": 104
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 375,
+              "end_line": 1309
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 1117,
+              "end_line": 1199
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/repo.ts",
+              "line": 443,
+              "end_line": 449
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/tasks/repo.ts",
+            "line": 444,
+            "end_line": 447
           }
         },
         {
@@ -28277,6 +28687,112 @@
         },
         {
           "method": "PATCH",
+          "route": "/vocs/:id",
+          "handler": {
+            "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+            "line": 130,
+            "end_line": 210
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/voc/service.ts",
+              "line": 85,
+              "end_line": 101
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 22,
+              "end_line": 456
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 435,
+              "end_line": 454
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 50,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 55,
+              "end_line": 76
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 452,
+              "end_line": 452
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 33,
+              "end_line": 434
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 24,
+              "end_line": 31
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read-service.ts",
+              "line": 57,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read/detail.ts",
+              "line": 49,
+              "end_line": 492
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read/detail.ts",
+              "line": 335,
+              "end_line": 352
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read/detail.ts",
+              "line": 57,
+              "end_line": 96
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/authorization.ts",
+              "line": 92,
+              "end_line": 94
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/scope-service.ts",
+              "line": 38,
+              "end_line": 48
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 600,
+              "end_line": 616
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 619,
+              "end_line": 659
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 613,
+              "end_line": 614
+            },
+            {
+              "path": "apps/platform-api/src/modules/managed-systems/read-projections.ts",
+              "line": 9,
+              "end_line": 17
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/managed-systems/read-projections.ts",
+            "line": 12,
+            "end_line": 12
+          }
+        },
+        {
+          "method": "PATCH",
           "route": "/vocs/:id/description",
           "handler": {
             "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
@@ -34382,63 +34898,6 @@
       ],
       "unparsed": [],
       "apis": [
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/bootstrap",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 122,
-            "end_line": 134
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/auth/session-service.ts",
-              "line": 120,
-              "end_line": 475
-            },
-            {
-              "path": "apps/platform-api/src/modules/auth/session-service.ts",
-              "line": 421,
-              "end_line": 437
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/auth/session-service.ts",
-            "line": 424,
-            "end_line": 424
-          }
-        },
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/bootstrap",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 122,
-            "end_line": 134
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/auth/session-service.ts",
-              "line": 120,
-              "end_line": 475
-            },
-            {
-              "path": "apps/platform-api/src/modules/auth/session-service.ts",
-              "line": 421,
-              "end_line": 437
-            },
-            {
-              "path": "apps/platform-api/src/modules/auth/session-service.ts",
-              "line": 124,
-              "end_line": 138
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/auth/session-service.ts",
-            "line": 128,
-            "end_line": 128
-          }
-        },
         {
           "method": "GET",
           "route": "/me",
@@ -78798,250 +79257,6 @@
         },
         {
           "method": "GET",
-          "route": "/api/v1/platform/bootstrap",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 122,
-            "end_line": 134
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/session-snapshot.ts",
-              "line": 26,
-              "end_line": 66
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/session-snapshot.ts",
-              "line": 27,
-              "end_line": 65
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 103,
-              "end_line": 123
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 117,
-              "end_line": 118
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 227,
-              "end_line": 255
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 278,
-              "end_line": 326
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 433,
-              "end_line": 502
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 452,
-            "end_line": 452
-          }
-        },
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/notices",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
-            "line": 51,
-            "end_line": 56
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 91,
-              "end_line": 99
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 262,
-              "end_line": 274
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 145,
-              "end_line": 170
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 204,
-              "end_line": 220
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 209,
-              "end_line": 213
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 220,
-              "end_line": 243
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 216,
-              "end_line": 218
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 395,
-              "end_line": 427
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 404,
-            "end_line": 404
-          }
-        },
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/session-state",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 137,
-            "end_line": 140
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/session-snapshot.ts",
-              "line": 26,
-              "end_line": 66
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/session-snapshot.ts",
-              "line": 27,
-              "end_line": 65
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 103,
-              "end_line": 123
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 117,
-              "end_line": 118
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 227,
-              "end_line": 255
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 278,
-              "end_line": 326
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 433,
-              "end_line": 502
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 452,
-            "end_line": 452
-          }
-        },
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/usage-summary",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 187,
-            "end_line": 191
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 259,
-              "end_line": 620
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 326,
-              "end_line": 450
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 262,
-              "end_line": 274
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 145,
-              "end_line": 170
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 204,
-              "end_line": 220
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 209,
-              "end_line": 213
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 220,
-              "end_line": 243
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 216,
-              "end_line": 218
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 395,
-              "end_line": 427
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 404,
-            "end_line": 404
-          }
-        },
-        {
-          "method": "GET",
           "route": "/dashboard/analytics-areas",
           "handler": {
             "path": "apps/platform-api/src/modules/dashboard/routes.ts",
@@ -83108,336 +83323,6 @@
               "path": "apps/platform-api/src/modules/log-knowledge/import-actions.ts",
               "line": 91,
               "end_line": 96
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 220,
-              "end_line": 243
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 216,
-              "end_line": 218
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 395,
-              "end_line": 427
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 404,
-            "end_line": 404
-          }
-        },
-        {
-          "method": "POST",
-          "route": "/api/v1/platform/access-directory/search",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 167,
-            "end_line": 172
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/access-directory.ts",
-              "line": 146,
-              "end_line": 202
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/access-directory.ts",
-              "line": 147,
-              "end_line": 199
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 262,
-              "end_line": 274
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 145,
-              "end_line": 170
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 204,
-              "end_line": 220
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 209,
-              "end_line": 213
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 220,
-              "end_line": 243
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 216,
-              "end_line": 218
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 395,
-              "end_line": 427
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 404,
-            "end_line": 404
-          }
-        },
-        {
-          "method": "POST",
-          "route": "/api/v1/platform/audit-trail/search",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 143,
-            "end_line": 148
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/audit-service.ts",
-              "line": 75,
-              "end_line": 156
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/audit-service.ts",
-              "line": 78,
-              "end_line": 124
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 262,
-              "end_line": 274
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 145,
-              "end_line": 170
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 204,
-              "end_line": 220
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 209,
-              "end_line": 213
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 220,
-              "end_line": 243
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 216,
-              "end_line": 218
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 395,
-              "end_line": 427
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 404,
-            "end_line": 404
-          }
-        },
-        {
-          "method": "POST",
-          "route": "/api/v1/platform/notices/delete",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
-            "line": 62,
-            "end_line": 74
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 115,
-              "end_line": 227
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 262,
-              "end_line": 274
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 145,
-              "end_line": 170
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 204,
-              "end_line": 220
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 209,
-              "end_line": 213
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 220,
-              "end_line": 243
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 216,
-              "end_line": 218
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 395,
-              "end_line": 427
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 404,
-            "end_line": 404
-          }
-        },
-        {
-          "method": "POST",
-          "route": "/api/v1/platform/notices/save",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
-            "line": 62,
-            "end_line": 74
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 115,
-              "end_line": 227
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 262,
-              "end_line": 274
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 145,
-              "end_line": 170
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 204,
-              "end_line": 220
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 209,
-              "end_line": 213
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 212,
-              "end_line": 329
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 220,
-              "end_line": 243
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 216,
-              "end_line": 218
-            },
-            {
-              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-              "line": 395,
-              "end_line": 427
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-            "line": 404,
-            "end_line": 404
-          }
-        },
-        {
-          "method": "POST",
-          "route": "/api/v1/platform/usage-next-screens",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 194,
-            "end_line": 199
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 259,
-              "end_line": 620
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 460,
-              "end_line": 617
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 262,
-              "end_line": 274
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 145,
-              "end_line": 170
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 204,
-              "end_line": 220
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
-              "line": 209,
-              "end_line": 213
             },
             {
               "path": "apps/platform-api/src/modules/permissions/check-service.ts",
@@ -88589,6 +88474,37 @@
               "line": 31,
               "end_line": 53
             },
+            {
+              "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
+              "line": 46,
+              "end_line": 55
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
+              "line": 48,
+              "end_line": 53
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
+              "line": 10,
+              "end_line": 23
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
+            "line": 13,
+            "end_line": 13
+          }
+        },
+        {
+          "method": "GET",
+          "route": "/api/v1/platform/scopes/:scopeId/check",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
+            "line": 107,
+            "end_line": 120
+          },
+          "chain": [
             {
               "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
               "line": 46,
@@ -101876,39 +101792,7 @@
           "reason": "현재 테이블 정의에 같은 내용이 있습니다."
         }
       ],
-      "apis": [
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/notices",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
-            "line": 51,
-            "end_line": 56
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 91,
-              "end_line": 99
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-notices/notice-store.ts",
-              "line": 87,
-              "end_line": 94
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/platform-notices/notice-store.ts",
-            "line": 90,
-            "end_line": 90
-          }
-        }
-      ]
+      "apis": []
     },
     "platform.preferences": {
       "schema": "platform",
@@ -102051,34 +101935,7 @@
           "reason": "현재 테이블 정의에 같은 내용이 있습니다."
         }
       ],
-      "apis": [
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/preferences",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 211,
-            "end_line": 215
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/preferences.ts",
-              "line": 67,
-              "end_line": 154
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/preferences.ts",
-              "line": 108,
-              "end_line": 119
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/platform-port/preferences.ts",
-            "line": 111,
-            "end_line": 111
-          }
-        }
-      ]
+      "apis": []
     },
     "platform.saved_view_defaults": {
       "schema": "platform",
@@ -103666,101 +103523,7 @@
           "reason": "현재 테이블 정의에 같은 내용이 있습니다."
         }
       ],
-      "apis": [
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/usage-summary",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 187,
-            "end_line": 191
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 259,
-              "end_line": 620
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 326,
-              "end_line": 450
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 344,
-              "end_line": 416
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-            "line": 369,
-            "end_line": 369
-          }
-        },
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/usage-summary",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 187,
-            "end_line": 191
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 259,
-              "end_line": 620
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 326,
-              "end_line": 450
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 344,
-              "end_line": 416
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-            "line": 387,
-            "end_line": 387
-          }
-        },
-        {
-          "method": "GET",
-          "route": "/api/v1/platform/usage-summary",
-          "handler": {
-            "path": "apps/platform-api/src/modules/platform-port/routes.ts",
-            "line": 187,
-            "end_line": 191
-          },
-          "chain": [
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 259,
-              "end_line": 620
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 326,
-              "end_line": 450
-            },
-            {
-              "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-              "line": 344,
-              "end_line": 416
-            }
-          ],
-          "operation": {
-            "path": "apps/platform-api/src/modules/platform-port/usage.ts",
-            "line": 404,
-            "end_line": 404
-          }
-        }
-      ]
+      "apis": []
     },
     "survey.finding_response_bindings": {
       "schema": "survey",
@@ -116010,6 +115773,62 @@
           }
         },
         {
+          "method": "PATCH",
+          "route": "/vocs/:id",
+          "handler": {
+            "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+            "line": 130,
+            "end_line": 210
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/voc/service.ts",
+              "line": 85,
+              "end_line": 101
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 22,
+              "end_line": 456
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 435,
+              "end_line": 454
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 50,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 55,
+              "end_line": 76
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 452,
+              "end_line": 452
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 33,
+              "end_line": 434
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/transitions.ts",
+              "line": 34,
+              "end_line": 59
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/voc/transitions.ts",
+            "line": 40,
+            "end_line": 40
+          }
+        },
+        {
           "method": "POST",
           "route": "/vocs",
           "handler": {
@@ -121100,6 +120919,68 @@
         },
         {
           "method": "GET",
+          "route": "/tasks",
+          "handler": {
+            "path": "apps/platform-api/src/modules/tasks/routes.ts",
+            "line": 80,
+            "end_line": 104
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 375,
+              "end_line": 1309
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 1117,
+              "end_line": 1199
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/repo.ts",
+              "line": 428,
+              "end_line": 442
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/tasks/repo.ts",
+            "line": 434,
+            "end_line": 440
+          }
+        },
+        {
+          "method": "GET",
+          "route": "/tasks",
+          "handler": {
+            "path": "apps/platform-api/src/modules/tasks/routes.ts",
+            "line": 80,
+            "end_line": 104
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 375,
+              "end_line": 1309
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 1117,
+              "end_line": 1199
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/repo.ts",
+              "line": 443,
+              "end_line": 449
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/tasks/repo.ts",
+            "line": 444,
+            "end_line": 447
+          }
+        },
+        {
+          "method": "GET",
           "route": "/vocs/:id",
           "handler": {
             "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
@@ -125654,6 +125535,68 @@
         },
         {
           "method": "GET",
+          "route": "/tasks",
+          "handler": {
+            "path": "apps/platform-api/src/modules/tasks/routes.ts",
+            "line": 80,
+            "end_line": 104
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 375,
+              "end_line": 1309
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 1117,
+              "end_line": 1199
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/repo.ts",
+              "line": 428,
+              "end_line": 442
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/tasks/repo.ts",
+            "line": 434,
+            "end_line": 440
+          }
+        },
+        {
+          "method": "GET",
+          "route": "/tasks",
+          "handler": {
+            "path": "apps/platform-api/src/modules/tasks/routes.ts",
+            "line": 80,
+            "end_line": 104
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 375,
+              "end_line": 1309
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/service.ts",
+              "line": 1117,
+              "end_line": 1199
+            },
+            {
+              "path": "apps/platform-api/src/modules/tasks/repo.ts",
+              "line": 443,
+              "end_line": 449
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/tasks/repo.ts",
+            "line": 444,
+            "end_line": 447
+          }
+        },
+        {
+          "method": "GET",
           "route": "/tasks/:id",
           "handler": {
             "path": "apps/platform-api/src/modules/tasks/routes.ts",
@@ -126793,6 +126736,138 @@
             "path": "apps/platform-api/src/modules/voc/repo.ts",
             "line": 67,
             "end_line": 78
+          }
+        },
+        {
+          "method": "PATCH",
+          "route": "/vocs/:id",
+          "handler": {
+            "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+            "line": 130,
+            "end_line": 210
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/voc/service.ts",
+              "line": 85,
+              "end_line": 101
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 22,
+              "end_line": 456
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 435,
+              "end_line": 454
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 50,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 55,
+              "end_line": 76
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 452,
+              "end_line": 452
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 33,
+              "end_line": 434
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 24,
+              "end_line": 31
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read-service.ts",
+              "line": 57,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read/detail.ts",
+              "line": 49,
+              "end_line": 492
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read/detail.ts",
+              "line": 335,
+              "end_line": 352
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read/detail.ts",
+              "line": 57,
+              "end_line": 96
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/read/repository-detail.ts",
+              "line": 14,
+              "end_line": 35
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/voc/read/repository-detail.ts",
+            "line": 19,
+            "end_line": 31
+          }
+        },
+        {
+          "method": "PATCH",
+          "route": "/vocs/:id",
+          "handler": {
+            "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+            "line": 130,
+            "end_line": 210
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/voc/service.ts",
+              "line": 85,
+              "end_line": 101
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 22,
+              "end_line": 456
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 435,
+              "end_line": 454
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 50,
+              "end_line": 77
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/idempotency/idempotent-command.ts",
+              "line": 55,
+              "end_line": 76
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 452,
+              "end_line": 452
+            },
+            {
+              "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+              "line": 33,
+              "end_line": 434
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+            "line": 264,
+            "end_line": 264
           }
         },
         {
@@ -134272,19 +134347,19 @@
   },
   "route_trace": {
     "total": 224,
-    "traced": 181,
+    "traced": 176,
     "skipped": {
       "unresolved_registration": 6,
-      "unresolved_call_or_branch": 34,
+      "unresolved_call_or_branch": 39,
       "no_table_operation": 1,
       "menu_dispatch": 2
     },
     "partial": {
-      "dynamic_loop": 175,
-      "unresolved_call": 181,
-      "unresolved_branch": 159,
-      "unsupported_effect": 141,
-      "exception_handler": 49,
+      "dynamic_loop": 171,
+      "unresolved_call": 176,
+      "unresolved_branch": 154,
+      "unsupported_effect": 134,
+      "exception_handler": 50,
       "unsupported_statement": 6
     }
   }

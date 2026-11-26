@@ -1029,6 +1029,39 @@ export function register(app) {
 """, [("app.get('/never'", "GET", "/never"), ("app.get('/union'", "GET", "/union")])
         self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/union"])
         self.assertEqual([row["route"] for row in catalog["tables"]["child.items"]["apis"]], ["/union"])
+
+    def test_call_initialized_spread_evaluates_a_proven_condition(self):
+        catalog = self.trace_fixture("""\
+import { people } from '../../db/schema/parent.js';
+export function register(app) {
+  app.get('/spread', async () => { function makeConfig() { return { on: false }; } const cfg = makeConfig(); const viaSpread = { ...(cfg.on ? { flag: true } : {}) }; if (viaSpread.flag) return db.select().from(people); });
+  app.get('/plain', async () => { function makeConfig() { return { on: false }; } const cfg = makeConfig(); const plain = cfg.on ? { flag: true } : {}; if (plain.flag) return db.select().from(people); });
+  app.get('/direct', async () => { function makeConfig() { return { on: false }; } const cfg = makeConfig(); if (cfg.on) return db.select().from(people); });
+  app.get('/evaluated', async () => { function makeConfig() { return { on: true }; } const cfg = makeConfig(); const viaSpread = { ...(cfg.on ? { flag: false } : { flag: true }) }; if (viaSpread.flag) return db.select().from(people); });
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("spread", "plain", "direct", "evaluated")])
+        self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
+
+    def test_optional_call_on_an_unresolved_receiver_is_not_nullish(self):
+        catalog = self.trace_fixture("""\
+import { people } from '../../db/schema/parent.js';
+export function register(app) {
+  app.get('/opt-call', async () => unknown()?.() ?? await db.select().from(people));
+  app.get('/opt-method', async () => unknown()?.read() ?? await db.select().from(people));
+  app.get('/plain', async () => unknown() ?? await db.select().from(people));
+}
+""", [(f"app.get('/{name}'", "GET", f"/{name}") for name in ("opt-call", "opt-method", "plain")])
+        self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
+
+    def test_call_on_a_choice_keeps_known_fields_of_the_holding_object(self):
+        catalog = self.trace_fixture("""\
+import { people } from '../../db/schema/parent.js';
+export function register(app) {
+  app.get('/tokens', async (req) => { const expiry = (v) => (v ? new Date(v) : null); const issue = (input) => { if (input.expiresAt && input.expiresAt.getTime() <= Date.now()) throw new Error('past'); if (input.kind === 'service') throw new Error('service'); return db.select().from(people); }; return issue({ kind: 'personal', expiresAt: expiry(req.body.expiresAt) }); });
+}
+""", [("app.get('/tokens'", "GET", "/tokens")])
+        self.assertEqual([row["route"] for row in catalog["tables"]["app.people"]["apis"]], ["/tokens"])
+
     def test_concrete_map_of_a_proven_empty_array_skips_the_query(self):
         catalog = self.trace_fixture("""\
 import { items } from '../../db/schema/child.js';
