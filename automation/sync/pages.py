@@ -1,7 +1,6 @@
 """Byte-preserving patches to curated MDX and deterministic sync-log pages."""
 
 import hashlib
-import html
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -11,18 +10,15 @@ import yaml
 from automation.collectors.bundle import vc
 from automation.render import attribute, escape_text, render_proposal, storybook_fields
 from automation.sync.inputs import touching_commits
+from automation.sync.page_evidence import (citation_identity, citation_label, rendered_evidence)
+from automation.verification import bound_to_bundle, claim_changes, compare_claims, reviewed_status
 from automation.sync.artifacts import write_json
 from scripts.source_refs import defining_git, git_fields, git_ref_key
-from scripts.validate_docs import ATX_HEADING, BLOCK_QUOTES, LIST_MARKER, SYNC_LOG, code_span_end, escaped, strip_fences
+from scripts.validate_docs import SYNC_LOG, legend_badge, literal_attributes
 
 DOCS = Path("apps/docs/content/docs")
 LOG = SYNC_LOG
 ATTR = re.compile(r"""(?P<name>[a-zA-Z][a-zA-Z0-9]*)\s*=\s*(?P<quote>['"])(?P<value>.*?)(?P=quote)""", re.DOTALL)
-TAG = re.compile(r"<(?P<name>SourceRef|EvidenceStatus|StoryList)(?=\s)(?:[^'\"<>]|'[^']*'|\"[^\"]*\")*?/\s*>")
-TOKENS = re.compile(r"`+|<(?:SourceRef|EvidenceStatus|StoryList)(?=\s)")
-TABLE_RULE = re.compile(r"[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*")
-BLOCK_RULE = re.compile(r"[ \t]*(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})")
-
 BATCH_DECISIONS = {"publish": "발행 검토", "hold": "보류", "skip": "건너뜀"}
 DOCUMENT_DECISIONS = {"review": "검토 필요", "hold": "보류", "unaffected": "영향 없음"}
 NEXT_STEPS = {
@@ -51,78 +47,6 @@ def patches(text, edits):
     return text
 
 
-def tags(body):
-    """Find literal tags while skipping fenced and inline Markdown code."""
-    lines = re.split(r"(\r\n|\n|\r)", body)
-    for index, visible in enumerate(strip_fences(body).split("\n")):
-        if not visible:
-            lines[index * 2] = " " * len(lines[index * 2])
-    scan = "".join(lines)
-    cursor = 0
-    while token := TOKENS.search(scan, cursor):
-        cursor = token.end()
-        if escaped(scan, token.start()):
-            continue
-        if token[0].startswith("`"):
-            if close := code_span_end(scan, token):
-                cursor = close.end()
-        elif match := TAG.match(body, token.start()):
-            yield match
-            cursor = match.end()
-
-
-def claim_tags(body):
-    """Group visible tags by Markdown table row, list item, or paragraph."""
-    matches = list(tags(body))
-    # Treat multiline attributes as part of the same line for block detection.
-    masked = patches(body, [(tag.start(), tag.end(), "x" * len(tag[0])) for tag in matches if "\n" in tag[0]])
-    visible = strip_fences(masked).split("\n")
-    lines = re.split(r"(?<=\n)|(?<=\r)(?!\n)", masked)
-    tags_iter = iter(matches)
-    tag = next(tags_iter, None)
-    offset = quote_depth = 0
-    claim = None
-    items = []
-    blank = True
-    table = False
-    for line, content in zip(lines, visible):
-        end = offset + len(line)
-        quote = BLOCK_QUOTES.match(content)[0]
-        depth = quote.count(">")
-        content = content[len(quote):]
-        indent = len(content) - len(content.lstrip(" "))
-        if depth != quote_depth:
-            items.clear()
-            blank, table = True, False
-            quote_depth = depth
-        if not content.strip():
-            blank, table = True, False
-        elif ATX_HEADING.match(content) or BLOCK_RULE.fullmatch(content):
-            items.clear()
-            claim = offset
-            blank, table = True, False
-        elif marker := LIST_MARKER.match(content):
-            while items and indent < items[-1][0]:
-                items.pop()
-            items.append((marker.end(), offset))
-            claim, blank, table = offset, False, False
-        elif content.lstrip().startswith("|") or TABLE_RULE.fullmatch(content) or (table and "|" in content):
-            claim, blank, table = offset, False, True
-        else:
-            if blank or (items and any(indent >= width for width, _ in items)):
-                while items and indent < items[-1][0]:
-                    items.pop()
-            if items:
-                claim = items[-1][1]
-            elif blank or table:
-                claim = offset
-            blank, table = False, False
-        while tag is not None and tag.start() < end:
-            yield claim, tag
-            tag = next(tags_iter, None)
-        offset = end
-
-
 def ref_key(fields):
     if fields["kind"] == "git":
         return git_ref_key(fields)
@@ -142,20 +66,20 @@ def index_refs(documents):
     refs = {}
     for document in documents:
         for source in document["sources"]:
-            before, after = ref_fields(source["old"]), ref_fields(source["new"])
-            if before and after:
-                key = ref_key(before)
-                previous = refs.get(key)
-                changed = source["classification"] == "changed"
-                if previous and previous[0] != after:
-                    # A specific Git range is the authority when a snapshot-derived
-                    # reference starts at the same locator and relocates differently.
-                    if source["kind"] != "git":
-                        if previous[2] == "git":
-                            refs[key] = previous[0], changed or previous[1], previous[2]
-                            continue
-                        raise ValueError("conflicting snapshot locators for a SourceRef")
-                refs[key] = after, changed or bool(previous and previous[1]), source["kind"]
+            before = ref_fields(source["old"])
+            after = ref_fields(source["new"]) if source["new"] else None
+            if before is None:
+                continue
+            key = ref_key(before)
+            previous = refs.get(key)
+            direct = source["kind"] in {"git", "storybook"}
+            if previous is not None:
+                previous_fields, previous_kind = previous
+                if previous_kind == "git" and not direct:
+                    continue
+                if not direct and after != previous_fields:
+                    raise ValueError("conflicting snapshot locators for a SourceRef")
+            refs[key] = after, source["kind"]
     return refs
 
 
@@ -183,11 +107,26 @@ def update_frontmatter(matter, node, updates, newline):
     return matter + "".join(f"{key}: {val}{newline}" for key, val in updates.items() if val is not None)
 
 
-def repin_page(text, refs, repository, base, head, batch_date):
+def source_edits(page, node, updates):
+    start, end = page.bounds(node)
+    tag = page.text[start:end]
+    attributes = {item["name"]: item for item in ATTR.finditer(tag)}
+    edits = []
+    for name, value in updates.items():
+        if name in attributes:
+            first, last = attributes[name].span("value")
+            edits.append((start + first, start + last, attribute(value)))
+    additions = "".join(f' {name}="{attribute(value)}"' for name, value in updates.items() if name not in attributes)
+    if additions:
+        insert = start + len(tag[:tag.rfind("/")].rstrip())
+        edits.append((insert, insert, additions))
+    return edits
+
+
+def set_page_fields(text, updates):
     opening = re.match(r"\A---(\r?\n)", text)
     if not opening:
         return text
-    newline = opening[1]
     closing = re.compile(r"(?m)^---(?:\r?\n|$)").search(text, opening.end())
     if not closing:
         return text
@@ -195,75 +134,123 @@ def repin_page(text, refs, repository, base, head, batch_date):
     node = yaml.compose(matter, Loader=yaml.SafeLoader)
     if not isinstance(node, yaml.MappingNode):
         raise ValueError("expected frontmatter mapping")
-    fields = {key.value: value.value for key, value in node.value}
+    matter = update_frontmatter(matter, node, updates, opening[1])
+    return text[:opening.end()] + matter + text[closing.start():]
+
+
+def authored_claim(page):
+    body = re.split(r"(?m)^---\r?\n", page.text, maxsplit=2)[-1]
+    prose = {key: value for key, value in page.fields.items()
+             if key not in {"status", "verified_at", "source_revision"}}
+    return prose, body
+
+
+def repin_page(page, prior, relative, refs, impact, before, after, *, report_only=False):
+    """Patch only this page's consumed evidence and its affected claim badges."""
+    fields = page.fields
+    repository, base, head = (impact[k] for k in ("repository", "base", "head"))
     page_repo = fields.get("source_repository", "")
-    body = text[closing.end():]
-    edits = []
-    changed_claims = set()
-    badges = []
-    found = rechecked = storybook = False
-    for claim, tag in claim_tags(body):
-        if tag["name"] == "StoryList":
-            storybook = True
+    if page_repo and page_repo.lower() != repository.lower():
+        return {} if report_only else (page.text, {})
+    old_resolver, old_bundle, base_blobs = before
+    new_resolver, new_bundle, head_blobs = after
+    old_sources = old_bundle["sources"] if old_bundle else []
+    new_sources = new_bundle["sources"] if new_bundle else []
+    old_keys = defaultdict(list)
+    for source in old_sources:
+        if attrs := ref_fields(source):
+            old_keys[ref_key(attrs)].append(source)
+    feature = fields.get("feature_bundle")
+    prior_bound = prior and bound_to_bundle(prior.fields, old_bundle, feature)
+    prior_claims = {prior.claim_text(claim) for claim, _ in prior.elements()} if prior_bound else set()
+    swatch = legend_badge(relative.relative_to(DOCS), page.tree)
+    claims = defaultdict(list)
+    elements = []
+    found = bool(page_repo)
+    for claim, node in page.elements():
+        tag = node["name"]
+        props = literal_attributes(node)
+        claim_id = id(claim)
+        if tag in {"StoryList", "PropsTable"}:
+            if not found:
+                continue
+            if not report_only:
+                old = rendered_evidence(tag, props, old_resolver, old_bundle, base_blobs)
+                new = rendered_evidence(tag, props, new_resolver, new_bundle, head_blobs)
+                claims[claim_id].extend((reason, locators) for reason, locators in
+                                        compare_claims(None, None, old, new).items())
             continue
-        attributes = {item["name"]: item for item in ATTR.finditer(tag[0])}
-        props = {name: html.unescape(match["value"]) for name, match in attributes.items()}
-        if tag["name"] == "EvidenceStatus":
-            if props.get("status") == "verified":
-                start, end = attributes["status"].span("value")
-                badges.append((claim, tag.start() + start, tag.start() + end))
+        if tag == "EvidenceStatus":
+            if node is not swatch and props.get("status") == "verified":
+                elements.append((claim, node, props, {}, False))
             continue
         kind = props.get("kind")
-        if kind == "git" and props.get("repo", "").lower() != repository.lower():
+        if kind not in {"git", "storybook"} or (kind == "git" and props["repo"].lower() != repository.lower()):
             continue
-        if kind not in {"git", "storybook"}:
-            continue
-        if kind == "storybook" and page_repo and page_repo.lower() != repository.lower():
-            continue
-        # A Storybook tag has no repository attribute. Use page provenance or a bundle match.
         key = ref_key(props)
-        match = refs.get(key)
-        if kind == "storybook" and not page_repo and match is None:
+        if kind == "storybook" and not page_repo and key not in refs:
             continue
-        if props.get("batchRev", props["rev"]).lower() != base or match is None:
-            raise ValueError(f"SourceRef has no matching base bundle source: {key!r}")
         found = True
-        relocated, changed, source_kind = match
-        storybook |= source_kind == "storybook"
-        if changed:
-            changed_claims.add(claim)
-        elif source_kind != "storybook":
-            rechecked = True
-        updates = {name: value for name, value in relocated.items()
+        if props.get("batchRev", props["rev"]).lower() != base or key not in refs:
+            raise ValueError(f"SourceRef has no matching base bundle source: {key!r}")
+        relocated, authority = refs[key]
+        if report_only and relocated is not None:
+            continue
+        old = citation_identity(props, base_blobs, old_sources)
+        new = citation_identity(relocated, head_blobs, new_sources) if relocated else None
+        # Pages without a previous bundle can advance their coordinates but cannot carry approval.
+        if kind == "storybook" and not old_bundle and relocated:
+            old = new = props["rev"]
+        label = " → ".join(dict.fromkeys(citation_label(ref) for ref in (props, relocated) if ref))
+        own_changes = claim_changes(None, None, [(label, old, new)])
+        if old_bundle and not any(source["kind"] == authority and (
+            authority != "git" or source["content_hash"] == old
+        ) for source in old_keys[key]):
+            own_changes["citation could not be resolved"] = [label]
+        claims[claim_id].extend(own_changes.items())
+        updates = {name: value for name, value in (relocated or {}).items()
                    if name in {"rev", "batchRev", "path", "lines"} and props.get(name) != value}
-        if changed and props.get("status") != "unknown":
-            updates["status"] = "unknown"
-        for name, value in updates.items():
-            if name in attributes:
-                start, end = attributes[name].span("value")
-                edits.append((tag.start() + start, tag.start() + end, attribute(value)))
-        additions = "".join(f' {name}="{attribute(value)}"' for name, value in updates.items() if name not in attributes)
-        if additions:
-            start = tag.start() + tag[0].rfind("/")
-            # Insert before the closing whitespace to preserve its layout.
-            while body[start - 1] in " \t\r\n":
-                start -= 1
-            edits.append((start, start, additions))
+        elements.append((claim, node, props, updates, bool(own_changes)))
+    if not found:
+        return {} if report_only else (page.text, {})
 
-    if not found and page_repo.lower() != repository.lower():
-        return text
-    if page_repo and page_repo.lower() != repository.lower():
-        raise ValueError("page provenance disagrees with its Git SourceRef")
+    edits = []
+    page_changes = defaultdict(list)
+    for claim, node, props, updates, changed_source in elements:
+        affected = claims[id(claim)] if node["name"] == "EvidenceStatus" or changed_source else []
+        if (props.get("status") == "verified"
+                and (page.claim_text(claim) not in prior_claims or not old_bundle)):
+            reason = "published claim text changed" if prior_bound else "invalid prior status record"
+            affected = [*affected, (reason, [])]
+        if affected and (props.get("status") == "verified" or changed_source):
+            updates["status"] = "unknown"
+            if props.get("status") == "verified":
+                for reason, labels in affected:
+                    page_changes[reason].extend(labels)
+        edits.extend(source_edits(page, node, updates))
+
     updates = {"source_revision": head}
     if not page_repo:
         updates["source_repository"] = repository
-    if changed_claims:
-        updates.update(status="draft", verified_at=None)
-        edits.extend((start, end, "unknown") for claim, start, end in badges if claim in changed_claims)
-    elif rechecked and not storybook and "verified_at" in fields:
-        updates["verified_at"] = batch_date
-    matter = update_frontmatter(matter, node, updates, newline)
-    return text[:opening.end()] + matter + closing[0] + patches(body, edits)
+    if fields.get("status") in {"reviewed", "verified"}:
+        status = reviewed_status(prior.fields, old_bundle, feature) if prior else None
+        if not status or status[0] != fields["status"] or fields.get("source_revision") != base:
+            page_changes["invalid prior status record"]
+        if prior:
+            for reason, labels in claim_changes(authored_claim(prior), authored_claim(page), ()).items():
+                page_changes[reason].extend(labels)
+        for affected in claims.values():
+            for reason, labels in affected:
+                page_changes[reason].extend(labels)
+        if page_changes:
+            updates.update(status="draft", verified_at=None)
+        elif fields.get("verified_at") != status[1]:
+            updates["verified_at"] = status[1]
+    elif "verified_at" in fields:
+        updates["verified_at"] = None
+    if report_only:
+        return page_changes
+    return set_page_fields(patches(page.text, edits), updates), page_changes
 
 
 def document_slug(doc_id):
@@ -335,9 +322,19 @@ def render_sync_log(impact, proposal, bundle, model_sections=""):
             totals = " / ".join(f"{name} {tally[state]}" for state, name in EVIDENCE_STATES.items()
                                 if state != "missing" or tally[state])
             lines.append(f"  - {layer} · {totals}")
+    if demotions := impact.get("page_demotions"):
+        lines.extend(["", "### 재검토할 페이지", "", *demotion_lines(demotions)])
     lines.extend(["", f"**담당자가 할 일** {NEXT_STEPS[decision]}", "",
                   "<details>", "<summary>근거 상세와 검토 의견</summary>", ""])
     return frontmatter + boundary + "\n" + "\n".join(lines) + detail + model_sections + "\n</details>\n"
+
+
+def demotion_lines(demotions):
+    lines = []
+    for item in demotions:
+        lines.append(f"- {escape_text(item['page'])} · {escape_text(item['reason'])}")
+        lines.extend(f"  - {escape_text(locator)}" for locator in item["citations"])
+    return lines
 
 
 def change_summary(root, tree, impact, document, bundle, run_dir):

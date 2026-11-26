@@ -54,11 +54,11 @@ jobs:
         with:
           python-version: "3.13"
       - uses: actions/setup-node@v4
-        if: hashFiles('atlas/specs/database.json', 'atlas/snapshots/analytics-platform/component-props.json', 'atlas/models/platform/platform.c4') != ''
+        if: hashFiles('atlas/specs/database.json', 'atlas/snapshots/analytics-platform/component-props.json', 'atlas/models/platform/platform.c4', 'apps/docs/content/docs/**/*.mdx') != ''
         with:
           node-version: "22"
       - name: Install pinned parsers for snapshots and platform diagrams
-        if: hashFiles('atlas/specs/database.json', 'atlas/snapshots/analytics-platform/component-props.json', 'atlas/models/platform/platform.c4') != ''
+        if: hashFiles('atlas/specs/database.json', 'atlas/snapshots/analytics-platform/component-props.json', 'atlas/models/platform/platform.c4', 'apps/docs/content/docs/**/*.mdx') != ''
         run: npm ci --ignore-scripts
         working-directory: apps/docs
       - run: python -m pip install -r requirements-dev.txt

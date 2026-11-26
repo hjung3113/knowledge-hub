@@ -1,12 +1,14 @@
 """Inspect a merged platform revision and prepare a deterministic docs artifact."""
 
 import argparse
+import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import yaml
@@ -14,7 +16,7 @@ import yaml
 from automation.collectors._git import read_tree_blobs, verify_commit_exists
 from automation.collectors.bundle import export_bundle, load_policy, vc
 from automation.collectors.db_schema import regenerate as regenerate_database
-from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DIR
+from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DIR, normalize_evidence
 from automation.collectors.glossary import (
     GLOSSARY_DIR, load_hub_pages, parse_glossary, read_glossary_from_git, render_glossary_files, write_or_check,
 )
@@ -26,7 +28,13 @@ from automation.sync.artifacts import (
 from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
 from automation.sync.inputs import analyze_source, changed_paths, git, range_commits, with_legacy_view_hashes
 from automation.sync.likec4 import repin_platform_model
-from automation.sync.pages import DOCS, LOG, change_summary, index_refs, repin_page, sync_log_navigation
+from automation.sync.page_evidence import PageSource, catalog_evidence
+from automation.sync.pages import (
+    DOCS, LOG, change_summary, demotion_lines, index_refs, render_sync_log, repin_page, set_page_fields,
+    sync_log_navigation,
+)
+from automation.verification import compare_claims, record_demotion, reviewed_status
+from scripts.validate_docs import SourceResolver, extract_mdx, is_hidden
 
 
 def headers_in(directory):
@@ -102,28 +110,160 @@ def regenerate(repo, repository, head, base_dir, base_headers, target, component
     return regenerated, storybook
 
 
-def repin_catalog(path, target, document, impact):
+def repin_catalog(path, target, document, impact, prior, prior_bundle, before, after):
     catalog = vc.read_json(path)
-    changed = {source["ref"] for source in document["sources"] if source["classification"] == "changed"}
-    carried = {source["ref"] for source in document["sources"]
-               if source["kind"] == "storybook" and impact["storybook"]["carried_forward"]}
+    sources = {source["ref"]: source for source in document["sources"]}
+    affected = {
+        ref for ref, source in sources.items()
+        if (old_evidence := catalog_evidence(source["old"], *before)) is None
+        or old_evidence != catalog_evidence(source["new"], *after)
+    }
+    recorded = {source["ref"]: source for source in prior_bundle["sources"]} if prior_bundle else {}
     catalog["revision"] = impact["head"]
     for key in ("edges", "nodes"):
+        old_items = {item["id"]: item for item in prior[key]} if prior else {}
         for item in catalog[key]:
+            old = old_items.get(item["id"])
+            refs = item["evidence_refs"]
+            verified = item["status"] == "verified"
+            valid = verified and old == item and bool(refs)
+            if valid:
+                try:
+                    valid = datetime.fromisoformat(item["verified_at"]).tzinfo is not None
+                except (TypeError, ValueError):
+                    valid = False
+            if valid:
+                valid = all(ref in recorded and ref in sources and
+                            recorded[ref]["content_hash"] == sources[ref]["old"]["content_hash"] for ref in refs)
+            if valid:
+                valid = any(item["revision"] == recorded[ref].get("observed_revision", recorded[ref]["revision"])
+                            for ref in refs)
+            changed = bool(affected.intersection(refs))
             item["revision"] = impact["head"]
-            if changed.intersection(item["evidence_refs"]):
-                if item["status"] == "verified":
-                    item.update(status="unknown", reason=f"evidence changed in {impact['base'][:7]}..{impact['head'][:7]}")
+            if verified and (changed or not valid):
+                reason = (f"evidence changed in {impact['base'][:7]}..{impact['head'][:7]}" if changed
+                          else "no valid prior verification for this catalog claim")
+                item.update(status="unknown", reason=reason, verified_at=None)
+            elif changed:
                 item["verified_at"] = None
-            elif item["status"] == "verified" and carried.intersection(item["evidence_refs"]):
+            elif verified and impact["storybook"]["carried_forward"] and any(
+                    sources[ref]["kind"] == "storybook" for ref in refs):
                 item["revision"] = impact["storybook"]["observed_revision"]
-            elif item["status"] == "verified" and item["evidence_refs"]:
-                item["verified_at"] = impact["batch_date"] + "T00:00:00Z"
     validate_shape(catalog, "trace_catalog")
     write_json(target, catalog)
 
 
-def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, policy, components):
+def published_text(root, path, text):
+    if not (root / ".git").exists():
+        return text
+    try:
+        return git(root, "show", f"HEAD:{path.as_posix()}")
+    except subprocess.CalledProcessError:
+        return None
+
+
+def published_json(root, relative):
+    path = root / relative
+    text = published_text(root, relative, path.read_text(encoding="utf-8")) if path.is_file() else None
+    return json.loads(text) if text else None
+
+
+def inspect_pages(root, tree, specs, impact, base_blobs, head_blobs):
+    report_only = tree is None
+    old_resolver, new_resolver = SourceResolver(root), SourceResolver(root)
+    if tree:
+        new_resolver.atlas = tree / ATLAS
+    bundles = {}
+    for path, spec, document in specs:
+        relative = ATLAS / "bundles" / path.name
+        old = published_json(root, relative)
+        if old and any(old.get(key) != spec[key] for key in ("bundle_id", "repository", "revision")):
+            old = None
+        new = vc.read_json(tree / relative) if tree else None
+        bundles[path.stem] = old, new, index_refs([document])
+    unbound = {}
+    ambiguous = set()
+    for _, _, refs in bundles.values():
+        for key, match in refs.items():
+            if key in unbound and unbound[key] != match:
+                ambiguous.add(key)
+            unbound[key] = match
+    for key in ambiguous:
+        del unbound[key]
+    texts, paths = {}, []
+    for page in sorted((root / DOCS).rglob("*.mdx")):
+        relative = page.relative_to(root)
+        if (relative.is_relative_to(DOCS / LOG) or relative.is_relative_to(DOCS / GLOSSARY_DIR)
+                or relative.is_relative_to(DATABASE_DIR) or is_hidden(relative.relative_to(DOCS))):
+            continue
+        text = page.read_bytes().decode("utf-8")
+        if "source_repository" not in text and "<SourceRef" not in text:
+            continue
+        paths.append(relative)
+        prior = published_text(root, relative, text)
+        texts[relative] = text, prior
+    unique = dict.fromkeys(text for pair in texts.values() for text in pair if text is not None)
+    parsed = dict(zip(unique, extract_mdx(list(unique)))) if unique else {}
+    demotions = []
+    for relative in paths:
+        text, prior = texts[relative]
+        page = PageSource(text, parsed[text])
+        baseline = PageSource(prior, parsed[prior]) if prior is not None else None
+        old, new, refs = bundles.get(page.fields.get("feature_bundle"), (None, None, unbound))
+        result = repin_page(page, baseline, relative, refs, impact,
+                            (old_resolver, old, base_blobs), (new_resolver, new, head_blobs), report_only=report_only)
+        if report_only:
+            if locators := result.get("citation could not be resolved"):
+                record_demotion(demotions, relative, {"citation could not be resolved (batch held)": locators})
+            continue
+        updated, changes = result
+        record_demotion(demotions, relative, changes)
+        if updated != text:
+            target = tree / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(updated.encode("utf-8"))
+    return demotions
+
+
+def glossary_claim(text, bundle, blobs):
+    matter, _, body = text[4:].partition("\n---\n")
+    fields = yaml.load(matter, Loader=yaml.BaseLoader)
+    # The last topic-table column contains generated Hub navigation. Source
+    # anchor labels show line positions, which move with the pinned links.
+    body = re.sub(r"(?m)^(\| .*\[#L\d+\]\(https://github\.com/[^\n]+?\) \|)[^\n]*\|$", r"\1", body)
+    body = re.sub(r"\[#L\d+\]\(https://github\.com/", "[source](https://github.com/", body)
+    citations = []
+    normalized = normalize_evidence(body, bundle, lambda _, path: blobs[path].data, citations=citations)
+    prose = {key: value for key, value in fields.items() if key not in {"status", "verified_at", "source_revision"}}
+    return (prose, normalized), citations, fields
+
+
+def retain_glossary_status(root, files, bundle, base_blobs, head_blobs, demotions):
+    bundle_path = ATLAS / "bundles/glossary.json"
+    prior_bundle = published_json(root, bundle_path)
+    for name, candidate in files.items():
+        if not name.endswith(".mdx"):
+            continue
+        relative = DOCS / GLOSSARY_DIR / name
+        path = root / relative
+        prior = published_text(root, relative, path.read_text(encoding="utf-8")) if path.is_file() else None
+        status, changes = None, {}
+        if prior and prior_bundle:
+            old_claim, old_citations, fields = glossary_claim(prior, prior_bundle, base_blobs)
+            status = reviewed_status(fields, prior_bundle, bundle_path.stem)
+            if status:
+                new_claim, new_citations, _ = glossary_claim(candidate, bundle, head_blobs)
+                changes = compare_claims(old_claim, new_claim, old_citations, new_citations)
+            elif fields["status"] in {"reviewed", "verified"}:
+                changes = {"invalid prior status record": []}
+        if changes:
+            record_demotion(demotions, relative, changes)
+        page_status, verified_at = status if status and not changes else ("draft", None)
+        files[name] = set_page_fields(candidate, {"status": page_status, "verified_at": verified_at})
+
+
+def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, policy, components,
+                 before, after, base_blobs, head_blobs):
     tree = out / "tree"
     shutil.copytree(snapshots, tree / relative_snapshots)
     if components:
@@ -149,7 +289,12 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
             database = bundle
         catalog = ATLAS / "catalog" / path.name
         if (root / catalog).is_file():
-            repin_catalog(root / catalog, tree / catalog, document, impact)
+            prior = published_json(root, catalog)
+            prior_bundle = published_json(root, ATLAS / "bundles" / path.name)
+            if prior and any(prior.get(key) != spec[key] for key in ("bundle_id", "repository", "revision")):
+                prior = None
+            repin_catalog(root / catalog, tree / catalog, document, impact, prior, prior_bundle,
+                          (before, base_blobs), (after, head_blobs))
             checks = vc.validate_contracts(tree / ATLAS / "bundles" / path.name,
                                            catalog=tree / catalog, snapshots=snapshots)
             if checks.issues:
@@ -158,24 +303,13 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
         if document["decision"] == "review":
             reviews.append((document, bundle))
 
-    refs = index_refs(impact["documents"])
-    for page in sorted((root / DOCS).rglob("*.mdx")):
-        if page.is_relative_to(root / DOCS / LOG) or page.is_relative_to(root / DOCS / GLOSSARY_DIR):
-            continue
-        if database and page.is_relative_to(root / DATABASE_DIR):
-            continue
-        text = page.read_bytes().decode("utf-8")
-        updated = repin_page(text, refs, impact["repository"], impact["base"], impact["head"], impact["batch_date"])
-        if updated != text:
-            target = tree / page.relative_to(root)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(updated.encode("utf-8"))
+    demotions = inspect_pages(root, tree, specs, impact, base_blobs, head_blobs)
+    route_changes = []
+    if database:
+        _, route_changes = regenerate_database(repo, snapshots, database, tree, baseline=root, demotions=demotions)
     slugs = [change_summary(root, tree, impact, document, bundle, out) for document, bundle in reviews]
     if slugs:
         sync_log_navigation(root, tree, slugs)
-    route_changes = []
-    if database:
-        _, route_changes = regenerate_database(repo, snapshots, database, tree, baseline=root)
     if glossary_bundle:
         source, = glossary_bundle["sources"]
         revision = glossary_bundle["revision"]
@@ -184,8 +318,16 @@ def prepare_tree(root, out, snapshots, relative_snapshots, specs, impact, repo, 
             parse_glossary(raw), repository=glossary_bundle["repository"], revision=revision,
             hub_pages=load_hub_pages(root / DOCS, overlay_dir=tree / DOCS), source_path=source["path"],
         )
+        retain_glossary_status(root, files, glossary_bundle, base_blobs, head_blobs, demotions)
         if issues := write_or_check(files, tree / DOCS / GLOSSARY_DIR, check=False):
             raise ValueError("glossary regeneration failed: " + ", ".join(issues))
+    if demotions:
+        impact["page_demotions"] = sorted(demotions, key=lambda item: (item["page"], item["reason"]))
+        for slug in slugs:
+            artifact = out / "proposals" / slug
+            proposal = vc.read_json(artifact / "proposal.json")
+            bundle = vc.read_json(artifact / "bundle.json")
+            (tree / DOCS / LOG / f"{slug}.mdx").write_text(render_sync_log(impact, proposal, bundle), encoding="utf-8")
     for path in tree.rglob("*"):
         if path.is_file():
             checked_relative(path.relative_to(tree).as_posix())
@@ -228,6 +370,8 @@ def write_summary(out, impact, route_changes=()):
         for table, route, change in route_changes:
             schema, name = table.split(".")
             lines.append(f"- {schema}.mdx § {name}-api · {escape_text(route)} · {change}")
+    if demotions := impact.get("page_demotions"):
+        lines.extend(["", "## Pages and claims requiring review", "", *demotion_lines(demotions)])
     if impact["storybook"]["carried_forward"]:
         lines.extend(["", f"Storybook index carried forward from {impact['storybook']['observed_revision'][:7]}. "
                       "Story IDs were not re-verified at head."])
@@ -316,7 +460,7 @@ def inspect(repo, repository, head, root, out, batch_date):
         if decision == "publish":
             repin_platform_model(root, result / "tree", impact, repo, base_blobs, head_blobs, renames)
             route_changes = prepare_tree(root, result, snapshots, relative_snapshots, specs,
-                                         impact, repo, policy, components)
+                                         impact, repo, policy, components, before, after, base_blobs, head_blobs)
             old_snapshots = snapshot_directory(result, impact, "old")
             shutil.copytree(base_dir, old_snapshots)
             if views := before.get("db_view"):
@@ -329,6 +473,10 @@ def inspect(repo, repository, head, root, out, batch_date):
             for document in documents:
                 if document["decision"] == "review":
                     write_excerpts(result, document, before, after, base_blobs, head_blobs)
+        elif decision == "hold":
+            if demotions := inspect_pages(root, None, specs, impact, base_blobs, head_blobs):
+                impact["page_demotions"] = demotions
+        validate_impact(impact)
         write_json(result / "impact.json", impact)
         write_summary(result, impact, route_changes)
         result.rename(out)

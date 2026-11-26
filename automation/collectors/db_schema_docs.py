@@ -1,14 +1,13 @@
 """Render the database reference pages from the catalog and reviewed prose."""
 
 from collections import Counter, defaultdict
-from datetime import date
 from html import escape, unescape
 import json
 from pathlib import Path
 import re
 
 from scripts.source_refs import git_fields
-from ._git import content_hash, split_lines_keepends
+from automation.verification import excerpt_hash, reviewed_status
 
 DOC_DIR = Path("apps/docs/content/docs/server-data/database")
 CATALOG_DIR = Path("atlas/db")
@@ -457,21 +456,13 @@ def verified_date(content, bundle):
         return None
     fields = STATUS_FIELDS.findall(page[1])
     metadata = dict(fields)
-    if len(metadata) != len(fields) or any(metadata.get(key) != value for key, value in {
-        "status": "verified",
-        "feature_bundle": "database",
-        "source_repository": bundle["repository"],
-        "source_revision": bundle["revision"],
-    }.items()):
+    if len(metadata) != len(fields) or metadata.get("status") != "verified":
         return None
-    value = metadata.get("verified_at", "")
-    try:
-        return value if date.fromisoformat(value).isoformat() == value else None
-    except ValueError:
-        return None
+    status = reviewed_status(metadata, bundle, "database")
+    return status[1] if status else None
 
 
-def normalize_evidence(text, catalog, read_blob):
+def normalize_evidence(text, catalog, read_blob, *, citations=None):
     """Replace locators at this pin with citation hashes so true moves compare equal."""
     revision = catalog["revision"]
 
@@ -481,19 +472,23 @@ def normalize_evidence(text, catalog, read_blob):
             return match[0]
         path = url_path or unescape(path)
         first, last = url_first or first, url_last or last
-        data = read_blob(revision, path)
-        if first:
-            lines = split_lines_keepends(data)
-            end = int(last or first)
-            if not 1 <= int(first) <= end <= len(lines):
-                raise ValueError(f"Database citation outside {path} at {revision}")
-            data = b"".join(lines[int(first) - 1:end])
-        return f"[git evidence: {content_hash(data)}]"
+        try:
+            digest = excerpt_hash(read_blob(revision, path), int(first) if first else None,
+                                  int(last) if last else None)
+        except (OSError, ValueError, RuntimeError, KeyError):
+            if citations is None:
+                raise
+            digest = None
+        if citations is not None:
+            locator = path + (f"#L{first}" if first else "") + (f"-L{last}" if last else "")
+            citations.append((locator, digest))
+            return "[git evidence]"
+        return f"[git evidence: {digest}]"
 
     return SOURCE_LINK.sub(cite, text)
 
 
-def page_claim(content, catalog, read_blob):
+def page_claim(content, catalog, read_blob, *, citations=None):
     """Compare published prose and evidence, including the title and description."""
     matter, body = PAGE.fullmatch(content).groups()
     revision = catalog["revision"][:7]
@@ -501,7 +496,7 @@ def page_claim(content, catalog, read_blob):
     body = body.replace(basis.format(code(revision)), basis.format(code("revision")), 1)
     # This exact generated rollup describes the whole API, independent of this page's route rows.
     body = body.replace(route_coverage(catalog), "[API coverage totals]", 1)
-    return CARRY_METADATA.sub("", matter), normalize_evidence(body, catalog, read_blob)
+    return CARRY_METADATA.sub("", matter), normalize_evidence(body, catalog, read_blob, citations=citations)
 
 
 def route_evidence(catalog, read_blob):

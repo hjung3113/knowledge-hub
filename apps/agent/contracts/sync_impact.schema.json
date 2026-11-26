@@ -19,6 +19,19 @@
     "commits": {"type": "array", "items": {"$ref": "#/$defs/commit"}},
     "changed_paths": {"type": "array", "items": {"$ref": "#/$defs/change"}},
     "uncitable_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "page_demotions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page", "reason", "citations"],
+        "properties": {
+          "page": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "citations": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
     "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
     "remove_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
     "storybook": {

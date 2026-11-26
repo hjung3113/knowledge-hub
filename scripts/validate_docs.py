@@ -272,6 +272,11 @@ TAB_TAGS = {"Tabs", "Tab", "CodeBlockTabs", "CodeBlockTab"}
 HIDDEN_ATTRIBUTES = {"hidden", "aria-hidden"}
 
 
+def starts_claim(node):
+    return (node["type"] in CLAIM_NODES or node["type"] == "heading"
+            or node.get("name") in HEADING_TAGS or node.get("name") == "details")
+
+
 def extract_mdx(sources: list[str]) -> list[dict]:
     """Use the Node gate's frontmatter and MDX parser for the entire batch."""
     parser = ROOT / "apps/docs/scripts/check-mdx.mjs"
@@ -621,7 +626,7 @@ class SourceResolver:
                     (attribute.get("name") or "").lower() in HIDDEN_ATTRIBUTES
                     for attribute in node.get("attributes", [])
                 )
-            if kind in CLAIM_NODES or kind == "heading" or tag in HEADING_TAGS or tag == "details":
+            if starts_claim(node):
                 claim = id(node)
             if kind == "paragraph" or tag == "summary":
                 block = id(node)
