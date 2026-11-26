@@ -16,6 +16,16 @@ const maxZoom = 4;
 
 type Diagram = { svg: string; width: number; height: number };
 type DiagramViews = { inline: Diagram; detail: Diagram };
+type DatabaseErLayout = 'standard' | 'vertical' | 'roomy' | 'compact';
+
+// At 1280px the database article has 950px of diagram space. Leave room
+// for font metrics to vary and avoid stretching narrow diagrams vertically.
+const databaseErWidth = 930;
+const databaseErAspect = 1.4;
+
+function databaseErFit({ width, height }: Diagram) {
+  return width <= databaseErWidth && height / width <= databaseErAspect;
+}
 
 function readDiagram(svg: string): Diagram {
   const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
@@ -26,7 +36,7 @@ function readDiagram(svg: string): Diagram {
   return { svg, width, height };
 }
 
-function renderSource(chart: string, theme: keyof typeof palettes, compactEr = false) {
+function renderSource(chart: string, theme: keyof typeof palettes, compactEr = false, erLayout: DatabaseErLayout = 'standard') {
   const { text, surface, accent, line } = palettes[theme];
   const variables = {
     darkMode: theme === 'dark',
@@ -42,11 +52,11 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
   };
 
   const databaseReference = /^\s*%% atlas: db-reference\s*$/m.test(chart);
-  // Grouped schema diagrams carry more foreign-key labels, so their ranks sit closer and stay unscaled at 1280.
-  const erGroup = /^\s*%% atlas: er-group\s*$/m.test(chart);
-  // Dagre uses extra ranks for self-loops, so these diagrams need tighter spacing.
   const erSelfReference = /^\s*%% atlas: er-self-reference\s*$/m.test(chart);
-  const erRankSpacing = erSelfReference ? 75 : erGroup ? 300 : 375;
+  const roomy = erLayout === 'roomy';
+  const erRankSpacing = erSelfReference ? (roomy ? 90 : 16) : (roomy ? 130 : 52);
+  const erPadding = erLayout === 'compact' ? 13 : 24;
+  const source = erLayout === 'vertical' ? chart.replace(/^\s*direction LR$/m, '    direction TB') : chart;
   const wrappingWidth = /^\s*%% atlas: nowrap-labels\s*$/m.test(chart) ? 360 : 260;
   // Keep the palette and sizing with each render when multiple diagrams update together.
   return [
@@ -63,9 +73,9 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
         '  er: { useMaxWidth: false, diagramPadding: 24, nodeSpacing: 45, rankSpacing: 68, entityPadding: 16, minEntityWidth: 0 }',
       ]
       : databaseReference
-        ? [`  er: { useMaxWidth: false, diagramPadding: 36, nodeSpacing: 84, rankSpacing: ${erRankSpacing}, entityPadding: 20, minEntityWidth: 180, minEntityHeight: 42 }`]
+        ? [`  er: { useMaxWidth: false, diagramPadding: ${erPadding}, nodeSpacing: 20, rankSpacing: ${erRankSpacing}, entityPadding: 10, minEntityWidth: 96, minEntityHeight: 40 }`]
         : ['  er: { useMaxWidth: false, diagramPadding: 24, nodeSpacing: 120, rankSpacing: 85, entityPadding: 18 }']),
-    '---', chart,
+    '---', source,
   ].join('\n');
 }
 
@@ -102,9 +112,28 @@ export function Mermaid({ chart }: { chart: string }) {
           htmlLabels: false,
         });
         const inlineChart = erOverview(chart);
-        const { svg } = await mermaid.render(`${id}-${theme}`, renderSource(inlineChart ?? chart, theme, Boolean(inlineChart)));
+        const renderInline = async (layout: DatabaseErLayout = 'standard') => {
+          const { svg } = await mermaid.render(`${id}-${theme}-${layout}`, renderSource(inlineChart ?? chart, theme, Boolean(inlineChart), layout));
+          return readDiagram(svg);
+        };
+        let inline = await renderInline();
+        if (databaseReference && /^erDiagram$/m.test(chart) && !databaseErFit(inline)) {
+          const candidates = [inline];
+          const layouts: DatabaseErLayout[] = inline.width <= databaseErWidth
+            ? ['roomy', 'vertical'] : ['vertical', 'compact'];
+          for (const layout of layouts) {
+            if (!active) return;
+            const candidate = await renderInline(layout);
+            candidates.push(candidate);
+            if (databaseErFit(candidate)) break;
+          }
+          // A layout that fits at natural size takes priority over a shorter one.
+          inline = candidates.find(databaseErFit)
+            ?? candidates.sort((a, b) =>
+              Math.max(a.width / databaseErWidth, a.height / a.width / databaseErAspect)
+              - Math.max(b.width / databaseErWidth, b.height / b.width / databaseErAspect))[0];
+        }
         if (!active) return;
-        const inline = readDiagram(svg);
         const detail = inlineChart
           ? readDiagram((await mermaid.render(`${id}-${theme}-detail`, renderSource(chart, theme))).svg)
           : inline;

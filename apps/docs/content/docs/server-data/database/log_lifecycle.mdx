@@ -13,206 +13,9 @@ verified_at: 2026-11-25
 
 로그 개발 프로젝트와 검증 라운드, 실행 시도, 검증 이슈와 근거를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/log-lifecycle.ts" />
 
-## 테이블 관계
+[테이블 목록으로 이동](#table-index)
 
-### 실행 진단 보고를 참조하는 테이블 (1/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 실행 진단 보고를 참조하는 테이블 (1/12)
-    direction LR
-    attempt_diagnostic["실행 진단 보고"]
-    attempt_diagnostic_item["실행 진단 항목"]
-    attempt_diagnostic ||..o{ attempt_diagnostic_item : "workspace_id,<br>attempt_id,<br>diagnostic_id"
-```
-
-### 라운드 댓글을 참조하는 테이블 (2/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    %% atlas: er-self-reference
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 라운드 댓글을 참조하는 테이블 (2/12)
-    direction LR
-    round_comment["라운드 댓글"]
-    round_comment |o..o{ round_comment : "workspace_id,<br>round_id,<br>corrects_comment_id"
-```
-
-### 검증 이슈 변경 이력을 참조하는 테이블 (3/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    %% atlas: er-self-reference
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 이슈 변경 이력을 참조하는 테이블 (3/12)
-    direction LR
-    validation_issue_event["검증 이슈 변경 이력"]
-    validation_issue_event |o..o{ validation_issue_event : "workspace_id,<br>issue_id,<br>field,<br>corrects_event_id"
-```
-
-### 검증 실행 요청을 참조하는 테이블 (4/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 실행 요청을 참조하는 테이블 (4/12)
-    direction LR
-    execution_request["검증 실행 요청"]
-    execution_attempt["검증 실행 시도"]
-    validation_issue_occurrence["검증 이슈 발생 기록"]
-    execution_request ||..o{ execution_attempt : "workspace_id, request_id"
-    execution_request |o..o{ validation_issue_occurrence : "workspace_id,<br>round_id,<br>request_id"
-```
-
-### 검증 이슈 댓글을 참조하는 테이블 (5/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    %% atlas: er-self-reference
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 이슈 댓글을 참조하는 테이블 (5/12)
-    direction LR
-    validation_issue_comment["검증 이슈 댓글"]
-    validation_issue_transition["검증 이슈 상태 변경"]
-    validation_issue_comment |o..o{ validation_issue_comment : "workspace_id,<br>issue_id,<br>corrects_comment_id"
-    validation_issue_comment |o..o{ validation_issue_transition : "workspace_id,<br>issue_id,<br>basis_comment_id"
-```
-
-### 검증 이슈 발생 기록을 참조하는 테이블 (6/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 이슈 발생 기록을 참조하는 테이블 (6/12)
-    direction LR
-    validation_issue_occurrence["검증 이슈 발생 기록"]
-    validation_issue_evidence_ref["이슈 발생 근거"]
-    validation_issue_transition["검증 이슈 상태 변경"]
-    validation_issue_occurrence ||..o{ validation_issue_evidence_ref : "workspace_id,<br>occurrence_id"
-    validation_issue_occurrence |o..o{ validation_issue_transition : "workspace_id,<br>issue_id,<br>occurrence_id"
-```
-
-### 로그 개발 프로젝트를 참조하는 테이블 (7/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 로그 개발 프로젝트를 참조하는 테이블 (7/12)
-    direction LR
-    development_project["로그 개발 프로젝트"]
-    development_event["개발 프로젝트 이력"]
-    validation_issue["검증 이슈"]
-    validation_round["검증 라운드"]
-    development_project ||..o{ development_event : "workspace_id, project_id"
-    development_project ||..o{ validation_issue : "workspace_id, project_id"
-    development_project ||..o{ validation_round : "workspace_id, project_id"
-```
-
-### 검증 실행 시도를 참조하는 테이블 (8/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 실행 시도를 참조하는 테이블 (8/12)
-    direction LR
-    execution_attempt["검증 실행 시도"]
-    attempt_diagnostic["실행 진단 보고"]
-    attempt_opinion["실행 검토 의견"]
-    rule_result["규칙 검증 결과"]
-    validation_issue_occurrence["검증 이슈 발생 기록"]
-    execution_attempt ||..o{ attempt_diagnostic : "workspace_id, attempt_id"
-    execution_attempt ||..o{ attempt_opinion : "workspace_id, attempt_id"
-    execution_attempt ||..o{ rule_result : "workspace_id, attempt_id"
-    execution_attempt |o..o{ validation_issue_occurrence : "workspace_id,<br>request_id,<br>attempt_id"
-```
-
-### 검증 이슈를 참조하는 테이블 (9/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 이슈를 참조하는 테이블 (9/12)
-    direction LR
-    validation_issue["검증 이슈"]
-    validation_issue_comment["검증 이슈 댓글"]
-    validation_issue_event["검증 이슈 변경 이력"]
-    validation_issue_occurrence["검증 이슈 발생 기록"]
-    validation_issue_transition["검증 이슈 상태 변경"]
-    validation_issue ||..o{ validation_issue_comment : "workspace_id, issue_id"
-    validation_issue ||..o{ validation_issue_event : "workspace_id, issue_id"
-    validation_issue ||..o{ validation_issue_occurrence : "workspace_id,<br>project_id,<br>issue_id"
-    validation_issue ||..o{ validation_issue_transition : "workspace_id,<br>project_id,<br>issue_id"
-    validation_issue |o..o{ validation_issue_transition : "workspace_id,<br>project_id,<br>duplicate_of_issue_id"
-```
-
-### 규칙 검증 결과를 참조하는 테이블 (10/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 규칙 검증 결과를 참조하는 테이블 (10/12)
-    direction LR
-    rule_result["규칙 검증 결과"]
-    attempt_diagnostic_item["실행 진단 항목"]
-    attempt_opinion["실행 검토 의견"]
-    rule_result_evidence["규칙 결과의 근거"]
-    rule_result_excerpt["규칙 결과의 발췌"]
-    validation_issue_occurrence["검증 이슈 발생 기록"]
-    rule_result |o..o{ attempt_diagnostic_item : "workspace_id,<br>attempt_id,<br>rule_result_id"
-    rule_result |o..o{ attempt_opinion : "workspace_id,<br>rule_result_id"
-    rule_result ||..o{ rule_result_evidence : "workspace_id,<br>rule_result_id"
-    rule_result ||..o{ rule_result_excerpt : "workspace_id,<br>rule_result_id"
-    rule_result |o..o{ validation_issue_occurrence : "workspace_id,<br>attempt_id,<br>rule_result_id"
-```
-
-### 검증 라운드를 참조하는 테이블 (11/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 라운드를 참조하는 테이블 (11/12)
-    direction LR
-    validation_round["검증 라운드"]
-    execution_request["검증 실행 요청"]
-    gate_decision["단계 전환 결정"]
-    round_comment["라운드 댓글"]
-    round_evidence_ref["라운드 근거"]
-    validation_issue["검증 이슈"]
-    validation_round |o..o{ execution_request : "workspace_id, round_id"
-    validation_round ||..o{ gate_decision : "workspace_id, round_id"
-    validation_round ||..o{ round_comment : "workspace_id, round_id"
-    validation_round ||..o{ round_evidence_ref : "workspace_id, round_id"
-    validation_round ||..o{ validation_issue : "workspace_id,<br>project_id,<br>first_round_id"
-```
-
-### 검증 라운드를 참조하는 테이블 (12/12)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 라운드를 참조하는 테이블 (12/12)
-    direction LR
-    validation_round["검증 라운드"]
-    validation_issue_occurrence["검증 이슈 발생 기록"]
-    validation_round ||..o{ validation_issue_occurrence : "workspace_id,<br>project_id,<br>round_id"
-```
-
-참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, 같은 테이블이 여러 도식에 다시 나옵니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
-
-외래 키로 이어지지 않는 테이블은 발췌 열람 권한(` excerpt_reader `), 실행 대기열 설정(` queue_settings `)입니다.
+## 테이블 목록 [#table-index]
 
 - [실행 진단 보고](#attempt_diagnostic)
 - [실행 진단 항목](#attempt_diagnostic_item)
@@ -236,6 +39,121 @@ erDiagram
 - [검증 이슈 발생 기록](#validation_issue_occurrence)
 - [검증 이슈 상태 변경](#validation_issue_transition)
 - [검증 라운드](#validation_round)
+
+## 테이블 관계
+
+### 실행 진단 보고 · 검증 실행 시도 · 검증 실행 요청 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 실행 진단 보고 · 검증 실행 시도 · 검증 실행 요청
+    direction LR
+    attempt_diagnostic["실행 진단 보고"]
+    attempt_diagnostic_item["실행 진단 항목"]
+    attempt_opinion["실행 검토 의견"]
+    execution_attempt["검증 실행 시도"]
+    execution_request["검증 실행 요청"]
+    rule_result["규칙 검증 결과"]
+    validation_issue_occurrence["검증 이슈 발생 기록"]
+    attempt_diagnostic ||..o{ attempt_diagnostic_item : "workspace_id,<br>attempt_id,<br>diagnostic_id"
+    execution_attempt ||..o{ attempt_diagnostic : "workspace_id,<br>attempt_id"
+    execution_attempt ||..o{ attempt_opinion : "workspace_id,<br>attempt_id"
+    execution_attempt ||..o{ rule_result : "workspace_id,<br>attempt_id"
+    execution_attempt |o..o{ validation_issue_occurrence : "workspace_id,<br>request_id,<br>attempt_id"
+    execution_request ||..o{ execution_attempt : "workspace_id,<br>request_id"
+    execution_request |o..o{ validation_issue_occurrence : "workspace_id,<br>round_id,<br>request_id"
+```
+
+### 로그 개발 프로젝트 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 로그 개발 프로젝트
+    direction LR
+    development_event["개발 프로젝트 이력"]
+    development_project["로그 개발 프로젝트"]
+    validation_issue["검증 이슈"]
+    validation_round["검증 라운드"]
+    development_project ||..o{ development_event : "workspace_id,<br>project_id"
+    development_project ||..o{ validation_issue : "workspace_id,<br>project_id"
+    development_project ||..o{ validation_round : "workspace_id,<br>project_id"
+```
+
+### 라운드 댓글 · 검증 라운드 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-self-reference
+    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 라운드 댓글 · 검증 라운드
+    direction LR
+    execution_request["검증 실행 요청"]
+    gate_decision["단계 전환 결정"]
+    round_comment["라운드 댓글"]
+    round_evidence_ref["라운드 근거"]
+    validation_issue["검증 이슈"]
+    validation_issue_occurrence["검증 이슈 발생 기록"]
+    validation_round["검증 라운드"]
+    round_comment |o..o{ round_comment : "workspace_id,<br>round_id,<br>corrects_comment_id"
+    validation_round |o..o{ execution_request : "workspace_id,<br>round_id"
+    validation_round ||..o{ gate_decision : "workspace_id,<br>round_id"
+    validation_round ||..o{ round_comment : "workspace_id,<br>round_id"
+    validation_round ||..o{ round_evidence_ref : "workspace_id,<br>round_id"
+    validation_round ||..o{ validation_issue : "workspace_id,<br>project_id,<br>first_round_id"
+    validation_round ||..o{ validation_issue_occurrence : "workspace_id,<br>project_id,<br>round_id"
+```
+
+### 규칙 검증 결과 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 규칙 검증 결과
+    direction LR
+    attempt_diagnostic_item["실행 진단 항목"]
+    attempt_opinion["실행 검토 의견"]
+    rule_result["규칙 검증 결과"]
+    rule_result_evidence["규칙 결과의 근거"]
+    rule_result_excerpt["규칙 결과의 발췌"]
+    validation_issue_occurrence["검증 이슈 발생 기록"]
+    rule_result |o..o{ attempt_diagnostic_item : "workspace_id,<br>attempt_id,<br>rule_result_id"
+    rule_result |o..o{ attempt_opinion : "workspace_id,<br>rule_result_id"
+    rule_result ||..o{ rule_result_evidence : "workspace_id,<br>rule_result_id"
+    rule_result ||..o{ rule_result_excerpt : "workspace_id,<br>rule_result_id"
+    rule_result |o..o{ validation_issue_occurrence : "workspace_id,<br>attempt_id,<br>rule_result_id"
+```
+
+### 검증 이슈 · 검증 이슈 댓글 · 검증 이슈 변경 이력 · 검증 이슈 발생 기록 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-self-reference
+    accTitle: log_lifecycle 스키마 내부의 테이블 관계 · 검증 이슈 · 검증 이슈 댓글 · 검증 이슈 변경 이력 · 검증 이슈 발생 기록
+    direction LR
+    validation_issue["검증 이슈"]
+    validation_issue_comment["검증 이슈 댓글"]
+    validation_issue_event["검증 이슈 변경 이력"]
+    validation_issue_evidence_ref["이슈 발생 근거"]
+    validation_issue_occurrence["검증 이슈 발생 기록"]
+    validation_issue_transition["검증 이슈 상태 변경"]
+    validation_issue ||..o{ validation_issue_comment : "workspace_id,<br>issue_id"
+    validation_issue ||..o{ validation_issue_event : "workspace_id,<br>issue_id"
+    validation_issue ||..o{ validation_issue_occurrence : "workspace_id,<br>project_id,<br>issue_id"
+    validation_issue ||..o{ validation_issue_transition : "workspace_id,<br>project_id,<br>issue_id"
+    validation_issue |o..o{ validation_issue_transition : "workspace_id,<br>project_id,<br>duplicate_of_issue_<br>id"
+    validation_issue_occurrence ||..o{ validation_issue_evidence_ref : "workspace_id,<br>occurrence_id"
+    validation_issue_occurrence |o..o{ validation_issue_transition : "workspace_id,<br>issue_id,<br>occurrence_id"
+    validation_issue_comment |o..o{ validation_issue_comment : "workspace_id,<br>issue_id,<br>corrects_comment_id"
+    validation_issue_comment |o..o{ validation_issue_transition : "workspace_id,<br>issue_id,<br>basis_comment_id"
+    validation_issue_event |o..o{ validation_issue_event : "workspace_id,<br>issue_id,<br>field,<br>corrects_event_id"
+```
+
+외래 키를 여러 도식으로 나누어 표시합니다. 테이블은 여러 도식에 나타날 수 있습니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+이 스키마 안에서 외래 키로 연결되지 않는 테이블은 발췌 열람 권한(` excerpt_reader `), 실행 대기열 설정(` queue_settings `)입니다.
 
 사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
 

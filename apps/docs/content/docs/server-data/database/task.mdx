@@ -13,39 +13,31 @@ verified_at: 2026-11-25
 
 작업, 마일스톤과 작업 댓글을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/task.ts" />
 
-## 테이블 관계
+[테이블 목록으로 이동](#table-index)
 
-### 마일스톤을 참조하는 테이블 (1/2)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: task 스키마 내부의 테이블 관계 · 마일스톤을 참조하는 테이블 (1/2)
-    direction LR
-    milestones["마일스톤"]
-    tasks["작업"]
-    milestones |o..o{ tasks : "milestone_id"
-```
-
-### 작업을 참조하는 테이블 (2/2)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: task 스키마 내부의 테이블 관계 · 작업을 참조하는 테이블 (2/2)
-    direction LR
-    tasks["작업"]
-    task_comments["작업 댓글·상태 변경"]
-    tasks ||..o{ task_comments : "task_id"
-```
-
-참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, 같은 테이블이 여러 도식에 다시 나옵니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+## 테이블 목록 [#table-index]
 
 - [마일스톤](#milestones)
 - [작업 댓글·상태 변경](#task_comments)
 - [작업](#tasks)
+
+## 테이블 관계
+
+### 마일스톤 · 작업 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: task 스키마 내부의 테이블 관계 · 마일스톤 · 작업
+    direction LR
+    milestones["마일스톤"]
+    task_comments["작업 댓글·상태 변경"]
+    tasks["작업"]
+    milestones |o..o{ tasks : "milestone_id"
+    tasks ||..o{ task_comments : "task_id"
+```
+
+같은 스키마 안의 외래 키를 표시합니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
 
 사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
 

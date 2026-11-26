@@ -13,81 +13,9 @@ verified_at: 2026-11-25
 
 설문 문항과 응답, 승인된 발췌와 설문 후속 조치에 필요한 연결 정보를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/survey-recovery.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/survey.ts" />
 
-## 테이블 관계
+[테이블 목록으로 이동](#table-index)
 
-### 설문 발췌 승인을 참조하는 테이블 (1/4)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: survey 스키마 내부의 테이블 관계 · 설문 발췌 승인을 참조하는 테이블 (1/4)
-    direction LR
-    survey_response_excerpt_approvals["설문 발췌 승인"]
-    highlight_response_bindings["하이라이트와 응답 연결"]
-    survey_response_excerpt_approvals ||..o{ highlight_response_bindings : "workspace_id,<br>response_id,<br>approved_excerpt_id"
-```
-
-### 설문 문항을 참조하는 테이블 (2/4)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    %% atlas: er-self-reference
-    accTitle: survey 스키마 내부의 테이블 관계 · 설문 문항을 참조하는 테이블 (2/4)
-    direction LR
-    survey_questions["설문 문항"]
-    survey_response_answers["설문 답변"]
-    survey_response_excerpt_approvals["설문 발췌 승인"]
-    survey_questions |o..o{ survey_questions : "survey_id,<br>branch_parent_question_id,<br>branch_parent_depth"
-    survey_questions ||..o{ survey_response_answers : "survey_id, question_id"
-    survey_questions ||..o{ survey_response_excerpt_approvals : "survey_id, question_id"
-```
-
-### 설문을 참조하는 테이블 (3/4)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: survey 스키마 내부의 테이블 관계 · 설문을 참조하는 테이블 (3/4)
-    direction LR
-    surveys["설문"]
-    outcome_follow_up_decisions["성과 설문 후속 결정"]
-    survey_questions["설문 문항"]
-    survey_response_excerpt_approvals["설문 발췌 승인"]
-    survey_responses["설문 응답"]
-    surveys ||..o{ outcome_follow_up_decisions : "survey_id"
-    surveys ||..o{ survey_questions : "survey_id"
-    surveys ||..o{ survey_response_excerpt_approvals : "survey_id"
-    surveys ||..o{ survey_responses : "survey_id"
-```
-
-### 설문 응답을 참조하는 테이블 (4/4)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: survey 스키마 내부의 테이블 관계 · 설문 응답을 참조하는 테이블 (4/4)
-    direction LR
-    survey_responses["설문 응답"]
-    finding_response_bindings["파인딩과 응답 연결"]
-    highlight_response_bindings["하이라이트와 응답 연결"]
-    outcome_follow_up_decisions["성과 설문 후속 결정"]
-    survey_response_answers["설문 답변"]
-    survey_response_excerpt_approvals["설문 발췌 승인"]
-    survey_responses ||..o{ finding_response_bindings : "workspace_id, response_id"
-    survey_responses ||..o{ highlight_response_bindings : "workspace_id, response_id"
-    survey_responses ||..o{ outcome_follow_up_decisions : "survey_id, response_id"
-    survey_responses ||..o{ survey_response_answers : "survey_id, response_id"
-    survey_responses ||..o{ survey_response_excerpt_approvals : "survey_id, response_id"
-```
-
-참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, 같은 테이블이 여러 도식에 다시 나옵니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
-
-외래 키로 이어지지 않는 테이블은 성과 복구 이력(` outcome_recovery_history `), 성과 복구 항목 식별 정보(` outcome_recovery_identities `), 성과 복구 표시 상태(` outcome_recovery_presentations `)입니다.
+## 테이블 목록 [#table-index]
 
 - [파인딩과 응답 연결](#finding_response_bindings)
 - [하이라이트와 응답 연결](#highlight_response_bindings)
@@ -100,6 +28,56 @@ erDiagram
 - [설문 발췌 승인](#survey_response_excerpt_approvals)
 - [설문 응답](#survey_responses)
 - [설문](#surveys)
+
+## 테이블 관계
+
+### 설문 문항 · 설문 발췌 승인 · 설문 응답 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-self-reference
+    accTitle: survey 스키마 내부의 테이블 관계 · 설문 문항 · 설문 발췌 승인 · 설문 응답
+    direction LR
+    finding_response_bindings["파인딩과 응답 연결"]
+    highlight_response_bindings["하이라이트와 응답 연결"]
+    outcome_follow_up_decisions["성과 설문 후속 결정"]
+    survey_questions["설문 문항"]
+    survey_response_answers["설문 답변"]
+    survey_response_excerpt_approvals["설문 발췌 승인"]
+    survey_responses["설문 응답"]
+    survey_questions |o..o{ survey_questions : "survey_id,<br>branch_parent_<br>question_id,<br>branch_parent_depth"
+    survey_questions ||..o{ survey_response_answers : "survey_id,<br>question_id"
+    survey_questions ||..o{ survey_response_excerpt_approvals : "survey_id,<br>question_id"
+    survey_responses ||..o{ finding_response_bindings : "workspace_id,<br>response_id"
+    survey_responses ||..o{ highlight_response_bindings : "workspace_id,<br>response_id"
+    survey_responses ||..o{ outcome_follow_up_decisions : "survey_id,<br>response_id"
+    survey_responses ||..o{ survey_response_answers : "survey_id,<br>response_id"
+    survey_responses ||..o{ survey_response_excerpt_approvals : "survey_id,<br>response_id"
+    survey_response_excerpt_approvals ||..o{ highlight_response_bindings : "workspace_id,<br>response_id,<br>approved_excerpt_id"
+```
+
+### 설문 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: survey 스키마 내부의 테이블 관계 · 설문
+    direction LR
+    outcome_follow_up_decisions["성과 설문 후속 결정"]
+    survey_questions["설문 문항"]
+    survey_response_excerpt_approvals["설문 발췌 승인"]
+    survey_responses["설문 응답"]
+    surveys["설문"]
+    surveys ||..o{ outcome_follow_up_decisions : "survey_id"
+    surveys ||..o{ survey_questions : "survey_id"
+    surveys ||..o{ survey_response_excerpt_approvals : "survey_id"
+    surveys ||..o{ survey_responses : "survey_id"
+```
+
+외래 키를 여러 도식으로 나누어 표시합니다. 테이블은 여러 도식에 나타날 수 있습니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+이 스키마 안에서 외래 키로 연결되지 않는 테이블은 성과 복구 이력(` outcome_recovery_history `), 성과 복구 항목 식별 정보(` outcome_recovery_identities `), 성과 복구 표시 상태(` outcome_recovery_presentations `)입니다.
 
 사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
 

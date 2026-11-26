@@ -13,153 +13,9 @@ verified_at: 2026-11-25
 
 작업공간, 사용자, 팀, 관리 시스템과 공통 감사 기록을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/core.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/space-links.ts" />
 
-## 테이블 관계
+[테이블 목록으로 이동](#table-index)
 
-### 팀을 참조하는 테이블 (1/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 팀을 참조하는 테이블 (1/7)
-    direction LR
-    teams["팀"]
-    analytics_areas["분석 영역"]
-    managed_systems["관리 시스템"]
-    teams |o..o{ analytics_areas : "owner_team_id"
-    teams |o..o{ managed_systems : "default_owner_team_id"
-    teams |o..o{ managed_systems : "default_reviewer_team_id"
-```
-
-### 관리 시스템을 참조하는 테이블 (2/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 관리 시스템을 참조하는 테이블 (2/7)
-    direction LR
-    managed_systems["관리 시스템"]
-    analytics_areas["분석 영역"]
-    entity_links["엔티티 연결"]
-    responsibility_default_failures["기본 배정 실패 진단"]
-    space_links["업무 시스템 연결"]
-    managed_systems ||..o{ analytics_areas : "managed_system_id"
-    managed_systems |o..o{ entity_links : "managed_system_id"
-    managed_systems ||..o{ responsibility_default_failures : "managed_system_id"
-    managed_systems ||..o{ space_links : "managed_system_id"
-```
-
-### 사용자를 참조하는 테이블 (3/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 사용자를 참조하는 테이블 (3/7)
-    direction LR
-    actors["사용자"]
-    analytics_areas["분석 영역"]
-    api_tokens["API 토큰"]
-    audit_log["감사 기록"]
-    entity_links["엔티티 연결"]
-    idempotency_keys["멱등 키"]
-    actors |o..o{ analytics_areas : "archived_by_actor_id"
-    actors ||..o{ api_tokens : "actor_id"
-    actors |o..o{ api_tokens : "revoked_by"
-    actors ||..o{ api_tokens : "created_by"
-    actors ||..o{ audit_log : "actor_id"
-    actors ||..o{ entity_links : "created_by"
-    actors |o..o{ entity_links : "detached_by"
-    actors ||..o{ idempotency_keys : "actor_id"
-```
-
-### 사용자를 참조하는 테이블 (4/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 사용자를 참조하는 테이블 (4/7)
-    direction LR
-    actors["사용자"]
-    managed_systems["관리 시스템"]
-    notifications["알림"]
-    saved_views["목록 저장 필터"]
-    sessions["로그인 세션"]
-    teams["팀"]
-    actors |o..o{ managed_systems : "default_survey_<br>operator_actor_id"
-    actors |o..o{ managed_systems : "default_owner_actor_id"
-    actors |o..o{ managed_systems : "archived_by_actor_id"
-    actors |o..o{ managed_systems : "default_reviewer_actor_id"
-    actors ||..o{ notifications : "actor_id"
-    actors ||..o{ saved_views : "actor_id"
-    actors ||..o{ sessions : "actor_id"
-    actors |o..o{ teams : "archived_by_actor_id"
-```
-
-### 작업공간을 참조하는 테이블 (5/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 작업공간을 참조하는 테이블 (5/7)
-    direction LR
-    workspaces["작업공간"]
-    actors["사용자"]
-    analytics_areas["분석 영역"]
-    api_tokens["API 토큰"]
-    audit_log["감사 기록"]
-    entity_links["엔티티 연결"]
-    workspaces ||..o{ actors : "workspace_id"
-    workspaces ||..o{ analytics_areas : "workspace_id"
-    workspaces ||..o{ api_tokens : "workspace_id"
-    workspaces ||..o{ audit_log : "workspace_id"
-    workspaces ||..o{ entity_links : "workspace_id"
-```
-
-### 작업공간을 참조하는 테이블 (6/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 작업공간을 참조하는 테이블 (6/7)
-    direction LR
-    workspaces["작업공간"]
-    managed_systems["관리 시스템"]
-    notifications["알림"]
-    responsibility_default_failures["기본 배정 실패 진단"]
-    saved_views["목록 저장 필터"]
-    sessions["로그인 세션"]
-    workspaces ||..o{ managed_systems : "workspace_id"
-    workspaces ||..o{ notifications : "workspace_id"
-    workspaces ||..o{ responsibility_default_failures : "workspace_id"
-    workspaces ||..o{ saved_views : "workspace_id"
-    workspaces ||..o{ sessions : "workspace_id"
-```
-
-### 작업공간을 참조하는 테이블 (7/7)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: core 스키마 내부의 테이블 관계 · 작업공간을 참조하는 테이블 (7/7)
-    direction LR
-    workspaces["작업공간"]
-    space_links["업무 시스템 연결"]
-    teams["팀"]
-    workspace_settings["작업공간 설정"]
-    workspaces ||..o{ space_links : "workspace_id"
-    workspaces ||..o{ teams : "workspace_id"
-    workspaces ||..o| workspace_settings : "workspace_id"
-```
-
-참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, 같은 테이블이 여러 도식에 다시 나옵니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
-
-외래 키로 이어지지 않는 테이블은 표시 ID 카운터(` display_counters `), 요청 제한(` rate_limits `)입니다.
+## 테이블 목록 [#table-index]
 
 - [사용자](#actors)
 - [분석 영역](#analytics_areas)
@@ -178,6 +34,127 @@ erDiagram
 - [팀](#teams)
 - [작업공간 설정](#workspace_settings)
 - [작업공간](#workspaces)
+
+## 테이블 관계
+
+### 사용자 (분석 영역 등) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 사용자 (분석 영역 등)
+    direction LR
+    actors["사용자"]
+    analytics_areas["분석 영역"]
+    api_tokens["API 토큰"]
+    audit_log["감사 기록"]
+    entity_links["엔티티 연결"]
+    idempotency_keys["멱등 키"]
+    managed_systems["관리 시스템"]
+    actors |o..o{ analytics_areas : "archived_by_actor_id"
+    actors ||..o{ api_tokens : "actor_id"
+    actors |o..o{ api_tokens : "revoked_by"
+    actors ||..o{ api_tokens : "created_by"
+    actors ||..o{ audit_log : "actor_id"
+    actors ||..o{ entity_links : "created_by"
+    actors |o..o{ entity_links : "detached_by"
+    actors ||..o{ idempotency_keys : "actor_id"
+    actors |o..o{ managed_systems : "default_survey_<br>operator_actor_id"
+    actors |o..o{ managed_systems : "default_owner_actor_<br>id"
+    actors |o..o{ managed_systems : "archived_by_actor_id"
+    actors |o..o{ managed_systems : "default_reviewer_<br>actor_id"
+```
+
+### 사용자 (알림 등) · 작업공간 (작업공간 설정) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 사용자 (알림 등) · 작업공간 (작업공간 설정)
+    direction LR
+    actors["사용자"]
+    notifications["알림"]
+    saved_views["목록 저장 필터"]
+    sessions["로그인 세션"]
+    teams["팀"]
+    workspace_settings["작업공간 설정"]
+    workspaces["작업공간"]
+    actors ||..o{ notifications : "actor_id"
+    actors ||..o{ saved_views : "actor_id"
+    actors ||..o{ sessions : "actor_id"
+    actors |o..o{ teams : "archived_by_actor_id"
+    workspaces ||..o| workspace_settings : "workspace_id"
+```
+
+### 관리 시스템 · 팀 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 관리 시스템 · 팀
+    direction LR
+    analytics_areas["분석 영역"]
+    entity_links["엔티티 연결"]
+    managed_systems["관리 시스템"]
+    responsibility_default_failures["기본 배정 실패 진단"]
+    space_links["업무 시스템 연결"]
+    teams["팀"]
+    managed_systems ||..o{ analytics_areas : "managed_system_id"
+    managed_systems |o..o{ entity_links : "managed_system_id"
+    managed_systems ||..o{ responsibility_default_failures : "managed_system_id"
+    managed_systems ||..o{ space_links : "managed_system_id"
+    teams |o..o{ analytics_areas : "owner_team_id"
+    teams |o..o{ managed_systems : "default_owner_team_<br>id"
+    teams |o..o{ managed_systems : "default_reviewer_<br>team_id"
+```
+
+### 작업공간 (사용자 등) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 작업공간 (사용자 등)
+    direction LR
+    actors["사용자"]
+    analytics_areas["분석 영역"]
+    api_tokens["API 토큰"]
+    audit_log["감사 기록"]
+    entity_links["엔티티 연결"]
+    managed_systems["관리 시스템"]
+    workspaces["작업공간"]
+    workspaces ||..o{ actors : "workspace_id"
+    workspaces ||..o{ analytics_areas : "workspace_id"
+    workspaces ||..o{ api_tokens : "workspace_id"
+    workspaces ||..o{ audit_log : "workspace_id"
+    workspaces ||..o{ entity_links : "workspace_id"
+    workspaces ||..o{ managed_systems : "workspace_id"
+```
+
+### 작업공간 (알림 등) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: core 스키마 내부의 테이블 관계 · 작업공간 (알림 등)
+    direction LR
+    notifications["알림"]
+    responsibility_default_failures["기본 배정 실패 진단"]
+    saved_views["목록 저장 필터"]
+    sessions["로그인 세션"]
+    space_links["업무 시스템 연결"]
+    teams["팀"]
+    workspaces["작업공간"]
+    workspaces ||..o{ notifications : "workspace_id"
+    workspaces ||..o{ responsibility_default_failures : "workspace_id"
+    workspaces ||..o{ saved_views : "workspace_id"
+    workspaces ||..o{ sessions : "workspace_id"
+    workspaces ||..o{ space_links : "workspace_id"
+    workspaces ||..o{ teams : "workspace_id"
+```
+
+외래 키를 여러 도식으로 나누어 표시합니다. 테이블은 여러 도식에 나타날 수 있습니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+이 스키마 안에서 외래 키로 연결되지 않는 테이블은 표시 ID 카운터(` display_counters `), 요청 제한(` rate_limits `)입니다.
 
 사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
 

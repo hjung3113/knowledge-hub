@@ -13,281 +13,9 @@ verified_at: 2026-11-25
 
 설비 모델과 소프트웨어 버전, 모델 명세와 지식 항목의 개정 이력을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/knowledge.ts" />
 
-## 테이블 관계
+[테이블 목록으로 이동](#table-index)
 
-### 목록 가져오기 작업을 참조하는 테이블 (1/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 목록 가져오기 작업을 참조하는 테이블 (1/17)
-    direction LR
-    catalog_import_job["목록 가져오기 작업"]
-    catalog_import_row["가져오기 행"]
-    catalog_import_job ||..o{ catalog_import_row : "workspace_id, job_id"
-```
-
-### 가져오기 행을 참조하는 테이블 (2/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 가져오기 행을 참조하는 테이블 (2/17)
-    direction LR
-    catalog_import_row["가져오기 행"]
-    catalog_import_resolution["가져오기 행 해결안"]
-    catalog_import_row ||..o| catalog_import_resolution : "workspace_id,<br>job_id,<br>row_no"
-```
-
-### 공통 개념을 참조하는 테이블 (3/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 공통 개념을 참조하는 테이블 (3/17)
-    direction LR
-    common_concept["공통 개념"]
-    spec_concept_mapping["명세와 개념 매핑"]
-    common_concept ||..o{ spec_concept_mapping : "workspace_id,<br>concept_id,<br>target_kind"
-```
-
-### 공정 분류를 참조하는 테이블 (4/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 공정 분류를 참조하는 테이블 (4/17)
-    direction LR
-    process_category["공정 분류"]
-    model_process["모델과 공정 연결"]
-    process_category ||..o{ model_process : "workspace_id, process_id"
-```
-
-### 명세 이벤트를 참조하는 테이블 (5/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 명세 이벤트를 참조하는 테이블 (5/17)
-    direction LR
-    spec_event["명세 이벤트"]
-    spec_event_relation["명세 이벤트 관계"]
-    spec_event ||..o{ spec_event_relation : "workspace_id,<br>spec_rev_id,<br>source_event_id"
-    spec_event ||..o{ spec_event_relation : "workspace_id,<br>spec_rev_id,<br>target_event_id"
-```
-
-### 버전별 명세 변경을 참조하는 테이블 (6/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    %% atlas: er-self-reference
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 버전별 명세 변경을 참조하는 테이블 (6/17)
-    direction LR
-    spec_sw_change["버전별 명세 변경"]
-    spec_sw_change |o..o{ spec_sw_change : "workspace_id,<br>model_id,<br>retired_by_change_id"
-```
-
-### 공급사를 참조하는 테이블 (7/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 공급사를 참조하는 테이블 (7/17)
-    direction LR
-    vendor["공급사"]
-    equipment_model["설비 모델"]
-    vendor ||..o{ equipment_model : "workspace_id, vendor_id"
-```
-
-### 지식 초안을 참조하는 테이블 (8/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 지식 초안을 참조하는 테이블 (8/17)
-    direction LR
-    draft["지식 초안"]
-    draft_review["초안 검토"]
-    draft_revision["초안 개정판"]
-    draft ||..o{ draft_review : "workspace_id, draft_id"
-    draft ||..o{ draft_revision : "workspace_id, draft_id"
-```
-
-### 명세 모듈을 참조하는 테이블 (9/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    %% atlas: er-self-reference
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 명세 모듈을 참조하는 테이블 (9/17)
-    direction LR
-    spec_module["명세 모듈"]
-    spec_event["명세 이벤트"]
-    spec_module |o..o{ spec_module : "workspace_id,<br>spec_rev_id,<br>parent_module_id"
-    spec_module ||..o{ spec_event : "workspace_id,<br>spec_rev_id,<br>module_id"
-```
-
-### 모델 명세 개정판을 참조하는 테이블 (10/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 모델 명세 개정판을 참조하는 테이블 (10/17)
-    direction LR
-    model_spec_revision["모델 명세 개정판"]
-    spec_event["명세 이벤트"]
-    spec_event_relation["명세 이벤트 관계"]
-    spec_module["명세 모듈"]
-    model_spec_revision ||..o{ spec_event : "workspace_id, spec_rev_id"
-    model_spec_revision ||..o{ spec_event_relation : "workspace_id, spec_rev_id"
-    model_spec_revision ||..o{ spec_module : "workspace_id, spec_rev_id"
-```
-
-### 소프트웨어 버전을 참조하는 테이블 (11/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 소프트웨어 버전을 참조하는 테이블 (11/17)
-    direction LR
-    software_version["소프트웨어 버전"]
-    draft["지식 초안"]
-    knowledge_item["지식 항목"]
-    model_topview_link["모델과 배치 연결"]
-    spec_sw_change["버전별 명세 변경"]
-    software_version |o..o{ draft : "workspace_id,<br>owner_software_id"
-    software_version |o..o{ knowledge_item : "workspace_id,<br>owner_software_id"
-    software_version |o..o{ model_topview_link : "workspace_id,<br>model_id,<br>from_software_id"
-    software_version ||..o{ spec_sw_change : "workspace_id,<br>model_id,<br>software_id"
-    software_version |o..o{ spec_sw_change : "workspace_id,<br>model_id,<br>ends_before_software_id"
-```
-
-### 지식 항목 개정판을 참조하는 테이블 (12/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 지식 항목 개정판을 참조하는 테이블 (12/17)
-    direction LR
-    knowledge_item_revision["지식 항목 개정판"]
-    draft_review["초안 검토"]
-    item_assessment_event["항목 평가 이력"]
-    item_event_relation_record["항목의 이벤트 관계"]
-    item_link["지식 항목 연결"]
-    item_revision_evidence["항목 개정 근거"]
-    knowledge_item_revision |o..o{ draft_review : "workspace_id,<br>posted_item_id,<br>posted_revision_no"
-    knowledge_item_revision ||..o{ item_assessment_event : "workspace_id,<br>item_id,<br>based_on_revision_no"
-    knowledge_item_revision ||..o{ item_event_relation_record : "workspace_id,<br>item_id,<br>revision_no"
-    knowledge_item_revision |o..o{ item_link : "workspace_id,<br>target_item_id,<br>source_revision_no"
-    knowledge_item_revision ||..o{ item_revision_evidence : "workspace_id,<br>item_id,<br>revision_no"
-```
-
-### 지식 항목 개정판을 참조하는 테이블 (13/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 지식 항목 개정판을 참조하는 테이블 (13/17)
-    direction LR
-    knowledge_item_revision["지식 항목 개정판"]
-    item_revision_subject["항목 개정 대상"]
-    knowledge_item_revision ||..o{ item_revision_subject : "workspace_id,<br>item_id,<br>revision_no"
-```
-
-### 지식 항목을 참조하는 테이블 (14/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 지식 항목을 참조하는 테이블 (14/17)
-    direction LR
-    knowledge_item["지식 항목"]
-    draft["지식 초안"]
-    draft_review["초안 검토"]
-    item_assessment_event["항목 평가 이력"]
-    item_link["지식 항목 연결"]
-    knowledge_item_revision["지식 항목 개정판"]
-    knowledge_item |o..o{ draft : "workspace_id,<br>target_item_id"
-    knowledge_item |o..o{ draft_review : "workspace_id,<br>posted_item_id"
-    knowledge_item ||..o{ item_assessment_event : "workspace_id, item_id"
-    knowledge_item ||..o{ item_link : "workspace_id,<br>source_item_id"
-    knowledge_item ||..o{ item_link : "workspace_id,<br>target_item_id"
-    knowledge_item ||..o{ knowledge_item_revision : "workspace_id, item_id"
-```
-
-### 지식 항목을 참조하는 테이블 (15/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 지식 항목을 참조하는 테이블 (15/17)
-    direction LR
-    knowledge_item["지식 항목"]
-    search_document["검색 색인 문서"]
-    search_outbox["검색 갱신 대기열"]
-    knowledge_item ||..o{ search_document : "workspace_id, item_id"
-    knowledge_item ||..o{ search_outbox : "workspace_id, item_id"
-```
-
-### 설비 모델을 참조하는 테이블 (16/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 설비 모델을 참조하는 테이블 (16/17)
-    direction LR
-    equipment_model["설비 모델"]
-    draft["지식 초안"]
-    item_revision_subject["항목 개정 대상"]
-    knowledge_item["지식 항목"]
-    model_process["모델과 공정 연결"]
-    model_spec_revision["모델 명세 개정판"]
-    equipment_model |o..o{ draft : "workspace_id,<br>owner_model_id"
-    equipment_model ||..o{ item_revision_subject : "workspace_id, model_id"
-    equipment_model |o..o{ knowledge_item : "workspace_id,<br>owner_model_id"
-    equipment_model ||..o{ model_process : "workspace_id, model_id"
-    equipment_model ||..o{ model_spec_revision : "workspace_id, model_id"
-```
-
-### 설비 모델을 참조하는 테이블 (17/17)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: knowledge 스키마 내부의 테이블 관계 · 설비 모델을 참조하는 테이블 (17/17)
-    direction LR
-    equipment_model["설비 모델"]
-    model_topview_link["모델과 배치 연결"]
-    software_version["소프트웨어 버전"]
-    spec_concept_mapping["명세와 개념 매핑"]
-    spec_sw_change["버전별 명세 변경"]
-    equipment_model ||..o{ model_topview_link : "workspace_id, model_id"
-    equipment_model ||..o{ software_version : "workspace_id, model_id"
-    equipment_model ||..o{ spec_concept_mapping : "workspace_id, model_id"
-    equipment_model ||..o{ spec_sw_change : "workspace_id, model_id"
-```
-
-참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, 같은 테이블이 여러 도식에 다시 나옵니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
-
-외래 키로 이어지지 않는 테이블은 외부 식별자 매핑(` external_identity_map `), 항목 번호 집계(` item_counter `), 객체 접근 규칙(` object_access_rule `), 검색 색인 채우기 진행(` search_backfill_progress `), 검색 색인 세대(` search_index_pointer `)입니다.
+## 테이블 목록 [#table-index]
 
 - [목록 가져오기 작업](#catalog_import_job)
 - [가져오기 행 해결안](#catalog_import_resolution)
@@ -322,6 +50,166 @@ erDiagram
 - [명세 모듈](#spec_module)
 - [버전별 명세 변경](#spec_sw_change)
 - [공급사](#vendor)
+
+## 테이블 관계
+
+### 목록 가져오기 작업 · 가져오기 행 · 모델 명세 개정판 · 명세 이벤트 · 명세 모듈 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-self-reference
+    accTitle: knowledge 스키마 내부의 테이블 관계 · 목록 가져오기 작업 · 가져오기 행 · 모델 명세 개정판 · 명세 이벤트 · 명세 모듈
+    direction LR
+    catalog_import_job["목록 가져오기 작업"]
+    catalog_import_resolution["가져오기 행 해결안"]
+    catalog_import_row["가져오기 행"]
+    model_spec_revision["모델 명세 개정판"]
+    spec_event["명세 이벤트"]
+    spec_event_relation["명세 이벤트 관계"]
+    spec_module["명세 모듈"]
+    catalog_import_job ||..o{ catalog_import_row : "workspace_id, job_id"
+    catalog_import_row ||..o| catalog_import_resolution : "workspace_id,<br>job_id,<br>row_no"
+    model_spec_revision ||..o{ spec_event : "workspace_id,<br>spec_rev_id"
+    model_spec_revision ||..o{ spec_event_relation : "workspace_id,<br>spec_rev_id"
+    model_spec_revision ||..o{ spec_module : "workspace_id,<br>spec_rev_id"
+    spec_event ||..o{ spec_event_relation : "workspace_id,<br>spec_rev_id,<br>source_event_id"
+    spec_event ||..o{ spec_event_relation : "workspace_id,<br>spec_rev_id,<br>target_event_id"
+    spec_module |o..o{ spec_module : "workspace_id,<br>spec_rev_id,<br>parent_module_id"
+    spec_module ||..o{ spec_event : "workspace_id,<br>spec_rev_id,<br>module_id"
+```
+
+### 공통 개념 · 지식 초안 · 지식 항목 (검색 갱신 대기열) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: knowledge 스키마 내부의 테이블 관계 · 공통 개념 · 지식 초안 · 지식 항목 (검색 갱신 대기열)
+    direction LR
+    common_concept["공통 개념"]
+    draft["지식 초안"]
+    draft_review["초안 검토"]
+    draft_revision["초안 개정판"]
+    knowledge_item["지식 항목"]
+    search_outbox["검색 갱신 대기열"]
+    spec_concept_mapping["명세와 개념 매핑"]
+    common_concept ||..o{ spec_concept_mapping : "workspace_id,<br>concept_id,<br>target_kind"
+    draft ||..o{ draft_review : "workspace_id,<br>draft_id"
+    draft ||..o{ draft_revision : "workspace_id,<br>draft_id"
+    knowledge_item ||..o{ search_outbox : "workspace_id,<br>item_id"
+```
+
+### 설비 모델 (지식 초안 등) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: knowledge 스키마 내부의 테이블 관계 · 설비 모델 (지식 초안 등)
+    direction LR
+    draft["지식 초안"]
+    equipment_model["설비 모델"]
+    item_revision_subject["항목 개정 대상"]
+    knowledge_item["지식 항목"]
+    model_process["모델과 공정 연결"]
+    model_spec_revision["모델 명세 개정판"]
+    model_topview_link["모델과 배치 연결"]
+    equipment_model |o..o{ draft : "workspace_id,<br>owner_model_id"
+    equipment_model ||..o{ item_revision_subject : "workspace_id,<br>model_id"
+    equipment_model |o..o{ knowledge_item : "workspace_id,<br>owner_model_id"
+    equipment_model ||..o{ model_process : "workspace_id,<br>model_id"
+    equipment_model ||..o{ model_spec_revision : "workspace_id,<br>model_id"
+    equipment_model ||..o{ model_topview_link : "workspace_id,<br>model_id"
+```
+
+### 설비 모델 (소프트웨어 버전 등) · 소프트웨어 버전 · 버전별 명세 변경 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    %% atlas: er-self-reference
+    accTitle: knowledge 스키마 내부의 테이블 관계 · 설비 모델 (소프트웨어 버전 등) · 소프트웨어 버전 · 버전별 명세 변경
+    direction LR
+    draft["지식 초안"]
+    equipment_model["설비 모델"]
+    knowledge_item["지식 항목"]
+    model_topview_link["모델과 배치 연결"]
+    software_version["소프트웨어 버전"]
+    spec_concept_mapping["명세와 개념 매핑"]
+    spec_sw_change["버전별 명세 변경"]
+    equipment_model ||..o{ software_version : "workspace_id,<br>model_id"
+    equipment_model ||..o{ spec_concept_mapping : "workspace_id,<br>model_id"
+    equipment_model ||..o{ spec_sw_change : "workspace_id,<br>model_id"
+    software_version |o..o{ draft : "workspace_id,<br>owner_software_id"
+    software_version |o..o{ knowledge_item : "workspace_id,<br>owner_software_id"
+    software_version |o..o{ model_topview_link : "workspace_id,<br>model_id,<br>from_software_id"
+    software_version ||..o{ spec_sw_change : "workspace_id,<br>model_id,<br>software_id"
+    software_version |o..o{ spec_sw_change : "workspace_id,<br>model_id,<br>ends_before_<br>software_id"
+    spec_sw_change |o..o{ spec_sw_change : "workspace_id,<br>model_id,<br>retired_by_change_id"
+```
+
+### 지식 항목 (지식 초안 등) 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: knowledge 스키마 내부의 테이블 관계 · 지식 항목 (지식 초안 등)
+    direction LR
+    draft["지식 초안"]
+    draft_review["초안 검토"]
+    item_assessment_event["항목 평가 이력"]
+    item_link["지식 항목 연결"]
+    knowledge_item["지식 항목"]
+    knowledge_item_revision["지식 항목 개정판"]
+    search_document["검색 색인 문서"]
+    knowledge_item |o..o{ draft : "workspace_id,<br>target_item_id"
+    knowledge_item |o..o{ draft_review : "workspace_id,<br>posted_item_id"
+    knowledge_item ||..o{ item_assessment_event : "workspace_id,<br>item_id"
+    knowledge_item ||..o{ item_link : "workspace_id,<br>source_item_id"
+    knowledge_item ||..o{ item_link : "workspace_id,<br>target_item_id"
+    knowledge_item ||..o{ knowledge_item_revision : "workspace_id,<br>item_id"
+    knowledge_item ||..o{ search_document : "workspace_id,<br>item_id"
+```
+
+### 지식 항목 개정판 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: knowledge 스키마 내부의 테이블 관계 · 지식 항목 개정판
+    direction LR
+    draft_review["초안 검토"]
+    item_assessment_event["항목 평가 이력"]
+    item_event_relation_record["항목의 이벤트 관계"]
+    item_link["지식 항목 연결"]
+    item_revision_evidence["항목 개정 근거"]
+    item_revision_subject["항목 개정 대상"]
+    knowledge_item_revision["지식 항목 개정판"]
+    knowledge_item_revision |o..o{ draft_review : "workspace_id,<br>posted_item_id,<br>posted_revision_no"
+    knowledge_item_revision ||..o{ item_assessment_event : "workspace_id,<br>item_id,<br>based_on_revision_no"
+    knowledge_item_revision ||..o{ item_event_relation_record : "workspace_id,<br>item_id,<br>revision_no"
+    knowledge_item_revision |o..o{ item_link : "workspace_id,<br>target_item_id,<br>source_revision_no"
+    knowledge_item_revision ||..o{ item_revision_evidence : "workspace_id,<br>item_id,<br>revision_no"
+    knowledge_item_revision ||..o{ item_revision_subject : "workspace_id,<br>item_id,<br>revision_no"
+```
+
+### 공정 분류 · 공급사 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: knowledge 스키마 내부의 테이블 관계 · 공정 분류 · 공급사
+    direction LR
+    equipment_model["설비 모델"]
+    model_process["모델과 공정 연결"]
+    process_category["공정 분류"]
+    vendor["공급사"]
+    process_category ||..o{ model_process : "workspace_id,<br>process_id"
+    vendor ||..o{ equipment_model : "workspace_id,<br>vendor_id"
+```
+
+외래 키를 여러 도식으로 나누어 표시합니다. 테이블은 여러 도식에 나타날 수 있습니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+
+이 스키마 안에서 외래 키로 연결되지 않는 테이블은 외부 식별자 매핑(` external_identity_map `), 항목 번호 집계(` item_counter `), 객체 접근 규칙(` object_access_rule `), 검색 색인 채우기 진행(` search_backfill_progress `), 검색 색인 세대(` search_index_pointer `)입니다.
 
 사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
 

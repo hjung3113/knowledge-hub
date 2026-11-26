@@ -11,101 +11,11 @@ verified_at: 2026-11-25
 
 역할 설명은 고정 커밋 ` 5f443ae `의 구현을 기준으로 합니다.
 
-검증에 쓰는 로그 데이터셋과 기준 결과, 회귀 검증 묶음과 실행 결과를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/log-datasets.ts" />
+검증에 쓰는 로그 데이터셋과 기준 결과, 회귀 검증 묶음과 고정된 실행 입력, 실행 요청 ID를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/schema/log-datasets.ts" />
 
-## 테이블 관계
+[테이블 목록으로 이동](#table-index)
 
-### 회귀 검증 묶음을 참조하는 테이블 (1/6)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_datasets 스키마 내부의 테이블 관계 · 회귀 검증 묶음을 참조하는 테이블 (1/6)
-    direction LR
-    regression_suite["회귀 검증 묶음"]
-    suite_run["검증 묶음 실행"]
-    regression_suite ||..o{ suite_run : "workspace_id, suite_id"
-```
-
-### 묶음 실행 항목을 참조하는 테이블 (2/6)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_datasets 스키마 내부의 테이블 관계 · 묶음 실행 항목을 참조하는 테이블 (2/6)
-    direction LR
-    suite_run_item["묶음 실행 항목"]
-    suite_review_label["실행 검토 표시"]
-    suite_run_item |o..o{ suite_review_label : "workspace_id,<br>suite_run_id,<br>ordinal"
-```
-
-### 검증 기준 결과를 참조하는 테이블 (3/6)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_datasets 스키마 내부의 테이블 관계 · 검증 기준 결과를 참조하는 테이블 (3/6)
-    direction LR
-    expected_baseline["검증 기준 결과"]
-    baseline_event["기준 결과 이력"]
-    suite_run_item["묶음 실행 항목"]
-    expected_baseline ||..o{ baseline_event : "workspace_id, baseline_id"
-    expected_baseline ||..o{ suite_run_item : "workspace_id, baseline_id"
-```
-
-### 검증 묶음 실행을 참조하는 테이블 (4/6)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_datasets 스키마 내부의 테이블 관계 · 검증 묶음 실행을 참조하는 테이블 (4/6)
-    direction LR
-    suite_run["검증 묶음 실행"]
-    suite_review_label["실행 검토 표시"]
-    suite_run_item["묶음 실행 항목"]
-    suite_run ||..o{ suite_review_label : "workspace_id, suite_run_id"
-    suite_run ||..o{ suite_run_item : "workspace_id, suite_run_id"
-```
-
-### 로그 데이터셋을 참조하는 테이블 (5/6)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_datasets 스키마 내부의 테이블 관계 · 로그 데이터셋을 참조하는 테이블 (5/6)
-    direction LR
-    dataset["로그 데이터셋"]
-    dataset_candidate["데이터셋 후보"]
-    dataset_revision["데이터셋 개정판"]
-    suite_run_item["묶음 실행 항목"]
-    dataset |o..o{ dataset_candidate : "workspace_id, dataset_id"
-    dataset ||..o{ dataset_revision : "workspace_id, dataset_id"
-    dataset ||..o{ suite_run_item : "workspace_id, dataset_id"
-```
-
-### 데이터셋 개정판을 참조하는 테이블 (6/6)
-
-```mermaid
-erDiagram
-    %% atlas: db-reference
-    %% atlas: er-group
-    accTitle: log_datasets 스키마 내부의 테이블 관계 · 데이터셋 개정판을 참조하는 테이블 (6/6)
-    direction LR
-    dataset_revision["데이터셋 개정판"]
-    expected_baseline["검증 기준 결과"]
-    suite_review_label["실행 검토 표시"]
-    suite_run_item["묶음 실행 항목"]
-    dataset_revision ||..o{ expected_baseline : "workspace_id,<br>dataset_revision_id"
-    dataset_revision ||..o{ suite_review_label : "workspace_id,<br>dataset_revision_id"
-    dataset_revision ||..o{ suite_run_item : "workspace_id,<br>dataset_revision_id"
-```
-
-참조하는 테이블별로 도식을 그룹으로 나누었습니다. 각 도식은 한 테이블을 참조하는 테이블과 그 외래 키를 표시하므로, 같은 테이블이 여러 도식에 다시 나옵니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
+## 테이블 목록 [#table-index]
 
 - [기준 결과 이력](#baseline_event)
 - [로그 데이터셋](#dataset)
@@ -116,6 +26,51 @@ erDiagram
 - [실행 검토 표시](#suite_review_label)
 - [검증 묶음 실행](#suite_run)
 - [묶음 실행 항목](#suite_run_item)
+
+## 테이블 관계
+
+### 로그 데이터셋 · 데이터셋 개정판 · 검증 기준 결과 · 묶음 실행 항목 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: log_datasets 스키마 내부의 테이블 관계 · 로그 데이터셋 · 데이터셋 개정판 · 검증 기준 결과 · 묶음 실행 항목
+    direction LR
+    baseline_event["기준 결과 이력"]
+    dataset["로그 데이터셋"]
+    dataset_candidate["데이터셋 후보"]
+    dataset_revision["데이터셋 개정판"]
+    expected_baseline["검증 기준 결과"]
+    suite_review_label["실행 검토 표시"]
+    suite_run_item["묶음 실행 항목"]
+    dataset |o..o{ dataset_candidate : "workspace_id,<br>dataset_id"
+    dataset ||..o{ dataset_revision : "workspace_id,<br>dataset_id"
+    dataset ||..o{ suite_run_item : "workspace_id,<br>dataset_id"
+    dataset_revision ||..o{ expected_baseline : "workspace_id,<br>dataset_revision_id"
+    dataset_revision ||..o{ suite_review_label : "workspace_id,<br>dataset_revision_id"
+    dataset_revision ||..o{ suite_run_item : "workspace_id,<br>dataset_revision_id"
+    expected_baseline ||..o{ baseline_event : "workspace_id,<br>baseline_id"
+    expected_baseline ||..o{ suite_run_item : "workspace_id,<br>baseline_id"
+    suite_run_item |o..o{ suite_review_label : "workspace_id,<br>suite_run_id,<br>ordinal"
+```
+
+### 회귀 검증 묶음 · 검증 묶음 실행 관련 외래 키
+
+```mermaid
+erDiagram
+    %% atlas: db-reference
+    accTitle: log_datasets 스키마 내부의 테이블 관계 · 회귀 검증 묶음 · 검증 묶음 실행
+    direction LR
+    regression_suite["회귀 검증 묶음"]
+    suite_review_label["실행 검토 표시"]
+    suite_run["검증 묶음 실행"]
+    suite_run_item["묶음 실행 항목"]
+    regression_suite ||..o{ suite_run : "workspace_id,<br>suite_id"
+    suite_run ||..o{ suite_review_label : "workspace_id,<br>suite_run_id"
+    suite_run ||..o{ suite_run_item : "workspace_id,<br>suite_run_id"
+```
+
+외래 키를 여러 도식으로 나누어 표시합니다. 테이블은 여러 도식에 나타날 수 있습니다. 다른 스키마와의 연결은 각 테이블의 ‘참조하는 테이블’과 ‘참조하는 쪽 테이블’에서 볼 수 있습니다.
 
 사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 224개 중 159개에서 테이블 연산을 확인했고 65개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 56개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 148개, 예외 처리 분기 35개, 분기 미해결 141개, 호출 미해결 159개, 할당·부수 효과 미해결 47개, 지원 밖 구문 5개). 이 수치는 전체 API 카탈로그 기준입니다.
 
