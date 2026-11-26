@@ -33,6 +33,18 @@
         }
       }
     },
+    "unresolved_diagram_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page", "citations"],
+        "properties": {
+          "page": {"type": "string", "minLength": 1},
+          "citations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    },
     "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
     "remove_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
     "storybook": {

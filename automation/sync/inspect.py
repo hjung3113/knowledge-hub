@@ -212,25 +212,29 @@ def inspect_pages(root, published, tree, specs, impact, base_blobs, head_blobs, 
         texts[relative] = text, prior
     unique = dict.fromkeys(text for pair in texts.values() for text in pair if text is not None)
     parsed = dict(zip(unique, extract_mdx(list(unique)))) if unique else {}
-    demotions = []
+    demotions, unresolved_diagrams = [], []
     for relative in paths:
         text, prior = texts[relative]
         page = PageSource(text, parsed[text])
         baseline = PageSource(prior, parsed[prior]) if prior is not None else None
         old, new, refs = bundles.get(page.fields.get("feature_bundle"), (None, None, unbound))
-        result = repin_page(page, baseline, relative, refs, impact,
-                            (old_resolver, old, base_blobs), (new_resolver, new, head_blobs),
-                            relocate_diagram=relocate_diagram, report_only=report_only)
+        updated, changes, diagram_issues = repin_page(
+            page, baseline, relative, refs, impact, (old_resolver, old, base_blobs), (new_resolver, new, head_blobs),
+            relocate_diagram=relocate_diagram, report_only=report_only,
+        )
         if report_only:
-            if locators := result.get("citation could not be resolved"):
+            if locators := changes.get("citation could not be resolved"):
                 record_demotion(demotions, relative, {"citation could not be resolved (batch held)": locators})
             continue
-        updated, changes = result
         record_demotion(demotions, relative, changes)
+        if diagram_issues:
+            unresolved_diagrams.append({"page": relative.as_posix(), "citations": diagram_issues})
         if updated != text:
             target = tree / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(updated.encode("utf-8"))
+    if unresolved_diagrams:
+        impact["unresolved_diagram_evidence"] = unresolved_diagrams
     return demotions
 
 
@@ -346,6 +350,11 @@ def write_summary(out, impact, route_changes=()):
             lines.append(f"- {schema}.mdx § {name}-api · {escape_text(route)} · {change}")
     if demotions := impact.get("page_demotions"):
         lines.extend(["", "## Pages and claims requiring review", "", *demotion_lines(demotions)])
+    if unresolved := impact.get("unresolved_diagram_evidence"):
+        lines.extend(["", "## Outstanding LikeC4 evidence", ""])
+        for item in unresolved:
+            lines.append(f"- {escape_text(item['page'])}")
+            lines.extend(f"  - {escape_text(locator)}" for locator in item["citations"])
     if impact["storybook"]["carried_forward"]:
         lines.extend(["", f"Storybook index carried forward from {impact['storybook']['observed_revision'][:7]}. "
                       "Story IDs were not re-verified at head."])

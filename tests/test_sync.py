@@ -21,7 +21,7 @@ from automation.collectors.db_schema import regenerate as regenerate_database_fr
 from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DOCS, mark_verified
 from automation.collectors.glossary import main as glossary_main, parse_glossary, render_glossary_files
 from automation.collectors.snapshot import collect_snapshots
-from automation.render import one_line, render_proposal
+from automation.render import escape_text, one_line, render_proposal
 from automation.sync.artifacts import input_hash, write_json
 from automation.sync.inspect import inspect as inspect_from_baseline
 from automation.sync.pages import DOCS, index_refs
@@ -714,7 +714,8 @@ export function register(app) {
             f"{self.base}/rename.ts?plain=1#L2", f"{self.head}/moved%20file.ts?plain=1#L3", 3,
         ))
         impact = vc.read_json(out / "impact.json")
-        self.assertTrue(any(changed in locator for row in impact["page_demotions"] for locator in row["citations"]))
+        self.assertIn({"page": page.as_posix(), "citations": [f"LikeC4 platform/index · analytics · {changed}"]},
+                      impact["unresolved_diagram_evidence"])
 
     def test_likec4_compares_the_published_view_and_advances_unknown_node_evidence(self):
         page = self.likec4_fixture("rename.ts", 2)
@@ -758,6 +759,68 @@ export function register(app) {
         self.assertEqual(files[PLATFORM_MODEL].decode(), model.replace(
             f"{self.base}/rename.ts#L2", f"{self.head}/moved.ts#L3",
         ))
+
+    def test_source_bound_page_uses_default_sample_likec4_model(self):
+        page = self.likec4_fixture("rename.ts", 2)
+        (self.hub / PLATFORM_MODEL).unlink()
+        sample = Path("atlas/models/sample/sample.c4")
+        write(self.hub, sample, (ROOT / sample).read_text())
+        mdx = self.hub / page
+        mdx.write_text(mdx.read_text().replace(' model="platform"', "").replace("status: draft", "status: reviewed"))
+        self.published_bundle("review")
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the sample view")
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+
+        out = self.path / "sample-view"
+        impact = inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        projected = (out / "tree" / page).read_text()
+        self.assertIn("status: reviewed", projected)
+        self.assertIn(f"source_revision: {self.head}", projected)
+        self.assertNotIn("page_demotions", impact)
+
+    def test_unresolved_optional_likec4_link_does_not_repeat_a_demotion(self):
+        write(self.repo, "optional.ts", "original evidence\n")
+        self.database_fixture()
+        page = self.likec4_fixture("optional.ts", 1)
+        self.spec("review", [locator("stable", "unchanged.ts", 1)])
+        self.published_bundle("review")
+        model = self.hub / PLATFORM_MODEL
+        model.write_text(model.read_text().replace("evidenceStatus 'verified'", "evidenceStatus 'unknown'"))
+        mdx = self.hub / page
+        mdx.write_text(mdx.read_text().replace("status: draft", "status: reviewed"))
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the page with a resolvable optional link")
+        url = f"https://github.com/{REPOSITORY}/blob/{self.base}/optional.ts#L1"
+        citation = f"LikeC4 platform/index · example · {url}"
+        migration = "apps/platform-api/migrations"
+        log = DOCS / "decisions-operations/sync-log"
+
+        write(self.repo, "optional.ts", "changed evidence\n")
+        write(self.repo, f"{migration}/9998_first.sql", "-- first migration\n")
+        head = commit(self.repo, "change the optional evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "first-pin"
+        first = inspect_from_baseline(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        tree = out / "tree"
+        self.assertIn("status: draft", (tree / page).read_text())
+        self.assertIn({"page": page.as_posix(), "reason": "citation could not be resolved", "citations": [citation]},
+                      first["page_demotions"])
+        self.assertTrue((tree / log / f"{BATCH}-status-review-{head}.mdx").is_file())
+        shutil.copytree(tree, self.hub, dirs_exist_ok=True)
+        commit(self.hub, "publish the first pin")
+
+        write(self.repo, f"{migration}/9999_second.sql", "-- second migration\n")
+        head = commit(self.repo, "advance the migration pin")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "second-pin"
+        second = inspect_from_baseline(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(second["decision"], "publish")
+        self.assertIn("status: draft", (out / "tree" / page).read_text())
+        self.assertNotIn("page_demotions", second)
+        self.assertEqual(second["unresolved_diagram_evidence"], [{"page": page.as_posix(), "citations": [citation]}])
+        self.assertIn(escape_text(citation), (out / "summary.md").read_text())
+        self.assertFalse((out / "tree" / log).exists())
 
     def test_inspect_refuses_required_link_outside_managed_model_file(self):
         self.likec4_fixture("rename.ts", 2)
@@ -1037,6 +1100,57 @@ export function register(app) {
         text = (out / "tree" / relative).read_text()
         self.assertIn("status: draft", text)
         self.assertEqual(text.count(badge), 3)
+
+    def test_visible_menus_badge_compares_claim_outside_disclosure(self):
+        relative = DOCS / "platform-foundation/permissions/blocked-screen.mdx"
+        original = (ROOT / relative).read_text()
+        row = next(line for line in original.splitlines() if line.startswith("|") and "`visibleMenus`" in line)
+        refs = re.findall(r'rev="([0-9a-f]{40})" path="([^"]+)" lines="L(\d+)-L(\d+)"', row)
+        locators = [locator(f"source-{index}", path, int(first), int(last))
+                    for index, (_, path, first, last) in enumerate(refs)]
+        for _, path, _, last in refs:
+            write(self.repo, path, "fixture evidence\n" * int(last))
+        self.base = commit(self.repo, "record the visibleMenus citation fixtures")
+        for filename in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / filename).unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("permissions", [*locators, locator("trigger", "edited.ts", 2)])
+        self.published_bundle("permissions")
+        opening = original.split("---", 2)[1].replace(refs[0][0], self.base)
+        row = row.replace(refs[0][0], self.base)
+
+        def disclosure(text):
+            return re.search(r"<details>.*?</details>", text)[0]
+
+        page = write(self.hub, relative, f"---{opening}---\n\n| 화면에서 하는 일 | 구현 예시 |\n| --- | --- |\n{row}\n")
+        item = write(self.hub, relative.with_name("menu-list.mdx"),
+                     f"---{opening}---\n\n- Menu visibility\n\n  The sidebar hides inaccessible menus. {disclosure(row)}\n")
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the visibleMenus disclosures")
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+
+        for path, before, after in (
+            (page, "화면이 열 수 없는 메뉴를 숨깁니다.", "화면이 모든 메뉴를 숨깁니다."),
+            (item, "hides inaccessible menus", "hides all menus"),
+        ):
+            original = path.read_text()
+            changed = original.replace(before, after)
+            self.assertNotEqual(changed, original)
+            self.assertEqual(disclosure(changed), disclosure(original))
+            path.write_text(changed)
+        self.assertEqual(validate(self.hub / DOCS, evidence_root=self.hub), [])
+        write(self.repo, "edited.ts", "prefix\ntrigger a publish\nstay\nend\n")
+        head = commit(self.repo, "trigger a pin change with independent evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "changed-row"
+        impact = inspect_from_baseline(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        for path in (page, item):
+            relative = path.relative_to(self.hub)
+            with self.subTest(page=relative):
+                projected = (out / "tree" / relative).read_text()
+                self.assertIn('<EvidenceStatus status="unknown" />', disclosure(projected))
+                self.assertIn({"page": relative.as_posix(), "reason": "published claim text changed", "citations": []},
+                              impact["page_demotions"])
 
     def test_only_page_rendering_changed_props_consumes_the_prop_snapshot(self):
         source = "Card.tsx"

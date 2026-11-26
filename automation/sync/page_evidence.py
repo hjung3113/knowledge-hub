@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 from scripts.source_refs import defining_git, git_fields
 from scripts.validate_docs import (
-    JSX_NODES, SOURCE_LINES, diagram_git_ref, literal_attributes, mdx_nodes, starts_claim,
+    CLAIM_NODES, JSX_NODES, SOURCE_LINES, diagram_git_ref, literal_attributes, mdx_nodes, starts_claim,
 )
 
 from automation.collectors.bundle import vc
@@ -32,8 +32,10 @@ class PageSource:
         self.contexts = {}
         self.index_context(self.tree, (), ())
 
-    def index_context(self, node, path, headings):
+    def index_context(self, node, path, headings, container=None):
         self.contexts[id(node)] = path, headings
+        if node["type"] in CLAIM_NODES:
+            container = node
         children = node.get("children", ())
         # Wrappers and container labels give otherwise identical occurrences different meaning.
         wrapper = (node.get("name"), node.get("attributes")) if node["type"] in JSX_NODES else None
@@ -51,7 +53,10 @@ class PageSource:
                 depth = child["depth"]
                 headings = tuple(heading for heading in headings if heading[0] < depth)
             context = label_text if label is not child else None
-            self.index_context(child, (*path, (kind, scope, context)), headings)
+            # A disclosure owns its evidence, but the enclosing row or item supplies its claim.
+            enclosing_claim = (self.resolved_text(container)
+                               if container is not None and child.get("name") == "details" else None)
+            self.index_context(child, (*path, (kind, scope, context, enclosing_claim)), headings, container)
             if kind == "heading":
                 section = (depth, self.resolved_text(child))
                 section_occurrences[headings, section] += 1
@@ -157,7 +162,7 @@ def snapshot_content(entry):
 
 
 def diagram_evidence(attrs, resolver, repository, revision, blobs, *, relocate=None):
-    model, view_id = attrs["model"], attrs["viewId"]
+    model, view_id = attrs.get("model", "sample"), attrs["viewId"]
     label = f"LikeC4 {model}/{view_id}"
     if model not in resolver.diagram_models and not (resolver.models / model).is_dir():
         return [(label, None)]

@@ -104,7 +104,7 @@ def repin_page(page, prior, relative, refs, impact, before, after, *, relocate_d
     repository, base, head = (impact[k] for k in ("repository", "base", "head"))
     page_repo = fields.get("source_repository", "")
     if page_repo and page_repo.lower() != repository.lower():
-        return {} if report_only else (page.text, {})
+        return page.text, {}, []
     old_resolver, old_bundle, base_blobs = before
     new_resolver, new_bundle, head_blobs = after
     old_sources = old_bundle["sources"] if old_bundle else []
@@ -174,7 +174,7 @@ def repin_page(page, prior, relative, refs, impact, before, after, *, relocate_d
                    if name in {"rev", "batchRev", "path", "lines"} and props.get(name) != value}
         elements.append((claim, node, props, updates, bool(own_changes)))
     if not found:
-        return {} if report_only else (page.text, {})
+        return page.text, {}, []
 
     edits = []
     page_changes = defaultdict(list)
@@ -210,11 +210,9 @@ def repin_page(page, prior, relative, refs, impact, before, after, *, relocate_d
             updates["verified_at"] = status[1]
     elif "verified_at" in fields:
         updates["verified_at"] = None
-    if diagram_issues:
-        page_changes["citation could not be resolved"].extend(diagram_issues)
     if report_only:
-        return page_changes
-    return set_page_fields(patches(page.text, edits), updates), page_changes
+        return page.text, page_changes, []
+    return set_page_fields(patches(page.text, edits), updates), page_changes, sorted(set(diagram_issues))
 
 
 def document_slug(doc_id):
