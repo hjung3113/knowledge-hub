@@ -2467,6 +2467,54 @@
       "path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
       "start_line": 8,
       "end_line": 12
+    },
+    {
+      "ref": "permission-request-target-state",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/request-target.ts#L61-L87",
+      "content_hash": "sha256:5b6c4cdf0233b6f2524a07cad19e09ce7df9a15d583d649331f9877d0633011d",
+      "path": "apps/platform-api/src/modules/permissions/request-target.ts",
+      "start_line": 61,
+      "end_line": 87
+    },
+    {
+      "ref": "permission-check-request-route",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L197-L230",
+      "content_hash": "sha256:245938a3adef24addfe820887e5268ca9aadf010774ba686842a013c66db4e37",
+      "path": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 197,
+      "end_line": 230
+    },
+    {
+      "ref": "finding-role-floor",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/findings/authorization.ts#L20-L31",
+      "content_hash": "sha256:e5d5d8eba2fdab70be84b6506642190e9d2f64c48297e3ef9877ef1a91d9e942",
+      "path": "apps/platform-api/src/modules/findings/authorization.ts",
+      "start_line": 20,
+      "end_line": 31
+    },
+    {
+      "ref": "finding-point-checks",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/findings/authorization.ts#L62-L99",
+      "content_hash": "sha256:78e6db0abd6303ca3e1083dc10d46da965debdba95060c9652d19828d69dae57",
+      "path": "apps/platform-api/src/modules/findings/authorization.ts",
+      "start_line": 62,
+      "end_line": 99
     }
   ]
 }

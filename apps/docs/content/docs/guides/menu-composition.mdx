@@ -1,10 +1,11 @@
 ---
 title: 메뉴 구성 한눈에
 description: 메뉴 등록과 화면 유형, 패널, 메뉴 간 이동 및 딥링크
-status: draft
+status: reviewed
 feature_bundle: menu-guide
 source_repository: hjung3113/analytics-platform
 source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+verified_at: 2026-11-26
 ---
 
 ```mermaid
@@ -32,16 +33,16 @@ flowchart TD
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/chart.md" lines="L150-L158" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/layout.md" lines="L325-L331" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/kernel.md" lines="L124-L126" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="AGENTS.md" lines="L25-L25" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/chart.md" lines="L150-L158" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/layout.md" lines="L325-L331" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/kernel.md" lines="L124-L126" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="AGENTS.md" lines="L25-L25" />
 
 </details>
 
-**차트 지점 조작.** 계약(Decided, §16)과 구현에서 차트 틀(`AnalysisChartFrame`)은 한 번 클릭하면 지점을 선택하고, 더블클릭·Enter·‘선택 지점 실행’ 버튼으로 메뉴가 넘긴 콜백을 호출합니다. `pointActivation.on`은 소스 호환용 필드이며 한 번 클릭에는 선택 동작이 그대로 적용됩니다.
+**차트 지점 조작.** 계약(Decided, §16)과 구현에서 차트 틀(`AnalysisChartFrame`)은 조작 가능한 지점을 한 번 클릭하면 선택합니다. 더블클릭·차트의 Enter·‘선택 지점 실행’은 다음 단계에 `bases`가 선언되고 활성화할 수 있는 막대 지점이면 결과를 나눌 축을 고르는 목록을 엽니다. 콜백 방식에서는 같은 동작이 메뉴 콜백을 실행합니다. `pointActivation.on`은 소스 호환용 필드입니다.
 
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/chart.md" lines="L150-L157" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L185-L188" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1038-L1055" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1290-L1290" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1576-L1578" status="unknown" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/chart.md" lines="L150-L157" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L185-L188" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1038-L1055" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L640-L653" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1290-L1290" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1576-L1578" />
 
 </details>
 

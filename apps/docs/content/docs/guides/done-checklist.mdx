@@ -1,10 +1,11 @@
 ---
 title: 완료 기준
 description: 플랫폼 계약을 지켰는지 확인하는 메뉴 개발 체크리스트
-status: draft
+status: reviewed
 feature_bundle: menu-guide
 source_repository: hjung3113/analytics-platform
 source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+verified_at: 2026-11-26
 ---
 
 메뉴 요구사항과 수치·CRUD·상태 전이의 정확성은 **Domain Done**에서 확인합니다. 아래는 **Platform Done**의 여섯 가지 항목입니다. §29 자체에는 항목별 결정 상태가 없으므로 각 항목에는 연결된 원칙의 상태를 적었습니다. **Decided**는 정해진 계약, **Candidate**는 후보, **Open**은 아직 결정할 입력입니다. 항목을 PR 본문에 복사해 점검할 때마다 표시하세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L7-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L258-L276" />
@@ -36,12 +37,12 @@ source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
 
   </details>
 
-- [ ] **로딩·실패·데이터 신뢰 상태를 구분하나요?** 응답 상태의 동작은 Decided(§19), 응답 필드명과 enum 문자열은 Candidate입니다. [공통 컴포넌트·차트](/docs/platform-foundation/components-charts/)와 [패널 만들기](/docs/guides/panels/)를 보며 대기, 빈 결과, 오류, 권한 거부를 각각 만들고 문구와 다음 행동을 확인하세요. 이전 결과가 없는 조건으로 새 조회를 시작해 로딩 표시를 확인하세요. 결과가 표시된 뒤 같은 조건으로 다시 조회해 이전 결과와 완료 시각을 유지한 채 ‘같은 조건으로 갱신 중’이 보이는지, 새 응답이 오면 갱신 표시가 사라지는지 확인하세요. 원천 갱신 시각·커버리지·잠정 표시는 원천 값과 대조하세요.
+- [ ] **로딩·실패·데이터 신뢰 상태를 구분하나요?** 응답 상태의 동작은 Decided(§19), 응답 필드명과 enum 문자열은 Candidate입니다. [공통 컴포넌트·차트](/docs/platform-foundation/components-charts/)와 [패널 만들기](/docs/guides/panels/)를 보며 대기, 빈 결과, 오류, 권한 거부를 각각 만들고 문구와 다음 행동을 확인하세요. 이전 결과가 없는 조건으로 새 조회를 시작해 로딩 표시를 확인하세요. 결과가 표시된 뒤 같은 조건으로 다시 조회해 이전 결과와 완료 시각을 유지한 채 ‘같은 조건으로 갱신 중’이 보이는지, 새 응답이 오면 갱신 표시가 사라지는지 확인하세요. 선언 패널에서 이전 결과를 보존하는 경우, 오류·시간 초과에는 이전 결과임을 표시하고 권한 거부나 Scope 등 준비 조건이 닫힐 때는 그 결과를 지우는지 확인하세요. 원천 갱신 시각·커버리지·잠정 표시는 원천 값과 대조하세요.
 
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L244-L248" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L272-L272" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/components.md" lines="L634-L660" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/components.md" lines="L680-L712" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/components.md" lines="L765-L782" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/components.md" lines="L718-L732" status="unknown" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L244-L248" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L272-L272" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/components.md" lines="L634-L660" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/components.md" lines="L680-L712" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/components.md" lines="L765-L782" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/components.md" lines="L718-L732" />
 
   </details>
 
@@ -59,7 +60,7 @@ source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L274-L274" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L162-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="AGENTS.md" lines="L23-L28" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" status="unknown" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L274-L274" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/contract/platform-ui-contract.md" lines="L162-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="AGENTS.md" lines="L23-L28" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" />
 
   </details>
 

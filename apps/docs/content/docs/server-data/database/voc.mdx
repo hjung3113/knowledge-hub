@@ -1904,6 +1904,8 @@ CREATE TRIGGER "vocs_touch_updated_at_trg"
 
 ## 확인 필요
 
+탐색 건수 조회(`GET /nav/counts`)는 VOC 조건을 일괄 집계하며 `voc.vocs`에서 건수를 셉니다. 이 호출은 위 자동 추적 표에 표시되지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/nav/service.ts" lines="L46-L78" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L55-L94" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/repository-list.ts" lines="L166-L173" />
+
 데이터 계약은 `voc.vocs`에 필수 `created_by` 열과 `source_context` 기본값 `direct_use`를 명시합니다. 고정 스키마 선언에는 `created_by`가 없고, `source_context`는 필수 열로 선언되지만 기본값 선언은 없습니다. 이 항목의 Decided / Candidate / Open 상태는 데이터 계약에 표시되어 있지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/product/features/15-data-contracts.md" lines="L149-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L127" />
 
 고정 스키마 선언에는 빈 값을 허용하는 `cluster_id` 열이 있으며, 데이터 계약의 `voc.vocs` 열 목록에는 이 열이 나오지 않습니다. 이 항목의 Decided / Candidate / Open 상태는 데이터 계약에 표시되어 있지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/product/features/15-data-contracts.md" lines="L149-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L127" />
