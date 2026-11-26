@@ -1,0 +1,75 @@
+---
+title: "2026-11-26 근거 변경 · platform-foundation-permissions"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 5f443ae → 2fc1c61 (커밋 103개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 검토 필요
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 5 / 이동 12 / 그대로 34
+  - 프런트엔드 · 변경 21 / 이동 5 / 그대로 58 / 수동 재검증 2
+- **data&#45;apis** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 번들 근거 동일, API 사용처 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 127
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 4
+  - 테이블·라우트 조합 · [`core`](/docs/server-data/database/core/) 69개 변경, 1개 삭제 / [`finding`](/docs/server-data/database/finding/) 16개 변경, 신규 1개 / [`permission`](/docs/server-data/database/permission/) 81개 변경 / [`survey`](/docs/server-data/database/survey/) 23개 변경 / [`voc`](/docs/server-data/database/voc/) 36개 변경, 1개 삭제 / [`voc_cluster`](/docs/server-data/database/voc_cluster/) 40개 변경, 2개 삭제
+- **features&#47;finding** · 수동 재검증 완료
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 0 / 그대로 7
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 15 / 그대로 35 / 수동 재검증 2
+  - 테스트 · 변경 0 / 이동 0 / 그대로 0 / 수동 재검증 1
+  - 프런트엔드 · 변경 0 / 이동 1 / 그대로 14 / 수동 재검증 3
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 24 / 이동 35 / 그대로 81
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 5
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 11
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 0 / 이동 13 / 그대로 31
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 30
+  - 백엔드 · 변경 11 / 이동 27 / 그대로 71
+  - 프런트엔드 · 변경 1 / 이동 1 / 그대로 21
+- **server&#45;data&#47;server&#45;connection** · 검토 필요
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 1 / 이동 8 / 그대로 49
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 9 / 이동 5 / 그대로 30
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 8
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- check&#45;service&#45;check 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L220&#45;L271&#46; 관련 커밋&#58; 663af80 perf&#40;&#35;2807&#41;&#58; &#47;nav&#47;counts 개수 전용 읽기 &#8212; VOC scope 한 번&#44; 설문&#183;클러스터&#183;Finding count&#40;&#42;&#41; &#40;&#35;2936&#41; &#40;PR &#35;2936&#41; &#47; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L220-L271" /> <EvidenceStatus status="inferred" />
+- check&#45;service&#45;scope 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L600&#45;L659&#46; 관련 커밋&#58; 663af80 perf&#40;&#35;2807&#41;&#58; &#47;nav&#47;counts 개수 전용 읽기 &#8212; VOC scope 한 번&#44; 설문&#183;클러스터&#183;Finding count&#40;&#42;&#41; &#40;&#35;2936&#41; &#40;PR &#35;2936&#41; &#47; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L600-L659" /> <EvidenceStatus status="inferred" />
+- permissions&#45;routes&#45;check 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;routes&#46;ts&#35;L197&#45;L262&#46; 관련 커밋&#58; 4d54fea fix&#40;&#35;2675&#41;&#58; 분류&#183;처리함 목록 403의 구체 System 요청 힌트는 권한 확인과 같은 판정&#40;explicit deny면 힌트 없음&#41; &#40;&#35;2939&#41; &#40;PR &#35;2939&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/routes.ts" lines="L197-L262" /> <EvidenceStatus status="inferred" />
+- menu&#45;dispatch&#45;run&#45;query 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;menu&#45;dispatch&#47;query&#46;ts&#35;L291&#45;L343&#46; 관련 커밋&#58; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L291-L343" /> <EvidenceStatus status="inferred" />
+- findings&#45;authorization 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L19&#45;L99&#46; 관련 커밋&#58; 663af80 perf&#40;&#35;2807&#41;&#58; &#47;nav&#47;counts 개수 전용 읽기 &#8212; VOC scope 한 번&#44; 설문&#183;클러스터&#183;Finding count&#40;&#42;&#41; &#40;&#35;2936&#41; &#40;PR &#35;2936&#41; &#47; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L19-L99" /> <EvidenceStatus status="inferred" />
+- screens&#45;scoped&#45;list&#45;denial 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;feature&#47;screens&#47;src&#47;components&#47;ScopedListDenialCard&#46;tsx&#35;L62&#45;L107&#46; 관련 커밋&#58; 13a0f9a fix&#40;&#35;2675&#41;&#58; 낡은 권한 확인으로 &#91;권한 요청&#93;을 내지 않음 &#8212; 재확인 중 &#171;확인 중&#187;&#44; 열린 요청 대화상자 제출 보류 &#40;화면&#44; PR&#45;B&#41; &#40;&#35;2940&#41; &#40;PR &#35;2940&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/components/ScopedListDenialCard.tsx" lines="L62-L107" /> <EvidenceStatus status="inferred" />
+- routes&#45;44&#45;106 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;menu&#45;dispatch&#47;routes&#46;ts&#35;L46&#45;L110&#46; 관련 커밋&#58; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/menu-dispatch/routes.ts" lines="L46-L110" /> <EvidenceStatus status="inferred" />
+- query&#45;299&#45;310 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;menu&#45;dispatch&#47;query&#46;ts&#35;L301&#45;L318&#46; 관련 커밋&#58; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L301-L318" /> <EvidenceStatus status="inferred" />
+- query&#45;299&#45;329 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;menu&#45;dispatch&#47;query&#46;ts&#35;L301&#45;L337&#46; 관련 커밋&#58; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/menu-dispatch/query.ts" lines="L301-L337" /> <EvidenceStatus status="inferred" />
+- routes&#45;79&#45;89 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;menu&#45;dispatch&#47;routes&#46;ts&#35;L83&#45;L93&#46; 관련 커밋&#58; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/menu-dispatch/routes.ts" lines="L83-L93" /> <EvidenceStatus status="inferred" />
+- check&#45;service&#45;171&#45;193 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L220&#45;L242&#46; 관련 커밋&#58; 663af80 perf&#40;&#35;2807&#41;&#58; &#47;nav&#47;counts 개수 전용 읽기 &#8212; VOC scope 한 번&#44; 설문&#183;클러스터&#183;Finding count&#40;&#42;&#41; &#40;&#35;2936&#41; &#40;PR &#35;2936&#41; &#47; 7772ddf perf&#40;&#35;2806 &#35;2808&#41;&#58; 권한 행을 요청&#183;묶음마다 한 번 읽기&#44; 메뉴 조회 권한&#183;scope 공유 &#40;&#35;2904&#41; &#40;PR &#35;2904&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L220-L242" /> <EvidenceStatus status="inferred" />
+- routes&#45;230&#45;257 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;routes&#46;ts&#35;L229&#45;L230&#46; 관련 커밋&#58; 4d54fea fix&#40;&#35;2675&#41;&#58; 분류&#183;처리함 목록 403의 구체 System 요청 힌트는 권한 확인과 같은 판정&#40;explicit deny면 힌트 없음&#41; &#40;&#35;2939&#41; &#40;PR &#35;2939&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/routes.ts" lines="L229-L230" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 2fc1c61에서 재검증하지 않음
+
+</details>

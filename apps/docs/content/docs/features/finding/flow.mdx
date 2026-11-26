@@ -5,8 +5,8 @@ full: true
 status: verified
 feature_bundle: finding
 source_repository: hjung3113/analytics-platform
-source_revision: 5f443aeff4ab5bba800ba19374b51366f81b370d
-verified_at: 2026-11-25
+source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+verified_at: 2026-11-26
 ---
 
 ```mermaid
@@ -72,84 +72,84 @@ sequenceDiagram
 <details>
 <summary>**1단계.** 화면에서 목록 조회를 요청합니다.</summary>
 
-목록을 여는 `useFindingsPages`가 `GET /findings`를 요청하고 핸들러는 `listFindings`를 호출합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/hooks/useFindingsList.ts" lines="L68-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L88-L129" />
+목록을 여는 `useFindingsPages`가 `GET /findings`를 요청하고 핸들러는 `listFindings`를 호출합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/findings/hooks/useFindingsList.ts" lines="L68-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/routes.ts" lines="L88-L129" />
 
 </details>
 
 <details>
 <summary>**2단계.** 읽기 범위 내 목록과 첫 페이지의 전체 수를 반환합니다.</summary>
 
-서비스는 역할과 읽기 범위를 확인하고 해당 범위의 페이지와 첫 페이지의 전체 수를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L100-L126" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L127-L165" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L158-L186" />
+서비스는 역할과 읽기 범위를 확인하고 해당 범위의 페이지와 첫 페이지의 전체 수를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L101-L127" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L128-L166" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L158-L186" />
 
 </details>
 
 <details>
 <summary>**3단계.** 화면에서 선택한 Finding의 상세를 요청합니다.</summary>
 
-상세에서 `useFindingDetail`이 `GET /findings/:id`를 요청하면 핸들러가 `getFinding`을 호출합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx" lines="L92-L101" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts" lines="L8-L20" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L131-L155" />
+상세에서 `useFindingDetail`이 `GET /findings/:id`를 요청하면 핸들러가 `getFinding`을 호출합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx" lines="L92-L101" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts" lines="L8-L20" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/routes.ts" lines="L131-L155" />
 
 </details>
 
 <details>
 <summary>**4단계.** 읽기 권한을 검증하고 Finding 상세와 활성 생성 출처를 반환합니다.</summary>
 
-`findFindingById`로 행을 찾고 `finding.read`를 확인한 뒤, 활성 생성 출처 링크와 상세 DTO를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L65-L81" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L66-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L207-L231" />
+`findFindingById`로 행을 찾고 `finding.read`를 확인한 뒤, 활성 생성 출처 링크와 상세 DTO를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L66-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L66-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L207-L231" />
 
 </details>
 
 <details>
 <summary>**5단계.** 상태와 멱등 키를 전달하고 변경 요청을 검증합니다.</summary>
 
-`useFindingStatusMutation`이 상태와 멱등 키를 보냅니다. 핸들러는 UUID와 본문을 검사하고 요청 해시와 함께 `patchFinding`을 호출합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts" lines="L137-L153" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts" lines="L23-L31" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L229-L265" />
+`useFindingStatusMutation`이 상태와 멱등 키를 보냅니다. 핸들러는 UUID와 본문을 검사하고 요청 해시와 함께 `patchFinding`을 호출합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts" lines="L137-L153" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts" lines="L23-L31" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/routes.ts" lines="L229-L265" />
 
 </details>
 
 <details>
 <summary>**6단계.** 복구 작업과 멱등 키를 잠그고 저장된 응답을 조회합니다.</summary>
 
-트랜잭션을 시작합니다. 워크스페이스 복구 작업 잠금, Actor·멱등 키 잠금 순서로 획득하고 `core.idempotency_keys`를 조회합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L168-L190" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/db/recovery-command-lock.ts" lines="L4-L9" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L87-L107" />
+트랜잭션을 시작합니다. 워크스페이스 복구 작업 잠금, Actor·멱등 키 잠금 순서로 획득하고 `core.idempotency_keys`를 조회합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L180-L202" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/recovery-command-lock.ts" lines="L4-L9" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L87-L107" />
 
 </details>
 
 <details>
 <summary>**7단계.** 동일 요청의 재전송은 현재 행과 권한을 다시 확인해 응답합니다.</summary>
 
-요청 해시가 같으면 `beforeReplay`가 현재 행과 권한을 다시 확인해 네 가지 중 하나로 응답합니다. 행이 더 이상 없으면 `404`(`not_found.record`), `finding.read`가 있으면 저장된 응답, 읽기와 `finding.manage` 권한이 모두 없으면 `403`(`permission.denied`), `finding.manage`만 있으면 `{ id, updated_at }` 축약 응답을 반환합니다. 키가 같고 해시가 다르면 `409` 충돌(`conflict.idempotency_key_reuse`)을 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L361-L369" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/lib/errors.ts" lines="L10-L15" />
+요청 해시가 같으면 `beforeReplay`가 현재 행과 권한을 다시 확인해 네 가지 중 하나로 응답합니다. 행이 더 이상 없으면 `404`(`not_found.record`), `finding.read`가 있으면 저장된 응답, 읽기와 `finding.manage` 권한이 모두 없으면 `403`(`permission.denied`), `finding.manage`만 있으면 `{ id, updated_at }` 축약 응답을 반환합니다. 키가 같고 해시가 다르면 `409` 충돌(`conflict.idempotency_key_reuse`)을 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L373-L381" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/errors.ts" lines="L10-L15" />
 
 </details>
 
 <details>
 <summary>**8단계.** 새 요청은 Finding 행을 잠그고 관리·읽기 권한을 확인합니다.</summary>
 
-캐시에 없으면 Finding 행을 잠그고 복구 상태를 수집합니다. `finding.manage`가 필요한 변경을 수행하며, `finding.read`에 따라 응답 필드를 선택합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L168-L190" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo.ts" lines="L123-L139" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L199-L212" />
+캐시에 없으면 Finding 행을 잠그고 복구 상태를 수집합니다. `finding.manage`가 필요한 변경을 수행하며, `finding.read`에 따라 응답 필드를 선택합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L180-L202" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/repo.ts" lines="L123-L139" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L211-L224" />
 
 </details>
 
 <details>
 <summary>**9단계.** 유효한 전이는 상태·댓글·감사를 같은 트랜잭션에 기록합니다.</summary>
 
-지원하는 목표 상태와 생성 출처 링크를 확인합니다. 적용할 전이는 상태 갱신, `status_change` 댓글, `finding_status_changed` 감사를 같은 트랜잭션에서 기록합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L274-L313" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L300-L329" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/repo.ts" lines="L194-L245" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L331-L347" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/core/audit/audit-service.ts" lines="L43-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="docs/architecture/platform-api/api/findings.md" lines="L40-L44" />
+지원하는 목표 상태와 생성 출처 링크를 확인합니다. 적용할 전이는 상태 갱신, `status_change` 댓글, `finding_status_changed` 감사를 같은 트랜잭션에서 기록합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L286-L325" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L312-L341" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/repo.ts" lines="L194-L245" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L343-L359" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/audit/audit-service.ts" lines="L43-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/architecture/platform-api/api/findings.md" lines="L40-L44" />
 
 </details>
 
 <details>
 <summary>**10단계.** 복구 기록을 처리하고 멱등 응답을 저장합니다.</summary>
 
-적용 대상 복구 기록을 처리하고 새 요청의 결과를 `core.idempotency_keys`에 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L349-L373" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/dashboard/recorder.ts" lines="L69-L129" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/surveys/recovery-presentation.ts" lines="L36-L105" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L128-L141" />
+적용 대상 복구 기록을 처리하고 새 요청의 결과를 `core.idempotency_keys`에 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L361-L385" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/recorder.ts" lines="L69-L129" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/recovery-presentation.ts" lines="L36-L105" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L128-L141" />
 
 </details>
 
 <details>
 <summary>**11단계.** 트랜잭션이 완료되면 상태 코드와 응답을 전송합니다.</summary>
 
-서비스의 트랜잭션 결과를 받아 핸들러가 상태 코드와 본문을 전송합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L168-L190" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L349-L373" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/routes.ts" lines="L229-L265" />
+서비스의 트랜잭션 결과를 받아 핸들러가 상태 코드와 본문을 전송합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L180-L202" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L361-L385" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/routes.ts" lines="L229-L265" />
 
 </details>
 
 <details>
 <summary>같은 상태의 요청은 상태 변경 쓰기 전에 응답합니다.</summary>
 
-목록에서 상세를 열고 상태를 바꾸는 경로입니다. 같은 상태로 요청하면 상태 변경의 갱신·댓글·감사를 수행하기 전에 응답합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="platform/findings/src/pages/FeatureFindings.tsx" lines="L11-L20" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts" lines="L137-L153" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L287-L298" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L300-L329" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" path="apps/platform-api/src/modules/findings/record.ts" lines="L331-L347" />
+목록에서 상세를 열고 상태를 바꾸는 경로입니다. 같은 상태로 요청하면 상태 변경의 갱신·댓글·감사를 수행하기 전에 응답합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/findings/src/pages/FeatureFindings.tsx" lines="L11-L21" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts" lines="L137-L153" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L299-L310" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L312-L341" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/record.ts" lines="L343-L359" />
 
 </details>
 

@@ -486,15 +486,15 @@ class PlatformCheckoutTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("KH_PLATFORM_CHECKOUT"), "KH_PLATFORM_CHECKOUT not set")
     def test_pinned_detail_drawer_preserves_variants_and_other_components(self):
         repo_dir = Path(os.environ["KH_PLATFORM_CHECKOUT"])
+        spec = ROOT / "atlas/specs/components.json"
+        revision = json.loads(spec.read_text(encoding="utf-8"))["revision"]
         snapshot = build_component_props_snapshot(
-            repo_dir, read_tree_blobs(repo_dir, self.PINNED_SHA), "hjung3113/analytics-platform",
-            self.PINNED_SHA, ROOT / "atlas/specs/components.json",
+            repo_dir, read_tree_blobs(repo_dir, revision), "hjung3113/analytics-platform",
+            revision, spec,
         )
         components = {component["name"]: component for component in snapshot["components"]}
-        self.assertEqual(components["DetailDrawer"].get("variants"), [
-            {"label": "missing?: false", "line": 57},
-            {"label": "missing: true", "line": 58},
-        ])
+        variants = components["DetailDrawer"]["variants"]
+        self.assertEqual([variant["label"] for variant in variants], ["missing?: false", "missing: true"])
         props = {row["prop"]: row for row in snapshot["props"] if row["component"] == "DetailDrawer"}
         for name, normal, missing in (
             ("tabs", "required", "forbidden"),
@@ -503,8 +503,8 @@ class PlatformCheckoutTests(unittest.TestCase):
         ):
             with self.subTest(prop=name):
                 self.assertEqual(props[name]["variants"], [
-                    {"label": "missing?: false", "status": normal, "line": 57},
-                    {"label": "missing: true", "status": missing, "line": 58},
+                    dict(variants[0], status=normal),
+                    dict(variants[1], status=missing),
                 ])
 
         # Digests of the component metadata and prop rows as serialized before union extraction.

@@ -2,11 +2,11 @@
   "snapshot": {
     "kind": "component_props",
     "repository": "hjung3113/analytics-platform",
-    "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+    "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
     "locator": "atlas/specs/components.json",
     "extraction": "TypeScript parser (ts.createSourceFile, parse only) via Node over git show <revision>:<source_path>",
     "component_count": 5,
-    "entry_count": 69
+    "entry_count": 70
   },
   "components": [
     {
@@ -22,18 +22,18 @@
       "name": "DetailDrawer",
       "package": "@ap/components",
       "source_path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "blob_id": "c64c5de8c8fa5d709e594f57d6418fba6006577d",
+      "blob_id": "3d83fc94e79c57c6251e006c36cde02dfb241705",
       "props_type": "DetailDrawerProps",
-      "export_line": 62,
+      "export_line": 64,
       "inherited": [],
       "variants": [
         {
           "label": "missing?: false",
-          "line": 57
+          "line": 59
         },
         {
           "label": "missing: true",
-          "line": 58
+          "line": 60
         }
       ]
     },
@@ -126,19 +126,28 @@
     },
     {
       "component": "DetailDrawer",
+      "prop": "closeOnSuperseded",
+      "optional": true,
+      "type": "boolean",
+      "line": 36,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L36",
+      "jsdoc": "Close this drawer when another registrant takes the detail slot."
+    },
+    {
+      "component": "DetailDrawer",
       "prop": "context",
       "optional": true,
       "type": "ReactNode",
-      "line": 54,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+      "line": 56,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L56"
     },
     {
       "component": "DetailDrawer",
       "prop": "copyPage",
       "optional": true,
       "type": "Readonly<Record<string, string | null>> | null | undefined",
-      "line": 51,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L51",
+      "line": 53,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L53",
       "jsdoc": "Copy the applied page with these registered page keys replaced. An empty patch opts in without focus=; null hides copy."
     },
     {
@@ -155,42 +164,42 @@
       "prop": "footer",
       "optional": true,
       "type": "ReactNode",
-      "line": 54,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+      "line": 56,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L56"
     },
     {
       "component": "DetailDrawer",
       "prop": "fullPageHref",
       "optional": true,
       "type": "string",
-      "line": 52,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L52"
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
     },
     {
       "component": "DetailDrawer",
       "prop": "headerActions",
       "optional": true,
       "type": "ReactNode",
-      "line": 54,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+      "line": 56,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L56"
     },
     {
       "component": "DetailDrawer",
       "prop": "id",
       "optional": true,
       "type": "string",
-      "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57",
+      "line": 59,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L59",
       "variants": [
         {
           "label": "missing?: false",
           "status": "optional",
-          "line": 57
+          "line": 59
         },
         {
           "label": "missing: true",
           "status": "required",
-          "line": 58
+          "line": 60
         }
       ]
     },
@@ -199,8 +208,8 @@
       "prop": "identity",
       "optional": true,
       "type": "string | number",
-      "line": 49,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L49",
+      "line": 51,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L51",
       "jsdoc": "Which target the drawer shows (a row id, a record key). When it changes while the drawer stays open, the tab content restarts: scroll returns to the top, an uncontrolled tab returns to the first one and the tab content mounts afresh. The drawer itself (header, expansion, focus claim, footer) is not remounted. Omit it and a changed target keeps scroll and tab as before."
     },
     {
@@ -208,8 +217,8 @@
       "prop": "isInList",
       "optional": true,
       "type": "boolean",
-      "line": 39,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L39",
+      "line": 41,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L41",
       "jsdoc": "Settled membership in the applied list. While unknown, omit it. False closes the drawer."
     },
     {
@@ -217,8 +226,8 @@
       "prop": "listFocusRef",
       "optional": true,
       "type": "RefObject<HTMLElement | null>",
-      "line": 41,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L41",
+      "line": 43,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L43",
       "jsdoc": "The focusable list destination for automatic closure, separate from the manual opener."
     },
     {
@@ -226,18 +235,18 @@
       "prop": "missing",
       "optional": true,
       "type": "false | true",
-      "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57",
+      "line": 59,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L59",
       "variants": [
         {
           "label": "missing?: false",
           "status": "optional",
-          "line": 57
+          "line": 59
         },
         {
           "label": "missing: true",
           "status": "required",
-          "line": 58
+          "line": 60
         }
       ]
     },
@@ -246,16 +255,16 @@
       "prop": "onClose",
       "optional": false,
       "type": "() => void",
-      "line": 55,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+      "line": 57,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
     },
     {
       "component": "DetailDrawer",
       "prop": "onListLeave",
       "optional": true,
       "type": "() => void",
-      "line": 43,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L43",
+      "line": 45,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L45",
       "jsdoc": "Optional list-driven close action. Manual close and Escape still use onClose."
     },
     {
@@ -263,24 +272,24 @@
       "prop": "onTabChange",
       "optional": true,
       "type": "(tab: string) => void",
-      "line": 55,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+      "line": 57,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
     },
     {
       "component": "DetailDrawer",
       "prop": "onTabRecover",
       "optional": true,
       "type": "() => void",
-      "line": 55,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+      "line": 57,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
     },
     {
       "component": "DetailDrawer",
       "prop": "returnFocus",
       "optional": true,
       "type": "() => boolean",
-      "line": 37,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L37",
+      "line": 39,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L39",
       "jsdoc": "Restore a trigger that can move or remount. Return false to use the normal drawer fallback."
     },
     {
@@ -288,42 +297,42 @@
       "prop": "returnFocusRef",
       "optional": true,
       "type": "RefObject<HTMLElement | null>",
-      "line": 35,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L35"
+      "line": 37,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L37"
     },
     {
       "component": "DetailDrawer",
       "prop": "subtitle",
       "optional": true,
       "type": "ReactNode",
-      "line": 54,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+      "line": 56,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L56"
     },
     {
       "component": "DetailDrawer",
       "prop": "tab",
       "optional": true,
       "type": "string",
-      "line": 55,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+      "line": 57,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
     },
     {
       "component": "DetailDrawer",
       "prop": "tabs",
       "optional": true,
       "type": "DetailDrawerTab[]",
-      "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57",
+      "line": 59,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L59",
       "variants": [
         {
           "label": "missing?: false",
           "status": "required",
-          "line": 57
+          "line": 59
         },
         {
           "label": "missing: true",
           "status": "forbidden",
-          "line": 58
+          "line": 60
         }
       ]
     },
@@ -332,18 +341,18 @@
       "prop": "title",
       "optional": true,
       "type": "ReactNode",
-      "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57",
+      "line": 59,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L59",
       "variants": [
         {
           "label": "missing?: false",
           "status": "optional",
-          "line": 57
+          "line": 59
         },
         {
           "label": "missing: true",
           "status": "forbidden",
-          "line": 58
+          "line": 60
         }
       ]
     },
@@ -352,8 +361,8 @@
       "prop": "titleLines",
       "optional": true,
       "type": "DetailPanelHeaderProps['titleLines']",
-      "line": 53,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L53"
+      "line": 55,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
     },
     {
       "component": "DetailPanelSectionNav",

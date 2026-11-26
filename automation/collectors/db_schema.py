@@ -6,6 +6,7 @@ import argparse
 from bisect import bisect_right
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import cache
 import json
 from pathlib import Path
 import posixpath
@@ -18,7 +19,7 @@ from ._db_routes import TRACE_INPUT, trace_routes
 from ._git import validate_revision
 from ._sql_views import CREATE_VIEW_RE, _mask_sql, _statement_end, extract_views
 from .glossary import ROOT, write_or_check
-from .db_schema_docs import CATALOG_DIR, DOC_DIR, page_verification, render
+from .db_schema_docs import CATALOG_DIR, DOC_DIR, mark_verified, page_claim, render, route_evidence, verified_date
 from .snapshot import dump_json
 
 SCHEMA_DIR = "apps/platform-api/src/db/schema"
@@ -639,15 +640,58 @@ def is_database_input(path):
                           and path.endswith(".ts") and "/__tests__/" not in path and not path.endswith(".test.ts")))
 
 
-def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None, status="verified", verified_at=None):
+def verification_for(repo, baseline, catalog, bundle, pages):
+    prior_bundle_path = baseline / "atlas/bundles/database.json"
+    prior_catalog_path = baseline / CATALOG_DIR / "catalog.json"
+    if not prior_bundle_path.is_file() or not prior_catalog_path.is_file():
+        return {}, []
+    prior_bundle = json.loads(prior_bundle_path.read_text(encoding="utf-8"))
+    prior_catalog = json.loads(prior_catalog_path.read_text(encoding="utf-8"))
+    if any(prior_catalog[key] != prior_bundle[key] for key in ("repository", "revision")):
+        raise ValueError("Database baseline catalog and bundle disagree")
+
+    @cache
+    def blob(revision, path):
+        return read_pinned(repo, revision, path).encode("utf-8")
+
+    verification = {}
+    for name, candidate in pages.items():
+        prior_page = baseline / DOC_DIR / name
+        if not name.endswith(".mdx") or not prior_page.is_file():
+            continue
+        published = prior_page.read_text(encoding="utf-8")
+        date = verified_date(published, prior_bundle)
+        if date and page_claim(published, prior_catalog, blob) == page_claim(candidate, catalog, blob):
+            verification[name] = date
+
+    if prior_bundle["revision"] == bundle["revision"]:
+        return verification, []
+    # Recollect the old routes with the current collector for the route-change summary.
+    prior_snapshots = baseline / "atlas/snapshots" / bundle["repository"].split("/")[1]
+    old_routes = route_evidence(collect(repo, prior_snapshots, prior_bundle["revision"]), blob)
+    new_routes = route_evidence(catalog, blob)
+    route_changes = []
+    for table, route in sorted(old_routes.keys() | new_routes.keys()):
+        key = table, route
+        if old_routes.get(key) != new_routes.get(key):
+            change = "added" if key not in old_routes else "removed" if key not in new_routes else "changed"
+            route_changes.append((table, route, change))
+    return verification, route_changes
+
+
+def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None):
     """Validate both output directories before writing generated assets."""
     catalog = collect(repo, snapshots, bundle["revision"])
+    root = baseline if baseline is not None else out
+    pages = render(catalog, bundle)
+    verification, route_changes = verification_for(repo, root, catalog, bundle, pages)
+    for name, date in verification.items():
+        pages[name] = mark_verified(pages[name], date)
     outputs = {
-        DOC_DIR: render(catalog, bundle, status=status, verified_at=verified_at),
+        DOC_DIR: pages,
         CATALOG_DIR: {"catalog.json": dump_json(catalog)},
     }
     if baseline is not None or not check:
-        root = baseline if baseline is not None else out
         issues = [issue for path, files in outputs.items()
                   for issue in write_or_check(files, root / path, check=False, label="database", preflight=True)]
         if issues:
@@ -656,7 +700,7 @@ def regenerate(repo, snapshots, bundle, out, *, check=False, baseline=None, stat
               for issue in write_or_check(files, out / path, check=check, label="database")]
     if issues:
         raise ValueError("; ".join(issues))
-    return catalog
+    return catalog, route_changes
 
 
 def main(argv=None):
@@ -665,19 +709,21 @@ def main(argv=None):
     parser.add_argument("--snapshot-dir", type=Path, default=ROOT / "atlas/snapshots/analytics-platform")
     parser.add_argument("--bundle", type=Path, default=ROOT / "atlas/bundles/database.json")
     parser.add_argument("--out-dir", type=Path, default=ROOT, help="Hub root for generated outputs")
+    parser.add_argument("--baseline", type=Path, help="Hub root containing the prior database bundle, snapshots and pages")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     try:
         bundle = json.loads(args.bundle.read_text(encoding="utf-8"))
-        status, verified_at = page_verification(args.out_dir)
-        catalog = regenerate(args.repo_dir, args.snapshot_dir, bundle, args.out_dir, check=args.check,
-                             status=status, verified_at=verified_at)
+        catalog, route_changes = regenerate(args.repo_dir, args.snapshot_dir, bundle, args.out_dir,
+                                           check=args.check, baseline=args.baseline)
     except (KeyError, ValueError, OSError, subprocess.CalledProcessError) as exc:
         print(f"Database generation failed: {exc}", file=sys.stderr)
         return 1
     result = "verified" if args.check else "generated"
     print(f"Database {result}: {len(catalog['schemas'])} schemas, {len(catalog['tables'])} tables, "
           f"{len(catalog['migrations'])} migrations")
+    for table, route, change in route_changes:
+        print(f"{table}: {route} ({change})")
     return 0
 
 

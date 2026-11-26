@@ -2,7 +2,7 @@
   "catalog_id": "finding-p1",
   "bundle_id": "finding-p1",
   "repository": "hjung3113/analytics-platform",
-  "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
   "nodes": [
     {
       "id": "platform",
@@ -17,9 +17,9 @@
         "web-register",
         "api-register"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_web",
@@ -33,9 +33,9 @@
       "evidence_refs": [
         "web-register"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_api",
@@ -49,9 +49,9 @@
       "evidence_refs": [
         "api-register"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql",
@@ -65,9 +65,9 @@
       "evidence_refs": [
         "postgres-client"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "storybook",
@@ -82,9 +82,9 @@
         "storybook-build",
         "storybook-deploy"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "analytics",
@@ -98,7 +98,7 @@
       "evidence_refs": [
         "analytics-adr"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
       "verified_at": null,
       "reason": "The ADR assigns ownership but the pinned apps tree contains no implementation to trace."
@@ -116,9 +116,9 @@
         "web-route",
         "web-register"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_screen_route",
@@ -132,9 +132,9 @@
       "evidence_refs": [
         "web-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "feature_findings",
@@ -148,9 +148,9 @@
       "evidence_refs": [
         "web-page"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "findings_screen",
@@ -164,9 +164,9 @@
       "evidence_refs": [
         "web-screen"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "use_findings_pages",
@@ -180,9 +180,9 @@
       "evidence_refs": [
         "web-list"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_shell",
@@ -196,9 +196,9 @@
       "evidence_refs": [
         "web-list-shell"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_drawer",
@@ -212,9 +212,9 @@
       "evidence_refs": [
         "web-drawer"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "feature_detail_drawer",
@@ -228,9 +228,9 @@
       "evidence_refs": [
         "bridge-drawer"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "detail_drawer",
@@ -244,9 +244,9 @@
       "evidence_refs": [
         "bridge-drawer"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_detail_parts",
@@ -261,9 +261,9 @@
         "web-parts-query",
         "web-parts-render"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "use_finding_detail",
@@ -277,9 +277,9 @@
       "evidence_refs": [
         "web-detail"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "full_finding_detail",
@@ -294,9 +294,9 @@
         "web-full-detail",
         "web-owner-field"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "detail_controller",
@@ -310,9 +310,9 @@
       "evidence_refs": [
         "web-controller"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "status_mutation",
@@ -326,9 +326,9 @@
       "evidence_refs": [
         "web-status"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "owner_field",
@@ -342,9 +342,9 @@
       "evidence_refs": [
         "web-owner"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_story",
@@ -376,9 +376,9 @@
         "list-route",
         "list-handler"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_handler",
@@ -392,9 +392,9 @@
       "evidence_refs": [
         "list-handler"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "detail_operation",
@@ -409,9 +409,9 @@
         "detail-route",
         "detail-handler"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "detail_handler",
@@ -425,9 +425,9 @@
       "evidence_refs": [
         "detail-handler"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_operation",
@@ -442,9 +442,9 @@
         "patch-route",
         "patch-handler"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_handler",
@@ -458,9 +458,9 @@
       "evidence_refs": [
         "patch-handler"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_service",
@@ -475,9 +475,9 @@
         "api-compose",
         "api-register"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings",
@@ -492,9 +492,9 @@
         "list-auth",
         "list-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "get_finding",
@@ -508,9 +508,9 @@
       "evidence_refs": [
         "detail-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding",
@@ -526,9 +526,9 @@
         "owner-service",
         "status-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings_by_workspace",
@@ -542,9 +542,9 @@
       "evidence_refs": [
         "list-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "count_list_rows",
@@ -558,9 +558,9 @@
       "evidence_refs": [
         "list-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "execution_predicate",
@@ -575,9 +575,9 @@
         "list-recovery-predicate",
         "execution-predicate"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "find_by_id",
@@ -591,9 +591,9 @@
       "evidence_refs": [
         "detail-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "find_source_link",
@@ -607,9 +607,9 @@
       "evidence_refs": [
         "source-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "lock_finding",
@@ -623,9 +623,9 @@
       "evidence_refs": [
         "lock-row"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "update_status",
@@ -639,9 +639,9 @@
       "evidence_refs": [
         "status-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "insert_comment",
@@ -655,9 +655,9 @@
       "evidence_refs": [
         "status-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "validate_owner",
@@ -672,9 +672,9 @@
         "owner-validate-call",
         "owner-validate"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "find_owner_team",
@@ -688,9 +688,9 @@
       "evidence_refs": [
         "owner-team"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "lock_owner_actor",
@@ -704,9 +704,9 @@
       "evidence_refs": [
         "owner-actor"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "update_owner",
@@ -720,9 +720,9 @@
       "evidence_refs": [
         "owner-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "lock_recovery",
@@ -736,9 +736,9 @@
       "evidence_refs": [
         "lock-recovery"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "idempotency",
@@ -754,9 +754,9 @@
         "cache-lookup",
         "cache-insert"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "audit",
@@ -770,9 +770,9 @@
       "evidence_refs": [
         "audit-insert"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "owner_recovery",
@@ -787,9 +787,9 @@
         "recovery-capture",
         "recovery-finish"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "outcome_recovery",
@@ -803,9 +803,9 @@
       "evidence_refs": [
         "survey-recovery"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_auth",
@@ -819,9 +819,9 @@
       "evidence_refs": [
         "auth-boundary"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_system_candidates",
@@ -835,26 +835,27 @@
       "evidence_refs": [
         "list-system-candidates"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "permission_check",
       "kind": "use_case",
       "title": "CheckService.checkCapability",
-      "description": "Loads managed-system permission rows for applicable point checks.",
+      "description": "Evaluates applicable point checks using delegated permission rows, which a read-only caller can supply for reuse.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "status": "verified",
       "evidence_refs": [
         "permission-decision",
+        "permission-rows-wrapper",
         "permission-loader"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "highlight_query",
@@ -870,9 +871,9 @@
         "highlight-service",
         "highlight-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "dynamic_sql",
@@ -887,7 +888,7 @@
         "list-predicates",
         "list-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
       "verified_at": null,
       "reason": "The exact executed SQL and values depend on the request and resolved scope."
@@ -905,9 +906,9 @@
         "findings-schema",
         "findings-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_comments",
@@ -922,9 +923,9 @@
         "comments-schema",
         "finding-comments-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "evidence_highlights",
@@ -939,9 +940,9 @@
         "highlights-schema",
         "evidence-highlights-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "audit_log",
@@ -956,9 +957,9 @@
         "audit-schema",
         "audit-log-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "idempotency_keys",
@@ -973,9 +974,9 @@
         "cache-schema",
         "idempotency-keys-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "entity_links_app",
@@ -990,9 +991,9 @@
         "links-view",
         "entity-links-app-view"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "workspaces",
@@ -1007,9 +1008,9 @@
         "workspaces-schema",
         "workspaces-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "actors",
@@ -1024,9 +1025,9 @@
         "actors-schema",
         "actors-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "teams",
@@ -1041,9 +1042,9 @@
         "teams-schema",
         "teams-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "managed_systems",
@@ -1058,9 +1059,9 @@
         "managed-systems-schema",
         "managed-systems-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "analytics_areas",
@@ -1075,9 +1076,9 @@
         "analytics-areas-schema",
         "analytics-areas-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "entity_links",
@@ -1092,9 +1093,9 @@
         "entity-links-schema",
         "entity-links-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "milestones",
@@ -1109,9 +1110,9 @@
         "milestones-schema",
         "milestones-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "excerpt_approvals",
@@ -1126,9 +1127,9 @@
         "excerpt-approvals-schema",
         "excerpt-approvals-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "recovery_identities",
@@ -1143,9 +1144,9 @@
         "recovery-identities-schema",
         "recovery-identities-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "recovery_history",
@@ -1160,9 +1161,9 @@
         "recovery-history-schema",
         "recovery-history-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "outcome_identities",
@@ -1177,9 +1178,9 @@
         "outcome-identities-schema",
         "outcome-identities-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "outcome_history",
@@ -1194,9 +1195,9 @@
         "outcome-history-schema",
         "outcome-history-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "permission_grants",
@@ -1211,9 +1212,9 @@
         "permission-grants-schema",
         "permission-grants-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "permission_denies",
@@ -1228,9 +1229,9 @@
         "permission-denies-schema",
         "permission-denies-table"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_contract",
@@ -1244,9 +1245,9 @@
       "evidence_refs": [
         "api-contract"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "progress_notes_adr",
@@ -1260,9 +1261,9 @@
       "evidence_refs": [
         "comments-adr"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_links_adr",
@@ -1276,9 +1277,9 @@
       "evidence_refs": [
         "link-adr"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "dual_backend_adr",
@@ -1292,9 +1293,9 @@
       "evidence_refs": [
         "analytics-adr"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "rail_test",
@@ -1308,9 +1309,9 @@
       "evidence_refs": [
         "rail-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "page_test",
@@ -1324,9 +1325,9 @@
       "evidence_refs": [
         "web-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "read_test",
@@ -1340,9 +1341,9 @@
       "evidence_refs": [
         "read-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "replay_test",
@@ -1356,9 +1357,9 @@
       "evidence_refs": [
         "replay-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "owner_test",
@@ -1372,9 +1373,9 @@
       "evidence_refs": [
         "owner-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "status_test",
@@ -1388,9 +1389,9 @@
       "evidence_refs": [
         "status-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     }
   ],
   "edges": [
@@ -1404,9 +1405,9 @@
       "evidence_refs": [
         "web-register"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform-contains-platform_api",
@@ -1418,9 +1419,9 @@
       "evidence_refs": [
         "api-register"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform-contains-postgresql",
@@ -1432,9 +1433,9 @@
       "evidence_refs": [
         "postgres-client"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform-contains-storybook",
@@ -1446,9 +1447,9 @@
       "evidence_refs": [
         "storybook-deploy"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_web-calls-platform_api",
@@ -1462,9 +1463,9 @@
         "detail-handler",
         "patch-handler"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_api-depends_on-postgresql",
@@ -1477,9 +1478,9 @@
         "api-register",
         "postgres-client"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_web-contains-finding",
@@ -1492,9 +1493,9 @@
         "web-register",
         "web-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding-contains-finding_screen_route",
@@ -1506,9 +1507,9 @@
       "evidence_refs": [
         "web-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_screen_route-renders-feature_findings",
@@ -1520,9 +1521,9 @@
       "evidence_refs": [
         "web-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "feature_findings-renders-findings_screen",
@@ -1534,9 +1535,9 @@
       "evidence_refs": [
         "web-page"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "feature_findings-renders-finding_drawer",
@@ -1548,9 +1549,9 @@
       "evidence_refs": [
         "web-page"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "findings_screen-renders-list_shell",
@@ -1562,9 +1563,9 @@
       "evidence_refs": [
         "web-list-shell"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "storybook-contains-list_story",
@@ -1606,9 +1607,9 @@
       "evidence_refs": [
         "web-screen"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_drawer-calls-finding_detail_parts",
@@ -1620,9 +1621,9 @@
       "evidence_refs": [
         "web-drawer"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_drawer-renders-feature_detail_drawer",
@@ -1634,9 +1635,9 @@
       "evidence_refs": [
         "web-drawer"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "feature_detail_drawer-renders-detail_drawer",
@@ -1648,9 +1649,9 @@
       "evidence_refs": [
         "bridge-drawer"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_detail_parts-calls-use_finding_detail",
@@ -1662,9 +1663,9 @@
       "evidence_refs": [
         "web-parts-query"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_detail_parts-renders-full_finding_detail",
@@ -1676,9 +1677,9 @@
       "evidence_refs": [
         "web-parts-render"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "full_finding_detail-calls-detail_controller",
@@ -1690,9 +1691,9 @@
       "evidence_refs": [
         "web-full-detail"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "full_finding_detail-renders-owner_field",
@@ -1704,9 +1705,9 @@
       "evidence_refs": [
         "web-owner-field"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "detail_controller-calls-status_mutation",
@@ -1718,9 +1719,9 @@
       "evidence_refs": [
         "web-controller"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "use_findings_pages-calls-list_operation",
@@ -1733,9 +1734,9 @@
         "web-list",
         "list-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_api-contains-list_operation",
@@ -1748,9 +1749,9 @@
         "api-register",
         "list-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_handler-implements-list_operation",
@@ -1763,9 +1764,9 @@
         "list-handler",
         "list-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_handler-calls-list_findings",
@@ -1778,9 +1779,9 @@
         "list-handler",
         "api-compose"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_service-contains-list_findings",
@@ -1793,9 +1794,9 @@
         "api-compose",
         "list-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_operation-documented_by-finding_contract",
@@ -1807,9 +1808,9 @@
       "evidence_refs": [
         "api-contract"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "use_finding_detail-calls-detail_operation",
@@ -1822,9 +1823,9 @@
         "web-detail",
         "detail-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_api-contains-detail_operation",
@@ -1837,9 +1838,9 @@
         "api-register",
         "detail-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "detail_handler-implements-detail_operation",
@@ -1852,9 +1853,9 @@
         "detail-handler",
         "detail-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "detail_handler-calls-get_finding",
@@ -1867,9 +1868,9 @@
         "detail-handler",
         "api-compose"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_service-contains-get_finding",
@@ -1882,9 +1883,9 @@
         "api-compose",
         "detail-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "detail_operation-documented_by-finding_contract",
@@ -1896,9 +1897,9 @@
       "evidence_refs": [
         "api-contract"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "status_mutation-calls-patch_operation",
@@ -1911,9 +1912,9 @@
         "web-status",
         "patch-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_api-contains-patch_operation",
@@ -1926,9 +1927,9 @@
         "api-register",
         "patch-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_handler-implements-patch_operation",
@@ -1941,9 +1942,9 @@
         "patch-handler",
         "patch-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_handler-calls-patch_finding",
@@ -1956,9 +1957,9 @@
         "patch-handler",
         "api-compose"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_service-contains-patch_finding",
@@ -1971,9 +1972,9 @@
         "api-compose",
         "patch-transaction"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_operation-documented_by-finding_contract",
@@ -1985,9 +1986,9 @@
       "evidence_refs": [
         "api-contract"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "platform_api-contains-finding_service",
@@ -2000,9 +2001,9 @@
         "api-register",
         "api-compose"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "owner_field-calls-patch_operation",
@@ -2015,9 +2016,9 @@
         "web-owner",
         "patch-route"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings-calls-list_findings_by_workspace",
@@ -2029,9 +2030,9 @@
       "evidence_refs": [
         "list-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings-calls-count_list_rows",
@@ -2043,9 +2044,9 @@
       "evidence_refs": [
         "list-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings-calls-finding_auth",
@@ -2057,9 +2058,9 @@
       "evidence_refs": [
         "list-auth"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_auth-calls-list_system_candidates",
@@ -2071,9 +2072,9 @@
       "evidence_refs": [
         "list-scope"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_auth-calls-permission_check",
@@ -2085,9 +2086,9 @@
       "evidence_refs": [
         "auth-boundary"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "get_finding-calls-find_by_id",
@@ -2099,9 +2100,9 @@
       "evidence_refs": [
         "detail-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "get_finding-calls-finding_auth",
@@ -2113,9 +2114,9 @@
       "evidence_refs": [
         "detail-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "get_finding-calls-find_source_link",
@@ -2127,9 +2128,9 @@
       "evidence_refs": [
         "detail-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-lock_recovery",
@@ -2141,9 +2142,9 @@
       "evidence_refs": [
         "patch-transaction"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-idempotency",
@@ -2155,9 +2156,9 @@
       "evidence_refs": [
         "patch-transaction"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-lock_finding",
@@ -2169,9 +2170,9 @@
       "evidence_refs": [
         "patch-transaction"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-find_by_id",
@@ -2183,9 +2184,9 @@
       "evidence_refs": [
         "patch-finish"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-finding_auth",
@@ -2197,9 +2198,9 @@
       "evidence_refs": [
         "patch-auth"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-owner_recovery",
@@ -2213,9 +2214,9 @@
         "patch-transaction",
         "recovery-capture"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-outcome_recovery",
@@ -2229,9 +2230,9 @@
         "patch-transaction",
         "survey-recovery"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-validate_owner",
@@ -2243,9 +2244,9 @@
       "evidence_refs": [
         "owner-validate-call"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "validate_owner-calls-find_owner_team",
@@ -2257,9 +2258,9 @@
       "evidence_refs": [
         "owner-validate"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "validate_owner-calls-lock_owner_actor",
@@ -2271,9 +2272,9 @@
       "evidence_refs": [
         "owner-validate"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-update_owner",
@@ -2285,9 +2286,9 @@
       "evidence_refs": [
         "owner-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-find_source_link",
@@ -2300,9 +2301,9 @@
         "status-check",
         "patch-owner-return"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-update_status",
@@ -2314,9 +2315,9 @@
       "evidence_refs": [
         "status-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-insert_comment",
@@ -2328,9 +2329,9 @@
       "evidence_refs": [
         "status-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-calls-audit",
@@ -2343,9 +2344,9 @@
         "status-audit",
         "owner-service"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings_by_workspace-reads-findings",
@@ -2358,9 +2359,9 @@
         "list-repo",
         "findings-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings_by_workspace-depends_on-execution_predicate",
@@ -2375,9 +2376,9 @@
         "list-recovery-predicate",
         "execution-predicate"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings_by_workspace-depends_on-dynamic_sql",
@@ -2390,7 +2391,7 @@
         "list-predicates",
         "list-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
       "verified_at": null,
       "reason": "Static source shows the template and conditional fragments; runtime SQL and bound values were not captured."
@@ -2406,9 +2407,9 @@
         "list-repo",
         "findings-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "count_list_rows-depends_on-execution_predicate",
@@ -2423,9 +2424,9 @@
         "list-recovery-predicate",
         "execution-predicate"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "count_list_rows-depends_on-dynamic_sql",
@@ -2438,7 +2439,7 @@
         "list-predicates",
         "list-repo"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
       "verified_at": null,
       "reason": "Static source shows the template and conditional fragments; runtime SQL and bound values were not captured."
@@ -2454,9 +2455,9 @@
         "execution-predicate",
         "links-view"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_system_candidates-reads-findings",
@@ -2469,39 +2470,43 @@
         "list-system-candidates",
         "findings-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "permission_check-reads-permission_grants",
       "kind": "reads",
       "to": "permission_grants",
-      "description": "CheckService.checkCapability reads permission.permission_grants.",
+      "description": "CheckService.checkCapability delegates the permission.permission_grants read through loadCapabilityRows to loadDenyAndGrantRows, or uses supplied rows for a read-only check.",
       "from": "permission_check",
       "status": "verified",
       "evidence_refs": [
+        "permission-decision",
+        "permission-rows-wrapper",
         "permission-loader",
         "permission-grants-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "permission_check-reads-permission_denies",
       "kind": "reads",
       "to": "permission_denies",
-      "description": "CheckService.checkCapability reads permission.permission_denies.",
+      "description": "CheckService.checkCapability delegates the permission.permission_denies read through loadCapabilityRows to loadDenyAndGrantRows, or uses supplied rows for a read-only check.",
       "from": "permission_check",
       "status": "verified",
       "evidence_refs": [
+        "permission-decision",
+        "permission-rows-wrapper",
         "permission-loader",
         "permission-denies-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "find_by_id-reads-findings",
@@ -2514,9 +2519,9 @@
         "detail-repo",
         "findings-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "find_source_link-reads-entity_links_app",
@@ -2529,9 +2534,9 @@
         "source-repo",
         "links-view"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "lock_finding-reads-findings",
@@ -2544,9 +2549,9 @@
         "lock-row",
         "findings-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "update_status-writes-findings",
@@ -2559,9 +2564,9 @@
         "status-repo",
         "findings-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "insert_comment-writes-finding_comments",
@@ -2574,9 +2579,9 @@
         "status-repo",
         "comments-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "update_owner-writes-findings",
@@ -2589,9 +2594,9 @@
         "owner-repo",
         "findings-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "find_owner_team-reads-teams",
@@ -2604,9 +2609,9 @@
         "owner-team",
         "teams-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "lock_owner_actor-reads-actors",
@@ -2619,9 +2624,9 @@
         "owner-actor",
         "actors-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "audit-writes-audit_log",
@@ -2634,9 +2639,9 @@
         "audit-insert",
         "audit-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "idempotency-reads-idempotency_keys",
@@ -2649,9 +2654,9 @@
         "cache-lookup",
         "cache-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "idempotency-writes-idempotency_keys",
@@ -2664,9 +2669,9 @@
         "cache-insert",
         "cache-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "owner_recovery-reads-recovery_identities",
@@ -2679,9 +2684,9 @@
         "recovery-finish",
         "recovery-identities-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "owner_recovery-writes-recovery_identities",
@@ -2694,9 +2699,9 @@
         "recovery-finish",
         "recovery-identities-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "owner_recovery-writes-recovery_history",
@@ -2709,9 +2714,9 @@
         "recovery-finish",
         "recovery-history-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "outcome_recovery-reads-outcome_identities",
@@ -2724,9 +2729,9 @@
         "survey-recovery",
         "outcome-identities-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "outcome_recovery-writes-outcome_identities",
@@ -2739,9 +2744,9 @@
         "survey-recovery",
         "outcome-identities-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "outcome_recovery-writes-outcome_history",
@@ -2754,9 +2759,9 @@
         "survey-recovery",
         "outcome-history-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "highlight_query-reads-evidence_highlights",
@@ -2769,9 +2774,9 @@
         "highlight-repo",
         "highlights-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "entity_links_app-reads-entity_links",
@@ -2784,9 +2789,9 @@
         "links-view",
         "entity-links-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-findings",
@@ -2798,9 +2803,9 @@
       "evidence_refs": [
         "findings-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-finding_comments",
@@ -2812,9 +2817,9 @@
       "evidence_refs": [
         "comments-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-evidence_highlights",
@@ -2826,9 +2831,9 @@
       "evidence_refs": [
         "highlights-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-audit_log",
@@ -2840,9 +2845,9 @@
       "evidence_refs": [
         "audit-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-idempotency_keys",
@@ -2854,9 +2859,9 @@
       "evidence_refs": [
         "cache-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-entity_links_app",
@@ -2868,9 +2873,9 @@
       "evidence_refs": [
         "links-view"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-workspaces",
@@ -2882,9 +2887,9 @@
       "evidence_refs": [
         "workspaces-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-actors",
@@ -2896,9 +2901,9 @@
       "evidence_refs": [
         "actors-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-teams",
@@ -2910,9 +2915,9 @@
       "evidence_refs": [
         "teams-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-managed_systems",
@@ -2924,9 +2929,9 @@
       "evidence_refs": [
         "managed-systems-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-analytics_areas",
@@ -2938,9 +2943,9 @@
       "evidence_refs": [
         "analytics-areas-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-entity_links",
@@ -2952,9 +2957,9 @@
       "evidence_refs": [
         "entity-links-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-milestones",
@@ -2966,9 +2971,9 @@
       "evidence_refs": [
         "milestones-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-excerpt_approvals",
@@ -2980,9 +2985,9 @@
       "evidence_refs": [
         "excerpt-approvals-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-recovery_identities",
@@ -2994,9 +2999,9 @@
       "evidence_refs": [
         "recovery-identities-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-recovery_history",
@@ -3008,9 +3013,9 @@
       "evidence_refs": [
         "recovery-history-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-outcome_identities",
@@ -3022,9 +3027,9 @@
       "evidence_refs": [
         "outcome-identities-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-outcome_history",
@@ -3036,9 +3041,9 @@
       "evidence_refs": [
         "outcome-history-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-permission_grants",
@@ -3050,9 +3055,9 @@
       "evidence_refs": [
         "permission-grants-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "postgresql-contains-permission_denies",
@@ -3064,9 +3069,9 @@
       "evidence_refs": [
         "permission-denies-schema"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding-decided_by-finding_links_adr",
@@ -3078,9 +3083,9 @@
       "evidence_refs": [
         "link-adr"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "insert_comment-decided_by-progress_notes_adr",
@@ -3092,9 +3097,9 @@
       "evidence_refs": [
         "comments-adr"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "analytics-decided_by-dual_backend_adr",
@@ -3106,9 +3111,9 @@
       "evidence_refs": [
         "analytics-adr"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "finding_screen_route-tested_by-rail_test",
@@ -3120,9 +3125,9 @@
       "evidence_refs": [
         "rail-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "feature_findings-tested_by-page_test",
@@ -3134,9 +3139,9 @@
       "evidence_refs": [
         "web-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "list_findings-tested_by-read_test",
@@ -3148,9 +3153,9 @@
       "evidence_refs": [
         "read-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "get_finding-tested_by-read_test",
@@ -3162,9 +3167,9 @@
       "evidence_refs": [
         "read-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "patch_finding-tested_by-replay_test",
@@ -3176,9 +3181,9 @@
       "evidence_refs": [
         "replay-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "update_status-tested_by-status_test",
@@ -3190,9 +3195,9 @@
       "evidence_refs": [
         "status-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     },
     {
       "id": "update_owner-tested_by-owner_test",
@@ -3204,9 +3209,9 @@
       "evidence_refs": [
         "owner-test"
       ],
-      "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
-      "verified_at": "2026-11-25T00:00:00Z"
+      "verified_at": "2026-11-26T00:00:00Z"
     }
   ]
 }

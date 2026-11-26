@@ -2,7 +2,7 @@
   "snapshot": {
     "kind": "api_routes",
     "repository": "hjung3113/analytics-platform",
-    "revision": "5f443aeff4ab5bba800ba19374b51366f81b370d",
+    "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
     "locator": "apps/platform-api/src/modules",
     "extraction": "Fastify route registrations (app.route and method shorthand) across apps/platform-api/src/modules/**",
     "entry_count": 224,
@@ -358,25 +358,25 @@
       "method": "GET",
       "path": "/me/permissions/check",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 198,
-      "end_line": 259,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L198-L259"
+      "start_line": 197,
+      "end_line": 232,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L197-L232"
     },
     {
       "method": "GET",
       "path": "/me/permissions/declared-capabilities",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 163,
-      "end_line": 178,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L163-L178"
+      "start_line": 162,
+      "end_line": 177,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L162-L177"
     },
     {
       "method": "GET",
       "path": "/me/permissions/scope",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 264,
-      "end_line": 289,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L264-L289"
+      "start_line": 237,
+      "end_line": 262,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L237-L262"
     },
     {
       "method": "GET",
@@ -430,89 +430,89 @@
       "method": "GET",
       "path": "/permission-groups",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 92,
-      "end_line": 101,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L92-L101"
+      "start_line": 91,
+      "end_line": 100,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L91-L100"
     },
     {
       "method": "GET",
       "path": "/permission-groups/:id",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 102,
-      "end_line": 111,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L102-L111"
+      "start_line": 101,
+      "end_line": 110,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L101-L110"
     },
     {
       "method": "GET",
       "path": "/permission-requests",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 532,
-      "end_line": 569,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L532-L569"
+      "start_line": 505,
+      "end_line": 542,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L505-L542"
     },
     {
       "method": "GET",
       "path": "/permission-requests/:id",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 480,
-      "end_line": 497,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L480-L497"
+      "start_line": 453,
+      "end_line": 470,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L453-L470"
     },
     {
       "method": "GET",
       "path": "/permission-requests/mine",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 503,
-      "end_line": 526,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L503-L526"
+      "start_line": 476,
+      "end_line": 499,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L476-L499"
     },
     {
       "method": "GET",
       "path": "/permission-requests/scope-candidates",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 180,
-      "end_line": 190,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L180-L190"
+      "start_line": 179,
+      "end_line": 189,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L179-L189"
     },
     {
       "method": "GET",
       "path": "/permissions/denies",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 698,
-      "end_line": 711,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L698-L711"
+      "start_line": 671,
+      "end_line": 684,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L671-L684"
     },
     {
       "method": "GET",
       "path": "/permissions/grant-options",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 613,
-      "end_line": 636,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L613-L636"
+      "start_line": 586,
+      "end_line": 609,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L586-L609"
     },
     {
       "method": "GET",
       "path": "/permissions/grants",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 698,
-      "end_line": 711,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L698-L711"
+      "start_line": 671,
+      "end_line": 684,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L671-L684"
     },
     {
       "method": "GET",
       "path": "/permissions/requests",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 574,
-      "end_line": 611,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L574-L611"
+      "start_line": 547,
+      "end_line": 584,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L547-L584"
     },
     {
       "method": "GET",
       "path": "/permissions/requests/:id",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 480,
-      "end_line": 497,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L480-L497"
+      "start_line": 453,
+      "end_line": 470,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L453-L470"
     },
     {
       "method": "GET",
@@ -846,17 +846,17 @@
       "method": "PATCH",
       "path": "/permission-groups/:id",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 118,
-      "end_line": 131,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L118-L131"
+      "start_line": 117,
+      "end_line": 130,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L117-L130"
     },
     {
       "method": "PATCH",
       "path": "/permission-requests/:id",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 392,
-      "end_line": 432,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L392-L432"
+      "start_line": 365,
+      "end_line": 405,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L365-L405"
     },
     {
       "method": "PATCH",
@@ -942,9 +942,9 @@
       "method": "POST",
       "path": "/",
       "file": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
-      "start_line": 60,
-      "end_line": 90,
-      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L60-L90"
+      "start_line": 62,
+      "end_line": 94,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L62-L94"
     },
     {
       "method": "POST",
@@ -1022,9 +1022,9 @@
       "method": "POST",
       "path": "/api/v1/menu-action",
       "file": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
-      "start_line": 127,
-      "end_line": 135,
-      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L127-L135"
+      "start_line": 131,
+      "end_line": 139,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L131-L139"
     },
     {
       "method": "POST",
@@ -1334,129 +1334,129 @@
       "method": "POST",
       "path": "/permission-groups",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 118,
-      "end_line": 131,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L118-L131"
+      "start_line": 117,
+      "end_line": 130,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L117-L130"
     },
     {
       "method": "POST",
       "path": "/permission-groups/:id/archive",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 118,
-      "end_line": 131,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L118-L131"
+      "start_line": 117,
+      "end_line": 130,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L117-L130"
     },
     {
       "method": "POST",
       "path": "/permission-requests",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 291,
-      "end_line": 329,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L291-L329"
+      "start_line": 264,
+      "end_line": 302,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L264-L302"
     },
     {
       "method": "POST",
       "path": "/permission-requests/:id/cancel",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 434,
-      "end_line": 474,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L434-L474"
+      "start_line": 407,
+      "end_line": 447,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L407-L447"
     },
     {
       "method": "POST",
       "path": "/permission-requests/:id/submit-more-info",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 350,
-      "end_line": 390,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L350-L390"
+      "start_line": 323,
+      "end_line": 363,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L323-L363"
     },
     {
       "method": "POST",
       "path": "/permission-requests/batch",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 331,
-      "end_line": 348,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L331-L348"
+      "start_line": 304,
+      "end_line": 321,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L304-L321"
     },
     {
       "method": "POST",
       "path": "/permission-requests/batch/:batch_id/submit-more-info",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 146,
-      "end_line": 159,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L146-L159"
+      "start_line": 145,
+      "end_line": 158,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L145-L158"
     },
     {
       "method": "POST",
       "path": "/permissions/denies/:id/revoke",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 736,
-      "end_line": 770,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L736-L770"
+      "start_line": 709,
+      "end_line": 743,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L709-L743"
     },
     {
       "method": "POST",
       "path": "/permissions/grants",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 638,
-      "end_line": 659,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L638-L659"
+      "start_line": 611,
+      "end_line": 632,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L611-L632"
     },
     {
       "method": "POST",
       "path": "/permissions/grants/:id/revoke",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 736,
-      "end_line": 770,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L736-L770"
+      "start_line": 709,
+      "end_line": 743,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L709-L743"
     },
     {
       "method": "POST",
       "path": "/permissions/grants/batch",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 660,
-      "end_line": 681,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L660-L681"
+      "start_line": 633,
+      "end_line": 654,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L633-L654"
     },
     {
       "method": "POST",
       "path": "/permissions/requests/:id/approve",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 818,
-      "end_line": 852,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L818-L852"
+      "start_line": 791,
+      "end_line": 825,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L791-L825"
     },
     {
       "method": "POST",
       "path": "/permissions/requests/:id/deny",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 818,
-      "end_line": 852,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L818-L852"
+      "start_line": 791,
+      "end_line": 825,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L791-L825"
     },
     {
       "method": "POST",
       "path": "/permissions/requests/:id/need-more-info",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 818,
-      "end_line": 852,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L818-L852"
+      "start_line": 791,
+      "end_line": 825,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L791-L825"
     },
     {
       "method": "POST",
       "path": "/permissions/requests/:id/reject",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 818,
-      "end_line": 852,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L818-L852"
+      "start_line": 791,
+      "end_line": 825,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L791-L825"
     },
     {
       "method": "POST",
       "path": "/permissions/requests/batch/:batch_id/decide",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 132,
-      "end_line": 145,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L132-L145"
+      "start_line": 131,
+      "end_line": 144,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L131-L144"
     },
     {
       "method": "POST",
@@ -1798,9 +1798,9 @@
       "method": "PUT",
       "path": "/permission-groups/:id/shares",
       "file": "apps/platform-api/src/modules/permissions/routes.ts",
-      "start_line": 118,
-      "end_line": 131,
-      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L118-L131"
+      "start_line": 117,
+      "end_line": 130,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L117-L130"
     }
   ],
   "unparsed": []

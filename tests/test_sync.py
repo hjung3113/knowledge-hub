@@ -16,8 +16,9 @@ from unittest.mock import patch
 
 import yaml
 
-from automation.collectors.bundle import vc
-from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DOCS
+from automation.collectors.bundle import export_bundle, vc
+from automation.collectors.db_schema import regenerate as regenerate_database
+from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DOCS, mark_verified
 from automation.collectors.glossary import parse_glossary, render_glossary_files
 from automation.collectors.snapshot import collect_snapshots
 from automation.render import one_line, render_proposal
@@ -34,6 +35,12 @@ BATCH = "2026-11-25"
 SNAPSHOTS = Path("atlas/snapshots/analytics-platform")
 POLICY = Path("automation/policy/sources.json")
 PLATFORM_MODEL = Path("atlas/models/platform/platform.c4")
+
+
+def page_verification(root, name):
+    matter = yaml.safe_load((root / DATABASE_DOCS / name).read_text().split("---", 2)[1])
+    date = matter.get("verified_at")
+    return matter["status"], date.isoformat() if date else None
 
 
 def git(root, *args):
@@ -160,6 +167,30 @@ class InspectTests(unittest.TestCase):
         contract = "contracts/finding.md"
         write(self.repo, schema, "const finding = pgSchema('finding');\n"
                                  "export const findings = finding.table('findings', { id: uuid('id').primaryKey() });\n")
+        write(self.repo, "apps/platform-api/src/db/schema/core.ts",
+              "const core = pgSchema('core');\n"
+              "export const actors = core.table('actors', { id: uuid('id').primaryKey() });\n")
+        write(self.repo, "apps/platform-api/src/db/schema/survey.ts",
+              "const survey = pgSchema('survey');\n"
+              "export const responses = survey.table('responses', { id: uuid('id').primaryKey() });\n")
+        write(self.repo, "apps/platform-api/src/server.ts", """\
+import Fastify from 'fastify';
+import { register } from './modules/example/routes.js';
+export function buildServer() {
+  const app = Fastify();
+  app.register(register);
+}
+""")
+        write(self.repo, "apps/platform-api/src/modules/example/routes.ts", """\
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { findings } from '../../db/schema/finding.js';
+import { actors } from '../../db/schema/core.js';
+const db = drizzle({});
+export function register(app) {
+  app.get('/findings', async () => await db.select().from(findings));
+  app.get('/actors', async () => await db.select().from(actors));
+}
+""")
         write(self.repo, contract, "Original contract.\n" * 24)
         rule = "contracts/response-rules.md"
         write(self.repo, rule, "".join(f"Response rule {i}.\n" for i in range(24)))
@@ -175,9 +206,18 @@ class InspectTests(unittest.TestCase):
         write_json(prose, {"database": {"text": "overview", "sources": ["contract"]},
                            "schemas": {"finding": ["role", "Finding", ["schema"]]},
                            "finding_tables": {"findings": {"label": "문제 기록", "text": "role", "sources": ["rule"]}},
-                           "page_descriptions": {"finding": "문제 기록을 저장하는 테이블"},
+                           "page_descriptions": {"finding": "문제 기록을 저장하는 테이블", "core": "Core tables",
+                                                 "survey": "Survey responses"},
                            "questions": []})
         self.enterContext(patch("automation.collectors.db_schema_docs.PROSE_PATH", prose))
+        bundle = export_bundle(spec_path, self.repo, self.hub / SNAPSHOTS,
+                               self.hub / "atlas/bundles/database.json", policy_path=self.hub / POLICY,
+                               collected_at="2026-11-24T00:00:00Z")
+        regenerate_database(self.repo, self.hub / SNAPSHOTS, bundle, self.hub)
+        for name in ("index.mdx", "core.mdx", "finding.mdx"):
+            path = self.hub / DATABASE_DOCS / name
+            self.assertEqual(page_verification(self.hub, name), ("draft", None))
+            path.write_text(mark_verified(path.read_text(), "2026-11-24"))
         return schema, contract, rule
 
     def test_database_migration_only_commit_publishes_fresh_catalog(self):
@@ -196,8 +236,97 @@ class InspectTests(unittest.TestCase):
         table = catalog["tables"]["finding.findings"]
         self.assertEqual(table["migrations"], [migration])
         self.assertEqual(table["constraints"][-1]["name"], "id_check")
-        self.assertIn("status: draft", (tree / DATABASE_DOCS / "finding.mdx").read_text())
+        self.assertEqual(page_verification(tree, "finding.mdx"), ("draft", None))
+        self.assertEqual(page_verification(tree, "core.mdx"), ("verified", "2026-11-24"))
         self.assertIn("Database reference inputs changed (1 paths)", (out / "summary.md").read_text())
+
+    def test_database_changed_route_drafts_only_its_page_and_stays_draft_on_replay(self):
+        self.database_fixture()
+        routes = self.repo / "apps/platform-api/src/modules/example/routes.ts"
+        original = routes.read_text()
+        routes.write_text(original.replace("from(findings)", "from(findings).limit(1)"))
+        head = commit(self.repo, "change finding query")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "route-change"
+        self.assertEqual(inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)["decision"], "publish")
+        tree = out / "tree"
+        summary = (out / "summary.md").read_text()
+        self.assertIn("finding.mdx § findings-api", summary)
+        self.assertNotIn("core.mdx", summary)
+        self.assertEqual(page_verification(tree, "finding.mdx"), ("draft", None))
+        self.assertEqual(page_verification(tree, "index.mdx"), ("verified", "2026-11-24"))
+        self.assertEqual(page_verification(tree, "core.mdx"), ("verified", "2026-11-24"))
+
+        bundle = vc.read_json(tree / "atlas/bundles/database.json")
+        regenerate_database(self.repo, tree / SNAPSHOTS, bundle, tree, check=True)
+        shutil.copytree(tree, self.hub, dirs_exist_ok=True)
+        routes.write_text("\n" + routes.read_text())
+        moved_head = commit(self.repo, "relocate routes")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", moved_head)
+        replay = self.path / "route-move-replay"
+        self.assertEqual(inspect(self.repo, REPOSITORY, moved_head, self.hub, replay, BATCH)["decision"], "publish")
+        self.assertNotIn("Database route use changed", (replay / "summary.md").read_text())
+        for name in ("index.mdx", "core.mdx", "finding.mdx"):
+            self.assertEqual(page_verification(replay / "tree", name), page_verification(tree, name))
+
+    def test_database_pure_line_move_keeps_verified_evidence_and_date(self):
+        _, _, rule = self.database_fixture()
+        write(self.repo, rule, "\n" + (self.repo / rule).read_text())
+        routes = self.repo / "apps/platform-api/src/modules/example/routes.ts"
+        routes.write_text("\n" + routes.read_text())
+        head = commit(self.repo, "relocate evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "database-line-move"
+        self.assertEqual(inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)["decision"], "publish")
+        finding = out / "tree" / DATABASE_DOCS / "finding.mdx"
+        self.assertIn('lines="L4-L6"', finding.read_text())
+        self.assertIn("routes.ts#L7-L7", finding.read_text())
+        self.assertEqual(page_verification(out / "tree", "finding.mdx"), ("verified", "2026-11-24"))
+        self.assertNotIn("Database route use changed", (out / "summary.md").read_text())
+
+    def test_database_changed_prose_drafts_even_when_evidence_only_moves(self):
+        _, _, rule = self.database_fixture()
+        prose_path = self.path / "database-prose.json"
+        original = vc.read_json(prose_path)
+        write(self.repo, rule, "\n" + (self.repo / rule).read_text())
+        routes = self.repo / "apps/platform-api/src/modules/example/routes.ts"
+        routes.write_text("\n" + routes.read_text())
+        head = commit(self.repo, "relocate evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+
+        for field in ("body", "description"):
+            with self.subTest(field=field):
+                prose = original | {
+                    "finding_tables": {"findings": original["finding_tables"]["findings"].copy()},
+                    "page_descriptions": original["page_descriptions"].copy(),
+                }
+                if field == "body":
+                    prose["finding_tables"]["findings"]["text"] = "Revised table claim"
+                else:
+                    prose["page_descriptions"]["finding"] = "Revised page description"
+                write_json(prose_path, prose)
+                out = self.path / f"changed-{field}"
+                self.assertEqual(inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)["decision"], "publish")
+                self.assertEqual(page_verification(out / "tree", "finding.mdx"), ("draft", None))
+                self.assertEqual(page_verification(out / "tree", "core.mdx"), ("verified", "2026-11-24"))
+                self.assertIn('lines="L4-L6"', (out / "tree" / DATABASE_DOCS / "finding.mdx").read_text())
+                self.assertNotIn("Database route use changed", (out / "summary.md").read_text())
+
+    def test_database_same_pin_requires_a_valid_prior_status_record(self):
+        self.database_fixture()
+        bundle = vc.read_json(self.hub / "atlas/bundles/database.json")
+        survey = self.hub / DATABASE_DOCS / "survey.mdx"
+        self.assertEqual(page_verification(self.hub, "survey.mdx"), ("draft", None))
+        survey.unlink()
+        finding = self.hub / DATABASE_DOCS / "finding.mdx"
+        finding.write_text(finding.read_text().replace(bundle["revision"], "0" * 40, 1))
+        core = self.hub / DATABASE_DOCS / "core.mdx"
+        core.write_text(core.read_text().replace("2026-11-24", "2026-02-30"))
+        regenerate_database(self.repo, self.hub / SNAPSHOTS, bundle, self.hub)
+        for name in ("survey.mdx", "finding.mdx", "core.mdx"):
+            self.assertEqual(page_verification(self.hub, name), ("draft", None))
+        self.assertEqual(page_verification(self.hub, "index.mdx"), ("verified", "2026-11-24"))
+        regenerate_database(self.repo, self.hub / SNAPSHOTS, bundle, self.hub, check=True)
 
     def test_database_publish_uses_relocated_whole_file_and_range_locators(self):
         schema, contract, original_rule = self.database_fixture()
