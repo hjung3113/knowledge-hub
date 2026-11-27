@@ -1,0 +1,62 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "변경 전후 스키마에서 `analytics.cycle.dist`의 `paramKeys`가 `[]`에서 `[\"tableEquipment\"]`로 바뀐 것을 확인했습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:7457829643a48a4c434f4aac5ef4ecc0f3b65d5fdce5cd6fe68579200599145b",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "변경 전후 스키마에서 메뉴 ID, 권한 및 스코프 설정, 컨텍스트 적용 항목과 필수 컨텍스트, `kinds`, 744시간 제한, `mergeTimeDomain` 값이 모두 동일합니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:7457829643a48a4c434f4aac5ef4ecc0f3b65d5fdce5cd6fe68579200599145b",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "제공된 변경 전후 엔드포인트 목록에서 `analytics.cycle.dist`의 `paramKeys` 외에 다른 변경은 확인되지 않았습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:7457829643a48a4c434f4aac5ef4ecc0f3b65d5fdce5cd6fe68579200599145b",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`tableEquipment`의 타입, 허용 값, 필수 여부를 명시하는 요청 스키마 또는 입력 검증 코드",
+    "`tableEquipment`를 해석하는 서버 핸들러와 해당 입력에 따른 응답 동작을 확인할 수 있는 테스트",
+    "`tableEquipment`를 전달하는 SDK 클라이언트 또는 `cycle-time` 메뉴 UI의 호출 코드",
+    "이번 변경과의 관련성을 판단할 수 있는 `apps/platform-api/docs/04-database-and-migrations.md`의 본문",
+    "대상 리비전의 배포 기록과 런타임 테스트 실행 결과"
+  ]
+}

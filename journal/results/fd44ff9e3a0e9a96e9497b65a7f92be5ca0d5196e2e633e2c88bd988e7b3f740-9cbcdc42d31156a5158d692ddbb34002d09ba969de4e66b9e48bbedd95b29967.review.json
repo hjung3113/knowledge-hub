@@ -1,0 +1,301 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 후 ‘기준’ 항목에 나누기 기준과 기준선을 구별하는 문장이 추가되었습니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 후 ‘나누기 기준’ 항목에 차트가 갈라 보는 차원과 드릴 단계가 나누는 축을 구별하는 문장이 추가되었습니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 항목과 오른쪽 서랍 설명은 확인됩니다. 단일 차트에서도 ‘더보기’ 자체가 아니라 그 메뉴 안의 ‘패널 설정’을 선택해야 서랍이 열립니다.",
+      "suggested_correction": "패널 ⋯ 메뉴의 ‘패널 설정’을 선택하면 오른쪽 서랍이 열립니다. 머리줄을 공유하는 단일 차트에서는 ‘더보기’ 메뉴에서 ‘패널 설정’을 선택합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집은 설정으로 만든 차트 패널에서 매핑·모양·연결을, 코드로 만든 패널에서는 연결만 수정한다고 설명합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘매핑’ 항목은 차트 종류 선택, 지표·기준 칸의 필드 배치, 종류에 따른 X축 결정과 세 입력 방식의 동등한 결과를 명시합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘연결’ 항목은 출력 선택, 받는 방식, 따라가기·붙잡기를 다루며 객체 사이에 관계를 맺는 동작과 구별합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 4,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "화면 선택은 세 가지지만, 원문은 `filter`와 `highlight`만 코드 값으로 명시합니다. ‘무시’는 입력을 빼고 저장하는 동작입니다.",
+      "suggested_correction": "‘받는 방식’의 화면 선택은 거르기(`filter`), 강조만(`highlight`), 무시입니다. ‘무시’를 고르면 해당 입력을 빼고 저장하며, 별도 `use` 값은 용어집에 명시되지 않았습니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 5,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집은 새 연결의 기본값을 ‘거르기’로 정하고 거르기 연결만으로 이루어진 순환은 저장 전에 거절한다고 명시합니다. 검증 위치는 설명하지 않습니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 ‘모양’ 항목은 초안 종류에 맞는 행만 표시하고, 선택을 즉시 저장하되 출력을 바꾸지 않는다고 설명합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "쌓기, 영역 채우기, 막대 방향, 색 계열, 소수 자리가 모두 ‘모양’ 구역의 행으로 추가되었습니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘쌓기’ 항목은 선 차트에서 더할 수 없는 지표를 쌓을 수 없다고 명시합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘영역 채우기’ 항목은 자동·끔·켬 세 가지 선택을 설명합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘소수 자리’ 항목은 자동일 때 차트가 소수 자리를 정한다고 명시합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘종류로 만들기’ 항목에 차트 종류와 선언된 지표·기준을 고르는 흐름과 기본 제목 ‘지표 · 기준’이 명시되어 있습니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘지표’ 항목은 두 코드 식별자, `chartFields` 선언, 1단계의 차트당 지표 하나, 지표 버전에서 온 값의 공식 지표 배지를 명시합니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘작은 다중 차트’와 `SmallMultiplesGrid`가 용어집에 추가되었습니다. 코드 구현이나 출시 여부를 입증하지는 않습니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "‘기준선’과 ‘기준 띠’가 `referenceMarks` 항목으로 추가되었고, 차트 기준 및 드릴의 나누기 기준과 구별됩니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "f255d133c3418658f4d08200934ffdf4a1667636",
+      "proposal_hash": "sha256:6d912e79f6f78459f10e5b9f1018e8f1fe14462b4aba6a34312459dd4379b62c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "대상 리비전의 `PanelSettingsDrawer`, `SmallMultiplesGrid`, `referenceMarks` 구현·공개 타입과 각 기능이 포함된 SDK 버전을 확인할 릴리스 기록.",
+    "‘무시’ 선택 시 별도 `use` 값이 존재하는지, 입력 제거가 어떻게 저장되는지 확인할 타입·저장 스키마 또는 테스트.",
+    "거르기 연결만으로 이루어진 순환을 클라이언트와 서버 중 어디에서 검증하는지 확인할 저장 경로 코드와 테스트.",
+    "대상 리비전에서 용어집이 인용한 Components의 패널 설정 절, Chart §16, Kernel §21.1의 본문."
+  ]
+}
