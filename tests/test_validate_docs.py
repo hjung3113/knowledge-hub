@@ -38,6 +38,8 @@ class FindingEvidencePreservationTests(unittest.TestCase):
             "features/finding/trace.mdx": 77,
             "features/finding/flow.mdx": 34,
             "features/finding/erd.mdx": 20,
+            # Overview citations are inline. Include them in bundle coverage.
+            "features/finding/overview.mdx": None,
         }
         used = set()
         parsed = extract_mdx([(MDX_ROOT / page).read_text() for page in pages])
@@ -49,7 +51,8 @@ class FindingEvidencePreservationTests(unittest.TestCase):
                              for child in mdx_nodes(node)}
                 locators = set()
                 for tag in tags:
-                    self.assertIn(id(tag), collapsed)
+                    if count is not None:
+                        self.assertIn(id(tag), collapsed)
                     attrs = literal_attributes(tag)
                     if attrs["kind"] == "git":
                         lines = attrs.get("lines")
@@ -62,7 +65,8 @@ class FindingEvidencePreservationTests(unittest.TestCase):
                         continue
                     self.assertIn(key, bundled)
                     locators.add(bundled[key])
-                self.assertEqual(len(locators), count)
+                if count is not None:
+                    self.assertEqual(len(locators), count)
                 used.update(locators)
 
         # These refs supported the catalog or LikeC4 views before #18.
