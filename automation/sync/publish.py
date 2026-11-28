@@ -32,6 +32,9 @@ BOT_CONFIG = ("-c", f"user.name={BOT}", "-c", f"user.email={BOT_EMAIL}", "-c", "
 DEFAULT_REPO = "hjung3113/knowledge-hub"
 BATCH_BRANCH = re.compile(r"docs-sync/[0-9]{4}-[0-9]{2}-[0-9]{2}")
 PLATFORM_MAIN = "refs/remotes/origin/main"
+GATE_RUN_PREFIXES = ("SYNC_", "HUB_", "DOCS_SYNC_")
+GATE_RUN_KEYS = {"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GITHUB_STEP_SUMMARY", "KH_PROVIDER_RECORD_DIR",
+                 "RUN_DIR", "DRAFT_DIR", "PLATFORM_DIR"}
 GATES = (
     ("Contracts", (sys.executable, "scripts/validate_contracts.py"), "."),
     ("Docs", (sys.executable, "scripts/validate_docs.py"), "."),
@@ -61,9 +64,18 @@ class Runner:
     def without_tokens():
         return {key: value for key, value in os.environ.items() if key not in {"GH_TOKEN", "GITHUB_TOKEN"}}
 
-    def gates(self):
-        env = self.without_tokens()
+    @staticmethod
+    def gate_env():
+        # Gates check the proposed tree, not this run: the unit tests build their own
+        # runs, so this run's inputs (inspect digest, Hub SHA, draft result) and
+        # provider keys must not reach them.
+        env = {key: value for key, value in Runner.without_tokens().items()
+               if not key.startswith(GATE_RUN_PREFIXES) and key not in GATE_RUN_KEYS}
         env.update(NEXT_TELEMETRY_DISABLED="1")
+        return env
+
+    def gates(self):
+        env = self.gate_env()
         for name, command, directory in GATES:
             print(f"Running gate: {name}", flush=True)
             subprocess.run(command, cwd=self.root / directory, env=env, check=True)
