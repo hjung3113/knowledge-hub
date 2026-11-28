@@ -133,6 +133,19 @@ python -m unittest discover -s tests
 (cd apps/docs && npm run build && npm run typecheck && npm test && npm run check:mdx)
 ```
 
+## Feature overview template
+
+Use the [Finding overview](../apps/docs/content/docs/features/finding/overview.mdx) as the template. Put `overview.mdx` at the feature's `pagesIndex` and use the feature's own bundle, repository and revision in frontmatter. Start the page in draft.
+
+1. Define the feature in one sentence and explain when it is needed.
+2. Name the actors and their permissions using the pinned product and code terms.
+3. Draw the main use cases as stadium nodes inside a Mermaid flowchart subgraph. Put actor nodes outside the boundary and show the permission code on each gated action. The Mermaid fence provides the existing expand control.
+4. Use the same action names in the screen list, in the same order. For each action, cite the product behavior, the permission check and the endpoint.
+5. Under the lifecycle heading, draw the initial state and supported transitions in a Mermaid `stateDiagram-v2` fence. Give it an `accTitle` for the inline and expanded views. Cite the initial state and transitions in the accompanying text, and link defined terms to the portal glossary. Describe feature relationships supported by the pinned sources. Use a separate confirmation section for disagreements, with a citation for each side.
+6. Link to the feature's trace, flow, ERD, components and database reference where available.
+
+For each factual statement, cite an exact pinned Git locator in the spec or add the locator before regenerating the bundle. Check both diagrams inline and expanded at 1280 CSS px, with labels at least 14 CSS px and no mid-word wrapping.
+
 ## Regenerate and check
 
 Run these commands from the repository root with the pinned Python dependencies and docs dependencies installed. Set `PLATFORM_REPO` to the local platform clone that contains the revision recorded in the spec.
