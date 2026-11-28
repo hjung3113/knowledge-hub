@@ -10,6 +10,24 @@ const palettes = {
   dark: { text: '#f4f4f5', surface: '#27272a', muted: '#3f3f46', line: '#a1a1aa', accent: '#1e3a5f', accentLine: '#93c5fd' },
 };
 
+const accentShape = '.node.atlas-accent :is(rect, circle, ellipse, polygon)';
+// Mermaid only accepts themeCSS in site configuration. Keep these rules the
+// same for every initialize call so concurrent diagram renders can share them.
+const themeCss = `
+  .edgeLabel, .edgeLabels .edgeLabel .label, .messageText { font-size: 12px; }
+  .node, .node *, .cluster rect, .actor { filter: none; }
+  .node :is(rect, circle, ellipse, polygon), .cluster rect, .actor { stroke-width: 1px; }
+  ${accentShape} { fill: ${palettes.light.accent}; stroke: ${palettes.light.accentLine}; }
+  &[id*="-dark-"] ${accentShape} { fill: ${palettes.dark.accent}; stroke: ${palettes.dark.accentLine}; }
+  /* Only database ERDs enable HTML labels. Cover the label before and after layout. */
+  .edgeLabels foreignObject > div {
+    font-size: ${databaseErFontSize}px;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+  .edgeLabels foreignObject .edgeLabel { font-size: ${databaseErFontSize}px; }
+`;
+
 const overviewThreshold = 0.6;
 const zoomStep = 1.25;
 const minZoom = 0.125;
@@ -60,7 +78,7 @@ function readDiagram(svg: string, isEr: boolean): Diagram {
 }
 
 function renderSource(chart: string, theme: keyof typeof palettes, compactEr = false, erLayout: DatabaseErLayout = 'standard') {
-  const { text, surface, muted, line, accent, accentLine } = palettes[theme];
+  const { text, surface, muted, line } = palettes[theme];
   const databaseReference = /^\s*%% atlas: db-reference\s*$/m.test(chart);
   const databaseEr = databaseReference && /^erDiagram$/m.test(chart);
   const fontSize = databaseEr ? databaseErFontSize : 14;
@@ -77,14 +95,6 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
     noteBkgColor: muted, noteTextColor: text, noteBorderColor: line,
     edgeLabelBackground: muted, erEdgeLabelBackground: muted,
   };
-  const themeCss = [
-    `.edgeLabel, .edgeLabel .label, .messageText { font-size: ${databaseEr ? fontSize : 12}px; }`,
-    '.node, .node *, .cluster rect, .actor { filter: none; }',
-    '.node :is(rect, circle, ellipse, polygon), .cluster rect, .actor { stroke-width: 1px; }',
-    `.node.atlas-accent :is(rect, circle, ellipse, polygon) { fill: ${accent}; stroke: ${accentLine}; }`,
-    // The ER renderer measures the HTML label before moving it inside .edgeLabel.
-    databaseEr ? '.edgeLabels foreignObject > div { max-width: none !important; white-space: nowrap !important; }' : '',
-  ].join('\n');
   const erSelfReference = /^\s*%% atlas: er-self-reference\s*$/m.test(chart);
   const roomy = erLayout === 'roomy';
   const erRankSpacing = erSelfReference ? (roomy ? 92 : 16) : (roomy ? 132 : 52);
@@ -98,7 +108,6 @@ function renderSource(chart: string, theme: keyof typeof palettes, compactEr = f
   return [
     '---', 'config:', '  theme: base',
     `  themeVariables: ${JSON.stringify(variables)}`,
-    `  themeCSS: ${JSON.stringify(themeCss)}`,
     `  htmlLabels: ${databaseEr}`,
     '  layout: dagre',
     databaseReference
@@ -151,6 +160,7 @@ export function Mermaid({ chart }: { chart: string }) {
           securityLevel: 'strict',
           fontFamily: 'sans-serif',
           htmlLabels: false,
+          themeCSS: themeCss,
         });
         const inlineChart = erOverview(chart);
         const renderInline = async (layout: DatabaseErLayout = 'standard') => {
@@ -226,7 +236,7 @@ export function Mermaid({ chart }: { chart: string }) {
             <div ref={overview} className="hub-mermaid-art"
               style={{
                 inlineSize: databaseReference && !databaseEr ? '100%' : diagram.width,
-                minInlineSize: databaseEr ? diagram.width * databaseErMinScale : undefined,
+                minInlineSize: databaseEr ? Math.ceil(diagram.width * databaseErMinScale) : undefined,
               }}
               dangerouslySetInnerHTML={{ __html: diagram.svg }} />
           </div>
