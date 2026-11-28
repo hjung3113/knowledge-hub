@@ -10,15 +10,15 @@ const palettes = {
   dark: { text: '#f4f4f5', surface: '#27272a', muted: '#3f3f46', line: '#a1a1aa', accent: '#1e3a5f', accentLine: '#93c5fd' },
 };
 
-const accentShape = '.node.atlas-accent :is(rect, circle, ellipse, polygon)';
+const accentShape = ':is(rect, circle, ellipse, polygon)';
 // Mermaid only accepts themeCSS in site configuration. Keep these rules the
 // same for every initialize call so concurrent diagram renders can share them.
 const themeCss = `
   .edgeLabel, .edgeLabels .edgeLabel .label, .messageText { font-size: 12px; }
   .node, .node *, .cluster rect, .actor { filter: none; }
   .node :is(rect, circle, ellipse, polygon), .cluster rect, .actor { stroke-width: 1px; }
-  ${accentShape} { fill: ${palettes.light.accent}; stroke: ${palettes.light.accentLine}; }
-  &[id*="-dark-"] ${accentShape} { fill: ${palettes.dark.accent}; stroke: ${palettes.dark.accentLine}; }
+  .node.atlas-accent ${accentShape} { fill: ${palettes.light.accent}; stroke: ${palettes.light.accentLine}; }
+  :is(svg[id*="-dark-"] .node.atlas-accent) ${accentShape} { fill: ${palettes.dark.accent}; stroke: ${palettes.dark.accentLine}; }
   /* Only database ERDs enable HTML labels. Cover the label before and after layout. */
   .edgeLabels foreignObject > div {
     font-size: ${databaseErFontSize}px;
