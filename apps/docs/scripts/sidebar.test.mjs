@@ -21,13 +21,16 @@ test('sidebar folders use their landing pages as links without repeating their t
     }
     return [];
   });
+  const metaByPath = new Map(files.filter((file) => file.type === 'meta').map(({ path, data }) => [path, data]));
   const { pageTree } = loader({ baseUrl: '/docs', source: { files } });
 
   function visit(nodes) {
     for (const node of nodes) {
       if (node.type !== 'folder') continue;
-      const folder = node.$ref.folder;
-      assert.equal(node.index?.url, `/docs/${folder}${folder === 'features/finding' ? '/overview' : ''}`);
+      const { folder, meta } = node.$ref;
+      const landing = metaByPath.get(meta)?.pagesIndex ?? 'index';
+      const landingPath = join(folder, landing).replace(/\/index$/, '');
+      assert.equal(node.index?.url, `/docs/${landingPath}`);
       for (const child of node.children) {
         assert.notEqual(child.name, node.name, `${folder} repeats "${node.name}"`);
         if (child.type === 'page') assert.notEqual(child.url, node.index.url);
