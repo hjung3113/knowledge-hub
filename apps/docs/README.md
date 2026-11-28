@@ -17,6 +17,18 @@ Run `npm run build` before `npm run typecheck`. The build generates the LikeC4 v
 
 The search box is disabled on purpose. There is no backend index or source-grounded Q&A yet. Adding a decorative search UI that returns empty results would mislead users.
 
+## LikeC4 browser checks
+
+With the static export built, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory out` from `apps/docs`. In a second terminal in `apps/docs`, run:
+
+~~~bash
+npm install --no-save --package-lock=false playwright@1.61.1
+npx playwright install chromium
+node scripts/likec4-browser.mjs
+~~~
+
+Set `DOCS_ORIGIN` if the export is served on another port. Set `CHROMIUM_PATH` to use an existing Chromium executable. This check runs locally because the docs CI job does not provision a browser.
+
 ## Content
 
 - Published MDX lives at `content/docs/**/*.mdx`.
