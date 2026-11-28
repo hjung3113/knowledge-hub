@@ -1,0 +1,63 @@
+{
+  "doc_id": "features/finding",
+  "bundle_id": "finding-p1",
+  "title": "권한 로더 loadDenyAndGrantRows의 grant 범위(scope) 선택 지원 변경 요약",
+  "status": "draft",
+  "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+  "sections": [
+    {
+      "heading": "권한 grant 조회 범위 변경",
+      "claims": [
+        {
+          "text": "loadDenyAndGrantRows에 선택적 다섯 번째 인자 scope({ kind: 'managed_system' | 'space' })가 추가되었고, 기본값은 { kind: 'managed_system' }입니다. 기존 호출부는 인자를 생략하면 이전과 같은 managed_system 범위로 동작합니다.",
+          "source_refs": [
+            "permission-loader"
+          ]
+        },
+        {
+          "text": "이전에는 permissionGrants 조회 조건이 scopeKind = 'managed_system'으로 고정되어 있었으나, 이제는 scopeKind = scope.kind로 호출자가 지정한 범위를 사용합니다.",
+          "source_refs": [
+            "permission-loader"
+          ]
+        },
+        {
+          "text": "scope.kind가 'space'이면 grant 조회 컬럼에 permissionGrants.scopeSpace가 space라는 이름으로 추가됩니다. 'managed_system'이면 기존 grantColumns만 조회합니다.",
+          "source_refs": [
+            "permission-loader"
+          ]
+        },
+        {
+          "text": "permissionDenies 조회 조건(workspaceId, actorId, capability, revokedAt IS NULL)은 변경되지 않았으며 scope에 따라 필터링되지 않습니다. 결과는 이전과 같이 withRoleExclusion을 거쳐 반환됩니다.",
+          "source_refs": [
+            "permission-loader"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "위치 이동",
+      "claims": [
+        {
+          "text": "permission_denies 테이블 정의의 위치가 permission.ts L111에서 L114로 이동했으며, 발췌된 schema/table 식별 정보(permission.permission_denies)는 동일합니다.",
+          "source_refs": [
+            "permission-denies-table"
+          ]
+        },
+        {
+          "text": "loadDenyAndGrantRows의 위치는 check-service.ts L394-L427에서 L408-L442로 이동했습니다.",
+          "source_refs": [
+            "permission-loader"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "scope { kind: 'space' }를 전달하는 실제 호출부가 있는지, Finding 목록·상세·수정 권한 판단 경로가 이 인자를 사용하는지 여부는 제공된 발췌로 확인할 수 없습니다.",
+    "DenyAndGrantRows 타입과 withRoleExclusion이 추가된 space 필드를 어떻게 처리하는지는 확인할 수 없습니다.",
+    "space 범위 조회 시 deny 행이 범위와 무관하게 적용되는 것이 의도된 동작인지는 확인할 수 없습니다.",
+    "permission_denies 위치 이동의 원인(L111 이전에 추가된 코드 내용)은 발췌에 포함되어 있지 않습니다.",
+    "이 변경에 대한 테스트 추가나 런타임 검증 여부는 소스만으로 판단할 수 없습니다."
+  ],
+  "review_required": true
+}
