@@ -82,6 +82,8 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 | Patching curated page prose | Sync re-pins evidence and adds a change summary. A human reconciles the prose during review. | A reviewed structured proposal flow can validate and attribute prose changes |
 | Unattended publishing | Approval is the current publication gate | A separate ADR approves narrowly scoped deterministic changes |
 | Duplicating components, replacing Storybook or replatforming the frontend | The platform owns executable behavior and stories | The owning team changes that boundary in a separate decision |
+| Mixed unresolved `&&` / OR does not mark writes on the skipped side (`_db_routes.mjs` binary) | The proven alternatives still select the side; the gap can only drop a row, and `if` has the same gap. Round-1 review finding 5, not changed in kh-54 | Reopen when a new row depends on a mixed unresolved `&&` or OR |
+| `filter` on an unresolved test returns runtime data without an unresolved-branch limit | Ablation changed 0 catalog rows. Round-1 review finding 6, not changed in kh-54 | Reopen when a new row depends on an unresolved `filter` test |
 
 ## Owner decisions
 

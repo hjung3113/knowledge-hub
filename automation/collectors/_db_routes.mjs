@@ -40,6 +40,8 @@ const choice = (values) => {
   const unique = [...new Set(values.flatMap(alternatives))];
   return unique.length === 1 ? unique[0] : unique.length ? { choice: unique } : OPAQUE;
 };
+const ARRAY_CHOICE_LIMIT = 8;
+
 const nameOf = (node) => node && (ts.isIdentifier(node) || ts.isStringLiteralLike(node)
   || ts.isNumericLiteral(node)) ? node.text : undefined;
 
@@ -173,6 +175,11 @@ class RouteTrace {
     this.active = new Set();
     this.invalidBindings = new Set();
     this.invalidObjects = new WeakSet();
+    this.supersets = new WeakSet();
+    this.setupCache = new Map();
+    this.setupCached = new Set();
+    this.overrunFiles = new Set();
+    this.stepsExhausted = false;
     this.remaining = 16000;
   }
 
@@ -183,6 +190,7 @@ class RouteTrace {
 
   step() {
     if (--this.remaining >= 0) return true;
+    this.stepsExhausted = true;
     this.limit('analysis_budget');
     return false;
   }
@@ -204,7 +212,12 @@ class RouteTrace {
       return result;
     }
 
-    if (Array.isArray(value)) return this.invalidObjects.has(value) ? OPAQUE : value[key];
+    if (Array.isArray(value)) {
+      if (this.invalidObjects.has(value)) return key === 'length' ? DATA : OPAQUE;
+      // A superset holds fragments from exclusive branches. Length and index are not that union.
+      if (this.supersets.has(value) && (key === 'length' || typeof key === 'number')) return DATA;
+      return value[key];
+    }
     if (value === undefined || value === null) return undefined;
     if (value?.fields) return this.invalidObjects.has(value.fields) ? OPAQUE : value.open ? DATA : undefined;
     return value === OPAQUE ? OPAQUE : DATA;
@@ -231,6 +244,7 @@ class RouteTrace {
         if (specifier === 'drizzle-orm' && (name === 'sql' || name === 'alias')) return { intrinsic: name };
         if (specifier === 'fastify' && ['default', 'fastify'].includes(name)) return { intrinsic: 'fastify' };
         if (specifier === 'drizzle-orm/node-postgres' && name === 'drizzle') return { intrinsic: 'drizzle' };
+        if (specifier === 'drizzle-orm/pg-core' && name === 'pgSchema') return { intrinsic: 'pgSchema' };
         return DATA;
       }
       return ts.isNamespaceImport(declaration) ? { module }
@@ -291,6 +305,10 @@ class RouteTrace {
     if (context.env.has(symbol)) return context.env.get(symbol);
     if (node.text === 'undefined' && !symbol?.declarations?.length) return undefined;
     if (!symbol) return DATA;
+    // Consts seeded for mount setup keep the value from their declaration.
+    // Later registers must not pay to re-walk the same initializer. The first
+    // read stores the value, including a read after the seed stopped early.
+    if (this.setupCached.has(symbol) && this.setupCache.has(symbol)) return this.setupCache.get(symbol);
     if (this.active.has(symbol)) return OPAQUE;
     this.active.add(symbol);
     try {
@@ -301,7 +319,9 @@ class RouteTrace {
         && (!owner || owner.pos <= node.pos && node.end <= owner.end))) return OPAQUE;
       if (declaration && ts.isVariableDeclaration(declaration) && declaration.getSourceFile() === node.getSourceFile()
         && declaration.pos > node.pos) return OPAQUE;
-      return this.declaration(declaration, { ...context, collect: false });
+      const result = this.declaration(declaration, { ...context, collect: false });
+      if (this.setupCached.has(symbol)) this.setupCache.set(symbol, result);
+      return result;
     } finally {
       this.active.delete(symbol);
     }
@@ -318,10 +338,7 @@ class RouteTrace {
     if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
     if (node.kind === ts.SyntaxKind.NullKeyword) return null;
     if (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) return { fn: node, env: context.env };
-    if (ts.isArrayLiteralExpression(node)) {
-      if (node.elements.some(ts.isSpreadElement)) return OPAQUE;
-      return node.elements.map((item) => this.value(item, context));
-    }
+    if (ts.isArrayLiteralExpression(node)) return this.arrayLiteral(node, context);
     if (ts.isObjectLiteralExpression(node)) return this.object(node, context);
     if (ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
       const key = ts.isPropertyAccessExpression(node) ? node.name.text : this.value(node.argumentExpression, context);
@@ -358,10 +375,7 @@ class RouteTrace {
       this.assign(ts.isDeleteExpression(node) ? node.expression : node.operand, OPAQUE, context);
       return this.limit('unsupported_effect');
     }
-    if (ts.isNewExpression(node)) {
-      for (const arg of node.arguments ?? []) this.value(arg, context);
-      return DATA;
-    }
+    if (ts.isNewExpression(node)) return this.construct(node, context);
     if (ts.isTemplateExpression(node)) {
       const values = node.templateSpans.map((span) => this.value(span.expression, context));
       if (values.some((value) => value === DATA || value === OPAQUE || value != null
@@ -377,6 +391,9 @@ class RouteTrace {
     let open = false;
     for (const property of node.properties) {
       if (ts.isSpreadAssignment(property)) {
+        const expression = unwrapped(property.expression);
+        const sides = this.fixedSpreadSides(expression);
+        if (sides && this.spreadFixedConditional(expression, sides, fields, context, node)) continue;
         const value = this.value(property.expression, context);
         const variants = alternatives(value);
         const known = variants.every((item) => item?.fields && !item.open
@@ -388,18 +405,6 @@ class RouteTrace {
               item?.fields?.has(key) ? this.member(item, key, context) : fields.get(key))));
           }
         } else {
-          // Conditional spreads with fixed keys cannot overwrite other fields.
-          const expression = unwrapped(property.expression);
-          if (ts.isConditionalExpression(expression)) {
-            const objects = [expression.whenTrue, expression.whenFalse].map(unwrapped);
-            if (objects.every((item) => ts.isObjectLiteralExpression(item)
-              && item.properties.every((entry) => nameOf(entry.name) !== undefined))) {
-              for (const item of objects) {
-                for (const entry of item.properties) fields.set(nameOf(entry.name), OPAQUE);
-              }
-              continue;
-            }
-          }
           // An opaque spread can overwrite earlier properties.
           for (const key of fields.keys()) fields.set(key, OPAQUE);
           open = true;
@@ -421,16 +426,278 @@ class RouteTrace {
     return { fields, open };
   }
 
+  fixedSpreadSides(expression) {
+    if (!ts.isConditionalExpression(expression)) return null;
+    const sides = [expression.whenTrue, expression.whenFalse].map(unwrapped);
+    return sides.every((item) => ts.isObjectLiteralExpression(item)
+      && item.properties.every((entry) => nameOf(entry.name) !== undefined)) ? sides : null;
+  }
+
+  spreadFixedConditional(expression, sides, fields, context, node) {
+    // Evaluate the condition before inventing keys. A proven side contributes
+    // its field values; runtime data forks. Only an unresolved condition can
+    // fall back, and only for the entry file's buildServer argument.
+    const test = truth(this.value(expression.condition, context));
+    if (test === true || test === false) {
+      const chosen = this.value(test ? expression.whenTrue : expression.whenFalse, context);
+      if (chosen?.fields && !chosen.open) {
+        for (const [key, field] of chosen.fields) fields.set(key, field);
+        return true;
+      }
+    } else if (test !== OPAQUE) {
+      const left = this.fork(context);
+      const right = this.fork(context);
+      const present = this.value(expression.whenTrue, left);
+      const absent = this.value(expression.whenFalse, right);
+      this.merge(context, [left, right]);
+      if (present?.fields && absent?.fields && !present.open && !absent.open) {
+        const keys = new Set([...present.fields.keys(), ...absent.fields.keys()]);
+        for (const key of keys) {
+          fields.set(key, choice([
+            present.fields.has(key) ? present.fields.get(key) : undefined,
+            absent.fields.has(key) ? absent.fields.get(key) : undefined,
+          ]));
+        }
+        return true;
+      }
+    } else if (this.isBootConfig(node, context)) {
+      this.spreadBootConfig(sides, fields, context);
+      return true;
+    } else {
+      this.unresolvedWrites(expression.whenTrue, context);
+      this.unresolvedWrites(expression.whenFalse, context);
+    }
+    for (const item of sides) {
+      for (const entry of item.properties) fields.set(nameOf(entry.name), OPAQUE);
+    }
+    if (test === OPAQUE) this.limits.add('unresolved_branch');
+    return true;
+  }
+
+  isBootConfig(node, context) {
+    const parent = node.parent;
+    if (node.getSourceFile().fileName !== ENTRY || !ts.isCallExpression(parent) || parent.arguments[0] !== node) {
+      return false;
+    }
+    const root = this.bindings.exported(SERVER, 'buildServer');
+    return Boolean(root && this.value(unwrapped(parent.expression), context)?.fn === root);
+  }
+
+  spreadBootConfig(sides, fields, context) {
+    // loadMenuDeclarationSetup lives outside the traced module set and reads
+    // MENU_DECLARATIONS_FILE. On the buildServer argument the four conditions
+    // menuDeclarations and menuDeclarations?.scopeCatalog / scopeResolver /
+    // timeDomainAssertions stay unresolved. Each key is that deployment
+    // configuration or absent, not a proven value. sourceAssembly.sourceReadPort
+    // is traced and takes the general fork above, not this fallback. Not a
+    // pattern for any other call-initialized spread.
+    const present = new Map();
+    for (const side of sides) {
+      const value = this.value(side, context);
+      const entries = value?.fields && !value.open
+        ? [...value.fields]
+        : side.properties.flatMap((entry) => {
+          const key = nameOf(entry.name);
+          return key === undefined ? [] : [[key, DATA]];
+        });
+      for (const [key, field] of entries) {
+        if (!present.has(key)) present.set(key, []);
+        present.get(key).push(field === OPAQUE ? DATA : field);
+      }
+    }
+    for (const [key, values] of present) {
+      const field = choice(values);
+      fields.set(key, values.length < sides.length ? choice([field, undefined]) : field);
+    }
+  }
+
   fork(context) {
     return { ...context, env: new Map(context.env), speculative: true };
+  }
+
+  arrayAlternatives(value) {
+    if (Array.isArray(value)) return [value];
+    if (value?.choice && value.choice.every((item) => Array.isArray(item))) return [...value.choice];
+    return null;
+  }
+
+  arrayLiteral(node, context) {
+    // Each alternative is one concrete array. A spread of an unresolved value
+    // makes the whole literal unresolved; a spread of runtime data makes that
+    // alternative runtime data rather than a guessed list of elements.
+    let arrays = [[]];
+    for (const element of node.elements) {
+      if (ts.isSpreadElement(element)) {
+        const spread = this.value(element.expression, context);
+        if (alternatives(spread).some((item) => item === OPAQUE)) return OPAQUE;
+        const next = [];
+        for (const array of arrays) {
+          for (const item of alternatives(spread)) {
+            if (array === DATA || isRuntime(item)
+              || (Array.isArray(item) && (this.supersets.has(item) || this.invalidObjects.has(item)))) {
+              next.push(DATA);
+            } else if (Array.isArray(item)) next.push([...array, ...item]);
+            else if (item == null) next.push(array);
+            else next.push(DATA);
+          }
+        }
+        arrays = next.length ? next : [DATA];
+      } else {
+        const item = this.value(element, context);
+        arrays = arrays.map((array) => array === DATA ? DATA : [...array, item]);
+      }
+    }
+    return choice(arrays);
+  }
+
+  construct(node, context) {
+    const callee = unwrapped(node.expression);
+    const args = [...(node.arguments ?? [])];
+    if (ts.isIdentifier(callee) && callee.text === 'Set' && !this.bindings.symbol(callee)) {
+      const arg = args.length ? this.value(args[0], context) : undefined;
+      for (const extra of args.slice(1)) this.value(extra, context);
+      return this.setOf(arg);
+    }
+    for (const arg of args) this.value(arg, context);
+    return DATA;
+  }
+
+  setOf(value) {
+    if (value === undefined) return [];
+    if (value === OPAQUE) return OPAQUE;
+    if (value?.choice) return choice(value.choice.map((item) => this.setOf(item)));
+    if (Array.isArray(value) && !this.invalidObjects.has(value) && !this.supersets.has(value)) {
+      return [...new Set(value)];
+    }
+    return DATA;
+  }
+
+  replaceValue(context, from, to) {
+    const seen = new Set();
+    const visit = (value) => {
+      if (value === from) return to;
+      if (!value || typeof value !== 'object' || seen.has(value)) return value;
+      seen.add(value);
+      if (value.choice) {
+        let changed = false;
+        const next = value.choice.map((item) => {
+          const replaced = visit(item);
+          if (replaced !== item) changed = true;
+          return replaced;
+        });
+        return changed ? choice(next) : value;
+      }
+      if (value.fields) {
+        let changed = false;
+        const fields = new Map();
+        for (const [key, field] of value.fields) {
+          const replaced = visit(field);
+          if (replaced !== field) changed = true;
+          fields.set(key, replaced);
+        }
+        return changed ? { ...value, fields } : value;
+      }
+      if (Array.isArray(value)) {
+        let changed = false;
+        const next = value.map((item) => {
+          const replaced = visit(item);
+          if (replaced !== item) changed = true;
+          return replaced;
+        });
+        if (!changed) return value;
+        if (this.supersets.has(value)) this.supersets.add(next);
+        if (this.invalidObjects.has(value)) this.invalidObjects.add(next);
+        return next;
+      }
+      return value;
+    };
+    for (const [key, value] of context.env) {
+      const next = visit(value);
+      if (next !== value) context.env.set(key, next);
+    }
+  }
+
+  pushArray(receiver, args, context) {
+    // A speculative push must not land on an array shared with another branch.
+    // The copy replaces the binding; a branch that returns keeps its copy out
+    // of the later merge. A superset's length is not the exact size.
+    if (this.supersets.has(receiver)) {
+      const append = (array) => {
+        for (const arg of args) if (!array.includes(arg)) array.push(arg);
+      };
+      if (!context.speculative) {
+        append(receiver);
+        return DATA;
+      }
+      const copy = receiver.slice();
+      this.supersets.add(copy);
+      append(copy);
+      this.replaceValue(context, receiver, copy);
+      return DATA;
+    }
+    if (context.speculative) {
+      const copy = receiver.slice();
+      for (const arg of args) copy.push(arg);
+      this.replaceValue(context, receiver, copy);
+      return copy.length;
+    }
+    for (const arg of args) receiver.push(arg);
+    return receiver.length;
   }
 
   merge(context, branches) {
     const keys = new Set(branches.flatMap(({ env }) => [...env.keys()]));
     for (const key of keys) {
       const values = branches.map(({ env }) => env.has(key) ? env.get(key) : context.env.get(key));
-      context.env.set(key, values.every((value) => value === values[0]) ? values[0] : OPAQUE);
+      if (values.every((value) => value === values[0])) {
+        context.env.set(key, values[0]);
+        continue;
+      }
+      const arrays = values.map((value) => this.arrayAlternatives(value));
+      if (arrays.every(Boolean)) {
+        const flat = arrays.flat();
+        if (flat.length > ARRAY_CHOICE_LIMIT || flat.some((array) => this.supersets.has(array))) {
+          const union = [];
+          const seen = new Set();
+          for (const array of flat) {
+            for (const item of array) {
+              if (seen.has(item)) continue;
+              seen.add(item);
+              union.push(item);
+            }
+          }
+          this.supersets.add(union);
+          context.env.set(key, union);
+        } else context.env.set(key, choice(flat));
+        continue;
+      }
+      context.env.set(key, this.mergeValue(values));
     }
+  }
+
+  mergeValue(values, stack = new Set()) {
+    if (values.every((value) => value === values[0])) return values[0];
+    // One unresolved alternative blocks the binding. A resolved fork must not.
+    if (values.some((value) => alternatives(value).some((item) => item === OPAQUE))) return OPAQUE;
+    if (values.some((value) => value?.fields && this.invalidObjects.has(value.fields))) return OPAQUE;
+    if (values.every((value) => value?.fields && !value.open)) {
+      if (values.some((value) => stack.has(value))) return choice(values);
+      for (const value of values) stack.add(value);
+      try {
+        const fields = new Map();
+        for (const name of new Set(values.flatMap((value) => [...value.fields.keys()]))) {
+          fields.set(name, this.mergeValue(values.map((value) =>
+            value.fields.has(name) ? value.fields.get(name) : undefined), stack));
+        }
+        const origin = values[0].origin;
+        const sameOrigin = origin && values.every((value) =>
+          JSON.stringify(value.origin ?? null) === JSON.stringify(origin));
+        return sameOrigin ? { fields, open: false, origin } : { fields, open: false };
+      } finally {
+        for (const value of values) stack.delete(value);
+      }
+    }
+    return choice(values);
   }
 
   invalidate(value, seen = new Set()) {
@@ -464,6 +731,16 @@ class RouteTrace {
     const visit = (part) => {
       const target = writeTarget(part);
       if (target) mark(target);
+      // A call skipped with the surrounding statement can still mutate the
+      // receiver. The array is no longer the concrete value seen so far.
+      const called = ts.isCallExpression(part) ? unwrapped(part.expression) : undefined;
+      if (called && ts.isPropertyAccessExpression(called)
+        && ['push', 'pop', 'shift', 'unshift', 'splice', 'sort', 'reverse', 'fill', 'copyWithin']
+          .includes(called.name.text)) {
+        const root = bindingRoot(called.expression);
+        const object = root && context.env.get(this.bindings.symbol(root));
+        if (Array.isArray(object)) this.invalidObjects.add(object);
+      }
       ts.forEachChild(part, visit);
     };
     visit(node);
@@ -513,6 +790,7 @@ class RouteTrace {
     const op = node.operatorToken.kind;
     if (op >= ts.SyntaxKind.FirstAssignment && op <= ts.SyntaxKind.LastAssignment) {
       if (op === ts.SyntaxKind.EqualsToken) return this.assign(node.left, this.value(node.right, context), context);
+      if (op === ts.SyntaxKind.QuestionQuestionEqualsToken) return this.nullishAssign(node, context);
       this.assign(node.left, OPAQUE, context);
       this.unresolvedWrites(node.right, context);
       return this.limit('unsupported_effect');
@@ -520,22 +798,34 @@ class RouteTrace {
     const left = this.value(node.left, context);
     if ([ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(op)) {
       const nullish = op === ts.SyntaxKind.QuestionQuestionToken;
-      const tests = alternatives(left).map((item) => {
+      const items = alternatives(left);
+      const tests = items.map((item) => {
         if (item === OPAQUE || item === DATA) return item;
         return nullish ? item == null : truth(item) === (op === ts.SyntaxKind.AmpersandAmpersandToken);
       });
-      if (tests.includes(OPAQUE)) {
+      // One unresolved alternative must not erase a proven boolean. It also
+      // must not open a side that no proven alternative selects.
+      const proven = tests.flatMap((test, index) => test === OPAQUE ? [] : [[test, items[index]]]);
+      if (!proven.length) {
+        // A fully unresolved operand stays unresolved. It is not runtime data,
+        // and its fallback's assignments are not facts.
         this.unresolvedWrites(node.right, context);
         return this.limit('unresolved_branch');
       }
-      if (tests.every((test) => test === true)) return this.value(node.right, context);
-      if (tests.every((test) => test === false)) return left;
+      if (proven.length !== tests.length) this.limits.add('unresolved_branch');
+      const provenTests = proven.map(([test]) => test);
+      const provenItems = proven.map(([, item]) => item);
+      if (provenTests.every((test) => test === true)) return this.value(node.right, context);
+      if (provenTests.every((test) => test === false)) return choice(provenItems);
+      // && / || with a runtime-unknown operand can still select the other side.
+      // ?? does too when that operand is not proven non-nullish: an unknown
+      // value can be null, the same way if (DATA) takes both branches.
       const right = this.fork(context);
       const result = this.value(node.right, right);
       this.merge(context, [context, right]);
       // Keep only the alternatives for which the left operand is selected.
-      const retained = alternatives(left).flatMap((item, index) => {
-        if (tests[index] === true) return [];
+      const retained = provenItems.flatMap((item, index) => {
+        if (provenTests[index] === true) return [];
         if (item !== DATA || nullish) return [item];
         return [op === ts.SyntaxKind.AmpersandAmpersandToken ? FALSY_DATA : TRUTHY_DATA];
       });
@@ -550,6 +840,34 @@ class RouteTrace {
       })));
     }
     return [...alternatives(left), ...alternatives(right)].includes(OPAQUE) ? OPAQUE : DATA;
+  }
+
+  nullishAssign(node, context) {
+    const current = this.value(node.left, context);
+    const items = alternatives(current);
+    const tests = items.map((item) => item === OPAQUE || item === DATA ? item : item == null);
+    const proven = tests.flatMap((test, index) => test === OPAQUE ? [] : [[test, items[index]]]);
+    if (!proven.length) {
+      this.unresolvedWrites(node.right, context);
+      this.assign(node.left, OPAQUE, context);
+      return this.limit('unresolved_branch');
+    }
+    if (proven.length !== tests.length) this.limits.add('unresolved_branch');
+    const provenTests = proven.map(([test]) => test);
+    const provenItems = proven.map(([, item]) => item);
+    if (provenTests.every((test) => test === false)) return choice(provenItems);
+    if (provenTests.every((test) => test === true)) {
+      const assigned = this.value(node.right, context);
+      this.assign(node.left, assigned, context);
+      return assigned;
+    }
+    const rightContext = this.fork(context);
+    const assigned = this.value(node.right, rightContext);
+    this.merge(context, [context, rightContext]);
+    const retained = provenItems.flatMap((item, index) => provenTests[index] === true ? [] : [item]);
+    const result = choice([...retained, assigned]);
+    this.assign(node.left, result, context);
+    return result;
   }
 
   consume(value, context) {
@@ -603,24 +921,82 @@ class RouteTrace {
     return this.limit('unresolved_call');
   }
 
-  call(node, context) {
+  call(node, context, known) {
     const callee = unwrapped(node.expression);
-    const receiver = ts.isPropertyAccessExpression(callee) ? this.value(callee.expression, context) : undefined;
-    const value = ts.isPropertyAccessExpression(callee) ? this.member(receiver, callee.name.text, context)
+    const property = ts.isPropertyAccessExpression(callee) || ts.isElementAccessExpression(callee);
+    // `known` boxes a receiver that may itself be undefined. A default
+    // parameter would treat that undefined as "not passed" and evaluate the
+    // same choice again.
+    const receiver = property
+      ? (known ? known.receiver : this.value(callee.expression, context))
+      : undefined;
+    // One call on a choice is one call on each alternative. Narrow the binding
+    // in the fork first so a later push merges the copies, not the stale ones.
+    if (property && !known && receiver?.choice) {
+      const forks = receiver.choice.map((item) => {
+        const fork = this.fork(context);
+        this.replaceValue(fork, receiver, item);
+        return { fork, result: this.call(node, fork, { receiver: item }) };
+      });
+      this.merge(context, forks.map(({ fork }) => fork));
+      return choice(forks.map(({ result }) => result));
+    }
+    const key = property
+      ? (ts.isPropertyAccessExpression(callee) ? callee.name.text : this.value(callee.argumentExpression, context))
+      : undefined;
+    const value = known && Object.hasOwn(known, 'value') ? known.value
+      : property ? (typeof key === 'string' || typeof key === 'number' ? this.member(receiver, key, context) : OPAQUE)
       : this.value(callee, context);
     if (node.questionDotToken || callee.questionDotToken) {
       const checked = node.questionDotToken ? value : receiver;
       if (checked == null) return undefined;
-      if (checked === OPAQUE || checked?.choice) return this.limit('unresolved_call');
+      if (checked === OPAQUE) {
+        // `?.` says the author considered a missing receiver. It is not proof
+        // that an unresolved receiver is nullish, so ?? must not take a fallback.
+        return this.limit('unresolved_call');
+      }
+      if (checked?.choice && !(known && Object.hasOwn(known, 'value'))) {
+        const results = [];
+        const forks = [];
+        for (const item of checked.choice) {
+          if (item == null) {
+            results.push(undefined);
+            continue;
+          }
+          if (item === OPAQUE) {
+            results.push(this.limit('unresolved_call'));
+            continue;
+          }
+          const fork = this.fork(context);
+          if (node.questionDotToken) results.push(this.call(node, fork, { receiver, value: item }));
+          else {
+            this.replaceValue(fork, receiver, item);
+            results.push(this.call(node, fork, { receiver: item }));
+          }
+          forks.push(fork);
+        }
+        if (forks.length) this.merge(context, [context, ...forks]);
+        return choice(results);
+      }
     }
     const args = node.arguments.map((arg) => this.value(arg, context));
     if (value?.intrinsic === 'fastify') return FASTIFY;
     if (value?.intrinsic === 'drizzle') return DB;
     if (value?.intrinsic === 'alias') return args[0]?.table ? args[0] : OPAQUE;
+    if (value?.intrinsic === 'pgSchema') return typeof args[0] === 'string' ? { pgSchema: args[0] } : OPAQUE;
     if (value?.fn) return this.invoke(value, args, context);
     if (ts.isPropertyAccessExpression(callee)) {
       const method = callee.name.text;
-      if (Array.isArray(receiver) && this.invalidObjects.has(receiver)) return this.limit('unresolved_call');
+      if (Array.isArray(receiver) && this.invalidObjects.has(receiver)) {
+        // The elements are unknown, not an analysis failure: a later length
+        // check must still reach the non-empty query.
+        if (['map', 'flatMap', 'filter'].includes(method)) {
+          if (args[0]?.fn) this.unresolvedWrites(args[0].fn.body, { env: args[0].env });
+          this.limits.add('dynamic_loop');
+          return DATA;
+        }
+        return this.limit('unresolved_call');
+      }
       if (receiver === FASTIFY && method === 'withTypeProvider' && !args.length) return FASTIFY;
       if (receiver === DB || receiver?.query) return this.queryCall(receiver, method, args, node, context);
       if (PROMISE_CONSUMERS.has(method) && ts.isIdentifier(callee.expression) && callee.expression.text === 'Promise'
@@ -628,8 +1004,24 @@ class RouteTrace {
         for (const item of args[0]) this.consume(item, context);
         return DATA;
       }
+      if (receiver?.pgSchema && method === 'view' && typeof args[0] === 'string') {
+        return { table: `${receiver.pgSchema}.${args[0]}` };
+      }
+      // `.with().as()` configures a view; the relation name stays on the symbol.
+      if (receiver?.table && (method === 'with' || method === 'as')) return receiver;
+      if (receiver?.intrinsic === 'sql' && method === 'join') return this.sqlJoin(args, node);
+      if (Array.isArray(receiver) && method === 'push' && !this.invalidObjects.has(receiver)) {
+        return this.pushArray(receiver, args, context);
+      }
       if (Array.isArray(receiver) && method === 'includes' && args[0] !== DATA && args[0] !== OPAQUE) {
+        // A superset may contain the element because another branch pushed it.
+        if (this.supersets.has(receiver)) return receiver.includes(args[0]) ? DATA : false;
         return receiver.includes(args[0]);
+      }
+      if (Array.isArray(receiver) && this.supersets.has(receiver) && ARRAY_CALLBACKS.has(method)) {
+        if (args[0]?.fn) this.unresolvedWrites(args[0].fn.body, { env: args[0].env });
+        this.limits.add('dynamic_loop');
+        return DATA;
       }
       if (Array.isArray(receiver) && method === 'find' && args[0]?.fn) {
         if (receiver.length > 32) return this.limit('analysis_budget');
@@ -645,6 +1037,7 @@ class RouteTrace {
       if (Array.isArray(receiver) && ARRAY_CALLBACKS.has(method)
         && args[0]?.fn) {
         if (receiver.length > 32) return this.limit('analysis_budget');
+        const results = [];
         // some/every can short-circuit before reaching later elements.
         for (const [index, item] of receiver.entries()) {
           const result = this.invoke(args[0], [item, index, receiver], context);
@@ -653,6 +1046,27 @@ class RouteTrace {
             if (test === OPAQUE) return this.limit('unresolved_branch');
             if (test === (method === 'some')) return test;
           }
+          results.push(result);
+        }
+        if (method === 'map') return results;
+        if (method === 'forEach') return undefined;
+        if (method === 'filter') {
+          const kept = [];
+          for (const [index, item] of receiver.entries()) {
+            const test = truth(results[index]);
+            if (test !== true && test !== false) return DATA;
+            if (test) kept.push(item);
+          }
+          return kept;
+        }
+        if (method === 'flatMap') {
+          const flat = [];
+          for (const result of results) {
+            if (Array.isArray(result) && !this.invalidObjects.has(result)) flat.push(...result);
+            else if (result?.choice || result === DATA || result === OPAQUE) return DATA;
+            else flat.push(result);
+          }
+          return flat;
         }
         return DATA;
       }
@@ -678,14 +1092,31 @@ class RouteTrace {
     return DATA;
   }
 
+  sqlText(value) {
+    if (value?.choice) return value.choice.map((item) => this.sqlText(item)).join(' ');
+    if (typeof value?.sql === 'string') return value.sql;
+    if (typeof value?.table === 'string') return value.table;
+    return '__dynamic_value__';
+  }
+
+  sqlJoin(args, node) {
+    const separator = typeof args[1]?.sql === 'string' ? args[1].sql : '';
+    // A predicate can be null on one reachable branch and an array on another.
+    // Join every concrete array; a null alternative runs no statement.
+    const lists = alternatives(args[0]).filter((item) => Array.isArray(item) && !this.invalidObjects.has(item));
+    const sql = lists.length
+      ? lists.map((parts) => parts.map((part) => this.sqlText(part)).join(separator)).join(separator)
+      : '__dynamic_value__';
+    return { sql, source: location(node) };
+  }
+
   sql(node, context) {
     const tag = this.value(node.tag, context);
     if (tag?.intrinsic !== 'sql') return OPAQUE;
     const template = node.template;
     let sql = ts.isTemplateExpression(template) ? template.head.text : template.text;
     for (const span of template.templateSpans ?? []) {
-      const value = this.value(span.expression, context);
-      sql += (value?.table ?? '__dynamic_value__') + span.literal.text;
+      sql += this.sqlText(this.value(span.expression, context)) + span.literal.text;
     }
     return { sql, source: location(node) };
   }
@@ -782,7 +1213,7 @@ class RouteTrace {
       return finalizer && !finalizer.next ? finalizer : body;
     } else if (ts.isForOfStatement(node) && ts.isVariableDeclarationList(node.initializer)) {
       const list = this.value(node.expression, context);
-      if (Array.isArray(list) && !this.invalidObjects.has(list) && list.length <= 32) {
+      if (Array.isArray(list) && !this.invalidObjects.has(list) && !this.supersets.has(list) && list.length <= 32) {
         const returns = [];
         for (const item of list) {
           const child = { ...context, env: new Map(context.env) };
@@ -861,7 +1292,7 @@ class RouteTrace {
         || !(loop.initializer.flags & ts.NodeFlags.Const)) return [];
       contexts = contexts.flatMap((context) => {
         const list = this.value(loop.expression, context);
-        if (!Array.isArray(list) || list.length > 32) return [];
+        if (!Array.isArray(list) || this.supersets.has(list) || list.length > 32) return [];
         return list.map((item) => {
           const child = { env: new Map(context.env), chain: [] };
           this.bind(loop.initializer.declarations[0].name, item, child);
@@ -873,12 +1304,232 @@ class RouteTrace {
     return contexts;
   }
 
+  controlGated(node) {
+    for (let parent = node.parent; parent && !ts.isFunctionLike(parent); parent = parent.parent) {
+      if (ts.isIterationStatement(parent, false) || ts.isIfStatement(parent)
+        || ts.isSwitchStatement(parent) || ts.isTryStatement(parent)) return true;
+    }
+    return false;
+  }
+
+  bindingNames(name, names) {
+    if (ts.isIdentifier(name)) names.push(name);
+    else if (ts.isObjectBindingPattern(name) || ts.isArrayBindingPattern(name)) {
+      for (const element of name.elements) {
+        if (ts.isBindingElement(element)) this.bindingNames(element.name, names);
+      }
+    }
+  }
+
+  isBindingName(node) {
+    const parent = node.parent;
+    if (!parent || parent.name !== node) return false;
+    return ts.isVariableDeclaration(parent) || ts.isParameter(parent) || ts.isBindingElement(parent)
+      || ts.isFunctionDeclaration(parent) || ts.isFunctionExpression(parent)
+      || ts.isClassDeclaration(parent) || ts.isClassExpression(parent)
+      || ts.isCatchClause(parent) || ts.isTypeParameterDeclaration(parent);
+  }
+
+  isPropertyName(node) {
+    const parent = node.parent;
+    if (!parent || parent.name !== node) return false;
+    return ts.isPropertyAccessExpression(parent) || ts.isPropertyAssignment(parent)
+      || ts.isMethodDeclaration(parent) || ts.isGetAccessor(parent) || ts.isSetAccessor(parent)
+      || ts.isPropertyDeclaration(parent) || ts.isEnumMember(parent);
+  }
+
+  readSymbols(node) {
+    const reads = new Set();
+    const walk = (current) => {
+      if (!current || ts.isTypeNode(current)) return;
+      if (ts.isIdentifier(current)) {
+        if (!this.isBindingName(current) && !this.isPropertyName(current)) {
+          const symbol = this.bindings.symbol(current);
+          if (symbol) reads.add(symbol);
+        }
+        return;
+      }
+      ts.forEachChild(current, walk);
+    };
+    walk(node);
+    return reads;
+  }
+
+  symbolWrittenIn(symbol, fn) {
+    return this.bindings.writes.get(symbol)?.some(({ node }) => node.getSourceFile() === fn.getSourceFile()
+      && fn.pos <= node.pos && node.end <= fn.end) ?? false;
+  }
+
+  constInitializers(declaration, fn) {
+    if (!declaration || declaration.getSourceFile() !== fn.getSourceFile()) return undefined;
+    if (declaration.pos < fn.pos || declaration.end > fn.end) return undefined;
+    if (ts.isVariableDeclaration(declaration)) {
+      if (!(declaration.parent.flags & ts.NodeFlags.Const) || !declaration.initializer) return undefined;
+      return [declaration.initializer];
+    }
+    if (!ts.isBindingElement(declaration)) return undefined;
+    const variable = declaration.parent?.parent;
+    if (!variable || !ts.isVariableDeclaration(variable) || !(variable.parent.flags & ts.NodeFlags.Const)) {
+      return undefined;
+    }
+    if (variable.pos < fn.pos || variable.end > fn.end) return undefined;
+    const initializers = [];
+    if (variable.initializer) initializers.push(variable.initializer);
+    if (declaration.initializer) initializers.push(declaration.initializer);
+    return initializers.length ? initializers : undefined;
+  }
+
+  // A cached const is the value at its declaration. A later property write to
+  // an object it holds would stay invisible, so such a const is not cached.
+  setupDependsOnWrite(symbol, fn, seen) {
+    if (!symbol || seen.has(symbol)) return false;
+    seen.add(symbol);
+    if (this.symbolWrittenIn(symbol, fn)) return true;
+    const initializers = this.constInitializers(symbol.valueDeclaration ?? symbol.declarations?.[0], fn);
+    if (!initializers) return false;
+    for (const initializer of initializers) {
+      for (const read of this.readSymbols(initializer)) {
+        if (this.setupDependsOnWrite(read, fn, seen)) return true;
+      }
+    }
+    return false;
+  }
+
+  declarationOf(node) {
+    const symbol = this.bindings.symbol(node);
+    return symbol?.valueDeclaration ?? symbol?.declarations?.[0];
+  }
+
+  importedFunction(declaration) {
+    if (!(ts.isImportSpecifier(declaration) || ts.isImportClause(declaration))) return undefined;
+    const clause = ts.isImportSpecifier(declaration) ? declaration.parent.parent : declaration;
+    if (declaration.isTypeOnly || clause.isTypeOnly) return undefined;
+    const { module } = this.imported(declaration);
+    if (!module) return undefined;
+    const name = ts.isImportClause(declaration) ? 'default' : (declaration.propertyName ?? declaration.name).text;
+    return this.bindings.exported(module, name);
+  }
+
+  functionFromIdentifier(node) {
+    let declaration = this.declarationOf(node);
+    const seen = new Set();
+    while (declaration && !seen.has(declaration) && seen.size < 8) {
+      seen.add(declaration);
+      if (ts.isFunctionDeclaration(declaration) || ts.isFunctionExpression(declaration)
+        || ts.isArrowFunction(declaration)) return declaration;
+      if (ts.isVariableDeclaration(declaration)) {
+        const init = declaration.initializer && unwrapped(declaration.initializer);
+        if (init && (ts.isFunctionExpression(init) || ts.isArrowFunction(init))) return init;
+        if (init && ts.isIdentifier(init)) {
+          declaration = this.declarationOf(init);
+          continue;
+        }
+        return undefined;
+      }
+      if (ts.isExportSpecifier(declaration)) {
+        const local = this.bindings.checker.getExportSpecifierLocalTargetSymbol(declaration);
+        declaration = local?.valueDeclaration ?? local?.declarations?.[0];
+        continue;
+      }
+      const imported = this.importedFunction(declaration);
+      if (imported) {
+        declaration = imported;
+        continue;
+      }
+      return undefined;
+    }
+    return undefined;
+  }
+
+  syntacticPlugins(expression, seen = new Set()) {
+    const node = unwrapped(expression);
+    if (!node || seen.has(node)) return [];
+    seen.add(node);
+    if (ts.isFunctionExpression(node) || ts.isArrowFunction(node)) return [node];
+    if (ts.isIdentifier(node)) {
+      const fn = this.functionFromIdentifier(node);
+      return fn ? [fn] : [];
+    }
+    if (ts.isConditionalExpression(node)) {
+      return [...this.syntacticPlugins(node.whenTrue, seen), ...this.syntacticPlugins(node.whenFalse, seen)];
+    }
+    if (ts.isBinaryExpression(node) && [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.AmpersandAmpersandToken,
+      ts.SyntaxKind.QuestionQuestionToken].includes(node.operatorToken.kind)) {
+      return [...this.syntacticPlugins(node.left, seen), ...this.syntacticPlugins(node.right, seen)];
+    }
+    return [];
+  }
+
+  seedSetup(fn, context) {
+    // One evaluation of the function's consts, shared by every register.
+    // Option evaluation used to re-walk each initializer, so a later mount
+    // paid for every earlier branch and could exhaust its own step budget.
+    // A const whose initializer reads a symbol this function writes — directly,
+    // or through an object another const holds, including a property write —
+    // is not cached. The cache can also fill on the first later read, from a
+    // mount or a handler, when the seed stops early. That overrun still flags
+    // every mount.
+    if (!fn?.body || !ts.isBlock(fn.body)) return;
+    const names = [];
+    const walk = (node) => {
+      if (node !== fn && ts.isFunctionLike(node)) return;
+      if (ts.isVariableDeclaration(node) && node.initializer
+        && (node.parent.flags & ts.NodeFlags.Const) && !this.controlGated(node)) {
+        this.bindingNames(node.name, names);
+      }
+      ts.forEachChild(node, walk);
+    };
+    walk(fn.body);
+    for (const name of names) {
+      const symbol = this.bindings.symbol(name);
+      if (symbol && !this.bindings.writes.get(symbol)?.length
+        && !this.setupDependsOnWrite(symbol, fn, new Set())) this.setupCached.add(symbol);
+    }
+    for (const name of names) {
+      if (!this.step()) return;
+      const symbol = this.bindings.symbol(name);
+      if (!symbol || !this.setupCached.has(symbol) || this.setupCache.has(symbol)) continue;
+      this.identifier(name, { ...context, collect: false, setupPoint: name });
+    }
+  }
+
   mountPlugins() {
     const root = this.bindings.exported(SERVER, 'buildServer');
     const mounts = new Map();
     if (!root || !ts.isFunctionDeclaration(root)) return mounts;
 
-    const visit = (fn, context, prefix, ancestors) => {
+    const noteUnresolved = (fn, seen) => {
+      if (!fn || seen.has(fn)) return;
+      seen.add(fn);
+      if (!mounts.has(fn)) mounts.set(fn, []);
+      const list = mounts.get(fn);
+      if (!list.some((mount) => mount.prefixUnresolved)) {
+        list.push({
+          prefix: '',
+          context: { env: new Map(), chain: [], collect: false },
+          overrun: true,
+          prefixUnresolved: true,
+        });
+      }
+      for (const nested of this.bindings.mountCalls.get(fn) ?? []) {
+        if (!nested.arguments[0]) continue;
+        for (const child of this.syntacticPlugins(nested.arguments[0])) noteUnresolved(child, seen);
+      }
+    };
+    // The step budget ran out before this mount's receiver, plugin or prefix
+    // was known. Record the plugin (or, if it cannot be named, the call's
+    // file) so its routes stay analysis_budget instead of disappearing.
+    const noteBudget = (call, pluginFn, ancestors) => {
+      const found = (pluginFn ? [pluginFn] : this.syntacticPlugins(call.arguments[0]))
+        .filter((target) => target && !ancestors.has(target));
+      if (!found.length) {
+        this.overrunFiles.add(call.getSourceFile().fileName);
+        return;
+      }
+      const seen = new Set();
+      for (const target of found) noteUnresolved(target, seen);
+    };
+    const visit = (fn, context, prefix, ancestors, inheritedOverrun) => {
       if (ancestors.has(fn) || ancestors.size >= 16) return;
       const parents = new Set([...ancestors, fn]);
       for (const call of this.bindings.mountCalls.get(fn) ?? []) {
@@ -888,25 +1539,42 @@ class RouteTrace {
         if (ts.isAwaitExpression(statement)) statement = statement.parent;
         if (!ts.isExpressionStatement(statement) || statement.parent !== fn.body) continue;
         this.remaining = 16000;
-        if (this.value(call.expression.expression, context) !== FASTIFY) continue;
+        this.stepsExhausted = false;
+        if (this.value(call.expression.expression, context) !== FASTIFY) {
+          if (this.stepsExhausted) noteBudget(call, undefined, parents);
+          continue;
+        }
         const plugin = this.value(call.arguments[0], context);
-        if (!plugin?.fn || parents.has(plugin.fn)) continue;
-        const setup = { ...context, setupPoint: call };
+        if (!plugin?.fn || parents.has(plugin.fn)) {
+          if (this.stepsExhausted) noteBudget(call, plugin?.fn, parents);
+          continue;
+        }
+        const setup = { ...context, collect: false, setupPoint: call };
         const options = call.arguments[1] ? this.value(call.arguments[1], setup) : { fields: new Map() };
         const suffix = this.member(options, 'prefix', context);
-        if (suffix !== undefined && (typeof suffix !== 'string' || suffix && !suffix.startsWith('/'))) continue;
+        if (suffix !== undefined && (typeof suffix !== 'string' || suffix && !suffix.startsWith('/'))) {
+          if (this.stepsExhausted) noteBudget(call, plugin.fn, parents);
+          continue;
+        }
         const mounted = prefix + (suffix ?? '').replace(/\/$/, '');
+        const overrun = inheritedOverrun || this.stepsExhausted;
         const child = { env: new Map(plugin.env), chain: [], collect: false };
         if (plugin.fn.parameters[0]) this.bind(plugin.fn.parameters[0].name, FASTIFY, child);
         if (plugin.fn.parameters[1]) this.bind(plugin.fn.parameters[1].name, options, child);
         if (!mounts.has(plugin.fn)) mounts.set(plugin.fn, []);
-        mounts.get(plugin.fn).push({ prefix: mounted, context: child });
-        visit(plugin.fn, child, mounted, parents);
+        mounts.get(plugin.fn).push({ prefix: mounted, context: child, overrun });
+        visit(plugin.fn, child, mounted, parents, overrun);
       }
     };
     const context = { env: new Map(), chain: [], collect: false };
+    this.remaining = 16000;
+    this.stepsExhausted = false;
     if (root.parameters[0]) this.bind(root.parameters[0].name, this.serverOptions(root, context), context);
-    visit(root, context, '', new Set());
+    const entryOverrun = this.stepsExhausted;
+    this.remaining = 16000;
+    this.stepsExhausted = false;
+    this.seedSetup(root, context);
+    visit(root, context, '', new Set(), entryOverrun || this.stepsExhausted);
     return mounts;
   }
 
@@ -914,6 +1582,8 @@ class RouteTrace {
     if (MENU_PORTS.has(route.path)) return 'menu_dispatch';
     if (!this.bindings.files.has(route.file)) return 'outside_modules';
     const matches = [];
+    let setupOverrun = false;
+    let unresolvedOverrun = false;
     for (const node of this.bindings.registrations.get(route.file)) {
       const at = location(node);
       if (at.line < route.start_line || at.end_line > route.end_line) continue;
@@ -922,6 +1592,10 @@ class RouteTrace {
       const binding = this.bindings.symbol(receiver)?.valueDeclaration;
       if (!binding || !ts.isParameter(binding) || binding.parent.parameters[0] !== binding) continue;
       for (const mount of mounts.get(binding.parent) ?? []) {
+        if (mount.prefixUnresolved) {
+          unresolvedOverrun = true;
+          continue;
+        }
         const initial = { ...mount.context, env: new Map(mount.context.env), setupPoint: node };
         for (const context of this.registrationContexts(node, initial)) {
           const method = node.expression.name.text;
@@ -935,16 +1609,23 @@ class RouteTrace {
           if (route.path !== fullPath) continue;
           const handler = descriptor ? this.member(descriptor, 'handler', context)
             : this.value(node.arguments.at(-1), context);
+          if (mount.overrun) setupOverrun = true;
           matches.push({ handler, context });
         }
       }
     }
     // Discard setup-time evaluation. Only execution from the chosen handler
-    // can contribute table operations to this route.
+    // can contribute table operations to this route. A step-budget overrun is
+    // the exception: every route under that mount keeps it.
     this.operations.clear();
     this.limits.clear();
-    if (matches.length !== 1 || !matches[0].handler?.fn) return 'unresolved_registration';
+    this.stepsExhausted = false;
+    if (matches.length !== 1 || !matches[0].handler?.fn) {
+      if (setupOverrun || unresolvedOverrun || this.overrunFiles.has(route.file)) this.limit('analysis_budget');
+      return 'unresolved_registration';
+    }
     this.invoke(matches[0].handler, [DATA, DATA], { chain: [], collect: true }, true);
+    if (setupOverrun) this.limit('analysis_budget');
     return null;
   }
 }

@@ -579,16 +579,6 @@
   },
   "core_questions": [
     {
-      "text": "탐색 건수 조회(`GET /nav/counts`)의 VOC 미연결 건수는 일괄 집계 안에서 `core.entity_links_app` 뷰를 읽습니다. 이 호출은 위 자동 추적 표에 표시되지 않습니다.",
-      "sources": [
-        "database-nav-counts",
-        "database-nav-voc-batch",
-        "database-nav-voc-predicate",
-        "database-nav-voc-count-query",
-        "database-nav-voc-follow-up-roots"
-      ]
-    },
-    {
       "text": "데이터 계약의 Managed System 항목은 `core.managed_systems`의 열을 `updated_at`까지 열거하고 `voc_create_mode`를 언급하지 않습니다. 스키마 선언에는 `voc_create_mode` 열이 있고 기본값은 `open`이며, 체크 제약은 값을 `open` 또는 `restricted`로 제한합니다. 데이터 계약 문서에서 이 항목의 Decided / Candidate / Open 상태는 확인되지 않습니다.",
       "sources": [
         "database-contract-managed-system-columns",
@@ -617,16 +607,6 @@
       "sources": [
         "database-contract-permission-request-columns",
         "database-permission-request-scope-columns"
-      ]
-    },
-    {
-      "text": "자동 수집된 사용처 표에는 `GET /me/permissions/check`의 `permission.permission_requests` 조회 행이 빠져 있습니다. 고정 커밋에서 라우트는 요청 서비스의 `checkRequestTarget`을 호출합니다. `checkPermissionRequestTarget`은 권한을 판정하고 `findOpenRequestSummary`로 `workspace_id`, `requester_actor_id`, `requested_capability` 및 `requested_managed_system_id`가 일치하는 열린 요청을 조회해 응답 상태를 계산합니다.",
-      "sources": [
-        "database-permission-check-route",
-        "database-permission-check-service-delegation",
-        "database-permission-check-target-state",
-        "database-permission-check-open-request-query",
-        "database-permission-requests-table-name"
       ]
     }
   ],
@@ -1366,14 +1346,6 @@
   },
   "voc_questions": [
     {
-      "text": "탐색 건수 조회(`GET /nav/counts`)는 VOC 조건을 일괄 집계하며 `voc.vocs`에서 건수를 셉니다. 이 호출은 위 자동 추적 표에 표시되지 않습니다.",
-      "sources": [
-        "database-nav-counts",
-        "database-nav-voc-batch",
-        "database-nav-voc-count-query"
-      ]
-    },
-    {
       "text": "데이터 계약은 `voc.vocs`에 필수 `created_by` 열과 `source_context` 기본값 `direct_use`를 명시합니다. 고정 스키마 선언에는 `created_by`가 없고, `source_context`는 필수 열로 선언되지만 기본값 선언은 없습니다. 이 항목의 Decided / Candidate / Open 상태는 데이터 계약에 표시되어 있지 않습니다.",
       "sources": [
         "database-contract-vocs-columns",
@@ -1389,18 +1361,6 @@
     }
   ],
   "voc_cluster_questions": [
-    {
-      "text": "탐색 건수 조회(`GET /nav/counts`)는 별도 쿼리로 `voc_cluster.voc_clusters` 건수를 셉니다. 일괄 VOC 집계의 미연결 조건은 `voc_cluster.voc_cluster_members`도 읽습니다. 두 호출은 위 자동 추적 표에 표시되지 않습니다.",
-      "sources": [
-        "database-nav-counts",
-        "database-nav-cluster-count-service",
-        "database-nav-cluster-count-query",
-        "database-nav-voc-batch",
-        "database-nav-voc-predicate",
-        "database-nav-voc-count-query",
-        "database-nav-voc-follow-up-roots"
-      ]
-    },
     {
       "text": "데이터 계약은 `voc_clusters`의 필수 항목에 `member_count`를 포함합니다. 고정 스키마 선언에는 이 항목에 해당하는 열이 없습니다. 이 항목의 Decided / Candidate / Open 상태는 데이터 계약에 표시되어 있지 않습니다.",
       "sources": [

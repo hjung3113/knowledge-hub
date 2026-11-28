@@ -135,8 +135,18 @@ def trace_routes(catalog, routes, files):
             for reason in outcome["limits"]:
                 partial[reason] = partial.get(reason, 0) + 1
         else:
-            reason = outcome["status"] or (
-                "unresolved_call_or_branch" if outcome["limits"] else "no_table_operation"
+            limits = outcome["limits"]
+            # A mount that ran out of setup steps must stay visible even when
+            # that also left the handler's calls unresolved. Menu ports and
+            # out-of-module registrations are excluded on purpose; a setup
+            # limit must not relabel them.
+            status = outcome["status"]
+            reason = (
+                status if status in {"menu_dispatch", "outside_modules"}
+                else "analysis_budget" if "analysis_budget" in limits
+                else status or (
+                    "unresolved_call_or_branch" if limits else "no_table_operation"
+                )
             )
             skipped[reason] = skipped.get(reason, 0) + 1
     catalog["route_trace"] = {"total": len(routes), "traced": traced, "skipped": skipped, "partial": partial}
