@@ -1,0 +1,211 @@
+{
+  "doc_id": "guides/menu-composition",
+  "bundle_id": "menu-guide",
+  "title": "메뉴 구성 가이드 변경 요약 (2fc1c61 → ef57636)",
+  "status": "draft",
+  "source_revision": "ef57636418243af5d18b15e740b5d1cb6eebdbb2",
+  "sections": [
+    {
+      "heading": "PanelWorkspace와 선언 패널",
+      "claims": [
+        {
+          "text": "작업 영역에서 `QueryView.panel`을 쓰는 패널의 상태 표시와 복구는 공통 컴포넌트 §19를 따른다는 문장이 layout 계약 §12.8에 추가되었다.",
+          "source_refs": [
+            "guide-006"
+          ]
+        },
+        {
+          "text": "패널 ID 규칙이 `persistKey`와 분리되었다. `persistKey`는 계속 `^[a-z][a-z0-9._-]{0,63}$`이다. 패널 ID는 같은 정적 문자 규칙을 쓰되 최대 1,024자다. 이 한도는 v1 인스턴스 ID(최대 UTF-16 코드 단위 200개, 이스케이프한 칸 ID 최대 1,015자)를 손실 없이 대응시키기 위한 것이다.",
+          "source_refs": [
+            "guide-006"
+          ]
+        },
+        {
+          "text": "이전에는 `PanelWorkspace`에서 일반 `QueryView`를 쓰고 선언 패널 연결은 후속 범위였다. 이제 작업 영역 패널 하나의 본문에 선언 조회 하나를 둘 수 있다(#3027). 탭 제목은 `PanelWorkspacePanel.title`을 쓴다. 상태 칩과 복구 동작은 활성 패널 머리와 기존 더보기에 둔다. 본문은 작업 영역이 할당한 높이를 쓰고, `panel.height`는 페이지 흐름의 최솟값으로만 쓰인다.",
+          "source_refs": [
+            "guide-131"
+          ]
+        },
+        {
+          "text": "작업 영역의 선언 패널은 같은 조건을 다시 조회할 때도 남긴 결과를 흐리게 표시한다. 원천 푸터에는 Data Trust를 함께 표시한다.",
+          "source_refs": [
+            "guide-131"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "차트 도구 줄과 도킹 머리",
+      "claims": [
+        {
+          "text": "선언한 작업 영역 패널 안의 차트는 도킹 여부와 관계없이 원천 줄 표시를 Trust로 정한다. 패널이 표시 중인 결과의 Trust와 차트의 Trust가 같으면 원천 줄을 생략하고 지표 버전만 남긴다. 둘이 다르면 차트의 원천 줄을 유지한다(#3094).",
+          "source_refs": [
+            "guide-015",
+            "guide-020"
+          ]
+        },
+        {
+          "text": "선언 패널이 흐린 이전 결과를 보여주는 동안 도킹 머리의 확대·축소·이동·초기화는 숨기지 않고 비활성화한다. 비활성화 이유는 `aria-describedby`로 읽힌다(#3094).",
+          "source_refs": [
+            "guide-015",
+            "guide-020"
+          ]
+        },
+        {
+          "text": "도킹 차트 머리 호스트에 분석 보드가 추가되었다. 이전 문구는 `현재 PanelWorkspace`였고, 분석 보드는 카드 도구 줄을 사용했다.",
+          "source_refs": [
+            "guide-015",
+            "guide-020"
+          ]
+        },
+        {
+          "text": "아직 첫 결과를 그리지 않은 `chart`·`chart-table` 조회 패널도 차트 하나로 센다. 먼저 답한 차트를 머리에 합쳤다가 다시 떼면 머리를 다시 만들면서 머리 버튼의 초점을 잃기 때문이다.",
+          "source_refs": [
+            "guide-015",
+            "guide-020"
+          ]
+        },
+        {
+          "text": "머리 공간은 호스트 내용(분석 보드의 시스템·차이·같은 조건 칩)이 먼저 차지하고, 차트 도구는 남는 폭만 쓴다. 보드 칸에서는 칸 동작과 배치 동작이 차트 «더보기»에 함께 들어간다. 칩이 다 들어가지 않으면 «+N»으로 접는다.",
+          "source_refs": [
+            "guide-015",
+            "guide-020"
+          ]
+        },
+        {
+          "text": "폭이 모자라면 먼저 «표로 보기»를 같은 접근 이름의 아이콘으로 줄인다. 더 좁아지면 패널 제목을 줄여 최대화와 «더보기»를 유지한다.",
+          "source_refs": [
+            "guide-015",
+            "guide-020"
+          ]
+        },
+        {
+          "text": "채움 도넛(`size=\"fill\"`, `chrome=\"standard\"`)의 `side` 범례 목록은 줄 높이를 키우지 않는다. 줄 높이는 도넛 산식(카드 최소 256px, 그림 최소 112px)으로만 정해지고, 목록은 넘치면 스크롤한다. 높이가 정해지지 않은 컨테이너에서도 목록이 높이 0으로 사라지지 않는다(#2933).",
+          "source_refs": [
+            "guide-015"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "구간 선택 동작",
+      "claims": [
+        {
+          "text": "켜진 «구간 선택»을 다시 누르면 포인터 조작과 같이 Brush를 끄고 편집기를 닫는다. 이때 고른 구간은 남는다. 편집기를 다시 열려면 한 번 더 누른다(#3141).",
+          "source_refs": [
+            "guide-021",
+            "guide-026"
+          ]
+        },
+        {
+          "text": "`AnalysisChartFrame` 본문에 `rangeLockReasonId`(`useId`)가 추가되었다.",
+          "source_refs": [
+            "guide-025"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "AnalysisChartFrame 선택 출력 해석",
+      "claims": [
+        {
+          "text": "`PlatformFrame`은 `useChartInstanceSelectionOutput(output?.key, output?.instanceId)`를 먼저 조회한다. 결과가 `undefined`일 때만 manifest `panels[].outputs`의 선언을 사용한다.",
+          "source_refs": [
+            "guide-027",
+            "guide-044",
+            "chart-frame-basis-drill-target"
+          ]
+        },
+        {
+          "text": "인스턴스 출력이 있으면 `FrameBody`에 넘기는 `analysisSelectionOutput`의 `panelId`를 `instanceId`(없으면 기존 `panelId`)로, `key`를 인스턴스 출력의 key로 바꾼다.",
+          "source_refs": [
+            "guide-027",
+            "guide-044"
+          ]
+        },
+        {
+          "text": "인스턴스 출력이 `null`이면 `analysisSelectionOutput`을 넘기지 않고 host에 `outputRejected: true`를 설정한다.",
+          "source_refs": [
+            "guide-027",
+            "guide-044"
+          ]
+        },
+        {
+          "text": "드릴 대안 기준 판단에 쓰는 `outputLevel`은 인스턴스 출력이 없을 때 manifest 선언(`shape === 'set'`)에서만 가져온다.",
+          "source_refs": [
+            "guide-027",
+            "chart-frame-basis-drill-target"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "메뉴 패키지 변경",
+      "claims": [
+        {
+          "text": "사이클타임 메뉴 manifest의 `pageKeys`와 `contextResetKeys`에 `CYCLE_EQUIPMENT_OUTPUT.key`가 추가되었다. 같은 키로 `repeatedPageKeys`가 새로 선언되었다.",
+          "source_refs": [
+            "guide-028"
+          ]
+        },
+        {
+          "text": "`@ap/menu-log-analysis`의 `ap.sdk` 범위가 `>=0.49.0 <0.50.0`에서 `>=0.50.0 <0.51.0`으로 바뀌었다. 패키지 `version`은 0.3.12 그대로다.",
+          "source_refs": [
+            "guide-050",
+            "log-analysis-package-exports"
+          ]
+        },
+        {
+          "text": "ADR-0063 상태 줄에, 단계 선언의 대안 기준을 ADR-0178이 부분 대체한다는 문구가 추가되었다.",
+          "source_refs": [
+            "guide-004"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "개발 절차·문서",
+      "claims": [
+        {
+          "text": "menus 규칙이 바뀌었다. 동작이나 화면을 바꾸면 해당 패키지에 `changes/<issue>.md`를 추가하고, `version`과 `CHANGELOG.md`는 건드리지 않는다. 조각 파일의 첫 줄은 `bump: patch` 또는 `bump: minor`이고, 이어서 `(#n)` 없는 `- ` 항목을 쓴다. 조각들은 릴리스 문서 PR이 한 번에 합친다.",
+          "source_refs": [
+            "guide-058"
+          ]
+        },
+        {
+          "text": "menus/log-dev/AGENTS.md에서 패키지별 권한과 API 원천을 menus/AGENTS.md로 안내하던 줄이 삭제되었다.",
+          "source_refs": [
+            "guide-062"
+          ]
+        },
+        {
+          "text": "PR 템플릿에서 «고친 문서» 항목이 체크리스트 밖으로 옮겨졌다. 이제 «무엇을 바꿨나» 아래 독립 줄이며, «없음 — 이유»로 적을 수 있다(#2284).",
+          "source_refs": [
+            "guide-091",
+            "guide-121",
+            "guide-129"
+          ]
+        },
+        {
+          "text": "스타트 키트 문서와 첫 메뉴 화면 가이드에서 경로 `menus/sample/`, `menus/mars/tryout/`의 코드 표기(백틱)가 제거되었다. 내용상 변화는 없다.",
+          "source_refs": [
+            "guide-052",
+            "guide-053",
+            "guide-057",
+            "guide-139"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`useChartInstanceSelectionOutput`의 구현과 `instanceId`의 출처, `outputRejected`가 화면에 미치는 효과는 제공된 발췌로 확인할 수 없다.",
+    "`rangeLockReasonId`가 어디에 연결되는지(도킹 머리 확대 잠금 이유와의 관계)는 발췌에 나타나지 않는다.",
+    "`CYCLE_EQUIPMENT_OUTPUT.key`의 실제 값과 `repeatedPageKeys`의 의미는 발췌로 확인할 수 없다.",
+    "SDK 0.50 범위로 바뀐 이유와 호환성 영향은 알 수 없다.",
+    "log-analysis 변경에 대한 `changes/` 조각 파일이 있는지는 알 수 없다.",
+    "ADR-0178의 대안 기준 선언 내용은 제공되지 않았다.",
+    "분석 보드가 도킹 머리 호스트에 포함된 뒤 기존 카드 도구 줄 배치가 어떻게 전환되는지는 발췌로 확인할 수 없다."
+  ],
+  "review_required": true
+}

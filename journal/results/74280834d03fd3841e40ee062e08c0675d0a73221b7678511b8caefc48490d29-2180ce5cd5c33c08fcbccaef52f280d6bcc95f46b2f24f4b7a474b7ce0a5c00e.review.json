@@ -1,0 +1,62 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "변경 전후를 비교하면 `analytics.cycle.dist`의 `paramKeys`가 `[]`에서 `[\"tableEquipment\"]`로 바뀌었습니다. 이 근거는 계약에 키가 추가됐음을 보여 주며, 실행 시 동작까지 입증하지는 않습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "ef57636418243af5d18b15e740b5d1cb6eebdbb2",
+      "proposal_hash": "sha256:9b62e47db70cdd34ea7d4b19b92b0b3780c33b683d7ea8da32f3e2f1236c2af1",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "`paramKeys`를 제외한 계약 필드는 모두 동일합니다. 명시된 메뉴 ID, 권한, 스코프 요건, 필수 컨텍스트, 744시간 한도, 시간 도메인 병합 설정도 변경되지 않았습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "ef57636418243af5d18b15e740b5d1cb6eebdbb2",
+      "proposal_hash": "sha256:9b62e47db70cdd34ea7d4b19b92b0b3780c33b683d7ea8da32f3e2f1236c2af1",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "제공된 변경 전후 발췌에서 `analytics.cycle.dist` 이외의 엔드포인트 정의에는 차이가 없습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "ef57636418243af5d18b15e740b5d1cb6eebdbb2",
+      "proposal_hash": "sha256:9b62e47db70cdd34ea7d4b19b92b0b3780c33b683d7ea8da32f3e2f1236c2af1",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`tableEquipment`의 타입, 허용 값, 필수 여부, 의미를 정의하는 요청 스키마 또는 파라미터 검증 코드",
+    "`analytics.cycle.dist`의 HTTP 경로와 응답 형태를 보여 주는 라우트 정의 및 응답 스키마",
+    "`tableEquipment`의 실제 처리 방식을 보여 주는 서버 핸들러와 SDK·UI 호출 코드",
+    "`tableEquipment`를 생략하는 기존 요청의 호환성을 확인하는 회귀 테스트 또는 호환성 명세",
+    "DB·마이그레이션과의 관련성을 판단할 수 있는 `apps/platform-api/docs/04-database-and-migrations.md` 본문 및 관련 변경 기록"
+  ]
+}
