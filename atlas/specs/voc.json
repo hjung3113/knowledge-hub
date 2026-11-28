@@ -1,0 +1,652 @@
+{
+  "bundle_id": "voc-overview",
+  "target_doc_id": "features/voc",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "locators": [
+    {
+      "ref": "glossary-850-856",
+      "kind": "git",
+      "path": "GLOSSARY.md",
+      "start_line": 850,
+      "end_line": 856
+    },
+    {
+      "ref": "glossary-975-985",
+      "kind": "git",
+      "path": "GLOSSARY.md",
+      "start_line": 975,
+      "end_line": 985
+    },
+    {
+      "ref": "voc-product-157-175",
+      "kind": "git",
+      "path": "docs/product/features/04-voc-system.md",
+      "start_line": 157,
+      "end_line": 175
+    },
+    {
+      "ref": "voc-product-196-206",
+      "kind": "git",
+      "path": "docs/product/features/04-voc-system.md",
+      "start_line": 196,
+      "end_line": 206
+    },
+    {
+      "ref": "voc-routes-33-38",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 33,
+      "end_line": 38
+    },
+    {
+      "ref": "voc-create-78-98",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/commands/create.ts",
+      "start_line": 78,
+      "end_line": 98
+    },
+    {
+      "ref": "voc-policy-35-67",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/voc-create-policy.ts",
+      "start_line": 35,
+      "end_line": 67
+    },
+    {
+      "ref": "glossary-850-852",
+      "kind": "git",
+      "path": "GLOSSARY.md",
+      "start_line": 850,
+      "end_line": 852
+    },
+    {
+      "ref": "public-menu-20-27",
+      "kind": "git",
+      "path": "platform/my-activity/src/index.ts",
+      "start_line": 20,
+      "end_line": 27
+    },
+    {
+      "ref": "public-list-133-139",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/public/PublicVocListScreen.tsx",
+      "start_line": 133,
+      "end_line": 139
+    },
+    {
+      "ref": "public-repo-43-64",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/public-read/repository.ts",
+      "start_line": 43,
+      "end_line": 64
+    },
+    {
+      "ref": "voc-auth-149-184",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/authorization.ts",
+      "start_line": 149,
+      "end_line": 184
+    },
+    {
+      "ref": "voc-conversation-auth-57-69",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/conversation/frame.ts",
+      "start_line": 57,
+      "end_line": 69
+    },
+    {
+      "ref": "public-menu-20-33",
+      "kind": "git",
+      "path": "platform/my-activity/src/index.ts",
+      "start_line": 20,
+      "end_line": 33
+    },
+    {
+      "ref": "voc-menu-16-36",
+      "kind": "git",
+      "path": "platform/voc/src/index.ts",
+      "start_line": 16,
+      "end_line": 36
+    },
+    {
+      "ref": "manual-57-72",
+      "kind": "git",
+      "path": "docs/user-guide/features/manual.md",
+      "start_line": 57,
+      "end_line": 72
+    },
+    {
+      "ref": "voc-compose-37-50",
+      "kind": "git",
+      "path": "packages/feature/bridge/src/pages/VocCompose.tsx",
+      "start_line": 37,
+      "end_line": 50
+    },
+    {
+      "ref": "voc-compose-controller-115-145",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/compose/useVocComposeController.ts",
+      "start_line": 115,
+      "end_line": 145
+    },
+    {
+      "ref": "manual-78-82",
+      "kind": "git",
+      "path": "docs/user-guide/features/manual.md",
+      "start_line": 78,
+      "end_line": 82
+    },
+    {
+      "ref": "public-screen-66-87",
+      "kind": "git",
+      "path": "platform/my-activity/src/pages/MyVoc.tsx",
+      "start_line": 66,
+      "end_line": 87
+    },
+    {
+      "ref": "public-detail-19-25",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/public/VocReadingPane.tsx",
+      "start_line": 19,
+      "end_line": 25
+    },
+    {
+      "ref": "public-detail-38-49",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/public/VocReadingPane.tsx",
+      "start_line": 38,
+      "end_line": 49
+    },
+    {
+      "ref": "public-routes-19-67",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/routes/public-read.ts",
+      "start_line": 19,
+      "end_line": 67
+    },
+    {
+      "ref": "voc-product-57-65",
+      "kind": "git",
+      "path": "docs/product/features/04-voc-system.md",
+      "start_line": 57,
+      "end_line": 65
+    },
+    {
+      "ref": "public-repo-55-61",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/public-read/repository.ts",
+      "start_line": 55,
+      "end_line": 61
+    },
+    {
+      "ref": "public-repo-89-107",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/public-read/repository.ts",
+      "start_line": 89,
+      "end_line": 107
+    },
+    {
+      "ref": "public-predicate-33-70",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/public-read/rule.ts",
+      "start_line": 33,
+      "end_line": 70
+    },
+    {
+      "ref": "voc-menu-26-36",
+      "kind": "git",
+      "path": "platform/voc/src/index.ts",
+      "start_line": 26,
+      "end_line": 36
+    },
+    {
+      "ref": "flow-21-28",
+      "kind": "git",
+      "path": "docs/product/expected-behavior/flow.md",
+      "start_line": 21,
+      "end_line": 28
+    },
+    {
+      "ref": "manual-117-126",
+      "kind": "git",
+      "path": "docs/user-guide/features/manual.md",
+      "start_line": 117,
+      "end_line": 126
+    },
+    {
+      "ref": "voc-routes-128-142",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 128,
+      "end_line": 142
+    },
+    {
+      "ref": "voc-triage-46-101",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+      "start_line": 46,
+      "end_line": 101
+    },
+    {
+      "ref": "manual-138-142",
+      "kind": "git",
+      "path": "docs/user-guide/features/manual.md",
+      "start_line": 138,
+      "end_line": 142
+    },
+    {
+      "ref": "voc-reply-ui-206-225",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/detail/ComposerSection.tsx",
+      "start_line": 206,
+      "end_line": 225
+    },
+    {
+      "ref": "voc-conversation-routes-24-69",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/routes/conversation.ts",
+      "start_line": 24,
+      "end_line": 69
+    },
+    {
+      "ref": "voc-conversation-120-174",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/conversation-service.ts",
+      "start_line": 120,
+      "end_line": 174
+    },
+    {
+      "ref": "voc-state-table-56-66",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 56,
+      "end_line": 66
+    },
+    {
+      "ref": "voc-repo-350-367",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/repo.ts",
+      "start_line": 350,
+      "end_line": 367
+    },
+    {
+      "ref": "voc-state-table-342-377",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 342,
+      "end_line": 377
+    },
+    {
+      "ref": "voc-conversation-144-191",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/conversation-service.ts",
+      "start_line": 144,
+      "end_line": 191
+    },
+    {
+      "ref": "voc-product-294-307",
+      "kind": "git",
+      "path": "docs/product/features/04-voc-system.md",
+      "start_line": 294,
+      "end_line": 307
+    },
+    {
+      "ref": "voc-triage-155-167",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+      "start_line": 155,
+      "end_line": 167
+    },
+    {
+      "ref": "voc-triage-209-243",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
+      "start_line": 209,
+      "end_line": 243
+    },
+    {
+      "ref": "glossary-999-1001",
+      "kind": "git",
+      "path": "GLOSSARY.md",
+      "start_line": 999,
+      "end_line": 1001
+    },
+    {
+      "ref": "voc-product-167-182",
+      "kind": "git",
+      "path": "docs/product/features/04-voc-system.md",
+      "start_line": 167,
+      "end_line": 182
+    },
+    {
+      "ref": "voc-convert-routes-25-58",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/routes/conversion.ts",
+      "start_line": 25,
+      "end_line": 58
+    },
+    {
+      "ref": "voc-convert-routes-67-101",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/routes/conversion.ts",
+      "start_line": 67,
+      "end_line": 101
+    },
+    {
+      "ref": "request-service-429-467",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/task-requests/service.ts",
+      "start_line": 429,
+      "end_line": 467
+    },
+    {
+      "ref": "voc-auth-69-85",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/authorization.ts",
+      "start_line": 69,
+      "end_line": 85
+    },
+    {
+      "ref": "flow-43-47",
+      "kind": "git",
+      "path": "docs/product/expected-behavior/flow.md",
+      "start_line": 43,
+      "end_line": 47
+    },
+    {
+      "ref": "manual-86-94",
+      "kind": "git",
+      "path": "docs/user-guide/features/manual.md",
+      "start_line": 86,
+      "end_line": 94
+    },
+    {
+      "ref": "task-service-951-975",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/tasks/service.ts",
+      "start_line": 951,
+      "end_line": 975
+    },
+    {
+      "ref": "manual-57-69",
+      "kind": "git",
+      "path": "docs/user-guide/features/manual.md",
+      "start_line": 57,
+      "end_line": 69
+    },
+    {
+      "ref": "voc-state-table-342-362",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 342,
+      "end_line": 362
+    },
+    {
+      "ref": "voc-conversation-163-191",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/conversation-service.ts",
+      "start_line": 163,
+      "end_line": 191
+    },
+    {
+      "ref": "supported-scope-policy-15-38",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/supported-scope-policy.ts",
+      "start_line": 15,
+      "end_line": 38
+    },
+    {
+      "ref": "voc-read-scope-130-182",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/read/scope.ts",
+      "start_line": 130,
+      "end_line": 182
+    },
+    {
+      "ref": "use-composer-visibility-25-45",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/hooks/useComposerVisibility.ts",
+      "start_line": 25,
+      "end_line": 45
+    },
+    {
+      "ref": "composer-tabs-48-54",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/detail/ComposerTabs.tsx",
+      "start_line": 48,
+      "end_line": 54
+    },
+    {
+      "ref": "conversation-service-131-142",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/conversation-service.ts",
+      "start_line": 131,
+      "end_line": 142
+    },
+    {
+      "ref": "platform-port-permissions-44-49",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+      "start_line": 44,
+      "end_line": 49
+    },
+    {
+      "ref": "platform-port-permissions-160-167",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+      "start_line": 160,
+      "end_line": 167
+    },
+    {
+      "ref": "triage-screen-89-135",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/triage/TriageScreen.tsx",
+      "start_line": 89,
+      "end_line": 135
+    },
+    {
+      "ref": "voc-routes-crud-301-309",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/routes/crud.ts",
+      "start_line": 301,
+      "end_line": 309
+    },
+    {
+      "ref": "voc-authorization-92-99",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/authorization.ts",
+      "start_line": 92,
+      "end_line": 99
+    },
+    {
+      "ref": "voc-read-list-188-223",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/voc/read/list.ts",
+      "start_line": 188,
+      "end_line": 223
+    },
+    {
+      "ref": "triage-panel-231-277",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/triage/TriagePanel.tsx",
+      "start_line": 231,
+      "end_line": 277
+    },
+    {
+      "ref": "use-triage-panel-controller-157-168",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/components/triage/useTriagePanelController.tsx",
+      "start_line": 157,
+      "end_line": 168
+    },
+    {
+      "ref": "triage-payload-31-42",
+      "kind": "git",
+      "path": "packages/feature/screens/src/features/voc/lib/triage-payload.ts",
+      "start_line": 31,
+      "end_line": 42
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-344-344",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 344,
+      "end_line": 344
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-345-345",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 345,
+      "end_line": 345
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-349-349",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 349,
+      "end_line": 349
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-350-350",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 350,
+      "end_line": 350
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-351-351",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 351,
+      "end_line": 351
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-354-354",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 354,
+      "end_line": 354
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-355-355",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 355,
+      "end_line": 355
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-359-359",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 359,
+      "end_line": 359
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-360-360",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 360,
+      "end_line": 360
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-361-361",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 361,
+      "end_line": 361
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-364-364",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 364,
+      "end_line": 364
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-365-365",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 365,
+      "end_line": 365
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-366-366",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 366,
+      "end_line": 366
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-369-369",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 369,
+      "end_line": 369
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-370-370",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 370,
+      "end_line": 370
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-372-372",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 372,
+      "end_line": 372
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-373-373",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 373,
+      "end_line": 373
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-374-374",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 374,
+      "end_line": 374
+    },
+    {
+      "ref": "0010_slice3_voc_foundation-376-376",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0010_slice3_voc_foundation.sql",
+      "start_line": 376,
+      "end_line": 376
+    },
+    {
+      "ref": "findings-authorization-80-98",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/findings/authorization.ts",
+      "start_line": 80,
+      "end_line": 98
+    },
+    {
+      "ref": "entity-links-repo-54-72",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/entity-links/repo.ts",
+      "start_line": 54,
+      "end_line": 72
+    },
+    {
+      "ref": "manual-105-107",
+      "kind": "git",
+      "path": "docs/user-guide/features/manual.md",
+      "start_line": 105,
+      "end_line": 107
+    },
+    {
+      "ref": "check-service-516-547",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 516,
+      "end_line": 547
+    }
+  ]
+}
