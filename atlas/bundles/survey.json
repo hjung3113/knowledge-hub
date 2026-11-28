@@ -66,42 +66,6 @@
       "end_line": 101
     },
     {
-      "ref": "auth-29-44",
-      "kind": "git",
-      "repository": "hjung3113/analytics-platform",
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
-      "classification": "public",
-      "locator": "apps/platform-api/src/modules/surveys/authorization.ts#L29-L44",
-      "content_hash": "sha256:bc3099af35356d3164b081196d2f9f93ba4a44acf9c22f4e2ec5e9a1910ff4da",
-      "path": "apps/platform-api/src/modules/surveys/authorization.ts",
-      "start_line": 29,
-      "end_line": 44
-    },
-    {
-      "ref": "author-221-234",
-      "kind": "git",
-      "repository": "hjung3113/analytics-platform",
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
-      "classification": "public",
-      "locator": "apps/platform-api/src/modules/surveys/authoring.ts#L221-L234",
-      "content_hash": "sha256:7f18633de9654ee63124bafdaaa2a68937a7de91d6aedf1c4c8349e071725e66",
-      "path": "apps/platform-api/src/modules/surveys/authoring.ts",
-      "start_line": 221,
-      "end_line": 234
-    },
-    {
-      "ref": "manifest-14-43",
-      "kind": "git",
-      "repository": "hjung3113/analytics-platform",
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
-      "classification": "public",
-      "locator": "platform/surveys/src/index.ts#L14-L43",
-      "content_hash": "sha256:0c08099533d63e4f2061ee0e4daa2fa12451b66f3e2a7040ef29660b4dfe054f",
-      "path": "platform/surveys/src/index.ts",
-      "start_line": 14,
-      "end_line": 43
-    },
-    {
       "ref": "product-139-155",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
@@ -196,18 +160,6 @@
       "path": "docs/user-guide/features/manual.md",
       "start_line": 235,
       "end_line": 245
-    },
-    {
-      "ref": "expected-50-55",
-      "kind": "git",
-      "repository": "hjung3113/analytics-platform",
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
-      "classification": "public",
-      "locator": "docs/product/expected-behavior/flow.md#L50-L55",
-      "content_hash": "sha256:4ddfeeb14909384fcd7fb71e440c815d9726b2a76c2ebc42c15c0a2c58c43428",
-      "path": "docs/product/expected-behavior/flow.md",
-      "start_line": 50,
-      "end_line": 55
     },
     {
       "ref": "author-364-374",
@@ -666,28 +618,172 @@
       "end_line": 243
     },
     {
-      "ref": "create-458-473",
+      "ref": "authoring-219-230",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "classification": "public",
-      "locator": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx#L458-L473",
-      "content_hash": "sha256:889b2ccf7f2ef76d406ef3053e1d19feae5c1202d4da4748f328e4b81059cea3",
+      "locator": "apps/platform-api/src/modules/surveys/authoring.ts#L219-L230",
+      "content_hash": "sha256:d9330b100995b239777a5227d5782a49668d87d2927446a7fce197105fa8fe55",
+      "path": "apps/platform-api/src/modules/surveys/authoring.ts",
+      "start_line": 219,
+      "end_line": 230
+    },
+    {
+      "ref": "authoring-1067-1072",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/surveys/authoring.ts#L1067-L1072",
+      "content_hash": "sha256:b6abde8c70ab574ca4f85c84ec1ffc73d75281dfd8e4580fca5ea68121385747",
+      "path": "apps/platform-api/src/modules/surveys/authoring.ts",
+      "start_line": 1067,
+      "end_line": 1072
+    },
+    {
+      "ref": "survey-list-screen-96-100",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/components/list/SurveyListScreen.tsx#L96-L100",
+      "content_hash": "sha256:94e7b42bd34e08e31ced1d3d817df4f7e68e199d22ce153e5db89a87d79385fa",
+      "path": "packages/feature/screens/src/features/surveys/components/list/SurveyListScreen.tsx",
+      "start_line": 96,
+      "end_line": 100
+    },
+    {
+      "ref": "survey-list-screen-135-154",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/components/list/SurveyListScreen.tsx#L135-L154",
+      "content_hash": "sha256:7d2973c1a98b05569c3741bad6c3dd19853307f9f234268713a3c9b6353adeaa",
+      "path": "packages/feature/screens/src/features/surveys/components/list/SurveyListScreen.tsx",
+      "start_line": 135,
+      "end_line": 154
+    },
+    {
+      "ref": "survey-permission-gate-17-32",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/routes/SurveyPermissionGate.ts#L17-L32",
+      "content_hash": "sha256:64a3538ed02022931c553ef1a39102bbff23b4a349b7fa1a624a6b2ef52761ef",
+      "path": "packages/feature/screens/src/features/surveys/routes/SurveyPermissionGate.ts",
+      "start_line": 17,
+      "end_line": 32
+    },
+    {
+      "ref": "create-survey-dialog-138-143",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx#L138-L143",
+      "content_hash": "sha256:43c63c5e526576fd90349c48d9ae9d2595decc372d051e1527d26e0d6d5a1d84",
       "path": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx",
-      "start_line": 458,
+      "start_line": 138,
+      "end_line": 143
+    },
+    {
+      "ref": "create-survey-dialog-162-169",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx#L162-L169",
+      "content_hash": "sha256:3304e72d6a9a346efcfda826fb1dab1f1c171dc99860b9dccc577c06f0f6e132",
+      "path": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx",
+      "start_line": 162,
+      "end_line": 169
+    },
+    {
+      "ref": "authoring-424-439",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/surveys/authoring.ts#L424-L439",
+      "content_hash": "sha256:2ad4ccd260b222742fc00dca1d0c968f40e243105810d02513741fe37245c612",
+      "path": "apps/platform-api/src/modules/surveys/authoring.ts",
+      "start_line": 424,
+      "end_line": 439
+    },
+    {
+      "ref": "survey-builder-screen-42-69",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/routes/SurveyBuilderScreen.tsx#L42-L69",
+      "content_hash": "sha256:e172af74b62320e55c44e39b8ea478440a60d92ad769821874b9fc43aee1a591",
+      "path": "packages/feature/screens/src/features/surveys/routes/SurveyBuilderScreen.tsx",
+      "start_line": 42,
+      "end_line": 69
+    },
+    {
+      "ref": "platform-provider-299-303",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/sdk/kernel/src/platform/PlatformProvider.tsx#L299-L303",
+      "content_hash": "sha256:886c9d77325fd448b845bcd1b821fb44a2287ec2c2d4e6e78e6c1131f18033d9",
+      "path": "packages/sdk/kernel/src/platform/PlatformProvider.tsx",
+      "start_line": 299,
+      "end_line": 303
+    },
+    {
+      "ref": "create-survey-dialog-206-207",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx#L206-L207",
+      "content_hash": "sha256:6103677681f8322011079634628d967e7620bc490366276e8ad42f92b0e66700",
+      "path": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx",
+      "start_line": 206,
+      "end_line": 207
+    },
+    {
+      "ref": "create-survey-dialog-422-440",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx#L422-L440",
+      "content_hash": "sha256:7069e6396a7bb3a326124c8285dc83f0f109360dd85ec0fd7f02bd0429b9f448",
+      "path": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx",
+      "start_line": 422,
+      "end_line": 440
+    },
+    {
+      "ref": "create-survey-dialog-465-473",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx#L465-L473",
+      "content_hash": "sha256:40fb528c3f3f181be9debc6162e5ae7c40400bac761fb9cdbb584cb5f0883b6e",
+      "path": "packages/feature/screens/src/features/surveys/components/create/CreateSurveyDialog.tsx",
+      "start_line": 465,
       "end_line": 473
     },
     {
-      "ref": "product-94-101",
+      "ref": "07-survey-system-98-100",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "classification": "public",
-      "locator": "docs/product/features/07-survey-system.md#L94-L101",
-      "content_hash": "sha256:746200972aa91faa6b69b399e4cdb2398489c5d8e4910011b6549fa4c3c217db",
+      "locator": "docs/product/features/07-survey-system.md#L98-L100",
+      "content_hash": "sha256:e88eae1a843b46dcfda367c2364a1ee756c5aa3457256b8ebf234dd926a75c34",
       "path": "docs/product/features/07-survey-system.md",
-      "start_line": 94,
-      "end_line": 101
+      "start_line": 98,
+      "end_line": 100
     }
   ]
 }
