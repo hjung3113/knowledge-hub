@@ -60,6 +60,7 @@ export const atlasAttributes = new Map([
     model: z.enum(['sample', 'platform']).optional(),
     viewId: z.string().trim().min(1),
     frame: z.enum(['tall', 'dense']).optional(),
+    interaction: z.enum(['focus', 'browser']).optional(),
   })],
   ['PropsTable', z.strictObject({ component: z.string().trim().min(1) })],
   ['SourceRef', sourceRefSchema],

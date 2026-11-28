@@ -113,24 +113,34 @@ export function ConnectionHighlight({ stationaryFocus }: { stationaryFocus: bool
       if (target) setLatest('hover');
     };
     const pinWithoutMoving = (event: Event) => {
-      if (!stationaryFocus) return;
       const target = targetAt(canvas, event.target);
       if (target?.kind !== 'node') return;
 
       // The native focus action always fits and restores with a D3 transition.
       setPinned((current) => current?.id === target.id ? null : target);
     };
+    const onPinKey = (event: Event) => {
+      if (!(event instanceof KeyboardEvent) || event.key.toLowerCase() !== 'p' || event.repeat || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target instanceof Element && event.target.matches(selectors.node)) {
+        pinWithoutMoving(event);
+      }
+    };
     root.addEventListener('focusin', onFocusIn);
     root.addEventListener('focusout', clearFocus);
     root.addEventListener('pointerover', onPointer);
     root.addEventListener('pointerout', onPointer);
-    root.addEventListener('dblclick', pinWithoutMoving, true);
+    if (stationaryFocus) {
+      root.addEventListener('dblclick', pinWithoutMoving, true);
+      root.addEventListener('keydown', onPinKey, true);
+    }
     return () => {
       root.removeEventListener('focusin', onFocusIn);
       root.removeEventListener('focusout', clearFocus);
       root.removeEventListener('pointerover', onPointer);
       root.removeEventListener('pointerout', onPointer);
       root.removeEventListener('dblclick', pinWithoutMoving, true);
+      root.removeEventListener('keydown', onPinKey, true);
     };
   }, [stationaryFocus]);
 

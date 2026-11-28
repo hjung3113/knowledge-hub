@@ -23,7 +23,12 @@ const ConnectionHighlight = dynamic(() => import('./likec4-highlight').then((mod
   ssr: false,
 });
 
-type LikeC4Props = { label: string; frame?: 'tall' | 'dense'; children?: ReactNode } & (
+type LikeC4Props = {
+  label: string;
+  frame?: 'tall' | 'dense';
+  interaction?: 'focus' | 'browser';
+  children?: ReactNode;
+} & (
   | { model?: 'sample'; viewId: SampleViewId }
   | { model: 'platform'; viewId: PlatformViewId }
 );
@@ -86,9 +91,7 @@ export function LikeC4(props: LikeC4Props) {
   const [open, setOpen] = useState(false);
   const disclosure = mobile && props.model === 'platform';
   const evidence = <Fragment key="evidence">{props.children}</Fragment>;
-  // The pinned popup has no programmatic opener. Preserve canvas-click
-  // exploration in the sample and platform map, and reserve focus for Finding.
-  const focusMode = props.model === 'platform' && props.viewId.startsWith('finding_');
+  const focusMode = props.interaction === 'focus';
   const interactionProps = {
     browser: focusMode ? false as const : modelBrowser,
     enableFocusMode: focusMode && !reducedMotion,

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const base = process.env.DOCS_ORIGIN ?? 'http://127.0.0.1:4173';
+const reducedMotion = process.env.REDUCED_MOTION ?? 'reduce';
+assert.ok(['reduce', 'no-preference'].includes(reducedMotion), 'Use REDUCED_MOTION=reduce or no-preference');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
 async function tabTo(page, item) {
@@ -19,7 +21,7 @@ async function waitForStyle(item, property, value) {
 }
 
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 1600 }, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 1600 }, reducedMotion });
   page.setDefaultTimeout(7000);
   await page.goto(new URL('/docs/features/finding/components/', base).href);
 
@@ -81,26 +83,48 @@ try {
   assert.ok(await nextHandler.evaluate((element) => element.matches(':focus-visible')));
   await waitForStyle(handler, 'filter', 'saturate(0.2)');
 
-  // Record viewport style mutations to catch even a transient animation that
-  // has already completed by the time an action returns.
-  const viewportChanges = await viewport.evaluateHandle((element) => {
-    const changes = [];
-    const observer = new MutationObserver((records) => changes.push(...records));
-    observer.observe(element, { attributes: true, attributeFilter: ['style'] });
-    return changes;
-  });
-  await handler.dblclick();
-  await page.mouse.move(1100, 100);
-  await waitForStyle(edge, 'filter', 'saturate(0.2)');
-  await label.hover();
-  await waitForStyle(edge, 'filter', 'saturate(0.2)');
-  await page.mouse.move(1100, 100);
-  await page.keyboard.press('Escape');
-  await waitForStyle(edge, 'filter', 'none');
-  await page.waitForTimeout(500);
-  assert.equal(await viewportChanges.evaluate((changes) => changes.length), 0, 'focus changed the viewport with reduced motion');
+  if (reducedMotion === 'reduce') {
+    // Observe mutations even if the viewport has settled by the time an action returns.
+    const viewportChanges = await viewport.evaluateHandle((element) => {
+      const changes = [];
+      const observer = new MutationObserver((records) => changes.push(...records));
+      observer.observe(element, { attributes: true, attributeFilter: ['style'] });
+      return changes;
+    });
+    await handler.dblclick();
+    await page.mouse.move(1100, 100);
+    await waitForStyle(edge, 'filter', 'saturate(0.2)');
+    await label.hover();
+    await waitForStyle(edge, 'filter', 'saturate(0.2)');
+    await page.mouse.move(1100, 100);
+    await page.keyboard.press('Escape');
+    await waitForStyle(edge, 'filter', 'none');
 
-  console.log('LikeC4 browser checks passed: direct entry, delayed hover, click, keyboard selection, close/reopen, highlight priority, reduced-motion pin and Escape.');
+    await region.locator('.react-flow').evaluate((flow) => flow.focus({ preventScroll: true }));
+    await tabTo(page, handler);
+    await page.keyboard.press('p');
+    await page.keyboard.press('Tab');
+    assert.ok(await nextHandler.evaluate((element) => element.matches(':focus-visible')));
+    await waitForStyle(handler, 'filter', 'none');
+    await label.hover();
+    await waitForStyle(edge, 'filter', 'saturate(0.2)');
+    await page.keyboard.press('Escape');
+    await waitForStyle(edge, 'filter', 'none');
+    await page.mouse.move(1100, 100);
+    await waitForStyle(handler, 'filter', 'saturate(0.2)');
+    await page.waitForTimeout(500);
+    assert.equal(await viewportChanges.evaluate((changes) => changes.length), 0, 'focus changed the viewport with reduced motion');
+    console.log('Reduced motion: pointer and keyboard pins persisted through input changes and Escape cleared them without viewport mutations.');
+  } else {
+    const dimmedNode = region.locator('.react-flow__node [data-likec4-dimmed]').first();
+    await handler.dblclick();
+    await dimmedNode.waitFor({ state: 'attached' });
+    await page.keyboard.press('Escape');
+    await dimmedNode.waitFor({ state: 'detached' });
+    console.log('Normal motion: native node focus activated and Escape cleared it.');
+  }
+
+  console.log('LikeC4 browser checks passed: direct entry, delayed hover, click, keyboard selection, close/reopen, and highlight priority.');
 } finally {
   await browser.close();
 }

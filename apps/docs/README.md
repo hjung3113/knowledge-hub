@@ -27,7 +27,7 @@ npx playwright install chromium
 node scripts/likec4-browser.mjs
 ~~~
 
-Set `DOCS_ORIGIN` if the export is served on another port. Set `CHROMIUM_PATH` to use an existing Chromium executable. This check runs locally because the docs CI job does not provision a browser.
+Run with `REDUCED_MOTION=no-preference` to exercise native focus with motion enabled. The default run exercises stationary pointer and keyboard pinning with reduced motion. Set `DOCS_ORIGIN` if the export is served on another port. Set `CHROMIUM_PATH` to use an existing Chromium executable. This check runs locally because the docs CI job does not provision a browser.
 
 ## Content
 
@@ -49,7 +49,7 @@ Set `DOCS_ORIGIN` if the export is served on another port. Set `CHROMIUM_PATH` t
 | `EvidenceStatus` | `status` accepts `verified`, `inferred`, `unknown` or `blocked`. |
 | `TraceLayer` | `layer` accepts `frontend`, `api`, `backend`, `database`, `external` or `untraced`. |
 | `SourceRef` | With `kind="git"`, supply `repo` (`owner/name`), `rev` (40-hex SHA) and repository-relative `path`. Optionally supply `lines` in `L24` or `L24-L41` form. With `kind="storybook"`, supply `storyId` and `rev` (40-hex verification SHA). With `kind="document"`, supply a GitHub HTTPS `url` and optional `label`. All three kinds accept an optional evidence `status`. |
-| `LikeC4` | Supply a `label` for the accessible diagram name and a `viewId` from the selected model. `model="platform"` has `platform_context`, `platform_containers`, `finding_frontend` and `finding_api_database`. Set `frame="tall"` or `frame="dense"` for a taller diagram frame. Place the platform view’s evidence list inside the component to show it before the mobile diagram disclosure. The default `model="sample"` has `index` and `services`. |
+| `LikeC4` | Supply a `label` for the accessible diagram name and a `viewId` from the selected model. `model="platform"` has `platform_context`, `platform_containers`, `finding_frontend` and `finding_api_database`. Set `interaction="focus"` for inline node focus. With reduced motion, double-click a node or press P on a focused node to pin its connections in place, and press Escape to clear the pin. The default `interaction="browser"` opens the fullscreen model browser on click. Set `frame="tall"` or `frame="dense"` for a taller diagram frame. Place the platform view’s evidence list inside the component to show it before the mobile diagram disclosure. The default `model="sample"` has `index` and `services`. |
 | `PropsTable` | Supply `component` matching a component entry in `atlas/snapshots/analytics-platform/component-props.json`. Renders declared props, inherited references, source `SourceRef`, and snapshot revision at build time; fails the build if the component is absent from the snapshot. |
 | `StoryList` | Supply `title` matching entries in `atlas/snapshots/analytics-platform/storybook-index.json`. Renders the title's docs page and stories as `SourceRef kind="storybook"` links at build time; fails the build if the title is absent from the snapshot. |
 | `Revision` | Uses the page provenance field names and rules above. The layout already supplies it for each page. |
