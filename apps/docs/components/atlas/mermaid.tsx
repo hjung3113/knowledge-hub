@@ -13,6 +13,8 @@ const palettes = {
 const accentNode = '.node.atlas-accent';
 const accentShape = ':is(rect, circle, ellipse, polygon, path.label-container)';
 const accentPaths = `${accentNode} > g.label-container > path`;
+// Double circles and multi-line state titles nest their painted shape one group deeper.
+const accentNested = `${accentNode} > g.label-container > circle, ${accentNode} > g > rect.title-state`;
 // Mermaid only accepts themeCSS in site configuration. Keep these rules the
 // same for every initialize call so concurrent diagram renders can share them.
 const themeCss = `
@@ -24,8 +26,8 @@ const themeCss = `
     --atlas-node-fill: ${palettes.dark.accent};
     --atlas-node-stroke: ${palettes.dark.accentLine};
   }
-  ${accentNode} > ${accentShape}, ${accentPaths}[fill]:not([fill="none"]) { fill: var(--atlas-node-fill); }
-  ${accentNode} > ${accentShape}, ${accentPaths}[stroke]:not([stroke="none"]) {
+  ${accentNode} > ${accentShape}, ${accentNested}, ${accentPaths}[fill]:not([fill="none"]) { fill: var(--atlas-node-fill); }
+  ${accentNode} > ${accentShape}, ${accentNested}, ${accentPaths}[stroke]:not([stroke="none"]) {
     stroke: var(--atlas-node-stroke);
     stroke-width: 1px;
   }

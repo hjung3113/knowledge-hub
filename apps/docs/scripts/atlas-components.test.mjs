@@ -244,6 +244,7 @@ test('Mermaid fits the frame width without capping height and opens fitted to th
     `<path class="relationshipLine" data-points="${route}" d="${curvedPath}"></path>` +
     erFixture +
     '<foreignObject><div xmlns="http://www.w3.org/1999/xhtml">workspace_id,<br>request_id</div></foreignObject></svg>');
+  const initialize = t.mock.method(mermaid, 'initialize');
   const render = t.mock.method(mermaid, 'render', async (_id, chart) => ({
     svg: chart.includes('uuid workspace_id FK') ? detailSvg : svg,
   }));
@@ -266,6 +267,17 @@ test('Mermaid fits the frame width without capping height and opens fitted to th
       ['축소', '확대', '화면에 맞춤', '닫기']);
     assert.equal(document.getElementById(dialog.getAttribute('aria-labelledby')).textContent, 'Finding 시퀀스');
     assert.equal(decodeURIComponent(image.getAttribute('src').split(',')[1]), svg);
+    // Accent paint reaches shapes Mermaid nests one group deeper (double circle, multi-line state title).
+    const themeCss = initialize.mock.calls.at(-1).arguments[0].themeCSS;
+    const paintSelectors = (property) => themeCss.match(new RegExp(`([^}]+)\\{\\s*${property}: var\\(--atlas-node-${property}\\)`))[1].trim();
+    const shapes = new JSDOM(`<svg xmlns="http://www.w3.org/2000/svg">
+      <g class="node atlas-accent"><g class="label-container"><circle id="outer"></circle><circle id="inner"></circle></g></g>
+      <g class="node atlas-accent"><g><rect id="title" class="title-state"></rect></g></g>
+      <g class="node"><g class="label-container"><circle id="plain"></circle></g></g></svg>`).window.document;
+    for (const property of ['fill', 'stroke']) {
+      const painted = [...shapes.querySelectorAll(paintSelectors(property))].map((shape) => shape.id);
+      assert.deepEqual(painted.filter((id) => ['outer', 'inner', 'title', 'plain'].includes(id)).sort(), ['inner', 'outer', 'title']);
+    }
     const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
     const art = inline.querySelector('svg').parentElement;
     assert.equal(art.style.inlineSize, '1200px');
