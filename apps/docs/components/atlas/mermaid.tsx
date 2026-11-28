@@ -10,22 +10,34 @@ const palettes = {
   dark: { text: '#f4f4f5', surface: '#27272a', muted: '#3f3f46', line: '#a1a1aa', accent: '#1e3a5f', accentLine: '#93c5fd' },
 };
 
-const accentShape = ':is(rect, circle, ellipse, polygon)';
+const accentNode = '.node.atlas-accent';
+const accentShape = ':is(rect, circle, ellipse, polygon, path.label-container)';
+const accentPaths = `${accentNode} > g.label-container > path`;
 // Mermaid only accepts themeCSS in site configuration. Keep these rules the
 // same for every initialize call so concurrent diagram renders can share them.
 const themeCss = `
   .edgeLabel, .edgeLabels .edgeLabel .label, .messageText { font-size: 12px; }
   .node, .node *, .cluster rect, .actor { filter: none; }
   .node :is(rect, circle, ellipse, polygon), .cluster rect, .actor { stroke-width: 1px; }
-  .node.atlas-accent ${accentShape} { fill: ${palettes.light.accent}; stroke: ${palettes.light.accentLine}; }
-  :is(svg[id*="-dark-"] .node.atlas-accent) ${accentShape} { fill: ${palettes.dark.accent}; stroke: ${palettes.dark.accentLine}; }
+  ${accentNode} { --atlas-node-fill: ${palettes.light.accent}; --atlas-node-stroke: ${palettes.light.accentLine}; }
+  :is(svg[id*="-dark-"] ${accentNode}) {
+    --atlas-node-fill: ${palettes.dark.accent};
+    --atlas-node-stroke: ${palettes.dark.accentLine};
+  }
+  ${accentNode} > ${accentShape}, ${accentPaths}[fill]:not([fill="none"]) { fill: var(--atlas-node-fill); }
+  ${accentNode} > ${accentShape}, ${accentPaths}[stroke]:not([stroke="none"]) {
+    stroke: var(--atlas-node-stroke);
+    stroke-width: 1px;
+  }
+  /* Mermaid's base rules color both Rough.js layers. Retain their separate paint. */
+  ${accentPaths}[stroke="none"] { stroke: none; }
+  ${accentPaths}[fill="none"] { fill: none; }
   /* Only database ERDs enable HTML labels. Cover the label before and after layout. */
-  .edgeLabels foreignObject > div {
+  .edgeLabels .labelBkg, .edgeLabels .labelBkg .edgeLabel {
     font-size: ${databaseErFontSize}px;
-    max-width: none !important;
     white-space: nowrap !important;
   }
-  .edgeLabels foreignObject .edgeLabel { font-size: ${databaseErFontSize}px; }
+  .edgeLabels .labelBkg { max-width: none !important; }
 `;
 
 const overviewThreshold = 0.6;
@@ -46,6 +58,42 @@ function databaseErFit({ width, height }: Diagram) {
   return width <= databaseErWidth && height / width <= databaseErAspect;
 }
 
+type RoutePoint = { x: number; y: number };
+const pathNumber = '-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?';
+const pathPair = `${pathNumber},${pathNumber}`;
+const erPath = new RegExp(`^M(${pathPair})(?:(?:L|Q${pathPair}[, ]|C(?:${pathPair},){2})(${pathPair}))+$`);
+
+function isRoutePoint(point: unknown): point is RoutePoint {
+  return typeof point === 'object' && point !== null && 'x' in point && 'y' in point
+    && Number.isFinite(point.x) && Number.isFinite(point.y);
+}
+
+function matchesEndpoint(point: RoutePoint, pair: string) {
+  const [x, y] = pair.split(',').map(Number);
+  // D3 rounds the path coordinates to three decimal places.
+  return Math.abs(point.x - x) <= 0.001 && Math.abs(point.y - y) <= 0.001;
+}
+
+function straightenRelationship(path: Element) {
+  let points: unknown;
+  try {
+    points = JSON.parse(atob(path.getAttribute('data-points') ?? ''));
+  } catch {
+    return;
+  }
+  if (!Array.isArray(points) || points.length < 2 || !points.every(isRoutePoint)) return;
+
+  // Mermaid stores route points before clipping. Only rewrite its open line
+  // and curve paths when the rendered endpoints agree with the stored route.
+  const endpoints = erPath.exec(path.getAttribute('d') ?? '');
+  if (!endpoints) return;
+  const [, start, end] = endpoints;
+  if (!matchesEndpoint(points[0], start) || !matchesEndpoint(points[points.length - 1], end)) return;
+
+  const bends = points.slice(1, -1).map(({ x, y }) => `${x},${y}`);
+  path.setAttribute('d', `M${[start, ...bends, end].join('L')}`);
+}
+
 function readDiagram(svg: string, isEr: boolean): Diagram {
   // Mermaid emits HTML syntax such as <br> inside ER foreignObjects. Parse
   // in an inert template so XMLSerializer can produce a valid SVG image.
@@ -57,13 +105,8 @@ function readDiagram(svg: string, isEr: boolean): Diagram {
     throw new Error('Mermaid returned an SVG without a usable viewBox');
   }
   if (isEr) {
-    // Mermaid 12.3 hardcodes basis curves for ER relationships. Its emitted
-    // route points already account for the node intersections and edge labels.
     const paths = root.querySelectorAll('path.relationshipLine[data-points]');
-    for (const path of paths) {
-      const points: { x: number; y: number }[] = JSON.parse(atob(path.getAttribute('data-points') ?? ''));
-      path.setAttribute('d', `M${points.map(({ x, y }) => `${x},${y}`).join('L')}`);
-    }
+    paths.forEach(straightenRelationship);
     const htmlLabels = root.querySelectorAll('foreignObject');
     for (const label of htmlLabels) {
       // The HTML parser treats explicit XHTML xmlns as an ordinary attribute.

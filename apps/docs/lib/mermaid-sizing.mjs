@@ -7,5 +7,5 @@ export const databaseErMinScale = 14 / databaseErFontSize;
  */
 export function fitDiagram(diagram, viewport) {
   if (!viewport.width || !viewport.height) return 1;
-  return Math.min(1, viewport.width / diagram.width, viewport.height / diagram.height);
+  return Math.min(2, viewport.width / diagram.width, viewport.height / diagram.height);
 }
