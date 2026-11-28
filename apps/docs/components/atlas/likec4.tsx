@@ -19,6 +19,9 @@ const PlatformView = dynamic(() => import('./platform.generated').then((module) 
   ssr: false,
   loading: DiagramLoading,
 });
+const ConnectionHighlight = dynamic(() => import('./likec4-highlight').then((module) => module.ConnectionHighlight), {
+  ssr: false,
+});
 
 type LikeC4Props = { label: string; frame?: 'tall' | 'dense'; children?: ReactNode } & (
   | { model?: 'sample'; viewId: SampleViewId }
@@ -49,8 +52,17 @@ const viewProps = {
   pannable: true,
   zoomable: true,
   controls: true,
-  browser: { controls: true, reactFlowProps: { zoomOnScroll: false, preventScrolling: false } },
-  reactFlowProps: { zoomOnScroll: false, preventScrolling: false, nodesFocusable: true },
+  browser: false,
+  enableFocusMode: true,
+  enableRelationshipDetails: true,
+  enableRelationshipBrowser: false,
+  reactFlowProps: {
+    zoomOnScroll: false,
+    panOnScroll: false,
+    preventScrolling: false,
+    nodesFocusable: true,
+    edgesFocusable: true,
+  },
 };
 
 export function LikeC4(props: LikeC4Props) {
@@ -59,11 +71,12 @@ export function LikeC4(props: LikeC4Props) {
   const [open, setOpen] = useState(false);
   const disclosure = mobile && props.model === 'platform';
   const evidence = <Fragment key="evidence">{props.children}</Fragment>;
+  const highlight = <ConnectionHighlight key={`${props.model}:${props.viewId}`} />;
   const diagram = (
-    <div role="region" aria-label={props.label} className={`not-prose relative min-w-0 rounded-lg border bg-fd-card ${frameSizes[props.frame ?? 'standard']}`}>
+    <div role="region" aria-label={props.label} className={`hub-likec4-diagram not-prose relative min-w-0 rounded-lg border bg-fd-card ${frameSizes[props.frame ?? 'standard']}`}>
       {disclosure && !open ? null : theme ? (props.model === 'platform'
-        ? <PlatformView {...viewProps} colorScheme={theme} viewId={props.viewId} />
-        : <SampleView {...viewProps} colorScheme={theme} viewId={props.viewId} />
+        ? <PlatformView {...viewProps} colorScheme={theme} viewId={props.viewId}>{highlight}</PlatformView>
+        : <SampleView {...viewProps} colorScheme={theme} viewId={props.viewId}>{highlight}</SampleView>
       ) : <DiagramLoading />}
       <noscript>
         <p className="p-4 text-fd-muted-foreground">도식을 보려면 자바스크립트를 켜 주세요.</p>
