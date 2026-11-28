@@ -1,0 +1,63 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "제공된 계약 스키마에서 `analytics.cycle.dist`의 `paramKeys`는 base의 `[]`에서 head의 `[\"tableEquipment\"]`로 변경됐습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:bae39ac057c1e1a52b3948c506ae708439c34189a1d32adea15b0c0dfc97a58c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "나열된 속성은 base와 head에서 동일합니다. `permission`과 `requiresScope`의 일치는 스키마 선언에 한하며, 런타임 권한 집행을 입증하지는 않습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:bae39ac057c1e1a52b3948c506ae708439c34189a1d32adea15b0c0dfc97a58c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "제공된 base/head 발췌에서 `analytics.cycle.dist`를 제외한 엔드포인트 항목에는 차이가 없습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:bae39ac057c1e1a52b3948c506ae708439c34189a1d32adea15b0c0dfc97a58c",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`tableEquipment`의 타입, 허용 값, 필수 여부를 명시하는 요청 스키마 또는 입력 검증 코드",
+    "`tableEquipment`의 서버 필터링과 클라이언트 요청 구성을 보여 주는 구현 코드 또는 테스트",
+    "`tableEquipment`를 보내지 않는 기존 호출과 구버전 클라이언트의 호환성을 확인하는 회귀 테스트",
+    "`analytics.cycle.dist`의 `analytics:view` 권한과 스코프 요건이 런타임에 집행되는지 보여 주는 서버 코드 또는 접근 제어 테스트",
+    "`apps/platform-api/docs/04-database-and-migrations.md`의 해당 리비전 본문과 이번 변경에 관련된 구절",
+    "대상 리비전의 배포 기록과 해당 엔드포인트의 런타임 테스트 결과"
+  ]
+}

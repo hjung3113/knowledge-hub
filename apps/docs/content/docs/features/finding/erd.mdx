@@ -5,7 +5,7 @@ full: true
 status: verified
 feature_bundle: finding
 source_repository: hjung3113/analytics-platform
-source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+source_revision: 443b4f65542ee088ec3ac73fd0503a702e085384
 verified_at: 2026-11-26
 ---
 
@@ -110,7 +110,7 @@ erDiagram
 <details>
 <summary>`finding.findings` · Finding 본문과 상태, 담당자를 저장합니다.</summary>
 
-`finding.findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" />
+`finding.findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" />
 
 | 열 | 타입 | 제약 및 기본값 |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ erDiagram
 <details>
 <summary>`finding.finding_comments` · Finding 댓글과 상태 변경 기록을 저장합니다.</summary>
 
-`finding.finding_comments` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" />
+`finding.finding_comments` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" />
 
 | 열 | 타입 | 제약 및 기본값 |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ erDiagram
 <details>
 <summary>`finding.evidence_highlights` · Finding에 연결된 근거 하이라이트를 저장합니다.</summary>
 
-`finding.evidence_highlights` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
+`finding.evidence_highlights` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
 
 | 열 | 타입 | 제약 및 기본값 |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ erDiagram
 <details>
 <summary>외래 키, 표시 ID 고유성과 담당자 제약을 확인합니다.</summary>
 
-`source_id`와 `linked_task_id`는 이 Drizzle 선언에 외래 키가 없습니다. `findings`의 워크스페이스·표시 ID 조합은 고유하며, 담당자 Actor와 팀 중 하나 이상이 비어야 합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
+`source_id`와 `linked_task_id`는 이 Drizzle 선언에 외래 키가 없습니다. `findings`의 워크스페이스·표시 ID 조합은 고유하며, 담당자 Actor와 팀 중 하나 이상이 비어야 합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" />
 
 </details>
 
@@ -191,25 +191,25 @@ erDiagram
 <details>
 <summary>Finding과 연결되는 외래 키 및 조회 경계의 스키마를 확인합니다.</summary>
 
-Finding 소유 테이블의 열과 Drizzle 외래 키를 표시합니다. 대상 경계 테이블과 조회 뷰는 이름만 표시했습니다. `core.entity_links_app`은 `core.entity_links`를 읽는 뷰입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
+Finding 소유 테이블의 열과 Drizzle 외래 키를 표시합니다. 대상 경계 테이블과 조회 뷰는 이름만 표시했습니다. `core.entity_links_app`은 `core.entity_links`를 읽는 뷰입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/finding.ts" lines="L94-L132" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/finding.ts" lines="L134-L184" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
 
-- `core.audit_log` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L249-L255" />
-- `core.idempotency_keys` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L591-L602" />
-- `core.entity_links_app` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
-- `core.workspaces` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L50-L55" />
-- `core.actors` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L97-L105" />
-- `core.teams` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L373-L381" />
-- `core.managed_systems` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L401-L412" />
-- `core.analytics_areas` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L459-L469" />
-- `core.entity_links` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L493-L505" />
-- `task.milestones` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L19-L26" />
-- `survey.survey_response_excerpt_approvals` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/survey.ts" lines="L195-L203" />
-- `dashboard.recovery_identities` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L17-L22" />
-- `dashboard.recovery_history` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L47-L53" />
-- `survey.outcome_recovery_identities` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/survey-recovery.ts" lines="L17-L24" />
-- `survey.outcome_recovery_history` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/survey-recovery.ts" lines="L54-L60" />
-- `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L72" />
-- `permission.permission_denies` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L125" />
+- `core.audit_log` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/core.ts" lines="L249-L255" />
+- `core.idempotency_keys` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/core.ts" lines="L591-L602" />
+- `core.entity_links_app` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
+- `core.workspaces` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/core.ts" lines="L50-L55" />
+- `core.actors` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/core.ts" lines="L97-L105" />
+- `core.teams` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/core.ts" lines="L373-L381" />
+- `core.managed_systems` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/core.ts" lines="L401-L412" />
+- `core.analytics_areas` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/core.ts" lines="L459-L469" />
+- `core.entity_links` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/core.ts" lines="L493-L505" />
+- `task.milestones` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/task.ts" lines="L19-L26" />
+- `survey.survey_response_excerpt_approvals` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/survey.ts" lines="L195-L203" />
+- `dashboard.recovery_identities` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L17-L22" />
+- `dashboard.recovery_history` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L47-L53" />
+- `survey.outcome_recovery_identities` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/survey-recovery.ts" lines="L17-L24" />
+- `survey.outcome_recovery_history` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/survey-recovery.ts" lines="L54-L60" />
+- `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L72" />
+- `permission.permission_denies` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="443b4f65542ee088ec3ac73fd0503a702e085384" path="apps/platform-api/src/db/schema/permission.ts" lines="L114-L128" />
 
 </details>
 

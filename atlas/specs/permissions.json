@@ -2,1510 +2,2158 @@
   "bundle_id": "permissions",
   "target_doc_id": "platform-foundation/permissions",
   "repository": "hjung3113/analytics-platform",
-  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
   "locators": [
     {
       "ref": "kernel-menu-contract",
       "kind": "git",
       "path": "docs/contract/kernel.md",
       "start_line": 88,
-      "end_line": 91
+      "end_line": 91,
+      "locator": "docs/contract/kernel.md#L88-L91",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-scope-contract",
       "kind": "git",
       "path": "docs/contract/kernel.md",
-      "start_line": 302,
-      "end_line": 318
+      "start_line": 304,
+      "end_line": 320,
+      "locator": "docs/contract/kernel.md#L304-L320",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-ux-contract",
       "kind": "git",
       "path": "docs/contract/kernel.md",
-      "start_line": 630,
-      "end_line": 664
+      "start_line": 637,
+      "end_line": 671,
+      "locator": "docs/contract/kernel.md#L637-L671",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "adr-0001",
       "kind": "git",
       "path": "docs/adr/0001-scope-hierarchy-site-line-only.md",
       "start_line": 1,
-      "end_line": 10
+      "end_line": 10,
+      "locator": "docs/adr/0001-scope-hierarchy-site-line-only.md#L1-L10",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "adr-0005",
       "kind": "git",
       "path": "docs/adr/0005-scope-room-name-line-independent.md",
       "start_line": 1,
-      "end_line": 17
+      "end_line": 17,
+      "locator": "docs/adr/0005-scope-room-name-line-independent.md#L1-L17",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "adr-0068",
       "kind": "git",
       "path": "docs/adr/0068-permission-scope-and-business-system-link.md",
       "start_line": 14,
-      "end_line": 32
+      "end_line": 32,
+      "locator": "docs/adr/0068-permission-scope-and-business-system-link.md#L14-L32",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "adr-0110",
       "kind": "git",
       "path": "docs/adr/0110-platform-feature-roles-and-scope.md",
       "start_line": 53,
-      "end_line": 65
+      "end_line": 65,
+      "locator": "docs/adr/0110-platform-feature-roles-and-scope.md#L53-L65",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "adr-0113",
       "kind": "git",
       "path": "docs/adr/0113-voc-creation-permission-per-managed-system.md",
       "start_line": 12,
-      "end_line": 18
+      "end_line": 18,
+      "locator": "docs/adr/0113-voc-creation-permission-per-managed-system.md#L12-L18",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permissions-agents",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/AGENTS.md",
       "start_line": 8,
-      "end_line": 21
+      "end_line": 21,
+      "locator": "apps/platform-api/src/modules/permissions/AGENTS.md#L8-L21",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "schema-permission-groups",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
       "start_line": 29,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L29-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "schema-permission-grants",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
       "start_line": 60,
-      "end_line": 106
+      "end_line": 109,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L60-L109",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "schema-permission-denies",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 111,
-      "end_line": 133
+      "start_line": 114,
+      "end_line": 136,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L114-L136",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "schema-permission-requests",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 138,
-      "end_line": 198
+      "start_line": 141,
+      "end_line": 201,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L141-L201",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "schema-core-workspaces",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 50,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L50-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "schema-core-actors",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 97,
-      "end_line": 105
+      "end_line": 105,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L97-L105",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "schema-core-managed-systems",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 401,
-      "end_line": 412
+      "end_line": 412,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L401-L412",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "migration-0058",
       "kind": "git",
       "path": "apps/platform-api/migrations/0058_permission_request_revision.sql",
       "start_line": 1,
-      "end_line": 12
+      "end_line": 12,
+      "locator": "apps/platform-api/migrations/0058_permission_request_revision.sql#L1-L12",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "migration-0063",
       "kind": "git",
       "path": "apps/platform-api/migrations/0063_permission_grant_reissue.sql",
       "start_line": 5,
-      "end_line": 17
+      "end_line": 17,
+      "locator": "apps/platform-api/migrations/0063_permission_grant_reissue.sql#L5-L17",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "migration-0127",
       "kind": "git",
       "path": "apps/platform-api/migrations/0127_scope_grant_kinds.sql",
       "start_line": 5,
-      "end_line": 35
+      "end_line": 35,
+      "locator": "apps/platform-api/migrations/0127_scope_grant_kinds.sql#L5-L35",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "migration-0139",
       "kind": "git",
       "path": "apps/platform-api/migrations/0139_permission_groups.sql",
       "start_line": 1,
-      "end_line": 42
+      "end_line": 42,
+      "locator": "apps/platform-api/migrations/0139_permission_groups.sql#L1-L42",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-check",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
       "start_line": 220,
-      "end_line": 271
+      "end_line": 271,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L220-L271",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-loader",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 374,
-      "end_line": 427
+      "start_line": 388,
+      "end_line": 442,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L388-L442",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-decide",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 508,
-      "end_line": 597
+      "start_line": 523,
+      "end_line": 612,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L523-L612",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-scope",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 600,
-      "end_line": 659
+      "start_line": 615,
+      "end_line": 674,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L615-L674",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-bypass-role",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 681,
-      "end_line": 723
+      "start_line": 696,
+      "end_line": 738,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L696-L738",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "deny-overlap",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/deny-overlap.ts",
       "start_line": 7,
-      "end_line": 41
+      "end_line": 41,
+      "locator": "apps/platform-api/src/modules/permissions/deny-overlap.ts#L7-L41",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "group-service-validate",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/group-service.ts",
       "start_line": 25,
-      "end_line": 77
+      "end_line": 77,
+      "locator": "apps/platform-api/src/modules/permissions/group-service.ts#L25-L77",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "request-service-create",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 278,
-      "end_line": 319
+      "end_line": 319,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L278-L319",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "request-service-info",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 420,
-      "end_line": 520
+      "end_line": 520,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L420-L520",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "request-service-cancel",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 693,
-      "end_line": 716
+      "end_line": 716,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L693-L716",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "decision-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
       "start_line": 98,
-      "end_line": 135
+      "end_line": 135,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L98-L135",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "decision-service-scope",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
       "start_line": 237,
-      "end_line": 297
+      "end_line": 297,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L237-L297",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "site-scope-policy",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/site-scope-policy.ts",
-      "start_line": 64,
-      "end_line": 99
+      "start_line": 70,
+      "end_line": 105,
+      "locator": "apps/platform-api/src/modules/permissions/site-scope-policy.ts#L70-L105",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "grant-table-scope-resolver",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
       "start_line": 10,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts#L10-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "capability-registry",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/capability-registry.ts",
       "start_line": 147,
-      "end_line": 191
+      "end_line": 191,
+      "locator": "apps/platform-api/src/modules/permissions/capability-registry.ts#L147-L191",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "declared-capabilities-sync",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/declared-capabilities-sync.ts",
       "start_line": 17,
-      "end_line": 45
+      "end_line": 45,
+      "locator": "apps/platform-api/src/modules/permissions/declared-capabilities-sync.ts#L17-L45",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "state-mapper",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/state-mapper.ts",
       "start_line": 14,
-      "end_line": 71
+      "end_line": 71,
+      "locator": "apps/platform-api/src/modules/permissions/state-mapper.ts#L14-L71",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permissions-routes-check",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/routes.ts",
       "start_line": 197,
-      "end_line": 262
+      "end_line": 262,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L197-L262",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permissions-routes-request",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/routes.ts",
       "start_line": 264,
-      "end_line": 302
+      "end_line": 302,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L264-L302",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "platform-port-permissions",
       "kind": "git",
       "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
       "start_line": 35,
-      "end_line": 49
+      "end_line": 49,
+      "locator": "apps/platform-api/src/modules/platform-port/permissions.ts#L35-L49",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "platform-port-judge",
       "kind": "git",
       "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
       "start_line": 145,
-      "end_line": 196
+      "end_line": 196,
+      "locator": "apps/platform-api/src/modules/platform-port/permissions.ts#L145-L196",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "declarations-file",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts",
       "start_line": 72,
-      "end_line": 90
+      "end_line": 90,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts#L72-L90",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "declarations-file-cross",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts",
       "start_line": 181,
-      "end_line": 245
+      "end_line": 245,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts#L181-L245",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "undeclared-menu-permissions",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/undeclared-menu-permissions.ts",
       "start_line": 18,
-      "end_line": 35
+      "end_line": 35,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/undeclared-menu-permissions.ts#L18-L35",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-dispatch-query",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
       "start_line": 180,
-      "end_line": 215
+      "end_line": 215,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/query.ts#L180-L215",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-dispatch-run-query",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
       "start_line": 291,
-      "end_line": 343
+      "end_line": 343,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/query.ts#L291-L343",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-dispatch-bundle-routing",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/bundle/routing.ts",
       "start_line": 8,
-      "end_line": 13
+      "end_line": 13,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/bundle/routing.ts#L8-L13",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-dispatch-scope-check",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/scope-check.ts",
       "start_line": 16,
-      "end_line": 29
+      "end_line": 29,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/scope-check.ts#L16-L29",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-dispatch-routed-handler",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts",
       "start_line": 195,
-      "end_line": 222
+      "end_line": 222,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts#L195-L222",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "declaration-bundle-fixture",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/__tests__/fixtures/declaration-bundle.json",
       "start_line": 1,
-      "end_line": 20
+      "end_line": 20,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/__tests__/fixtures/declaration-bundle.json#L1-L20",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "findings-authorization",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/authorization.ts",
       "start_line": 19,
-      "end_line": 99
+      "end_line": 99,
+      "locator": "apps/platform-api/src/modules/findings/authorization.ts#L19-L99",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "findings-list-scope",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/list-scope.ts",
       "start_line": 13,
-      "end_line": 35
+      "end_line": 35,
+      "locator": "apps/platform-api/src/modules/findings/list-scope.ts#L13-L35",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "findings-record-list",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 115,
-      "end_line": 146
+      "end_line": 146,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L115-L146",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "findings-repo-read",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo-read.ts",
       "start_line": 145,
-      "end_line": 198
+      "end_line": 198,
+      "locator": "apps/platform-api/src/modules/findings/repo-read.ts#L145-L198",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "tasks-list-scope",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/list-scope.ts",
       "start_line": 8,
-      "end_line": 30
+      "end_line": 30,
+      "locator": "apps/platform-api/src/modules/tasks/list-scope.ts#L8-L30",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "tasks-service-list",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/service.ts",
       "start_line": 1117,
-      "end_line": 1150
+      "end_line": 1150,
+      "locator": "apps/platform-api/src/modules/tasks/service.ts#L1117-L1150",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "tasks-repo-predicates",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/repo.ts",
       "start_line": 415,
-      "end_line": 426
+      "end_line": 426,
+      "locator": "apps/platform-api/src/modules/tasks/repo.ts#L415-L426",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "tasks-permission-source",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/permission-source-projection.ts",
       "start_line": 8,
-      "end_line": 42
+      "end_line": 42,
+      "locator": "apps/platform-api/src/modules/tasks/permission-source-projection.ts#L8-L42",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "contracts-menu-permissions",
       "kind": "git",
       "path": "packages/sdk/contracts/src/menu/menu.ts",
       "start_line": 82,
-      "end_line": 89
+      "end_line": 89,
+      "locator": "packages/sdk/contracts/src/menu/menu.ts#L82-L89",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-create-registry",
       "kind": "git",
       "path": "packages/sdk/kernel/src/registry/registry.ts",
-      "start_line": 192,
-      "end_line": 206
+      "start_line": 195,
+      "end_line": 209,
+      "locator": "packages/sdk/kernel/src/registry/registry.ts#L195-L209",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "platform-web-menus",
       "kind": "git",
       "path": "apps/platform-web/src/menus.ts",
       "start_line": 49,
-      "end_line": 51
+      "end_line": 51,
+      "locator": "apps/platform-web/src/menus.ts#L49-L51",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-menu-manifest",
       "kind": "git",
       "path": "platform/findings/src/index.ts",
       "start_line": 14,
-      "end_line": 32
+      "end_line": 32,
+      "locator": "platform/findings/src/index.ts#L14-L32",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-platform-provider",
       "kind": "git",
       "path": "packages/sdk/kernel/src/platform/PlatformProvider.tsx",
-      "start_line": 290,
-      "end_line": 315
+      "start_line": 293,
+      "end_line": 318,
+      "locator": "packages/sdk/kernel/src/platform/PlatformProvider.tsx#L293-L318",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-types",
       "kind": "git",
       "path": "packages/sdk/kernel/src/platform/types.ts",
-      "start_line": 110,
-      "end_line": 117
+      "start_line": 111,
+      "end_line": 118,
+      "locator": "packages/sdk/kernel/src/platform/types.ts#L111-L118",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "shell-app-sidebar",
       "kind": "git",
       "path": "packages/sdk/shell/src/frame/AppSidebar.tsx",
-      "start_line": 24,
-      "end_line": 40
+      "start_line": 25,
+      "end_line": 41,
+      "locator": "packages/sdk/shell/src/frame/AppSidebar.tsx#L25-L41",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "shell-route-outlet-gate",
       "kind": "git",
       "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
       "start_line": 52,
-      "end_line": 76
+      "end_line": 76,
+      "locator": "packages/sdk/shell/src/routing/RouteOutlet.tsx#L52-L76",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "shell-route-outlet-card",
       "kind": "git",
       "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
       "start_line": 117,
-      "end_line": 152
+      "end_line": 152,
+      "locator": "packages/sdk/shell/src/routing/RouteOutlet.tsx#L117-L152",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "components-scope-gate",
       "kind": "git",
       "path": "packages/sdk/components/src/archetypes/PlatformPage.tsx",
       "start_line": 458,
-      "end_line": 510
+      "end_line": 510,
+      "locator": "packages/sdk/components/src/archetypes/PlatformPage.tsx#L458-L510",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "ui-permission-blocked-panel",
       "kind": "git",
       "path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
       "start_line": 8,
-      "end_line": 49
+      "end_line": 49,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L8-L49",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "bridge-access-request-slot",
       "kind": "git",
       "path": "packages/feature/bridge/src/access-request-slot.tsx",
       "start_line": 28,
-      "end_line": 66
+      "end_line": 66,
+      "locator": "packages/feature/bridge/src/access-request-slot.tsx#L28-L66",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "bridge-capability-pending",
       "kind": "git",
       "path": "packages/feature/bridge/src/access-request-slot.tsx",
       "start_line": 83,
-      "end_line": 115
+      "end_line": 115,
+      "locator": "packages/feature/bridge/src/access-request-slot.tsx#L83-L115",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "screens-scoped-list-denial",
       "kind": "git",
       "path": "packages/feature/screens/src/components/ScopedListDenialCard.tsx",
       "start_line": 62,
-      "end_line": 107
+      "end_line": 107,
+      "locator": "packages/feature/screens/src/components/ScopedListDenialCard.tsx#L62-L107",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "screens-list-access-request",
       "kind": "git",
       "path": "packages/feature/screens/src/components/ListAccessRequestPanel.tsx",
       "start_line": 7,
-      "end_line": 31
+      "end_line": 31,
+      "locator": "packages/feature/screens/src/components/ListAccessRequestPanel.tsx#L7-L31",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "screens-permission-denied",
       "kind": "git",
       "path": "packages/feature/screens/src/components/PermissionDeniedCard.tsx",
       "start_line": 11,
-      "end_line": 45
+      "end_line": 45,
+      "locator": "packages/feature/screens/src/components/PermissionDeniedCard.tsx#L11-L45",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "screens-finding-list-denial",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
       "start_line": 552,
-      "end_line": 561
+      "end_line": 561,
+      "locator": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L552-L561",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "screens-finding-detail-blocked",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
       "start_line": 127,
-      "end_line": 138
+      "end_line": 138,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L127-L138",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "pageconditioncategories-266-279",
       "kind": "git",
       "path": "packages/sdk/components/src/filters/PageConditionCategories.tsx",
       "start_line": 296,
-      "end_line": 309
+      "end_line": 309,
+      "locator": "packages/sdk/components/src/filters/PageConditionCategories.tsx#L296-L309",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "access-request-slot-160-169",
       "kind": "git",
       "path": "packages/feature/bridge/src/access-request-slot.tsx",
       "start_line": 160,
-      "end_line": 169
+      "end_line": 169,
+      "locator": "packages/feature/bridge/src/access-request-slot.tsx#L160-L169",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "access-request-slot-136-157",
       "kind": "git",
       "path": "packages/feature/bridge/src/access-request-slot.tsx",
       "start_line": 136,
-      "end_line": 157
+      "end_line": 157,
+      "locator": "packages/feature/bridge/src/access-request-slot.tsx#L136-L157",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "index-50-55",
       "kind": "git",
       "path": "platform/my-activity/src/index.ts",
       "start_line": 50,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "platform/my-activity/src/index.ts#L50-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permissionblockedpanel-59-79",
       "kind": "git",
       "path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
       "start_line": 59,
-      "end_line": 79
+      "end_line": 79,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L59-L79",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-gate-68-89",
       "kind": "git",
       "path": "packages/feature/screens/src/features/admin/permissions/permission-gate.tsx",
       "start_line": 68,
-      "end_line": 89
+      "end_line": 89,
+      "locator": "packages/feature/screens/src/features/admin/permissions/permission-gate.tsx#L68-L89",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routes-44-106",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
       "start_line": 46,
-      "end_line": 110
+      "end_line": 110,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L46-L110",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-declarations-93-105",
       "kind": "git",
       "path": "apps/platform-api/src/menu-declarations.ts",
-      "start_line": 93,
-      "end_line": 105
+      "start_line": 95,
+      "end_line": 108,
+      "locator": "apps/platform-api/src/menu-declarations.ts#L95-L108",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routes-86-110",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/routes.ts",
       "start_line": 86,
-      "end_line": 110
+      "end_line": 110,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L86-L110",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routes-79-100",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/routes.ts",
       "start_line": 79,
-      "end_line": 100
+      "end_line": 100,
+      "locator": "apps/platform-api/src/modules/tasks/routes.ts#L79-L100",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "record-120-146",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 121,
-      "end_line": 147
+      "end_line": 147,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L121-L147",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "request-service-341-354",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 341,
-      "end_line": 354
+      "end_line": 354,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L341-L354",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "decision-service-334-347",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
       "start_line": 334,
-      "end_line": 347
+      "end_line": 347,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L334-L347",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "grant-admin-service-309-320",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/grant-admin-service.ts",
-      "start_line": 309,
-      "end_line": 320
+      "start_line": 310,
+      "end_line": 321,
+      "locator": "apps/platform-api/src/modules/permissions/grant-admin-service.ts#L310-L321",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "server-1106-1113",
       "kind": "git",
       "path": "apps/platform-api/src/server.ts",
-      "start_line": 1107,
-      "end_line": 1114
+      "start_line": 1110,
+      "end_line": 1117,
+      "locator": "apps/platform-api/src/server.ts#L1110-L1117",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "item-endpoints-112-117",
       "kind": "git",
       "path": "apps/platform-api/src/modules/improvement-items/item-endpoints.ts",
       "start_line": 112,
-      "end_line": 117
+      "end_line": 117,
+      "locator": "apps/platform-api/src/modules/improvement-items/item-endpoints.ts#L112-L117",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "authorization-59-78",
       "kind": "git",
       "path": "apps/platform-api/src/modules/surveys/authorization.ts",
       "start_line": 66,
-      "end_line": 85
+      "end_line": 85,
+      "locator": "apps/platform-api/src/modules/surveys/authorization.ts#L66-L85",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "index-8-15",
       "kind": "git",
       "path": "platform/improvement-items/src/index.ts",
       "start_line": 8,
-      "end_line": 15
+      "end_line": 15,
+      "locator": "platform/improvement-items/src/index.ts#L8-L15",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "endpoints-4-5",
       "kind": "git",
       "path": "platform/improvement-items/src/endpoints.ts",
       "start_line": 4,
-      "end_line": 5
+      "end_line": 5,
+      "locator": "platform/improvement-items/src/endpoints.ts#L4-L5",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "endpoints-49-61",
       "kind": "git",
       "path": "platform/improvement-items/src/endpoints.ts",
       "start_line": 49,
-      "end_line": 61
+      "end_line": 61,
+      "locator": "platform/improvement-items/src/endpoints.ts#L49-L61",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "registry-343-351",
       "kind": "git",
       "path": "packages/sdk/kernel/src/registry/registry.ts",
-      "start_line": 344,
-      "end_line": 352
+      "start_line": 347,
+      "end_line": 355,
+      "locator": "packages/sdk/kernel/src/registry/registry.ts#L347-L355",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "index-14-42",
       "kind": "git",
       "path": "platform/findings/src/index.ts",
       "start_line": 14,
-      "end_line": 42
+      "end_line": 42,
+      "locator": "platform/findings/src/index.ts#L14-L42",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0156-core-server-checks-the-bundle-against-a-built-menu-snapshot-3-5",
       "kind": "git",
       "path": "docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md",
       "start_line": 3,
-      "end_line": 5
+      "end_line": 5,
+      "locator": "docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md#L3-L5",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0156-core-server-checks-the-bundle-against-a-built-menu-snapshot-15-22",
       "kind": "git",
       "path": "docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md",
       "start_line": 15,
-      "end_line": 22
+      "end_line": 22,
+      "locator": "docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md#L15-L22",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-declaration-snapshot-1-4",
       "kind": "git",
       "path": "apps/platform-web/scripts/menu-declaration-snapshot.ts",
       "start_line": 1,
-      "end_line": 4
+      "end_line": 4,
+      "locator": "apps/platform-web/scripts/menu-declaration-snapshot.ts#L1-L4",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-declaration-snapshot-15-31",
       "kind": "git",
       "path": "apps/platform-web/scripts/menu-declaration-snapshot.ts",
       "start_line": 15,
-      "end_line": 31
+      "end_line": 31,
+      "locator": "apps/platform-web/scripts/menu-declaration-snapshot.ts#L15-L31",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "item-actions-51-53",
       "kind": "git",
       "path": "apps/platform-api/src/modules/improvement-items/item-actions.ts",
       "start_line": 51,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "apps/platform-api/src/modules/improvement-items/item-actions.ts#L51-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "server-1054-1092",
       "kind": "git",
       "path": "apps/platform-api/src/server.ts",
-      "start_line": 1055,
-      "end_line": 1093
+      "start_line": 1058,
+      "end_line": 1096,
+      "locator": "apps/platform-api/src/server.ts#L1058-L1096",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-declarations-57-75",
       "kind": "git",
       "path": "apps/platform-api/src/menu-declarations.ts",
-      "start_line": 57,
-      "end_line": 75
+      "start_line": 58,
+      "end_line": 77,
+      "locator": "apps/platform-api/src/menu-declarations.ts#L58-L77",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "server-1106-1124",
       "kind": "git",
       "path": "apps/platform-api/src/server.ts",
-      "start_line": 1107,
-      "end_line": 1125
+      "start_line": 1110,
+      "end_line": 1128,
+      "locator": "apps/platform-api/src/server.ts#L1110-L1128",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "item-endpoints-25-54",
       "kind": "git",
       "path": "apps/platform-api/src/modules/improvement-items/item-endpoints.ts",
       "start_line": 25,
-      "end_line": 54
+      "end_line": 54,
+      "locator": "apps/platform-api/src/modules/improvement-items/item-endpoints.ts#L25-L54",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "item-actions-127-151",
       "kind": "git",
       "path": "apps/platform-api/src/modules/improvement-items/item-actions.ts",
       "start_line": 127,
-      "end_line": 151
+      "end_line": 151,
+      "locator": "apps/platform-api/src/modules/improvement-items/item-actions.ts#L127-L151",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routes-109-135",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
       "start_line": 113,
-      "end_line": 139
+      "end_line": 139,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L113-L139",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0003-modern-shadow-king-25-78",
       "kind": "git",
       "path": "apps/platform-api/migrations/0003_modern_shadow_king.sql",
       "start_line": 25,
-      "end_line": 78
+      "end_line": 78,
+      "locator": "apps/platform-api/migrations/0003_modern_shadow_king.sql#L25-L78",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0006-permission-managed-system-fks-11-27",
       "kind": "git",
       "path": "apps/platform-api/migrations/0006_permission_managed_system_fks.sql",
       "start_line": 11,
-      "end_line": 27
+      "end_line": 27,
+      "locator": "apps/platform-api/migrations/0006_permission_managed_system_fks.sql#L11-L27",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "group-service-21-75",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/group-service.ts",
       "start_line": 21,
-      "end_line": 75
+      "end_line": 75,
+      "locator": "apps/platform-api/src/modules/permissions/group-service.ts#L21-L75",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "grant-admin-service-275-310",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/grant-admin-service.ts",
-      "start_line": 275,
-      "end_line": 310
+      "start_line": 276,
+      "end_line": 311,
+      "locator": "apps/platform-api/src/modules/permissions/grant-admin-service.ts#L276-L311",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "05-permission-policy-59-88",
       "kind": "git",
       "path": "docs/architecture/platform-api/05-permission-policy.md",
       "start_line": 59,
-      "end_line": 88
+      "end_line": 88,
+      "locator": "docs/architecture/platform-api/05-permission-policy.md#L59-L88",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-71-98",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
       "start_line": 71,
-      "end_line": 98
+      "end_line": 98,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L71-L98",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0154-site-and-room-grants-are-platform-owned-27-35",
       "kind": "git",
       "path": "docs/adr/0154-site-and-room-grants-are-platform-owned.md",
       "start_line": 27,
-      "end_line": 35
+      "end_line": 35,
+      "locator": "docs/adr/0154-site-and-room-grants-are-platform-owned.md#L27-L35",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "request-service-173-175",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 173,
-      "end_line": 175
+      "end_line": 175,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L173-L175",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "decision-service-316-319",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
       "start_line": 316,
-      "end_line": 319
+      "end_line": 319,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L316-L319",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "grant-admin-service-133-146",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/grant-admin-service.ts",
-      "start_line": 133,
-      "end_line": 146
+      "start_line": 134,
+      "end_line": 147,
+      "locator": "apps/platform-api/src/modules/permissions/grant-admin-service.ts#L134-L147",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "decision-service-81-81",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
       "start_line": 81,
-      "end_line": 81
+      "end_line": 81,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L81-L81",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "decision-service-155-180",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
       "start_line": 155,
-      "end_line": 180
+      "end_line": 180,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L155-L180",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "decision-service-323-386",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
       "start_line": 323,
-      "end_line": 386
+      "end_line": 386,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L323-L386",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "request-service-511-529",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 511,
-      "end_line": 529
+      "end_line": 529,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L511-L529",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "revoke-command-30-53",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/revoke-command.ts",
       "start_line": 30,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "apps/platform-api/src/modules/permissions/revoke-command.ts#L30-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0127-scope-grant-kinds-36-45",
       "kind": "git",
       "path": "apps/platform-api/migrations/0127_scope_grant_kinds.sql",
       "start_line": 36,
-      "end_line": 45
+      "end_line": 45,
+      "locator": "apps/platform-api/migrations/0127_scope_grant_kinds.sql#L36-L45",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-90-110",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 90,
-      "end_line": 110
+      "start_line": 91,
+      "end_line": 113,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L91-L113",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "session-129-164",
       "kind": "git",
       "path": "packages/host/http-adapter/src/session/session.ts",
       "start_line": 129,
-      "end_line": 164
+      "end_line": 164,
+      "locator": "packages/host/http-adapter/src/session/session.ts#L129-L164",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0154-site-and-room-grants-are-platform-owned-3-8",
       "kind": "git",
       "path": "docs/adr/0154-site-and-room-grants-are-platform-owned.md",
       "start_line": 3,
-      "end_line": 8
+      "end_line": 8,
+      "locator": "docs/adr/0154-site-and-room-grants-are-platform-owned.md#L3-L8",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0154-site-and-room-grants-are-platform-owned-27-36",
       "kind": "git",
       "path": "docs/adr/0154-site-and-room-grants-are-platform-owned.md",
       "start_line": 27,
-      "end_line": 36
+      "end_line": 36,
+      "locator": "docs/adr/0154-site-and-room-grants-are-platform-owned.md#L27-L36",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "05-permission-policy-234-248",
       "kind": "git",
       "path": "docs/architecture/platform-api/05-permission-policy.md",
       "start_line": 234,
-      "end_line": 248
+      "end_line": 248,
+      "locator": "docs/architecture/platform-api/05-permission-policy.md#L234-L248",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "05-permission-policy-301-329",
       "kind": "git",
       "path": "docs/architecture/platform-api/05-permission-policy.md",
       "start_line": 301,
-      "end_line": 329
+      "end_line": 329,
+      "locator": "docs/architecture/platform-api/05-permission-policy.md#L301-L329",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "05-permission-policy-394-414",
       "kind": "git",
       "path": "docs/architecture/platform-api/05-permission-policy.md",
       "start_line": 394,
-      "end_line": 414
+      "end_line": 414,
+      "locator": "docs/architecture/platform-api/05-permission-policy.md#L394-L414",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-groups-table",
       "kind": "db_table",
       "schema": "permission",
-      "table": "permission_groups"
+      "table": "permission_groups",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L29",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-group-capabilities-table",
       "kind": "db_table",
       "schema": "permission",
-      "table": "permission_group_capabilities"
+      "table": "permission_group_capabilities",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L47",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-group-shares-table",
       "kind": "db_table",
       "schema": "permission",
-      "table": "permission_group_shares"
+      "table": "permission_group_shares",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L52",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-grants-table",
       "kind": "db_table",
       "schema": "permission",
-      "table": "permission_grants"
+      "table": "permission_grants",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L60",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-denies-table",
       "kind": "db_table",
       "schema": "permission",
-      "table": "permission_denies"
+      "table": "permission_denies",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L114",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-requests-table",
       "kind": "db_table",
       "schema": "permission",
-      "table": "permission_requests"
+      "table": "permission_requests",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L141",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "core-workspaces-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "workspaces"
+      "table": "workspaces",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L50",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "core-actors-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "actors"
+      "table": "actors",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L97",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "core-managed-systems-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "managed_systems"
+      "table": "managed_systems",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L401",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "request-service-321-359",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 321,
-      "end_line": 359
+      "end_line": 359,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L321-L359",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "grant-admin-service-387-433",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/grant-admin-service.ts",
-      "start_line": 387,
-      "end_line": 433
+      "start_line": 388,
+      "end_line": 434,
+      "locator": "apps/platform-api/src/modules/permissions/grant-admin-service.ts#L388-L434",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routed-handler-195-224",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts",
       "start_line": 195,
-      "end_line": 224
+      "end_line": 224,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts#L195-L224",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permissions-24-39",
       "kind": "git",
       "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
       "start_line": 27,
-      "end_line": 42
+      "end_line": 42,
+      "locator": "apps/platform-api/src/modules/platform-port/permissions.ts#L27-L42",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "item-endpoints-72-94",
       "kind": "git",
       "path": "apps/platform-api/src/modules/improvement-items/item-endpoints.ts",
       "start_line": 72,
-      "end_line": 94
+      "end_line": 94,
+      "locator": "apps/platform-api/src/modules/improvement-items/item-endpoints.ts#L72-L94",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "scope-mask-6-18",
       "kind": "git",
       "path": "apps/platform-api/src/modules/improvement-items/scope-mask.ts",
       "start_line": 6,
-      "end_line": 18
+      "end_line": 18,
+      "locator": "apps/platform-api/src/modules/improvement-items/scope-mask.ts#L6-L18",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "forwarder-35-55",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/forwarder.ts",
       "start_line": 35,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/forwarder.ts#L35-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routed-handler-55-58",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts",
       "start_line": 55,
-      "end_line": 58
+      "end_line": 58,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts#L55-L58",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "accessrequestentry-10-17",
       "kind": "git",
       "path": "packages/sdk/components/src/state/AccessRequestEntry.tsx",
       "start_line": 10,
-      "end_line": 17
+      "end_line": 17,
+      "locator": "packages/sdk/components/src/state/AccessRequestEntry.tsx#L10-L17",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "accessrequestentry-83-88",
       "kind": "git",
       "path": "packages/sdk/components/src/state/AccessRequestEntry.tsx",
       "start_line": 83,
-      "end_line": 88
+      "end_line": 88,
+      "locator": "packages/sdk/components/src/state/AccessRequestEntry.tsx#L83-L88",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "accessrequestentry-125-147",
       "kind": "git",
       "path": "packages/sdk/components/src/state/AccessRequestEntry.tsx",
       "start_line": 125,
-      "end_line": 147
+      "end_line": 147,
+      "locator": "packages/sdk/components/src/state/AccessRequestEntry.tsx#L125-L147",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "access-request-slot-136-169",
       "kind": "git",
       "path": "packages/feature/bridge/src/access-request-slot.tsx",
       "start_line": 136,
-      "end_line": 169
+      "end_line": 169,
+      "locator": "packages/feature/bridge/src/access-request-slot.tsx#L136-L169",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0154-site-and-room-grants-are-platform-owned-67-74",
       "kind": "git",
       "path": "docs/adr/0154-site-and-room-grants-are-platform-owned.md",
       "start_line": 67,
-      "end_line": 74
+      "end_line": 74,
+      "locator": "docs/adr/0154-site-and-room-grants-are-platform-owned.md#L67-L74",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0058-permission-request-revision-7-12",
       "kind": "git",
       "path": "apps/platform-api/migrations/0058_permission_request_revision.sql",
       "start_line": 7,
-      "end_line": 12
+      "end_line": 12,
+      "locator": "apps/platform-api/migrations/0058_permission_request_revision.sql#L7-L12",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0139-permission-groups-26-41",
       "kind": "git",
       "path": "apps/platform-api/migrations/0139_permission_groups.sql",
       "start_line": 26,
-      "end_line": 41
+      "end_line": 41,
+      "locator": "apps/platform-api/migrations/0139_permission_groups.sql#L26-L41",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-60-84",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
       "start_line": 60,
-      "end_line": 84
+      "end_line": 85,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L60-L85",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-111-125",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 111,
-      "end_line": 125
+      "start_line": 114,
+      "end_line": 128,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L114-L128",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-163-169",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 163,
-      "end_line": 169
+      "start_line": 166,
+      "end_line": 172,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L166-L172",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-189-193",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 189,
-      "end_line": 193
+      "start_line": 192,
+      "end_line": 196,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L192-L196",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "menu-declarations-103-105",
       "kind": "git",
       "path": "apps/platform-api/src/menu-declarations.ts",
-      "start_line": 103,
-      "end_line": 105
+      "start_line": 105,
+      "end_line": 108,
+      "locator": "apps/platform-api/src/menu-declarations.ts#L105-L108",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "authorization-61-97",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/authorization.ts",
       "start_line": 62,
-      "end_line": 98
+      "end_line": 98,
+      "locator": "apps/platform-api/src/modules/findings/authorization.ts#L62-L98",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "record-114-120",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 115,
-      "end_line": 121
+      "end_line": 121,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L115-L121",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "item-actions-127-135",
       "kind": "git",
       "path": "apps/platform-api/src/modules/improvement-items/item-actions.ts",
       "start_line": 127,
-      "end_line": 135
+      "end_line": 135,
+      "locator": "apps/platform-api/src/modules/improvement-items/item-actions.ts#L127-L135",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "query-195-212",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
       "start_line": 197,
-      "end_line": 214
+      "end_line": 214,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/query.ts#L197-L214",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "query-299-310",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
       "start_line": 301,
-      "end_line": 318
+      "end_line": 318,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/query.ts#L301-L318",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "query-299-329",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/query.ts",
       "start_line": 301,
-      "end_line": 337
+      "end_line": 337,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/query.ts#L301-L337",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routed-handler-195-207",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts",
       "start_line": 195,
-      "end_line": 207
+      "end_line": 207,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts#L195-L207",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routed-handler-210-222",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts",
       "start_line": 210,
-      "end_line": 222
+      "end_line": 222,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routed-handler.ts#L210-L222",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routes-79-89",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
       "start_line": 83,
-      "end_line": 93
+      "end_line": 93,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L83-L93",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "scope-check-23-29",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/scope-check.ts",
       "start_line": 23,
-      "end_line": 29
+      "end_line": 29,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/scope-check.ts#L23-L29",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "capability-registry-147-181",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/capability-registry.ts",
       "start_line": 147,
-      "end_line": 181
+      "end_line": 181,
+      "locator": "apps/platform-api/src/modules/permissions/capability-registry.ts#L147-L181",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-171-193",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
       "start_line": 220,
-      "end_line": 242
+      "end_line": 242,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L220-L242",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-349-363",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 413,
-      "end_line": 427
+      "start_line": 428,
+      "end_line": 442,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L428-L442",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-444-459",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 508,
-      "end_line": 523
+      "start_line": 523,
+      "end_line": 538,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L523-L538",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-444-484",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 508,
-      "end_line": 548
+      "start_line": 523,
+      "end_line": 563,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L523-L563",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-461-478",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 525,
-      "end_line": 542
+      "start_line": 540,
+      "end_line": 557,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L540-L557",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-461-509",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 525,
-      "end_line": 573
+      "start_line": 540,
+      "end_line": 588,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L540-L588",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-511-532",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 575,
-      "end_line": 596
+      "start_line": 590,
+      "end_line": 611,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L590-L611",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-616-639",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 681,
-      "end_line": 704
+      "start_line": 696,
+      "end_line": 719,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L696-L719",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "check-service-641-658",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 706,
-      "end_line": 723
+      "start_line": 721,
+      "end_line": 738,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L721-L738",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "deny-overlap-7-40",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/deny-overlap.ts",
       "start_line": 7,
-      "end_line": 40
+      "end_line": 40,
+      "locator": "apps/platform-api/src/modules/permissions/deny-overlap.ts#L7-L40",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "grant-admin-service-275-294",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/grant-admin-service.ts",
-      "start_line": 275,
-      "end_line": 294
+      "start_line": 276,
+      "end_line": 295,
+      "locator": "apps/platform-api/src/modules/permissions/grant-admin-service.ts#L276-L295",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "grant-table-scope-resolver-25-53",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts",
       "start_line": 25,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "apps/platform-api/src/modules/permissions/grant-table-scope-resolver.ts#L25-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "group-service-21-55",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/group-service.ts",
       "start_line": 21,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "apps/platform-api/src/modules/permissions/group-service.ts#L21-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "group-service-56-75",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/group-service.ts",
       "start_line": 56,
-      "end_line": 75
+      "end_line": 75,
+      "locator": "apps/platform-api/src/modules/permissions/group-service.ts#L56-L75",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "request-service-693-711",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 693,
-      "end_line": 711
+      "end_line": 711,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L693-L711",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routes-230-257",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/routes.ts",
       "start_line": 229,
-      "end_line": 230
+      "end_line": 230,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L229-L230",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "state-mapper-31-58",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/state-mapper.ts",
       "start_line": 31,
-      "end_line": 58
+      "end_line": 58,
+      "locator": "apps/platform-api/src/modules/permissions/state-mapper.ts#L31-L58",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "state-mapper-39-53",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/state-mapper.ts",
       "start_line": 39,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "apps/platform-api/src/modules/permissions/state-mapper.ts#L39-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permissions-120-131",
       "kind": "git",
       "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
       "start_line": 145,
-      "end_line": 156
+      "end_line": 156,
+      "locator": "apps/platform-api/src/modules/platform-port/permissions.ts#L145-L156",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "service-1117-1123",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/service.ts",
       "start_line": 1117,
-      "end_line": 1123
+      "end_line": 1123,
+      "locator": "apps/platform-api/src/modules/tasks/service.ts#L1117-L1123",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "service-1142-1149",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/service.ts",
       "start_line": 1142,
-      "end_line": 1149
+      "end_line": 1149,
+      "locator": "apps/platform-api/src/modules/tasks/service.ts#L1142-L1149",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "0156-core-server-checks-the-bundle-against-a-built-menu-snapshot-17-19",
       "kind": "git",
       "path": "docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md",
       "start_line": 17,
-      "end_line": 19
+      "end_line": 19,
+      "locator": "docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md#L17-L19",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-297-305",
       "kind": "git",
       "path": "docs/contract/kernel.md",
-      "start_line": 302,
-      "end_line": 310
+      "start_line": 304,
+      "end_line": 312,
+      "locator": "docs/contract/kernel.md#L304-L312",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-297-309",
       "kind": "git",
       "path": "docs/contract/kernel.md",
-      "start_line": 302,
-      "end_line": 314
+      "start_line": 304,
+      "end_line": 316,
+      "locator": "docs/contract/kernel.md#L304-L316",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-297-311",
       "kind": "git",
       "path": "docs/contract/kernel.md",
-      "start_line": 302,
-      "end_line": 316
+      "start_line": 304,
+      "end_line": 318,
+      "locator": "docs/contract/kernel.md#L304-L318",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-305-311",
       "kind": "git",
       "path": "docs/contract/kernel.md",
-      "start_line": 310,
-      "end_line": 316
+      "start_line": 312,
+      "end_line": 318,
+      "locator": "docs/contract/kernel.md#L312-L318",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "kernel-632-648",
       "kind": "git",
       "path": "docs/contract/kernel.md",
-      "start_line": 646,
-      "end_line": 662
+      "start_line": 653,
+      "end_line": 669,
+      "locator": "docs/contract/kernel.md#L653-L669",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "access-request-slot-28-53",
       "kind": "git",
       "path": "packages/feature/bridge/src/access-request-slot.tsx",
       "start_line": 28,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "packages/feature/bridge/src/access-request-slot.tsx#L28-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "access-request-slot-33-53",
       "kind": "git",
       "path": "packages/feature/bridge/src/access-request-slot.tsx",
       "start_line": 33,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "packages/feature/bridge/src/access-request-slot.tsx#L33-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "access-request-slot-56-65",
       "kind": "git",
       "path": "packages/feature/bridge/src/access-request-slot.tsx",
       "start_line": 56,
-      "end_line": 65
+      "end_line": 65,
+      "locator": "packages/feature/bridge/src/access-request-slot.tsx#L56-L65",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "platformprovider-301-310",
       "kind": "git",
       "path": "packages/sdk/kernel/src/platform/PlatformProvider.tsx",
-      "start_line": 301,
-      "end_line": 310
+      "start_line": 304,
+      "end_line": 313,
+      "locator": "packages/sdk/kernel/src/platform/PlatformProvider.tsx#L304-L313",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routeoutlet-52-55",
       "kind": "git",
       "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
       "start_line": 52,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "packages/sdk/shell/src/routing/RouteOutlet.tsx#L52-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "routeoutlet-117-151",
       "kind": "git",
       "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
       "start_line": 117,
-      "end_line": 151
+      "end_line": 151,
+      "locator": "packages/sdk/shell/src/routing/RouteOutlet.tsx#L117-L151",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permissionblockedpanel-8-12",
       "kind": "git",
       "path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
       "start_line": 8,
-      "end_line": 12
+      "end_line": 12,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L8-L12",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-request-target-state",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-target.ts",
       "start_line": 61,
-      "end_line": 87
+      "end_line": 87,
+      "locator": "apps/platform-api/src/modules/permissions/request-target.ts#L61-L87",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "permission-check-request-route",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/routes.ts",
       "start_line": 197,
-      "end_line": 230
+      "end_line": 230,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L197-L230",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-role-floor",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/authorization.ts",
       "start_line": 20,
-      "end_line": 31
+      "end_line": 31,
+      "locator": "apps/platform-api/src/modules/findings/authorization.ts#L20-L31",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-point-checks",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/authorization.ts",
       "start_line": 62,
-      "end_line": 99
+      "end_line": 99,
+      "locator": "apps/platform-api/src/modules/findings/authorization.ts#L62-L99",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-list-role-error",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/list-scope.ts",
       "start_line": 9,
-      "end_line": 22
+      "end_line": 22,
+      "locator": "apps/platform-api/src/modules/findings/list-scope.ts#L9-L22",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-inventory-role-error",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/evidence-inventory.ts",
       "start_line": 27,
-      "end_line": 31
+      "end_line": 31,
+      "locator": "apps/platform-api/src/modules/findings/evidence-inventory.ts#L27-L31",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-point-role-denied",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/authorization.ts",
       "start_line": 49,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "apps/platform-api/src/modules/findings/authorization.ts#L49-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-comments-point-check",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/service-shared.ts",
       "start_line": 75,
-      "end_line": 90
+      "end_line": 90,
+      "locator": "apps/platform-api/src/modules/findings/service-shared.ts#L75-L90",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-comments-read-denial",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/comments.ts",
       "start_line": 92,
-      "end_line": 99
+      "end_line": 99,
+      "locator": "apps/platform-api/src/modules/findings/comments.ts#L92-L99",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "finding-link-task-denial",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 408,
-      "end_line": 424
+      "end_line": 424,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L408-L424",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     }
   ]
 }

@@ -1,0 +1,148 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "database-12"
+      ],
+      "note": "변경 후 Drizzle 정의에 NULL을 허용하는 text 컬럼 `scope_space`(`scopeSpace`)가 추가되었다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:239124f0c8c09b55507d6d97fa3ce2aa800deef7f49b8175c6ed07e49dc215a0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "database-12"
+      ],
+      "note": "새 `space` CHECK 분기는 `saved_view.approve`, NULL이 아니고 `btrim` 후 비어 있지 않은 `scope_space`, 그리고 나열된 다섯 컬럼의 NULL을 요구한다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:239124f0c8c09b55507d6d97fa3ce2aa800deef7f49b8175c6ed07e49dc215a0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "database-12"
+      ],
+      "note": "`managed_system` CHECK 분기는 `scope_space IS NULL`을 요구하고 `scope.read`와 `saved_view.approve`를 제외한다. 이는 선언된 grant 행 제약이며, 서비스의 권한 판정까지 입증하지는 않는다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:239124f0c8c09b55507d6d97fa3ce2aa800deef7f49b8175c6ed07e49dc215a0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "database-12"
+      ],
+      "note": "변경 후 `site`와 `site_room` CHECK 분기 모두에 `scope_space IS NULL`이 추가되었다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:239124f0c8c09b55507d6d97fa3ce2aa800deef7f49b8175c6ed07e49dc215a0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "database-12"
+      ],
+      "note": "Drizzle 인덱스 선언의 컬럼 목록에 `scope_space`가 추가되었고 WHERE 조건은 그대로다. 수동 정규화된 실제 SQL은 제공되지 않았다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:239124f0c8c09b55507d6d97fa3ce2aa800deef7f49b8175c6ed07e49dc215a0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 5,
+      "verdict": "verified",
+      "source_refs": [
+        "database-12"
+      ],
+      "note": "`permission_requests`의 컬럼, 스코프 CHECK, 유니크 인덱스 선언은 변경 전후 동일하며 `requested_scope_space`는 없다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:239124f0c8c09b55507d6d97fa3ce2aa800deef7f49b8175c6ed07e49dc215a0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "database-14"
+      ],
+      "note": "`saved_views`에 `my_menu`가 `boolean NOT NULL DEFAULT false`로 추가되었으며, 제공된 정의의 CHECK와 인덱스는 변경되지 않았다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:239124f0c8c09b55507d6d97fa3ce2aa800deef7f49b8175c6ed07e49dc215a0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "database-15"
+      ],
+      "note": "`usage_events_via_check`의 허용 목록에 `'my-menus'`가 추가되었고 `via IS NULL` 분기는 유지되었다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
+      "proposal_hash": "sha256:239124f0c8c09b55507d6d97fa3ce2aa800deef7f49b8175c6ed07e49dc215a0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`scope_space`, `my_menu`, `usage_events_via_check` 변경을 실제 DB에 반영하는 마이그레이션 SQL. 특히 `permission_grants_active_uq`의 `COALESCE` 처리와 최종 인덱스 키를 확인할 DDL.",
+    "새 CHECK와 충돌하는 기존 행(예: `managed_system` 스코프의 `saved_view.approve` 행)의 존재 여부를 보여 주는 사전 점검 결과와, 충돌 시 데이터 이행 SQL.",
+    "`space` 스코프의 `saved_view.approve` 부여·판정 로직과 라우트, 그리고 `permission_requests` API의 `space` 스코프 요청 지원 여부를 확인할 입력 검증·저장 코드와 테스트.",
+    "`my_menu`를 읽고 쓰는 API 및 저장소 코드와 해당 값을 사용하는 UI 코드.",
+    "`via: 'my-menus'`를 설정해 사용 이벤트를 전송하는 클라이언트 호출부와 서버 입력 검증 코드.",
+    "스키마 변경의 문서 반영 여부를 대조할 수 있는 대상 리비전의 데이터 계약 및 DB 마이그레이션 문서 본문."
+  ]
+}

@@ -2,1018 +2,1471 @@
   "bundle_id": "database",
   "target_doc_id": "server-data/database",
   "repository": "hjung3113/analytics-platform",
-  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "revision": "443b4f65542ee088ec3ac73fd0503a702e085384",
   "locators": [
     {
       "ref": "database-01",
       "kind": "git",
-      "path": "apps/platform-api/docs/04-database-and-migrations.md"
+      "path": "apps/platform-api/docs/04-database-and-migrations.md",
+      "locator": "apps/platform-api/docs/04-database-and-migrations.md",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-02",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/core.ts"
+      "path": "apps/platform-api/src/db/schema/core.ts",
+      "locator": "apps/platform-api/src/db/schema/core.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-03",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/dashboard.ts"
+      "path": "apps/platform-api/src/db/schema/dashboard.ts",
+      "locator": "apps/platform-api/src/db/schema/dashboard.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-04",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/eqv.ts"
+      "path": "apps/platform-api/src/db/schema/eqv.ts",
+      "locator": "apps/platform-api/src/db/schema/eqv.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-05",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/finding.ts"
+      "path": "apps/platform-api/src/db/schema/finding.ts",
+      "locator": "apps/platform-api/src/db/schema/finding.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-06",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/improvement.ts"
+      "path": "apps/platform-api/src/db/schema/improvement.ts",
+      "locator": "apps/platform-api/src/db/schema/improvement.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-07",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/knowledge.ts"
+      "path": "apps/platform-api/src/db/schema/knowledge.ts",
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-08",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/log-datasets.ts"
+      "path": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-09",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/log-explorer.ts"
+      "path": "apps/platform-api/src/db/schema/log-explorer.ts",
+      "locator": "apps/platform-api/src/db/schema/log-explorer.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-10",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts"
+      "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-11",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/log-rules.ts"
+      "path": "apps/platform-api/src/db/schema/log-rules.ts",
+      "locator": "apps/platform-api/src/db/schema/log-rules.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-12",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/permission.ts"
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "locator": "apps/platform-api/src/db/schema/permission.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-13",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/platform-preferences.ts"
+      "path": "apps/platform-api/src/db/schema/platform-preferences.ts",
+      "locator": "apps/platform-api/src/db/schema/platform-preferences.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-14",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/platform-saved-views.ts"
+      "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-15",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/platform.ts"
+      "path": "apps/platform-api/src/db/schema/platform.ts",
+      "locator": "apps/platform-api/src/db/schema/platform.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-16",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/space-links.ts"
+      "path": "apps/platform-api/src/db/schema/space-links.ts",
+      "locator": "apps/platform-api/src/db/schema/space-links.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-17",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/survey-recovery.ts"
+      "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-18",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/survey.ts"
+      "path": "apps/platform-api/src/db/schema/survey.ts",
+      "locator": "apps/platform-api/src/db/schema/survey.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-19",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/task-request.ts"
+      "path": "apps/platform-api/src/db/schema/task-request.ts",
+      "locator": "apps/platform-api/src/db/schema/task-request.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-20",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/task.ts"
+      "path": "apps/platform-api/src/db/schema/task.ts",
+      "locator": "apps/platform-api/src/db/schema/task.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-21",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/voc-cluster.ts"
+      "path": "apps/platform-api/src/db/schema/voc-cluster.ts",
+      "locator": "apps/platform-api/src/db/schema/voc-cluster.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-22",
       "kind": "git",
-      "path": "apps/platform-api/src/db/schema/voc.ts"
+      "path": "apps/platform-api/src/db/schema/voc.ts",
+      "locator": "apps/platform-api/src/db/schema/voc.ts",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-23",
       "kind": "git",
-      "path": "docs/product/features/15-data-contracts.md"
+      "path": "docs/product/features/15-data-contracts.md",
+      "locator": "docs/product/features/15-data-contracts.md",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-highlight-survey-title",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/evidence.ts",
       "start_line": 53,
-      "end_line": 59
+      "end_line": 59,
+      "locator": "apps/platform-api/src/modules/findings/evidence.ts#L53-L59",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-highlight-survey-response",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/evidence.ts",
       "start_line": 397,
-      "end_line": 406
+      "end_line": 406,
+      "locator": "apps/platform-api/src/modules/findings/evidence.ts#L397-L406",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-survey-read-boundary",
       "kind": "git",
       "path": "docs/adr/history/feedbackops/0064-survey-provenance-read-boundary.md",
       "start_line": 54,
-      "end_line": 73
+      "end_line": 73,
+      "locator": "docs/adr/history/feedbackops/0064-survey-provenance-read-boundary.md#L54-L73",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-manual-source-check",
       "kind": "git",
       "path": "apps/platform-api/migrations/0059_survey_finding_provenance.sql",
       "start_line": 144,
-      "end_line": 144
+      "end_line": 144,
+      "locator": "apps/platform-api/migrations/0059_survey_finding_provenance.sql#L144-L144",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-contract-managed-system-columns",
       "kind": "git",
       "path": "docs/product/features/15-data-contracts.md",
       "start_line": 25,
-      "end_line": 39
+      "end_line": 39,
+      "locator": "docs/product/features/15-data-contracts.md#L25-L39",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-managed-system-voc-create-mode",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 419,
-      "end_line": 428
+      "end_line": 428,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L419-L428",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-contract-permission-request-columns",
       "kind": "git",
       "path": "docs/product/features/15-data-contracts.md",
       "start_line": 486,
-      "end_line": 503
+      "end_line": 503,
+      "locator": "docs/product/features/15-data-contracts.md#L486-L503",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-permission-request-scope-columns",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 145,
-      "end_line": 151
+      "start_line": 148,
+      "end_line": 154,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L148-L154",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-contract-entity-link-managed-system",
       "kind": "git",
       "path": "docs/product/features/15-data-contracts.md",
       "start_line": 533,
-      "end_line": 533
+      "end_line": 533,
+      "locator": "docs/product/features/15-data-contracts.md#L533-L533",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-entity-link-managed-system-column",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 507,
-      "end_line": 508
+      "end_line": 508,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L507-L508",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-entity-link-managed-system-check",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 523,
-      "end_line": 527
+      "end_line": 527,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L523-L527",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-contract-entity-link-types",
       "kind": "git",
       "path": "docs/product/features/15-data-contracts.md",
       "start_line": 546,
-      "end_line": 546
+      "end_line": 546,
+      "locator": "docs/product/features/15-data-contracts.md#L546-L546",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-entity-link-tuple-check",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 519,
-      "end_line": 522
+      "end_line": 522,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L519-L522",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-improvement-event-changes",
       "kind": "git",
       "path": "apps/platform-api/src/modules/improvement-items/repositories/item-write.ts",
       "start_line": 155,
-      "end_line": 172
+      "end_line": 172,
+      "locator": "apps/platform-api/src/modules/improvement-items/repositories/item-write.ts#L155-L172",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-catalog-import-job",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 561,
-      "end_line": 607
+      "end_line": 607,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L561-L607",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-catalog-import-resolution",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 653,
-      "end_line": 683
+      "end_line": 683,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L653-L683",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-catalog-import-row",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 609,
-      "end_line": 651
+      "end_line": 651,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L609-L651",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-common-concept",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 979,
-      "end_line": 1010
+      "end_line": 1010,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L979-L1010",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-draft",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1175,
-      "end_line": 1253
+      "end_line": 1253,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1175-L1253",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-draft-review",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1291,
-      "end_line": 1351
+      "end_line": 1351,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1291-L1351",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-draft-revision",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1255,
-      "end_line": 1285
+      "end_line": 1285,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1255-L1285",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-equipment-model",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 102,
-      "end_line": 150
+      "end_line": 150,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L102-L150",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-external-identity-map",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 241,
-      "end_line": 286
+      "end_line": 286,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L241-L286",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-item-assessment-event",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 455,
-      "end_line": 499
+      "end_line": 499,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L455-L499",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-item-counter",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 296,
-      "end_line": 301
+      "end_line": 301,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L296-L301",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-item-event-relation-record",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1127,
-      "end_line": 1168
+      "end_line": 1168,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1127-L1168",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-item-link",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 501,
-      "end_line": 548
+      "end_line": 548,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L501-L548",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-item-revision-evidence",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 411,
-      "end_line": 453
+      "end_line": 453,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L411-L453",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-item-revision-subject",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1084,
-      "end_line": 1121
+      "end_line": 1121,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1084-L1121",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-knowledge-item",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 303,
-      "end_line": 362
+      "end_line": 362,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L303-L362",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-knowledge-item-revision",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 364,
-      "end_line": 409
+      "end_line": 409,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L364-L409",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-model-process",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 152,
-      "end_line": 182
+      "end_line": 182,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L152-L182",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-model-spec-revision",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 689,
-      "end_line": 752
+      "end_line": 752,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L689-L752",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-model-topview-link",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1514,
-      "end_line": 1556
+      "end_line": 1556,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1514-L1556",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-object-access-rule",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1357,
-      "end_line": 1391
+      "end_line": 1391,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1357-L1391",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-process-category",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 66,
-      "end_line": 100
+      "end_line": 100,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L66-L100",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-search-backfill-progress",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1489,
-      "end_line": 1509
+      "end_line": 1509,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1489-L1509",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-search-document",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1403,
-      "end_line": 1429
+      "end_line": 1429,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1403-L1429",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-search-index-pointer",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1465,
-      "end_line": 1486
+      "end_line": 1486,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1465-L1486",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-search-outbox",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1432,
-      "end_line": 1462
+      "end_line": 1462,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1432-L1462",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-software-version",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 184,
-      "end_line": 239
+      "end_line": 239,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L184-L239",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-spec-concept-mapping",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 1012,
-      "end_line": 1080
+      "end_line": 1080,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1012-L1080",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-spec-event",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 790,
-      "end_line": 833
+      "end_line": 833,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L790-L833",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-spec-event-relation",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 835,
-      "end_line": 878
+      "end_line": 878,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L835-L878",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-spec-module",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 754,
-      "end_line": 788
+      "end_line": 788,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L754-L788",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-spec-sw-change",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 886,
-      "end_line": 969
+      "end_line": 969,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L886-L969",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-knowledge-vendor",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
       "start_line": 30,
-      "end_line": 64
+      "end_line": 64,
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L30-L64",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-baseline-event",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 239,
-      "end_line": 272
+      "end_line": 272,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L239-L272",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-dataset",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 34,
-      "end_line": 77
+      "end_line": 77,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L34-L77",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-dataset-candidate",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 121,
-      "end_line": 167
+      "end_line": 167,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L121-L167",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-dataset-revision",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 79,
-      "end_line": 119
+      "end_line": 119,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L79-L119",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-expected-baseline",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 176,
-      "end_line": 234
+      "end_line": 234,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L176-L234",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-regression-suite",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 280,
-      "end_line": 315
+      "end_line": 315,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L280-L315",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-suite-review-label",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 408,
-      "end_line": 448
+      "end_line": 448,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L408-L448",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-suite-run",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 317,
-      "end_line": 347
+      "end_line": 347,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L317-L347",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-datasets-suite-run-item",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-datasets.ts",
       "start_line": 349,
-      "end_line": 402
+      "end_line": 402,
+      "locator": "apps/platform-api/src/db/schema/log-datasets.ts#L349-L402",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-explorer-investigation",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-explorer.ts",
       "start_line": 16,
-      "end_line": 58
+      "end_line": 58,
+      "locator": "apps/platform-api/src/db/schema/log-explorer.ts#L16-L58",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-attempt-diagnostic",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 793,
-      "end_line": 811
+      "end_line": 811,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L793-L811",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-attempt-diagnostic-item",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 813,
-      "end_line": 835
+      "end_line": 835,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L813-L835",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-attempt-opinion",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 468,
-      "end_line": 514
+      "end_line": 514,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L468-L514",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-development-event",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 77,
-      "end_line": 112
+      "end_line": 112,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L77-L112",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-development-project",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 36,
-      "end_line": 74
+      "end_line": 74,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L36-L74",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-excerpt-reader",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 517,
-      "end_line": 538
+      "end_line": 538,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L517-L538",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-execution-attempt",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 277,
-      "end_line": 330
+      "end_line": 330,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L277-L330",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-execution-request",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 192,
-      "end_line": 275
+      "end_line": 275,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L192-L275",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-gate-decision",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 546,
-      "end_line": 590
+      "end_line": 590,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L546-L590",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-queue-settings",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 434,
-      "end_line": 461
+      "end_line": 461,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L434-L461",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-round-comment",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 719,
-      "end_line": 734
+      "end_line": 734,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L719-L734",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-round-evidence-ref",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 596,
-      "end_line": 633
+      "end_line": 633,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L596-L633",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-rule-result",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 332,
-      "end_line": 367
+      "end_line": 367,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L332-L367",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-rule-result-evidence",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 373,
-      "end_line": 396
+      "end_line": 396,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L373-L396",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-rule-result-excerpt",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 399,
-      "end_line": 431
+      "end_line": 431,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L399-L431",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-validation-issue",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 636,
-      "end_line": 656
+      "end_line": 656,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L636-L656",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-validation-issue-comment",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 702,
-      "end_line": 717
+      "end_line": 717,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L702-L717",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-validation-issue-event",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 736,
-      "end_line": 755
+      "end_line": 755,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L736-L755",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-validation-issue-evidence-ref",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 685,
-      "end_line": 700
+      "end_line": 700,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L685-L700",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-validation-issue-occurrence",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 658,
-      "end_line": 683
+      "end_line": 683,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L658-L683",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-validation-issue-transition",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 762,
-      "end_line": 790
+      "end_line": 790,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L762-L790",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-lifecycle-validation-round",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-lifecycle.ts",
       "start_line": 114,
-      "end_line": 181
+      "end_line": 181,
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L114-L181",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-rules-catalog-report",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-rules.ts",
       "start_line": 29,
-      "end_line": 76
+      "end_line": 76,
+      "locator": "apps/platform-api/src/db/schema/log-rules.ts#L29-L76",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-rules-rule",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-rules.ts",
       "start_line": 118,
-      "end_line": 150
+      "end_line": 150,
+      "locator": "apps/platform-api/src/db/schema/log-rules.ts#L118-L150",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-rules-rule-set-revision",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-rules.ts",
       "start_line": 78,
-      "end_line": 116
+      "end_line": 116,
+      "locator": "apps/platform-api/src/db/schema/log-rules.ts#L78-L116",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-log-rules-rule-target",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/log-rules.ts",
       "start_line": 152,
-      "end_line": 183
+      "end_line": 183,
+      "locator": "apps/platform-api/src/db/schema/log-rules.ts#L152-L183",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-finding-response-bindings",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 280,
-      "end_line": 310
+      "end_line": 310,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L280-L310",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-highlight-response-bindings",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 312,
-      "end_line": 355
+      "end_line": 355,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L312-L355",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-outcome-follow-up-decisions",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 236,
-      "end_line": 277
+      "end_line": 277,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L236-L277",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-outcome-recovery-history",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
       "start_line": 54,
-      "end_line": 89
+      "end_line": 89,
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts#L54-L89",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-outcome-recovery-identities",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
       "start_line": 17,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts#L17-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-outcome-recovery-presentations",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
       "start_line": 90,
-      "end_line": 114
+      "end_line": 114,
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts#L90-L114",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-survey-questions",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 76,
-      "end_line": 130
+      "end_line": 130,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L76-L130",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-survey-response-answers",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 159,
-      "end_line": 193
+      "end_line": 193,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L159-L193",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-survey-response-excerpt-approvals",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 195,
-      "end_line": 234
+      "end_line": 234,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L195-L234",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-survey-responses",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 132,
-      "end_line": 157
+      "end_line": 157,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L132-L157",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-survey-surveys",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 23,
-      "end_line": 74
+      "end_line": 74,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L23-L74",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-no-follow-up-decisions",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 763,
-      "end_line": 787
+      "end_line": 787,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L763-L787",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-public-update-review-candidates",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 327,
-      "end_line": 379
+      "end_line": 379,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L327-L379",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-reporter-facing-status-transitions",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 524,
-      "end_line": 551
+      "end_line": 551,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L524-L551",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-attachments",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 436,
-      "end_line": 498
+      "end_line": 498,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L436-L498",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-cluster-autogen-shadow-candidates",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 239,
-      "end_line": 283
+      "end_line": 283,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L239-L283",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-cluster-suggestion-admissions",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 637,
-      "end_line": 660
+      "end_line": 660,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L637-L660",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-cluster-suggestion-counters",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 620,
-      "end_line": 635
+      "end_line": 635,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L620-L635",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-cluster-suggestion-cursors",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 662,
-      "end_line": 685
+      "end_line": 685,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L662-L685",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-cluster-suggestions",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 555,
-      "end_line": 618
+      "end_line": 618,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L555-L618",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-embeddings",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 134,
-      "end_line": 170
+      "end_line": 170,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L134-L170",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-internal-comments",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 409,
-      "end_line": 425
+      "end_line": 425,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L409-L425",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-permission-decisions-seed-fixture",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 507,
-      "end_line": 515
+      "end_line": 515,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L507-L515",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-public-updates",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 289,
-      "end_line": 325
+      "end_line": 325,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L289-L325",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-recommendation-decisions",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 182,
-      "end_line": 232
+      "end_line": 232,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L182-L232",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-reporter-replies",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 386,
-      "end_line": 402
+      "end_line": 402,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L386-L402",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-similarity-preview-budgets",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 735,
-      "end_line": 760
+      "end_line": 760,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L735-L760",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-voc-similarity-preview-requests",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 688,
-      "end_line": 734
+      "end_line": 734,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L688-L734",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-vocs",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc.ts",
       "start_line": 53,
-      "end_line": 127
+      "end_line": 127,
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L53-L127",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-cluster-voc-cluster-members",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc-cluster.ts",
       "start_line": 65,
-      "end_line": 83
+      "end_line": 83,
+      "locator": "apps/platform-api/src/db/schema/voc-cluster.ts#L65-L83",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-table-voc-cluster-voc-clusters",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/voc-cluster.ts",
       "start_line": 18,
-      "end_line": 63
+      "end_line": 63,
+      "locator": "apps/platform-api/src/db/schema/voc-cluster.ts#L18-L63",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-contract-vocs-columns",
       "kind": "git",
       "path": "docs/product/features/15-data-contracts.md",
       "start_line": 149,
-      "end_line": 170
+      "end_line": 170,
+      "locator": "docs/product/features/15-data-contracts.md#L149-L170",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-contract-voc-clusters-member-count",
       "kind": "git",
       "path": "docs/product/features/15-data-contracts.md",
       "start_line": 266,
-      "end_line": 283
+      "end_line": 283,
+      "locator": "docs/product/features/15-data-contracts.md#L266-L283",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-nav-counts",
       "kind": "git",
       "path": "apps/platform-api/src/modules/nav/service.ts",
       "start_line": 46,
-      "end_line": 78
+      "end_line": 78,
+      "locator": "apps/platform-api/src/modules/nav/service.ts#L46-L78",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-nav-voc-batch",
       "kind": "git",
       "path": "apps/platform-api/src/modules/voc/read/list.ts",
       "start_line": 55,
-      "end_line": 94
+      "end_line": 94,
+      "locator": "apps/platform-api/src/modules/voc/read/list.ts#L55-L94",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-nav-voc-predicate",
       "kind": "git",
       "path": "apps/platform-api/src/modules/voc/read/repository-list.ts",
       "start_line": 130,
-      "end_line": 135
+      "end_line": 135,
+      "locator": "apps/platform-api/src/modules/voc/read/repository-list.ts#L130-L135",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-nav-voc-count-query",
       "kind": "git",
       "path": "apps/platform-api/src/modules/voc/read/repository-list.ts",
       "start_line": 166,
-      "end_line": 173
+      "end_line": 173,
+      "locator": "apps/platform-api/src/modules/voc/read/repository-list.ts#L166-L173",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-nav-voc-follow-up-roots",
       "kind": "git",
       "path": "apps/platform-api/src/modules/voc/read-projections.ts",
       "start_line": 6,
-      "end_line": 21
+      "end_line": 21,
+      "locator": "apps/platform-api/src/modules/voc/read-projections.ts#L6-L21",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-nav-cluster-count-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
       "start_line": 292,
-      "end_line": 296
+      "end_line": 296,
+      "locator": "apps/platform-api/src/modules/voc-clusters/service.ts#L292-L296",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-nav-cluster-count-query",
       "kind": "git",
       "path": "apps/platform-api/src/modules/voc-clusters/repo.ts",
       "start_line": 234,
-      "end_line": 243
+      "end_line": 243,
+      "locator": "apps/platform-api/src/modules/voc-clusters/repo.ts#L234-L243",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-permission-check-route",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/routes.ts",
       "start_line": 197,
-      "end_line": 230
+      "end_line": 230,
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L197-L230",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-permission-check-service-delegation",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-service.ts",
       "start_line": 921,
-      "end_line": 924
+      "end_line": 924,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L921-L924",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-permission-check-target-state",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-target.ts",
       "start_line": 61,
-      "end_line": 87
+      "end_line": 87,
+      "locator": "apps/platform-api/src/modules/permissions/request-target.ts#L61-L87",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-permission-check-open-request-query",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/request-target.ts",
       "start_line": 17,
-      "end_line": 39
+      "end_line": 39,
+      "locator": "apps/platform-api/src/modules/permissions/request-target.ts#L17-L39",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     },
     {
       "ref": "database-permission-requests-table-name",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 135,
-      "end_line": 140
+      "start_line": 138,
+      "end_line": 143,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L138-L143",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "443b4f65542ee088ec3ac73fd0503a702e085384"
     }
   ]
 }
