@@ -1,0 +1,63 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "`cycle-time` 메뉴의 `analytics.cycle.dist`에서 `paramKeys`가 `[]`에서 `[\"tableEquipment\"]`로 변경된 것이 확인됩니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:2cc104fc99ea7735a0de81a402a33f2ab4d83e103fde52c0f1302433de349e67",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "`paramKeys`를 제외한 모든 계약 필드가 base와 head에서 동일합니다. 권한과 스코프는 계약에 선언된 값이며, 실제 서버의 집행 여부는 이 자료로 확인할 수 없습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:2cc104fc99ea7735a0de81a402a33f2ab4d83e103fde52c0f1302433de349e67",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "`analytics.cycle.export`, `analytics.cycle.kpi`, `analytics.cycle.slow`, `analytics.cycle.trend`의 계약 정의는 모두 base와 head에서 동일합니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:2cc104fc99ea7735a0de81a402a33f2ab4d83e103fde52c0f1302433de349e67",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`tableEquipment`의 타입, 허용 값, 필수 여부를 명시하는 요청 스키마 또는 입력 검증 코드",
+    "`tableEquipment`가 결과 필터링이나 분포 계산에 어떻게 반영되는지 보여 주는 서버 핸들러 및 쿼리 구현",
+    "`tableEquipment`를 생략한 기존 클라이언트 호출의 호환성을 확인하는 회귀 테스트",
+    "`tableEquipment`를 전달하는 프런트엔드 컴포넌트, 라우트 또는 이벤트 처리 코드",
+    "위치만 제공된 `apps/platform-api/docs/04-database-and-migrations.md`의 관련 본문과 DB 스키마 또는 마이그레이션 영향 확인 자료",
+    "대상 리비전의 배포 기록과 런타임 테스트 결과"
+  ]
+}
