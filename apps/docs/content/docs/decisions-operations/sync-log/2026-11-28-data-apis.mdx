@@ -1,0 +1,132 @@
+---
+title: "2026-11-28 근거 변경 · data-apis"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 73d45a113827888cdf94c73dde678ad394b2d253
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 2fc1c61 → 73d45a1 (커밋 125개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 영향 없음
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 0 / 이동 1 / 그대로 54
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 검토 필요
+  - API · 변경 1 / 이동 0 / 그대로 0
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 128
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 0 / 그대로 7
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 53
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 18
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 23 / 이동 36 / 그대로 88
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 6
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 1 / 그대로 10
+- **platform&#45;foundation&#47;permissions** · 영향 없음
+  - 기타 · 변경 0 / 이동 9 / 그대로 35
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 30
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 119
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 23
+- **server&#45;data&#47;server&#45;connection** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 0 / 이동 4 / 그대로 54
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 0 / 이동 2 / 그대로 42
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 8
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;analysis&#45;layout&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md&#35;L643
+  - GLOSSARY&#46;md&#35;L646
+  - GLOSSARY&#46;md&#35;L649
+  - GLOSSARY&#46;md&#35;L652
+  - GLOSSARY&#46;md&#35;L655
+  - GLOSSARY&#46;md&#35;L658
+  - GLOSSARY&#46;md&#35;L661
+  - GLOSSARY&#46;md&#35;L664
+  - GLOSSARY&#46;md&#35;L667
+  - GLOSSARY&#46;md&#35;L670
+  - GLOSSARY&#46;md&#35;L673
+  - GLOSSARY&#46;md&#35;L676
+  - GLOSSARY&#46;md&#35;L679
+  - GLOSSARY&#46;md&#35;L682
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;analysis&#45;layout&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - &#46;github&#47;pull&#95;request&#95;template&#46;md&#35;L7&#45;L11 &#8594; &#46;github&#47;pull&#95;request&#95;template&#46;md&#35;L9&#45;L12
+  - &#46;github&#47;pull&#95;request&#95;template&#46;md&#35;L7&#45;L15 &#8594; &#46;github&#47;pull&#95;request&#95;template&#46;md&#35;L9&#45;L16
+  - docs&#47;adr&#47;0063&#45;consumer&#45;owned&#45;chart&#45;pieces&#45;and&#45;unbounded&#45;drill&#46;md&#35;L3&#45;L11
+  - docs&#47;contract&#47;components&#46;md&#35;L718&#45;L732 &#8594; docs&#47;contract&#47;components&#46;md&#35;L743&#45;L757
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - &#46;github&#47;pull&#95;request&#95;template&#46;md&#35;L1&#45;L18 &#8594; &#46;github&#47;pull&#95;request&#95;template&#46;md&#35;L1&#45;L19
+  - docs&#47;guides&#47;first&#45;menu&#45;screen&#46;md&#35;L13&#45;L46
+  - docs&#47;guides&#47;first&#45;menu&#45;screen&#46;md&#35;L7&#45;L36
+  - docs&#47;guides&#47;standalone&#45;start&#45;kit&#46;md&#35;L24&#45;L30
+  - docs&#47;guides&#47;standalone&#45;start&#45;kit&#46;md&#35;L3&#45;L19
+  - menus&#47;AGENTS&#46;md&#35;L5&#45;L9
+  - menus&#47;log&#45;dev&#47;AGENTS&#46;md&#35;L1&#45;L6 &#8594; menus&#47;log&#45;dev&#47;AGENTS&#46;md&#35;L1&#45;L5
+  - menus&#47;log&#45;dev&#47;log&#45;analysis&#47;package&#46;json&#35;L2&#45;L14
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;menu&#45;composition&#46;mdx · cited evidence changed
+  - docs&#47;adr&#47;0063&#45;consumer&#45;owned&#45;chart&#45;pieces&#45;and&#45;unbounded&#45;drill&#46;md&#35;L3&#45;L11
+  - docs&#47;contract&#47;layout&#46;md&#35;L325&#45;L331 &#8594; docs&#47;contract&#47;layout&#46;md&#35;L327&#45;L335
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L334&#45;L351 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L337&#45;L359
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;adr&#47;0063&#45;consumer&#45;owned&#45;chart&#45;pieces&#45;and&#45;unbounded&#45;drill&#46;md&#35;L3&#45;L11
+  - docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L16
+  - docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L22
+  - docs&#47;contract&#47;chart&#46;md&#35;L363&#45;L367 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L381&#45;L385
+  - menus&#47;mars&#47;analytics&#47;src&#47;index&#46;ts&#35;L44&#45;L48 &#8594; menus&#47;mars&#47;analytics&#47;src&#47;index&#46;ts&#35;L44&#45;L49
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L329&#45;L369 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L332&#45;L378
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L334&#45;L351 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L337&#45;L359
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L403&#45;L442 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L413&#45;L453
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- portal&#45;endpoints 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;contract&#45;schemas&#47;endpoints&#46;json&#46; 관련 커밋&#58; e3a2247 feat&#40;&#35;2747 &#35;2748&#41;&#58; 표 열 종류 기본값&#183;고정 열 1px 경계&#40;B&#41;와 표 칸으로 분석 선택&#40;C&#41; &#40;&#35;3063&#41; &#40;PR &#35;3063&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="73d45a113827888cdf94c73dde678ad394b2d253" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 73d45a1에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### 엔드포인트 파라미터 변경
+- &#96;analytics&#46;cycle&#46;dist&#96; 엔드포인트&#40;menuId &#96;cycle&#45;time&#96;&#41;의 &#96;paramKeys&#96;가 빈 배열에서 &#96;&#91;&#34;tableEquipment&#34;&#93;&#96;로 변경되어 &#96;tableEquipment&#96; 파라미터 키가 계약에 추가되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="73d45a113827888cdf94c73dde678ad394b2d253" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 전후 스키마에서 &#96;analytics&#46;cycle&#46;dist&#96;의 &#96;menuId&#96;는 &#96;cycle&#45;time&#96;으로 유지되며&#44; &#96;paramKeys&#96;는 &#96;&#91;&#93;&#96;에서 &#96;&#91;&#34;tableEquipment&#34;&#93;&#96;로 바뀌었습니다&#46;
+- &#96;analytics&#46;cycle&#46;dist&#96;의 permission&#40;&#96;analytics&#58;view&#96;&#41;&#44; requiresScope&#40;true&#41;&#44; context 항목&#44; requiredContext&#40;&#96;time&#96;&#44; &#96;roomNames&#96;&#41;&#44; kinds&#44; limits&#40;maxHours 744&#41;&#44; mergeTimeDomain&#40;true&#41;은 이전과 동일합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="73d45a113827888cdf94c73dde678ad394b2d253" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 권한 선언&#40;&#96;analytics&#58;view&#96;&#41;&#44; &#96;requiresScope&#58; true&#96;&#44; &#96;context&#96;&#44; 필수 컨텍스트&#40;&#96;time&#96;&#44; &#96;roomNames&#96;&#41;&#44; &#96;kinds&#96;&#44; &#96;maxHours&#58; 744&#96;&#44; &#96;mergeTimeDomain&#58; true&#96;는 모두 변경 전후 스키마에서 동일합니다&#46;
+
+### 미확인
+- &#96;tableEquipment&#96; 파라미터의 타입&#44; 필수 여부&#44; 허용 값 및 의미는 소스에 정의되어 있지 않습니다&#46;
+- &#96;tableEquipment&#96; 추가가 서버 핸들러&#44; 캐시 키&#44; 클라이언트 SDK 호출 측에 미치는 영향은 제공된 소스만으로 확인할 수 없습니다&#46;
+- 변경된 계약이 배포되었거나 런타임 테스트로 검증되었는지는 확인되지 않았습니다&#46;
+- &#96;portal&#45;db&#45;guide&#96;&#40;apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#41;는 위치 정보만 제공되어 이번 변경과의 관련성을 판단할 수 없습니다&#46;
+- &#96;tableEquipment&#96;의 타입&#44; 필수 여부&#44; 허용 값&#44; 필터링 의미를 명시한 요청 스키마 또는 검증 코드
+- &#96;tableEquipment&#96;을 서버 핸들러에서 처리하는 방식과 캐시 키에 반영하는지 여부를 보여 주는 코드&#44; 그리고 클라이언트 SDK 호출부의 타입 정의 또는 테스트
+- 변경된 계약의 배포 여부를 보여 주는 배포 기록과 실제 요청 처리를 검증한 런타임 테스트 결과
+- &#96;portal&#45;db&#45;guide&#96;는 경로만 제공되었으므로&#44; 이번 변경과의 관련성을 판단하는 데 필요한 &#96;apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#96;의 해당 리비전 본문
+
+</details>

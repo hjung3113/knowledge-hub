@@ -1,0 +1,33 @@
+{
+  "doc_id": "data-apis",
+  "bundle_id": "data-apis-index",
+  "title": "데이터 API 엔드포인트 계약 변경 요약",
+  "status": "draft",
+  "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+  "sections": [
+    {
+      "heading": "엔드포인트 파라미터 변경",
+      "claims": [
+        {
+          "text": "`analytics.cycle.dist` 엔드포인트(menuId `cycle-time`)의 `paramKeys`가 빈 배열에서 `[\"tableEquipment\"]`로 변경되어 `tableEquipment` 파라미터 키가 계약에 추가되었습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "`analytics.cycle.dist`의 permission(`analytics:view`), requiresScope(true), context 항목, requiredContext(`time`, `roomNames`), kinds, limits(maxHours 744), mergeTimeDomain(true)은 이전과 동일합니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`tableEquipment` 파라미터의 타입, 필수 여부, 허용 값 및 의미는 소스에 정의되어 있지 않습니다.",
+    "`tableEquipment` 추가가 서버 핸들러, 캐시 키, 클라이언트 SDK 호출 측에 미치는 영향은 제공된 소스만으로 확인할 수 없습니다.",
+    "변경된 계약이 배포되었거나 런타임 테스트로 검증되었는지는 확인되지 않았습니다.",
+    "`portal-db-guide`(apps/platform-api/docs/04-database-and-migrations.md)는 위치 정보만 제공되어 이번 변경과의 관련성을 판단할 수 없습니다."
+  ],
+  "review_required": true
+}
