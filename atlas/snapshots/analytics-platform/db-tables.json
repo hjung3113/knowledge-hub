@@ -2,7 +2,7 @@
   "snapshot": {
     "kind": "db_schema",
     "repository": "hjung3113/analytics-platform",
-    "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+    "revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
     "locator": "apps/platform-api/src/db/schema",
     "extraction": "regex over drizzle pgSchema(...).table('name', ...) declarations; views, enums and migration-only objects are not included",
     "entry_count": 158
@@ -541,7 +541,7 @@
     {
       "schema": "permission",
       "table": "permission_denies",
-      "locator": "apps/platform-api/src/db/schema/permission.ts#L111"
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L114"
     },
     {
       "schema": "permission",
@@ -566,7 +566,7 @@
     {
       "schema": "permission",
       "table": "permission_requests",
-      "locator": "apps/platform-api/src/db/schema/permission.ts#L138"
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L141"
     },
     {
       "schema": "platform",
@@ -586,32 +586,32 @@
     {
       "schema": "platform",
       "table": "saved_view_defaults",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L128"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L129"
     },
     {
       "schema": "platform",
       "table": "saved_view_group_members",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L95"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L96"
     },
     {
       "schema": "platform",
       "table": "saved_view_group_shares",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L114"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L115"
     },
     {
       "schema": "platform",
       "table": "saved_view_groups",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L78"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L79"
     },
     {
       "schema": "platform",
       "table": "saved_view_imports",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L147"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L148"
     },
     {
       "schema": "platform",
       "table": "saved_view_people",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L65"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L66"
     },
     {
       "schema": "platform",

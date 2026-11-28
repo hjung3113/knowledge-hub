@@ -1,0 +1,46 @@
+{
+  "doc_id": "data-apis",
+  "bundle_id": "data-apis-index",
+  "title": "데이터 API 엔드포인트 계약 변경 요약",
+  "status": "draft",
+  "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+  "sections": [
+    {
+      "heading": "변경된 엔드포인트 계약",
+      "claims": [
+        {
+          "text": "`analytics.cycle.dist`(menuId `cycle-time`)의 `paramKeys`가 빈 배열(`[]`)에서 `[\"tableEquipment\"]`로 변경되어, 계약상 `tableEquipment` 파라미터 키가 새로 추가되었습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "`analytics.cycle.dist`의 나머지 계약 필드는 base와 head에서 동일합니다. `permission`은 `analytics:view`, `requiresScope`는 true이고, `requiredContext`는 `time`, `roomNames`입니다. `kinds`는 `collection`, `processing_delay`, `coverage`이며, `limits.maxHours`는 744, `mergeTimeDomain`은 true입니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "동일 메뉴 내 다른 엔드포인트",
+      "claims": [
+        {
+          "text": "같은 `cycle-time` 메뉴의 `analytics.cycle.export`, `analytics.cycle.kpi`, `analytics.cycle.slow`, `analytics.cycle.trend` 항목은 base와 head에서 동일한 정의를 유지합니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`tableEquipment` 파라미터의 타입, 허용 값, 필수 여부는 `endpoints.json` 발췌에 정의되어 있지 않습니다.",
+    "서버 측 `analytics.cycle.dist` 핸들러가 `tableEquipment`를 어떻게 해석하는지, 결과 필터링이나 분포 계산 방식이 어떻게 달라지는지는 확인할 수 없습니다.",
+    "기존 클라이언트가 `tableEquipment` 없이 호출할 때의 호환성 영향은 확인되지 않았습니다.",
+    "`tableEquipment`를 전달하는 프런트엔드 컴포넌트, 라우트, 이벤트는 제공된 소스에서 확인되지 않습니다.",
+    "`portal-db-guide`(apps/platform-api/docs/04-database-and-migrations.md)는 위치 정보만 제공되어, 이번 변경과 관련된 DB 또는 마이그레이션 영향은 판단할 수 없습니다.",
+    "이 변경의 배포 여부와 런타임 테스트 검증 여부는 소스만으로 확인할 수 없습니다."
+  ],
+  "review_required": true
+}

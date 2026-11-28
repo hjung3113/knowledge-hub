@@ -1,0 +1,114 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-loader"
+      ],
+      "note": "변경 후 다섯 번째 인자 scope가 기본값을 갖습니다. 생략하면 scopeKind 필터에 이전과 같은 'managed_system'이 사용됩니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:0e7b31704fb87da71f54f74783c9539704b547535aa4d42f9bea99e5fbe24463",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-loader"
+      ],
+      "note": "grant 쿼리의 scopeKind 비교값이 고정 문자열 'managed_system'에서 scope.kind로 바뀌었습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:0e7b31704fb87da71f54f74783c9539704b547535aa4d42f9bea99e5fbe24463",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-loader"
+      ],
+      "note": "grant 쿼리의 SELECT는 'space'일 때만 scopeSpace를 space로 추가하고, 'managed_system'일 때는 기존 grantColumns만 선택합니다. 최종 반환값에 space가 남는지는 이 발췌로 확인할 수 없습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:0e7b31704fb87da71f54f74783c9539704b547535aa4d42f9bea99e5fbe24463",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-loader"
+      ],
+      "note": "deny 쿼리의 네 조건은 그대로이며 scope를 참조하지 않습니다. 두 버전 모두 withRoleExclusion의 결과를 반환합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:0e7b31704fb87da71f54f74783c9539704b547535aa4d42f9bea99e5fbe24463",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-loader"
+      ],
+      "note": "같은 함수의 발췌 위치가 변경 전 L394–L427, 변경 후 L408–L442로 표시됩니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:0e7b31704fb87da71f54f74783c9539704b547535aa4d42f9bea99e5fbe24463",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "permission-denies-table"
+      ],
+      "note": "변경 전후 메타데이터에는 정의 위치가 L111에서 L114로 바뀌고 스키마명 permission과 테이블명 permission_denies는 유지된 것으로 표시됩니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "e7e66c4adc35366de44e24b35a895c334a9ddbd2",
+      "proposal_hash": "sha256:0e7b31704fb87da71f54f74783c9539704b547535aa4d42f9bea99e5fbe24463",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "대상 리비전에서 { kind: 'space' }를 전달하는 호출부와 Finding 권한 판정까지의 호출 경로를 보여 주는 소스 원문",
+    "쿼리에서 선택한 space 필드가 최종 반환값에 유지되는지 확인할 수 있는 DenyAndGrantRows 타입 선언과 withRoleExclusion 구현",
+    "permissionGrants.scopeSpace의 정의와 scopeKind에 'space'가 허용되는지 확인할 수 있는 스키마 및 마이그레이션 원문",
+    "space 범위에서 deny 조회가 scope를 참조하지 않는 것이 의도된 정책인지 확인할 수 있는 권한 명세 또는 계약 테스트",
+    "permission.ts의 정의 위치가 세 줄 뒤로 바뀐 원인을 확인할 수 있는 해당 정의 앞부분의 변경 전후 diff",
+    "대상 리비전의 권한 관련 테스트 실행 결과와 배포 여부를 확인할 수 있는 CI 및 배포 기록"
+  ]
+}
