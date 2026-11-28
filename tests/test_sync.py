@@ -1785,6 +1785,17 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(git(self.remote, "show", "-s", "--format=%P", latest + "^"), f"{first} {default}")
         self.assertIn("title: Default", git(self.remote, "show", f"{latest}:{DOCS / 'shared.mdx'}"))
 
+    def test_gates_do_not_inherit_this_runs_inputs(self):
+        run_env = {"SYNC_INSPECT_DIGEST": "sha256:" + "0" * 64, "HUB_INSPECT_SHA": "f" * 40,
+                   "HUB_DRAFT_RESULT": "success", "HUB_DEFAULT_BRANCH": "main",
+                   "ANTHROPIC_API_KEY": "fixture", "OPENAI_API_KEY": "fixture",
+                   "GITHUB_STEP_SUMMARY": "/tmp/summary.md", "RUN_DIR": "/tmp/run"}
+        with patch.dict(os.environ, run_env), patch("automation.sync.publish.subprocess.run") as run:
+            Runner(ROOT).gates()
+        for call in run.call_args_list:
+            self.assertFalse(set(run_env) & set(call.kwargs["env"]), call.args)
+            self.assertIn("PATH", call.kwargs["env"])
+
     def test_write_credentials_are_only_available_to_push_and_gh(self):
         workflow = yaml.safe_load((ROOT / ".github/workflows/docs-sync.yml").read_text())
         checkout = workflow["jobs"]["publish"]["steps"][0]
