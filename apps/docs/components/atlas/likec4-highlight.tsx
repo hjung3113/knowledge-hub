@@ -28,9 +28,9 @@ const diagramStyles = `
     opacity: var(--hub-likec4-context-opacity);
   }
   /* LikeC4 1.61.1 also opens relationship previews on a hover timer.
-     Keep its details available after explicit edge selection. */
+     Override the inline display style until an edge is selected. */
   .likec4-root:not(:has(.react-flow__edge.selected)) > .nowheel:has(.mantine-ScrollArea-root[data-autosize]) {
-    display: none;
+    display: none !important;
   }
   @media (prefers-reduced-motion: reduce) {
     .likec4-root :is(.react-flow__node,.react-flow__edge),
