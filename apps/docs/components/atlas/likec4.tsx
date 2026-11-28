@@ -19,8 +19,16 @@ const PlatformView = dynamic(() => import('./platform.generated').then((module) 
   ssr: false,
   loading: DiagramLoading,
 });
+const ConnectionHighlight = dynamic(() => import('./likec4-highlight').then((module) => module.ConnectionHighlight), {
+  ssr: false,
+});
 
-type LikeC4Props = { label: string; frame?: 'tall' | 'dense'; children?: ReactNode } & (
+type LikeC4Props = {
+  label: string;
+  frame?: 'tall' | 'dense';
+  interaction?: 'focus' | 'browser';
+  children?: ReactNode;
+} & (
   | { model?: 'sample'; viewId: SampleViewId }
   | { model: 'platform'; viewId: PlatformViewId }
 );
@@ -32,6 +40,17 @@ const frameSizes = {
 };
 
 const mobileQuery = '(width < 40rem)';
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia(reducedMotionQuery).matches;
+}
 
 function subscribeToMobile(onChange: () => void) {
   const query = window.matchMedia(mobileQuery);
@@ -49,21 +68,45 @@ const viewProps = {
   pannable: true,
   zoomable: true,
   controls: true,
-  browser: { controls: true, reactFlowProps: { zoomOnScroll: false, preventScrolling: false } },
-  reactFlowProps: { zoomOnScroll: false, preventScrolling: false, nodesFocusable: true },
+  enableRelationshipDetails: true,
+  enableRelationshipBrowser: false,
+  reactFlowProps: {
+    zoomOnScroll: false,
+    panOnScroll: false,
+    preventScrolling: false,
+    nodesFocusable: true,
+    edgesFocusable: true,
+  },
+};
+
+const modelBrowser = {
+  controls: true,
+  reactFlowProps: { zoomOnScroll: false, preventScrolling: false },
 };
 
 export function LikeC4(props: LikeC4Props) {
   const theme = useDiagramTheme();
   const mobile = useSyncExternalStore(subscribeToMobile, isMobile, () => true);
+  const reducedMotion = useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion, () => false);
   const [open, setOpen] = useState(false);
   const disclosure = mobile && props.model === 'platform';
   const evidence = <Fragment key="evidence">{props.children}</Fragment>;
+  const focusMode = props.interaction === 'focus';
+  const interactionProps = {
+    browser: focusMode ? false as const : modelBrowser,
+    enableFocusMode: focusMode && !reducedMotion,
+    reactFlowProps: {
+      ...viewProps.reactFlowProps,
+      // Relationship details still need edge selection with native focus disabled.
+      elementsSelectable: focusMode || undefined,
+    },
+  };
+  const highlight = <ConnectionHighlight key={`${props.model}:${props.viewId}`} stationaryFocus={focusMode && reducedMotion} />;
   const diagram = (
-    <div role="region" aria-label={props.label} className={`not-prose relative min-w-0 rounded-lg border bg-fd-card ${frameSizes[props.frame ?? 'standard']}`}>
+    <div role="region" aria-label={props.label} className={`hub-likec4-diagram not-prose relative min-w-0 rounded-lg border bg-fd-card ${frameSizes[props.frame ?? 'standard']}`}>
       {disclosure && !open ? null : theme ? (props.model === 'platform'
-        ? <PlatformView {...viewProps} colorScheme={theme} viewId={props.viewId} />
-        : <SampleView {...viewProps} colorScheme={theme} viewId={props.viewId} />
+        ? <PlatformView {...viewProps} {...interactionProps} colorScheme={theme} viewId={props.viewId}>{highlight}</PlatformView>
+        : <SampleView {...viewProps} {...interactionProps} colorScheme={theme} viewId={props.viewId}>{highlight}</SampleView>
       ) : <DiagramLoading />}
       <noscript>
         <p className="p-4 text-fd-muted-foreground">도식을 보려면 자바스크립트를 켜 주세요.</p>

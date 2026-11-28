@@ -9,6 +9,7 @@ import { act, createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 import { erOverview } from '../lib/er-overview.mjs';
+import { fitDiagram } from '../lib/mermaid-sizing.mjs';
 
 const content = new URL('../content/docs/', import.meta.url);
 const findingErd = frontmatter(readFileSync(new URL('features/finding/erd.mdx', content), 'utf8')).content;
@@ -23,8 +24,8 @@ const storybook = {
 // Exercise the actual TSX components with the installed test runner.
 const hooks = registerHooks({
   resolve(specifier, context, next) {
-    if (context.parentURL?.startsWith(atlas) && specifier === '@/lib/er-overview.mjs') {
-      return next(new URL('../lib/er-overview.mjs', import.meta.url).href, context);
+    if (context.parentURL?.startsWith(atlas) && specifier.startsWith('@/lib/') && specifier.endsWith('.mjs')) {
+      return next(new URL('../' + specifier.slice(2), import.meta.url).href, context);
     }
     if (context.parentURL?.startsWith(atlas) && specifier === '@/lib/component-snapshots') {
       return { url: `data:text/javascript,${encodeURIComponent(
@@ -194,12 +195,22 @@ test('Finding ERD overview keeps table names and relationships without attribute
   assert.doesNotMatch(overview, /(?:\s\{$|\b(?:PK|FK)\b|workspace_id)/m);
 });
 
-test('Mermaid fits the frame width without capping height or upscaling and opens at natural size', async (t) => {
+test('Mermaid fits each axis and caps zoom at 2×', () => {
+  const diagram = { width: 1200, height: 900 };
+  assert.equal(fitDiagram(diagram, { width: 640, height: 480 }), 8 / 15);
+  assert.equal(fitDiagram(diagram, { width: 600, height: 700 }), 0.5);
+  assert.equal(fitDiagram(diagram, { width: 600, height: 360 }), 0.4);
+  assert.equal(fitDiagram(diagram, { width: 1500, height: 1200 }), 1.25);
+  assert.equal(fitDiagram(diagram, { width: 3000, height: 2500 }), 2);
+  assert.equal(fitDiagram(diagram, { width: 0, height: 0 }), 1);
+});
+
+test('Mermaid fits the frame width without capping height and opens fitted to the dialog', async (t) => {
   const { window } = new JSDOM('<main></main>', { pretendToBeVisual: true });
   let resizeOverview;
   const globals = {
     window, document: window.document, navigator: window.navigator,
-    DOMParser: window.DOMParser, MutationObserver: window.MutationObserver,
+    DOMParser: window.DOMParser, XMLSerializer: window.XMLSerializer, MutationObserver: window.MutationObserver,
     ResizeObserver: class {
       constructor(callback) { resizeOverview = callback; }
       observe() {}
@@ -216,7 +227,24 @@ test('Mermaid fits the frame width without capping height or upscaling and opens
   }
   const { default: mermaid } = await import('mermaid');
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 1200 900" width="100%"></svg>';
-  const detailSvg = svg.replace('1200 900', '3400 1800');
+  const route = btoa(JSON.stringify([{ x: 0, y: 0 }, { x: 20, y: 20 }, { x: 40, y: 10 }]));
+  const curvedPath = 'M0,0C10,5,30,10,40,10';
+  const fallbackRoutes = [
+    '%', '', btoa('{'), btoa('{}'), btoa('[]'), btoa('[{"x":0,"y":0}]'),
+    btoa('[{"x":0,"y":0},null]'), btoa('[{"x":0,"y":0},{"x":40}]'),
+    btoa('[{"x":0,"y":0},{"x":1e309,"y":10}]'),
+    btoa('[{"x":0,"y":0},{"x":40,"y":"10"}]'),
+    btoa('[{"x":0,"y":1},{"x":40,"y":10}]'),
+    btoa('[{"x":0,"y":0},{"x":40,"y":11}]'),
+  ];
+  const erFixture = readFileSync(new URL('fixtures/mermaid-er-relationships.svg', import.meta.url), 'utf8');
+  const detailSvg = svg.replace('1200 900', '3400 1800').replace('</svg>',
+    fallbackRoutes.map((data) => `<path class="relationshipLine" data-fallback="" data-points="${data}" d="${curvedPath}"
+      marker-start="url(#start)" marker-end="url(#end)"></path>`).join('') +
+    `<path class="relationshipLine" data-points="${route}" d="${curvedPath}"></path>` +
+    erFixture +
+    '<foreignObject><div xmlns="http://www.w3.org/1999/xhtml">workspace_id,<br>request_id</div></foreignObject></svg>');
+  const initialize = t.mock.method(mermaid, 'initialize');
   const render = t.mock.method(mermaid, 'render', async (_id, chart) => ({
     svg: chart.includes('uuid workspace_id FK') ? detailSvg : svg,
   }));
@@ -239,6 +267,17 @@ test('Mermaid fits the frame width without capping height or upscaling and opens
       ['축소', '확대', '화면에 맞춤', '닫기']);
     assert.equal(document.getElementById(dialog.getAttribute('aria-labelledby')).textContent, 'Finding 시퀀스');
     assert.equal(decodeURIComponent(image.getAttribute('src').split(',')[1]), svg);
+    // Accent paint reaches shapes Mermaid nests one group deeper (double circle, multi-line state title).
+    const themeCss = initialize.mock.calls.at(-1).arguments[0].themeCSS;
+    const paintSelectors = (property) => themeCss.match(new RegExp(`([^}]+)\\{\\s*${property}: var\\(--atlas-node-${property}\\)`))[1].trim();
+    const shapes = new JSDOM(`<svg xmlns="http://www.w3.org/2000/svg">
+      <g class="node atlas-accent"><g class="label-container"><circle id="outer"></circle><circle id="inner"></circle></g></g>
+      <g class="node atlas-accent"><g><rect id="title" class="title-state"></rect></g></g>
+      <g class="node"><g class="label-container"><circle id="plain"></circle></g></g></svg>`).window.document;
+    for (const property of ['fill', 'stroke']) {
+      const painted = [...shapes.querySelectorAll(paintSelectors(property))].map((shape) => shape.id);
+      assert.deepEqual(painted.filter((id) => ['outer', 'inner', 'title', 'plain'].includes(id)).sort(), ['inner', 'outer', 'title']);
+    }
     const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
     const art = inline.querySelector('svg').parentElement;
     assert.equal(art.style.inlineSize, '1200px');
@@ -269,10 +308,7 @@ test('Mermaid fits the frame width without capping height or upscaling and opens
       dialog.open = false;
       dialog.dispatchEvent(new window.Event('close'));
     };
-    Object.defineProperties(expanded, {
-      clientWidth: { value: 600 },
-      clientHeight: { value: 360 },
-    });
+    expanded.getBoundingClientRect = () => new window.DOMRect(0, 0, 600, 360);
     expanded.scrollTo = (x, y) => {
       expanded.scrollLeft = x;
       expanded.scrollTop = y;
@@ -283,11 +319,11 @@ test('Mermaid fits the frame width without capping height or upscaling and opens
     assert.equal(dialog.open, true);
     assert.equal(document.activeElement, close);
     assert.deepEqual([expanded.scrollLeft, expanded.scrollTop], [0, 0]);
-    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['1200px', '900px']);
+    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['480px', '360px']);
     await act(async () => zoomIn.click());
-    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['1500px', '1125px']);
+    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['600px', '450px']);
     await act(async () => zoomOut.click());
-    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['1200px', '900px']);
+    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['480px', '360px']);
     expanded.scrollTo(25, 65);
     await act(async () => fit.click());
     assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['480px', '360px']);
@@ -300,7 +336,7 @@ test('Mermaid fits the frame width without capping height or upscaling and opens
     assert.equal(document.activeElement, opener);
 
     await act(async () => opener.click());
-    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['1200px', '900px']);
+    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['480px', '360px']);
     close.click();
     assert.equal(dialog.open, false);
     assert.equal(document.activeElement, opener);
@@ -311,8 +347,35 @@ test('Mermaid fits the frame width without capping height or upscaling and opens
     assert.doesNotMatch(overviewCall.arguments[1], /uuid workspace_id FK/);
     assert.match(detailCall.arguments[1], /uuid workspace_id FK/);
     assert.equal(art.style.inlineSize, '1200px');
-    assert.equal(decodeURIComponent(image.getAttribute('src').split(',')[1]), detailSvg);
-    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['3400px', '1800px']);
+    const expandedSvg = decodeURIComponent(image.getAttribute('src').split(',')[1]);
+    const expandedXml = new window.DOMParser().parseFromString(expandedSvg, 'image/svg+xml');
+    assert.equal(expandedXml.querySelector('parsererror'), null);
+    const fallbackPaths = [...expandedXml.querySelectorAll('[data-fallback]')];
+    assert.equal(fallbackPaths.length, fallbackRoutes.length);
+    for (const path of fallbackPaths) {
+      assert.equal(path.getAttribute('d'), curvedPath);
+      assert.equal(path.getAttribute('marker-start'), 'url(#start)');
+      assert.equal(path.getAttribute('marker-end'), 'url(#end)');
+    }
+    assert.equal(expandedXml.querySelector(`[data-points="${route}"]`).getAttribute('d'), 'M0,0L20,20L40,10');
+    const fixtureXml = new window.DOMParser().parseFromString(erFixture, 'image/svg+xml');
+    const original = fixtureXml.querySelector('path.relationshipLine');
+    const straightened = expandedXml.getElementById(original.id);
+    assert.match(original.getAttribute('d'), /[CQ]/);
+    assert.doesNotMatch(straightened.getAttribute('d'), /[CQ]/);
+    assert.equal(straightened.getAttribute('d').split('L')[0], original.getAttribute('d').split('L')[0]);
+    assert.equal(straightened.getAttribute('d').split('L').at(-1), original.getAttribute('d').split('L').at(-1));
+    for (const name of ['marker-start', 'marker-end']) {
+      assert.match(original.getAttribute(name), /^url\(#/);
+      assert.equal(straightened.getAttribute(name), original.getAttribute(name));
+    }
+    assert.equal(expandedXml.querySelector('br').previousSibling.textContent, 'workspace_id,');
+    expanded.getBoundingClientRect = () => new window.DOMRect(0, 0, 5100, 3600);
+    await act(async () => opener.click());
+    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['5100px', '2700px']);
+    expanded.getBoundingClientRect = () => new window.DOMRect(0, 0, 9000, 5000);
+    await act(async () => fit.click());
+    assert.deepEqual([image.style.inlineSize, image.style.blockSize], ['6800px', '3600px']);
   } finally {
     await act(async () => root.unmount());
     window.close();

@@ -144,7 +144,9 @@ Use the [Finding overview](../apps/docs/content/docs/features/finding/overview.m
 5. Under the lifecycle heading, draw the initial state and supported transitions in a Mermaid `stateDiagram-v2` fence. Give it an `accTitle` for the inline and expanded views. Cite the initial state and transitions in the accompanying text, and link defined terms to the portal glossary. Describe feature relationships supported by the pinned sources. Use a separate confirmation section for disagreements, with a citation for each side.
 6. Link to the feature's trace, flow, ERD, components and database reference where available.
 
-For each factual statement, cite an exact pinned Git locator in the spec or add the locator before regenerating the bundle. Check both diagrams inline and expanded at 1280 CSS px, with labels at least 14 CSS px and no mid-word wrapping.
+When a diagram has more than nine nodes, split it into smaller diagrams or draw the main path and put the full list in a table, as in the [VOC lifecycle](../apps/docs/content/docs/features/voc/overview.mdx). Use straight or orthogonal connectors and keep edge labels short. Nodes are neutral by default. In flowcharts and state diagrams, use `class Start atlas-accent` to highlight a start state or key node by its ID. Apply the class to at most two nodes per diagram.
+
+For each factual statement, cite an exact pinned Git locator in the spec or add the locator before regenerating the bundle. Check both diagrams inline and expanded at 1280 CSS px in light and dark mode. Aim for 14 CSS px node text and 12 CSS px edge labels, with no mid-word wrapping. Database reference ERDs use 14–16 CSS px for all inline labels. Keep column names on one line and break composite relationship labels only between complete columns.
 
 ## Regenerate and check
 

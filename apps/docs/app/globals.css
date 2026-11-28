@@ -565,6 +565,8 @@
 
 .hub-mermaid-overview { padding: 1rem; }
 
+.hub-mermaid-overview-er { overflow: auto; }
+
 .hub-mermaid-note {
   padding: 0 1rem 0.75rem;
   color: var(--color-fd-muted-foreground);
@@ -572,6 +574,8 @@
 }
 
 .hub-mermaid-scroll {
+  display: flex;
+  flex-direction: column;
   min-inline-size: 0;
   min-block-size: 0;
   overflow: auto;
@@ -597,7 +601,10 @@
 
 .hub-mermaid-scroll > img {
   display: block;
+  flex: none;
   max-inline-size: none;
+  /* Auto margins center each axis only when it has spare space. */
+  margin: auto;
 }
 
 .hub-mermaid-dialog {
@@ -614,6 +621,10 @@
 .hub-mermaid-dialog[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+}
+
+.hub-likec4-diagram {
+  --hub-likec4-context-opacity: 0.88;
 }
 
 .hub-likec4-disclosure {
