@@ -1,0 +1,44 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "변경 전후 스키마에서 `analytics.cycle.dist`의 `menuId`는 `cycle-time`으로 유지되며, `paramKeys`는 `[]`에서 `[\"tableEquipment\"]`로 바뀌었습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:d84e00025ddc252c2c917991b13aa629e63e6fd98b1e1c211c0c0910a6251d08",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "권한 선언(`analytics:view`), `requiresScope: true`, `context`, 필수 컨텍스트(`time`, `roomNames`), `kinds`, `maxHours: 744`, `mergeTimeDomain: true`는 모두 변경 전후 스키마에서 동일합니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:d84e00025ddc252c2c917991b13aa629e63e6fd98b1e1c211c0c0910a6251d08",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`tableEquipment`의 타입, 필수 여부, 허용 값, 필터링 의미를 명시한 요청 스키마 또는 검증 코드",
+    "`tableEquipment`을 서버 핸들러에서 처리하는 방식과 캐시 키에 반영하는지 여부를 보여 주는 코드, 그리고 클라이언트 SDK 호출부의 타입 정의 또는 테스트",
+    "변경된 계약의 배포 여부를 보여 주는 배포 기록과 실제 요청 처리를 검증한 런타임 테스트 결과",
+    "`portal-db-guide`는 경로만 제공되었으므로, 이번 변경과의 관련성을 판단하는 데 필요한 `apps/platform-api/docs/04-database-and-migrations.md`의 해당 리비전 본문"
+  ]
+}

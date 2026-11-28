@@ -1,0 +1,230 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 전후를 비교하면 «분석 조건과 분석 보드»에 차트 패널 관련 용어가 추가됐고, 기존 정의를 유지한 채 «기준»과 «나누기 기준»에 구분 문장이 덧붙었다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«기준» 항목에 드릴의 분류 축은 «나누기 기준», 목표·한계를 그린 선은 «기준선»이라는 문장이 추가됐다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«나누기 기준» 항목에 설정형 차트가 데이터를 나누는 차원과 드릴 단계가 결과를 나누는 축을 구별하는 문장이 추가됐다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 정의는 `PanelSettingsDrawer`의 진입점과 오른쪽 배치를 명시하고, 설정형 차트는 매핑·모양·연결을, 코드 패널은 연결만 편집한다고 설명한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«매핑» 정의는 차트 종류 선택, 지표·기준 필드 배치, 종류가 정하는 X축, 누르기·키보드·끌기의 동등한 결과를 명시한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«모양» 정의에 초안 종류별 행 표시, 선택 즉시 저장, 출력 불변이 명시되며 열거한 다섯 행의 정의가 모두 추가됐다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "다섯 행의 요약이 원문과 일치한다. 원문은 영역 채우기의 «켬»이 모든 선을 채운다고도 명시한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 «연결» 구역은 입력이 받을 출력과 받는 방식, 따라가기·붙잡기를 편집하며, 화면 표기 목록의 관계 맺기 동작과 명시적으로 구별된다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 5,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집은 세 방식의 효과, 새 연결의 기본값, 거르기 연결만으로 닫히는 순환의 저장 전 거절을 명시한다. 실제 집행 위치나 «무시»의 코드 값은 확인되지 않는다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "«종류로 만들기»의 진입점, 선택 항목, 기본 제목 «지표 · 기준»이 새 정의와 일치한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집에 두 코드 식별자, `chartFields` 선언, 1단계의 차트당 지표 하나, 지표 버전에서 온 값의 «공식 지표» 배지가 명시됐다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 정의는 `SmallMultiplesGrid`를 같은 축을 쓰는 작은 차트 칸으로 여러 대상을 비교하는 격자로 설명한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 정의는 `referenceMarks`를 직교 축의 선 또는 구간 표시로 설명하고 차트 «기준»과 드릴의 «나누기 기준»에서 구별한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "73d45a113827888cdf94c73dde678ad394b2d253",
+      "proposal_hash": "sha256:70cce4cf4a0d54771716f3fb71f3240ab9a621d2911fde6223706f2422783dc0",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "대상 리비전에서 링크된 Components의 `PanelSettingsDrawer` 절, Chart §16, Kernel §21.1의 본문이 없어 용어집과 계약의 일치 여부를 확인할 수 없다.",
+    "같은 리비전의 `PanelSettingsDrawer`, `ChartMeasureDeclaration`, `ChartConfig.measures`, `SmallMultiplesGrid`, `referenceMarks` 선언과 공개 내보내기가 없어 실제 제공 여부와 시그니처를 확인할 수 없다.",
+    "받는 방식의 저장 스키마와 검증 코드·테스트가 없어 «무시»가 별도 코드 값인지와 거르기 순환을 클라이언트·서버 중 어디에서 거절하는지 확인할 수 없다."
+  ]
+}
