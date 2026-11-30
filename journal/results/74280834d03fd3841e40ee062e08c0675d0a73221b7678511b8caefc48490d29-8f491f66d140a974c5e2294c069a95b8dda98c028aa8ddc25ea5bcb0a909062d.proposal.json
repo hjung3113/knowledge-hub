@@ -1,0 +1,74 @@
+{
+  "doc_id": "data-apis",
+  "bundle_id": "data-apis-index",
+  "title": "데이터 API 엔드포인트 계약 변경 요약",
+  "status": "draft",
+  "source_revision": "afb089ae60715a300f4574175cb859df3f635607",
+  "sections": [
+    {
+      "heading": "analytics.cycle.dist 파라미터 변경",
+      "claims": [
+        {
+          "text": "analytics.cycle.dist의 paramKeys가 빈 배열에서 [\"tableEquipment\"]로 변경되었습니다. permission, context, requiredContext, kinds, limits(maxHours 744), mergeTimeDomain 값은 그대로입니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "hwTime 엔드포인트 컨텍스트 계약 변경",
+      "claims": [
+        {
+          "text": "기존 hwTime 엔드포인트 10개(boundHistory, distribution, equipmentDays, exportRows, levelRows, matrix, motionStats, runs, tableRows, trend)의 context에 \"line\": \"apply\"가 추가되었습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "위 hwTime 엔드포인트들에 새 필드 requiredAnyContext가 추가되었으며 값은 [\"roomNames\", \"line\", \"prcGroup\", \"condition\", \"selection\"]입니다. 이전 버전에는 이 필드가 없었습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "hwTime 엔드포인트들의 paramKeys, permission(analytics:view), requiresScope(true), kinds, mergeTimeDomain(true) 및 hwTime.exportRows의 limits(maxRows 120)는 변경되지 않았습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "신규 엔드포인트 hwTime.hierarchy",
+      "claims": [
+        {
+          "text": "새 엔드포인트 hwTime.hierarchy가 추가되었습니다. menuId는 hw-time, paramKeys는 빈 배열, permission은 analytics:view, requiresScope는 true입니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "hwTime.hierarchy의 context는 time, roomNames, line, prcGroup, condition, selection을 apply하며, requiredAnyContext는 다른 hwTime 엔드포인트와 동일한 [\"roomNames\", \"line\", \"prcGroup\", \"condition\", \"selection\"]입니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "hwTime.hierarchy의 kinds는 collection, processing_delay, coverage이고, limits는 정의되지 않았으며, 다른 hwTime 엔드포인트와 달리 mergeTimeDomain이 false입니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "requiredAnyContext 필드가 런타임에서 어떻게 검증·적용되는지(예: 나열된 컨텍스트 중 최소 하나가 필요하다는 의미인지, 미충족 시 동작)는 제공된 소스에서 확인할 수 없습니다.",
+    "analytics.cycle.dist의 tableEquipment 파라미터의 타입, 의미, 필수 여부는 소스에서 확인할 수 없습니다.",
+    "hwTime.hierarchy의 실제 HTTP 라우트, 요청/응답 타입은 제공된 소스에 없습니다.",
+    "line 컨텍스트 추가가 기존 hwTime 클라이언트 호출이나 SDK 생성 코드에 미치는 영향은 확인되지 않았습니다.",
+    "portal-db-guide(apps/platform-api/docs/04-database-and-migrations.md)는 위치 정보만 제공되어 이번 변경과의 관련성을 판단할 수 없습니다."
+  ],
+  "review_required": true
+}
