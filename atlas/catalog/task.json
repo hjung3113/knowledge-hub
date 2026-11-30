@@ -14,6 +14,7 @@
       },
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-menu-group-12-16",
         "task-menu-30-37",
         "task-menu-57-64"
       ],
@@ -95,6 +96,7 @@
       },
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-list-screen-103-108",
         "task-atlas-list-185-204",
         "task-atlas-list-243-252"
       ],
@@ -122,16 +124,19 @@
       "id": "task_board_screen",
       "kind": "screen",
       "title": "TaskBoardScreen",
-      "description": "Loads board data and the selected Task, and issues status moves through the shared mutation hook.",
+      "description": "Calls separate hooks for board cards and summary counts, reads the selected Task, and issues status moves through the shared mutation hook.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-board-screen-172-178",
         "task-components-266",
         "task-atlas-board-257-270",
         "task-atlas-board-298-310",
-        "task-atlas-board-443-488"
+        "task-atlas-board-443-488",
+        "task-atlas-fix1-board-calls-236-245",
+        "task-atlas-fix1-board-summary-call-244-245"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -141,15 +146,35 @@
       "id": "task_board_data",
       "kind": "component",
       "title": "useTaskBoardData",
-      "description": "Builds paginated status column reads and separate summary queries using the first-page total.",
+      "description": "Reads paginated status columns or, for other groupings, fetches the open set page by page.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-board-data-147-177",
         "task-atlas-fix1-usetaskboarddata-159-167",
+        "task-atlas-fix1-board-column-126-137",
         "task-atlas-boarddata-103-121",
-        "task-atlas-boarddata-225-242"
+        "task-atlas-fix1-list-all-tasks-13-33"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_summary",
+      "kind": "component",
+      "title": "useTaskBoardSummary",
+      "description": "Reads the first-page totals for all, unassigned and doing using the board scope.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-board-summary-253-260",
+        "task-atlas-fix1-board-summary-query-225-249",
+        "task-atlas-fix1-board-summary-call-244-245"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -165,6 +190,7 @@
       },
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-detail-parts-166-175",
         "task-components-267",
         "task-components-268",
         "task-detail-372-397",
@@ -179,12 +205,13 @@
       "id": "task_status_transition",
       "kind": "component",
       "title": "useTaskStatusTransition",
-      "description": "Supplies the current updated_at and a newly minted idempotency key to updateTaskStatus.",
+      "description": "Supplies the stored Task updated_at and a newly minted idempotency key to updateTaskStatus.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-status-transition-134-136",
         "task-atlas-transition-329-333"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
@@ -201,6 +228,7 @@
       },
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-list-transport-19-37",
         "task-components-271"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
@@ -397,6 +425,7 @@
       },
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-list-scope-8-14",
         "task-scope-15-29",
         "task-components-275"
       ],
@@ -529,7 +558,50 @@
       "status": "verified",
       "evidence_refs": [
         "task-atlas-vocref-36-70",
-        "task-atlas-service-580-592"
+        "task-atlas-service-580-592",
+        "task-atlas-fix1-source-voc-wiring-818-824",
+        "task-components-302",
+        "task-atlas-fix1-voc-reader-wiring-57-71",
+        "task-atlas-fix1-voc-reference-reader-36-51",
+        "task-atlas-fix1-voc-detail-pool-57-62",
+        "task-atlas-fix1-voc-reference-gate-44-60"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_endpoint_check",
+      "kind": "use_case",
+      "title": "canReadEndpoint",
+      "description": "Resolves the endpoint permission subject against the pool and delegates the read check to the VOC provider.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-endpoint-check-761-770",
+        "task-atlas-fix1-endpoint-pool-725-736",
+        "task-atlas-fix1-source-voc-wiring-818-824",
+        "task-atlas-fix1-voc-reference-gate-44-60"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_endpoint_provider",
+      "kind": "use_case",
+      "title": "vocEntityLinkProvider.canRead",
+      "description": "Passes the endpoint’s reporter and Managed System into canReadVocAsSource using the pool-bound CheckService.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-voc-endpoint-provider-8-17",
+        "task-atlas-fix1-endpoint-pool-725-736",
+        "task-atlas-fix1-check-pool-603-605"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -545,23 +617,25 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-atlas-vocdetail-57-95"
+        "task-atlas-vocdetail-57-95",
+        "task-atlas-fix1-voc-detail-pool-57-62"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "task_voc_replay_check",
+      "id": "task_voc_source_check",
       "kind": "use_case",
       "title": "canReadVocAsSource",
-      "description": "On a replay with an allowed VOC in the stored response, the reporter passes directly; all other actors need voc.read inside the transaction.",
+      "description": "Allows the reporter directly. Other actors need voc.read on the VOC’s Managed System.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "status": "verified",
       "evidence_refs": [
         "task-atlas-vocauth-68-86",
+        "task-atlas-fix1-voc-endpoint-provider-8-17",
         "task-atlas-service-1008-1022"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
@@ -729,7 +803,10 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-atlas-taskschema-63-90"
+        "task-atlas-taskschema-63-90",
+        "task-atlas-repo-428-460",
+        "task-atlas-repo-255-268",
+        "task-atlas-repo-157-171"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -845,7 +922,9 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-components-285"
+        "task-atlas-fix1-audit-record-38-42",
+        "task-components-285",
+        "task-atlas-service-976-989"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -910,7 +989,8 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-components-288"
+        "task-components-288",
+        "task-atlas-fix1-audit-columns-252-270"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -942,7 +1022,8 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-components-290"
+        "task-components-290",
+        "task-atlas-repo-523-587"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -958,7 +1039,12 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-components-291"
+        "task-components-291",
+        "task-atlas-repo-393-407",
+        "task-atlas-repo-318-360",
+        "task-atlas-vocrec-67-74",
+        "task-components-306",
+        "task-atlas-vocrow-14-35"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -990,7 +1076,9 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-components-292"
+        "task-components-292",
+        "task-components-297",
+        "task-components-309"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -1038,7 +1126,8 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-components-295"
+        "task-components-295",
+        "task-atlas-fix1-recovery-identity-columns-17-29"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -1054,7 +1143,8 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-components-296"
+        "task-components-296",
+        "task-atlas-fix1-recovery-history-columns-47-61"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -1258,16 +1348,47 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
+      "id": "task_board_screen-calls-task_board_summary",
+      "kind": "calls",
+      "to": "task_board_summary",
+      "description": "Calls the separate summary hook with the board scope.",
+      "from": "task_board_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-board-summary-call-244-245"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
       "id": "task_board_data-calls-task_list_transport",
       "kind": "calls",
       "to": "task_list_transport",
-      "description": "Requests status column pages and individual summary counts.",
+      "description": "Reads paginated status columns or, for other groupings, fetches the open set page by page.",
       "from": "task_board_data",
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-fix1-board-data-147-177",
         "task-atlas-fix1-usetaskboarddata-159-167",
+        "task-atlas-fix1-board-column-126-137",
         "task-atlas-boarddata-103-121",
-        "task-atlas-boarddata-225-242"
+        "task-atlas-fix1-list-all-tasks-13-33"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_summary-calls-task_list_transport",
+      "kind": "calls",
+      "to": "task_list_transport",
+      "description": "Requests one row for each scoped summary and uses the first-page total.",
+      "from": "task_board_summary",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-board-summary-253-260",
+        "task-atlas-fix1-board-summary-query-225-249"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -1451,7 +1572,8 @@
       "from": "task_patch_transport",
       "status": "verified",
       "evidence_refs": [
-        "task-atlas-client-72-83"
+        "task-atlas-client-72-83",
+        "task-atlas-fix1-client-101-118"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -1797,7 +1919,12 @@
       "status": "verified",
       "evidence_refs": [
         "task-atlas-service-580-592",
-        "task-components-306"
+        "task-components-306",
+        "task-atlas-fix1-source-voc-wiring-818-824",
+        "task-components-302",
+        "task-atlas-fix1-voc-reader-wiring-57-71",
+        "task-atlas-fix1-voc-reference-reader-36-51",
+        "task-atlas-fix1-voc-detail-pool-57-62"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -1813,6 +1940,53 @@
       "evidence_refs": [
         "task-atlas-vocref-36-70",
         "task-atlas-vocdetail-57-95"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_reference-calls-task_voc_endpoint_check",
+      "kind": "calls",
+      "to": "task_voc_endpoint_check",
+      "description": "Checks endpoint readability only for full VOC access and returns hidden on denial.",
+      "from": "task_voc_reference",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-voc-reference-gate-44-60",
+        "task-atlas-fix1-endpoint-check-761-770"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_endpoint_check-calls-task_voc_endpoint_provider",
+      "kind": "calls",
+      "to": "task_voc_endpoint_provider",
+      "description": "Resolves the VOC permission subject against the pool and invokes the selected provider if the subject exists.",
+      "from": "task_voc_endpoint_check",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-endpoint-check-761-770",
+        "task-atlas-fix1-endpoint-pool-725-736",
+        "task-atlas-fix1-voc-endpoint-provider-8-17"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_endpoint_provider-calls-task_voc_source_check",
+      "kind": "calls",
+      "to": "task_voc_source_check",
+      "description": "Checks the source rule with the VOC reporter and Managed System through the pool-bound service.",
+      "from": "task_voc_endpoint_provider",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-voc-endpoint-provider-8-17",
+        "task-atlas-vocauth-68-86",
+        "task-atlas-fix1-check-pool-603-605"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -2113,13 +2287,15 @@
       "id": "permission_check-calls-task_capability_loader",
       "kind": "calls",
       "to": "task_capability_loader",
-      "description": "Reads via loadCapabilityRows directly or through the Task list’s per-read wrapper.",
+      "description": "Reads permission rows through the pool or the supplied transaction. The Task list can supply its per-read memoizer.",
       "from": "permission_check",
       "status": "verified",
       "evidence_refs": [
         "task-components-275",
         "task-components-312",
-        "task-scope-15-29"
+        "task-scope-15-29",
+        "task-atlas-fix1-check-pool-603-605",
+        "task-atlas-fix1-voc-endpoint-provider-8-17"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -2182,9 +2358,9 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "task_patch_service-calls-task_voc_replay_check",
+      "id": "task_patch_service-calls-task_voc_source_check",
       "kind": "calls",
-      "to": "task_voc_replay_check",
+      "to": "task_voc_source_check",
       "description": "Checks current read access after locking a visible stored VOC.",
       "from": "task_patch_service",
       "status": "verified",
@@ -2196,15 +2372,18 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "task_voc_replay_check-calls-permission_check",
+      "id": "task_voc_source_check-calls-permission_check",
       "kind": "calls",
       "to": "permission_check",
-      "description": "The reporter passes directly. Other actors are checked for voc.read on the VOC system using the transaction.",
-      "from": "task_voc_replay_check",
+      "description": "For actors other than the reporter, checks voc.read on the VOC system. The fresh provider uses the pool and PATCH replay passes its transaction.",
+      "from": "task_voc_source_check",
       "status": "verified",
       "evidence_refs": [
+        "task-atlas-vocauth-68-86",
+        "task-atlas-fix1-voc-endpoint-provider-8-17",
+        "task-atlas-fix1-check-pool-603-605",
         "task-atlas-service-1008-1022",
-        "task-atlas-vocauth-68-86"
+        "task-components-312"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -2281,7 +2460,7 @@
         "task-atlas-service-951-975",
         "task-atlas-queuemig-73-81",
         "task-atlas-pgmig-220-220",
-        "task-atlas-patchtest-588-665"
+        "task-atlas-patchtest-243-269"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",

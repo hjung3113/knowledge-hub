@@ -316,7 +316,7 @@ model {
           catalogId 'task'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/tasks/src/index.ts#L30-L37
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/tasks/src/index.ts#L12-L16
         task_list_route = component '/flow/task-list' {
           style { color trace-frontend; shape browser }
           metadata {
@@ -355,7 +355,7 @@ model {
             catalogId 'task_list_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx#L185-L204
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx#L103-L108
         }
         task_feature_board = component 'FeatureTaskBoard' {
           style { color trace-frontend; shape browser }
@@ -371,7 +371,7 @@ model {
             catalogId 'task_board_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx#L236-L244
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx#L172-L178
         }
         task_board_data = component 'useTaskBoardData' {
           style { color trace-frontend; shape browser }
@@ -379,7 +379,15 @@ model {
             catalogId 'task_board_data'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts#L159-L167
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts#L147-L177
+        }
+        task_board_summary = component 'useTaskBoardSummary' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'task_board_summary'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts#L253-L260
         }
         task_detail_parts = component 'useTaskDetailParts' {
           style { color trace-frontend; shape browser }
@@ -387,7 +395,7 @@ model {
             catalogId 'task_detail_parts'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx#L186-L190
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx#L166-L175
         }
         task_status_transition = component 'useTaskStatusTransition' {
           style { color trace-frontend; shape browser }
@@ -395,7 +403,7 @@ model {
             catalogId 'task_status_transition'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts#L329-L333
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts#L134-L136
         }
         task_list_transport = component 'listTasks' {
           style { color trace-frontend; shape browser }
@@ -403,7 +411,7 @@ model {
             catalogId 'task_list_transport'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/tasks.ts#L38-L62
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/tasks.ts#L19-L37
         }
         task_detail_transport = component 'getTask' {
           style { color trace-frontend; shape browser }
@@ -988,7 +996,7 @@ model {
           catalogId 'task_list_scope'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/tasks/list-scope.ts#L15-L29
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/tasks/list-scope.ts#L8-L14
       }
       task_candidate_systems = component 'listPrimaryManagedSystemIds' {
         style { color trace-backend; shape rectangle }
@@ -1054,6 +1062,22 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/reference.ts#L36-L70
       }
+      task_voc_endpoint_check = component 'canReadEndpoint' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'task_voc_endpoint_check'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/entity-links/service.ts#L761-L770
+      }
+      task_voc_endpoint_provider = component 'vocEntityLinkProvider.canRead' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'task_voc_endpoint_provider'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/entity-link-provider.ts#L8-L17
+      }
       task_voc_access = component 'resolveVocAccess' {
         style { color trace-backend; shape rectangle }
         metadata {
@@ -1062,10 +1086,11 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L57-L95
       }
-      task_voc_replay_check = component 'canReadVocAsSource' {
+      task_voc_source_check = component 'canReadVocAsSource' {
+        description '신고자는 바로 허용하고, 그 외에는 VOC 관리 시스템의 voc.read 권한을 확인합니다.'
         style { color trace-backend; shape rectangle }
         metadata {
-          catalogId 'task_voc_replay_check'
+          catalogId 'task_voc_source_check'
           evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/authorization.ts#L68-L86
@@ -1597,13 +1622,15 @@ model {
   platform.platform_web.task.task_feature_board -> platform.platform_web.task.task_board_screen '렌더링'
   platform.platform_web.task.task_list_screen -> platform.platform_web.task.task_list_transport '필터 · 커서'
   platform.platform_web.task.task_board_screen -> platform.platform_web.task.task_board_data '보드 데이터 요청'
-  platform.platform_web.task.task_board_data -> platform.platform_web.task.task_list_transport '열 · 요약 조회'
+  platform.platform_web.task.task_board_data -> platform.platform_web.task.task_list_transport '상태별 열 · 열린 Task 조회'
+  platform.platform_web.task.task_board_screen -> platform.platform_web.task.task_board_summary '요약 건수 요청'
+  platform.platform_web.task.task_board_summary -> platform.platform_web.task.task_list_transport '첫 페이지의 전체 건수 조회'
   platform.platform_web.task.task_list_screen -> platform.platform_web.task.task_detail_transport '선택한 Task 조회'
   platform.platform_web.task.task_board_screen -> platform.platform_web.task.task_detail_transport '선택한 Task 조회'
   platform.platform_web.task.task_detail_parts -> platform.platform_web.task.task_detail_transport '서랍 상세 조회'
   platform.platform_web.task.task_board_screen -> platform.platform_web.task.task_status_transition '카드 이동 · 다음 상태'
   platform.platform_web.task.task_detail_parts -> platform.platform_web.task.task_status_transition '권한 있는 상태 선택'
-  platform.platform_web.task.task_status_transition -> platform.platform_web.task.task_patch_transport '현재 시각 · 새 멱등 키'
+  platform.platform_web.task.task_status_transition -> platform.platform_web.task.task_patch_transport 'Task의 updated_at · 새 멱등 키'
   platform.platform_web.task.task_list_transport -> platform.platform_api.task_list_operation 'HTTP'
   platform.platform_api.task_list_handler -> platform.platform_api.task_list_operation '구현'
   platform.platform_api.task_list_handler -> platform.platform_api.task_list_service '호출'
@@ -1636,6 +1663,9 @@ model {
   platform.platform_api.task_source_repo -> platform.postgresql.findings '연결 Finding 조인'
   platform.platform_api.task_attach_source_voc -> platform.platform_api.task_voc_reference 'VOC 출처가 있을 때'
   platform.platform_api.task_voc_reference -> platform.platform_api.task_voc_access 'VOC 행 · 유효 범위'
+  platform.platform_api.task_voc_reference -> platform.platform_api.task_voc_endpoint_check '전체 접근일 때 · 거부 시 숨김'
+  platform.platform_api.task_voc_endpoint_check -> platform.platform_api.task_voc_endpoint_provider '풀로 조회한 권한 대상'
+  platform.platform_api.task_voc_endpoint_provider -> platform.platform_api.task_voc_source_check '신고자 · 관리 시스템'
   platform.platform_api.task_voc_access -> platform.postgresql.voc_vocs '워크스페이스 · VOC ID'
   platform.platform_api.task_voc_access -> platform.platform_api.task_voc_scope 'voc.read · voc.triage'
   platform.platform_api.task_voc_scope -> platform.platform_api.task_capability_loader '범위 판정용 권한 행'
@@ -1653,13 +1683,13 @@ model {
   platform.platform_api.task_detail_service -> platform.platform_api.task_check_manage 'Task의 관리 시스템'
   platform.platform_api.task_patch_service -> platform.platform_api.task_check_manage '새 요청 · 재전송'
   platform.platform_api.task_check_manage -> platform.platform_api.permission_check 'Developer · finding.manage'
-  platform.platform_api.permission_check -> platform.platform_api.task_capability_loader 'PATCH 트랜잭션 · GET 풀'
+  platform.platform_api.permission_check -> platform.platform_api.task_capability_loader '호출에 따라 풀 또는 트랜잭션'
   platform.platform_api.task_capability_loader -> platform.postgresql.permission_grants '미대체 grant'
   platform.platform_api.task_capability_loader -> platform.postgresql.permission_denies '철회되지 않은 deny'
   platform.platform_api.task_patch_service -> platform.platform_api.task_lock_source_voc 'allowed VOC 재전송'
   platform.platform_api.task_lock_source_voc -> platform.postgresql.voc_vocs 'FOR UPDATE'
-  platform.platform_api.task_patch_service -> platform.platform_api.task_voc_replay_check 'allowed VOC 재전송'
-  platform.platform_api.task_voc_replay_check -> platform.platform_api.permission_check '신고자가 아니면 voc.read'
+  platform.platform_api.task_patch_service -> platform.platform_api.task_voc_source_check 'allowed VOC 재전송'
+  platform.platform_api.task_voc_source_check -> platform.platform_api.permission_check '신고자가 아니면 voc.read'
   platform.platform_api.task_patch_service -> platform.platform_api.task_release_links 'released 진입'
   platform.platform_api.task_patch_service -> platform.platform_api.task_release_queue '적격 링크가 있을 때'
   platform.platform_api.task_release_links -> platform.postgresql.entity_links_app '활성 링크 · 미보관 VOC'
@@ -2064,6 +2094,7 @@ views {
     include platform.platform_web.task.task_feature_board
     include platform.platform_web.task.task_board_screen
     include platform.platform_web.task.task_board_data
+    include platform.platform_web.task.task_board_summary
     include platform.platform_web.task.task_list_transport
     include platform.platform_api.task_list_operation
   }
@@ -2199,13 +2230,28 @@ views {
     include platform.postgresql.permission_grants
     include platform.postgresql.permission_denies
   }
+  view task_source_endpoint_authorization {
+    title '새 응답의 출처 VOC 끝점 확인'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.task_voc_reference
+    include platform.platform_api.task_voc_endpoint_check
+    include platform.platform_api.task_voc_endpoint_provider
+    include platform.platform_api.task_voc_source_check
+    include platform.platform_api.permission_check
+    include platform.platform_api.task_capability_loader
+    include platform.postgresql.permission_grants
+    include platform.postgresql.permission_denies
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
+  }
   view task_replay_authorization {
     title '재전송의 출처 VOC 권한'
     autoLayout LeftRight 16 16
     style * { size xs; textSize sm; padding xs }
     include platform.platform_api.task_patch_service
     include platform.platform_api.task_lock_source_voc
-    include platform.platform_api.task_voc_replay_check
+    include platform.platform_api.task_voc_source_check
     include platform.platform_api.permission_check
     include platform.platform_api.task_capability_loader
     include platform.postgresql.voc_vocs

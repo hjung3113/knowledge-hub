@@ -29,7 +29,7 @@ const taskFrontendOperations = {
 const taskBackendIds = [
   'task_api_service', 'task_service_read', 'task_service_write', 'task_read_tables',
   'task_list_filter_tables', 'task_detail_support', 'task_write_tables', 'task_authorization',
-  'task_source_authorization', 'task_replay_authorization', 'task_supporting_tables',
+  'task_source_authorization', 'task_source_endpoint_authorization', 'task_replay_authorization', 'task_supporting_tables',
   'task_release_tables', 'task_recovery',
 ];
 
@@ -157,6 +157,27 @@ test('Task component views connect each frontend path and handler to its API ope
       assert.ok(hasDirectedPath(views[id], entryId, targetId), `${id}: ${entryId} → ${targetId}`);
     }
   }
+  const board = views.task_frontend_board;
+  const boardScreen = 'platform.platform_web.task.task_board_screen';
+  const listOperation = 'platform.platform_api.task_list_operation';
+  for (const hook of ['task_board_data', 'task_board_summary']) {
+    const hookId = `platform.platform_web.task.${hook}`;
+    assert.ok(board.edges.some(({ source, target }) => source === boardScreen && target === hookId), hookId);
+    assert.ok(hasDirectedPath(board, hookId, listOperation), `${hookId} → ${listOperation}`);
+  }
+  const freshEndpoint = views.task_source_endpoint_authorization;
+  const replay = views.task_replay_authorization;
+  const api = 'platform.platform_api';
+  const freshPath = [
+    'task_voc_reference', 'task_voc_endpoint_check', 'task_voc_endpoint_provider',
+    'task_voc_source_check', 'permission_check', 'task_capability_loader',
+  ];
+  for (const [index, source] of freshPath.slice(0, -1).entries()) {
+    const target = freshPath[index + 1];
+    assert.ok(freshEndpoint.edges.some((edge) => edge.source === `${api}.${source}` &&
+      edge.target === `${api}.${target}`), `${source} → ${target}`);
+  }
+  assert.ok(hasDirectedPath(replay, `${api}.task_patch_service`, `${api}.task_voc_source_check`));
   for (const operation of ['list', 'detail', 'patch']) {
     const handler = `platform.platform_api.task_${operation}_handler`;
     const operationId = `platform.platform_api.task_${operation}_operation`;
