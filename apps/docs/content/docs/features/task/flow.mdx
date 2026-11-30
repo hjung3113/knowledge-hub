@@ -1,0 +1,127 @@
+---
+title: 흐름
+description: Task 목록 조회부터 상세 열기와 상태 변경 트랜잭션까지
+full: true
+status: reviewed
+feature_bundle: task
+source_repository: hjung3113/analytics-platform
+source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+---
+
+```mermaid
+sequenceDiagram
+    accTitle: Task 목록과 상세 조회 후 상태 변경
+    participant W as Task 화면
+    participant A as Fastify
+    participant S as Task 서비스
+    participant D as PostgreSQL
+    W->>A: 1. GET /tasks
+    A->>S: 1. listTasks
+    S->>D: 1. 권한 범위의 페이지와 첫 페이지 건수
+    S-->>A: 1. 목록 DTO
+    A-->>W: 1. 목록 응답
+    W->>A: 2. GET /tasks/:id
+    A->>S: 2. getTask
+    S->>D: 2. Task 조회
+    S->>S: 2. 관리 권한 확인
+    S->>D: 2. 출처가 있으면 조회
+    S-->>A: 2. 상세 DTO
+    A-->>W: 2. 상세 응답
+    W->>A: 3. PATCH /tasks/:id
+    A->>S: 3. 헤더와 본문 검증 후 patchTaskStatus
+    rect rgba(128, 128, 128, 0.18)
+        Note over S,D: 상태 변경 트랜잭션
+        S->>D: 4. 복구 잠금, 멱등 키 잠금·조회
+        alt 4. 키와 해시 일치
+            S->>D: 4. 현재 관리 권한과 출처 VOC 접근 확인
+            alt 4. 접근 허용
+                S->>S: 4. 저장 응답 선택
+            else 4. 관리 권한 없음 또는 출처 접근 불가
+                S-->>A: 4. 403 또는 404
+            end
+        else 4. 같은 키에 다른 해시
+            S-->>A: 4. 키 재사용 충돌
+        else 5. 저장 응답 없음
+            S->>D: 5. 복구 상태 수집, Task 행 잠금
+            S->>S: 5. 관리 권한과 If-Match 확인
+            alt 5. 행 없음, 권한 거부 또는 시각 불일치
+                S-->>A: 5. 404, 403 또는 409
+            else 6. 검사 통과
+                alt 6. 동일 상태
+                    S->>S: 6. 현재 Task로 응답 준비
+                else 6. 다른 상태
+                    S->>D: 6. Task 갱신, 진행 메모 삽입
+                    opt 6. released 진입
+                        S->>D: 6. 적격 VOC 조회, 연결이 있으면 예약
+                    end
+                    S->>D: 6. 감사 기록 삽입
+                end
+                S->>D: 7. 출처 조회, 복구 상태 비교, 응답 저장
+            end
+        end
+    end
+    opt 8. 정상 완료
+        S-->>A: 8. 트랜잭션 결과
+        A-->>W: 8. 200 상세 응답
+    end
+```
+
+## 단계별 근거
+
+<details>
+<summary>**1단계.** 목록 페이지를 조회합니다.</summary>
+
+<EvidenceStatus status="verified" /> Task 목록은 필터와 커서를 보냅니다. 상태별 보드는 열마다 상태와 커서를 전달합니다. API는 세션과 워크스페이스, 쿼리를 확인하고 서비스는 Admin 전체 범위 또는 Developer의 허용 시스템으로 제한합니다. 행은 `updated_at DESC, id DESC` 순서로 읽고 첫 페이지에서만 전체 건수를 계산합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx" lines="L185-L204" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts" lines="L103-L121" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L80-L104" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L15-L29" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1117-L1143" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1171-L1198" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L428-L448" />
+
+</details>
+
+<details>
+<summary>**2단계.** 선택한 Task의 상세를 조회합니다.</summary>
+
+<EvidenceStatus status="verified" /> 선택된 ID로 상세 GET을 요청합니다. 서비스는 Admin·Developer 역할, 워크스페이스 내 Task 존재, 관리 시스템의 `finding.manage`를 순서대로 확인합니다. 출처 요청이 있으면 활성 Finding 연결을 조회하고, 출처 VOC는 별도로 가시성을 확인합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx" lines="L243-L252" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L298-L310" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/tasks.ts" lines="L65-L70" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L198-L222" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L376-L407" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L580-L592" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L523-L587" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/reference.ts" lines="L36-L70" />
+
+</details>
+
+<details>
+<summary>**3단계.** 보드 또는 상세에서 상태 변경을 요청합니다.</summary>
+
+<EvidenceStatus status="verified" /> 보드 드래그와 상세 선택기는 공통 훅을 사용합니다. 훅은 Task의 현재 `updated_at`을 `If-Match`로 사용하고 새 UUIDv4 멱등 키를 보냅니다. API는 헤더와 UUID를 검사하며, 본문은 일곱 상태 중 하나와 선택적 사유를 받습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L257-L270" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L443-L466" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx" lines="L230-L233" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx" lines="L372-L397" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts" lines="L329-L333" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/tasks.ts" lines="L72-L83" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/idempotency.ts" lines="L21-L38" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L106-L150" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/http-headers.ts" lines="L3-L36" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/http-headers.ts" lines="L50-L60" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/shared/src/tasks/index.ts" lines="L107-L113" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/shared/src/tasks/status.ts" lines="L3-L12" />
+
+</details>
+
+<details>
+<summary>**4단계.** 잠금을 획득하고 재전송을 판별합니다.</summary>
+
+<EvidenceStatus status="verified" /> 서비스는 트랜잭션을 열고 워크스페이스 복구 잠금, Actor·키 단위 advisory lock 순으로 잡습니다. 저장 해시가 일치하면 현재 `finding.manage`를 다시 확인하며, 저장된 출처 VOC가 `allowed`이면 해당 행을 잠그고 제보자 또는 `voc.read` 권한인지 확인합니다. 통과하면 저장 응답을 반환합니다. 관리 권한이 사라지면 403, 저장된 VOC에 접근할 수 없으면 404입니다. 해시가 다르면 `409 conflict.idempotency_key_reuse`입니다. 16 KiB를 초과한 응답은 건너뜀 표식으로 저장되어 다음 재전송이 같은 충돌 경로를 탑니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L890" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1008-L1022" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/recovery-command-lock.ts" lines="L4-L9" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L41-L84" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L94-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L128-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/repo.ts" lines="L43-L80" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/authorization.ts" lines="L68-L86" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/errors.ts" lines="L9-L15" />
+
+</details>
+
+<details>
+<summary>**5단계.** 새 요청의 권한과 변경 전 시각을 확인합니다.</summary>
+
+<EvidenceStatus status="verified" /> 캐시 미스에서는 복구 항목의 이전 상태를 수집하고 워크스페이스의 Task 행을 `FOR UPDATE`로 잠급니다. 행이 없으면 404, `finding.manage`가 없으면 403입니다. 권한을 통과해도 잠긴 행의 `updated_at`을 ISO 문자열로 바꾼 값이 `If-Match`와 다르면 현재 시각을 담은 `409 conflict.stale_write`를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L883-L917" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/recorder.ts" lines="L49-L67" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L141-L155" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L80-L99" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/errors.ts" lines="L9-L15" />
+
+</details>
+
+<details>
+<summary>**6단계.** 상태가 달라졌을 때 기록을 남깁니다.</summary>
+
+<EvidenceStatus status="verified" /> 동일 상태면 Task·진행 메모·감사를 그대로 두고 현재 Task 상세를 준비합니다. 상태가 바뀌면 `status`와 `updated_at`을 갱신하고 `status_change` 진행 메모와 `task_status_changed` 감사를 남깁니다. `released`로 진입할 때는 연결이 활성 상태이고 VOC가 보관되지 않은 직접 `evidence_of` 연결을 읽습니다. 연결이 있으면 그 ID를 스냅샷으로 담아 같은 트랜잭션에서 작업을 예약합니다. 후보 생성은 비동기 작업에서 수행됩니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L919-L989" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L157-L171" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L192-L218" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/entity-links/repo.ts" lines="L54-L77" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/jobs/released-review-candidates-contract.ts" lines="L3-L20" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/__tests__/patch-task-status.integration.test.ts" lines="L254-L283" />
+
+</details>
+
+<details>
+<summary>**7단계.** 응답의 출처와 복구 상태를 정리하고 성공 응답을 저장합니다.</summary>
+
+<EvidenceStatus status="verified" /> 새 요청의 두 성공 분기는 상세와 같은 출처를 조합합니다. 복구 기록기가 수집한 이전 상태와 이후 상태를 비교해 필요한 이력을 저장하고 멱등 서비스가 200 응답을 기록합니다. 상태·진행 메모·작업 예약·감사·복구·멱등 기록은 동일 트랜잭션에 속합니다. 감사 쓰기가 실패하면 앞에서 변경한 Task와 예약한 작업이 함께 롤백됩니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L890" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L919-L1007" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/recorder.ts" lines="L69-L129" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L128-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/__tests__/patch-task-status.integration.test.ts" lines="L484-L540" />
+
+</details>
+
+<details>
+<summary>**8단계.** 서버 응답을 화면에 반영합니다.</summary>
+
+<EvidenceStatus status="verified" /> 성공하면 상세 캐시에 반환 데이터를 반영하고 복구 조회를 무효화합니다. 실패하면 아직 최신인 낙관적 변경을 되돌립니다. 오래된 쓰기 충돌에서는 관련 목록과 상세의 서버 상태를 다시 읽도록 조정합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L131-L150" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts" lines="L146-L182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts" lines="L268-L288" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts" lines="L291-L326" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts" lines="L429-L447" />
+
+</details>
+
+[추적](/docs/features/task/trace/) · [ERD](/docs/features/task/erd/)
