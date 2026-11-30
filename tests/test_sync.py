@@ -1226,7 +1226,8 @@ export function register(app) {
 
     def test_visible_menus_badge_compares_claim_outside_disclosure(self):
         relative = DOCS / "platform-foundation/permissions/blocked-screen.mdx"
-        original = (ROOT / relative).read_text()
+        # Frozen copy of the verified page: the live page changes with each docs sync.
+        original = (ROOT / "tests/fixtures/docs/sync/blocked-screen-visible-menus.mdx").read_text()
         row = next(line for line in original.splitlines() if line.startswith("|") and "`visibleMenus`" in line)
         refs = re.findall(r'rev="([0-9a-f]{40})" path="([^"]+)" lines="L(\d+)-L(\d+)"', row)
         locators = [locator(f"source-{index}", path, int(first), int(last))
