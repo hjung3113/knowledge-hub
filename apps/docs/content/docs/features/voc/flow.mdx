@@ -1,0 +1,162 @@
+---
+title: 흐름
+description: 분류 대기열과 상세 조회부터 VOC 분류 변경 트랜잭션까지
+full: true
+status: reviewed
+feature_bundle: voc
+source_repository: hjung3113/analytics-platform
+source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+---
+
+## 목록과 상세 조회
+
+```mermaid
+sequenceDiagram
+    accTitle: VOC 분류 대기열과 선택 항목 조회
+    participant W as 분류 화면
+    participant A as Fastify
+    participant S as VOC 서비스
+    participant D as PostgreSQL
+    W->>A: 1. GET /vocs?view=triage
+    A->>S: 1. listVocs
+    S->>D: 2. 읽기·분류 교집합의 목록과 건수 조회
+    S-->>A: 2. 목록과 페이지 정보
+    A-->>W: 2. 200 목록
+    W->>A: 3. GET /vocs/:id
+    A->>S: 3. getVocDetail
+    S->>D: 4. VOC 행과 접근 범위 조회
+    S-->>A: 4. 허용 범위의 상세 또는 요약
+    A-->>W: 4. 200 응답과 ETag
+```
+
+## 분류 확정
+
+```mermaid
+sequenceDiagram
+    accTitle: VOC 분류 확정의 트랜잭션과 재전송
+    participant W as 분류 화면
+    participant A as Fastify
+    participant S as VOC 서비스
+    participant D as PostgreSQL
+    W->>A: 5. PATCH /vocs/:id · Idempotency-Key · If-Match
+    A->>S: 5. 검증 후 updateVocCommand
+    rect rgba(128, 128, 128, 0.18)
+        Note over S,D: 트랜잭션
+        S->>D: 6. 복구 작업과 Actor·멱등 키 잠금
+        S->>D: 6. 저장 응답 조회
+        alt 7. 키와 해시 일치
+            S->>S: 7. 저장 응답 선택
+        else 7. 같은 키와 다른 해시
+            S-->>A: 7. 멱등 키 재사용 충돌
+        else 8. 저장 응답 없음
+            S->>D: 8. 복구 상태 수집과 VOC 행 잠금
+            S->>S: 8. voc.triage 확인
+            alt 9. If-Match 불일치
+                S-->>A: 9. 이전 버전 충돌
+            else 9. If-Match 일치
+                S->>D: 9. 관리 시스템 잠금
+                S->>S: 9. 적용할 필드와 변경 여부 확인
+                alt 10. 변경 없음
+                    S->>S: 10. 현재 값으로 응답 구성
+                else 10. 변경 있음
+                    S->>D: 10. VOC 갱신과 변경별 감사
+                    S->>D: 10. 해당 복구 기록 반영
+                    S->>S: 10. 변경 값으로 응답 구성
+                end
+                S->>D: 11. 성공 응답을 멱등 키에 저장
+            end
+        end
+    end
+    opt 12. 트랜잭션 정상 완료
+        S-->>A: 12. 상태 코드와 본문
+        A-->>W: 12. 200 응답
+    end
+```
+
+## 단계별 근거
+
+<details>
+<summary>**1단계.** 분류 대기열을 엽니다.</summary>
+
+<EvidenceStatus status="verified" /> `TriageScreen`이 `useTriagePages`를 통해 `GET /vocs?view=triage`를 요청합니다. Fastify가 목록 쿼리를 검증하고 `listVocs`를 호출합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/voc/components/triage/TriageScreen.tsx" lines="L89-L135" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/voc/hooks/useTriagePages.ts" lines="L6-L28" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/voc/hooks/useVocList.ts" lines="L55-L84" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L300-L325" />
+
+</details>
+
+<details>
+<summary>**2단계.** 읽기·분류 범위의 교집합에서 목록을 읽습니다.</summary>
+
+<EvidenceStatus status="verified" /> 서비스가 `voc.read`와 `voc.triage`의 교집합으로 목록을 읽고 첨부 수, 유사 VOC 수와 페이지 정보를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L188-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/scope.ts" lines="L130-L182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L268-L280" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L321-L328" />
+
+</details>
+
+<details>
+<summary>**3단계.** 선택한 항목의 상세를 요청합니다.</summary>
+
+<EvidenceStatus status="verified" /> 분류 패널의 `useTriagePanelController`가 `useVocDetail`을 호출합니다. Fastify가 ID를 검증하고 `getVocDetail`을 호출합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/voc/components/triage/useTriagePanelController.tsx" lines="L53-L63" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/cross-system/useVocDetail.ts" lines="L8-L21" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L353-L379" />
+
+</details>
+
+<details>
+<summary>**4단계.** 조회 권한에 맞춰 상세 또는 요약을 반환합니다.</summary>
+
+<EvidenceStatus status="verified" /> 서비스가 보관되지 않은 VOC와 접근 범위를 읽습니다. 읽기 범위에 있거나 리포터 본인이면 상세 분기로, 그 외에 유효 범위에 있으면 요약 분기로 응답합니다. 비리포터가 유효 범위 밖이면 `404`입니다. 성공 응답에는 `ETag`를 붙입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L57-L96" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/repository-detail.ts" lines="L14-L33" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L182-L216" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L378-L389" />
+
+</details>
+
+<details>
+<summary>**5단계.** 분류 확정에 멱등 키와 변경 기준 시각을 전달합니다.</summary>
+
+<EvidenceStatus status="verified" /> 화면은 선택한 항목의 `updated_at`을 `If-Match`로 전달합니다. API 클라이언트가 `Idempotency-Key`를 생성합니다. 라우트는 헤더와 본문을 검증하고 VOC ID, `If-Match`, 원본 본문을 사용해 요청 해시를 계산합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/voc/components/triage/useTriagePanelController.tsx" lines="L157-L178" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/voc/hooks/useTriageCommand.ts" lines="L103-L118" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/voc/lib/triage-transport.ts" lines="L22-L29" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/client.ts" lines="L89-L105" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L128-L149" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L159-L195" />
+
+</details>
+
+<details>
+<summary>**6단계.** 복구 작업과 멱등 키를 잠근 뒤 저장된 응답을 조회합니다.</summary>
+
+<EvidenceStatus status="verified" /> `runIdempotentCommand`가 트랜잭션을 열고 워크스페이스 복구 작업 잠금, Actor·멱등 키 잠금 순서로 잡은 뒤 `core.idempotency_keys`를 조회합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L435-L455" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L50-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L87-L114" />
+
+</details>
+
+<details>
+<summary>**7단계.** 같은 요청을 재전송하면 저장된 결과를 반환합니다.</summary>
+
+<EvidenceStatus status="verified" /> 키와 해시가 일치하면 분류 변경의 권한 검사 전에 저장된 상태 코드와 본문을 반환합니다. 같은 키의 해시가 다르면 `409 conflict.idempotency_key_reuse`입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L443-L453" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L55-L72" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/__tests__/patch-voc.integration.test.ts" lines="L2039-L2072" />
+
+</details>
+
+<details>
+<summary>**8단계.** 새 요청에서 VOC 행을 잠그고 권한을 확인합니다.</summary>
+
+<EvidenceStatus status="verified" /> 복구 상태를 수집하고 `selectVocForUpdate`로 VOC 행을 잠급니다. 행이 존재하고 보관되지 않은 경우, 트랜잭션 안에서 해당 관리 시스템의 `voc.triage`를 검사합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L40-L59" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/recorder.ts" lines="L52-L68" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/repo.ts" lines="L43-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/authorization.ts" lines="L149-L184" />
+
+</details>
+
+<details>
+<summary>**9단계.** 권한 검사 뒤 기준 시각과 변경 필드를 확인합니다.</summary>
+
+<EvidenceStatus status="verified" /> `If-Match`가 현재 `updated_at`과 다르면 `409 conflict.stale_write`입니다. 같으면 관리 시스템을 잠그고 보관 여부를 확인한 뒤, 바뀐 분석 영역이나 담당자가 있으면 검증합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L59-L101" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L174-L202" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/managed-systems/repo.ts" lines="L19-L43" />
+
+</details>
+
+<details>
+<summary>**10단계.** 변경이 있을 때 행과 감사를 기록합니다.</summary>
+
+<EvidenceStatus status="verified" /> 변경 없는 분기는 VOC 갱신과 감사 전에 현재 값으로 응답을 구성합니다. 변경 분기는 VOC를 갱신하고 변경 종류에 맞는 감사와 해당 복구 처리를 기록합니다. 두 분기 모두 상세 조회와 같은 접근 판정에 따라 변경 API의 일반 응답 또는 요약을 구성합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L22-L31" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L246-L269" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L301-L349" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L380-L402" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L425-L433" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L335-L351" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/architecture/platform-api/api/voc.md" lines="L78-L100" />
+
+</details>
+
+<details>
+<summary>**11단계.** 새 성공 응답을 멱등 키에 저장합니다.</summary>
+
+<EvidenceStatus status="verified" /> 새 요청이 성공하면 변경이 없는 분기를 포함해 서비스가 같은 트랜잭션에서 상태 코드와 본문을 기록합니다. 본문이 16 KiB를 초과하면 생략 표식과 변형된 해시를 기록하므로 같은 요청을 재전송해도 키 충돌로 처리됩니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L246-L259" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L435-L455" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L72-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L41-L46" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L61-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L116-L143" />
+
+</details>
+
+<details>
+<summary>**12단계.** 트랜잭션이 끝나면 응답을 전송합니다.</summary>
+
+<EvidenceStatus status="verified" /> Fastify 핸들러가 명령의 트랜잭션 결과를 기다렸다가 상태 코드와 본문을 전송합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L195-L209" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L50-L76" />
+
+</details>
+
+[VOC 추적](/docs/features/voc/trace/) · [부분 ERD](/docs/features/voc/erd/)
