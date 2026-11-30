@@ -200,6 +200,23 @@ class DatabaseVarcharTests(unittest.TestCase):
                 self.assertEqual(table["constraints"][0]["columns"], ["id"])
                 self.assertEqual([gap["kind"] for gap in table["unparsed"]], ["column_type"] if expected is None else [])
 
+    def test_grouped_column_options_preserve_type_and_primary_key(self):
+        for declaration, name, expected, gap in (
+            ("varchar((({ length: 16 } as const)))", "id", "varchar(16)", None),
+            ("varchar('snapshot_id', ( /* options */ { length: 16 }))", "snapshot_id", "varchar(16)", None),
+            ("timestamp('id', ({ withTimezone: true } as const))", "id", "timestamp with time zone", None),
+            ("varchar(('id' ? { length: 16 } : options))", None, None, "column"),
+            ("varchar('snapshot_id', ({ length: 16 }) ?? options)", "snapshot_id", None, "column_type"),
+            ("timestamp('id', ({ withTimezone: true, ...options }))", "id", None, "column_type"),
+        ):
+            with self.subTest(declaration=declaration):
+                table = self.parse_column(f"{declaration}.primaryKey()")["platform.share_snapshots"]
+                self.assertEqual([(c["name"], c["type"]) for c in table["columns"]],
+                                 [(name, expected)] if name else [])
+                self.assertEqual([(c["kind"], c["columns"]) for c in table["constraints"]],
+                                 [("primary_key", [name])] if name else [])
+                self.assertEqual([entry["kind"] for entry in table["unparsed"]], [gap] if gap else [])
+
     def test_varchar_sql_typmod_alias_spacing_and_exact_length(self):
         for sql_type, expected in (
             ("VARCHAR ( 16 )", []),
@@ -839,6 +856,44 @@ export const commandSchema = z.discriminatedUnion('op', [
         self.assertEqual({r["operation"]["line"] for r in catalog["tables"]["child.items"]["apis"]}, {17, 21})
         self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
 
+    def trace_refinement_fixture(self, schema):
+        return self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+import { commandSchema } from '@ap/contract-schemas';
+const MALFORMED = Symbol();
+export function register(app) {
+  app.post('/commands', async (req) => {
+    const parsed = req.body === MALFORMED ? null : commandSchema.safeParse(req.body);
+    if (!parsed?.success) return;
+    const command = parsed.data;
+    switch (command.op) {
+      case 'list': return db.select().from(items);
+      case 'remove': return db.delete(people);
+    }
+  });
+}
+""", [("app.post", "POST", "/commands")], registration_end="});", contract="""
+const list = z.strictObject({ op: z.literal('list') });
+const remove = z.strictObject({ op: z.literal('remove') });
+export const commandSchema = """ + schema + ";\n")
+
+    def test_rejecting_pipeline_refinement_leaves_no_confirmed_cases(self):
+        catalog = self.trace_refinement_fixture(
+            "z.unknown().refine(() => false, { abort: true }).pipe(z.union([list, remove]))"
+        )
+        self.assertEqual(catalog["tables"]["child.items"]["apis"], [])
+        self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
+        self.assertEqual(catalog["route_trace"]["skipped"], {"unresolved_call_or_branch": 1})
+
+    def test_mixed_union_keeps_accepted_case_and_marks_refined_case_unknown(self):
+        catalog = self.trace_refinement_fixture(
+            "z.unknown().pipe(z.union([list, remove.refine(() => false)]))"
+        )
+        self.assertEqual({r["operation"]["line"] for r in catalog["tables"]["child.items"]["apis"]}, {11})
+        self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
+        self.assertEqual(catalog["route_trace"]["partial"].get("unresolved_branch"), 1)
+
     def test_optional_parse_result_dispatches_through_service_parameter(self):
         catalog = self.trace_fixture("""\
 import { items } from '../../db/schema/child.js';
@@ -866,7 +921,7 @@ export function register(app) {
 """, [("app.post", "POST", "/commands")], registration_end="});", contract="""
 const command = (op, shape) => z.strictObject({ op: z.literal(op), ...shape });
 const union = z.discriminatedUnion('op', [command('list', {}), command('remove', {}), unknownVariant()]);
-export const commandSchema = z.unknown().refine(check).pipe(union);
+export const commandSchema = z.unknown().pipe(union);
 """)
         self.assertEqual({r["operation"]["line"] for r in catalog["tables"]["child.items"]["apis"]}, {8})
         self.assertEqual({r["operation"]["line"] for r in catalog["tables"]["app.people"]["apis"]}, {9})

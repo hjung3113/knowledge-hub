@@ -179,7 +179,7 @@ class Bindings {
       const schema = this.exported(CONTRACTS, name);
       const variants = schema && ts.isVariableDeclaration(schema)
         ? this.commandUnion(schema.initializer) : [];
-      this.commandSchemas.set(name, variants.some((op) => typeof op === 'string') ? [...new Set(variants)] : undefined);
+      this.commandSchemas.set(name, variants.length ? [...new Set(variants)] : undefined);
     }
     return this.commandSchemas.get(name);
   }
@@ -206,10 +206,11 @@ class Bindings {
   zodInput(expression, depth = 0) {
     const node = unwrapped(expression);
     if (depth >= 12 || !node || !ts.isCallExpression(node)
-      || !ts.isPropertyAccessExpression(node.expression)) return false;
+      || !ts.isPropertyAccessExpression(node.expression)) return undefined;
     const callee = node.expression;
-    return this.zodMethod(callee) === 'unknown'
-      || callee.name.text === 'refine' && this.zodInput(callee.expression, depth + 1);
+    if (this.zodMethod(callee) === 'unknown') return true;
+    if (callee.name.text === 'refine' && this.zodInput(callee.expression, depth + 1)) return OPAQUE;
+    return undefined;
   }
 
   commandUnion(expression, depth = 0) {
@@ -218,8 +219,12 @@ class Bindings {
       return [];
     }
     const callee = node.expression;
-    if (callee.name.text === 'pipe' && node.arguments.length === 1 && this.zodInput(callee.expression)) {
-      return this.commandUnion(node.arguments[0], depth + 1);
+    if (callee.name.text === 'pipe' && node.arguments.length === 1) {
+      const input = this.zodInput(callee.expression);
+      if (!input) return [];
+      const variants = this.commandUnion(node.arguments[0], depth + 1);
+      // A refinement may reject every input to the downstream union.
+      return input === OPAQUE && variants.length ? [OPAQUE] : variants;
     }
     const method = this.zodMethod(callee);
     const [key, variants] = node.arguments;
@@ -241,7 +246,6 @@ class Bindings {
       return this.commandOp(fn.body, params, depth + 1);
     }
     if (!ts.isPropertyAccessExpression(callee)) return OPAQUE;
-    if (callee.name.text === 'refine') return this.commandOp(callee.expression, args, depth + 1);
     if (!['object', 'strictObject'].includes(this.zodMethod(callee))) return OPAQUE;
     return this.literalOp(node.arguments[0], args, depth + 1);
   }
@@ -1107,12 +1111,14 @@ class RouteTrace {
       if (method === 'safeParse' && args.length === 1 && receiver === DATA) {
         const variants = this.bindings.commandVariants(callee.expression);
         if (variants) {
-          const data = choice(variants.map((op) => typeof op === 'string'
-            ? { fields: new Map([['op', op]]), open: true, command: true } : OPAQUE));
-          return choice([
-            { fields: new Map([['success', true], ['data', data]]) },
-            { fields: new Map([['success', false], ['error', DATA]]) },
-          ]);
+          const known = variants.filter((op) => typeof op === 'string');
+          if (known.length !== variants.length) this.limit('unresolved_branch');
+          const failure = { fields: new Map([['success', false], ['error', DATA]]) };
+          if (!known.length) return failure;
+          const data = choice(known.map((op) => ({
+            fields: new Map([['op', op]]), open: true, command: true,
+          })));
+          return choice([{ fields: new Map([['success', true], ['data', data]]) }, failure]);
         }
       }
       if (Array.isArray(receiver) && this.invalidObjects.has(receiver)) {

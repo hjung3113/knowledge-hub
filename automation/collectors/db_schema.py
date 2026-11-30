@@ -332,7 +332,12 @@ def add_fk(table, source, span, columns, target, on_delete, name=None):
 
 def option_object(source, span):
     start, end = span
-    if not source.text(span).startswith("{"):
+    while start < end and source.structure[start] == "(":
+        close = source.end(start, end)
+        if close != end - 1:
+            return None
+        start, end = source.trim(start + 1, close)
+    if start >= end or source.structure[start] != "{":
         return None
     close = source.end(start, end) + 1
     suffix = source.text((close, end)).strip()
