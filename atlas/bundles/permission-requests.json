@@ -1926,18 +1926,6 @@
       "end_line": 40
     },
     {
-      "ref": "trace-grant-29-88",
-      "kind": "git",
-      "repository": "hjung3113/analytics-platform",
-      "revision": "afb089ae60715a300f4574175cb859df3f635607",
-      "classification": "public",
-      "locator": "apps/platform-api/src/modules/permissions/grant-command.ts#L34-L98",
-      "content_hash": "sha256:7d357d23e040d90d96b814136c5bf796443ec909e164d12d380b9e35dc58948c",
-      "path": "apps/platform-api/src/modules/permissions/grant-command.ts",
-      "start_line": 34,
-      "end_line": 98
-    },
-    {
       "ref": "trace-grant-81-88",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
@@ -3390,16 +3378,16 @@
       "end_line": 6
     },
     {
-      "ref": "permreq-components-permission-request-decision-form-120-504",
+      "ref": "permreq-components-permission-request-decision-form-120-772",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "classification": "public",
-      "locator": "packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L509",
-      "content_hash": "sha256:ba31fc25efbb4216fa2a0ca2e726b7d3ca3ff27e3b8e54432be7044fe2ba16ba",
+      "locator": "packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L772",
+      "content_hash": "sha256:c24408502b4c4d517d61f5907fde303513743fe202c1b0ba84d14f3dcd40bd21",
       "path": "packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx",
       "start_line": 120,
-      "end_line": 509
+      "end_line": 772
     },
     {
       "ref": "permreq-components-permission-request-decision-form-362-411",
@@ -4888,6 +4876,66 @@
       "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
       "start_line": 267,
       "end_line": 296
+    },
+    {
+      "ref": "kh90-department-rule-policy-7-21",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/department-rule-policy.ts#L7-L21",
+      "content_hash": "sha256:465f4ddec793c73ad190d3a52b7b4e00520815abc9055c2ba3a1e86ead1342d0",
+      "path": "apps/platform-api/src/modules/permissions/department-rule-policy.ts",
+      "start_line": 7,
+      "end_line": 21
+    },
+    {
+      "ref": "kh90-grant-predicates-5-11",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/grant-predicates.ts#L5-L11",
+      "content_hash": "sha256:2300f129281ba3696cfc55e8d18d37671fe20c0c9414594a25ff76923e7f2b0d",
+      "path": "apps/platform-api/src/modules/permissions/grant-predicates.ts",
+      "start_line": 5,
+      "end_line": 11
+    },
+    {
+      "ref": "kh90-site-scope-policy-85-100",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/site-scope-policy.ts#L85-L100",
+      "content_hash": "sha256:b9473cab72b6937ee6801f3c5fdb9b3cc00068c34d6c412cdb278692b8fcfc24",
+      "path": "apps/platform-api/src/modules/permissions/site-scope-policy.ts",
+      "start_line": 85,
+      "end_line": 100
+    },
+    {
+      "ref": "kh90-server-617-647",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
+      "classification": "public",
+      "locator": "apps/platform-api/src/server.ts#L617-L647",
+      "content_hash": "sha256:cf2dc0ed9491532bba0711f3c0deff87ce0eb820db603df10cf3d624ebc82ec1",
+      "path": "apps/platform-api/src/server.ts",
+      "start_line": 617,
+      "end_line": 647
+    },
+    {
+      "ref": "kh90-server-424-427",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
+      "classification": "public",
+      "locator": "apps/platform-api/src/server.ts#L424-L427",
+      "content_hash": "sha256:ecc033bbf37e4a0ad5df5e33a9f75b5fa21aa7b9eea31f18b3d2db08951191b9",
+      "path": "apps/platform-api/src/server.ts",
+      "start_line": 424,
+      "end_line": 427
     }
   ]
 }

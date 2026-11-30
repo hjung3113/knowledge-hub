@@ -603,7 +603,7 @@ model {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'permreq_review_screen'
-            evidenceStatus 'unknown'
+            evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-requests-screen.tsx#L34-L151
         }
@@ -627,7 +627,7 @@ model {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'permreq_decision_detail'
-            evidenceStatus 'unknown'
+            evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-request-detail.tsx#L25-L173
         }
@@ -635,9 +635,9 @@ model {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'permreq_decision_form'
-            evidenceStatus 'unknown'
+            evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L509
+          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L772
         }
         permreq_decision_hook = component 'useDecidePermissionRequest' {
           style { color trace-frontend; shape browser }
@@ -1702,7 +1702,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_insert_request'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/request-service.ts#L132-L276
       }
@@ -1718,7 +1718,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_validate_scope'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L110-L187
       }
@@ -1726,7 +1726,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_scope_candidates'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L45-L95
       }
@@ -1758,7 +1758,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_covering_grant'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L94-L100
       }
@@ -1766,15 +1766,16 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_active_site_grants'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L85-L93
+        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/grant-predicates.ts#L5-L11
       }
       permreq_detail_service = component 'adminDetail' {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_detail_service'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/selected-read-service.ts#L172-L346
       }
@@ -1886,7 +1887,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_detail_actions'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/selected-read-service.ts#L187-L342
       }
@@ -1894,7 +1895,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_decision_service'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L84-L475
       }
@@ -1950,7 +1951,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_decision_update'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L323-L387
       }
@@ -1998,7 +1999,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_grant_writer'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/grant-command.ts#L17-L108
       }
@@ -2198,7 +2199,7 @@ model {
         style { color trace-database; shape storage }
         metadata {
           catalogId 'permission_grants'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/permission.ts#L95-L108
       }
@@ -2812,7 +2813,7 @@ model {
   platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_approval_managed_system_check 'approve · granted_managed_system_id 지정'
   platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_assert_no_deny '관리 시스템 계열 approve · 요청자의 원래 요청 범위'
   platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_grant_writer 'approve · tx · 요청자 · capability · 승인 범위와 만료 · 검토 Actor'
-  platform.platform_api.permreq_grant_writer -> platform.postgresql.permission_grants '대상 행 FOR UPDATE · 만료된 선행 행 대체 · 새 부여 삽입'
+  platform.platform_api.permreq_grant_writer -> platform.postgresql.permission_grants '대상 행 FOR UPDATE · 만료됐거나 정책상 무효인 선행 행 대체 · 새 부여 삽입'
   platform.platform_api.permreq_grant_writer -> platform.platform_api.permreq_group_origin '부여 행에 그룹 ID가 있을 때 · tx · 워크스페이스 · 그룹 ID'
   platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_deny_insert 'deny · 요청자 · capability · 관리 시스템 · reason · 검토 Actor'
   platform.platform_api.permreq_deny_insert -> platform.postgresql.permission_denies '워크스페이스 · 요청자 · capability · 관리 시스템 · reason · 검토 Actor'
