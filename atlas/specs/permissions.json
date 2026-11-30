@@ -428,9 +428,9 @@
       "ref": "declarations-file-cross",
       "kind": "git",
       "path": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts",
-      "start_line": 182,
-      "end_line": 246,
-      "locator": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts#L182-L246",
+      "start_line": 230,
+      "end_line": 245,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts#L230-L245",
       "repository": "hjung3113/analytics-platform",
       "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
@@ -2232,6 +2232,136 @@
       "start_line": 115,
       "end_line": 174,
       "locator": "packages/host/http-adapter/src/session/session.ts#L115-L174",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "write-permission-grant-reissue",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/grant-command.ts",
+      "start_line": 17,
+      "end_line": 89,
+      "locator": "apps/platform-api/src/modules/permissions/grant-command.ts#L17-L89",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "permission-requests-active-unique-index",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0127_scope_grant_kinds.sql",
+      "start_line": 22,
+      "end_line": 35,
+      "locator": "apps/platform-api/migrations/0127_scope_grant_kinds.sql#L22-L35",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "permission-request-duplicate-conflict",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/request-service.ts",
+      "start_line": 218,
+      "end_line": 230,
+      "locator": "apps/platform-api/src/modules/permissions/request-service.ts#L218-L230",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "permission-decision-entry",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
+      "start_line": 84,
+      "end_line": 91,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L84-L91",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "permission-decision-revision-check",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
+      "start_line": 142,
+      "end_line": 168,
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L142-L168",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "saved-view-approval-space-grants",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 329,
+      "end_line": 340,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L329-L340",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "saved-view-approver-menu-space",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/platform-saved-views/service.ts",
+      "start_line": 103,
+      "end_line": 113,
+      "locator": "apps/platform-api/src/modules/platform-saved-views/service.ts#L103-L113",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "menu-snapshot-read-and-parse",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/menu-snapshot.ts",
+      "start_line": 93,
+      "end_line": 128,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/menu-snapshot.ts#L93-L128",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "menu-snapshot-bundle-check",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/menu-snapshot.ts",
+      "start_line": 169,
+      "end_line": 175,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/menu-snapshot.ts#L169-L175",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "menu-snapshot-owned-field-comparison",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/menu-snapshot.ts",
+      "start_line": 189,
+      "end_line": 220,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/menu-snapshot.ts#L189-L220",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "menu-snapshot-endpoint-action-mismatches",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/menu-snapshot.ts",
+      "start_line": 226,
+      "end_line": 274,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/menu-snapshot.ts#L226-L274",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "declaration-bundle-snapshot-refusal",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts",
+      "start_line": 267,
+      "end_line": 300,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/declarations-file.ts#L267-L300",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "menu-declarations-boot-gate",
+      "kind": "git",
+      "path": "apps/platform-api/src/index.ts",
+      "start_line": 170,
+      "end_line": 184,
+      "locator": "apps/platform-api/src/index.ts#L170-L184",
       "repository": "hjung3113/analytics-platform",
       "revision": "afb089ae60715a300f4574175cb859df3f635607"
     }
