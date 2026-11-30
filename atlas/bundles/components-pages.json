@@ -193,16 +193,16 @@
       "end_line": 163
     },
     {
-      "ref": "git-detaildrawer-confirmclose-test-l46-l48",
+      "ref": "git-detaildrawer-confirmclose-test-l46-l59",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "classification": "public",
-      "locator": "packages/sdk/components/src/drawer/__tests__/DetailDrawer.confirmClose.test.tsx#L46-L48",
-      "content_hash": "sha256:1a5f671bd4fdfddc82ba5ea20ed48c6f5e39426ac1dda50c80c9eb0c7407915e",
+      "locator": "packages/sdk/components/src/drawer/__tests__/DetailDrawer.confirmClose.test.tsx#L46-L59",
+      "content_hash": "sha256:578e87bf0a8d5fb100b982bad4e0cfa1da150e0211bbcaa490a889a69c9f4b18",
       "path": "packages/sdk/components/src/drawer/__tests__/DetailDrawer.confirmClose.test.tsx",
       "start_line": 46,
-      "end_line": 48
+      "end_line": 59
     },
     {
       "ref": "git-detaildrawer-l101",
@@ -2107,6 +2107,29 @@
       "content_hash": "sha256:998d799f66e1354bd1b0a523a91c1c91ae970a812f8e781b22db70e1b5de2577",
       "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
       "start_line": 109
+    },
+    {
+      "ref": "detail-drawer-focus-lifecycle",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
+      "classification": "public",
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L150-L201",
+      "content_hash": "sha256:34830e31aa4a8e4e38f05d37152026b93dbfd4f41a69c0f37b47e991a21d2d87",
+      "path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
+      "start_line": 150,
+      "end_line": 201
+    },
+    {
+      "ref": "detail-drawer-nonmodal-focus-contract",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
+      "classification": "public",
+      "locator": "docs/contract/platform-ui-contract.md#L191",
+      "content_hash": "sha256:ba7cb1bf7c916c06655dee2aaceca01fc944fc26384ec4650c609a602154f83d",
+      "path": "docs/contract/platform-ui-contract.md",
+      "start_line": 191
     }
   ]
 }
