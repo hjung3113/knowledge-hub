@@ -7,7 +7,9 @@ const path = process.argv[2];
 process.stdin.setEncoding('utf8');
 let input = '';
 for await (const chunk of process.stdin) input += chunk;
-const replacements = new Map(Object.entries(JSON.parse(input)));
+const request = JSON.parse(input);
+const replacements = new Map(Object.entries(request.replacements));
+const demote = new Set(request.demote);
 const workspace = await LikeC4.fromWorkspace(dirname(path), { logger: false, throwIfInvalid: true });
 
 // LikeC4's computed export supplies the evidence set. Its parser supplies the
@@ -36,21 +38,31 @@ function urlToken(node, url) {
   }
 }
 
-const edits = [];
-for (const link of descendants(document.parseResult.value)) {
-  if (link.$type !== 'LinkProperty') continue;
-  const owner = link.$container.$container;
+function elementRef(owner) {
   const element = owner.$type === 'ExtendElement' ? owner.element.el.ref : owner;
-  if (element?.$type !== 'Element') continue;
-  const urls = replacements.get(FqnIndex.getFqn(element));
-  if (!urls || !Object.hasOwn(urls, link.value)) continue;
-  const token = urlToken(link.$cstNode, link.value);
-  if (!token) throw new Error(`Cannot locate LikeC4 link token: ${link.value}`);
-  edits.push({ start: token.offset, end: token.end, url: urls[link.value] });
+  return element?.$type === 'Element' ? FqnIndex.getFqn(element) : undefined;
+}
+
+const edits = [];
+for (const node of descendants(document.parseResult.value)) {
+  if (node.$type === 'LinkProperty') {
+    const urls = replacements.get(elementRef(node.$container.$container));
+    if (!urls || !Object.hasOwn(urls, node.value)) continue;
+    const token = urlToken(node.$cstNode, node.value);
+    if (!token) throw new Error(`Cannot locate LikeC4 link token: ${node.value}`);
+    edits.push({ start: token.offset, end: token.end, value: urls[node.value] });
+  }
+  if (node.$type === 'MetadataAttribute' && node.key === 'evidenceStatus' && node.value?.text === 'verified') {
+    const ref = elementRef(node.$container.$container.$container);
+    if (!demote.has(ref)) continue;
+    const token = node.value.$cstNode;
+    const value = token.text === '"verified"' ? '"unknown"' : "'unknown'";
+    edits.push({ start: token.offset, end: token.end, value });
+  }
 }
 
 let source = document.textDocument.getText();
-for (const { start, end, url } of edits.sort((left, right) => right.start - left.start)) {
-  source = source.slice(0, start) + url + source.slice(end);
+for (const { start, end, value } of edits.sort((left, right) => right.start - left.start)) {
+  source = source.slice(0, start) + value + source.slice(end);
 }
 process.stdout.write(source);

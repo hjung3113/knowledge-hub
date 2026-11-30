@@ -203,7 +203,7 @@ def diagram_evidence(attrs, resolver, repository, revision, blobs, *, relocate=N
                     continue
                 coordinate = fields
                 if relocate:
-                    # Compare the exact expected destination on a byte-equivalent move.
+                    # Align coordinates while retaining the base digest for comparison.
                     try:
                         coordinate = diagram_git_ref(relocate(url))
                     except ValueError:
