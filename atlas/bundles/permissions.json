@@ -810,6 +810,54 @@
       "end_line": 41
     },
     {
+      "ref": "shell-app-sidebar-undeclared-branch",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/shell/src/frame/AppSidebar.tsx#L60-L65",
+      "content_hash": "sha256:faadec1e8bb2c2b804908b387ac76b8d993c0de95a9f5e20ef0b02e381565c5e",
+      "path": "packages/sdk/shell/src/frame/AppSidebar.tsx",
+      "start_line": 60,
+      "end_line": 65
+    },
+    {
+      "ref": "shell-app-sidebar-disabled-row",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/shell/src/frame/AppSidebar.tsx#L98-L108",
+      "content_hash": "sha256:0ad97b6579ca89afe55319e531c9076c90d1caf029f01ba73e50e22207e6a376",
+      "path": "packages/sdk/shell/src/frame/AppSidebar.tsx",
+      "start_line": 98,
+      "end_line": 108
+    },
+    {
+      "ref": "shell-undeclared-menu-merge",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/shell/src/frame/undeclared.tsx#L37-L55",
+      "content_hash": "sha256:50b755c53c0e984ae6feee5fa2c7c39aa790fb9539edff9a11726b51d94639ac",
+      "path": "packages/sdk/shell/src/frame/undeclared.tsx",
+      "start_line": 37,
+      "end_line": 55
+    },
+    {
+      "ref": "app-undeclared-menus-operator-gate",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "apps/platform-web/src/undeclared-menus-slot.tsx#L6-L25",
+      "content_hash": "sha256:0999eb92ca56635e2ab62d6480bdf3041e8d6e83721a2e2367ac606fdeb0091e",
+      "path": "apps/platform-web/src/undeclared-menus-slot.tsx",
+      "start_line": 6,
+      "end_line": 25
+    },
+    {
       "ref": "shell-route-outlet-gate",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
@@ -846,6 +894,30 @@
       "end_line": 521
     },
     {
+      "ref": "components-scope-gate-predicate",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/components/src/archetypes/PlatformPage.tsx#L314-L314",
+      "content_hash": "sha256:2d8965a08f472efa5b2c2f5aa033f195bb1618674b11b7b8fdcbfeb163a3759a",
+      "path": "packages/sdk/components/src/archetypes/PlatformPage.tsx",
+      "start_line": 314,
+      "end_line": 314
+    },
+    {
+      "ref": "components-scope-gate-body-branch",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/components/src/archetypes/PlatformPage.tsx#L461-L463",
+      "content_hash": "sha256:dbd3b52cc627eecac8a079434a114671dfb9959ecce85827602578689dd5e927",
+      "path": "packages/sdk/components/src/archetypes/PlatformPage.tsx",
+      "start_line": 461,
+      "end_line": 463
+    },
+    {
       "ref": "ui-permission-blocked-panel",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
@@ -856,6 +928,18 @@
       "path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
       "start_line": 8,
       "end_line": 49
+    },
+    {
+      "ref": "ui-permission-blocked-panel-default-layout",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L82-L85",
+      "content_hash": "sha256:de109276ad30ff138a9a8cdcaf17de1be570117e52bd1e60302a201fbb5acc1a",
+      "path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
+      "start_line": 82,
+      "end_line": 85
     },
     {
       "ref": "bridge-access-request-slot",
@@ -939,6 +1023,42 @@
       "content_hash": "sha256:0058dc346b3f799b7df696435e20b57d4dc4e392a2fe09ca063eea670c75f53c",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
       "start_line": 127,
+      "end_line": 138
+    },
+    {
+      "ref": "screens-finding-detail-error-classifier",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L80-L85",
+      "content_hash": "sha256:ab8e18d2782486680b0baea612ebc4b57be00fe8da628716b3eb53332ee9c0da",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
+      "start_line": 80,
+      "end_line": 85
+    },
+    {
+      "ref": "screens-finding-detail-query-state",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L92-L97",
+      "content_hash": "sha256:efb17af58155866a0194a2a2843f821247d8e3564d84877602a73475cc8a56ad",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
+      "start_line": 92,
+      "end_line": 97
+    },
+    {
+      "ref": "screens-finding-detail-denied-branch",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L120-L138",
+      "content_hash": "sha256:fa9c1ee1eb1f6d511c08d7eaa6977feb0132c5dd3accea6f0c18996fb6e2cf34",
+      "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
+      "start_line": 120,
       "end_line": 138
     },
     {
