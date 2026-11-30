@@ -1,0 +1,352 @@
+---
+title: 컴포넌트
+full: true
+description: Task 목록·보드·상세에서 API와 데이터베이스까지의 호출 경로
+status: reviewed
+feature_bundle: task
+source_repository: hjung3113/analytics-platform
+source_revision: 2fc1c6107e8d3768ac052c8a81839247dfb92d98
+---
+
+## Task 컴포넌트
+
+확대 버튼으로 요소 이름을 읽고 도식을 끌어 호출 경로를 따라갈 수 있습니다. 요소나 연결선에 마우스를 올리거나 Tab으로 이동하면 바로 연결된 경로가 강조됩니다. 요소를 두 번 클릭하면 강조를 고정할 수 있습니다. 모션 감소 설정에서는 Tab으로 요소에 포커스를 둔 상태에서 P를 눌러도 화면 이동 없이 강조가 고정됩니다. Escape로 고정을 해제합니다. 연결선에 포커스를 둔 상태에서 Enter를 누르면 관계 상세가 열립니다.
+
+### 화면에서 API까지
+
+#### Task 목록에서 API까지
+
+<LikeC4 model="platform" interaction="focus" viewId="task_frontend_list" label="Task 목록에서 API까지" frame="tall">
+
+**요소와 근거**
+
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `platform-web` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-web/src/menus.ts" lines="L135-L147" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `Task` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L12-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L30-L37" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `/flow/task-list` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L57-L64" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FeatureTaskList` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/pages/FeatureTaskList.tsx" lines="L1-L7" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `TaskListPage` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/pages/TaskListPage.tsx" lines="L14-L24" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `TaskListScreen` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx" lines="L103-L108" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx" lines="L185-L204" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `listTasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/tasks.ts" lines="L19-L37" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/tasks.ts" lines="L38-L62" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /tasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L80-L88" />
+
+</LikeC4>
+
+#### Task 보드에서 API까지
+
+<LikeC4 model="platform" interaction="focus" viewId="task_frontend_board" label="Task 보드에서 API까지" frame="tall">
+
+**요소와 근거**
+
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `platform-web` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-web/src/menus.ts" lines="L135-L147" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `Task` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L12-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L30-L37" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `/flow/tasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L30-L37" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `FeatureTaskBoard` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/pages/FeatureTaskBoard.tsx" lines="L9-L16" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `TaskBoardScreen` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L172-L178" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L236-L245" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L244-L245" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useTaskBoardData` 상태별 열은 커서로 이어서 읽고, 다른 그룹에서는 열린 Task 전체를 페이지 단위로 읽습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts" lines="L147-L177" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts" lines="L159-L167" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts" lines="L126-L137" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts" lines="L103-L121" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/list-all.ts" lines="L13-L33" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useTaskBoardSummary` 보드 범위의 전체·담당자 미지정·진행 중 건수를 각 조회의 첫 페이지에서 읽습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts" lines="L253-L260" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts" lines="L225-L249" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `listTasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/tasks.ts" lines="L19-L37" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/tasks.ts" lines="L38-L62" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /tasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L80-L88" />
+
+</LikeC4>
+
+#### 선택한 Task의 상세 조회
+
+목록과 보드는 선택한 ID로 화면 상태를 확인합니다. 상세 서랍은 같은 Task 키로 상세 내용을 읽습니다.
+
+<LikeC4 model="platform" interaction="focus" viewId="task_frontend_detail" label="선택한 Task의 상세 조회" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `platform-web` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-web/src/menus.ts" lines="L135-L147" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `Task` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L12-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L30-L37" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `TaskListScreen` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx" lines="L103-L108" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx" lines="L243-L252" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `TaskBoardScreen` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L172-L178" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L298-L310" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useTaskDetailParts` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx" lines="L166-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx" lines="L186-L190" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `getTask` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/tasks.ts" lines="L65-L70" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /tasks/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L198-L204" />
+
+</LikeC4>
+
+#### 보드와 상세에서 상태 변경
+
+<LikeC4 model="platform" interaction="focus" viewId="task_frontend_update" label="보드와 상세에서 상태 변경" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `platform-web` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-web/src/menus.ts" lines="L135-L147" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `Task` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L12-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/tasks/src/index.ts" lines="L30-L37" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `TaskBoardScreen` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L172-L178" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L257-L270" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx" lines="L443-L488" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useTaskDetailParts` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx" lines="L166-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx" lines="L225-L233" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx" lines="L372-L397" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `useTaskStatusTransition` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts" lines="L134-L136" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts" lines="L329-L333" />
+- <TraceLayer layer="frontend" /> <EvidenceStatus status="verified" /> `updateTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/tasks.ts" lines="L72-L83" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/lib/api/client.ts" lines="L101-L118" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `PATCH /tasks/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L106-L112" />
+
+</LikeC4>
+
+### API에서 데이터베이스까지
+
+#### API에서 서비스까지
+
+<LikeC4 model="platform" interaction="focus" viewId="task_api_service" label="API에서 서비스까지" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /tasks 핸들러` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L85-L103" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /tasks/:id 핸들러` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L203-L221" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `PATCH /tasks/:id 핸들러` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L113-L149" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /tasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L80-L88" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listTasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1117-L1143" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `GET /tasks/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L198-L204" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `getTask` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L376-L407" />
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `PATCH /tasks/:id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/routes.ts" lines="L106-L112" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `patchTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L950" />
+
+</LikeC4>
+
+#### 조회 서비스에서 저장소까지
+
+<LikeC4 model="platform" interaction="focus" viewId="task_service_read" label="조회 서비스에서 저장소까지" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listTasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1117-L1143" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `getTask` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L376-L407" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `actorTaskListScope` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L8-L14" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L15-L29" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listTasksByWorkspace` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L428-L442" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `countListRows` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L443-L448" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `findTaskById` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L255-L268" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `resolveTaskSource` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L523-L587" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listPrimaryManagedSystemIds` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L451-L461" />
+
+</LikeC4>
+
+#### 상태 변경 서비스에서 저장소까지
+
+새 요청은 Task 행을 잠근 뒤 권한과 If-Match를 검사합니다. 변경할 상태가 현재와 같으면 상세 응답을 반환합니다.
+
+<LikeC4 model="platform" interaction="focus" viewId="task_service_write" label="상태 변경 서비스에서 저장소까지" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `patchTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L950" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `lockRecoveryCommand` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/recovery-command-lock.ts" lines="L4-L9" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `runIdempotent` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `lockTaskById` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L141-L155" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `updateTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L157-L171" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `insertTaskComment` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L192-L218" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `auditService.record` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/audit/audit-service.ts" lines="L38-L42" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/audit/audit-service.ts" lines="L43-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L976-L989" />
+
+</LikeC4>
+
+#### 목록 범위와 상세 조회에서 테이블까지
+
+<LikeC4 model="platform" interaction="focus" viewId="task_read_tables" label="목록 범위와 상세 조회에서 테이블까지" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listPrimaryManagedSystemIds` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L451-L461" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listTasksByWorkspace` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L428-L442" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `countListRows` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L443-L448" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `findTaskById` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L255-L268" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `task.tasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L63-L90" />
+
+</LikeC4>
+
+#### 목록의 연결 VOC 필터
+
+reporter_update와 public_update 조건은 released Task에 적용됩니다. 활성 evidence_of 링크를 Task의 워크스페이스와 ID에 맞춰 확인합니다.
+
+<LikeC4 model="platform" interaction="focus" viewId="task_list_filter_tables" label="목록의 연결 VOC 필터" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listTasksByWorkspace` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L428-L442" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `countListRows` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L443-L448" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listPredicates` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L362-L426" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.entity_links_app` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `voc.vocs` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L87" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `voc.voc_public_updates` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L289-L305" />
+
+</LikeC4>
+
+#### 상세 응답의 출처 조회
+
+<LikeC4 model="platform" interaction="focus" viewId="task_detail_support" label="상세 응답의 출처 조회" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `getTask` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L376-L407" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `patchTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L950" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `resolveTaskSource` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L523-L587" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `attachSourceVoc` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L580-L592" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `resolveVocReference` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/reference.ts" lines="L36-L70" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L818-L824" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read-service.ts" lines="L57-L71" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/reference.ts" lines="L36-L51" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L57-L62" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `task_request.task_requests` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task-request.ts" lines="L8-L27" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.entity_links_app` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `finding.findings` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/finding.ts" lines="L15-L92" />
+
+</LikeC4>
+
+#### 상태 변경에서 테이블까지
+
+<LikeC4 model="platform" interaction="focus" viewId="task_write_tables" label="상태 변경에서 테이블까지" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `lockTaskById` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L141-L155" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `updateTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L157-L171" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `insertTaskComment` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L192-L218" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `task.tasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L63-L90" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `task.task_comments` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L130-L148" />
+
+</LikeC4>
+
+#### Task 목록·상세·상태 변경 권한
+
+Admin은 Task 권한 확인을 통과합니다. Developer의 목록은 후보별 finding.manage가 필요하며, 상세와 상태 변경은 해당 Task의 관리 시스템 범위에서 확인합니다.
+
+<LikeC4 model="platform" interaction="focus" viewId="task_authorization" label="Task 목록·상세·상태 변경 권한" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `actorTaskListScope` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L8-L14" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/list-scope.ts" lines="L15-L29" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `getTask` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L376-L407" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `patchTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L950" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `checkFindingManage` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L80-L99" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `CheckService.checkCapability` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L220-L243" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `loadDenyAndGrantRows` PATCH는 전달한 트랜잭션에서 권한 행을 읽습니다. 목록의 Developer 판정은 조회 한 번 안에서 풀 기반 권한 행을 재사용합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L394-L426" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L216-L218" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L163-L207" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L600-L615" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L72" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `permission.permission_denies` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L125" />
+
+</LikeC4>
+
+#### 새 응답의 출처 VOC 권한
+
+새 응답은 풀 기반 VOC 조회를 사용합니다. 출처 VOC의 접근 범위를 계산하고, 전체 정보가 허용되는 경우에도 연결 끝점의 읽기 권한을 확인합니다.
+
+<LikeC4 model="platform" interaction="focus" viewId="task_source_authorization" label="새 응답의 출처 VOC 권한" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `resolveVocReference` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/reference.ts" lines="L36-L70" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L818-L824" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read-service.ts" lines="L57-L71" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/reference.ts" lines="L36-L51" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L57-L62" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `resolveVocAccess` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L57-L62" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L57-L95" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `resolveCapabilityScope` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L600-L653" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `loadDenyAndGrantRows` VOC 접근 범위를 계산할 때 풀에서 권한 행을 읽습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L394-L426" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L65-L81" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L606-L615" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.managed_systems` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L401-L412" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `voc.vocs` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L87" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L72" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `permission.permission_denies` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L125" />
+
+</LikeC4>
+
+#### 새 응답의 출처 VOC 끝점 확인
+
+접근 범위에서 전체 응답이 허용되면, VOC 연결 끝점의 읽기 권한을 한 번 더 확인합니다. 끝점 확인이 실패하면 출처를 숨깁니다.
+
+<LikeC4 model="platform" interaction="focus" viewId="task_source_endpoint_authorization" label="새 응답의 출처 VOC 끝점 확인" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L725-L736" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L818-L824" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `resolveVocReference` 전체 접근일 때 끝점 권한을 확인하고 거부되면 숨김 상태를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/reference.ts" lines="L44-L60" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `canReadEndpoint` 풀에서 끝점의 권한 대상을 찾고 VOC 제공자에 판정을 맡깁니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/entity-links/service.ts" lines="L761-L770" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L725-L736" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `vocEntityLinkProvider.canRead` 신고자와 관리 시스템을 출처 읽기 판정에 전달합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/entity-link-provider.ts" lines="L8-L17" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `canReadVocAsSource` 신고자는 바로 통과합니다. 그 외에는 VOC의 관리 시스템에서 voc.read 권한을 확인합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/authorization.ts" lines="L68-L86" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/entity-link-provider.ts" lines="L8-L17" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `CheckService.checkCapability` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L220-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L603-L605" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `loadDenyAndGrantRows` 새 응답의 끝점 확인은 풀에서 권한 행을 읽습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L394-L426" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L212-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L603-L605" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/permission.ts" lines="L60-L72" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `permission.permission_denies` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/permission.ts" lines="L111-L125" />
+
+</LikeC4>
+
+#### 재전송의 출처 VOC 권한
+
+재전송은 저장된 출처 VOC가 allowed인 경우에만 그 행을 잠그고 신고자 또는 voc.read 권한을 확인합니다.
+
+<LikeC4 model="platform" interaction="focus" viewId="task_replay_authorization" label="재전송의 출처 VOC 권한" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `patchTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L950" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `selectVocForUpdate` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/repo.ts" lines="L43-L80" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `canReadVocAsSource` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/authorization.ts" lines="L68-L86" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1008-L1022" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `CheckService.checkCapability` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L220-L243" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `voc.vocs` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L87" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `loadDenyAndGrantRows` 재전송은 전달된 트랜잭션에서 권한 행을 읽습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L394-L426" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L212-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L1008-L1022" />
+
+</LikeC4>
+
+#### 멱등 응답과 감사 기록
+
+<LikeC4 model="platform" interaction="focus" viewId="task_supporting_tables" label="멱등 응답과 감사 기록" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `patchTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L950" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `runIdempotent` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `auditService.record` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/audit/audit-service.ts" lines="L38-L42" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/audit/audit-service.ts" lines="L43-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L976-L989" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.idempotency_keys` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L591-L602" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.audit_log` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L249-L255" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/core.ts" lines="L252-L270" />
+
+</LikeC4>
+
+#### 릴리스 연결 조회와 작업 발행
+
+<LikeC4 model="platform" interaction="focus" viewId="task_release_tables" label="릴리스 연결 조회와 작업 발행" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `patchTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L950" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `selectEligibleVocLinksForReleasedTask` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/entity-links/repo.ts" lines="L54-L77" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `enqueueReleasedTaskReviewCandidates` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/jobs/released-review-candidates-contract.ts" lines="L3-L20" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.entity_links_app` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `voc.vocs` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L87" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `pgboss.job / job_common` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0002_dapper_pgboss.sql" lines="L205-L209" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `pgboss.queue` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0032_task_released_review_candidates.sql" lines="L73-L81" />
+
+</LikeC4>
+
+#### 상태 변경의 복구 기록
+
+복구 기록기는 새 명령에서 영향 대상과 변경 전후 상태를 조회합니다. 연결 Finding과 설문 잠금 및 조건부 처리 순서는 [Task 흐름](/docs/features/task/flow/)에서 확인할 수 있습니다.
+
+<LikeC4 model="platform" interaction="focus" viewId="task_recovery" label="상태 변경의 복구 기록" frame="dense">
+
+**요소와 근거**
+
+- <TraceLayer layer="api" /> <EvidenceStatus status="verified" /> `platform-api` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L829-L847" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `patchTaskStatus` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L875-L950" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `RecoveryRecorder` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/recorder.ts" lines="L52-L68" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `ownerRecoveryTruthReaders` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/truth.ts" lines="L16-L72" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `PostgreSQL` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/client.ts" lines="L51-L70" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `task.tasks` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L63-L90" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.entity_links_app` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0064_canonical_read_boundary.sql" lines="L20-L35" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `voc.vocs` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L87" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `dashboard.recovery_identities` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L17-L22" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L17-L29" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `dashboard.recovery_history` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L47-L53" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/dashboard.ts" lines="L47-L61" />
+
+</LikeC4>
+
+[Task 개요](/docs/features/task/overview/) · [추적](/docs/features/task/trace/) · [흐름](/docs/features/task/flow/) · [ERD](/docs/features/task/erd/)
