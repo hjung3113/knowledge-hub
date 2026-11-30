@@ -35,7 +35,7 @@ IMPORT = re.compile(r"""\bimport\s*(type\s+)?\{([^}]+)\}\s*from\s*['"](\.[^'"]+)
 TYPES = {
     "bigint": "bigint", "boolean": "boolean", "date": "date", "doublePrecision": "double precision",
     "integer": "integer", "jsonb": "jsonb", "smallint": "smallint", "text": "text",
-    "uuid": "uuid", "timestamp": "timestamp", "tsvector": "tsvector", "vector": "vector",
+    "uuid": "uuid", "timestamp": "timestamp", "tsvector": "tsvector", "varchar": "varchar", "vector": "vector",
 }
 
 
@@ -351,6 +351,15 @@ def parse_column(table, source, span):
         elif ("withTimezone" in options and timezone != "false") or None in options or not source.text(args[1]).startswith("{"):
             column["type"] = None
             source.unknown(table, "column_type", (start, stop))
+    if builder == "varchar" and len(args) > 1:
+        options = dict(source.property(option) for option in source.object(*args[1]))
+        length = source.text(options["length"]) if "length" in options else None
+        if (len(args) != 2 or not source.text(args[1]).startswith("{") or None in options
+                or (length is not None and not re.fullmatch(r"[1-9][0-9]*", length))):
+            column["type"] = None
+            source.unknown(table, "column_type", (start, stop))
+        elif length is not None:
+            column["type"] = f"varchar({length})"
     if builder == "vector":
         options = dict(source.property(option) for option in source.object(*args[1])) if len(args) == 2 else {}
         dimensions = source.text(options["dimensions"]) if "dimensions" in options else ""

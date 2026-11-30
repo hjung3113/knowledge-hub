@@ -14,6 +14,7 @@ from automation.collectors.db_schema import (
 )
 from automation.collectors.db_schema_docs import (
     cross_schema_counts, cross_schema_diagram, edge_label, erd_groups, erd_lines, erd_sections, slug_link,
+    render,
 )
 from automation.collectors.glossary import write_or_check
 
@@ -83,6 +84,70 @@ const unresolved = childSchema.table('unresolved', {
 });
 const decoy = "const fake = pgSchema('not_real')";
 """
+
+
+class DatabaseInventoryTests(unittest.TestCase):
+    def test_totals_cite_the_schema_exports_and_migration_journal(self):
+        revision = "a" * 40
+        repository = "hjung3113/analytics-platform"
+        catalog = dict(repository=repository, revision=revision, schemas=["example"],
+                       tables={"example.widget": {"schema": "example", "foreign_keys": []}},
+                       migrations=["0000_widgets.sql"])
+        sources = [
+            dict(ref="database-01", path="apps/platform-api/docs/04-database-and-migrations.md"),
+            dict(ref="database-02", path=SCHEMA + "core.ts"),
+            dict(ref="database-inventory-schema", path=SCHEMA + "index.ts", start_line=9, end_line=30),
+            dict(ref="database-inventory-migrations", path="apps/platform-api/migrations/meta/_journal.json",
+                 start_line=6, end_line=1026),
+        ]
+        bundle = dict(repository=repository, revision=revision, sources=[
+            dict(row, kind="git", repository=repository, revision=revision) for row in sources
+        ])
+
+        overview = render(catalog, bundle)["index.mdx"]
+        totals = next(line for line in overview.splitlines() if line.startswith("스키마 1개 · 테이블 1개"))
+        self.assertTrue(totals.startswith("스키마 1개 · 테이블 1개 · SQL 마이그레이션 1개"))
+        self.assertIn(f'path="{SCHEMA}index.ts" lines="L9-L30"', totals)
+        self.assertIn('path="apps/platform-api/migrations/meta/_journal.json" lines="L6-L1026"', totals)
+
+
+class DatabaseVarcharTests(unittest.TestCase):
+    def parse_column(self, declaration):
+        _, tables = parse_tables({
+            SCHEMA + "share-snapshots.ts": (
+                "const platform = pgSchema('platform');\n"
+                f"const snapshots = platform.table('share_snapshots', {{ id: {declaration} }});\n"
+            ),
+        })
+        return tables
+
+    def test_varchar_with_length(self):
+        table = self.parse_column("varchar('id', { length: 16 })")["platform.share_snapshots"]
+        self.assertEqual([(c["name"], c["type"]) for c in table["columns"]], [("id", "varchar(16)")])
+        self.assertEqual(table["unparsed"], [])
+
+    def test_varchar_without_length(self):
+        table = self.parse_column("varchar('id')")["platform.share_snapshots"]
+        self.assertEqual([(c["name"], c["type"]) for c in table["columns"]], [("id", "varchar")])
+        self.assertEqual(table["unparsed"], [])
+
+    def test_varchar_primary_key_is_recorded_and_not_nullable(self):
+        table = self.parse_column("varchar('id', { length: 16 }).primaryKey()")["platform.share_snapshots"]
+        self.assertEqual([(c["kind"], c["columns"]) for c in table["constraints"]], [("primary_key", ["id"])])
+        self.assertTrue(table["columns"][0]["not_null"])
+
+    def test_varchar_primary_key_matches_sql_definition(self):
+        tables = self.parse_column("varchar('id', { length: 16 }).primaryKey()")
+        apply_migrations(tables, {
+            "0144_platform_share_snapshots.sql": (
+                'CREATE TABLE "platform"."share_snapshots" (\n'
+                '    "id" varchar(16) PRIMARY KEY NOT NULL\n'
+                ');'
+            ),
+        })
+        sql_gaps = [row["raw"] for row in tables["platform.share_snapshots"]["unparsed"]
+                    if row["kind"] == "migration_ddl"]
+        self.assertEqual(sql_gaps, [])
 
 
 class DatabaseSchemaTests(unittest.TestCase):

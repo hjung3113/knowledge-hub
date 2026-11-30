@@ -105482,6 +105482,17 @@
       "end_line": 21,
       "columns": [
         {
+          "symbol": "id",
+          "name": "id",
+          "type": "varchar(16)",
+          "type_declaration": "varchar('id', { length: 16 })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-share-snapshots.ts",
+          "line": 8,
+          "end_line": 8
+        },
+        {
           "symbol": "workspaceId",
           "name": "workspace_id",
           "type": "uuid",
@@ -105561,6 +105572,16 @@
       ],
       "constraints": [
         {
+          "kind": "primary_key",
+          "columns": [
+            "id"
+          ],
+          "path": "apps/platform-api/src/db/schema/platform-share-snapshots.ts",
+          "line": 8,
+          "end_line": 8,
+          "raw": ".primaryKey()"
+        },
+        {
           "path": "apps/platform-api/migrations/0144_platform_share_snapshots.sql",
           "line": 14,
           "end_line": 14,
@@ -105629,24 +105650,7 @@
       "migrations": [
         "apps/platform-api/migrations/0144_platform_share_snapshots.sql"
       ],
-      "unparsed": [
-        {
-          "kind": "column",
-          "path": "apps/platform-api/src/db/schema/platform-share-snapshots.ts",
-          "line": 8,
-          "end_line": 8,
-          "raw": "id: varchar('id', { length: 16 }).primaryKey()"
-        },
-        {
-          "path": "apps/platform-api/migrations/0144_platform_share_snapshots.sql",
-          "line": 2,
-          "end_line": 2,
-          "raw": "\"id\" varchar(16) PRIMARY KEY NOT NULL",
-          "kind": "migration_ddl",
-          "status": "active",
-          "reason": "열의 SQL 정의 중 현재 열 정보와 대조하지 못한 내용이 있습니다."
-        }
-      ],
+      "unparsed": [],
       "apis": []
     },
     "platform.usage_events": {

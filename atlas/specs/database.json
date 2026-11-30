@@ -5,6 +5,26 @@
   "revision": "afb089ae60715a300f4574175cb859df3f635607",
   "locators": [
     {
+      "ref": "database-inventory-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/index.ts",
+      "start_line": 9,
+      "end_line": 30,
+      "locator": "apps/platform-api/src/db/schema/index.ts#L9-L30",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "database-inventory-migrations",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/meta/_journal.json",
+      "start_line": 6,
+      "end_line": 1026,
+      "locator": "apps/platform-api/migrations/meta/_journal.json#L6-L1026",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
       "ref": "database-01",
       "kind": "git",
       "path": "apps/platform-api/docs/04-database-and-migrations.md",

@@ -2,10 +2,11 @@
 title: platform 스키마
 description: 사용 기록, 화면 오류와 공지, 사용자 설정과 저장한 보기를 저장하는 테이블
 full: true
-status: draft
+status: verified
 feature_bundle: database
 source_repository: hjung3113/analytics-platform
 source_revision: afb089ae60715a300f4574175cb859df3f635607
+verified_at: 2026-11-30
 ---
 
 역할 설명은 고정 커밋 ` afb089a `의 구현을 기준으로 합니다.
@@ -576,6 +577,7 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 
 | SQL 열 | 타입 | 빈 값 | 기본값 |
 | --- | --- | --- | --- |
+| ` id ` | ` varchar(16) ` | 불가 | — |
 | ` workspace_id ` | ` uuid ` | 불가 | — |
 | ` menu_id ` | ` text ` | 불가 | — |
 | ` href ` | ` text ` | 불가 | — |
@@ -585,6 +587,8 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 | ` revoked_at ` | ` timestamp with time zone ` | 가능 | — |
 
 ### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/platform-share-snapshots.ts#L8-L8) ` .primaryKey() `
 
 - 인덱스 ` share_snapshots_expiry_idx ` · ` workspace_id `, ` expires_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0144_platform_share_snapshots.sql#L14-L14) ` CREATE INDEX "share_snapshots_expiry_idx" ON "platform"."share_snapshots" USING btree ("workspace_id","expires_at"); `
 
@@ -598,12 +602,6 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 ### 참조하는 쪽 테이블
 
 추출된 외래 키 없음
-
-### 추출 못 함 [#share_snapshots-unresolved]
-
-- 테이블 선언에서 이 항목을 해석할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/platform-share-snapshots.ts#L8-L8) ` id: varchar('id', { length: 16 }).primaryKey() `
-
-- 열의 SQL 정의 중 현재 열 정보와 대조하지 못한 내용이 있습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0144_platform_share_snapshots.sql#L2-L2) ` "id" varchar(16) PRIMARY KEY NOT NULL `
 
 ### 사용처 [#share_snapshots-api]
 
