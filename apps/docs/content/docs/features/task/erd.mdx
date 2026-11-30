@@ -79,6 +79,9 @@ erDiagram
 
 </details>
 
+<details>
+<summary>추가 외래 키</summary>
+
 다음 테이블은 두 소유 테이블의 외래 키를 완성합니다. 목록의 마일스톤·분석 영역·담당 팀 필터는 `task.tasks`의 해당 ID 열을 사용합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L63-L90" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L130-L148" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L362-L391" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/repo.ts" lines="L408-L418" />
 
 | 외래 키 대상 | 참조 열 |
@@ -88,7 +91,12 @@ erDiagram
 | [`core.analytics_areas`](/docs/server-data/database/core/#analytics_areas) | `task.tasks.analytics_area_id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L74-L87" /> |
 | [`task.milestones`](/docs/server-data/database/task/#milestones) | `task.tasks.milestone_id` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/task.ts" lines="L74-L87" /> |
 
+</details>
+
 ## 경계 테이블과 뷰
+
+<details>
+<summary>조회 및 쓰기 경계</summary>
 
 | DB 객체 | 세 API에서의 역할 |
 | --- | --- |
@@ -103,5 +111,7 @@ erDiagram
 | [`survey.finding_response_bindings`](/docs/server-data/database/survey/#finding_response_bindings) · [`survey.survey_responses`](/docs/server-data/database/survey/#survey_responses) | 연결 Finding이 있으면 Survey 함수가 바인딩과 응답에서 영향 대상 설문을 찾습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/truth.ts" lines="L16-L28" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/recovery-read.ts" lines="L65-L92" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0068_recovery_presentation_history.sql" lines="L120-L129" /> |
 | [`survey.surveys`](/docs/server-data/database/survey/#surveys) · [`survey.survey_response_answers`](/docs/server-data/database/survey/#survey_response_answers) · [`survey.survey_questions`](/docs/server-data/database/survey/#survey_questions) · [`survey.outcome_follow_up_decisions`](/docs/server-data/database/survey/#outcome_follow_up_decisions) · [`core.workspace_settings`](/docs/server-data/database/core/#workspace_settings) | Survey 함수가 설문·응답·답변·문항과 익명성 기준, Finding의 활성 연결과 기존 결정을 읽어 설문 단위의 복구 상태를 계산합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/truth.ts" lines="L43-L72" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/recovery-read.ts" lines="L56-L62" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0053_outcome_follow_up_read.sql" lines="L46-L138" /> |
 | `pgboss.queue` · `pgboss.job` / `pgboss.job_common` | `released` 진입에서 적격 VOC가 있는 경우 작업을 예약하는 경계입니다. 이 스키마의 등록 및 기본 파티션은 SQL 마이그레이션에서 확인할 수 있습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/service.ts" lines="L951-L975" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/jobs/released-review-candidates-contract.ts" lines="L3-L20" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0032_task_released_review_candidates.sql" lines="L73-L81" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0002_dapper_pgboss.sql" lines="L205-L209" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0002_dapper_pgboss.sql" lines="L220" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/tasks/__tests__/patch-task-status.integration.test.ts" lines="L243-L269" /> |
+
+</details>
 
 [추적](/docs/features/task/trace/) · [흐름](/docs/features/task/flow/)
