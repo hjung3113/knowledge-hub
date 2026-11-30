@@ -2,17 +2,18 @@
 title: 데이터베이스
 description: 플랫폼 데이터베이스의 스키마와 테이블 관계
 full: true
-status: draft
+status: verified
 feature_bundle: database
 source_repository: hjung3113/analytics-platform
 source_revision: afb089ae60715a300f4574175cb859df3f635607
+verified_at: 2026-11-30
 ---
 
 구현에서 플랫폼 서버는 작업공간과 사용자 정보, 기능에서 생성한 업무 기록을 PostgreSQL에 저장합니다. 스키마는 데이터베이스에서 테이블을 이름 공간별로 묶는 단위입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/docs/04-database-and-migrations.md" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/core.ts" />
 
 ## 스키마 목록
 
-스키마 17개 · 테이블 160개 · SQL 마이그레이션 146개
+스키마 17개 · 테이블 160개 · SQL 마이그레이션 146개 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/index.ts" lines="L9-L30" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/migrations/meta/_journal.json" lines="L6-L1026" />
 
 역할 설명은 고정 커밋 ` afb089a `의 구현을 기준으로 합니다.
 

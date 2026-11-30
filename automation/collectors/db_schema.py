@@ -35,7 +35,7 @@ IMPORT = re.compile(r"""\bimport\s*(type\s+)?\{([^}]+)\}\s*from\s*['"](\.[^'"]+)
 TYPES = {
     "bigint": "bigint", "boolean": "boolean", "date": "date", "doublePrecision": "double precision",
     "integer": "integer", "jsonb": "jsonb", "smallint": "smallint", "text": "text",
-    "uuid": "uuid", "timestamp": "timestamp", "tsvector": "tsvector", "vector": "vector",
+    "uuid": "uuid", "timestamp": "timestamp", "tsvector": "tsvector", "varchar": "varchar", "vector": "vector",
 }
 
 
@@ -330,6 +330,41 @@ def add_fk(table, source, span, columns, target, on_delete, name=None):
         source.unknown(table, "foreign_key", span)
 
 
+def option_object(source, span):
+    start, end = span
+    while start < end and source.structure[start] == "(":
+        close = source.end(start, end)
+        if close != end - 1:
+            return None
+        start, end = source.trim(start + 1, close)
+    if start >= end or source.structure[start] != "{":
+        return None
+    close = source.end(start, end) + 1
+    suffix = source.text((close, end)).strip()
+    return (start, close) if not suffix or re.fullmatch(r"as\s+const", suffix) else None
+
+
+def column_options(source, args):
+    """Return static option fields, or None if an expression could change them."""
+    if not args or (len(args) == 1 and source.text(args[0]) == "undefined"):
+        return {}
+    if len(args) != 1 or not (literal := option_object(source, args[0])):
+        return None
+    fields = {}
+    for field in source.object(*literal):
+        key, value = source.property(field)
+        if key is None:
+            raw = source.text(field)
+            if quoted := re.match(rf"({LITERAL})\s*:\s*", raw):
+                key, value = quoted[1][1:-1], (field[0] + quoted.end(), field[1])
+            elif re.fullmatch(IDENT, raw):
+                key = raw
+        if key is None or key == "__proto__":
+            return None
+        fields[key] = value
+    return fields
+
+
 def parse_column(table, source, span):
     symbol, expression = source.property(span)
     calls, end = source.chain(*expression)
@@ -338,19 +373,34 @@ def parse_column(table, source, span):
         return
     builder, args, start, stop = calls[0]
     name = source.literal(args[0]) if args else None
+    option_args = args[1:]
+    if builder == "varchar":
+        if not args or name == "" or source.text(args[0]) == "undefined":
+            name = symbol
+        elif name is None and len(args) == 1 and option_object(source, args[0]):
+            name, option_args = symbol, args
     if name is None:
         source.unknown(table, "column", span)
         return
     column = {"symbol": symbol, "name": name, "type": TYPES[builder], "type_declaration": source.raw[start:stop],
               "not_null": False, "default": None, **source.location(*span)}
     if builder == "timestamp" and len(args) > 1:
-        options = dict(source.property(option) for option in source.object(*args[1]))
-        timezone = source.text(options["withTimezone"]) if "withTimezone" in options else None
-        if timezone == "true":
-            column["type"] = "timestamp with time zone"
-        elif ("withTimezone" in options and timezone != "false") or None in options or not source.text(args[1]).startswith("{"):
+        options = column_options(source, option_args)
+        if options is None:
             column["type"] = None
-            source.unknown(table, "column_type", (start, stop))
+        elif "withTimezone" in options:
+            column["type"] = {"true": "timestamp with time zone", "false": "timestamp"}.get(
+                source.text(options["withTimezone"]))
+    if builder == "varchar":
+        options = column_options(source, option_args)
+        if options is None:
+            column["type"] = None
+        elif "length" in options:
+            length = source.text(options["length"])
+            if length != "undefined":
+                column["type"] = f"varchar({length})" if re.fullmatch(r"[1-9][0-9]*", length) else None
+    if column["type"] is None:
+        source.unknown(table, "column_type", (start, stop))
     if builder == "vector":
         options = dict(source.property(option) for option in source.object(*args[1])) if len(args) == 2 else {}
         dimensions = source.text(options["dimensions"]) if "dimensions" in options else ""

@@ -55,7 +55,7 @@ erDiagram
 
 이 스키마 안에서 외래 키로 연결되지 않는 테이블은 화면 오류(` client_errors `), 공지(` notices `), 사용자 설정(` preferences `), 보기 가져오기 기록(` saved_view_imports `), share_snapshots(` share_snapshots `), 사용 기록(` usage_events `)입니다.
 
-사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 228개 중 187개에서 테이블 연산을 확인했고 41개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 32개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 181개, 예외 처리 분기 51개, 분기 미해결 164개, 호출 미해결 187개, 할당·부수 효과 미해결 144개, 지원 밖 구문 6개). 이 수치는 전체 API 카탈로그 기준입니다.
+사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 228개 중 188개에서 테이블 연산을 확인했고 40개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 31개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 182개, 예외 처리 분기 51개, 분기 미해결 165개, 호출 미해결 188개, 할당·부수 효과 미해결 145개, 지원 밖 구문 6개). 이 수치는 전체 API 카탈로그 기준입니다.
 
 ## 화면 오류 [#client_errors]
 
@@ -576,6 +576,7 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 
 | SQL 열 | 타입 | 빈 값 | 기본값 |
 | --- | --- | --- | --- |
+| ` id ` | ` varchar(16) ` | 불가 | — |
 | ` workspace_id ` | ` uuid ` | 불가 | — |
 | ` menu_id ` | ` text ` | 불가 | — |
 | ` href ` | ` text ` | 불가 | — |
@@ -585,6 +586,8 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 | ` revoked_at ` | ` timestamp with time zone ` | 가능 | — |
 
 ### 제약과 인덱스
+
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/platform-share-snapshots.ts#L8-L8) ` .primaryKey() `
 
 - 인덱스 ` share_snapshots_expiry_idx ` · ` workspace_id `, ` expires_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0144_platform_share_snapshots.sql#L14-L14) ` CREATE INDEX "share_snapshots_expiry_idx" ON "platform"."share_snapshots" USING btree ("workspace_id","expires_at"); `
 
@@ -599,15 +602,22 @@ ALTER TABLE platform.saved_views ADD CONSTRAINT saved_views_kind_check
 
 추출된 외래 키 없음
 
-### 추출 못 함 [#share_snapshots-unresolved]
-
-- 테이블 선언에서 이 항목을 해석할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/platform-share-snapshots.ts#L8-L8) ` id: varchar('id', { length: 16 }).primaryKey() `
-
-- 열의 SQL 정의 중 현재 열 정보와 대조하지 못한 내용이 있습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0144_platform_share_snapshots.sql#L2-L2) ` "id" varchar(16) PRIMARY KEY NOT NULL `
-
 ### 사용처 [#share_snapshots-api]
 
-등록된 API 중에서 호출 경로를 따라간 사용처 없음
+- ` POST /api/v1/platform/share-snapshots/commands ` · [라우트](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/routes.ts#L30-L49)
+
+<details>
+<summary>테이블 쿼리까지의 호출 경로</summary>
+
+- ` POST /api/v1/platform/share-snapshots/commands `
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L35-L100) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L50-L70) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L54-L69) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L25-L32) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L26-L26)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L35-L100) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L50-L70) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L54-L69) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L20-L23) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L21-L21)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L35-L100) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L50-L70) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L54-L69) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L34-L36) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L35-L35)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L35-L100) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L72-L83) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L75-L82) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L38-L40) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L39-L39)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L35-L100) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L72-L83) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L75-L82) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L42-L47) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L44-L44)
+  - [호출 1](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L35-L100) → [호출 2](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L85-L97) → [호출 3](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/service.ts#L88-L96) → [호출 4](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L49-L61) → [테이블 쿼리](https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/platform-share-snapshots/repository.ts#L55-L55)
+
+</details>
 
 ### 관련 마이그레이션 [#share_snapshots-migrations]
 

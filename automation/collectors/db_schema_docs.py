@@ -416,6 +416,9 @@ def render(catalog, bundle):
     tables = catalog["tables"]
     counts = Counter(row["schema"] for row in tables.values())
     summary = prose["database"]
+    totals = f"스키마 {len(catalog['schemas'])}개 · 테이블 {len(tables)}개 · SQL 마이그레이션 {len(catalog['migrations'])}개"
+    if inventory_sources := summary.get("inventory_sources"):
+        totals = cited(totals, inventory_sources, sources)
     relations = cross_schema_counts(catalog)
     pages = pages_of(catalog)
     role_basis = f"역할 설명은 고정 커밋 {code(catalog['revision'][:7])}의 구현을 기준으로 합니다."
@@ -430,7 +433,7 @@ def render(catalog, bundle):
         frontmatter("데이터베이스", "플랫폼 데이터베이스의 스키마와 테이블 관계", catalog),
         cited(summary["text"], summary["sources"], sources),
         "## 스키마 목록",
-        f"스키마 {len(catalog['schemas'])}개 · 테이블 {len(tables)}개 · SQL 마이그레이션 {len(catalog['migrations'])}개",
+        totals,
         role_basis,
         grid(["스키마", "역할", "담당 기능·메뉴", "테이블\u00a0수", "core 참조 외래\u00a0키"], rows),
         "## 스키마 사이의 연결",

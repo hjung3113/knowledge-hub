@@ -10,8 +10,9 @@ from ._sql_views import _mask_sql
 
 MODULE_ROOT = "apps/platform-api/src/modules/"
 TRACE_INPUT = re.compile(
-    r"apps/platform-api/src/(?:(?:index|server)\.ts|(?:modules|db|lib|middleware)/"
-    r"(?!(?:[^/]+/)*__tests__/)(?!.*\.test\.ts$).+\.ts)",
+    r"(?:apps/platform-api/src/(?:(?:index|server)\.ts|(?:modules|db|lib|middleware)/"
+    r"(?!(?:[^/]+/)*__tests__/)(?!.*\.test\.ts$).+\.ts)"
+    r"|packages/sdk/contract-schemas/src/[^/]+\.ts)",
 )
 SQL_TOKEN = re.compile(rf"{SQL_IDENTIFIER}|[^\s]", re.I)
 SQL_NAME = re.compile(SQL_IDENTIFIER, re.I)

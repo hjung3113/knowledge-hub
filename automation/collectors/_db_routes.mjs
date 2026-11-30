@@ -15,6 +15,7 @@ const FALSY_DATA = Symbol('falsy runtime data');
 const isRuntime = (value) => value === DATA || value === TRUTHY_DATA || value === FALSY_DATA;
 const SERVER = 'apps/platform-api/src/server.ts';
 const ENTRY = 'apps/platform-api/src/index.ts';
+const CONTRACTS = 'packages/sdk/contract-schemas/src/index.ts';
 const METHODS = new Set(['get', 'post', 'put', 'patch', 'delete', 'head', 'options', 'route']);
 const ARRAY_CALLBACKS = new Set(['map', 'flatMap', 'forEach', 'filter', 'some', 'every', 'find']);
 const SELECT = new Set(['select', 'selectDistinct', 'selectDistinctOn']);
@@ -101,6 +102,7 @@ class Bindings {
     this.registrations = new Map();
     this.mountCalls = new Map();
     this.writes = new Map();
+    this.commandSchemas = new Map();
     for (const [file, source] of this.files) {
       const registrations = [];
       const visit = (node, owner) => {
@@ -165,6 +167,110 @@ class Bindings {
     return module && this.checker.getExportsOfModule(module).find((symbol) => symbol.name === name)
       ?.declarations?.[0];
   }
+
+  commandVariants(receiver) {
+    if (!ts.isIdentifier(receiver)) return undefined;
+    const imported = this.symbol(receiver)?.declarations?.[0];
+    if (!imported || !ts.isImportSpecifier(imported) || imported.isTypeOnly
+      || imported.parent.parent.isTypeOnly
+      || imported.parent.parent.parent.moduleSpecifier.text !== '@ap/contract-schemas') return undefined;
+    const name = (imported.propertyName ?? imported.name).text;
+    if (!this.commandSchemas.has(name)) {
+      const schema = this.exported(CONTRACTS, name);
+      const variants = schema && ts.isVariableDeclaration(schema)
+        ? this.commandUnion(schema.initializer) : [];
+      this.commandSchemas.set(name, variants.length ? [...new Set(variants)] : undefined);
+    }
+    return this.commandSchemas.get(name);
+  }
+
+  staticExpression(expression, args = new Map()) {
+    const node = unwrapped(expression);
+    if (!node || !ts.isIdentifier(node)) return node;
+    const symbol = this.symbol(node);
+    if (args.has(symbol)) return args.get(symbol);
+    const declaration = symbol?.valueDeclaration;
+    if (declaration && ts.isVariableDeclaration(declaration) && declaration.parent.flags & ts.NodeFlags.Const
+      && !this.writes.has(symbol)) return unwrapped(declaration.initializer);
+    return node;
+  }
+
+  zodMethod(callee) {
+    if (!ts.isPropertyAccessExpression(callee) || !ts.isIdentifier(callee.expression)) return undefined;
+    const imported = this.symbol(callee.expression)?.declarations?.[0];
+    if (imported && ts.isImportSpecifier(imported) && (imported.propertyName ?? imported.name).text === 'z'
+      && ['zod', 'zod/v4'].includes(imported.parent.parent.parent.moduleSpecifier.text)) return callee.name.text;
+    return undefined;
+  }
+
+  zodInput(expression, depth = 0) {
+    const node = unwrapped(expression);
+    if (depth >= 12 || !node || !ts.isCallExpression(node)
+      || !ts.isPropertyAccessExpression(node.expression)) return undefined;
+    const callee = node.expression;
+    if (this.zodMethod(callee) === 'unknown') return true;
+    if (callee.name.text === 'refine' && this.zodInput(callee.expression, depth + 1)) return OPAQUE;
+    return undefined;
+  }
+
+  commandUnion(expression, depth = 0) {
+    const node = this.staticExpression(expression);
+    if (!node || depth >= 12 || !ts.isCallExpression(node) || !ts.isPropertyAccessExpression(node.expression)) {
+      return [];
+    }
+    const callee = node.expression;
+    if (callee.name.text === 'pipe' && node.arguments.length === 1) {
+      const input = this.zodInput(callee.expression);
+      if (!input) return [];
+      const variants = this.commandUnion(node.arguments[0], depth + 1);
+      // A refinement may reject every input to the downstream union.
+      return input === OPAQUE && variants.length ? [OPAQUE] : variants;
+    }
+    const method = this.zodMethod(callee);
+    const [key, variants] = node.arguments;
+    const list = this.staticExpression(method === 'union' ? key
+      : method === 'discriminatedUnion' && key && ts.isStringLiteralLike(key) && key.text === 'op' ? variants : undefined);
+    if (!list || !ts.isArrayLiteralExpression(list) || list.elements.length > 32) return [];
+    return list.elements.map((variant) => this.commandOp(variant));
+  }
+
+  commandOp(expression, args = new Map(), depth = 0) {
+    const node = this.staticExpression(expression, args);
+    if (!node || depth >= 12 || !ts.isCallExpression(node)) return OPAQUE;
+    const callee = node.expression;
+    if (ts.isIdentifier(callee)) {
+      const fn = this.staticExpression(callee);
+      if (!ts.isArrowFunction(fn) || ts.isBlock(fn.body)) return OPAQUE;
+      const params = new Map(fn.parameters.map((param, index) =>
+        [this.symbol(param.name), this.staticExpression(node.arguments[index], args)]));
+      return this.commandOp(fn.body, params, depth + 1);
+    }
+    if (!ts.isPropertyAccessExpression(callee)) return OPAQUE;
+    if (!['object', 'strictObject'].includes(this.zodMethod(callee))) return OPAQUE;
+    return this.literalOp(node.arguments[0], args, depth + 1);
+  }
+
+  literalOp(expression, args, depth) {
+    const shape = this.staticExpression(expression, args);
+    if (!shape || depth >= 12 || !ts.isObjectLiteralExpression(shape)) return OPAQUE;
+    // Object spreads can override the discriminator. Inspect the last writer.
+    for (const field of [...shape.properties].reverse()) {
+      if (ts.isSpreadAssignment(field)) {
+        const op = this.literalOp(field.expression, args, depth + 1);
+        if (op !== undefined) return op;
+        continue;
+      }
+      const key = nameOf(field.name);
+      if (key === undefined) return OPAQUE;
+      if (key !== 'op') continue;
+      if (!ts.isPropertyAssignment(field)) return OPAQUE;
+      const literal = this.staticExpression(field.initializer, args);
+      if (!literal || !ts.isCallExpression(literal) || this.zodMethod(literal.expression) !== 'literal') return OPAQUE;
+      const value = this.staticExpression(literal.arguments[0], args);
+      return value && ts.isStringLiteralLike(value) ? value.text : OPAQUE;
+    }
+    return undefined;
+  }
 }
 
 class RouteTrace {
@@ -181,6 +287,7 @@ class RouteTrace {
     this.overrunFiles = new Set();
     this.stepsExhausted = false;
     this.remaining = 16000;
+    this.commandBudget = false;
   }
 
   limit(reason) {
@@ -348,7 +455,17 @@ class RouteTrace {
     if (ts.isCallExpression(node)) return this.call(node, context);
     if (ts.isTaggedTemplateExpression(node)) return this.sql(node, context);
     if (ts.isConditionalExpression(node)) {
-      const test = truth(this.value(node.condition, context));
+      // A malformed-body sentinel can short-circuit parsing before the Zod
+      // result exists. Keep the null and parse outcomes for the success guard.
+      const otherwise = unwrapped(node.whenFalse);
+      const parse = ts.isCallExpression(otherwise) ? unwrapped(otherwise.expression) : undefined;
+      const condition = unwrapped(node.condition);
+      const commandGuard = ts.isBinaryExpression(condition)
+        && condition.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken
+        && node.whenTrue.kind === ts.SyntaxKind.NullKeyword
+        && parse && ts.isPropertyAccessExpression(parse) && parse.name.text === 'safeParse'
+        && this.bindings.commandVariants(parse.expression);
+      const test = truth(this.value(node.condition, commandGuard ? { ...context, commandGuard: true } : context));
       if (test === OPAQUE) {
         this.unresolvedWrites(node.whenTrue, context);
         this.unresolvedWrites(node.whenFalse, context);
@@ -980,6 +1097,10 @@ class RouteTrace {
       }
     }
     const args = node.arguments.map((arg) => this.value(arg, context));
+    // A fresh Symbol is truthy and can be compared with runtime input. Its
+    // identity is not stable across repeated abstract evaluations.
+    if (context.commandGuard && ts.isIdentifier(callee) && callee.text === 'Symbol'
+      && !this.bindings.symbol(callee)) return TRUTHY_DATA;
     if (value?.intrinsic === 'fastify') return FASTIFY;
     if (value?.intrinsic === 'drizzle') return DB;
     if (value?.intrinsic === 'alias') return args[0]?.table ? args[0] : OPAQUE;
@@ -987,6 +1108,19 @@ class RouteTrace {
     if (value?.fn) return this.invoke(value, args, context);
     if (ts.isPropertyAccessExpression(callee)) {
       const method = callee.name.text;
+      if (method === 'safeParse' && args.length === 1 && receiver === DATA) {
+        const variants = this.bindings.commandVariants(callee.expression);
+        if (variants) {
+          const known = variants.filter((op) => typeof op === 'string');
+          if (known.length !== variants.length) this.limit('unresolved_branch');
+          const failure = { fields: new Map([['success', false], ['error', DATA]]) };
+          if (!known.length) return failure;
+          const data = choice(known.map((op) => ({
+            fields: new Map([['op', op]]), open: true, command: true,
+          })));
+          return choice([{ fields: new Map([['success', true], ['data', data]]) }, failure]);
+        }
+      }
       if (Array.isArray(receiver) && this.invalidObjects.has(receiver)) {
         // The elements are unknown, not an analysis failure: a later length
         // check must still reach the non-empty query.
@@ -1186,26 +1320,7 @@ class RouteTrace {
     } else if (ts.isIfStatement(node)) {
       return this.branch(node, context);
     } else if (ts.isSwitchStatement(node)) {
-      const value = this.value(node.expression, context);
-      if (isRuntime(value) || value === OPAQUE || value?.choice) {
-        this.limit('unresolved_branch');
-        return { returns: [], next: false };
-      }
-      const clauses = [...node.caseBlock.clauses];
-      const labels = clauses.map((clause) => {
-        if (ts.isDefaultClause(clause)) return null;
-        const expr = unwrapped(clause.expression);
-        return ts.isStringLiteralLike(expr) || ts.isNumericLiteral(expr) ? this.value(expr, context) : OPAQUE;
-      });
-      if (labels.some((label) => label === DATA || label === OPAQUE || label?.choice)) {
-        this.limit('unresolved_branch');
-        return { returns: [], next: false };
-      }
-      let start = clauses.findIndex((clause, index) => ts.isCaseClause(clause) && labels[index] === value);
-      if (start < 0) start = clauses.findIndex(ts.isDefaultClause);
-      const statements = start < 0 ? [] : clauses.slice(start).flatMap((clause) => [...clause.statements]);
-      const exit = statements.findIndex(ts.isBreakStatement);
-      return this.block(exit < 0 ? statements : statements.slice(0, exit), context);
+      return this.switchFlow(node, context);
     } else if (ts.isTryStatement(node)) {
       const body = this.statement(node.tryBlock, context);
       if (node.catchClause) this.limit('exception_handler');
@@ -1233,6 +1348,53 @@ class RouteTrace {
       return { returns: [], next: false };
     }
     return { returns: [], next: true };
+  }
+
+  switchFlow(node, context) {
+    const clauses = [...node.caseBlock.clauses];
+    const labels = clauses.map((clause) => {
+      if (ts.isDefaultClause(clause)) return null;
+      const expr = unwrapped(clause.expression);
+      return ts.isStringLiteralLike(expr) || ts.isNumericLiteral(expr) ? this.value(expr, context) : OPAQUE;
+    });
+    const unknown = () => {
+      this.limit('unresolved_branch');
+      return { returns: [], next: false };
+    };
+    if (labels.includes(OPAQUE)) return unknown();
+    const runCase = (value, child) => {
+      if (isRuntime(value) || value === OPAQUE || value?.choice) return unknown();
+      let start = clauses.findIndex((clause, index) => ts.isCaseClause(clause) && labels[index] === value);
+      if (start < 0) start = clauses.findIndex(ts.isDefaultClause);
+      const statements = start < 0 ? [] : clauses.slice(start).flatMap((clause) => [...clause.statements]);
+      const exit = statements.findIndex((stmt) => ts.isBreakStatement(stmt) && !stmt.label);
+      return this.block(exit < 0 ? statements : statements.slice(0, exit), child);
+    };
+    const selector = unwrapped(node.expression);
+    if (ts.isPropertyAccessExpression(selector) && selector.name.text === 'op' && ts.isIdentifier(selector.expression)) {
+      const receiver = this.value(selector.expression, context);
+      if (receiver?.choice && receiver.choice.some((item) => item?.command)) {
+        // Each additional accepted command can enter a separate service
+        // workflow. Award the extra allowance once for this route.
+        if (!this.commandBudget) {
+          this.remaining += 2000 * (receiver.choice.length - 1);
+          this.commandBudget = true;
+        }
+        const returns = [];
+        const continuing = [];
+        for (const variant of receiver.choice) {
+          const child = this.fork(context);
+          this.replaceValue(child, receiver, variant);
+          const flow = runCase(this.member(variant, selector.name.text, child), child);
+          returns.push(...flow.returns);
+          if (flow.next) continuing.push(child);
+        }
+        if (continuing.length) this.merge(context, continuing);
+        return { returns, next: continuing.length > 0 };
+      }
+      return runCase(this.member(receiver, selector.name.text, context), context);
+    }
+    return runCase(this.value(node.expression, context), context);
   }
 
   branch(node, context) {

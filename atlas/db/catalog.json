@@ -9816,6 +9816,52 @@
         },
         {
           "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 50,
+              "end_line": 70
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 54,
+              "end_line": 69
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 38,
+              "end_line": 48
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+              "line": 38,
+              "end_line": 65
+            },
+            {
+              "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+              "line": 39,
+              "end_line": 62
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
+            "line": 53,
+            "end_line": 53
+          }
+        },
+        {
+          "method": "POST",
           "route": "/api/v1/validation-queue/claim",
           "handler": {
             "path": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
@@ -84642,6 +84688,77 @@
         },
         {
           "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 85,
+              "end_line": 97
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 88,
+              "end_line": 96
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 262,
+              "end_line": 274
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 145,
+              "end_line": 170
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 204,
+              "end_line": 220
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 209,
+              "end_line": 213
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 213,
+              "end_line": 343
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 221,
+              "end_line": 244
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 217,
+              "end_line": 219
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 411,
+              "end_line": 445
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+            "line": 421,
+            "end_line": 421
+          }
+        },
+        {
+          "method": "POST",
           "route": "/api/v1/platform/usage-next-screens",
           "handler": {
             "path": "apps/platform-api/src/modules/platform-port/routes.ts",
@@ -94779,6 +94896,77 @@
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
               "line": 115,
               "end_line": 227
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 262,
+              "end_line": 274
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 145,
+              "end_line": 170
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 204,
+              "end_line": 220
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 209,
+              "end_line": 213
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 213,
+              "end_line": 343
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 221,
+              "end_line": 244
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 217,
+              "end_line": 219
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 411,
+              "end_line": 445
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+            "line": 432,
+            "end_line": 432
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 85,
+              "end_line": 97
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 88,
+              "end_line": 96
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
@@ -105482,6 +105670,17 @@
       "end_line": 21,
       "columns": [
         {
+          "symbol": "id",
+          "name": "id",
+          "type": "varchar(16)",
+          "type_declaration": "varchar('id', { length: 16 })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-share-snapshots.ts",
+          "line": 8,
+          "end_line": 8
+        },
+        {
           "symbol": "workspaceId",
           "name": "workspace_id",
           "type": "uuid",
@@ -105561,6 +105760,16 @@
       ],
       "constraints": [
         {
+          "kind": "primary_key",
+          "columns": [
+            "id"
+          ],
+          "path": "apps/platform-api/src/db/schema/platform-share-snapshots.ts",
+          "line": 8,
+          "end_line": 8,
+          "raw": ".primaryKey()"
+        },
+        {
           "path": "apps/platform-api/migrations/0144_platform_share_snapshots.sql",
           "line": 14,
           "end_line": 14,
@@ -105629,25 +105838,225 @@
       "migrations": [
         "apps/platform-api/migrations/0144_platform_share_snapshots.sql"
       ],
-      "unparsed": [
+      "unparsed": [],
+      "apis": [
         {
-          "kind": "column",
-          "path": "apps/platform-api/src/db/schema/platform-share-snapshots.ts",
-          "line": 8,
-          "end_line": 8,
-          "raw": "id: varchar('id', { length: 16 }).primaryKey()"
+          "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 50,
+              "end_line": 70
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 54,
+              "end_line": 69
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+              "line": 25,
+              "end_line": 32
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+            "line": 26,
+            "end_line": 26
+          }
         },
         {
-          "path": "apps/platform-api/migrations/0144_platform_share_snapshots.sql",
-          "line": 2,
-          "end_line": 2,
-          "raw": "\"id\" varchar(16) PRIMARY KEY NOT NULL",
-          "kind": "migration_ddl",
-          "status": "active",
-          "reason": "열의 SQL 정의 중 현재 열 정보와 대조하지 못한 내용이 있습니다."
+          "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 50,
+              "end_line": 70
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 54,
+              "end_line": 69
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+              "line": 20,
+              "end_line": 23
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+            "line": 21,
+            "end_line": 21
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 50,
+              "end_line": 70
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 54,
+              "end_line": 69
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+              "line": 34,
+              "end_line": 36
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+            "line": 35,
+            "end_line": 35
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 72,
+              "end_line": 83
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 75,
+              "end_line": 82
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+              "line": 38,
+              "end_line": 40
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+            "line": 39,
+            "end_line": 39
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 72,
+              "end_line": 83
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 75,
+              "end_line": 82
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+              "line": 42,
+              "end_line": 47
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+            "line": 44,
+            "end_line": 44
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/share-snapshots/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/routes.ts",
+            "line": 30,
+            "end_line": 49
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 35,
+              "end_line": 100
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 85,
+              "end_line": 97
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/service.ts",
+              "line": 88,
+              "end_line": 96
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+              "line": 49,
+              "end_line": 61
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/platform-share-snapshots/repository.ts",
+            "line": 55,
+            "end_line": 55
+          }
         }
-      ],
-      "apis": []
+      ]
     },
     "platform.usage_events": {
       "schema": "platform",
@@ -137015,18 +137424,18 @@
   },
   "route_trace": {
     "total": 228,
-    "traced": 187,
+    "traced": 188,
     "skipped": {
       "unresolved_registration": 6,
-      "unresolved_call_or_branch": 32,
+      "unresolved_call_or_branch": 31,
       "no_table_operation": 1,
       "menu_dispatch": 2
     },
     "partial": {
-      "dynamic_loop": 181,
-      "unresolved_branch": 164,
-      "unresolved_call": 187,
-      "unsupported_effect": 144,
+      "dynamic_loop": 182,
+      "unresolved_branch": 165,
+      "unresolved_call": 188,
+      "unsupported_effect": 145,
       "exception_handler": 51,
       "unsupported_statement": 6
     }
