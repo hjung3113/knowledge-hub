@@ -29,9 +29,13 @@ sequenceDiagram
     Note over List,Form: 별도로 전달된 설문 링크로 응답 화면 진입
     Form->>API: 3. GET /surveys/:id/form
     API->>Service: 세션·워크스페이스 확인, ID 검증
-    Service->>DB: 4. 설문 조회 후 응답 가능 여부 확인
-    alt 설문 없음, 열리지 않음 또는 이미 응답
-        Service-->>API: 설문 없음, 열린 상태 아님 또는 중복
+    Service->>DB: 4. 설문 조회
+    opt 첫 조회에서 열린 설문 확인
+        Service->>DB: 별도 조회로 열린 상태와 기존 응답 유무 확인
+    end
+    alt 설문 없음, 열린 상태 아님 또는 응답 자격 없음
+        Service-->>API: 해당 오류를 throw
+        API->>API: 오류 핸들러에서 상태 매핑
         API-->>Form: 404 또는 409
     else 응답 가능
         Service->>DB: 정렬된 문항 조회
@@ -45,34 +49,46 @@ sequenceDiagram
             alt 같은 키와 해시
                 DB-->>Service: 저장된 201 응답
             else 키는 같고 해시는 다름
-                Note over Service: 409 키 재사용 충돌
+                Note over Service: throw conflict.idempotency_key_reuse
             else 새 키
                 Service->>DB: 7. 같은 워크스페이스의 설문 행 잠금
-                alt 설문 없음 또는 열린 상태 아님
-                    Note over Service: 404 또는 409
+                alt 설문 없음
+                    Note over Service: throw not_found.record
+                else 열린 상태 아님
+                    Note over Service: throw conflict.survey_not_open
                 else 열린 설문
                     Service->>DB: 문항 행 잠금
                     alt 답변 검증 실패
-                        Note over Service: 422 검증 오류
+                        Note over Service: throw validation.failed
                     else 유효한 답변
                         Service->>DB: 8. 응답 행 삽입 시도
                         alt 이미 응답
-                            Note over Service: 409 중복 제출
+                            Note over Service: throw conflict.survey_response_already_submitted
                         else 처음 응답
-                            Service->>DB: 답변·감사·멱등 성공 기록 저장
+                            Service->>DB: 답변 저장
+                            alt 답변 저장 실패
+                                DB-->>Service: 저장 오류로 쓰기 거부
+                            else 답변 저장 성공
+                                Service->>DB: 감사·멱등 성공 기록 저장
+                            end
                         end
                     end
                 end
             end
-            Note over Service,DB: 성공 시 커밋, 오류 시 롤백
+            alt 새 제출 또는 재전송 결과 확보
+                Service->>DB: 커밋
+            else 예외 또는 쓰기 실패
+                Service->>DB: 롤백
+            end
         end
         alt 새 제출 또는 성공 응답 재전송
             Service-->>API: 9. 201과 접수 정보
             API-->>Form: 201 접수 정보
             Note over Form: 완료 표시 및 캐시 무효화
         else 제출 처리 실패
-            Service-->>API: 상태·검증·저장 오류
-            API-->>Form: 오류 응답
+            Service-->>API: 롤백 후 대기 중인 라우트에 예외 전파
+            API->>API: 오류 핸들러에서 상태 매핑
+            API-->>Form: 404·409·422 또는 저장 오류 응답
         end
     end
 ```
@@ -89,7 +105,7 @@ sequenceDiagram
 <details>
 <summary>**3–4단계.** 같은 워크스페이스의 열린 설문에서 응답용 폼을 읽습니다.</summary>
 
-별도로 전달된 링크에서 응답 화면을 열면 `useSurveyRespondentForm`이 폼을 요청합니다. 세션과 워크스페이스를 확인한 뒤 해당 워크스페이스에 설문이 없으면 404, 열려 있지 않으면 `conflict.survey_not_open`을 반환합니다. 그다음 응답 가능 함수로 기존 응답을 확인해 `conflict.survey_response_already_submitted`를 반환하거나 정렬된 문항과 응답용 설문 DTO를 반환합니다. 폼에는 `survey.read` 권한이 필요하지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/product/features/07-survey-system.md" lines="L91-L102" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/my-activity/src/index.ts" lines="L43-L48" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/surveys/hooks/useSurveys.ts" lines="L94-L105" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/routes.ts" lines="L93-L109" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/routes.ts" lines="L210-L214" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1074-L1114" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/repo-read.ts" lines="L208-L226" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/repo-read.ts" lines="L376-L381" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0056_survey_answerable_list.sql" lines="L33-L54" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/architecture/platform-api/api/surveys.md" lines="L316-L330" />
+별도로 전달된 링크에서 응답 화면을 열면 `useSurveyRespondentForm`이 폼을 요청합니다. 세션과 워크스페이스를 확인한 뒤 해당 워크스페이스에 설문이 없으면 `not_found.record`를, 첫 조회에서 설문이 열려 있지 않으면 `conflict.survey_not_open`을 던집니다. 첫 조회에서 열린 상태를 확인한 뒤, 별도 조회에서 설문이 여전히 열려 있고 현재 Actor의 기존 응답이 없는지 확인합니다. 응답 자격 확인이 거짓이면 `conflict.survey_response_already_submitted` 예외를 던집니다. 자격을 충족하면 정렬된 문항과 응답용 설문 DTO를 반환합니다. 라우트가 서비스를 기다리는 동안 던져진 예외는 Fastify가 각각 404(설문 없음) 또는 409(열린 상태 아님, 자격 확인 실패)로 보냅니다. 폼에는 `survey.read` 권한이 필요하지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/product/features/07-survey-system.md" lines="L91-L102" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="platform/my-activity/src/index.ts" lines="L43-L48" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/surveys/hooks/useSurveys.ts" lines="L94-L105" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/routes.ts" lines="L93-L109" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/routes.ts" lines="L210-L214" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1074-L1114" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/repo-read.ts" lines="L208-L226" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/repo-read.ts" lines="L376-L381" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/migrations/0056_survey_answerable_list.sql" lines="L33-L54" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/architecture/platform-api/api/surveys.md" lines="L316-L330" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/__tests__/respondent-form.integration.test.ts" lines="L310-L369" />
 
 </details>
 
@@ -103,28 +119,32 @@ sequenceDiagram
 <details>
 <summary>**6단계.** 제출 트랜잭션에서 멱등 기록을 먼저 확인합니다.</summary>
 
-`runIdempotent`는 Actor와 키에 대한 트랜잭션 자문 잠금을 잡은 뒤 `core.idempotency_keys`를 읽습니다. 키와 해시가 같으면 저장된 상태와 본문을 반환합니다. 이 호출은 `beforeReplay`를 전달하지 않으므로 설문을 다시 잠그거나 상태를 다시 확인하지 않습니다. 같은 키의 해시가 다르면 `conflict.idempotency_key_reuse`를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1115-L1182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L87-L107" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" />
+`runIdempotent`는 Actor와 키에 대한 트랜잭션 자문 잠금을 잡은 뒤 `core.idempotency_keys`를 읽습니다. 키와 해시가 같으면 저장된 상태와 본문을 반환합니다. 이 호출은 `beforeReplay`를 전달하지 않으므로 설문을 다시 잠그거나 상태를 다시 확인하지 않습니다. 같은 키의 해시가 다르면 `conflict.idempotency_key_reuse`를 던집니다. Fastify가 롤백 후 보내는 상태는 409입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1115-L1182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L87-L107" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L144-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/__tests__/submit-response.integration.test.ts" lines="L221-L309" />
 
 </details>
 
 <details>
 <summary>**7단계.** 새 제출은 설문 상태와 답변을 검증합니다.</summary>
 
-세션 워크스페이스에서 설문 행을 잠급니다. 설문이 없으면 404, `open`이 아니면 409입니다. 문항을 잠근 뒤 설문에 속하지 않는 문항, 같은 문항의 중복 답변, 비활성 분기 답변, 필수 답변 누락을 거부합니다. 선택지·평점·텍스트도 유형별로 검사합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L290-L343" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1129-L1136" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/repo.ts" lines="L7-L25" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/architecture/platform-api/api/surveys.md" lines="L332-L341" />
+세션 워크스페이스에서 설문 행을 잠급니다. 설문이 없으면 `not_found.record`를, `open`이 아니면 `conflict.survey_not_open`을 던집니다. 문항을 잠근 뒤 설문에 속하지 않는 문항, 같은 문항의 중복 답변, 비활성 분기 답변, 필수 답변 누락을 거부합니다. 선택지·평점·텍스트도 유형별로 검사하며, 답변 검증 실패 시 `validation.failed`를 던집니다. 롤백 후 Fastify는 설문 없음에 404, 열린 상태 아님에 409, 답변 검증 실패에 422를 보냅니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L286-L289" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L290-L343" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1129-L1136" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/repo.ts" lines="L7-L25" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="docs/architecture/platform-api/api/surveys.md" lines="L332-L341" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/__tests__/submit-response.integration.test.ts" lines="L367-L394" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/__tests__/submit-response.integration.test.ts" lines="L311-L326" />
 
 </details>
 
 <details>
 <summary>**8단계.** 응답, 답변, 감사와 멱등 기록을 함께 저장합니다.</summary>
 
-`insertResponse`는 충돌 시 행을 추가하지 않습니다. `(survey_id, respondent_actor_id)` 고유성으로 한 Actor의 중복 응답을 막고 `conflict.survey_response_already_submitted`를 반환합니다. 첫 제출은 설문의 보호 플래그를 응답에 복제하고 정규화한 답변과 `survey_response_submitted` 감사를 기록합니다. 감사 상세에는 설문 ID, 응답 ID, 문항 수와 보호 플래그가 들어갑니다. 성공 응답까지 같은 트랜잭션에 저장하며, 답변 쓰기 실패 시 응답·감사·멱등 기록이 남지 않는지를 통합 테스트가 검사합니다. 새 제출은 VOC나 엔티티 링크를 생성하지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/survey.ts" lines="L132-L157" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/repo.ts" lines="L109-L149" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1137-L1182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/audit/audit-service.ts" lines="L39-L62" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L128-L141" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L172-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/__tests__/submit-response.integration.test.ts" lines="L397-L469" />
+`insertResponse`는 충돌 시 행을 추가하지 않습니다. `(survey_id, respondent_actor_id)` 고유성으로 한 Actor의 중복 응답을 막고 `conflict.survey_response_already_submitted`를 던집니다. 첫 제출은 설문의 보호 플래그를 응답에 복제하고 정규화한 답변과 `survey_response_submitted` 감사를 기록합니다. 감사 상세에는 설문 ID, 응답 ID와 보호 플래그가 들어가며, `question_count`에는 제출한 답변 수를 기록합니다. 성공 응답까지 같은 트랜잭션에 저장하며, 답변 쓰기 실패 시 응답·감사·멱등 기록이 남지 않는지를 통합 테스트가 검사합니다. 새 제출은 VOC나 엔티티 링크를 생성하지 않습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/survey.ts" lines="L132-L157" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/repo.ts" lines="L109-L149" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1137-L1182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/audit/audit-service.ts" lines="L39-L62" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L128-L141" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L172-L175" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/__tests__/submit-response.integration.test.ts" lines="L397-L469" />
+
+중복 제출 예외로 트랜잭션이 롤백되면, 제출을 기다리던 라우트의 예외를 Fastify 루트 오류 핸들러가 받아 `conflict.` 코드에 409를 보냅니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/__tests__/submit-response.integration.test.ts" lines="L472-L483" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/routes.ts" lines="L436-L445" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L533-L538" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/http-error-handler.ts" lines="L11-L43" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/errors.ts" lines="L9-L35" />
 
 </details>
 
 <details>
-<summary>**9단계.** 커밋 후 접수 정보를 반환하고 화면을 갱신합니다.</summary>
+<summary>**9단계.** 트랜잭션이 끝난 뒤 Fastify가 HTTP 응답을 보냅니다.</summary>
 
 Fastify는 트랜잭션이 반환한 201과 `id`, `survey_id`, `submitted_at`, `identity_protected`를 보냅니다. 화면은 완료 안내를 표시하고 응답 가능 목록과 내 응답 기록의 캐시를 무효화합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1115-L1128" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/authoring.ts" lines="L1159-L1182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/surveys/routes.ts" lines="L436-L445" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/surveys/hooks/useSurveys.ts" lines="L108-L133" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="packages/feature/screens/src/features/surveys/components/participation/SurveyParticipationScreens.tsx" lines="L370-L376" />
+
+제출 트랜잭션에서 예외가 발생하면 롤백 후 서비스 호출이 실패합니다. Fastify 루트 오류 핸들러는 오류 코드에 따라 HTTP 상태와 오류 본문을 보냅니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L533-L538" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/http-error-handler.ts" lines="L11-L43" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/errors.ts" lines="L9-L35" />
 
 </details>
 
