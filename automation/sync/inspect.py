@@ -350,6 +350,13 @@ def write_summary(out, impact, route_changes=()):
             lines.append(f"- {schema}.mdx § {name}-api · {escape_text(route)} · {change}")
     if demotions := impact.get("page_demotions"):
         lines.extend(["", "## Pages and claims requiring review", "", *demotion_lines(demotions)])
+    if demotions := impact.get("diagram_demotions"):
+        lines.extend(["", "## LikeC4 elements requiring review", ""])
+        for item in demotions:
+            views = ", ".join(f"platform/{view}" for view in item["views"])
+            lines.append(f"- {escape_text(item['element'])} · {escape_text(views)}")
+            for citation in item["citations"]:
+                lines.append(f"  - {escape_text(citation['old'])} → {escape_text(citation['new'])}")
     if unresolved := impact.get("unresolved_diagram_evidence"):
         lines.extend(["", "## Outstanding LikeC4 evidence", ""])
         for item in unresolved:
@@ -455,7 +462,8 @@ def inspect_batch(repo, repository, head, root, published, out, batch_date):
             diagram = repin_platform_model(root, result / "tree", impact, repo, base_blobs, head_blobs, renames)
 
             def relocate_diagram(url):
-                return repin_url(url, impact, repo, base_blobs, head_blobs, renames)
+                updated, _ = repin_url(url, impact, repo, base_blobs, head_blobs, renames)
+                return updated
 
             route_changes = prepare_tree(root, published, result, snapshots, relative_snapshots, specs,
                                          impact, repo, policy, components, before, after, base_blobs, head_blobs,

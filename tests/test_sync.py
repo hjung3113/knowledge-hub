@@ -834,13 +834,70 @@ export function register(app) {
             inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
         self.assertFalse(out.exists())
 
-    def test_publish_refuses_changed_or_missing_likec4_evidence(self):
-        self.likec4_fixture("edited.ts", 2)
-        out = self.path / "result"
-        with self.assertRaisesRegex(ValueError, r"LikeC4.*edited\.ts#L2.*cited bytes changed"):
-            inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
-        self.assertFalse(out.exists())
+    def test_changed_verified_likec4_evidence_repins_and_demotes_owners_and_page(self):
+        page = self.likec4_fixture("edited.ts", 2)
+        edited = self.repo / "edited.ts"
+        edited.write_text("insert at start\n" + edited.read_text())
+        self.head = commit(self.repo, "shift the changed evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
+        # The diagram drives the review independently of the page's unchanged bundle.
+        self.spec("review", [locator("stable", "unchanged.ts", 1)])
+        self.spec("changed", [locator("edit", "edited.ts", 2)])
+        self.published_bundle("review")
+        mdx = self.hub / page
+        mdx.write_text(mdx.read_text().replace("status: draft", "status: reviewed")
+                       + '\n<LikeC4 model="platform" viewId="second" label="Second view" />\n')
+        old = f"https://github.com/{REPOSITORY}/blob/{self.base}/edited.ts#L2"
+        new = f"https://github.com/{REPOSITORY}/blob/{self.head}/edited.ts#L3"
+        stable = f"https://github.com/{REPOSITORY}/blob/{self.base}/unchanged.ts#L1"
+        path = self.hub / PLATFORM_MODEL
+        original = path.read_text().replace(
+            "  }\n}\nviews",
+            "  }\n"
+            f'  shared = system {{ metadata {{ evidenceStatus "verified" owner "team" }} link {old}\n  }}\n'
+            f"  padded = system {{ metadata {{ evidenceStatus ' verified ' }} link {old}\n  }}\n"
+            f'  markdown = system {{ metadata {{ evidenceStatus """verified""" }} link {old}\n  }}\n'
+            f"  array = system {{ metadata {{ evidenceStatus ['verified'] }} link {old}\n  }}\n"
+            f"  extended = system {{ link {old}\n  }}\n"
+            "  extend extended { metadata { evidenceStatus 'verified' } }\n"
+            f"  stable = system {{ metadata {{ evidenceStatus 'verified' }} link {stable}\n  }}\n"
+            "}\nviews",
+        ).replace("    include *\n  }\n}", "    include *\n  }\n  view second { include * }\n}")
+        path.write_text(original)
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "approve the diagram and its embedding page")
 
+        out = self.path / "result"
+        impact = inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "publish")
+        self.assertEqual(impact["diagram_demotions"], [
+            {"element": element, "views": ["index", "second"], "citations": [{"old": old, "new": new}]}
+            for element in ("array", "example", "extended", "markdown", "padded", "shared")
+        ])
+        tree = out / "tree"
+        self.assertEqual((tree / PLATFORM_MODEL).read_text(), original.replace(old, new)
+                         .replace("evidenceStatus 'verified'", "evidenceStatus 'unknown'", 1)
+                         .replace('evidenceStatus "verified"', 'evidenceStatus "unknown"')
+                         .replace("evidenceStatus ' verified '", "evidenceStatus ' unknown '")
+                         .replace('evidenceStatus """verified"""', 'evidenceStatus """unknown"""')
+                         .replace("evidenceStatus ['verified']", "evidenceStatus ['unknown']")
+                         .replace("extend extended { metadata { evidenceStatus 'verified' } }",
+                                  "extend extended { metadata { evidenceStatus 'unknown' } }")
+                         .replace(stable, stable.replace(self.base, self.head)))
+        self.assertIn("status: draft", (tree / page).read_text())
+        self.assertEqual([item["reason"] for item in impact["page_demotions"]], ["cited evidence changed"])
+        self.assertEqual(impact["page_demotions"][0]["page"], page.as_posix())
+        self.assertNotIn("unresolved_diagram_evidence", impact)
+        summary = (out / "summary.md").read_text()
+        self.assertIn("## LikeC4 elements requiring review", summary)
+        self.assertIn("example", summary)
+        projected = self.path / "projected"
+        shutil.copytree(self.hub, projected, ignore=shutil.ignore_patterns(".git"))
+        shutil.copytree(tree, projected, dirs_exist_ok=True)
+        self.assertEqual(validate(projected / DOCS, evidence_root=projected), [])
+
+    def test_publish_refuses_missing_likec4_evidence(self):
+        out = self.path / "result"
         self.likec4_fixture("edited.ts", 4)
         self.spec("review", [locator("edit", "edited.ts", 2)])
         with self.assertRaisesRegex(ValueError, r"LikeC4.*edited\.ts#L4.*citation is missing"):
@@ -1842,7 +1899,7 @@ class RepinHelperInputTest(unittest.TestCase):
         # Far larger than one pipe chunk; unknown owners leave the model unchanged.
         replacements = {f"absent.owner_{index}": {"https://example.invalid/a": "https://example.invalid/b"}
                         for index in range(8000)}
-        payload = json.dumps(replacements).encode()
+        payload = json.dumps({"replacements": replacements, "demote": []}).encode()
         self.assertGreater(len(payload), 256 * 1024)
         with tempfile.TemporaryDirectory() as temp:
             model = Path(temp).resolve() / "platform.c4"

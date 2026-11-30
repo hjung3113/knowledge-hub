@@ -33,6 +33,32 @@
         }
       }
     },
+    "diagram_demotions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["element", "views", "citations"],
+        "properties": {
+          "element": {"type": "string", "minLength": 1},
+          "views": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["old", "new"],
+              "properties": {
+                "old": {"type": "string", "minLength": 1},
+                "new": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
     "unresolved_diagram_evidence": {
       "type": "array",
       "items": {
