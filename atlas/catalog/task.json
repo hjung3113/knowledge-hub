@@ -1,0 +1,2427 @@
+{
+  "catalog_id": "task-components",
+  "bundle_id": "task-overview",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "nodes": [
+    {
+      "id": "task",
+      "kind": "feature",
+      "title": "Task",
+      "description": "The Task menu group registers the board and the hidden list.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-menu-30-37",
+        "task-menu-57-64"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_route",
+      "kind": "route",
+      "title": "/flow/task-list",
+      "description": "The hidden child of the board lazy-loads FeatureTaskList and accepts list filters and focus.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-menu-57-64"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_route",
+      "kind": "route",
+      "title": "/flow/tasks",
+      "description": "The primary Task board entry lazy-loads FeatureTaskBoard with focus, search and scope keys.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-menu-30-37"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_feature_list",
+      "kind": "component",
+      "title": "FeatureTaskList",
+      "description": "Supplies the backlog view and Task list route to TaskListPage.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-263"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_page",
+      "kind": "component",
+      "title": "TaskListPage",
+      "description": "Renders TaskListScreen and opens TaskDetailDrawer for the focus parameter.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-264"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_screen",
+      "kind": "screen",
+      "title": "TaskListScreen",
+      "description": "Passes filters and cursor to listTasks and reads the selected Task for the panel state.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-list-185-204",
+        "task-atlas-list-243-252"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_feature_board",
+      "kind": "component",
+      "title": "FeatureTaskBoard",
+      "description": "Renders TaskBoardScreen with the BoardTaskDrawer callback.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-265"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_screen",
+      "kind": "screen",
+      "title": "TaskBoardScreen",
+      "description": "Loads board data and the selected Task, and issues status moves through the shared mutation hook.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-266",
+        "task-atlas-board-257-270",
+        "task-atlas-board-298-310",
+        "task-atlas-board-443-488"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_data",
+      "kind": "component",
+      "title": "useTaskBoardData",
+      "description": "Builds paginated status column reads and separate summary queries using the first-page total.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-usetaskboarddata-159-167",
+        "task-atlas-boarddata-103-121",
+        "task-atlas-boarddata-225-242"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_parts",
+      "kind": "component",
+      "title": "useTaskDetailParts",
+      "description": "Reads selected Task detail and invokes the shared status hook from the permission-gated selector.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-267",
+        "task-components-268",
+        "task-detail-372-397",
+        "task-components-269",
+        "task-components-270"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_status_transition",
+      "kind": "component",
+      "title": "useTaskStatusTransition",
+      "description": "Supplies the current updated_at and a newly minted idempotency key to updateTaskStatus.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-transition-329-333"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_transport",
+      "kind": "component",
+      "title": "listTasks",
+      "description": "Serializes optional filters and pagination to the GET query.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-271"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_transport",
+      "kind": "component",
+      "title": "getTask",
+      "description": "Builds the GET path and validates the returned detail against the requested ID.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-client-65-70"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_transport",
+      "kind": "component",
+      "title": "updateTaskStatus",
+      "description": "Sends the status with If-Match and Idempotency-Key request headers.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-client-72-83",
+        "task-atlas-fix1-client-101-118"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_operation",
+      "kind": "api_operation",
+      "title": "GET /tasks",
+      "description": "Registers the operation with session and workspace prehandlers and optional rate-limit configuration.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-routes-80-88"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_handler",
+      "kind": "handler",
+      "title": "GET /tasks 핸들러",
+      "description": "Validates the list query and returns the service response with private, no-cache.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-272"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_operation",
+      "kind": "api_operation",
+      "title": "GET /tasks/:id",
+      "description": "Registers the operation with session and workspace prehandlers and optional rate-limit configuration.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-routes-198-204"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_handler",
+      "kind": "handler",
+      "title": "GET /tasks/:id 핸들러",
+      "description": "Validates the Task UUID and returns the service response with private, no-cache.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-273"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_operation",
+      "kind": "api_operation",
+      "title": "PATCH /tasks/:id",
+      "description": "Registers the operation with session and workspace prehandlers and optional rate-limit configuration.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-routes-106-112"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_handler",
+      "kind": "handler",
+      "title": "PATCH /tasks/:id 핸들러",
+      "description": "Validates the Task UUID, headers and body, hashes the command input, and forwards the service status and body.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-274"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_service",
+      "kind": "use_case",
+      "title": "listTasks",
+      "description": "Gates the role, resolves the Task list scope, and uses the same filters for the page and the first-page total. Empty scoped results skip both queries.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-1117-1143",
+        "task-atlas-service-1144-1198"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_service",
+      "kind": "use_case",
+      "title": "getTask",
+      "description": "Requires an elevated role and finding.manage on the Task system, then attaches the optional source and visible source VOC.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-376-407"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service",
+      "kind": "use_case",
+      "title": "patchTaskStatus",
+      "description": "Runs the workspace lock and idempotent command in a transaction. The new command captures recovery state, locks the Task, checks finding.manage and If-Match, and writes only a changed status.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-875-950",
+        "task-atlas-service-951-975",
+        "task-atlas-service-976-1022"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_scope",
+      "kind": "use_case",
+      "title": "actorTaskListScope",
+      "description": "Admin gets all workspace Tasks. Developer checks finding.manage over candidate systems with per-read memoization. Other roles are rejected.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-scope-15-29",
+        "task-components-275"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_candidate_systems",
+      "kind": "module",
+      "title": "listPrimaryManagedSystemIds",
+      "description": "Selects distinct system IDs from workspace Task rows, restricted to the requested system when provided.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-276"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_page_repo",
+      "kind": "module",
+      "title": "listTasksByWorkspace",
+      "description": "Applies shared list predicates and the optional (updated_at, id) cursor, then selects limit + 1 rows in descending order.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-277"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_count_repo",
+      "kind": "module",
+      "title": "countListRows",
+      "description": "Counts rows matching the same non-cursor list filters.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-278"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_filters",
+      "kind": "module",
+      "title": "listPredicates",
+      "description": "Adds workspace and optional scope and field filters; VOC filters apply only to released Tasks with qualifying active links.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-279",
+        "task-atlas-repo-318-360",
+        "task-atlas-vocrec-67-74"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_repo",
+      "kind": "module",
+      "title": "findTaskById",
+      "description": "Selects one Task by workspace and UUID.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-255-268"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_source_repo",
+      "kind": "module",
+      "title": "resolveTaskSource",
+      "description": "Joins the workspace Task Request to its active requested_task link and Finding. Prefers the request’s VOC over the Finding’s VOC.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-523-587"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_attach_source_voc",
+      "kind": "use_case",
+      "title": "attachSourceVoc",
+      "description": "Resolves the optional source VOC and omits hidden results.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-580-592"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_reference",
+      "kind": "use_case",
+      "title": "resolveVocReference",
+      "description": "Uses VOC detail access and checks endpoint readability for full results. Uses pool-bound reads even during a new Task PATCH.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-vocref-36-70",
+        "task-atlas-service-580-592"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_access",
+      "kind": "use_case",
+      "title": "resolveVocAccess",
+      "description": "Reads the VOC, resolves read and triage scopes, and distinguishes full, summary and hidden access.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-vocdetail-57-95"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_replay_check",
+      "kind": "use_case",
+      "title": "canReadVocAsSource",
+      "description": "On a replay with an allowed VOC in the stored response, the reporter passes directly; all other actors need voc.read inside the transaction.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-vocauth-68-86",
+        "task-atlas-service-1008-1022"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_lock_source_voc",
+      "kind": "module",
+      "title": "selectVocForUpdate",
+      "description": "Locks the stored allowed source VOC on replay before its current access is checked.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-vocrepo-43-80",
+        "task-atlas-service-1008-1022"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_task_lock",
+      "kind": "module",
+      "title": "lockTaskById",
+      "description": "Locks the Task row for the workspace and UUID before the write checks.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-141-155"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_status_repo",
+      "kind": "module",
+      "title": "updateTaskStatus",
+      "description": "Updates status and updated_at for the workspace and Task UUID.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-157-171"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_comment_repo",
+      "kind": "module",
+      "title": "insertTaskComment",
+      "description": "Inserts the workspace Task comment, author, status transition and rich content.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-192-218"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_check_manage",
+      "kind": "use_case",
+      "title": "checkFindingManage",
+      "description": "Allows Admin directly, rejects non-Developer roles for these paths, and checks finding.manage on the system for Developer.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "finding-auth-80-99"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_capability_loader",
+      "kind": "module",
+      "title": "loadDenyAndGrantRows",
+      "description": "Reads one pair of deny and grant row sets. Point checks use loadCapabilityRows with the transaction or pool. VOC scopes also use this loader, and the Task list memoizes its pool-backed rows within a read.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-check-394-426",
+        "task-components-280",
+        "task-components-275",
+        "task-components-281"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_release_links",
+      "kind": "module",
+      "title": "selectEligibleVocLinksForReleasedTask",
+      "description": "Reads active evidence_of links to non-archived VOCs for the released Task in its workspace.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-linksrepo-54-77",
+        "task-components-282"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_release_queue",
+      "kind": "use_case",
+      "title": "enqueueReleasedTaskReviewCandidates",
+      "description": "Sends the linked VOC snapshot to the release-review queue with the command transaction adapter.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-queue-3-20",
+        "task-atlas-service-951-975"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_recovery_truth",
+      "kind": "use_case",
+      "title": "ownerRecoveryTruthReaders",
+      "description": "Expands affected subjects, including surveys through Finding, and selects their recovery projections.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-truth-16-72",
+        "task-atlas-taskrec-8-44"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_tasks_table",
+      "kind": "db_table",
+      "title": "task.tasks",
+      "description": "Defines the Task rows used for scope, list, detail and status writes.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-taskschema-63-90"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_comments_table",
+      "kind": "db_table",
+      "title": "task.task_comments",
+      "description": "Defines Task comments and their status-change fields.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-taskschema-130-148"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_requests_table",
+      "kind": "db_table",
+      "title": "task_request.task_requests",
+      "description": "Defines Task Request records with a source type and ID.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-requestschema-8-27"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_jobs_table",
+      "kind": "db_table",
+      "title": "pgboss.job / job_common",
+      "description": "Defines job_common and attaches it to pgboss.job as the default partition.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-pgmig-205-209",
+        "task-atlas-pgmig-220-220",
+        "task-atlas-queuemig-73-81"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_queue_table",
+      "kind": "db_table",
+      "title": "pgboss.queue",
+      "description": "Registers the Task release-review queue on job_common.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-queuemig-73-81"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_check",
+      "kind": "use_case",
+      "title": "CheckService.checkCapability",
+      "description": "Checks a capability from actor and scope after token and workspace validation.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-283"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency",
+      "kind": "use_case",
+      "title": "runIdempotent",
+      "description": "Locks the Actor/key pair, checks replay authorization, and records new command results.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-idem-144-175",
+        "task-atlas-idem-94-106",
+        "task-components-284"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit",
+      "kind": "use_case",
+      "title": "auditService.record",
+      "description": "Inserts the audit event.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-285"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "lock_recovery",
+      "kind": "use_case",
+      "title": "lockRecoveryCommand",
+      "description": "Takes the workspace transaction lock for recovery commands.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-reclock-4-9"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery",
+      "kind": "use_case",
+      "title": "RecoveryRecorder",
+      "description": "Captures the pre-state under sorted identity locks and compares it to post-state truth.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-286",
+        "task-atlas-recorder-111-129"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency_keys",
+      "kind": "db_table",
+      "title": "core.idempotency_keys",
+      "description": "Stores the request hash and cached response by Actor and key.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-287"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit_log",
+      "kind": "db_table",
+      "title": "core.audit_log",
+      "description": "Stores actor, event and subject details for audit.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-288"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "entity_links_app",
+      "kind": "db_table",
+      "title": "core.entity_links_app",
+      "description": "Exposes the canonical application link rows.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-289"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "findings",
+      "kind": "db_table",
+      "title": "finding.findings",
+      "description": "Provides Finding data joined by the Task source request.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-290"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_vocs",
+      "kind": "db_table",
+      "title": "voc.vocs",
+      "description": "Stores VOC rows and state used for list filters and linked source reads.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-291"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_public_updates",
+      "kind": "db_table",
+      "title": "voc.voc_public_updates",
+      "description": "Stores VOC public updates, including the skip flag.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-vocschema-289-305"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "managed_systems",
+      "kind": "db_table",
+      "title": "core.managed_systems",
+      "description": "Provides workspace system IDs when a broad VOC scope has per-system denies.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-292"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_grants",
+      "kind": "db_table",
+      "title": "permission.permission_grants",
+      "description": "Stores capability grant rows for scoped decisions.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-293"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_denies",
+      "kind": "db_table",
+      "title": "permission.permission_denies",
+      "description": "Stores capability deny rows for scoped decisions.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-294"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "recovery_identities",
+      "kind": "db_table",
+      "title": "dashboard.recovery_identities",
+      "description": "Stores current occurrence and state for each recovery identity.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-295"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "recovery_history",
+      "kind": "db_table",
+      "title": "dashboard.recovery_history",
+      "description": "Stores completed recovery occurrences.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-296"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_scope",
+      "kind": "use_case",
+      "title": "resolveCapabilityScope",
+      "description": "Computes deny-aware VOC read and triage scopes and enumerates workspace system IDs only when a broad allow has per-system denies.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-297",
+        "task-components-298",
+        "task-components-299"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "platform_web",
+      "kind": "service",
+      "title": "platform-web",
+      "description": "Hosts the platform menu entries.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-300",
+        "task-menu-30-37",
+        "task-menu-57-64"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "platform_api",
+      "kind": "service",
+      "title": "platform-api",
+      "description": "Registers the Task routes with their service dependencies.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-301",
+        "task-components-302"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "postgresql",
+      "kind": "system",
+      "title": "PostgreSQL",
+      "description": "Stores the Task feature’s relational data.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-303"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "task-contains-task_list_route",
+      "kind": "contains",
+      "to": "task_list_route",
+      "description": "The Task group registers the hidden list.",
+      "from": "task",
+      "status": "verified",
+      "evidence_refs": [
+        "task-menu-57-64"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task-contains-task_board_route",
+      "kind": "contains",
+      "to": "task_board_route",
+      "description": "The Task group registers the primary board.",
+      "from": "task",
+      "status": "verified",
+      "evidence_refs": [
+        "task-menu-30-37"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_route-renders-task_feature_list",
+      "kind": "renders",
+      "to": "task_feature_list",
+      "description": "Lazy-loads FeatureTaskList.",
+      "from": "task_list_route",
+      "status": "verified",
+      "evidence_refs": [
+        "task-menu-57-64"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_feature_list-renders-task_list_page",
+      "kind": "renders",
+      "to": "task_list_page",
+      "description": "Renders TaskListPage in backlog mode.",
+      "from": "task_feature_list",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-263"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_page-renders-task_list_screen",
+      "kind": "renders",
+      "to": "task_list_screen",
+      "description": "Renders TaskListScreen.",
+      "from": "task_list_page",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-264"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_route-renders-task_feature_board",
+      "kind": "renders",
+      "to": "task_feature_board",
+      "description": "Lazy-loads FeatureTaskBoard.",
+      "from": "task_board_route",
+      "status": "verified",
+      "evidence_refs": [
+        "task-menu-30-37"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_feature_board-renders-task_board_screen",
+      "kind": "renders",
+      "to": "task_board_screen",
+      "description": "Renders TaskBoardScreen with the board detail renderer.",
+      "from": "task_feature_board",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-265"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_screen-calls-task_list_transport",
+      "kind": "calls",
+      "to": "task_list_transport",
+      "description": "Fetches a filtered list page.",
+      "from": "task_list_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-list-185-204"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_screen-calls-task_board_data",
+      "kind": "calls",
+      "to": "task_board_data",
+      "description": "Calls the board-data hook with grouping, scope and filters.",
+      "from": "task_board_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-266"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_data-calls-task_list_transport",
+      "kind": "calls",
+      "to": "task_list_transport",
+      "description": "Requests status column pages and individual summary counts.",
+      "from": "task_board_data",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-fix1-usetaskboarddata-159-167",
+        "task-atlas-boarddata-103-121",
+        "task-atlas-boarddata-225-242"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_screen-calls-task_detail_transport",
+      "kind": "calls",
+      "to": "task_detail_transport",
+      "description": "Uses the selected ID for the panel query.",
+      "from": "task_list_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-list-243-252"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_screen-calls-task_detail_transport",
+      "kind": "calls",
+      "to": "task_detail_transport",
+      "description": "Uses the selected ID for the board query.",
+      "from": "task_board_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-board-298-310"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_parts-calls-task_detail_transport",
+      "kind": "calls",
+      "to": "task_detail_transport",
+      "description": "Fetches detail for the drawer Task ID.",
+      "from": "task_detail_parts",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-267"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_board_screen-calls-task_status_transition",
+      "kind": "calls",
+      "to": "task_status_transition",
+      "description": "Uses the shared mutation for a valid card move or next-status action.",
+      "from": "task_board_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-board-257-270",
+        "task-atlas-board-443-488"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_parts-calls-task_status_transition",
+      "kind": "calls",
+      "to": "task_status_transition",
+      "description": "Calls the status mutation from the enabled detail selector.",
+      "from": "task_detail_parts",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-268",
+        "task-detail-372-397"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_status_transition-calls-task_patch_transport",
+      "kind": "calls",
+      "to": "task_patch_transport",
+      "description": "Passes updated_at and a fresh idempotency key.",
+      "from": "task_status_transition",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-transition-329-333"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_transport-calls-task_list_operation",
+      "kind": "calls",
+      "to": "task_list_operation",
+      "description": "Sends GET with list query fields.",
+      "from": "task_list_transport",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-271"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_handler-implements-task_list_operation",
+      "kind": "implements",
+      "to": "task_list_operation",
+      "description": "The route registration binds the handler to the operation.",
+      "from": "task_list_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "task-routes-80-103"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_handler-calls-task_list_service",
+      "kind": "calls",
+      "to": "task_list_service",
+      "description": "Calls the Task service after validating the input.",
+      "from": "task_list_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "task-routes-80-103"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_transport-calls-task_detail_operation",
+      "kind": "calls",
+      "to": "task_detail_operation",
+      "description": "Sends GET with the selected ID.",
+      "from": "task_detail_transport",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-client-65-70"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_handler-implements-task_detail_operation",
+      "kind": "implements",
+      "to": "task_detail_operation",
+      "description": "The route registration binds the handler to the operation.",
+      "from": "task_detail_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "task-routes-198-221"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_handler-calls-task_detail_service",
+      "kind": "calls",
+      "to": "task_detail_service",
+      "description": "Calls the Task service after validating the input.",
+      "from": "task_detail_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "task-routes-198-221"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_transport-calls-task_patch_operation",
+      "kind": "calls",
+      "to": "task_patch_operation",
+      "description": "Sends PATCH with status, precondition and idempotency key.",
+      "from": "task_patch_transport",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-client-72-83"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_handler-implements-task_patch_operation",
+      "kind": "implements",
+      "to": "task_patch_operation",
+      "description": "The route registration binds the handler to the operation.",
+      "from": "task_patch_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-routes-106-150"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_handler-calls-task_patch_service",
+      "kind": "calls",
+      "to": "task_patch_service",
+      "description": "Calls the Task service after validating the input.",
+      "from": "task_patch_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-routes-106-150"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_service-calls-task_list_scope",
+      "kind": "calls",
+      "to": "task_list_scope",
+      "description": "Resolves the actor’s list scope for the requested system.",
+      "from": "task_list_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-1117-1143"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_scope-calls-task_candidate_systems",
+      "kind": "calls",
+      "to": "task_candidate_systems",
+      "description": "Enumerates systems from workspace Task rows for Developer.",
+      "from": "task_list_scope",
+      "status": "verified",
+      "evidence_refs": [
+        "task-scope-15-29"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_candidate_systems-reads-task_tasks_table",
+      "kind": "reads",
+      "to": "task_tasks_table",
+      "description": "Reads distinct Task system IDs within the workspace.",
+      "from": "task_candidate_systems",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-276"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_service-calls-task_page_repo",
+      "kind": "calls",
+      "to": "task_page_repo",
+      "description": "Fetches the page unless the scoped set is empty.",
+      "from": "task_list_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-1171-1198"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_service-calls-task_count_repo",
+      "kind": "calls",
+      "to": "task_count_repo",
+      "description": "Counts only the first page when the scope is nonempty.",
+      "from": "task_list_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-1171-1198"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_page_repo-reads-task_tasks_table",
+      "kind": "reads",
+      "to": "task_tasks_table",
+      "description": "Selects a descending cursor page of tasks.",
+      "from": "task_page_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-277"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_count_repo-reads-task_tasks_table",
+      "kind": "reads",
+      "to": "task_tasks_table",
+      "description": "Counts tasks matching the shared filters.",
+      "from": "task_count_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-278"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_page_repo-calls-task_list_filters",
+      "kind": "calls",
+      "to": "task_list_filters",
+      "description": "Builds predicates before adding the cursor.",
+      "from": "task_page_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-277",
+        "task-components-279"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_count_repo-calls-task_list_filters",
+      "kind": "calls",
+      "to": "task_list_filters",
+      "description": "Uses the same predicates for the total.",
+      "from": "task_count_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-278",
+        "task-components-279"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_filters-reads-entity_links_app",
+      "kind": "reads",
+      "to": "entity_links_app",
+      "description": "Uses active links to qualifying non-archived VOC rows for reporter_update or public_update.",
+      "from": "task_list_filters",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-393-407",
+        "task-atlas-repo-318-360",
+        "task-atlas-vocrec-67-74"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_filters-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Uses active links to qualifying non-archived VOC rows for reporter_update or public_update.",
+      "from": "task_list_filters",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-393-407",
+        "task-atlas-repo-318-360",
+        "task-atlas-vocrec-67-74"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_filters-reads-voc_public_updates",
+      "kind": "reads",
+      "to": "voc_public_updates",
+      "description": "Excludes Tasks with a non-skipped public update on a linked non-archived VOC.",
+      "from": "task_list_filters",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-393-407",
+        "task-components-304"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_service-calls-task_detail_repo",
+      "kind": "calls",
+      "to": "task_detail_repo",
+      "description": "Looks up the workspace Task after the elevated role gate.",
+      "from": "task_detail_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-305"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_repo-reads-task_tasks_table",
+      "kind": "reads",
+      "to": "task_tasks_table",
+      "description": "Reads the Task by workspace and UUID.",
+      "from": "task_detail_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-255-268"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_service-calls-task_source_repo",
+      "kind": "calls",
+      "to": "task_source_repo",
+      "description": "Resolves the source only when the Task stores a source request ID.",
+      "from": "task_detail_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-service-399-406"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_service-calls-task_attach_source_voc",
+      "kind": "calls",
+      "to": "task_attach_source_voc",
+      "description": "Resolves the optional source VOC when constructing the detail response.",
+      "from": "task_detail_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-service-399-406"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_source_repo",
+      "kind": "calls",
+      "to": "task_source_repo",
+      "description": "Resolves the source only when the Task stores a source request ID.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-919-934",
+        "task-atlas-service-990-1007"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_attach_source_voc",
+      "kind": "calls",
+      "to": "task_attach_source_voc",
+      "description": "Resolves the optional source VOC when constructing the detail response.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-919-934",
+        "task-atlas-service-990-1007"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_source_repo-reads-task_requests_table",
+      "kind": "reads",
+      "to": "task_requests_table",
+      "description": "Reads the Task Request by workspace and source request ID.",
+      "from": "task_source_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-523-558"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_source_repo-reads-entity_links_app",
+      "kind": "reads",
+      "to": "entity_links_app",
+      "description": "Joins the workspace’s active requested_task link from Finding to Task Request.",
+      "from": "task_source_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-523-558"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_source_repo-reads-findings",
+      "kind": "reads",
+      "to": "findings",
+      "description": "Joins Finding by workspace and the source ID from the link.",
+      "from": "task_source_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-523-558"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_attach_source_voc-calls-task_voc_reference",
+      "kind": "calls",
+      "to": "task_voc_reference",
+      "description": "Looks up source visibility using the pool-bound VOC read service.",
+      "from": "task_attach_source_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-580-592",
+        "task-components-306"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_reference-calls-task_voc_access",
+      "kind": "calls",
+      "to": "task_voc_access",
+      "description": "Resolves the VOC access mode before the full-result endpoint gate.",
+      "from": "task_voc_reference",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-vocref-36-70",
+        "task-atlas-vocdetail-57-95"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_access-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Reads a non-archived VOC in the workspace through selectVocByIdForRead.",
+      "from": "task_voc_access",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-306",
+        "task-atlas-vocrow-14-35"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_access-calls-task_voc_scope",
+      "kind": "calls",
+      "to": "task_voc_scope",
+      "description": "Computes read, effective and triage scopes for VOC access.",
+      "from": "task_voc_access",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-307",
+        "task-components-308",
+        "task-components-299",
+        "task-components-298"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_scope-calls-task_capability_loader",
+      "kind": "calls",
+      "to": "task_capability_loader",
+      "description": "Resolves scope from the directly loaded rows when no custom reader is supplied.",
+      "from": "task_voc_scope",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-281",
+        "task-components-298"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_scope-reads-managed_systems",
+      "kind": "reads",
+      "to": "managed_systems",
+      "description": "Enumerates non-archived workspace systems when subtracting per-system denies from a broad allow.",
+      "from": "task_voc_scope",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-297",
+        "task-components-309"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-lock_recovery",
+      "kind": "calls",
+      "to": "lock_recovery",
+      "description": "Takes the recovery command lock before idempotency handling.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-310"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-idempotency",
+      "kind": "calls",
+      "to": "idempotency",
+      "description": "Runs the command with a replay authorization callback.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-310",
+        "task-atlas-service-1008-1022"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_task_lock",
+      "kind": "calls",
+      "to": "task_task_lock",
+      "description": "Locks the Task on cache miss, after recovery capture.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-883-898"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_status_repo",
+      "kind": "calls",
+      "to": "task_status_repo",
+      "description": "Updates the status only after authorization and If-Match pass and the status differs.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-service-900-950"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_comment_repo",
+      "kind": "calls",
+      "to": "task_comment_repo",
+      "description": "Adds the status-change comment after updating the Task.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-937-950"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-audit",
+      "kind": "calls",
+      "to": "audit",
+      "description": "Records task_status_changed with old/new status and optional reason.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-976-989"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_task_lock-reads-task_tasks_table",
+      "kind": "reads",
+      "to": "task_tasks_table",
+      "description": "Reads and locks the workspace Task.",
+      "from": "task_task_lock",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-141-155"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_status_repo-writes-task_tasks_table",
+      "kind": "writes",
+      "to": "task_tasks_table",
+      "description": "Writes status and updated_at for the workspace Task.",
+      "from": "task_status_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-157-171"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_comment_repo-writes-task_comments_table",
+      "kind": "writes",
+      "to": "task_comments_table",
+      "description": "Inserts the status-change note for the Task.",
+      "from": "task_comment_repo",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-repo-192-218",
+        "task-atlas-service-937-950"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency-reads-idempotency_keys",
+      "kind": "reads",
+      "to": "idempotency_keys",
+      "description": "Looks up the saved response by Actor and key and compares the hash.",
+      "from": "idempotency",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-idem-94-106",
+        "task-atlas-idem-144-175"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency-writes-idempotency_keys",
+      "kind": "writes",
+      "to": "idempotency_keys",
+      "description": "Records a new command result using the Actor/key uniqueness constraint.",
+      "from": "idempotency",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-284",
+        "task-atlas-idem-144-175"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit-writes-audit_log",
+      "kind": "writes",
+      "to": "audit_log",
+      "description": "Inserts the audit event.",
+      "from": "audit",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-285"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_list_scope-calls-task_check_manage",
+      "kind": "calls",
+      "to": "task_check_manage",
+      "description": "Checks finding.manage for each candidate as Developer.",
+      "from": "task_list_scope",
+      "status": "verified",
+      "evidence_refs": [
+        "task-scope-15-29"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_detail_service-calls-task_check_manage",
+      "kind": "calls",
+      "to": "task_check_manage",
+      "description": "Checks the Task system after reading the row.",
+      "from": "task_detail_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-service-376-397"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_check_manage",
+      "kind": "calls",
+      "to": "task_check_manage",
+      "description": "Checks current access in the transaction against the locked Task or replay body’s system.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-311",
+        "task-atlas-service-1008-1022"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_check_manage-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "Delegates the Developer point check to the permission service.",
+      "from": "task_check_manage",
+      "status": "verified",
+      "evidence_refs": [
+        "finding-auth-80-99"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_check-calls-task_capability_loader",
+      "kind": "calls",
+      "to": "task_capability_loader",
+      "description": "Reads via loadCapabilityRows directly or through the Task list’s per-read wrapper.",
+      "from": "permission_check",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-275",
+        "task-components-312",
+        "task-scope-15-29"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_capability_loader-reads-permission_grants",
+      "kind": "reads",
+      "to": "permission_grants",
+      "description": "Reads unsuperseded managed-system grants by workspace, actor and capability.",
+      "from": "task_capability_loader",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-check-394-426"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_capability_loader-reads-permission_denies",
+      "kind": "reads",
+      "to": "permission_denies",
+      "description": "Reads non-revoked denies by workspace, actor and capability.",
+      "from": "task_capability_loader",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-check-394-426"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_lock_source_voc",
+      "kind": "calls",
+      "to": "task_lock_source_voc",
+      "description": "Locks the saved response’s source VOC only for an allowed reference.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-1008-1022"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_lock_source_voc-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Locks the workspace VOC by ID.",
+      "from": "task_lock_source_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-vocrepo-43-80"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_voc_replay_check",
+      "kind": "calls",
+      "to": "task_voc_replay_check",
+      "description": "Checks current read access after locking a visible stored VOC.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-1008-1022"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_replay_check-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "The reporter passes directly. Other actors are checked for voc.read on the VOC system using the transaction.",
+      "from": "task_voc_replay_check",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-1008-1022",
+        "task-atlas-vocauth-68-86"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_release_links",
+      "kind": "calls",
+      "to": "task_release_links",
+      "description": "Reads eligible VOC links on entry into released.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-951-975",
+        "task-components-282"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-task_release_queue",
+      "kind": "calls",
+      "to": "task_release_queue",
+      "description": "Enqueues a snapshot only when eligible links exist, using the same transaction.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-951-975"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_release_links-reads-entity_links_app",
+      "kind": "reads",
+      "to": "entity_links_app",
+      "description": "Joins active evidence_of links for the Task to unarchived VOCs in the workspace.",
+      "from": "task_release_links",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-282",
+        "task-atlas-linksrepo-54-77"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_release_links-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Joins active evidence_of links for the Task to unarchived VOCs in the workspace.",
+      "from": "task_release_links",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-282",
+        "task-atlas-linksrepo-54-77"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_release_queue-writes-task_jobs_table",
+      "kind": "writes",
+      "to": "task_jobs_table",
+      "description": "Sends the job through the command transaction to a queue configured on job_common.",
+      "from": "task_release_queue",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-313",
+        "task-atlas-service-951-975",
+        "task-atlas-queuemig-73-81",
+        "task-atlas-pgmig-220-220",
+        "task-atlas-patchtest-588-665"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_jobs_table-depends_on-task_queue_table",
+      "kind": "depends_on",
+      "to": "task_queue_table",
+      "description": "Job rows reference the registered queue by name.",
+      "from": "task_jobs_table",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-pgmig-205-209"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_patch_service-calls-owner_recovery",
+      "kind": "calls",
+      "to": "owner_recovery",
+      "description": "Captures recovery before the Task lock and finishes after constructing the source of a new response.",
+      "from": "task_patch_service",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-service-883-898",
+        "task-atlas-service-919-934",
+        "task-atlas-service-990-1007"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery-depends_on-task_recovery_truth",
+      "kind": "depends_on",
+      "to": "task_recovery_truth",
+      "description": "Uses the dependency and read functions supplied by the owner recovery recorder factory.",
+      "from": "owner_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-286",
+        "task-atlas-recorder-111-129",
+        "task-atlas-truth-16-72",
+        "task-components-314"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_recovery_truth-reads-task_tasks_table",
+      "kind": "reads",
+      "to": "task_tasks_table",
+      "description": "Reads the Task recovery projection for affected Task IDs.",
+      "from": "task_recovery_truth",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-truth-30-72",
+        "task-atlas-taskrec-8-44"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_recovery_truth-reads-entity_links_app",
+      "kind": "reads",
+      "to": "entity_links_app",
+      "description": "Follows the Task projection’s unresolved-VOC predicate through active evidence_of links.",
+      "from": "task_recovery_truth",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-truth-30-72",
+        "task-components-315",
+        "task-atlas-vocrec-67-74"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_recovery_truth-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Evaluates the linked VOC reporter-facing status for Task recovery.",
+      "from": "task_recovery_truth",
+      "status": "verified",
+      "evidence_refs": [
+        "task-atlas-truth-30-72",
+        "task-components-315",
+        "task-atlas-vocrec-67-74"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery-reads-recovery_identities",
+      "kind": "reads",
+      "to": "recovery_identities",
+      "description": "Locks and reads the current identity occurrence before a state change.",
+      "from": "owner_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-316"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery-writes-recovery_identities",
+      "kind": "writes",
+      "to": "recovery_identities",
+      "description": "Seeds an active identity or updates the stored state and occurrence.",
+      "from": "owner_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-316"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "owner_recovery-writes-recovery_history",
+      "kind": "writes",
+      "to": "recovery_history",
+      "description": "Records a history entry when the stored active state ends.",
+      "from": "owner_recovery",
+      "status": "verified",
+      "evidence_refs": [
+        "task-components-317"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    }
+  ]
+}
