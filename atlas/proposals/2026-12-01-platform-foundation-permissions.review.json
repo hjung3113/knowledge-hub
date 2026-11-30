@@ -1,0 +1,113 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-platform-provider"
+      ],
+      "note": "인용 범위는 base L293–L318에서 head L326–L336으로 바뀌었습니다. head 인용에는 네 함수의 정의가 없지만, 파일에서 삭제되었다는 뜻은 아닙니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:66d5e3f9712ff9dd89d6053ae4b2ff8e3b6854d93a87b6e1484e633bf8d7e929",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "platformprovider-301-310",
+        "kernel-platform-provider"
+      ],
+      "note": "두 인용에 공통으로 나온 `spaceMenus` 코드는 동일하지만, 시작 줄 번호가 달라진 것만으로 블록이 실제로 이동했는지 또는 전체 블록이 동일한지는 확인할 수 없습니다.",
+      "suggested_correction": "`spaceMenus`의 시작 부분은 base L308 부근과 head L326 부근에 인용되어 있으며, 두 인용에 공통으로 나온 코드는 동일합니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:66d5e3f9712ff9dd89d6053ae4b2ff8e3b6854d93a87b6e1484e633bf8d7e929",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-platform-provider"
+      ],
+      "note": "head 코드는 각 space ID에 빈 배열을 할당하고, `menuPermissions(m).every(can)`이 거짓인 메뉴를 건너뜁니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:66d5e3f9712ff9dd89d6053ae4b2ff8e3b6854d93a87b6e1484e633bf8d7e929",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-platform-provider"
+      ],
+      "note": "head 코드는 `registry.spaceOf(m)`이 `null`이면 메뉴를 그룹에 추가하지 않으며, 소속을 그룹에 둔다는 주석도 두 인용에서 동일합니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:66d5e3f9712ff9dd89d6053ae4b2ff8e3b6854d93a87b6e1484e633bf8d7e929",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-platform-provider"
+      ],
+      "note": "base의 `can`은 사용자 권한 배열에서 `includes(p)`를 호출합니다. `canEnter`는 space에 권한이 지정되지 않으면 참을 반환하며, 주석은 이를 로그인 사용자 기준으로 설명합니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:66d5e3f9712ff9dd89d6053ae4b2ff8e3b6854d93a87b6e1484e633bf8d7e929",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-platform-provider"
+      ],
+      "note": "base의 `canOpen`은 미등록 ID에 대해 즉시 `false`를 반환하고, 등록된 메뉴에는 모든 메뉴 권한과 `enters(menu)`를 함께 요구합니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:66d5e3f9712ff9dd89d6053ae4b2ff8e3b6854d93a87b6e1484e633bf8d7e929",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`can`, `canEnter`, `enters`, `canOpen`의 유지·이동·수정·삭제 여부를 확인할 head의 `PlatformProvider.tsx` 전체 소스 또는 해당 정의를 포함하는 diff",
+    "`spaceMenus` 전체의 동일 여부를 확인할 두 리비전의 블록 끝부분과 의존성 배열",
+    "메뉴 노출 및 진입 동작의 변경 여부를 확인할 두 리비전의 권한 필터링·진입 테스트 결과"
+  ]
+}

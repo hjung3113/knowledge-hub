@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "git_tree",
     "repository": "hjung3113/analytics-platform",
-    "revision": "afb089ae60715a300f4574175cb859df3f635607",
+    "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
     "locator": ".",
     "extraction": "git ls-tree -r -z -l <revision> and git cat-file --batch",
-    "entry_count": 7668
+    "entry_count": 7715
   },
   "entries": [
     {
@@ -37,12 +37,12 @@
     },
     {
       "path": ".agents/conductor/PROFILE.md",
-      "blob_id": "b420b9bc5b72bf2fd79277a9ffd3bf852a125314",
-      "size": 24954,
-      "sha256": "sha256:afd6106804b4e379b2804a9ee09bfc0826862d30d9be3e39b6a840c3baf9c5c7",
+      "blob_id": "35d34ba261822421e149d0f2179a0aad7b11070b",
+      "size": 27348,
+      "sha256": "sha256:1b0f50b5fb913c47113c648dfa3faf83f14e45be122bd11ee97a781b0a71e0f9",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 168
+      "line_count": 176
     },
     {
       "path": ".agents/conductor/addenda/doc-audit.md",
@@ -109,9 +109,9 @@
     },
     {
       "path": ".agents/conductor/lead.md",
-      "blob_id": "a0e4b5a05d0103e5c220be35ff20b1ed4d136ba7",
-      "size": 11782,
-      "sha256": "sha256:5a502749e0668d2f67ec74e7f6123278c8ea37eaf35e0c73cefbd3c650ca9ee1",
+      "blob_id": "96ab60b4c4456097357c0e4aec011a8f23c65c47",
+      "size": 11786,
+      "sha256": "sha256:88e9d4551a2cf312aada65475c4d0a5218f54544f95ba1b4b8dfbfdf2f442fa8",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 57
@@ -2815,9 +2815,9 @@
     },
     {
       "path": ".github/ci-budget.json",
-      "blob_id": "21bb741b2f551e45071ff07445cf8a2d76958fbc",
-      "size": 376,
-      "sha256": "sha256:5f1667059030cc1fc059479f9bf8db7194c9c155dee51520e381e895a94d579c",
+      "blob_id": "ab20f682599e29c91934ab913f6254fdd2330ffe",
+      "size": 349,
+      "sha256": "sha256:d05603ff18de072eec731fd142a657e96ed7492255294c08c63d49672ef1d527",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 5
@@ -2932,12 +2932,12 @@
     },
     {
       "path": ".github/scripts/check-unified-ci.test.mjs",
-      "blob_id": "83ae409af2fb5f6d5c94c30ae836159297596f12",
-      "size": 24194,
-      "sha256": "sha256:810207a549366bb7563f16625f1b33dbfb5df7c49dedba903fb20660250b75e2",
+      "blob_id": "b2a1a05c2555c15ab79e7c7707d40d0a9fb28343",
+      "size": 24243,
+      "sha256": "sha256:dca3a64e85f0b24d4cdeb678eec6190a9e9673b454b26714fdfab1c032eae017",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 387
+      "line_count": 385
     },
     {
       "path": ".github/scripts/ci-failure-summary.mjs",
@@ -3004,12 +3004,12 @@
     },
     {
       "path": ".github/scripts/pr-guard.mjs",
-      "blob_id": "50bef68f27f2a9a0fc1f365551c4a3c3cf83264e",
-      "size": 36541,
-      "sha256": "sha256:d828c1149cc5f4c0606d0923c618dc4c2d525f77b5402c45d4c844bddd227fe8",
+      "blob_id": "6297a5a5714cfcdc36573e0cba5226d40e59bd7f",
+      "size": 45147,
+      "sha256": "sha256:c49ed7756a54ea4860ddbe692241e824dc7d5ad05f611513e06603e051d2b9c5",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 423
+      "line_count": 538
     },
     {
       "path": ".github/scripts/require-success.sh",
@@ -3022,21 +3022,21 @@
     },
     {
       "path": ".github/scripts/select-e2e.mjs",
-      "blob_id": "daab341ab86e6cfc094ddd642c4f63c6bae8eb9a",
-      "size": 27081,
-      "sha256": "sha256:4c57e3abb5c8b5c50b09abfaab2e51b134c63bcdcfb48e1b2d754398004d46af",
+      "blob_id": "b22003abbf083494473a4bde31cda01d7020c41d",
+      "size": 15501,
+      "sha256": "sha256:e3a0f63490c0f6a90327bb4b7ac1fdf1ee7f7e8f31313b5ac61d232bbaa0c980",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 375
+      "line_count": 232
     },
     {
       "path": ".github/workflows/ci.yml",
-      "blob_id": "058d4b18fdfb9c76a22fb632e349696fc2d10cc9",
-      "size": 56717,
-      "sha256": "sha256:cd0c4dc1b6a2488cfba1762b144c39477426b40700821e51b7a64aae27831d54",
+      "blob_id": "e308f569090b914006f5d0116a44eb316e468232",
+      "size": 57109,
+      "sha256": "sha256:95584ba70662739db3ac0ca76e6cef699043b59fb5287e8fbe353aa80ac0415b",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 939
+      "line_count": 941
     },
     {
       "path": ".github/workflows/css-selectors.yml",
@@ -3118,12 +3118,12 @@
     },
     {
       "path": ".planning/backlog.md",
-      "blob_id": "f6ac37b54fb854cbceb0366fec55fb36135e6df8",
-      "size": 308952,
-      "sha256": "sha256:70ff00f142e0cbffad759dd8a5161c911173f061dc5536217a1ffd11c437536c",
+      "blob_id": "9a8fc29f0d8b1304281dba8d6ae6a1d44a2e90a2",
+      "size": 309281,
+      "sha256": "sha256:5cb29d514501731d4f78647dd90682c0925a62beb7df90d572514bfc0e0ed383",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 769
+      "line_count": 771
     },
     {
       "path": ".planning/inputs.md",
@@ -3261,10 +3261,19 @@
       "line_count": 80
     },
     {
+      "path": ".planning/releases/v0.54.0.md",
+      "blob_id": "8a734f11ce33ba5cf73c56a5c57db7f3f5273c23",
+      "size": 2570,
+      "sha256": "sha256:50cefabffd508105f45b1e42a72e1e223a764ba5b3ff8e4b7d9b72f7f5b87aa8",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 32
+    },
+    {
       "path": "AGENTS.md",
-      "blob_id": "25e281cc7db3a1ef784e4a3b67b692237f18fd77",
-      "size": 11619,
-      "sha256": "sha256:3af7c2ecb9e091c02d7c5aaead477124bc49d1d806fadedce789c80ed85ac01b",
+      "blob_id": "4259a96a430356ad4984f9a7ab7cd68d76e7b15f",
+      "size": 11913,
+      "sha256": "sha256:891e70d2db26f3da36a464ac012b5bcc901f65880faa626b17fe462dc1e19590",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 95
@@ -3368,12 +3377,12 @@
     },
     {
       "path": "apps/platform-api/docs/02-domain-module-boundaries.md",
-      "blob_id": "60fdb7bd1361441dd3487faf22a42ab0ad4733df",
-      "size": 52370,
-      "sha256": "sha256:c2f22ae07562c949be8f9fee238be9047ac735e6c9cc0cc70ca29552cbac6a9a",
+      "blob_id": "aa9bab1a09a014d1b4551708b0e481cb22523312",
+      "size": 52609,
+      "sha256": "sha256:b272fa7527fd3a5da14e3453da02a3474f7c0acb162c583bb84b7edb11a81d51",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 498
+      "line_count": 499
     },
     {
       "path": "apps/platform-api/docs/04-database-and-migrations.md",
@@ -4726,6 +4735,15 @@
       "line_count": 41
     },
     {
+      "path": "apps/platform-api/migrations/0146_platform_address_states.sql",
+      "blob_id": "7a197518868dc137ade4b97d8070351b0e3f6ea8",
+      "size": 1306,
+      "sha256": "sha256:04560a4f16a077e390263140feb69ed1a511f321e43a9b6e5938980b4b8031da",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 25
+    },
+    {
       "path": "apps/platform-api/migrations/meta/0000_snapshot.json",
       "blob_id": "48ae7906531ec08572cd97de8f89648a8a26ad10",
       "size": 29619,
@@ -5680,19 +5698,28 @@
       "line_count": 28947
     },
     {
-      "path": "apps/platform-api/migrations/meta/_journal.json",
-      "blob_id": "f9d07195d940ccaa55ef5600a44de0d5e307a89d",
-      "size": 22064,
-      "sha256": "sha256:2063787a64038d207133d436771026845cd7880a8132430621de07f46e5a4899",
+      "path": "apps/platform-api/migrations/meta/0146_snapshot.json",
+      "blob_id": "fdf1866d0775e2290da7a9e27f425f4d6cfa3fd3",
+      "size": 878331,
+      "sha256": "sha256:cd6456743ce44c78f0ac8208c41819f1cb69fdf78863e001c75113e35df74e7e",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1028
+      "line_count": 29035
+    },
+    {
+      "path": "apps/platform-api/migrations/meta/_journal.json",
+      "blob_id": "834ad3ecd62d0f96bda3ccc4623f6581b8fd2c0d",
+      "size": 22217,
+      "sha256": "sha256:59fbdd421810ab59097829cc899422985568bbe4fd662c972fd510b7246dd031",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 1035
     },
     {
       "path": "apps/platform-api/package.json",
-      "blob_id": "e288845683c57aaa785e8d4151a80711bcccbdb8",
+      "blob_id": "1edcdcb4ebf5f812e8434062820197df36b891d5",
       "size": 2687,
-      "sha256": "sha256:7cf9ef9ac90e3ddda090f4b4df41ad8b568d7499e43b9a893eb504ac7a6e4b28",
+      "sha256": "sha256:4f99d47ad2b11dcd8a2b69c2633f533f1667bfe52d2af3ee518ccbc4fa8d6eac",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 68
@@ -6239,12 +6266,12 @@
     },
     {
       "path": "apps/platform-api/src/db/__tests__/role-grants-product-tables.integration.test.ts",
-      "blob_id": "a7649dfb7931249f2adc46e35c9d75d94f561197",
-      "size": 45028,
-      "sha256": "sha256:ff90439c4edb23b31fab19a20f269536ad465f9044bed9d69fab8f8153a6343d",
+      "blob_id": "49b0af98f5568e68a610072d02b43a0b332643c6",
+      "size": 45089,
+      "sha256": "sha256:f15c83a54e8b7355b6477d4305258b72a45f74522876e73682e3546f43bea05e",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 942
+      "line_count": 943
     },
     {
       "path": "apps/platform-api/src/db/__tests__/role-grants.integration.test.ts",
@@ -6446,12 +6473,12 @@
     },
     {
       "path": "apps/platform-api/src/db/schema/index.ts",
-      "blob_id": "3c7987ccdb2b04bc5c7d14c6a3505ccea05b24f0",
-      "size": 1160,
-      "sha256": "sha256:1f547609337d324ff0fed6bda51917ae80a89578cbc062e5c6f317b927ccfaa0",
+      "blob_id": "f89f842a8820ad9eae1e93992330afa26589b13f",
+      "size": 1206,
+      "sha256": "sha256:89a01d84d0829f74cd97e2f084badc2680a5a74e02b65c9c07688bfc5bc60380",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 30
+      "line_count": 31
     },
     {
       "path": "apps/platform-api/src/db/schema/knowledge.ts",
@@ -6506,6 +6533,15 @@
       "is_symlink": false,
       "is_binary": false,
       "line_count": 237
+    },
+    {
+      "path": "apps/platform-api/src/db/schema/platform-address-states.ts",
+      "blob_id": "a4f8ba88fa7487b6de615e9efcb67fa2f6530172",
+      "size": 716,
+      "sha256": "sha256:363b2195538b70d37316ebf109c0f382c0b5124ac1179916074e563eb49d6cca",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 18
     },
     {
       "path": "apps/platform-api/src/db/schema/platform-preferences.ts",
@@ -6635,12 +6671,12 @@
     },
     {
       "path": "apps/platform-api/src/index.ts",
-      "blob_id": "242213c62e995072cf733756bf917894a567b432",
-      "size": 10005,
-      "sha256": "sha256:bd19020172a10efaa2b0a9a9d68c80a153900087adafc473d1cc6b65a7c6f7bc",
+      "blob_id": "98f4c412fdfb175f359a3744353b83e3993f72f4",
+      "size": 10176,
+      "sha256": "sha256:85df41773194e2078e1e48517da49e5d790883b97ac1fdb4774844b31ed4401d",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 220
+      "line_count": 222
     },
     {
       "path": "apps/platform-api/src/lib/__tests__/correlation-id.test.ts",
@@ -6977,12 +7013,12 @@
     },
     {
       "path": "apps/platform-api/src/lib/rate-limit-tiers.ts",
-      "blob_id": "cb2fc51383d53aabb459e72b910b5d101cefb49f",
-      "size": 2779,
-      "sha256": "sha256:65d0aee050af82576d78fe5820df845da6b10738d0075c78a0ac822ac79c6511",
+      "blob_id": "e7a43bbdac5dcec0e0fc78bf4584468b8b80bc8d",
+      "size": 3008,
+      "sha256": "sha256:ee57e102a1b624401f6cf09ad4c7d9db5f271e697476ad09a8429981b80bb8cf",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 79
+      "line_count": 87
     },
     {
       "path": "apps/platform-api/src/lib/redact-url.ts",
@@ -15169,6 +15205,78 @@
       "line_count": 92
     },
     {
+      "path": "apps/platform-api/src/modules/platform-address-states/__tests__/routes.integration.test.ts",
+      "blob_id": "5e21224c521b5b99239f7204366661aee40a3cca",
+      "size": 8304,
+      "sha256": "sha256:62708b1399307efed9a165cfc1f571e5de755c6edf7b20da678bdbeba97a1702",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 170
+    },
+    {
+      "path": "apps/platform-api/src/modules/platform-address-states/__tests__/routes.test.ts",
+      "blob_id": "03ae10d715c46ab2b65280cd9316baef4dfcdc66",
+      "size": 2952,
+      "sha256": "sha256:e5f232a15f51a3fe96c984e80afacd43720b388ed78dd9382793d108ba63b84e",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 64
+    },
+    {
+      "path": "apps/platform-api/src/modules/platform-address-states/__tests__/service.integration.test.ts",
+      "blob_id": "9deb3c21c5465d3fd23c779fe94ceae15526142e",
+      "size": 7761,
+      "sha256": "sha256:c7ebf5679a16105182d72001c767aee8e2dbcf5efaa3d3a332093a8b09d0e0ff",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 166
+    },
+    {
+      "path": "apps/platform-api/src/modules/platform-address-states/index.ts",
+      "blob_id": "cbaf58aa1c85c0dc21e1767c1a7e44cde7cb6f65",
+      "size": 122,
+      "sha256": "sha256:27a5003e5eca9d80dc06032cb92394ad4c6d1386a7acb49d88f3557abfa4e10f",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 2
+    },
+    {
+      "path": "apps/platform-api/src/modules/platform-address-states/repository.ts",
+      "blob_id": "c3ebff34a7cf85e440a26f31b4314e1958173711",
+      "size": 1914,
+      "sha256": "sha256:3f00e8ba9de5939308bc75f409daf88459480700044850b80c4872752fa241d3",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 44
+    },
+    {
+      "path": "apps/platform-api/src/modules/platform-address-states/retention.ts",
+      "blob_id": "a1ef822fbad653480286d0267e80f7b53f233147",
+      "size": 1078,
+      "sha256": "sha256:c14b3f3ff7936fea3f379c0bbd5ae60a1476ced2055e224c82f897b750ca67a5",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 23
+    },
+    {
+      "path": "apps/platform-api/src/modules/platform-address-states/routes.ts",
+      "blob_id": "d97ad279303f93e756ec4750766f22fb8e632adb",
+      "size": 4127,
+      "sha256": "sha256:f55b666b7a3ac34194075ca948f85c71b3badd07c09566724555345fbbeb94f5",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 100
+    },
+    {
+      "path": "apps/platform-api/src/modules/platform-address-states/service.ts",
+      "blob_id": "4fdbcbd506df5cdabb240e33cfe3cbaf77f97e42",
+      "size": 2506,
+      "sha256": "sha256:6c793bb83324542c3f0ad227a01d6a333822d78c11c51719c3a6097f2ac56d92",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 58
+    },
+    {
       "path": "apps/platform-api/src/modules/platform-notices/__tests__/console-access-tx.test.ts",
       "blob_id": "341b8ebed58b8585bcc2b4feb3d98db99e379678",
       "size": 2819,
@@ -15386,12 +15494,12 @@
     },
     {
       "path": "apps/platform-api/src/modules/platform-port/__tests__/platform-conformance.integration.test.ts",
-      "blob_id": "2cb55e0c50c27515c29c8424242ab87150233975",
-      "size": 50374,
-      "sha256": "sha256:0adc22d29504b7e15d5fa895f19ec74a9d70020a71665b7bb0f3f5aab7ebba19",
+      "blob_id": "c061adf435aec51819847539e98c01a0551ad23b",
+      "size": 51962,
+      "sha256": "sha256:6b3ed0e9c5cd1ac0a231f36c1e1fda4797a0595e07b680df8771d0a43395f188",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 996
+      "line_count": 1029
     },
     {
       "path": "apps/platform-api/src/modules/platform-port/__tests__/platform-entity-access.integration.test.ts",
@@ -15584,12 +15692,12 @@
     },
     {
       "path": "apps/platform-api/src/modules/platform-port/csrf.ts",
-      "blob_id": "e5c1257a9b1b19170247bd0d262d1e1a46d68e83",
-      "size": 2183,
-      "sha256": "sha256:ed670d99328fc7e3acf8018a5a218c7a063248680a86a8696fa2a03caf8ed890",
+      "blob_id": "71465b4ede9e774cbd6aa2d52628afea1a0480fb",
+      "size": 2364,
+      "sha256": "sha256:98abd712bbcee698d7e6ab4b0ff13894ece6cebda7ee9f2cfcee963aee02039d",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 48
+      "line_count": 51
     },
     {
       "path": "apps/platform-api/src/modules/platform-port/entity-audit-cursor.ts",
@@ -15629,12 +15737,12 @@
     },
     {
       "path": "apps/platform-api/src/modules/platform-port/index.ts",
-      "blob_id": "418a36a867bcb88f49cf0d2d0a7263dc488e2138",
-      "size": 723,
-      "sha256": "sha256:b870681fcea5889489f9631829215b170034eef6d22452c10bfaf484f2315b6d",
+      "blob_id": "f9b85aa8ffd8663fc4863e55d2f71c94aef2f1ed",
+      "size": 747,
+      "sha256": "sha256:dae54637944c7483d2202df4c501da12e4c99bfe3f1774d73d0346b1964aa089",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 25
+      "line_count": 26
     },
     {
       "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
@@ -15719,12 +15827,12 @@
     },
     {
       "path": "apps/platform-api/src/modules/platform-port/transport.ts",
-      "blob_id": "d2d4b8d0362a6117fab2c22e9d3d33e210b508c8",
-      "size": 6503,
-      "sha256": "sha256:e6db482384cf98e43a58e1c0969179d6a29fa3f698b6c8a32babbbf1a1152df7",
+      "blob_id": "286b30ee281d6e700f99a6506544180bf94f51b8",
+      "size": 6949,
+      "sha256": "sha256:15713d84fdfb80728b7da58c5f16f740fdffe350e76fb7d3efd2f8279617e2fa",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 151
+      "line_count": 161
     },
     {
       "path": "apps/platform-api/src/modules/platform-port/usage.ts",
@@ -18396,12 +18504,12 @@
     },
     {
       "path": "apps/platform-api/src/server.ts",
-      "blob_id": "60caa2a9cbf9e96e10c9deae46562be6e5b55731",
-      "size": 59789,
-      "sha256": "sha256:ce7f2fb0ddcdf029714f124b92e2f4592727bf9afcc7393b690e16a6009f45c9",
+      "blob_id": "037849f683a8b010e49425f5986f124f9d90ec63",
+      "size": 60206,
+      "sha256": "sha256:c7f39e6d1c932ac711e394f75a2c36b13e088f430c8726ab311ad607e95d0828",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1397
+      "line_count": 1408
     },
     {
       "path": "apps/platform-api/src/test-support/__tests__/integration-gate.test.ts",
@@ -18693,39 +18801,39 @@
     },
     {
       "path": "apps/platform-api/src/types/fastify.d.ts",
-      "blob_id": "39e099f3684ba7b4ec414e15f559c07bc0d2843b",
-      "size": 2230,
-      "sha256": "sha256:249f0075fe7a0d5aacc105ecfbf85f82dd15194c5cc0a59415755c3d8712de8b",
+      "blob_id": "995f4ab9f1518d16104418bfea5a3d3fc99cde6f",
+      "size": 2345,
+      "sha256": "sha256:0e63f1bcf946114115cef49454b01fa2a51cdcace604941baf7d61cc94d306b6",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 56
+      "line_count": 58
     },
     {
       "path": "apps/platform-api/tsconfig.json",
-      "blob_id": "78318dd18e953fc961912473b2caad794f46f1d2",
-      "size": 1384,
-      "sha256": "sha256:7d6279fe142b7239316e7f8c08ce50dfd953918795927a3e57c4669af3e39313",
+      "blob_id": "ca3c691a8f3bd63a5059dce21b18c67c728d9f0d",
+      "size": 1465,
+      "sha256": "sha256:55462d8af755445d362ac9867fa4a3ebe520a66b87eba1a96d6e89c6523e0a6a",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 31
+      "line_count": 32
     },
     {
       "path": "apps/platform-api/tsconfig.platform-tests.json",
-      "blob_id": "256d72873072c15c1397ca2f6b6b362418dc5980",
-      "size": 1457,
-      "sha256": "sha256:d88a90adf686b5a38b2ed5b3628200399af88841d1c701d98c731ffc08d7a312",
+      "blob_id": "b00e542d51aa199a842965ae2362afe89048f2d5",
+      "size": 1538,
+      "sha256": "sha256:adfdd23c215467812d6a6410e509e32cfe7ed32dc120be4bddb109b75e179445",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 33
+      "line_count": 34
     },
     {
       "path": "apps/platform-api/turbo.json",
-      "blob_id": "a97e65795587c9b2d202e30f2481b5b53f74f418",
-      "size": 2808,
-      "sha256": "sha256:98e06e4db9f58975e90ea66291f591fa28ed17a5fdf487820099c9bd64164499",
+      "blob_id": "a789d73c45a46f1f1308f81fb88cee56890e421c",
+      "size": 3002,
+      "sha256": "sha256:8e03f718cb49a0a356d8fae5db0133cb5e5f131fcb96d28f043c87d9c4239651",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 61
+      "line_count": 63
     },
     {
       "path": "apps/platform-api/vitest.config.ts",
@@ -18799,21 +18907,21 @@
     },
     {
       "path": "apps/platform-e2e/playwright.base-path.config.ts",
-      "blob_id": "ae02d234b965d9599b8f5486d5200527f08cc15e",
-      "size": 1462,
-      "sha256": "sha256:373db166ca494e8e5b22fc812cb77da6b6955133a8625f68242f05beb5520366",
+      "blob_id": "e3a2553bea6a392f387ff6356c9d5bf5f009ea49",
+      "size": 1977,
+      "sha256": "sha256:595f1b64a7c7b29789edbb02293575cc1efcda6c294bbfb0d9405fd20c3b29a4",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 30
+      "line_count": 39
     },
     {
       "path": "apps/platform-e2e/playwright.config.ts",
-      "blob_id": "4c6e9342a5e94766e8e87359001e119639871de0",
-      "size": 3124,
-      "sha256": "sha256:8c691ea069c2dab04cc4763ff3b42ee73ef1378ae026711cbf572442a265bc36",
+      "blob_id": "6266cf4e66a9c4cc0afdc9b632ee52256eb6558a",
+      "size": 1887,
+      "sha256": "sha256:fe78695b90c1dfeddea97bf49266a9971d80d29b68c5dee9d1fd4e136e33c404",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 53
+      "line_count": 41
     },
     {
       "path": "apps/platform-e2e/playwright.kit.config.ts",
@@ -18834,6 +18942,15 @@
       "line_count": 12
     },
     {
+      "path": "apps/platform-e2e/playwright.mock-settings.ts",
+      "blob_id": "7b629d433454e70164bcfeef701afbb534b5e3e7",
+      "size": 985,
+      "sha256": "sha256:170206361257ee9d5db8e6f69d40e50b55e1ddece9679b6b70cf9aff1eebc99d",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 23
+    },
+    {
       "path": "apps/platform-e2e/playwright.real-down.config.ts",
       "blob_id": "a04abb157c7d0cfbe98aa67aa67ed95c3c1f9751",
       "size": 1214,
@@ -18844,9 +18961,9 @@
     },
     {
       "path": "apps/platform-e2e/playwright.real.config.ts",
-      "blob_id": "dc884af140e872904d2661743982e84991c1f404",
-      "size": 3123,
-      "sha256": "sha256:a4bf632eeb03e629cd41e9c1758e1846a095ee576fc2d9375307a12da6897146",
+      "blob_id": "134ff83a3075f7e8bbc94a900b43d99de8d68092",
+      "size": 3150,
+      "sha256": "sha256:4b7cc832b9ae39fff2d377159a052ff0497fdac1bc78462c048b59c375e48c68",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 71
@@ -18880,12 +18997,12 @@
     },
     {
       "path": "apps/platform-e2e/tests-kit/wiring.test.mjs",
-      "blob_id": "d9438dbb8a5ad843f1162c9c2008dc005a5efaeb",
-      "size": 2965,
-      "sha256": "sha256:c2ed7c98cf37f24cb1bff04ee1865c9927f396e2b198435e8f837c4d7f125ebc",
+      "blob_id": "a68509f7390f4af3e56898c184e184f5d4f0b143",
+      "size": 3135,
+      "sha256": "sha256:79eb012f2c1c37e66aa2e97bb3bbc0695c0583aa01cde52c8504b52121e28fce",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 49
+      "line_count": 50
     },
     {
       "path": "apps/platform-e2e/tests-real/access.user.real.spec.ts",
@@ -18952,9 +19069,9 @@
     },
     {
       "path": "apps/platform-e2e/tests-real/global-setup.ts",
-      "blob_id": "97dbdd94aae1226be063749ab576a3ff8d2b9ddb",
-      "size": 2283,
-      "sha256": "sha256:f06ad1f18adeae1f01cb5f26887f0e94e3b6a64fb595ca3374f29ce1c1011124",
+      "blob_id": "03065b7b33367d75804679601be81be27d0fe113",
+      "size": 2296,
+      "sha256": "sha256:49a88f805c2c5676502e224d860a2a727c11b69aa77363d2eaeba49702962588",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 52
@@ -18997,12 +19114,12 @@
     },
     {
       "path": "apps/platform-e2e/tests-real/port.test.ts",
-      "blob_id": "921e9d45dbda050d8536b7975416b08e9e374a19",
-      "size": 628,
-      "sha256": "sha256:a5d70ceadd821ea7d2e88395cd17b3c610f84b848b5f79713abf3cf95b3ac13c",
+      "blob_id": "fbce89f1ea5bd2d841921bb9009a7b4ec3de7ead",
+      "size": 2011,
+      "sha256": "sha256:d27ca93d175a6abfdfacea8d0919a4bb198e5186780b563c562a6e0bcd451290",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 12
+      "line_count": 42
     },
     {
       "path": "apps/platform-e2e/tests-real/port.ts",
@@ -19087,12 +19204,12 @@
     },
     {
       "path": "apps/platform-e2e/tests/base-path.spec.ts",
-      "blob_id": "0bbf27eb0e52d4736b8e76a7d1d92643be3fa4bd",
-      "size": 3213,
-      "sha256": "sha256:77d33fc9fb8b9de4c454838e4f7180355342114cf9b19bb164e29b8c598e39d8",
+      "blob_id": "c92035a614d38a7e6bbcc20ed32aa89792de4fd2",
+      "size": 4473,
+      "sha256": "sha256:fecdf279b84f99a59efad0b58db5937bd953c57c5cc99330a91fceaa3eea46a2",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 52
+      "line_count": 72
     },
     {
       "path": "apps/platform-e2e/tests/configuration.spec.ts",
@@ -19102,6 +19219,15 @@
       "is_symlink": false,
       "is_binary": false,
       "line_count": 407
+    },
+    {
+      "path": "apps/platform-e2e/tests/contract-address-state.spec.ts",
+      "blob_id": "29e99ecaafeb5579305086cc1c86520a6208cd3a",
+      "size": 8988,
+      "sha256": "sha256:8c8329ed943083058e7b068e54ba12123ee8c57f90ba2f9871f5f64e29121223",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 165
     },
     {
       "path": "apps/platform-e2e/tests/contract-board.spec.ts",
@@ -19366,12 +19492,12 @@
     },
     {
       "path": "apps/platform-e2e/tests/hw-time.spec.ts",
-      "blob_id": "3dd0b98b6811460e930c0473882f477db04794db",
-      "size": 36364,
-      "sha256": "sha256:40f2c2f39293b75006861753a84c77b8c19c81f723b7e3c954db1cf97bfb0cf4",
+      "blob_id": "1527ee2757e8ff1bd9ba6a0c816666fc58f6593c",
+      "size": 37544,
+      "sha256": "sha256:228ab3361524daabd410f3a858b46c48682b8d079d7b0c34d15113f2a0164f63",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 572
+      "line_count": 588
     },
     {
       "path": "apps/platform-e2e/tests/log-datasets.spec.ts",
@@ -19500,9 +19626,9 @@
     },
     {
       "path": "apps/platform-web/package.json",
-      "blob_id": "ed50d40686056e2aa337d5df37169184388124d9",
+      "blob_id": "f81641d40448aa9d30782970942f4804f240c1ef",
       "size": 3202,
-      "sha256": "sha256:a5585944bd2f4010a1e283d45679d60e2dd0766e76721cdc424bcb74fe4cb3b5",
+      "sha256": "sha256:9ed429677c4d1bb1a323f28cac4c220630222b5b8a9bdb5dd006f6e8f0ab58ea",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 88
@@ -19887,12 +20013,12 @@
     },
     {
       "path": "apps/platform-web/src/__tests__/query/server-conformance.test.ts",
-      "blob_id": "ef4029b2b1caa9c561759be556e617b0a3348a98",
-      "size": 32000,
-      "sha256": "sha256:c9c1253235b708dd071f25d2aac0360c5e6968d79f185020e4f7dcfd7096a79f",
+      "blob_id": "07dda5bdb756a523fbaaed5a2dadfb50975bffdb",
+      "size": 32852,
+      "sha256": "sha256:a1de28ff6b1c1ae7c2ed14210dd72f019be0efa415a7ee40b6749570fb577e80",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 458
+      "line_count": 478
     },
     {
       "path": "apps/platform-web/src/__tests__/saved-view/main-saved-views.test.tsx",
@@ -20039,6 +20165,15 @@
       "line_count": 271
     },
     {
+      "path": "apps/platform-web/src/address-mode.ts",
+      "blob_id": "824b8ec2f91889c509879073ba260fbb98bf9693",
+      "size": 252,
+      "sha256": "sha256:13fabcb909077b3a9e9991329de9c45c80e97064dc61e6ce7819ba49e5f94eeb",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 6
+    },
+    {
       "path": "apps/platform-web/src/dev/ColumnGroupsExample.tsx",
       "blob_id": "4b9bed961bd81f9d9c3bf0e31ac0f9f90f1544c6",
       "size": 1049,
@@ -20111,6 +20246,24 @@
       "line_count": 18
     },
     {
+      "path": "apps/platform-web/src/dev/__tests__/address-state-assembly.test.ts",
+      "blob_id": "56308c9b02d0e0f1da5de66c44f43f294971a102",
+      "size": 1157,
+      "sha256": "sha256:7c5a6312ddd8f7b09e9ef7e4dff92a13d8f42f61c7f22d22ed29c26e5dbe838a",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 24
+    },
+    {
+      "path": "apps/platform-web/src/dev/__tests__/address-state-role.test.tsx",
+      "blob_id": "a1c582113a6d1ac51c7f21881901718e73c1ccdc",
+      "size": 1715,
+      "sha256": "sha256:fa6775634a99d780c1aafb2fa132f5ab4416e249f8e29e103599220ef2632031",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 32
+    },
+    {
       "path": "apps/platform-web/src/dev/__tests__/eqv-onboarding-import.test.ts",
       "blob_id": "a0eea6ec6c042c12b3e1860de501c08bbae2ee50",
       "size": 5057,
@@ -20148,9 +20301,9 @@
     },
     {
       "path": "apps/platform-web/src/dev/__tests__/usage-overview-assembly.test.tsx",
-      "blob_id": "175d6b790edb9cefd850986592aa857c89989dab",
-      "size": 4593,
-      "sha256": "sha256:2922dd7006ede4d3208df3cf9be52d08ff602f59f39c4aac328893eacde9b725",
+      "blob_id": "c4363e35b95f431d9f2588e6e1dee2b0bc47d6a1",
+      "size": 4621,
+      "sha256": "sha256:97a73101fa086a03460ec493793aaabb2436378c3d197103a37011ab208d6e0f",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 73
@@ -20174,13 +20327,31 @@
       "line_count": 70
     },
     {
-      "path": "apps/platform-web/src/dev/mock-assembly.tsx",
-      "blob_id": "5706e278cb63d028bbf73cf5e11735f66d004059",
-      "size": 9365,
-      "sha256": "sha256:80a5faa309e94ba80560ecf1eed282f7c5ff8a8b2869a2f79efb83f913f3c698",
+      "path": "apps/platform-web/src/dev/mock-address-state-plugin.ts",
+      "blob_id": "3a4fd87c9545794f62147a898d1e2b2b6813cbd8",
+      "size": 2698,
+      "sha256": "sha256:37a7cd7a76488f16ea7809adefbdd468d541115162f0087cabecb5642fb086b2",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 185
+      "line_count": 63
+    },
+    {
+      "path": "apps/platform-web/src/dev/mock-address-state-transport.ts",
+      "blob_id": "6e0862674e6870e4619fa6b0dc5dc71dc8a6207b",
+      "size": 1670,
+      "sha256": "sha256:c223e6b8f91d2c54a029b9bafd1f790a74b6927c7728f6a890c40176a8c8163a",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 36
+    },
+    {
+      "path": "apps/platform-web/src/dev/mock-assembly.tsx",
+      "blob_id": "1d10737378977a8e1668ea3b5e8a90da8c4a5102",
+      "size": 9599,
+      "sha256": "sha256:4afebb492faa23f75bbafa0c90177bda5c2031773cef72f17499cca189158f5e",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 189
     },
     {
       "path": "apps/platform-web/src/dev/mock-space-systems.ts",
@@ -20247,9 +20418,9 @@
     },
     {
       "path": "apps/platform-web/src/platform-assembly.d.ts",
-      "blob_id": "28a39ca3e2baf2127b8f8d77f5cd48e54dcf8feb",
-      "size": 3383,
-      "sha256": "sha256:0d8ddf0a56623de0e44235f0937588e1147a919732240855bcac7a1f244721e7",
+      "blob_id": "59a39433cd5765249bce53c15584e6aef706bebd",
+      "size": 3402,
+      "sha256": "sha256:39819c021ca5c4c5bf3114c16fd21b3bd329a34796dd64e74d68b5f6e50486bd",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 42
@@ -20265,12 +20436,12 @@
     },
     {
       "path": "apps/platform-web/src/real/__tests__/http-assembly.test.tsx",
-      "blob_id": "f71535f57643977af5e239c662051a7d21333e90",
-      "size": 8499,
-      "sha256": "sha256:39a96175cf283063e6bd83e3c505425175b27c949d8eed6367775a0c453249fc",
+      "blob_id": "df1f6ee74fd87daf3b2d15bfce2846be715946ca",
+      "size": 17455,
+      "sha256": "sha256:ca99440b8157cc80a8840643dff5245da2da4ab796226e0fc7707084e64ba14e",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 120
+      "line_count": 289
     },
     {
       "path": "apps/platform-web/src/real/__tests__/local-import.test.ts",
@@ -20292,12 +20463,12 @@
     },
     {
       "path": "apps/platform-web/src/real/http-assembly.tsx",
-      "blob_id": "acf422ba82dbf77f12632b5633662414955a19b9",
-      "size": 9299,
-      "sha256": "sha256:e7fa94fdc5b581b33a78492b398299e26875ed0b068f11e4143384bfdb62d163",
+      "blob_id": "2d0bc74fcbe162b13bdae34118c8570a471c866d",
+      "size": 10604,
+      "sha256": "sha256:004946365d7eaa818197c7b3a4da1d3a73f443676953182dc79a5e814f0d8cf5",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 173
+      "line_count": 190
     },
     {
       "path": "apps/platform-web/src/real/local-import.ts",
@@ -20310,21 +20481,21 @@
     },
     {
       "path": "apps/platform-web/src/real/login-return.test.tsx",
-      "blob_id": "eac247ec9f9cf7f646b7e187a075363a1e5dee00",
-      "size": 13745,
-      "sha256": "sha256:8ac7628d918863df40ae4013f1bdf46d71cb1136bb87c1c911fd89abd2a5186a",
+      "blob_id": "742424b5c1d60c62e62f6f2f0858e45ffc329215",
+      "size": 13793,
+      "sha256": "sha256:0c85b251930f010a925ea299d92299abe89fd1b027a8337881a1dc361d7e2d7d",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 236
     },
     {
       "path": "apps/platform-web/src/real/login-return.ts",
-      "blob_id": "e3199fae27d3649e5016c931cbe4b55f335a09b1",
-      "size": 3006,
-      "sha256": "sha256:85c006183807e1157791098c6394405ccda619bc19989954a1bdbd12392c18e7",
+      "blob_id": "de0d2d42d1ec5672e6622315a8b0ff2a70fa8aa0",
+      "size": 4058,
+      "sha256": "sha256:855d8a406f312fc43876e9e3c7782ce88ca82918d1fd1d51af1d721a76aa0485",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 61
+      "line_count": 79
     },
     {
       "path": "apps/platform-web/src/real/messages.ts",
@@ -20418,12 +20589,12 @@
     },
     {
       "path": "apps/platform-web/vite.config.ts",
-      "blob_id": "43bbfd4d6d03d3ce5894e6271a11ef460ae4cab1",
-      "size": 5542,
-      "sha256": "sha256:be7267c8313106644c8569af5bb644a9135560d4ca7cb8795a318dfdf9f70e4e",
+      "blob_id": "8fc84cfedb65a6fcd81459dd7a4cb7ed7d1d87f2",
+      "size": 6526,
+      "sha256": "sha256:f51832f0d67eaa7c7ad5bb47062a9edeee87c4a317f0abb1bbedfa1633d964b9",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 77
+      "line_count": 91
     },
     {
       "path": "components.json",
@@ -21938,12 +22109,12 @@
     },
     {
       "path": "docs/adr/0165-workspace-per-step-panels-add-and-pin.md",
-      "blob_id": "9e721033fc01ae43e8f6e3e77b4815401c58cb44",
-      "size": 3508,
-      "sha256": "sha256:465fe99bf39e40d08e124cfe10b48900bc7c32731ee8fa5d96e81d53517fd778",
+      "blob_id": "0898a85c6007509e9d8a2636e7c1a04cee2416c4",
+      "size": 3712,
+      "sha256": "sha256:969ccd8ef5923aad204541a2dbcd5e268ddc00e8a279dfaeca2bfcd1f529952e",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 27
+      "line_count": 28
     },
     {
       "path": "docs/adr/0166-table-column-groups.md",
@@ -22072,22 +22243,31 @@
       "line_count": 16
     },
     {
-      "path": "docs/adr/README.md",
-      "blob_id": "89e095d930ccfe6c2ead7bcd05dc18b2b20094d4",
-      "size": 55794,
-      "sha256": "sha256:242dbb70ca3307c4ce8b7ea780b4c2b53aa75d8c21fcfae9dbd857694b1203dc",
+      "path": "docs/adr/0180-address-bar-state-id.md",
+      "blob_id": "b32e55a0c4078192fb1cdc33f48ce1d0d62e86a1",
+      "size": 4148,
+      "sha256": "sha256:ea639e51da94b13f986d355a29b787c9b5851e24514435c6cbc604babc6780a5",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 226
+      "line_count": 38
+    },
+    {
+      "path": "docs/adr/README.md",
+      "blob_id": "f6c13576bcf02799444f0581b5c4216000cd0f21",
+      "size": 55941,
+      "sha256": "sha256:7353f3d4bd2614b5e3d80d0dc112dafb68b0b24d809173c870795fb31f9e19eb",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 227
     },
     {
       "path": "docs/adr/by-topic.md",
-      "blob_id": "43b29b9e5b0cd6b783f4b167fdb668ffef5c0519",
-      "size": 40380,
-      "sha256": "sha256:1d7e2b81ceccad4d84b99b71abcb880b9d96f8004f7879be8525b5fb4fe76890",
+      "blob_id": "9cef526416fc36d122c3017888006092ca5f7e06",
+      "size": 40480,
+      "sha256": "sha256:57f6cc8d982c6f95e282b0cc7193932945c7c215b77767dacbd9b849ee4d8708",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 243
+      "line_count": 244
     },
     {
       "path": "docs/adr/history/eqv/0001-standalone-packages-thin-platform-consumer.md",
@@ -22928,9 +23108,9 @@
     },
     {
       "path": "docs/agents/operations.md",
-      "blob_id": "62d5312a417b00c360f74bcf07e335ff5cc290e6",
-      "size": 11231,
-      "sha256": "sha256:996f1e8bed638e7ecda7cf2c1b802eb5733b12a0c997eb511a2b88220fc56e8e",
+      "blob_id": "3bbc48d684da041787272123eb383e2f6445c31d",
+      "size": 11352,
+      "sha256": "sha256:199bc4c99f2b4734ef16f1be047282a1ad58a96ae3786072bbcfb787a785c2b9",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 80
@@ -22973,12 +23153,12 @@
     },
     {
       "path": "docs/architecture/platform-api/03-api-contracts.md",
-      "blob_id": "9e00200113d04fb43cc35f7e206f266d9ebe922d",
-      "size": 15354,
-      "sha256": "sha256:78121326bfb80265ef78200b427d9668d3e9d2617434b5f6e200a4c073f9a623",
+      "blob_id": "9294e3cbb67c1ccadd8341f416b629dd0c079ef1",
+      "size": 15424,
+      "sha256": "sha256:afaf215aa8bde6c1f7ae45b5d6d1d3dd033d8f0f35b3a53c1d9c56f1c5499ea5",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 182
+      "line_count": 183
     },
     {
       "path": "docs/architecture/platform-api/05-permission-policy.md",
@@ -23006,6 +23186,15 @@
       "is_symlink": false,
       "is_binary": false,
       "line_count": 48
+    },
+    {
+      "path": "docs/architecture/platform-api/api/address-states.md",
+      "blob_id": "9aee7c45a2f225a6801b38c861db3e050eff82f0",
+      "size": 2839,
+      "sha256": "sha256:28952cbcc41504dff8cc6f305297d096278373347cff33b0341b9e1463274de3",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 21
     },
     {
       "path": "docs/architecture/platform-api/api/attachments.md",
@@ -23261,18 +23450,18 @@
     },
     {
       "path": "docs/contract/chart.md",
-      "blob_id": "9d83456ecdbfc8e41ce5940a8dae0fe930a05fac",
-      "size": 136106,
-      "sha256": "sha256:41158174af034104a085c5c138c4a4f09f6c10331ef363d4b0275f2d2048c03f",
+      "blob_id": "059241295a76b4723c60ba4e5b6e1e93aa084367",
+      "size": 139117,
+      "sha256": "sha256:0c0c82efe9ca8904a5698159043b3ad003485a317b945aa60a225d97947ed358",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 385
+      "line_count": 388
     },
     {
       "path": "docs/contract/components.md",
-      "blob_id": "d3aacd33a3a1d29b8f33b3e3be5fd7928275a997",
-      "size": 218083,
-      "sha256": "sha256:e6509862eeacdb670aefb4fee1b0ec479a31c268d76cea20b5e4a8bb9349f9f9",
+      "blob_id": "683300c935e1825f70d0d8213f7df0e46c39a15f",
+      "size": 218849,
+      "sha256": "sha256:2ccaa797d1bfb1cfcb060dcdee6a98ccf9c8ba7fc768207e77f082914fad642c",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 879
@@ -23288,21 +23477,21 @@
     },
     {
       "path": "docs/contract/kernel.md",
-      "blob_id": "716bd77565584da8d14d7995c4b475212efe9666",
-      "size": 217273,
-      "sha256": "sha256:03b8ae3f95936a2ee99b0d54a147a77bbbe559f312be150f4e66ddda27f0309c",
+      "blob_id": "403b6817f2966de8c686fa45764c3dfee6cf4f98",
+      "size": 221772,
+      "sha256": "sha256:25bd7f32a8bcbeae4fda525127b7575805d495de08a754bfafe64a0a773ad465",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 773
+      "line_count": 784
     },
     {
       "path": "docs/contract/layout.md",
-      "blob_id": "bb0ec635dd3414b57a33e8dc3bb157d8b2a2f510",
-      "size": 100322,
-      "sha256": "sha256:2a575f30fbc15fef747164a3bc762baa7ec4c51338f9a22b854788208c04eaf6",
+      "blob_id": "060e1690a939e14d3382ba44828ace00d5c5f0ec",
+      "size": 100812,
+      "sha256": "sha256:e252e9071cd7cc6e88c093f2d09f53277366530aa9e666c751b62c44a5901649",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 404
+      "line_count": 405
     },
     {
       "path": "docs/contract/platform-ui-contract.md",
@@ -24205,9 +24394,9 @@
     },
     {
       "path": "docs/design/host-entry-contract.md",
-      "blob_id": "0d65ae67b8a72d318ad38d07336b9618103f1815",
-      "size": 15423,
-      "sha256": "sha256:9610a7a7347c3b9ac3a63b5f1e13753568ed2ec5197e3ab21b24dffe0dc88057",
+      "blob_id": "0666510c479c666c83c73e44b5f3b531047e46e6",
+      "size": 15654,
+      "sha256": "sha256:f75511781bb54f0e02e99acb28a20e04792e17ea0f4c7b33b62c4dece5a836d8",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 109
@@ -24367,12 +24556,12 @@
     },
     {
       "path": "docs/integration/http-adapter-contract.md",
-      "blob_id": "bbb5bbc56ee5896582cad51c7f5da8b5a2ef10b7",
-      "size": 54204,
-      "sha256": "sha256:595fdb5bf9bb75f85ba32f633e07161f42cd4679cabf0183c46a4c23995d1360",
+      "blob_id": "e7545e653724f264cb36b23626701dcd6e449717",
+      "size": 54763,
+      "sha256": "sha256:d28ec7da2e8e06394ab66a2df5bc56ac255f7a8e89931ee2fefd969ae8bf43b9",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 253
+      "line_count": 254
     },
     {
       "path": "docs/integration/in-house-rollout.md",
@@ -24412,12 +24601,12 @@
     },
     {
       "path": "docs/integration/real-server-checklist.md",
-      "blob_id": "3d6c21b9655c7f0e18c3b34a31b30dc64cbfd0fc",
-      "size": 95088,
-      "sha256": "sha256:45ce67a0f04750af9e8a3e051a03bec048a66ff53d081a2939e888a24092edaa",
+      "blob_id": "2a888938d1817e5dc5a7e1712a93bd6f36687f9d",
+      "size": 96575,
+      "sha256": "sha256:19f17728c123b7ca23d50a4dfaca15d41272980cc155b9f52eda83028a98ee61",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 265
+      "line_count": 268
     },
     {
       "path": "docs/integration/repository-layout.md",
@@ -25258,9 +25447,9 @@
     },
     {
       "path": "menus/bravo/metrics/package.json",
-      "blob_id": "874f8f51347ebeb036711e56d5b6107bf68a9443",
+      "blob_id": "576e94256fffb8a5531ef6c70ab3a0d0d7acb504",
       "size": 1068,
-      "sha256": "sha256:f60a9ec1fb662e7ebcdfb20c022c32aaa8e54c90964c79d0aa2e7c81bfacd82f",
+      "sha256": "sha256:5499a4f70d53cf73a2210cfbf9695aea758a4ca7a39f220333c5d73ddce5e07d",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 43
@@ -25537,9 +25726,9 @@
     },
     {
       "path": "menus/clas/clas/package.json",
-      "blob_id": "f82cbeb53e5e3df8e28179754d07afd7cc3771d7",
+      "blob_id": "2eef544a1b201a834897bf01d5a1faf5d29c4c6a",
       "size": 941,
-      "sha256": "sha256:cf4e40c938ffbee7b6d79915f7f4e3d3962fbd322dc9601d10dfccec4f772ef7",
+      "sha256": "sha256:07023a35b4d55b32c29021b2db600e395a69ce5d395afa7022b8a6264bf25264",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 41
@@ -25707,9 +25896,9 @@
     },
     {
       "path": "menus/log-dev/log-analysis/package.json",
-      "blob_id": "698c2a697bf55aeb67ea8ca488f7101ab9e19e8b",
+      "blob_id": "ff3fa96110ace8eaecdf6ae92f28503b2dee1a57",
       "size": 1076,
-      "sha256": "sha256:810281f4dbdb3f6c8ab42d51cdc168f62516c3c4e288bf88f3ec4478290c8c70",
+      "sha256": "sha256:9418e7b1f7297ff720cc43b97d89e3f1f54947b7ef2adc346aa77793400df9f7",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -25923,9 +26112,9 @@
     },
     {
       "path": "menus/log-dev/log-cross/package.json",
-      "blob_id": "f70b7ccacab2f0c085ec1dbfcd26986365f9b35d",
+      "blob_id": "70b231e04d7f3bda2d797559c6e483f9f0617ab7",
       "size": 738,
-      "sha256": "sha256:bf697f9f85ac9f4901cefc7f7e24c354b68cf11c35d852d4ee4ddf1059e11861",
+      "sha256": "sha256:99ab4e7330a41e2e6e59d908bfedc5ebd7072629465db11f1107ff18fa28be2a",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 33
@@ -25977,9 +26166,9 @@
     },
     {
       "path": "menus/log-dev/log-knowledge/package.json",
-      "blob_id": "b0f500976effa05f72a65a61efec5c258909fd6b",
+      "blob_id": "109cb499736ac827df1fb51741becfdd33ec4edd",
       "size": 1105,
-      "sha256": "sha256:8e65cdd8f649111bda841b75eae8a8cbf7de67801e8282b60ffab3c7640781e4",
+      "sha256": "sha256:362cf3d1972ee037b6930bcfb394c87e45fda0f8c944fd61e1a9e9b7ece0c149",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -27129,9 +27318,9 @@
     },
     {
       "path": "menus/log-dev/log-models/package.json",
-      "blob_id": "711cca0ffaa50cb2d800c9ac25c64e06930c9cb4",
+      "blob_id": "14e7db972fcea641e5f18b5d7ed45682e883e7b4",
       "size": 1099,
-      "sha256": "sha256:190624083811f0409c016984c6a874f83d9904422a3be885c827fa6f0fd55c5b",
+      "sha256": "sha256:42375a532bae600aaecd415c8944dbc60e084251f445f7e93fb269eecd36cd88",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 43
@@ -27399,9 +27588,9 @@
     },
     {
       "path": "menus/log-dev/log-my-work/package.json",
-      "blob_id": "0a44d607e0ce1e00020e566918a18708dae5d8bc",
+      "blob_id": "35a231f51f6ece719d94fee6e746c0243a16f4fc",
       "size": 740,
-      "sha256": "sha256:78557b960265f1ad896897c7bdc19fb2641f7ec3faa62cf416204f2c2303bd08",
+      "sha256": "sha256:9c718544010c762910af3fa97d7149e3d7281c77d9be5f1f1043a4122ef1eea6",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 33
@@ -27453,9 +27642,9 @@
     },
     {
       "path": "menus/log-dev/log-rules/package.json",
-      "blob_id": "5bbc4c0ba3ef0715d276c86d6cc41d1800c1f448",
+      "blob_id": "4b33f66894a816942edbf924b307c914a143a929",
       "size": 1112,
-      "sha256": "sha256:9bf5c6afd06d16ff061911c8ab11c1a6f84f0c8d45ed9165a64651b7c369422d",
+      "sha256": "sha256:0784ba44d414eefbb998926bb011910beb85cb99a6d7df1fadf0244ba7b9b8fa",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 46
@@ -27741,9 +27930,9 @@
     },
     {
       "path": "menus/mars/analytics/package.json",
-      "blob_id": "602bc9ebead49e9ccdac0ce7145bf786fa3384db",
+      "blob_id": "3364fff6710ebf299a577acdd09078b08dcb0d2d",
       "size": 1040,
-      "sha256": "sha256:2fdce64ec2dd5484bbf051c85565f15afd7a35cdcf8d40827bb50ecc389cf4eb",
+      "sha256": "sha256:714b9ec1751d95025ffa17f77375ca84408864a4d5a73360d75e4af922465842",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 44
@@ -28353,9 +28542,9 @@
     },
     {
       "path": "menus/mars/configuration/package.json",
-      "blob_id": "51dc008d613dec1c1ad2ec55fc2101929397197d",
+      "blob_id": "3465fcfd7f43b9c0019afe1db25e62ee57920f08",
       "size": 1027,
-      "sha256": "sha256:666801ef55cae19a9183c3410ac8d7a38fa6eb3fc1bdc8e220378f1a5f789c9a",
+      "sha256": "sha256:88fdf6756aa3d81fd10ea92e46b4b535d39aecdb1271ed508345498259c75d4d",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 42
@@ -28587,9 +28776,9 @@
     },
     {
       "path": "menus/mars/equipment/package.json",
-      "blob_id": "cd24e9b313e1542f9574065da8bee401e1fb40b1",
+      "blob_id": "644cf73600875a8dff6644c5ad2c11b749f9083f",
       "size": 1035,
-      "sha256": "sha256:e7d8db7ddd3993d88918be78e9f9d0ae403614ca422a891037d660049544380a",
+      "sha256": "sha256:3a4b63ef701d29d14e84bcd1532f5f7f0d3a63d08553540d0d5d02ff3cf7f8bb",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 42
@@ -28802,6 +28991,33 @@
       "line_count": 294
     },
     {
+      "path": "menus/mars/hw-time/changes/3356.md",
+      "blob_id": "5f1a8d51f26dae7ad71ccbcc58a429fdf551fb86",
+      "size": 211,
+      "sha256": "sha256:43a486d9bf304e5e558904790b2715cf5f6c7bd2942d9f234c99bb1fd6e0240b",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 3
+    },
+    {
+      "path": "menus/mars/hw-time/changes/3363.md",
+      "blob_id": "89f4f50b71b3d7b35d430a09fbf05e2b91476ead",
+      "size": 167,
+      "sha256": "sha256:c44c376874b27d34b5a8c8615d640f27b26aa1b73f11a904d8a3d141a9da872d",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 2
+    },
+    {
+      "path": "menus/mars/hw-time/changes/3365.md",
+      "blob_id": "681a07b0c8efb8e3c0db7d2456d8aa380472e1c8",
+      "size": 121,
+      "sha256": "sha256:fd0a2b2c695d521376633f632709d27f7e582c5077168a59c4241afa85afe157",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 2
+    },
+    {
       "path": "menus/mars/hw-time/eslint.config.js",
       "blob_id": "8f531447cc3f91b89fee4dbbe0b3d53d5bb99e63",
       "size": 53,
@@ -28812,9 +29028,9 @@
     },
     {
       "path": "menus/mars/hw-time/package.json",
-      "blob_id": "7eb3b5ee536692bb69313e0ea10c3364164b96d6",
+      "blob_id": "89c4f62d723deee9d5f381e3fb220f4bf98d8010",
       "size": 1082,
-      "sha256": "sha256:c406afa1696d916d34047d2b0650a90059af979cea23f5d2373a5b7e9155ad6c",
+      "sha256": "sha256:15e1b153d9e13db491684cb45862ee24221b2adb8752eb75c5237cff554229c7",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -29010,12 +29226,12 @@
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/AnalysisWorkspace.tsx",
-      "blob_id": "05e4903728f81007af0163a0635c971570fbd5fa",
-      "size": 74819,
-      "sha256": "sha256:97f6f3cd349929e5a489e64ed69c3ded636d7aaffa3bcb1814287c99104909a6",
+      "blob_id": "b51828095be393ef644a3d802f8afd4fe59e6ed5",
+      "size": 76578,
+      "sha256": "sha256:c13e540d94e8878a94b111cc4fbf254828dffc489c81537c7624f0caca3c3574",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1029
+      "line_count": 1048
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/BoundHistory.capture.test.tsx",
@@ -29190,12 +29406,21 @@
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/SteppedWorkspace.test.tsx",
-      "blob_id": "807eaf67b200c26015897e50ec4a86b3dd7f311b",
-      "size": 69202,
-      "sha256": "sha256:1da1106392331e6808bf1426da440210ba1d57ba880108b32932491310c5fcdd",
+      "blob_id": "166b29dbdc68284c56318478271fde5101865830",
+      "size": 73867,
+      "sha256": "sha256:4ddd5b0c19c380697d5aae32420c270154f318c5528cbac47e0f9ebe5a7b1aee",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1092
+      "line_count": 1187
+    },
+    {
+      "path": "menus/mars/hw-time/src/pages/analysis/__tests__/BarsChartOptions.test.tsx",
+      "blob_id": "c2d530da9dd4808d452b9a3a9fc634af2993d538",
+      "size": 965,
+      "sha256": "sha256:90745f1d8951b0e89705234f3fdc9a69a80b7f0b620bd76e72c503fe7edfd898",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 20
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/__tests__/DistributionPanel.test.tsx",
@@ -29225,6 +29450,15 @@
       "line_count": 193
     },
     {
+      "path": "menus/mars/hw-time/src/pages/analysis/__tests__/MatrixRefresh.test.tsx",
+      "blob_id": "78a67c98981a26ebc7c4b93368e7cee0870f6ead",
+      "size": 2129,
+      "sha256": "sha256:068ca595b5d252bfc37352edeeb4b5bc22f814053c8ae3fa10dece26d13c63c1",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 47
+    },
+    {
       "path": "menus/mars/hw-time/src/pages/analysis/__tests__/NewPanelsChips.test.tsx",
       "blob_id": "bacc277abec85b85b64ce7295210a1695537d13d",
       "size": 3030,
@@ -29235,12 +29469,12 @@
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/__tests__/PanelRecipe.test.tsx",
-      "blob_id": "1e21cb7ce32af720bc47e2c13ea92ccfa4034a44",
-      "size": 7291,
-      "sha256": "sha256:6991de98e7a0ce2596da837f563b7f3f73f6c2f19f03518d98d82e193e3b1da5",
+      "blob_id": "ec90017042753446f14b200c9baf64b13b0faa73",
+      "size": 7381,
+      "sha256": "sha256:a8fc547b7ecc7c56400dfcbcb05c74e96bff9763980fddd21162caa72bb10aaa",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 107
+      "line_count": 110
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/__tests__/PanelRecipeDock.test.tsx",
@@ -29442,9 +29676,9 @@
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/selection.test.tsx",
-      "blob_id": "5483121d2ea7ca602648b727c24ba7741a799101",
-      "size": 45449,
-      "sha256": "sha256:1b562bbeaa63156bbebedd68833edd3bfe521246293fdf6264f12a1fa3826ad0",
+      "blob_id": "e15a37a1177d2ccfffb6f6110ec27f248d432df8",
+      "size": 45457,
+      "sha256": "sha256:d4e1cad1aaa9814a26bbd5fe0ed3d223540e9b28e11f5959be1d66c753cef6d3",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 714
@@ -29460,18 +29694,18 @@
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/stepped.ts",
-      "blob_id": "f245b7243cbdf6ff334a2ffd996e101f2111cdb8",
-      "size": 9578,
-      "sha256": "sha256:c5f7831779f47f3e1472995fd364fbc1d76809805138154208d673be4c0711c2",
+      "blob_id": "6a8de11a48d059bcf5c6df7c8940f6f5120d1389",
+      "size": 9852,
+      "sha256": "sha256:8f3b1c95520f1844f3cb398c8022d3524be8f7d43b416f3299d9973ea42eb5e1",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 140
+      "line_count": 144
     },
     {
       "path": "menus/mars/hw-time/src/pages/analysis/test-support.tsx",
-      "blob_id": "7adebf9c4911f70228f710ed3f9fedb328e87e6f",
-      "size": 12506,
-      "sha256": "sha256:733445b66748bec7696dc739cba5dcbd9d9f373a9fd7a4da4b2c2225dce31d77",
+      "blob_id": "44552a7c029c1918a367592a08d247a15b2c5182",
+      "size": 12590,
+      "sha256": "sha256:4abbbf1fa1c44d87b8a2eda0fc37117b6195419fe84407a02302bd3c6552f93d",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 139
@@ -29811,9 +30045,9 @@
     },
     {
       "path": "menus/mars/master-data/package.json",
-      "blob_id": "214f62a3c4ecbd4d0be2103b80c85e5ed1d3d034",
+      "blob_id": "d89520da20522a11c96b5bceddc3b766f525344a",
       "size": 740,
-      "sha256": "sha256:a911d1951126619b7f2c9024a22dce4cce756cf44f03f32f8e2ec711d588f924",
+      "sha256": "sha256:1a4d13a359e6891ee35e93e53dbf54c89541b42a50a330e0d41e162354ebface",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 33
@@ -29856,9 +30090,9 @@
     },
     {
       "path": "menus/mars/mcc/package.json",
-      "blob_id": "8c6587e47378a3d36d28ccd428e3266fa65a1b5d",
+      "blob_id": "8410d4baa2589a2bc0258becd71571485384f9a0",
       "size": 732,
-      "sha256": "sha256:732bdf250bcfa051bdf4bf811c3637e0d6b6eeeb02d7367803b580e6b15816ed",
+      "sha256": "sha256:cc8cbfa34416aa8cea8f2e9eebeb826f7d6a61a232180367e9a55b09aa2dbb92",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 33
@@ -29910,9 +30144,9 @@
     },
     {
       "path": "menus/mars/rcc/package.json",
-      "blob_id": "511116bcf1a7040de959c8a3abadd76e3211025f",
+      "blob_id": "5020c1c5f29ed73ba9355768384780cd45606f3a",
       "size": 878,
-      "sha256": "sha256:ed8bbefc9a81661c8dddd6c45f5a617b143aa081d56267ebd8503380332838b6",
+      "sha256": "sha256:e172dda297086aa85d5e6b85befdbb65883edf610fa86eeb43a8d284daad938a",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 38
@@ -30072,9 +30306,9 @@
     },
     {
       "path": "menus/mars/wpt/package.json",
-      "blob_id": "976be8ade6b1a1adb342293fffed19fe83c1ef5c",
+      "blob_id": "e38dc5087565137a8f32fc2b2aa2e18c282b66fc",
       "size": 732,
-      "sha256": "sha256:93fe9e2dc9abc00a167fbfa4011ec6cd018ebc755969f4100bcde6b93a1b4b6b",
+      "sha256": "sha256:96932b8bb99122958f0c39fa29dd01d537ac42901ce0670d9d109956a8a92994",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 33
@@ -30126,9 +30360,9 @@
     },
     {
       "path": "menus/tools/topview-studio/package.json",
-      "blob_id": "f5fbdb6a21ad5a566332ecd529f40be35492925a",
+      "blob_id": "551bbcdbae9a28999ce14ed9e1eba1a2bdc8a511",
       "size": 1177,
-      "sha256": "sha256:03ffe3e0729cb54fec41632300898a66b46e2c7f635b58ad8802c033d673875c",
+      "sha256": "sha256:fe2bd422879f95a8287c3c192c537848c2146d052b6ca50fcdeea61ee3b46d74",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 48
@@ -30756,9 +30990,9 @@
     },
     {
       "path": "menus/tools/topview/package.json",
-      "blob_id": "8a3f554ece32ea260512cf8c8e192cb257de0fae",
+      "blob_id": "ffeb9ea06a8f14dbe9f1bb60b64220c921186229",
       "size": 1511,
-      "sha256": "sha256:33d864900b429bc6972808b4981d49193647334bdf19e550b557b1287cf29e00",
+      "sha256": "sha256:14e340ffd5037bb81d38d23e0d2e6de344684423022c67f1202b9c22f529108c",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 58
@@ -31817,12 +32051,12 @@
     },
     {
       "path": "package.json",
-      "blob_id": "c001ad69321ebb09f9115e519103be15358c8a03",
-      "size": 1526,
-      "sha256": "sha256:418ab1c27358d676ea37d9c8cefb01e3db80efa647053c54b88e722f9894de8d",
+      "blob_id": "63ccbe5bf82ae44d5b9691771cd69e2b4f25c503",
+      "size": 1654,
+      "sha256": "sha256:0cf59b2c8c0f8e86271c39d5f81c92ffab574f03a56ad8d40943baf92ec6fa42",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 38
+      "line_count": 39
     },
     {
       "path": "packages/AGENTS.md",
@@ -33138,9 +33372,9 @@
     },
     {
       "path": "packages/eqv/editor/package.json",
-      "blob_id": "2e913d8c9b4302fb092c0c043aab3e2512644604",
+      "blob_id": "7394a56822e830c0bf0478ba43bcec63572c6973",
       "size": 1230,
-      "sha256": "sha256:a657cf88191a7b91fd57d90dc76dfd62a9ef77529603f390aa85428b7c6954a5",
+      "sha256": "sha256:508ac4ee8f6da71af7ead4cd72a61f82c348f297944aff3843fbd247446d4018",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 48
@@ -33732,9 +33966,9 @@
     },
     {
       "path": "packages/eqv/renderer/package.json",
-      "blob_id": "afec89aea8967babbaf4d8971b7823d459d0f5ec",
+      "blob_id": "5dca805eba83cd8d2afaa30bfb7542e5b5dde142",
       "size": 939,
-      "sha256": "sha256:7e42f838d735ec54e3b39d645bf2d569ec0b79383d74b3cc0fb754dc449cb65b",
+      "sha256": "sha256:2f002db973ef75e0f8dba2869904ee25d098ff41cd7351a70436474f35aebc42",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 38
@@ -34038,9 +34272,9 @@
     },
     {
       "path": "packages/eqv/replay/package.json",
-      "blob_id": "cf06794afa1b60e2851f9f1aa1674b8bd3e17014",
+      "blob_id": "4f12d34633d0570c688c274f8fdf8d76b584d609",
       "size": 1026,
-      "sha256": "sha256:29e5432f16e78c87a7f50a5db2e909eccc33466d215d50ce9b0ad08bc68bbef4",
+      "sha256": "sha256:3a99f6c8634435580987a6c1873de729d4e0a6f091d7802aea7dad9317f405d0",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 44
@@ -34326,9 +34560,9 @@
     },
     {
       "path": "packages/eqv/ui/package.json",
-      "blob_id": "00cfede607734242fddc0d3c611442ad6a4aecf7",
+      "blob_id": "3dfb13d77c18426d46141faa38a4fece5686c9e1",
       "size": 1072,
-      "sha256": "sha256:a613ca0a7408a8c40835b5b9aa5b5bd4de1568d4dd3eee0bdf49528e9051cf7d",
+      "sha256": "sha256:f1ca507ee8354ba5bc671bda04e1922626a597636ccd6aab1ec9e7a03f81e9a6",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -34578,9 +34812,9 @@
     },
     {
       "path": "packages/eqv/views/package.json",
-      "blob_id": "12707a148f9c3d57ea7663f0aa1f717cf19d1d1a",
+      "blob_id": "c0d01cfe4a33362c79c76a5ff568e07f8cfe75b8",
       "size": 1123,
-      "sha256": "sha256:cb05b37060475160eb60dbd2c14969b0b69c05d87f6d9e2ffb79329e47db34e3",
+      "sha256": "sha256:f374d6cdf2cdb808d2a031d0653d971eb32ed8e0e8e1f8c143108c878bf933ed",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 47
@@ -34712,9 +34946,9 @@
     },
     {
       "path": "packages/feature/bridge/package.json",
-      "blob_id": "eeb068ed7594549b79f738a87ee35778aff43ec7",
+      "blob_id": "8dd32ca4c4793afd8158cb891f85f5833183dc6c",
       "size": 1631,
-      "sha256": "sha256:913b86804723e125ffbd8360a4595095ecafb2152246c211001d3fe0811ba4d6",
+      "sha256": "sha256:88ec919c5f6176a1e0c6c32a858f5fd3ac7078a31e99ff9eb4ef68970f668ddd",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 56
@@ -48064,12 +48298,12 @@
     },
     {
       "path": "packages/host/app-host/src/__tests__/start.test.tsx",
-      "blob_id": "59da30da062fe944b93ee58cceca700d15e45b2a",
-      "size": 9291,
-      "sha256": "sha256:f2a3f8b732d5e7d7026f074d5d238fca13aa71eed86df1e03b332cc5fd25f5c3",
+      "blob_id": "b988b6aea8e1f13cb3bae83ff6965f90110f68e3",
+      "size": 10242,
+      "sha256": "sha256:9d8bd198879a9413c08c6acd517111eabe2d22ad53f153cc40a748e0c7dd0de6",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 172
+      "line_count": 190
     },
     {
       "path": "packages/host/app-host/src/__tests__/startup-failure.test.tsx",
@@ -48082,9 +48316,9 @@
     },
     {
       "path": "packages/host/app-host/src/app-root.tsx",
-      "blob_id": "06ebefa62446ef4b574fea96d251b10f40c8fa2b",
-      "size": 1775,
-      "sha256": "sha256:b158861076e756bebb8da075119c6c8a231499e3cc4bc7f43756c65a9910a076",
+      "blob_id": "2e9d5d7e9aa33ec78643a4032067eb715b8c9c29",
+      "size": 1849,
+      "sha256": "sha256:f8192fbdd1bb0ab357d60243ba35f7ace3b31bd2ed21f713b94385f7971d840e",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 31
@@ -48109,9 +48343,9 @@
     },
     {
       "path": "packages/host/app-host/src/index.ts",
-      "blob_id": "b8031c8ab064026af477436c58a11344b558d1a3",
-      "size": 431,
-      "sha256": "sha256:89d18cba81ae9f799b0ecae2fe70218f145163436c5a906e089f4b5f256f6f28",
+      "blob_id": "6d5ee12df175d286caae1b69f3d4cf2e4150ed51",
+      "size": 450,
+      "sha256": "sha256:ce4accfa438f03eed89d6475842c63337f7dcef582a77b2cf143dfbc0a982fa9",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 6
@@ -48127,9 +48361,9 @@
     },
     {
       "path": "packages/host/app-host/src/start.tsx",
-      "blob_id": "9292a56ecefffadd4a48e23a5da1587332446c58",
-      "size": 3761,
-      "sha256": "sha256:3ee387bc320ae931fdb074b8e017b1b865b4ede7bc76f6d49fc844a4664260a6",
+      "blob_id": "ad3a82e7f334c4d7c7f9ef0ec3208f8d4c7894e1",
+      "size": 3796,
+      "sha256": "sha256:6e2390a69f452064cb87df47b7327202ad85a539cefbd43ed032fd03080c89f6",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 62
@@ -48172,12 +48406,12 @@
     },
     {
       "path": "packages/host/app-host/src/types.ts",
-      "blob_id": "1f70c9925e40ad473a0d4a2cf7dee20e0b72e526",
-      "size": 3842,
-      "sha256": "sha256:1c28ab2d68d947f4c79f3565efd85ce10e37820a7fc893787bb5e77d3cfaf8d1",
+      "blob_id": "95f62be34d81c13c5589bcbdd66d93e9d0764ed6",
+      "size": 4174,
+      "sha256": "sha256:af021aef14d34a26efe39aa636834ca3c92acd5dd56c0ce51014753eb635f0ba",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 47
+      "line_count": 50
     },
     {
       "path": "packages/host/app-host/tsconfig.build.json",
@@ -48240,6 +48474,15 @@
       "is_symlink": false,
       "is_binary": false,
       "line_count": 26
+    },
+    {
+      "path": "packages/host/http-adapter/src/__tests__/address-states.test.ts",
+      "blob_id": "33a410d6849ff8e6540c901950ee95f17f6461e8",
+      "size": 3135,
+      "sha256": "sha256:82c54f4d1e6be451521fcb6b3466cfb42c655687f236d96328a61860a99df17e",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 64
     },
     {
       "path": "packages/host/http-adapter/src/__tests__/conversion.test.ts",
@@ -48321,6 +48564,24 @@
       "is_symlink": false,
       "is_binary": false,
       "line_count": 211
+    },
+    {
+      "path": "packages/host/http-adapter/src/address-states/guards.ts",
+      "blob_id": "9c78673a1d2ee5873e01926626b0a1663447252a",
+      "size": 970,
+      "sha256": "sha256:785cea7b6b09df45446164486ab41eb433afb365e2821779e59e818d0f5f269f",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 15
+    },
+    {
+      "path": "packages/host/http-adapter/src/address-states/store.ts",
+      "blob_id": "fe7cbaaf8b5931500b4d97704784aed0617f0f30",
+      "size": 1921,
+      "sha256": "sha256:411d5f4eb37cdd96bcc8412d12bb8bad46688d3548d5a95a6c4aaff4c47b88c5",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 43
     },
     {
       "path": "packages/host/http-adapter/src/calls/__tests__/transport.test.ts",
@@ -48405,12 +48666,12 @@
     },
     {
       "path": "packages/host/http-adapter/src/session/bootstrap.ts",
-      "blob_id": "cec13837c3c35dc6dfeb7196c9ef93a23310a500",
-      "size": 3266,
-      "sha256": "sha256:5383c519f3d23c80cdf3c21e69d7137935c1705e29f926460f4ecff9e7eec352",
+      "blob_id": "799a16c34be2b83bac4ab7115cf6000c29b2fe44",
+      "size": 3461,
+      "sha256": "sha256:447d9a2a43478ec5f5b57bb1e9e2b1e144290f8d7a97e1f22285af733e3dae17",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 57
+      "line_count": 62
     },
     {
       "path": "packages/host/http-adapter/src/session/session.ts",
@@ -48745,6 +49006,24 @@
       "line_count": 243
     },
     {
+      "path": "packages/host/mock-server/src/address-state/__tests__/address-state-store.test.ts",
+      "blob_id": "afd870b152017715355e94edab77f6e20ab16304",
+      "size": 3664,
+      "sha256": "sha256:14c9418ceb494e12e2c1fa3595a5cd753db24df766c7586716d9a7d72a6dab51",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 85
+    },
+    {
+      "path": "packages/host/mock-server/src/address-state/address-state-store.ts",
+      "blob_id": "492e9c864a5402a320d24ecacc3b93cdd036d448",
+      "size": 3164,
+      "sha256": "sha256:9fe0b53e1993bb3941f249f765e31b9d80012f4a0974ad91ced8bb67d955c32e",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 77
+    },
+    {
       "path": "packages/host/mock-server/src/audit/__tests__/annotations.test.ts",
       "blob_id": "9bbd23ccc07f8191dfa6c4ead4ac75ed4d03cc01",
       "size": 15239,
@@ -48791,12 +49070,12 @@
     },
     {
       "path": "packages/host/mock-server/src/index.ts",
-      "blob_id": "95b94c015befbf4d395e068e8615ab87397af70f",
-      "size": 1406,
-      "sha256": "sha256:e91289dd73156f34846ddae5a8ef0377ab72956a7598b4afafb814912b316606",
+      "blob_id": "7ee1a90f1e8149d71de1c641597743348fb649eb",
+      "size": 1490,
+      "sha256": "sha256:9505c9d8cf4cb030d91e2ae0a5f178c2089f151e031bb108f2779127829dd4f8",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 20
+      "line_count": 21
     },
     {
       "path": "packages/host/mock-server/src/query/__tests__/selection-ports.test.ts",
@@ -49141,9 +49420,9 @@
     },
     {
       "path": "packages/host/server-conformance/src/index.ts",
-      "blob_id": "ad7a3d611bc1d3fd32ec06d009dbc5a4a91ca154",
-      "size": 1033,
-      "sha256": "sha256:c6f9e1819e9c624e2d3b1827d9d26c8233afc07a25ea9214bd9e72e4c3515514",
+      "blob_id": "6461e4a4a7399fff39b9ee2751170861d81f44a9",
+      "size": 1082,
+      "sha256": "sha256:0bd2e2f3c3d448727670d7ea4145477c70db497c51ee8ce216e406b0bc9c1776",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 12
@@ -49168,12 +49447,30 @@
     },
     {
       "path": "packages/host/server-conformance/src/plan/endpoints.ts",
-      "blob_id": "d8977aeafa1572c01bce55083f030e9c444c5f9f",
-      "size": 13936,
-      "sha256": "sha256:c79a667966cb814c499fd763165329f72ac66209fa3be5e018f0a1586c5a03bf",
+      "blob_id": "d207edac33adad13f3596493b6ee68b9e78ba59b",
+      "size": 14036,
+      "sha256": "sha256:afae61d6d939882e7bb53fc3f1efbf1e43b30129b3d09d4b3dc53eac00d611be",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 274
+      "line_count": 275
+    },
+    {
+      "path": "packages/host/server-conformance/src/plan/ports/__tests__/address-states.test.ts",
+      "blob_id": "78055847d8d02a2e5da9c56a3dd20283c85c72a8",
+      "size": 972,
+      "sha256": "sha256:8d185948797c9db8d7a9b4bd845bce534bbcd07f44c5a77eee605855224c0ebb",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 18
+    },
+    {
+      "path": "packages/host/server-conformance/src/plan/ports/address-states.ts",
+      "blob_id": "16885cb5ba3aee0d7218d9c75591964ae4271394",
+      "size": 3870,
+      "sha256": "sha256:660192addcbf7efb4306c2815932ee3198f199274481fea33eb5e301ef92fe9e",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 68
     },
     {
       "path": "packages/host/server-conformance/src/plan/ports/annotations.ts",
@@ -49222,12 +49519,12 @@
     },
     {
       "path": "packages/host/server-conformance/src/plan/ports/index.ts",
-      "blob_id": "95dc9335d6adbb579d11f67f90702dc2827f5c38",
-      "size": 2197,
-      "sha256": "sha256:d92d7a025f8f63989346f850d1e03c26e1b6ce86894494ac8474e308ebad0136",
+      "blob_id": "a6083d6f640ca61f7e3ad30252550f49b80458f5",
+      "size": 2353,
+      "sha256": "sha256:e2bfc69ffeee3dd5ac2310a1193d6cc76e725e4acbf25a0026d36317aef7c33f",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 51
+      "line_count": 53
     },
     {
       "path": "packages/host/server-conformance/src/plan/ports/saved-views.ts",
@@ -49303,21 +49600,21 @@
     },
     {
       "path": "packages/host/server-conformance/src/run.ts",
-      "blob_id": "e4902aa25a86da46157346978bf769f35b1e60a3",
-      "size": 12743,
-      "sha256": "sha256:63483d6f8fe6f70c7086c7d9dec6d0cfe1e593073ce06664f51b29b70eca546e",
+      "blob_id": "53ee9905192f6b06c46e1f3983a1618287780254",
+      "size": 13434,
+      "sha256": "sha256:a192407451c05a407396beac8d5756fc1b769f761d907a4c450c4b7b2019761a",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 247
+      "line_count": 262
     },
     {
       "path": "packages/host/server-conformance/src/types.ts",
-      "blob_id": "f9a66eca65be42710603ef89ed5962541d42fb69",
-      "size": 13235,
-      "sha256": "sha256:5d5ec2658d1ee031423936a839575cdfb11ecead2a9bdb2fd377da89a506bae8",
+      "blob_id": "705c6793c76aeb4dc84141d51b7edac0729af377",
+      "size": 13613,
+      "sha256": "sha256:41faa7ed3c42fc4dd96e53fa9d20c7e47c8643c97529f0a37b801818669ee5ed",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 207
+      "line_count": 212
     },
     {
       "path": "packages/host/server-conformance/tsconfig.build.json",
@@ -49371,6 +49668,69 @@
       "sha256": "sha256:a54ff182c7e8acf56acfd6e4b9c3ff41e2c41a31c9b211b2deb9df75d9a478f9",
       "is_symlink": true,
       "is_binary": false
+    },
+    {
+      "path": "packages/sdk/changes/3356.md",
+      "blob_id": "9e9c6e8dc30ae672df3ffa13cb6564d80eafec2f",
+      "size": 356,
+      "sha256": "sha256:3492ad9c6730faa3cb5b473f2e9b26c0019f7522dae5de2a85290e92ddee0b1b",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 1
+    },
+    {
+      "path": "packages/sdk/changes/3357.md",
+      "blob_id": "31769e41bbf56262009a16cdb62a2852b68378de",
+      "size": 222,
+      "sha256": "sha256:fde4b2e115a633e82cc0ada2ad10a0e73077a6264e0b2035cabda7a087274bdb",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 1
+    },
+    {
+      "path": "packages/sdk/changes/3363.md",
+      "blob_id": "7a2050ee2f25ac2d4ff704585dca5d0ce606199a",
+      "size": 260,
+      "sha256": "sha256:90f4b72c2edc4719813c7fbea5454ee7dbf9d3ac54f1f9df1411a0adaf6be780",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 1
+    },
+    {
+      "path": "packages/sdk/changes/3364.md",
+      "blob_id": "527f54ba5045562c08f1a96f6ac79c7c77561e86",
+      "size": 320,
+      "sha256": "sha256:0b3ae8537fc5169efe1131543e61f75ef91055eb6cf52febc0ff8ea20b48f7ee",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 1
+    },
+    {
+      "path": "packages/sdk/changes/3365.md",
+      "blob_id": "41db2985acbb60fcbd1d56bc0985d9b6a6dc1e20",
+      "size": 256,
+      "sha256": "sha256:e475eb1a6323c6fb8c7091d6f91e9398be1e8afd753fd4d9790b14c0f40a61d7",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 1
+    },
+    {
+      "path": "packages/sdk/changes/3366.md",
+      "blob_id": "6e1105ff3f070be9dc553a8eb5df3e58b6c65728",
+      "size": 1928,
+      "sha256": "sha256:86f75673adfa75f378364f958ee2c19a26e1c172e1e826fd5233f3c57aca222a",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 4
+    },
+    {
+      "path": "packages/sdk/changes/3369.md",
+      "blob_id": "bcf497d53870f0b1e554e6693af651efcadf9ce2",
+      "size": 212,
+      "sha256": "sha256:c7a506a1c00d0bb8862274266bcaabc0b9fc7d30a8b877d156a15ff45a08a3fe",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 1
     },
     {
       "path": "packages/sdk/changes/README.md",
@@ -49427,9 +49787,9 @@
     },
     {
       "path": "packages/sdk/components/package.json",
-      "blob_id": "46d2fb7c4836b3d59c476c4ece9c563d1c70fef4",
-      "size": 1612,
-      "sha256": "sha256:0c5fde58426eb56fb9b6923f1332304ed52745ce19ef5d6f97a4274ef8e71b20",
+      "blob_id": "ea0ba44a33c845b08e478d6af0a6be179a30adb5",
+      "size": 1613,
+      "sha256": "sha256:2328ab2a66f4e2e8017bdcc44f148d41330ab9c99c1e93e47cd1a58bb41aab79",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 59
@@ -49841,12 +50201,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
-      "blob_id": "ee705c19b7c3294175a6cc264cea4f56ae2fce11",
-      "size": 134315,
-      "sha256": "sha256:738582a171e67ddb6f613fb844233fd6561efe00ff3cc84586dcb0ed2571805b",
+      "blob_id": "19aa6825a4ad4902b2c6d5a0fc88e49112672117",
+      "size": 143513,
+      "sha256": "sha256:73db6116f6b8154aa87269d515da11e105614c8d50730d8ff04cd7f3a06824ec",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1732
+      "line_count": 1874
     },
     {
       "path": "packages/sdk/components/src/chart/ChartBoundsLegend.tsx",
@@ -49859,12 +50219,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/ChartDrillBasisMenu.tsx",
-      "blob_id": "396a7d58f692cb38e48c745e5d9ccd8c8c8b0666",
-      "size": 6410,
-      "sha256": "sha256:6ba74f6c963a2326e2b100ccc4949e5de3fd43cc49eb692629598b1494d2de31",
+      "blob_id": "c23aa5b5b1af6cc6308a3c4e430bdce9c49b4f0c",
+      "size": 6943,
+      "sha256": "sha256:f6df76458103b7a68b0d6acd43db8b1ff334fc6c9eeda3dd643a7641ff912947",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 113
+      "line_count": 119
     },
     {
       "path": "packages/sdk/components/src/chart/ChartImageCopyButton.tsx",
@@ -50192,12 +50552,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/__tests__/AnalysisChartFrame.drillBasis.test.tsx",
-      "blob_id": "3fbd1c43c1f669f0888874bc0ecd950830f19b2c",
-      "size": 16386,
-      "sha256": "sha256:322e9ba2b9c2c53f701604136a432ad6415ba10ec06e24d3aab46cedb0cfe2af",
+      "blob_id": "8f821ec60eb8a602eec3f5c0925c1212c060b9d9",
+      "size": 17027,
+      "sha256": "sha256:1091d5a055ad618ce48ff0271ea49f752d6e84b8d3b5569b33ed80ccca3939c8",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 312
+      "line_count": 323
     },
     {
       "path": "packages/sdk/components/src/chart/__tests__/AnalysisChartFrame.focus.test.tsx",
@@ -50228,12 +50588,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/__tests__/AnalysisChartFrame.pieces.test.tsx",
-      "blob_id": "847e5db395fd4230ff0237d50ed21f359fc1e8f8",
-      "size": 22033,
-      "sha256": "sha256:6dbd61495cf11e4ac50f9ec73a9d93c0372a08ea30438082fc3caa9390f46b9e",
+      "blob_id": "338ad67063d57eae163c99e50050d0c15ef7f650",
+      "size": 39387,
+      "sha256": "sha256:4281e77217f3c339734070262bf59f0b4fe52e14bc1b5f29231dfd0341d5f6dc",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 322
+      "line_count": 616
     },
     {
       "path": "packages/sdk/components/src/chart/__tests__/AnalysisChartFrame.pointActions.test.tsx",
@@ -50255,12 +50615,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/__tests__/AnalysisChartFrame.rightAxis.test.tsx",
-      "blob_id": "8dde661b1e5e91639a7eaf00d16c990923e55f50",
-      "size": 7730,
-      "sha256": "sha256:308fb79f41e453ea0594d5e78cd774cdd79680bad27d5cd26e28552d18084b97",
+      "blob_id": "735c9f6338442d40e7a4612e59638919c123b663",
+      "size": 8881,
+      "sha256": "sha256:1db183a1b7af0d237249b3ba168426355024fb50dc8ae986472923ddbf619d8e",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 130
+      "line_count": 146
     },
     {
       "path": "packages/sdk/components/src/chart/__tests__/AnalysisChartFrame.rowFocus.test.tsx",
@@ -50273,12 +50633,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/__tests__/AnalysisChartFrame.selectionOutput.test.tsx",
-      "blob_id": "ab1e804a64842a8f60c72ce4e0b01f519568c064",
-      "size": 99812,
-      "sha256": "sha256:01731b10053b948c8a3b5287b54341b409763978f0a86ec6659e031dab916029",
+      "blob_id": "edadd199f017eaae115eb6bdc5c9837e021d08ca",
+      "size": 101007,
+      "sha256": "sha256:2a4b2a95921972b1bc34599a39846524304997c59e72d1e6fc6d2f7e3f710449",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1704
+      "line_count": 1724
     },
     {
       "path": "packages/sdk/components/src/chart/__tests__/AnalysisChartFrame.standalone.test.tsx",
@@ -51137,12 +51497,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/buildChartOption.ts",
-      "blob_id": "add330dc9528cb1fdc16faae518db1d26d6459e8",
-      "size": 44002,
-      "sha256": "sha256:4f7c061307f1500e6826fa9c42ecbca53bf95620b6b0abca5aa0b6ccad5b2f27",
+      "blob_id": "38401b30221258b59379b723c15a1866d4f5b6cd",
+      "size": 45165,
+      "sha256": "sha256:0562d7f085228fdaba6a9b7cb77d71c11ab78fc058bd744e890f24d7af3c8a63",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 631
+      "line_count": 647
     },
     {
       "path": "packages/sdk/components/src/chart/canvasChartTable.tsx",
@@ -51191,12 +51551,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/chartEmptyCategories.ts",
-      "blob_id": "6ced5dff19e3389316c29b62d79df6772b5086e1",
-      "size": 2052,
-      "sha256": "sha256:b40f82b8b7f856383d14c9db57fe3a7625062073672c1d47c5561dec8163d14d",
+      "blob_id": "f87131360012e993012a9aa89d47612bb359d791",
+      "size": 2436,
+      "sha256": "sha256:8bcd2549f523430e05297572eb7bbf61f3ce4c477ac58d204d53e2a332593996",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 43
+      "line_count": 49
     },
     {
       "path": "packages/sdk/components/src/chart/chartImageCopy.ts",
@@ -51254,12 +51614,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/chartText.ts",
-      "blob_id": "674695156b83049b73d22139397e80ad973ad28b",
-      "size": 308,
-      "sha256": "sha256:5b354e01b0f8597445645c50ad1784bd570a05ce8cad41d883f3bb4a4eaed6c3",
+      "blob_id": "87ba5cb6c2ed23f6ac5b4275f2139de9460a4af0",
+      "size": 540,
+      "sha256": "sha256:1fe658953babaa1b7eb5a51af0f71cbae7033cf679582c6f4e15164012d84d0b",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 4
+      "line_count": 9
     },
     {
       "path": "packages/sdk/components/src/chart/chartValueLabels.ts",
@@ -51488,12 +51848,12 @@
     },
     {
       "path": "packages/sdk/components/src/chart/usePointMenu.ts",
-      "blob_id": "3a0157503a3d7e4ab38bf9461e39ffafef90aa39",
-      "size": 2605,
-      "sha256": "sha256:42b373da18c463ad94f81cbfe199fe74109dd7bca35debd8d67c4fe3e721efbb",
+      "blob_id": "f43a1bb327c9f398a669aff5c82229ab9b69cd40",
+      "size": 3238,
+      "sha256": "sha256:b6f01e5978af541a465456ea2c0bd087f1abec6d74c63bdc7b850f4200c1a196",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 49
+      "line_count": 61
     },
     {
       "path": "packages/sdk/components/src/chart/useRangeBrush.ts",
@@ -51794,12 +52154,12 @@
     },
     {
       "path": "packages/sdk/components/src/dock/commands.ts",
-      "blob_id": "a6c8350fb0ac9affd58393acbcf76e6ea6867693",
-      "size": 7767,
-      "sha256": "sha256:db0a2276f943680af41fcc3bb775190f630ecc2ceb7048c1548eaee0729d292e",
+      "blob_id": "df346a939fc876a963680d3a2469636a2e46d943",
+      "size": 9063,
+      "sha256": "sha256:67d6faadb72ac6345fd927b7a94603df69afac1cf879445813acdf49d5cdb322",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 156
+      "line_count": 179
     },
     {
       "path": "packages/sdk/components/src/dock/displayModel.ts",
@@ -52586,9 +52946,9 @@
     },
     {
       "path": "packages/sdk/components/src/index.ts",
-      "blob_id": "743f5c959d1bc65b2c05b68c985797ff4ca3e8ae",
-      "size": 11677,
-      "sha256": "sha256:08b004a00514c08d42e62b7ebdfe7a0bb9cc00d7feb292d697856cc33650721c",
+      "blob_id": "46ab85cb25a0ecfe10be5e6120b762ecaac2880c",
+      "size": 11703,
+      "sha256": "sha256:2cd2d4214fd19c0c1d0d57ff89de54149a201e5767b95570f56c1b29469bae0e",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 122
@@ -52739,12 +53099,12 @@
     },
     {
       "path": "packages/sdk/components/src/messages.ts",
-      "blob_id": "53ee87e9c8b92b7f3fa77c2c4101c7a7df926455",
-      "size": 86649,
-      "sha256": "sha256:df5b91167063f9e2e8ca24877b8c940f94da4d7a44763f4ef56d237f1d277b7d",
+      "blob_id": "c88347c6e01247c7e71ea003fea2df20e3e4dbb2",
+      "size": 86867,
+      "sha256": "sha256:33adead9863c86c689e6e15ca48b8329f6bb75af15a88a272b93ba0b16432a0c",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1098
+      "line_count": 1100
     },
     {
       "path": "packages/sdk/components/src/pageDensity.ts",
@@ -53261,12 +53621,12 @@
     },
     {
       "path": "packages/sdk/components/src/state/useElementSize.ts",
-      "blob_id": "5164aadaa7c2d9aaddff0d913296142bc55be469",
-      "size": 1494,
-      "sha256": "sha256:1481bb0aaad365ce7911413311819dc2ec9f02fbdec7e6012a77029d756edd6b",
+      "blob_id": "41666425d84ddb00d8b9a985bb2fb1ba333c2e6e",
+      "size": 2052,
+      "sha256": "sha256:6c90f448b2d2d04010608acc202049d3fa251fe0606b9f56b33b74f0f5d0fc74",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 26
+      "line_count": 47
     },
     {
       "path": "packages/sdk/components/src/styles.css",
@@ -53288,12 +53648,12 @@
     },
     {
       "path": "packages/sdk/components/src/table/PlatformDataTable.tsx",
-      "blob_id": "74d0ecc326db18e950b11e700b92dbe2c9cb3a99",
-      "size": 110852,
-      "sha256": "sha256:c5eefb97b1e9b3ebcdd383f354fc2c241dd5234b45cdc44339aaa6c53a084593",
+      "blob_id": "d65d67d0ef5b08cb1427f766a6f8d9513a961f6f",
+      "size": 111324,
+      "sha256": "sha256:788002a70b52eaea1cb954eaae8e3744aba98ab20ffb1c65fc7d56ded4973d91",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1335
+      "line_count": 1359
     },
     {
       "path": "packages/sdk/components/src/table/SavedTableState.tsx",
@@ -53324,12 +53684,12 @@
     },
     {
       "path": "packages/sdk/components/src/table/VirtualRows.tsx",
-      "blob_id": "32e0f855c764dc2e54ee26dd294d16a8449806ff",
-      "size": 2254,
-      "sha256": "sha256:a770d3587ff4d3087d513995b3b1e7602a524ecb56d3695a48e02212bd950721",
+      "blob_id": "bfb30a37adb5b2f6bdf45f12f03095b93315c534",
+      "size": 2054,
+      "sha256": "sha256:10b0f8d976508bebb238a6c0d59bbc3e21ad1ba23e6341b457e3fb2ca044c89c",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 30
+      "line_count": 33
     },
     {
       "path": "packages/sdk/components/src/table/__tests__/ClearFiltersAction.test.tsx",
@@ -53351,12 +53711,12 @@
     },
     {
       "path": "packages/sdk/components/src/table/__tests__/PlatformDataTable.analysisSelection.test.tsx",
-      "blob_id": "face27303629a13de91dd546e9b91a9f66b8f945",
-      "size": 15366,
-      "sha256": "sha256:3f93dd5ff7c7b0ea15858f3eea9b5e7533bd9723061b0973e41eff9ec6c6bbb6",
+      "blob_id": "7b1168cb49c5676b36c91530173e988bdf2c245e",
+      "size": 17275,
+      "sha256": "sha256:9d8514d5a7db2dc9b461805ea1a74bb4345aa6c19cdf59413cb2e5d8bc7765ea",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 277
+      "line_count": 312
     },
     {
       "path": "packages/sdk/components/src/table/__tests__/PlatformDataTable.columnFilters.test.tsx",
@@ -53558,12 +53918,12 @@
     },
     {
       "path": "packages/sdk/components/src/table/__tests__/PlatformDataTable.resultCache.test.tsx",
-      "blob_id": "2ebf1d6b88ff3d6fe1a1dd62f755bab5b37d95e3",
-      "size": 8768,
-      "sha256": "sha256:ed00f92b5db51cd303fd14d5e84372f715472af0cd2d554a9093ed431a746358",
+      "blob_id": "4d3d921f0b837b8eaf149cc6c8be3eff66f61a35",
+      "size": 10414,
+      "sha256": "sha256:6bbf26106b3808ea183ff1c1ab1e1d6969ad8370bc3ff671cb4b798bc4a7c34b",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 161
+      "line_count": 197
     },
     {
       "path": "packages/sdk/components/src/table/__tests__/PlatformDataTable.rowGroups.test.tsx",
@@ -53594,12 +53954,12 @@
     },
     {
       "path": "packages/sdk/components/src/table/__tests__/PlatformDataTable.scrollRender.test.tsx",
-      "blob_id": "0f85fff7ed9cba3c3b4505da8259332bcbacbaa0",
-      "size": 5615,
-      "sha256": "sha256:46ec1530ea0f9b2173b8308e9aa743b480685e6c99db550be1df3d7ac2a31014",
+      "blob_id": "fb20fc32c24c6454d082a1ef224e0bf353d9fda7",
+      "size": 7274,
+      "sha256": "sha256:c2df7b9eab58aa75481e30fcc704076f586545083076d021d2f687c8b1b7c252",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 91
+      "line_count": 122
     },
     {
       "path": "packages/sdk/components/src/table/__tests__/PlatformDataTable.selectAll.test.tsx",
@@ -53618,6 +53978,15 @@
       "is_symlink": false,
       "is_binary": false,
       "line_count": 222
+    },
+    {
+      "path": "packages/sdk/components/src/table/__tests__/PlatformDataTable.sortCommits.test.tsx",
+      "blob_id": "ab7f2adffd1f8675b3882f07de265834cb710ed4",
+      "size": 10395,
+      "sha256": "sha256:0df5c071ca58786f5d857f3c602681cfca026b8439e680a42f3f1c10e88e65cf",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 195
     },
     {
       "path": "packages/sdk/components/src/table/__tests__/PlatformDataTable.test.tsx",
@@ -54071,12 +54440,12 @@
     },
     {
       "path": "packages/sdk/components/src/table/tableFit.ts",
-      "blob_id": "9a9804a7ba19e0a5ca0b825ddc20e25926bfde97",
-      "size": 8307,
-      "sha256": "sha256:9e12d74e8de951e750f3a8ddc96749e3031e5b6ce76161dace0f0b577d373852",
+      "blob_id": "55474ea2bc3bc798c53a75cd36e68eb1eee73d57",
+      "size": 8489,
+      "sha256": "sha256:33d4dc403069d7f18258c4e4aa1570797c2e1403b24aa93b23696a38eb6ddb54",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 138
+      "line_count": 142
     },
     {
       "path": "packages/sdk/components/src/table/tableMessages.ts",
@@ -54125,21 +54494,21 @@
     },
     {
       "path": "packages/sdk/components/src/table/useColumnGroupLayout.tsx",
-      "blob_id": "eafa532c6d0426a890202845e37714b9605fa5cb",
-      "size": 10037,
-      "sha256": "sha256:b12f7558227a42bc8a2deb8492411c06cb75e8e1e48cf16fa50b1ea49a4b1ed3",
+      "blob_id": "1ff6e4db80f301028308a5d2c5f320b1e4172d30",
+      "size": 10090,
+      "sha256": "sha256:8b1702ed18b870dbf82b8f036d77918eb904c38ba4c3a96af19617fce989d20b",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 116
+      "line_count": 117
     },
     {
       "path": "packages/sdk/components/src/table/useColumnGroupPan.ts",
-      "blob_id": "2ffafdd631d053331eb5b804a2748dcc61d6f7b7",
-      "size": 10339,
-      "sha256": "sha256:daa754b02a6278345439ba12c978e52afe99a224cdc958aab6314d860765cf2e",
+      "blob_id": "8161e6e8d9b88e7b25ec84550bf7c417329a3ecd",
+      "size": 10575,
+      "sha256": "sha256:544b6511628f503e15cad4a762a462e39e743b1fb98e2b9e375a618cdae7f8dd",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 172
+      "line_count": 180
     },
     {
       "path": "packages/sdk/components/src/table/useColumnPreferences.ts",
@@ -54152,30 +54521,30 @@
     },
     {
       "path": "packages/sdk/components/src/table/usePagedRows.ts",
-      "blob_id": "4accc3a2fb1eb573e30e6c45017f614edc54eb5a",
-      "size": 9038,
-      "sha256": "sha256:71fe4d7a551a91f861ded9ffc37116676a47e946a24e2530af64e94c77e24241",
+      "blob_id": "5cce53bdfaa4f25e17a2bfbf500fe87fb675e10f",
+      "size": 10113,
+      "sha256": "sha256:fde0af755285f7045216f8c7467762380e4e34e367f7043c16de8edac900d64f",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 131
+      "line_count": 169
     },
     {
       "path": "packages/sdk/components/src/table/useRowsSource.ts",
-      "blob_id": "0c9aaa92fae87a9efe2458c6be7ca6b1b803bd48",
-      "size": 5509,
-      "sha256": "sha256:5023942010859b9d7f929b40d10d3236bb29a35685af1c9f3a4610cd706c277e",
+      "blob_id": "617148256946ad5c76ce1be4b70ca8161232f841",
+      "size": 6105,
+      "sha256": "sha256:f10896bf82ef1d7859b094069f4854b5cb91aa0fd77749574555b99e929e499c",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 78
+      "line_count": 94
     },
     {
       "path": "packages/sdk/components/src/table/useTableCellNavigation.ts",
-      "blob_id": "c8c25a20ed91a2ad09ff4409bb5d2be063b8a0b6",
-      "size": 6919,
-      "sha256": "sha256:03dde7bdbbb9a222cb9bda5e1e1c1af0d98b641c0a83f7af8fc5c3be24b5a821",
+      "blob_id": "de4a625c22b0293d9c77c117b7904ffbdf3cfebc",
+      "size": 7631,
+      "sha256": "sha256:181419c61db972585b24de9b92c7fed61b2d870bdaf14257beeabc224bba733b",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 152
+      "line_count": 167
     },
     {
       "path": "packages/sdk/components/src/table/useTableFilterDeclaration.ts",
@@ -54368,12 +54737,12 @@
     },
     {
       "path": "packages/sdk/components/src/workspace/PanelWorkspace.tsx",
-      "blob_id": "ff188b84d2652d1f2d51f1fa51e400c9d5ebb2b3",
-      "size": 64715,
-      "sha256": "sha256:6d00ba2f21b04b7d56baaf312c1fdf87da6d518799080a01ff27e2f37c625abd",
+      "blob_id": "f292dfbcf412d25929145e946d59486dcc793d1f",
+      "size": 65370,
+      "sha256": "sha256:29c4c636e42944d0215c0a65073eba1c01784aae2c023699726cf3c328c0b873",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 887
+      "line_count": 895
     },
     {
       "path": "packages/sdk/components/src/workspace/WorkspaceEdges.tsx",
@@ -54539,12 +54908,12 @@
     },
     {
       "path": "packages/sdk/components/src/workspace/__tests__/workspaceState.test.ts",
-      "blob_id": "c913f95ccbc5bb52926b5cb33f3ef0d5969776fd",
-      "size": 40792,
-      "sha256": "sha256:b0e7dd397d8a94f5723e25c9af093e30974cd4f6a6b9f266f13fcdef257f18dc",
+      "blob_id": "26a944600bf1091567ed543f7e9b7d0e9d1f1093",
+      "size": 42923,
+      "sha256": "sha256:0a27cd10e06b246386373d1e4a354cef60178fd4aeee76c8a644a567b2a8a9fe",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 651
+      "line_count": 684
     },
     {
       "path": "packages/sdk/components/src/workspace/dockGeometry.ts",
@@ -54602,12 +54971,12 @@
     },
     {
       "path": "packages/sdk/components/src/workspace/workspaceState.ts",
-      "blob_id": "d15226324c84c1630408a0c113f2df35b625af2c",
-      "size": 33753,
-      "sha256": "sha256:b0fcc8a7fcc24cb0b28b084d3b55eb3323b1b396e7800f2be16bcd4c3ddfb6f9",
+      "blob_id": "8ef5b6d144f98b0438c2bf0f077e590fa446946f",
+      "size": 34889,
+      "sha256": "sha256:8d4d9d18d302bc6c750457222ded27966731913984be8c05860bcf5023c60cb1",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 481
+      "line_count": 504
     },
     {
       "path": "packages/sdk/components/src/workspace/workspaceStorage.ts",
@@ -54691,12 +55060,12 @@
     },
     {
       "path": "packages/sdk/contract-schemas/package.json",
-      "blob_id": "fd2bac850ecf7ec13c5475a8cb17a483d3d310b8",
-      "size": 1610,
-      "sha256": "sha256:58258a801eabfa09bcb6034190b59eb91c9620bb717d57240d127c6ee224684c",
+      "blob_id": "5da832be59031bfe1a6a40735252554313a62b2d",
+      "size": 1792,
+      "sha256": "sha256:bfc4ec682455fe22955453e55ac984b823c08a6a761048751c9609f9fa45d555",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 45
+      "line_count": 49
     },
     {
       "path": "packages/sdk/contract-schemas/schemas/apiResponse.json",
@@ -56122,9 +56491,9 @@
     },
     {
       "path": "packages/sdk/contract-schemas/tsconfig.share-snapshot-policy.json",
-      "blob_id": "acddb88f75640d63a480591cf2ef986a5c78743b",
-      "size": 422,
-      "sha256": "sha256:063cd17eabd936081e6ddf59a25e2098cbb26a54e564db238726a4b1c188c0a1",
+      "blob_id": "d23d06eb77c7e28b6c77e4e1b7862df21dda51e4",
+      "size": 465,
+      "sha256": "sha256:7e19d6e7ddc90cf57a525524ce27fc2e01c05444eec5b76bf608dece4d64972c",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 10
@@ -56391,12 +56760,30 @@
     },
     {
       "path": "packages/sdk/contracts/src/index.ts",
-      "blob_id": "a4993f1c59dcf2aa1088fb754d0da98b16f8fdd3",
-      "size": 5855,
-      "sha256": "sha256:fd5185261e9e41fd6dd3b1bdad67597d69294c6ae88abe1b77f3f68875e0578c",
+      "blob_id": "7d3eca2ae4ff239931b8cff7ca5ce6b0d21feae5",
+      "size": 6112,
+      "sha256": "sha256:1720644795e17814065b0495246f183a9db6ca32fec4ed59bc671823b9a2deab",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 58
+      "line_count": 60
+    },
+    {
+      "path": "packages/sdk/contracts/src/links/__fixtures__/address-state-vectors.json",
+      "blob_id": "de63ef04a2cdd3d212e9f19e2e12a2a180ef6b2c",
+      "size": 567,
+      "sha256": "sha256:61ddc5c22e5250af81c63f35a6123a742f405dcc3fd2392cf6f14b062dcf2eb2",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 30
+    },
+    {
+      "path": "packages/sdk/contracts/src/links/address-state.ts",
+      "blob_id": "7c97e87e8300c154f1a45f7a166e72214cbe3902",
+      "size": 2093,
+      "sha256": "sha256:86828b36b7865e73ddfd3f817489aed0583ec029cdcc5a8b3bfdd74340ad1172",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 41
     },
     {
       "path": "packages/sdk/contracts/src/links/app-relative-path.ts",
@@ -56499,9 +56886,9 @@
     },
     {
       "path": "packages/sdk/contracts/src/links/share-snapshot-policy.ts",
-      "blob_id": "97dbd51fc31399a7cc0747074f5d21a4122f9ea6",
-      "size": 2521,
-      "sha256": "sha256:e055459fbf7e7d2b4b677dc9d62c01d4d5c241e3220b5b7c82d2999be66bfc4a",
+      "blob_id": "4656fd6c0a3f01148d73aaab591322cb06b0d96b",
+      "size": 2570,
+      "sha256": "sha256:3e3081efc30c7146bb7edf1dc98341f1e8764f3913a36d985e9b217ad97b1322",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 51
@@ -56732,9 +57119,9 @@
     },
     {
       "path": "packages/sdk/kernel/package.json",
-      "blob_id": "fd7be7b250acbe0c39ce1915894688540a4c4c52",
+      "blob_id": "2f2f5cce5816787fcd45d0d5b6a9c375c6e7cd85",
       "size": 1057,
-      "sha256": "sha256:3dd2f906fb06c6d696b2921eb3b788462faaebe065b7f6c6335d3e055669e96a",
+      "sha256": "sha256:2dc1eee77cc7bb1a67487d05544d4df6d953d2fce5054ed10f156c20035c3f85",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 41
@@ -56947,6 +57334,24 @@
       "line_count": 49
     },
     {
+      "path": "packages/sdk/kernel/src/context/address-state-cache.ts",
+      "blob_id": "8ceb1e03c7af6d8542e95cf2ff007e0ce9846261",
+      "size": 3533,
+      "sha256": "sha256:1e008a1ddd450288522f886124f5a8bbb4cb605180ac3139a51e64037fea850b",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 93
+    },
+    {
+      "path": "packages/sdk/kernel/src/context/address-state-location.ts",
+      "blob_id": "f6c5752c0d9dc8fe47e1870ac9b9ab22685ae583",
+      "size": 14488,
+      "sha256": "sha256:146fcaab8024752b2e8a58f672e824b9ca6b96e6a383863af41fb6c5e01c8f97",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 345
+    },
+    {
       "path": "packages/sdk/kernel/src/context/analysisSelection.ts",
       "blob_id": "53329db63194f57c9d23a22957b63ad73a8ffffb",
       "size": 35803,
@@ -57020,12 +57425,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/context/location.ts",
-      "blob_id": "91f15e65ef66eca04e4f7029822a9ef1fc82ebbe",
-      "size": 4757,
-      "sha256": "sha256:fea8c2f41931afc9adb989d90cd91453082799e594e6110af88e1432e75a72a2",
+      "blob_id": "06a6ca396dbf111ddc0dfc4de11b2188de9b4ebc",
+      "size": 4965,
+      "sha256": "sha256:feb049455d3addaa506d56c1f3d3af70a01fe225516339d4d710154cf0264b43",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 86
+      "line_count": 90
     },
     {
       "path": "packages/sdk/kernel/src/context/pageNavigation.ts",
@@ -57101,12 +57506,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/host.ts",
-      "blob_id": "11210025fc705a9fceead21077f8c76a020001de",
-      "size": 2894,
-      "sha256": "sha256:80cc42bbc626537946f04d399ad6919dfdb451a4ffbc084afa52807abaae0a48",
+      "blob_id": "ab0bfcecedb6a7bea4c3e7b75a36f13f984f93ec",
+      "size": 2996,
+      "sha256": "sha256:e5ffc0067f7a16989d5f11995be01432477e8881fce1e29d67e26c5c85f7c828",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 32
+      "line_count": 33
     },
     {
       "path": "packages/sdk/kernel/src/i18n.tsx",
@@ -57200,12 +57605,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/platform/MainScreenProvider.tsx",
-      "blob_id": "76cf3389edaed20754910e9f7da6b20061e0dafc",
-      "size": 30992,
-      "sha256": "sha256:ffbcae8beb7afedb5f6088f68339ffbef1bfb60d50901757dcb124ab6aec358c",
+      "blob_id": "636d6817a82d9d9ef5ac19312942dad30e4c02d5",
+      "size": 33701,
+      "sha256": "sha256:1d072927b553f4415ba2260122c47b9830507490bb542e42bbdfb0798b1d981b",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 418
+      "line_count": 460
     },
     {
       "path": "packages/sdk/kernel/src/platform/PaneProviders.tsx",
@@ -57218,12 +57623,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/platform/PlatformProvider.tsx",
-      "blob_id": "df69aa7267826d1334fe89e027539f7aadf11236",
-      "size": 29748,
-      "sha256": "sha256:9df93817f76b9c19533a855f4451390696ef5f728cc9269d9b9c49bdb9edd7f1",
+      "blob_id": "9c75d2c3b36482e2db9ac3d5de728860b660f37b",
+      "size": 31446,
+      "sha256": "sha256:62d4374a99ba38d8dae82c56a66b051cdb6cc1659699c2f0c2c88d379bf3b2fc",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 417
+      "line_count": 435
     },
     {
       "path": "packages/sdk/kernel/src/platform/__tests__/navigationGuard.test.ts",
@@ -57251,6 +57656,15 @@
       "is_symlink": false,
       "is_binary": false,
       "line_count": 144
+    },
+    {
+      "path": "packages/sdk/kernel/src/platform/__tests__/platform.address-state.test.tsx",
+      "blob_id": "455d50ae212fa6477eb1b29dee4c74acf29c5b3b",
+      "size": 26630,
+      "sha256": "sha256:211b0a63c836c701b90399fb4c1f57c56d637cc696c6c059a95d373bf856f0cd",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 588
     },
     {
       "path": "packages/sdk/kernel/src/platform/__tests__/platform.alias-redirect.test.tsx",
@@ -57614,12 +58028,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/platform/contexts.ts",
-      "blob_id": "49080d0d1d0860ca6df327bbadf18ac8547471e3",
-      "size": 11979,
-      "sha256": "sha256:69b90f4475e83b1c84b29afac7258cb8ff6a46b6ce2114089f9ad3edfefcd6a7",
+      "blob_id": "d65fb5c920612620873d9c269aabe7e46725e884",
+      "size": 12150,
+      "sha256": "sha256:20406e52f5356f121beb637a0991cb3ba84555715c6e4f5d141ca72ce2a9128b",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 163
+      "line_count": 166
     },
     {
       "path": "packages/sdk/kernel/src/platform/hooks.tsx",
@@ -57722,12 +58136,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/platform/types.ts",
-      "blob_id": "1896cb95f940a27e6ef545df470e0cb726b35fd7",
-      "size": 30728,
-      "sha256": "sha256:326eb4500bc2a7e924992059a149a0dd4b9d182e4b7af71d2c5b0a9e89bcca4b",
+      "blob_id": "b07fe998f900ce70ec6bb6690b29446e5fbd6f20",
+      "size": 30953,
+      "sha256": "sha256:84fa4eedeaaaf142c906c807888f0543d96e8a16cf30bf056c7fe6f503358ee9",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 376
+      "line_count": 378
     },
     {
       "path": "packages/sdk/kernel/src/platform/useArrivalFocus.ts",
@@ -57740,12 +58154,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/platform/useScreenState.ts",
-      "blob_id": "f49656e702478c7449354b54d3221569516690f6",
-      "size": 55885,
-      "sha256": "sha256:c815c21466845b65964f349f8a3dcfb260e3607dc001530e32dad4200f35652a",
+      "blob_id": "51c781f31c53b2e73723f3fa854a15f2e64c3a5d",
+      "size": 56085,
+      "sha256": "sha256:5d8c80fa384b2076fb98dff10675285476aefc17938c1de94dbf5ec247497780",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 736
+      "line_count": 738
     },
     {
       "path": "packages/sdk/kernel/src/platform/useSessionDraft.ts",
@@ -57758,12 +58172,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/platform/useShareArrival.ts",
-      "blob_id": "cc5e905d88c1376e843b6e2e97043dada77b170c",
-      "size": 3195,
-      "sha256": "sha256:ded28e41ec179dfe5d2f03aff35a7a85887b24515354d27e0f1d0be757937e2c",
+      "blob_id": "33511f3ea252a6b87e4df507d5472f7d27bdc8ff",
+      "size": 3011,
+      "sha256": "sha256:385a2029378515295792a0b542a9efb14cbfe0177f6de58fd32ac592ff3de495",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 73
+      "line_count": 69
     },
     {
       "path": "packages/sdk/kernel/src/query/__tests__/action.test.tsx",
@@ -57884,12 +58298,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/query/draft-state.ts",
-      "blob_id": "55a64c193dd371793df40472a7344fd5c62872a5",
-      "size": 18803,
-      "sha256": "sha256:112dd8583ed7910446103468aa297ab171f237bc1a136d26f7a374a4c08ca074",
+      "blob_id": "5ca539b2fa33650d8a6daad16334abab059c6cc9",
+      "size": 18857,
+      "sha256": "sha256:a7816cc0a6f2c1580d9d02d7e2cb0560f4d4ed1422f4f8b95034975a7a464a3a",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 254
+      "line_count": 255
     },
     {
       "path": "packages/sdk/kernel/src/query/lent-panel-context.ts",
@@ -58163,12 +58577,12 @@
     },
     {
       "path": "packages/sdk/kernel/src/registry/registry.ts",
-      "blob_id": "ac2b3690042c6f7c59ba5309f1635b610772a77e",
-      "size": 55104,
-      "sha256": "sha256:1054a971911eadc10d6d7557a564f3b0abcc29006aec5cd66430137c0d4c7a1d",
+      "blob_id": "ab4d8474bd3f14134b52068cc65f479d664e0c6c",
+      "size": 55262,
+      "sha256": "sha256:7a6fc327705318e2b8b32dfe768cf4f54e20de6f3cce08438e6e0e46d6b9c11a",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 778
+      "line_count": 784
     },
     {
       "path": "packages/sdk/kernel/src/registry/shapes.ts",
@@ -58451,9 +58865,9 @@
     },
     {
       "path": "packages/sdk/kernel/src/saved-view/useSavedViews.tsx",
-      "blob_id": "8b394406a5e03021ba06f43aab9a83fdd3291794",
-      "size": 49610,
-      "sha256": "sha256:c312294574431216688079d0264c30756e873c1dacfaf9bbeb01297f86ea0c8c",
+      "blob_id": "dbbcc58260ba17749bd62bbfb32be00faec6267c",
+      "size": 49678,
+      "sha256": "sha256:6c31289aba6192c5c4c6d014b917be07870b0003ba6f8ac0769428df1738cfcd",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 694
@@ -58639,9 +59053,9 @@
     },
     {
       "path": "packages/sdk/shell/package.json",
-      "blob_id": "9f81c6c4a410003479c34c0e2ee8ad9cc677543b",
+      "blob_id": "155f2b0d2bc46842bba37698384ef357c15b5caf",
       "size": 1135,
-      "sha256": "sha256:d46469d8c71ba42fc96491bca41467f7bd9204778b6cd0386c44bba11058eda0",
+      "sha256": "sha256:6ef5783db40729f553a62fd1558afa50f7ae51f2dfdf1c7f82e7bdce2cc7283a",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 43
@@ -59305,12 +59719,12 @@
     },
     {
       "path": "packages/sdk/shell/src/context/QueryBar.tsx",
-      "blob_id": "2cb7784acbf1418b4af1c9ad487f2bb6fbaf2d75",
-      "size": 34617,
-      "sha256": "sha256:c9faadea680773500a8c8aba8cfff9c238d6c1619c56a625f56d5f4e08ad5c7b",
+      "blob_id": "7922c0910be5b9b1bbfe393d41d56937c190a72b",
+      "size": 34652,
+      "sha256": "sha256:a7d9c01fbb40673271a451791b2e79fc8ac24407c85c03e3363d9cd8e95d2bbc",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 453
+      "line_count": 454
     },
     {
       "path": "packages/sdk/shell/src/context/QueryHistoryControl.tsx",
@@ -59332,12 +59746,12 @@
     },
     {
       "path": "packages/sdk/shell/src/context/ShareControl.tsx",
-      "blob_id": "052ca28c2207016e767b30beecfdca02ca8ab2a0",
-      "size": 18601,
-      "sha256": "sha256:91f2b0c46ba08e289f1cdcec7248a1c0d4f9621f0bfa61a9e8bfa7295efa62d2",
+      "blob_id": "fd44b494269d5cb482616e5a3f91a9ed396997c4",
+      "size": 21154,
+      "sha256": "sha256:44fe4b6180443218b275a8810004b69441378580bea0429a1fd486b670a2f273",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 317
+      "line_count": 357
     },
     {
       "path": "packages/sdk/shell/src/context/TargetPicker.tsx",
@@ -59431,12 +59845,12 @@
     },
     {
       "path": "packages/sdk/shell/src/context/__tests__/ShareControl.test.tsx",
-      "blob_id": "94f13ea3d933b0e8751934be84b1c88f3d6310d0",
-      "size": 41981,
-      "sha256": "sha256:08d2f4c81454ba3f77418f0182b2aa86060aaa8f9df5ddbcc377d5775f7fcb53",
+      "blob_id": "1bbcebd5ff763403e1a63c3ee809206663601fef",
+      "size": 44428,
+      "sha256": "sha256:ecd1ba332784853ceda27b6edefd1ce5695dd37e5109e17971025dc5c22db1ea",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 752
+      "line_count": 792
     },
     {
       "path": "packages/sdk/shell/src/context/__tests__/TargetPicker.test.tsx",
@@ -59863,12 +60277,12 @@
     },
     {
       "path": "packages/sdk/shell/src/messages.ts",
-      "blob_id": "bfdd6ceed2141e5e5e2fb2ac98ad134d3fb58f65",
-      "size": 22041,
-      "sha256": "sha256:3fda98bc440e74b17d461dde9cb9eec2fa7f8c1b25381be34d7c8d0d087040bb",
+      "blob_id": "83628e211f4779556605ba465a0a8390430a2758",
+      "size": 22153,
+      "sha256": "sha256:93cd35274a1b61a6d07c181883e6b951458e297d8d25c8ca9e88afd5515a310f",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 221
+      "line_count": 222
     },
     {
       "path": "packages/sdk/shell/src/routing/CommandPalette.tsx",
@@ -59908,12 +60322,12 @@
     },
     {
       "path": "packages/sdk/shell/src/routing/RouteOutlet.tsx",
-      "blob_id": "99d732e2a350da83cd0d33d89c3ce3e7c464b1c5",
-      "size": 14244,
-      "sha256": "sha256:5030efab30af17dbe26c2a14f57448727b92b8d487ab3b668937f1b7c41a8d28",
+      "blob_id": "8fc264a6e2cadaaf4d930f49aee3948a3befc191",
+      "size": 14581,
+      "sha256": "sha256:07852066d642dd51350011540bcb2f71a78123e4e5300eeb36a6b236425a094f",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 207
+      "line_count": 211
     },
     {
       "path": "packages/sdk/shell/src/routing/__tests__/CommandPalette.test.tsx",
@@ -60258,9 +60672,9 @@
     },
     {
       "path": "packages/sdk/ui/package.json",
-      "blob_id": "b711021097de6b94caa64073e153fb926bac44d4",
+      "blob_id": "f73ef4187a6e87fa810b72a1186d491d81c7f421",
       "size": 3484,
-      "sha256": "sha256:028a469f7ae47a591a912066290f0f0028a8efb6093e8478694933d596f27718",
+      "sha256": "sha256:8fa646c8885782361a0b523f9dcadc50c3ed367754ed06a3428476bfcf111fd0",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 101
@@ -62750,9 +63164,9 @@
     },
     {
       "path": "platform/access/package.json",
-      "blob_id": "8aa8c1e007c32dfd1d77697bf8d2af9c3786b5ad",
+      "blob_id": "7c6cc603e49ebed20383124a4b602f7801fb0bc0",
       "size": 1155,
-      "sha256": "sha256:ff95fa4bdd3571f9bb07c56dc765d078855f169253be49d2cb45a7084550b91a",
+      "sha256": "sha256:f326676cdd517a0fba56df367a00018a7408a3a3bb57d287ae5078989ba90313",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -62921,9 +63335,9 @@
     },
     {
       "path": "platform/admin/package.json",
-      "blob_id": "f2b884439cafb3b2fe5ad4c626c3b42d5590012c",
+      "blob_id": "c6c3fd74a7d6cf710202e20b35b0c89cd43e64ff",
       "size": 986,
-      "sha256": "sha256:f4e154e17a8b69c94f4214c680a4e4c0b188b25cb186ec8b696c60298814069b",
+      "sha256": "sha256:e849593ac154ea067397ff0b1e9ec68d15f2b7773b84ed91317f85e0759aed8f",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 41
@@ -63254,9 +63668,9 @@
     },
     {
       "path": "platform/dashboard/package.json",
-      "blob_id": "6b12075ab20a838bbc4b215395f4f355ce0be7b0",
+      "blob_id": "e74b2655c5d260e1b0b506df3ef44c212a5ccf8a",
       "size": 1158,
-      "sha256": "sha256:e71cf7f6317da50007a330d27a2fe0b131ffba63981257348390f1cf5568de47",
+      "sha256": "sha256:350a5c53a266ff1321b2711f1b96034f03313d72a40795ec768a3f0fdcf7e0e5",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -63380,9 +63794,9 @@
     },
     {
       "path": "platform/feature-admin/package.json",
-      "blob_id": "1644c9d4d7a2932ce135896c8199103025f16efd",
+      "blob_id": "dce18310f7e31a10dfa60e4647883e1436415ab8",
       "size": 1162,
-      "sha256": "sha256:f9486d35309f1cd4d9bb9ada033db8f8357c2eb05d2b8926eb466f387e3d0ab5",
+      "sha256": "sha256:419dfba665692ad89b186b50f8ddb7c703177ca64ff8aed47d80ee672fb89eec",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -63524,9 +63938,9 @@
     },
     {
       "path": "platform/findings/package.json",
-      "blob_id": "b9aa1728a1d5d8b5e86c250b8aef692d3cd41636",
+      "blob_id": "e08968b94edb06c2d23f3ed6782b3a61789eff34",
       "size": 1157,
-      "sha256": "sha256:9d7cb3163cfa9bfc9e04a7fae229765f15e383aaca7f28703b42afbe1a583ca5",
+      "sha256": "sha256:dd8d0c8bddd6f75843c5e5c970f8cbb88e99885de0056a8b6d3c93fe9e6cd4ab",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -63686,9 +64100,9 @@
     },
     {
       "path": "platform/home/package.json",
-      "blob_id": "84459e05560133df0de1600fdaab778f946c50b2",
+      "blob_id": "9507fe062f81a6dab15f64ac432f62bd07a5394f",
       "size": 1108,
-      "sha256": "sha256:b56f81475ab005a25c863d00159bda17f21564bcbc08be14017349e3c6a4bf2e",
+      "sha256": "sha256:6b9e8ea733774cc31de1384d2507eba770ec7e59b156d7ac7bf0998c7878037a",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 44
@@ -63848,9 +64262,9 @@
     },
     {
       "path": "platform/improvement-items/package.json",
-      "blob_id": "8ebc4dae43c84b209790ac7571122a30cd50392d",
+      "blob_id": "d0550e89459c63f1b29ffb3803b65b331215f8d3",
       "size": 1196,
-      "sha256": "sha256:41b00b01a0840fd02517b0e0e4f7dfda4c1b33fad44b190b852b2cf69f599510",
+      "sha256": "sha256:b40fd90a70cf6fb8526e249e40110d59c68a2193797ae7d31a675cc9ef75ec07",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 47
@@ -64190,9 +64604,9 @@
     },
     {
       "path": "platform/integration/package.json",
-      "blob_id": "3d0510839104d96b27b9504c47bfa9ee90fa03e6",
+      "blob_id": "dcdc929856081c912d0d3c2678667e586041c498",
       "size": 1160,
-      "sha256": "sha256:d5b58994479422aae5c27dc712709506d64107dfe541b2a51e6eeec3f89214ad",
+      "sha256": "sha256:7ac8a9235db5a3d6bcc78ec2b43e66af91b25efe35a8e4fb8850e4c9e426de2e",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -64316,9 +64730,9 @@
     },
     {
       "path": "platform/my-activity/package.json",
-      "blob_id": "bf46992ec45efa48894c3950f40ff55bca4319ca",
+      "blob_id": "e0585a8461f99abc3360113399020e0c3d4385a8",
       "size": 1160,
-      "sha256": "sha256:e5b653dc431119299c5af931cd3256565a0640006d87aa3c5498db3dc41af82a",
+      "sha256": "sha256:9f88f7e2e8f0e15f8b18db9a17c6553304c4dc88509f8245b8cf8509425225a5",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -64595,9 +65009,9 @@
     },
     {
       "path": "platform/notice-voc/package.json",
-      "blob_id": "343418d951c205275094bc9b7ed6b58bd2dbca6a",
+      "blob_id": "a8439f182845b51cfb3cbac32d0439862bb833c1",
       "size": 996,
-      "sha256": "sha256:dd999416ce6eb4277dc66fe69c1fe23f7a7e6ccd84ec3f06fd0446f97c143648",
+      "sha256": "sha256:60dda4badf147118495718d2a88cb73a884f10488a7fb969f31625db0e24543b",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 43
@@ -64730,9 +65144,9 @@
     },
     {
       "path": "platform/surveys/package.json",
-      "blob_id": "65b1f4861b81aa8611556fbeb46c2802c60e52e0",
+      "blob_id": "c74cc85910852104f2ec15dd670265ee604406db",
       "size": 1156,
-      "sha256": "sha256:495c8bc1140aa2c1d6d1c25eb2e8d992e82d7c18f2e62a72bc22ea541e308b1f",
+      "sha256": "sha256:e4ce1ebd2c55d16a9b2ef9ba479055f38315f0cb8a18a9c142b57bcf86154dad",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -64928,9 +65342,9 @@
     },
     {
       "path": "platform/systems/package.json",
-      "blob_id": "4cf6ce18f3091efaf328801828181534073eeeae",
+      "blob_id": "3aecfa222e5b7a136524061c12ff8d0a7bdde680",
       "size": 1237,
-      "sha256": "sha256:476c4235f312cf0d8466f0e941d92e1b1c94b6944bd77b31b948e0da82b1d9bb",
+      "sha256": "sha256:32f54826cfa1d512332e8af1af6790d53ccfb327f3698ba0cb8998dd40838560",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 49
@@ -65090,9 +65504,9 @@
     },
     {
       "path": "platform/tasks/package.json",
-      "blob_id": "7ad251e5683928fa9ef43dc220b9ced9eaa94936",
+      "blob_id": "8a6c37d891a29a80964f34b20d1b722a418aa180",
       "size": 1154,
-      "sha256": "sha256:e05cf598e26ce061dc886b03b445c65772b338aeeff339d67756f6c0fad956bd",
+      "sha256": "sha256:68cb0b4acfeef6a62b951672c97b1a9113ca580aacb5d959238f16db20e2da2e",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -65297,9 +65711,9 @@
     },
     {
       "path": "platform/voc/package.json",
-      "blob_id": "1e8d93ed6b2dfb00ef7b07886b7f5cf6597d141b",
+      "blob_id": "14b31d50b897ab0e2475665e695887e7ca5890ce",
       "size": 1152,
-      "sha256": "sha256:db4c2cfb342b070646ffc17c46eaf2a3147fee6e9149c82e8cd483062fcbad97",
+      "sha256": "sha256:3b5274696f2ffc14827f011d085079f2a38485b6b8750b726869151fcdb3a61e",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 45
@@ -65549,12 +65963,12 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "blob_id": "257cd986b24ecfbeda59644bf00613d6f82bb811",
-      "size": 543222,
-      "sha256": "sha256:02e7352c201257cfec26120053c088b2aa12b6bf5621632cea96183c7ae671e6",
+      "blob_id": "3c0c9daa88adbc84caba8e58aeb8cd6a211f1d97",
+      "size": 546362,
+      "sha256": "sha256:91b907d1db2cfcb86e126d3ecbe7dacda56198d8fcedb26e30bdee820399033a",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 15579
+      "line_count": 15649
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -65881,9 +66295,9 @@
     },
     {
       "path": "tooling/css-selectors/package.json",
-      "blob_id": "dd2152379ab076f9abf2065b141943494dd154ef",
+      "blob_id": "1302e34124af48910a6a50795b83f50629466a54",
       "size": 459,
-      "sha256": "sha256:7835589dc2125bdedc418aff800973d1ce0835c1a72f7dcd2c9359d52a7ba479",
+      "sha256": "sha256:edd94e48c3d2820b33c35923a6d45db8b7bfd5e20a878124e4e687fbedf0a8ca",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 22
@@ -66565,9 +66979,9 @@
     },
     {
       "path": "tooling/gen-menu/src/templates.ts",
-      "blob_id": "5e002703fbf0aa72b26ca217e2bd76911b7433cb",
+      "blob_id": "a963db5534dcb06e0c011eb039ee18c54f49f2dc",
       "size": 20486,
-      "sha256": "sha256:456569a1e2e0198d93ea74f8978b71de569766708c9b3701eb32f2d1bd71141e",
+      "sha256": "sha256:58a983c79578b23f45684529d464e331985c770d8b52c06fbca2591a3e060f72",
       "is_symlink": false,
       "is_binary": false,
       "line_count": 430
@@ -67554,6 +67968,15 @@
       "line_count": 27
     },
     {
+      "path": "tooling/storybook/.storybook/__tests__/performance-panel.test.ts",
+      "blob_id": "5c35bb74ef1c46368c9b780da691183e0ceef926",
+      "size": 1545,
+      "sha256": "sha256:d847ffe95b4c4771ae0f66a7819b05d9158e1ef46a43d90a18cfea7a5f2894cb",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 26
+    },
+    {
       "path": "tooling/storybook/.storybook/design-sources.ts",
       "blob_id": "ca8fb6453ebc60823a6f5acebf0ae1598c85b2a6",
       "size": 2818,
@@ -67573,12 +67996,12 @@
     },
     {
       "path": "tooling/storybook/.storybook/main.ts",
-      "blob_id": "b83c4f4c1846ca3d63d356b094943f4f511010e8",
-      "size": 1297,
-      "sha256": "sha256:270451e727d8221030ae916de11d2055096a210c7b053285c7346ab32a221968",
+      "blob_id": "ee81ece095617b360a1bf491f98cf415b7609f30",
+      "size": 2229,
+      "sha256": "sha256:9c406fd72c63d46c8e605d35f7319ff6b17ba1c1aa995bcd52c0c146442a153e",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 29
+      "line_count": 42
     },
     {
       "path": "tooling/storybook/.storybook/preview.tsx",
@@ -67609,12 +68032,12 @@
     },
     {
       "path": "tooling/storybook/package.json",
-      "blob_id": "d1ee3194b37784bff4cba67f07a0a7e207bde2b3",
-      "size": 1157,
-      "sha256": "sha256:adad0455fe9b6fa485591ece12160548b33606373d64fc685eb9facbbd8f4150",
+      "blob_id": "0dab2a336ec49c46774952b04bfb3317dc319613",
+      "size": 1218,
+      "sha256": "sha256:0c4b5d9a565d1f15fc5f3d63dea1906175c1bb0cef57eae27ebb054468b7327a",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 40
+      "line_count": 41
     },
     {
       "path": "tooling/storybook/src/charts/AnalysisChart.stories.tsx",
@@ -68869,12 +69292,12 @@
     },
     {
       "path": "turbo.json",
-      "blob_id": "26b6f82eaf5a20d88977449e7190866a1661b6b7",
-      "size": 4508,
-      "sha256": "sha256:96d97a97b2b297821c74518672546c062f184efd00ab52227eddd401d9a66242",
+      "blob_id": "742cf7c64d22d55916c2fbf0ff2f304cfe6ba548",
+      "size": 4650,
+      "sha256": "sha256:d9545443e195b9217cf2faae8a08f6713149d07edda133465f59b81b07a06377",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 188
+      "line_count": 190
     }
   ]
 }

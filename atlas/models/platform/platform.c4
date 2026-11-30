@@ -22,28 +22,28 @@ model {
       catalogId 'platform'
       evidenceStatus 'verified'
     }
-    link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-web/src/menus.ts#L135-L147
+    link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-web/src/menus.ts#L135-L147
     platform_web = container 'platform-web' {
       style { color trace-frontend; shape browser; border solid; opacity 100% }
       metadata {
         catalogId 'platform_web'
         evidenceStatus 'verified'
       }
-      link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-web/src/menus.ts#L135-L147
+      link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-web/src/menus.ts#L135-L147
       finding = component 'Finding' {
         style { color trace-frontend; shape browser; border solid; opacity 100% }
         metadata {
           catalogId 'finding'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/findings/src/index.ts#L24-L41
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/findings/src/index.ts#L24-L41
         finding_screen_route = component '/flow/findings' {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'finding_screen_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/findings/src/index.ts#L24-L41
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/findings/src/index.ts#L24-L41
         }
         feature_findings = component 'FeatureFindings' {
           style { color trace-frontend; shape browser }
@@ -51,7 +51,7 @@ model {
             catalogId 'feature_findings'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/findings/src/pages/FeatureFindings.tsx#L11-L21
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/findings/src/pages/FeatureFindings.tsx#L11-L21
         }
         findings_screen = component 'FindingsScreen' {
           style { color trace-frontend; shape browser }
@@ -59,7 +59,7 @@ model {
             catalogId 'findings_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L219-L238
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L219-L238
         }
         use_findings_pages = component 'useFindingsPages' {
           style { color trace-frontend; shape browser }
@@ -67,7 +67,7 @@ model {
             catalogId 'use_findings_pages'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/findings/hooks/useFindingsList.ts#L68-L82
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/findings/hooks/useFindingsList.ts#L68-L82
         }
         list_shell = component 'ListShell' {
           style { color trace-frontend; shape browser }
@@ -83,7 +83,7 @@ model {
             catalogId 'finding_drawer'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/findings/src/pages/FindingDrawer.tsx#L9-L15
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/findings/src/pages/FindingDrawer.tsx#L9-L15
         }
         feature_detail_drawer = component 'FeatureDetailDrawer' {
           style { color trace-frontend; shape browser }
@@ -91,7 +91,7 @@ model {
             catalogId 'feature_detail_drawer'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx#L1-L29
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx#L1-L29
         }
         detail_drawer = component 'DetailDrawer' {
           style { color trace-frontend; shape browser }
@@ -107,7 +107,7 @@ model {
             catalogId 'finding_detail_parts'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L92-L101
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L92-L101
         }
         use_finding_detail = component 'useFindingDetail' {
           style { color trace-frontend; shape browser }
@@ -115,7 +115,7 @@ model {
             catalogId 'use_finding_detail'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts#L8-L20
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts#L8-L20
         }
         full_finding_detail = component 'FullFindingDetail' {
           style { color trace-frontend; shape browser }
@@ -123,7 +123,7 @@ model {
             catalogId 'full_finding_detail'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx#L55-L81
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx#L55-L81
         }
         detail_controller = component 'useFindingDetailController' {
           style { color trace-frontend; shape browser }
@@ -131,7 +131,7 @@ model {
             catalogId 'detail_controller'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts#L137-L153
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts#L137-L153
         }
         status_mutation = component 'useFindingStatusMutation' {
           style { color trace-frontend; shape browser }
@@ -139,7 +139,7 @@ model {
             catalogId 'status_mutation'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts#L23-L31
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts#L23-L31
         }
         owner_field = component 'FindingOwnerField' {
           style { color trace-frontend; shape browser }
@@ -147,7 +147,7 @@ model {
             catalogId 'owner_field'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx#L81-L91
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx#L81-L91
         }
       }
       voc = component 'VOC' {
@@ -156,14 +156,14 @@ model {
           catalogId 'voc'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/voc/src/index.ts#L16-L36
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/voc/src/index.ts#L16-L36
         voc_inbox_route = component '/flow/inbox' {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'voc_inbox_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/voc/src/index.ts#L17-L25
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/voc/src/index.ts#L17-L25
         }
         voc_feature_inbox = component 'FeatureInbox' {
           style { color trace-frontend; shape browser }
@@ -171,7 +171,7 @@ model {
             catalogId 'voc_feature_inbox'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/voc/src/pages/FeatureInbox.tsx#L14-L21
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/voc/src/pages/FeatureInbox.tsx#L14-L21
         }
         voc_inbox_screen = component 'InboxScreen' {
           style { color trace-frontend; shape browser }
@@ -179,7 +179,7 @@ model {
             catalogId 'voc_inbox_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/routes/InboxScreen.tsx#L66-L86
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/routes/InboxScreen.tsx#L66-L86
         }
         voc_use_inbox_state = component 'useInboxState' {
           style { color trace-frontend; shape browser }
@@ -187,7 +187,7 @@ model {
             catalogId 'voc_use_inbox_state'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/routes/useInboxState.ts#L149-L163
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/routes/useInboxState.ts#L149-L163
         }
         voc_use_voc_list_pages = component 'useVocListPages' {
           style { color trace-frontend; shape browser }
@@ -195,7 +195,7 @@ model {
             catalogId 'voc_use_voc_list_pages'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/hooks/useVocListPages.ts#L100-L120
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/hooks/useVocListPages.ts#L100-L120
         }
         voc_triage_route = component '/flow/triage' {
           style { color trace-frontend; shape browser }
@@ -203,7 +203,7 @@ model {
             catalogId 'voc_triage_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/voc/src/index.ts#L26-L36
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/voc/src/index.ts#L26-L36
         }
         voc_feature_triage = component 'FeatureTriage' {
           style { color trace-frontend; shape browser }
@@ -211,7 +211,7 @@ model {
             catalogId 'voc_feature_triage'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/voc/src/pages/FeatureTriage.tsx#L5-L8
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/voc/src/pages/FeatureTriage.tsx#L5-L8
         }
         voc_triage_list_screen = component 'TriageScreen' {
           style { color trace-frontend; shape browser }
@@ -219,7 +219,7 @@ model {
             catalogId 'voc_triage_list_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/components/triage/TriageScreen.tsx#L89-L135
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/components/triage/TriageScreen.tsx#L89-L135
         }
         voc_use_triage_pages = component 'useTriagePages' {
           style { color trace-frontend; shape browser }
@@ -227,7 +227,7 @@ model {
             catalogId 'voc_use_triage_pages'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/hooks/useTriagePages.ts#L6-L28
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/hooks/useTriagePages.ts#L6-L28
         }
         voc_use_voc_list = component 'useVocList' {
           style { color trace-frontend; shape browser }
@@ -235,7 +235,7 @@ model {
             catalogId 'voc_use_voc_list'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/hooks/useVocList.ts#L86-L116
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/hooks/useVocList.ts#L86-L116
         }
         voc_fetch_voc_list_page = component 'fetchVocListPage' {
           style { color trace-frontend; shape browser }
@@ -243,7 +243,7 @@ model {
             catalogId 'voc_fetch_voc_list_page'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/hooks/useVocList.ts#L47-L84
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/hooks/useVocList.ts#L47-L84
         }
         voc_detail_drawer = component 'VocDetailDrawer' {
           style { color trace-frontend; shape browser }
@@ -251,7 +251,7 @@ model {
             catalogId 'voc_detail_drawer'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/voc/src/pages/VocDetailDrawer.tsx#L15-L26
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/voc/src/pages/VocDetailDrawer.tsx#L15-L26
         }
         voc_use_voc_detail_parts = component 'useVocDetailParts' {
           style { color trace-frontend; shape browser }
@@ -259,7 +259,7 @@ model {
             catalogId 'voc_use_voc_detail_parts'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/components/detail/useVocDetailParts.tsx#L70-L77
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/components/detail/useVocDetailParts.tsx#L70-L77
         }
         voc_use_voc_detail = component 'useVocDetail' {
           style { color trace-frontend; shape browser }
@@ -267,7 +267,7 @@ model {
             catalogId 'voc_use_voc_detail'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/cross-system/useVocDetail.ts#L8-L21
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/cross-system/useVocDetail.ts#L8-L21
         }
         voc_triage_screen = component 'VocTriageScreen' {
           style { color trace-frontend; shape browser }
@@ -275,7 +275,7 @@ model {
             catalogId 'voc_triage_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/components/triage/VocTriageScreen.tsx#L441-L449
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/components/triage/VocTriageScreen.tsx#L441-L449
         }
         voc_triage_panel = component 'TriagePanel' {
           style { color trace-frontend; shape browser }
@@ -283,7 +283,7 @@ model {
             catalogId 'voc_triage_panel'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/components/triage/TriagePanel.tsx#L135-L149
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/components/triage/TriagePanel.tsx#L135-L149
         }
         voc_use_triage_panel_controller = component 'useTriagePanelController' {
           style { color trace-frontend; shape browser }
@@ -291,7 +291,7 @@ model {
             catalogId 'voc_use_triage_panel_controller'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/components/triage/useTriagePanelController.tsx#L53-L63
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/components/triage/useTriagePanelController.tsx#L53-L63
         }
         voc_use_triage_command = component 'useTriageCommand' {
           style { color trace-frontend; shape browser }
@@ -299,7 +299,7 @@ model {
             catalogId 'voc_use_triage_command'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/hooks/useTriageCommand.ts#L103-L118
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/hooks/useTriageCommand.ts#L103-L118
         }
         voc_patch_voc_triage = component 'patchVocTriage' {
           style { color trace-frontend; shape browser }
@@ -307,7 +307,7 @@ model {
             catalogId 'voc_patch_voc_triage'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/voc/lib/triage-transport.ts#L22-L29
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/voc/lib/triage-transport.ts#L22-L29
         }
       }
       task = component 'Task' {
@@ -316,14 +316,14 @@ model {
           catalogId 'task'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/tasks/src/index.ts#L12-L16
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/tasks/src/index.ts#L12-L16
         task_list_route = component '/flow/task-list' {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'task_list_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/tasks/src/index.ts#L57-L64
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/tasks/src/index.ts#L57-L64
         }
         task_board_route = component '/flow/tasks' {
           style { color trace-frontend; shape browser }
@@ -331,7 +331,7 @@ model {
             catalogId 'task_board_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/tasks/src/index.ts#L30-L37
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/tasks/src/index.ts#L30-L37
         }
         task_feature_list = component 'FeatureTaskList' {
           style { color trace-frontend; shape browser }
@@ -339,7 +339,7 @@ model {
             catalogId 'task_feature_list'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/tasks/src/pages/FeatureTaskList.tsx#L1-L7
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/tasks/src/pages/FeatureTaskList.tsx#L1-L7
         }
         task_list_page = component 'TaskListPage' {
           style { color trace-frontend; shape browser }
@@ -347,7 +347,7 @@ model {
             catalogId 'task_list_page'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/tasks/src/pages/TaskListPage.tsx#L14-L24
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/tasks/src/pages/TaskListPage.tsx#L14-L24
         }
         task_list_screen = component 'TaskListScreen' {
           style { color trace-frontend; shape browser }
@@ -355,7 +355,7 @@ model {
             catalogId 'task_list_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx#L103-L108
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/tasks/routes/TaskListScreen.tsx#L103-L108
         }
         task_feature_board = component 'FeatureTaskBoard' {
           style { color trace-frontend; shape browser }
@@ -363,7 +363,7 @@ model {
             catalogId 'task_feature_board'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/tasks/src/pages/FeatureTaskBoard.tsx#L9-L16
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/tasks/src/pages/FeatureTaskBoard.tsx#L9-L16
         }
         task_board_screen = component 'TaskBoardScreen' {
           style { color trace-frontend; shape browser }
@@ -371,7 +371,7 @@ model {
             catalogId 'task_board_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx#L172-L178
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/tasks/routes/TaskBoardScreen.tsx#L172-L178
         }
         task_board_data = component 'useTaskBoardData' {
           style { color trace-frontend; shape browser }
@@ -379,7 +379,7 @@ model {
             catalogId 'task_board_data'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts#L147-L177
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts#L147-L177
         }
         task_board_summary = component 'useTaskBoardSummary' {
           style { color trace-frontend; shape browser }
@@ -387,7 +387,7 @@ model {
             catalogId 'task_board_summary'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts#L253-L260
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/tasks/hooks/useTaskBoardData.ts#L253-L260
         }
         task_detail_parts = component 'useTaskDetailParts' {
           style { color trace-frontend; shape browser }
@@ -395,7 +395,7 @@ model {
             catalogId 'task_detail_parts'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx#L166-L175
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx#L166-L175
         }
         task_status_transition = component 'useTaskStatusTransition' {
           style { color trace-frontend; shape browser }
@@ -403,7 +403,7 @@ model {
             catalogId 'task_status_transition'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts#L134-L136
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/tasks/hooks/useTaskStatusTransition.ts#L134-L136
         }
         task_list_transport = component 'listTasks' {
           style { color trace-frontend; shape browser }
@@ -411,7 +411,7 @@ model {
             catalogId 'task_list_transport'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/api/tasks.ts#L19-L37
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/api/tasks.ts#L19-L37
         }
         task_detail_transport = component 'getTask' {
           style { color trace-frontend; shape browser }
@@ -419,7 +419,7 @@ model {
             catalogId 'task_detail_transport'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/api/tasks.ts#L65-L70
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/api/tasks.ts#L65-L70
         }
         task_patch_transport = component 'updateTaskStatus' {
           style { color trace-frontend; shape browser }
@@ -427,7 +427,7 @@ model {
             catalogId 'task_patch_transport'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/api/tasks.ts#L72-L83
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/api/tasks.ts#L72-L83
         }
       }
       survey = component 'Survey' {
@@ -437,14 +437,14 @@ model {
           catalogId 'survey_feature'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/surveys/src/index.ts#L14-L25
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/surveys/src/index.ts#L14-L25
         survey_list_route = component '/flow/survey-management' {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'survey_list_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/surveys/src/index.ts#L14-L25
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/surveys/src/index.ts#L14-L25
         }
         survey_feature_surveys = component 'FeatureSurveys' {
           style { color trace-frontend; shape browser }
@@ -452,7 +452,7 @@ model {
             catalogId 'survey_feature_surveys'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/surveys/src/pages/FeatureSurveys.tsx#L14-L21
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/surveys/src/pages/FeatureSurveys.tsx#L14-L21
         }
         survey_surveys_screen = component 'SurveysScreen' {
           style { color trace-frontend; shape browser }
@@ -460,7 +460,7 @@ model {
             catalogId 'survey_surveys_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/surveys/routes/SurveysScreen.tsx#L38-L124
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/surveys/routes/SurveysScreen.tsx#L38-L124
         }
         survey_list_screen = component 'SurveyListScreen' {
           style { color trace-frontend; shape browser }
@@ -468,7 +468,7 @@ model {
             catalogId 'survey_list_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/surveys/components/list/SurveyListScreen.tsx#L75-L97
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/surveys/components/list/SurveyListScreen.tsx#L75-L97
         }
         survey_list_hook = component 'useSurveys' {
           style { color trace-frontend; shape browser }
@@ -476,7 +476,7 @@ model {
             catalogId 'survey_list_hook'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L140-L169
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L140-L169
         }
         survey_respond_route = component '/survey/:surveyId/respond' {
           style { color trace-frontend; shape browser }
@@ -484,7 +484,7 @@ model {
             catalogId 'survey_respond_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/my-activity/src/index.ts#L43-L48
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/my-activity/src/index.ts#L43-L48
         }
         survey_respond_page = component 'SurveyRespond' {
           style { color trace-frontend; shape browser }
@@ -492,7 +492,7 @@ model {
             catalogId 'survey_respond_page'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/my-activity/src/pages/SurveyRespond.tsx#L13-L27
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/my-activity/src/pages/SurveyRespond.tsx#L13-L27
         }
         survey_respond_screen = component 'RespondSurveyScreen' {
           style { color trace-frontend; shape browser }
@@ -500,7 +500,7 @@ model {
             catalogId 'survey_respond_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/surveys/components/participation/SurveyParticipationScreens.tsx#L353-L495
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/surveys/components/participation/SurveyParticipationScreens.tsx#L353-L495
         }
         survey_form_hook = component 'useSurveyRespondentForm' {
           style { color trace-frontend; shape browser }
@@ -508,7 +508,7 @@ model {
             catalogId 'survey_form_hook'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L94-L106
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L94-L106
         }
         survey_submit_hook = component 'useSubmitSurveyResponse' {
           style { color trace-frontend; shape browser }
@@ -516,7 +516,7 @@ model {
             catalogId 'survey_submit_hook'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L108-L134
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L108-L134
         }
         survey_transport = component 'apiRequest' {
           style { color trace-frontend; shape browser }
@@ -524,7 +524,7 @@ model {
             catalogId 'survey_transport'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/api/client.ts#L233-L259
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/api/client.ts#L233-L259
         }
         survey_send_request = component 'sendRequest' {
           style { color trace-frontend; shape browser }
@@ -532,7 +532,7 @@ model {
             catalogId 'survey_send_request'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/api/client.ts#L87-L118
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/api/client.ts#L87-L118
         }
       }
       permreq = component '권한 요청' {
@@ -542,14 +542,14 @@ model {
           catalogId 'permreq_feature'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/my-activity/src/index.ts#L50-L56
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/my-activity/src/index.ts#L50-L56
         permreq_create_route = component '/permission-requests' {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'permreq_create_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/my-activity/src/index.ts#L50-L56
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/my-activity/src/index.ts#L50-L56
         }
         permreq_create_bridge = component 'PermissionRequests' {
           style { color trace-frontend; shape browser }
@@ -557,7 +557,7 @@ model {
             catalogId 'permreq_create_bridge'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/my-activity/src/pages/PermissionRequests.tsx#L7-L24
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/my-activity/src/pages/PermissionRequests.tsx#L7-L24
         }
         permreq_create_screen = component 'PermissionRequestsScreen' {
           style { color trace-frontend; shape browser }
@@ -565,7 +565,7 @@ model {
             catalogId 'permreq_create_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/home/permission-requests/PermissionRequestsScreen.tsx#L121-L129
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/home/permission-requests/PermissionRequestsScreen.tsx#L121-L129
         }
         permreq_create_form = component 'NewRequestForm' {
           style { color trace-frontend; shape browser }
@@ -573,7 +573,7 @@ model {
             catalogId 'permreq_create_form'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/home/permission-requests/PermissionRequestsScreen.tsx#L141-L332
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/home/permission-requests/PermissionRequestsScreen.tsx#L141-L332
         }
         permreq_create_client = component 'createPermissionRequest' {
           style { color trace-frontend; shape browser }
@@ -581,7 +581,7 @@ model {
             catalogId 'permreq_create_client'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/api/permission-requests.ts#L68-L83
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/api/permission-requests.ts#L68-L83
         }
         permreq_review_route = component '/operations/permission-request-review' {
           style { color trace-frontend; shape browser }
@@ -589,7 +589,7 @@ model {
             catalogId 'permreq_review_route'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/access/src/index.ts#L18-L25
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/access/src/index.ts#L18-L25
         }
         permreq_review_bridge = component 'FeaturePermissionRequests' {
           style { color trace-frontend; shape browser }
@@ -597,7 +597,7 @@ model {
             catalogId 'permreq_review_bridge'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/access/src/pages/FeaturePermissionRequests.tsx#L9-L13
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/platform/access/src/pages/FeaturePermissionRequests.tsx#L9-L13
         }
         permreq_review_screen = component 'PermissionRequestsScreen (검토)' {
           style { color trace-frontend; shape browser }
@@ -605,7 +605,7 @@ model {
             catalogId 'permreq_review_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-requests-screen.tsx#L34-L151
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/admin/permissions/permission-requests-screen.tsx#L34-L151
         }
         permreq_selected_detail = component 'SelectedPermissionRequestDetail' {
           style { color trace-frontend; shape browser }
@@ -613,7 +613,7 @@ model {
             catalogId 'permreq_selected_detail'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/selected-permission-request-detail.tsx#L47-L126
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/admin/permissions/selected-permission-request-detail.tsx#L47-L126
         }
         permreq_detail_client = component 'fetchPermissionRequestAdminDetail' {
           style { color trace-frontend; shape browser }
@@ -621,7 +621,7 @@ model {
             catalogId 'permreq_detail_client'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/api/permission-admin.ts#L144-L153
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/api/permission-admin.ts#L144-L153
         }
         permreq_decision_detail = component 'PermissionRequestDetail' {
           style { color trace-frontend; shape browser }
@@ -629,7 +629,7 @@ model {
             catalogId 'permreq_decision_detail'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-request-detail.tsx#L25-L173
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/admin/permissions/permission-request-detail.tsx#L25-L173
         }
         permreq_decision_form = component 'PermissionRequestDecisionForm' {
           style { color trace-frontend; shape browser }
@@ -637,7 +637,7 @@ model {
             catalogId 'permreq_decision_form'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L772
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L772
         }
         permreq_decision_hook = component 'useDecidePermissionRequest' {
           style { color trace-frontend; shape browser }
@@ -645,7 +645,7 @@ model {
             catalogId 'permreq_decision_hook'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/useDecidePermissionRequest.ts#L37-L85
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/admin/permissions/useDecidePermissionRequest.ts#L37-L85
         }
         permreq_decision_client = component 'decidePermissionRequest' {
           style { color trace-frontend; shape browser }
@@ -653,7 +653,7 @@ model {
             catalogId 'permreq_decision_client'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/lib/api/permission-admin.ts#L102-L142
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/lib/api/permission-admin.ts#L102-L142
         }
         permreq_review_state = component 'usePermissionReviewState' {
           style { color trace-frontend; shape browser }
@@ -661,7 +661,7 @@ model {
             catalogId 'permreq_review_state'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/selected-permission-request-detail.tsx#L13-L45
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/admin/permissions/selected-permission-request-detail.tsx#L13-L45
         }
         permreq_decision_actions = component 'hasPermissionDecisionActions' {
           style { color trace-frontend; shape browser }
@@ -669,7 +669,7 @@ model {
             catalogId 'permreq_decision_actions'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-decision-actions.ts#L3-L6
+          link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/packages/feature/screens/src/features/admin/permissions/permission-decision-actions.ts#L3-L6
         }
       }
     }
@@ -679,14 +679,14 @@ model {
         catalogId 'platform_api'
         evidenceStatus 'verified'
       }
-      link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/server.ts#L762-L780
+      link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/server.ts#L765-L783
       list_operation = component 'GET /findings' {
         style { color trace-api; shape component }
         metadata {
           catalogId 'list_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/routes.ts#L88-L129
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/routes.ts#L88-L129
       }
       list_handler = component 'GET /findings handler' {
         style { color trace-api; shape component }
@@ -694,7 +694,7 @@ model {
           catalogId 'list_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/routes.ts#L88-L129
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/routes.ts#L88-L129
       }
       detail_operation = component 'GET /findings/:id' {
         style { color trace-api; shape component }
@@ -702,7 +702,7 @@ model {
           catalogId 'detail_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/routes.ts#L131-L155
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/routes.ts#L131-L155
       }
       detail_handler = component 'GET /findings/:id handler' {
         style { color trace-api; shape component }
@@ -710,7 +710,7 @@ model {
           catalogId 'detail_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/routes.ts#L131-L155
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/routes.ts#L131-L155
       }
       patch_operation = component 'PATCH /findings/:id' {
         style { color trace-api; shape component }
@@ -718,7 +718,7 @@ model {
           catalogId 'patch_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/routes.ts#L229-L265
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/routes.ts#L229-L265
       }
       patch_handler = component 'PATCH /findings/:id handler' {
         style { color trace-api; shape component }
@@ -726,7 +726,7 @@ model {
           catalogId 'patch_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/routes.ts#L229-L265
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/routes.ts#L229-L265
       }
       finding_service = component 'createFindingsService' {
         style { color trace-backend; shape rectangle }
@@ -742,7 +742,7 @@ model {
           catalogId 'list_findings'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/record.ts#L101-L127
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/record.ts#L101-L127
       }
       get_finding = component 'getFinding' {
         style { color trace-backend; shape rectangle }
@@ -750,7 +750,7 @@ model {
           catalogId 'get_finding'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/record.ts#L66-L82
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/record.ts#L66-L82
       }
       patch_finding = component 'patchFinding' {
         style { color trace-backend; shape rectangle }
@@ -758,7 +758,7 @@ model {
           catalogId 'patch_finding'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/record.ts#L180-L202
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/record.ts#L180-L202
       }
       list_findings_by_workspace = component 'listFindingsByWorkspace' {
         style { color trace-backend; shape rectangle }
@@ -766,7 +766,7 @@ model {
           catalogId 'list_findings_by_workspace'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo-read.ts#L158-L186
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo-read.ts#L158-L186
       }
       count_list_rows = component 'countListRows' {
         style { color trace-backend; shape rectangle }
@@ -774,7 +774,7 @@ model {
           catalogId 'count_list_rows'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo-read.ts#L158-L186
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo-read.ts#L158-L186
       }
       execution_predicate = component 'findingExecutionPredicate' {
         style { color trace-backend; shape rectangle }
@@ -782,7 +782,7 @@ model {
           catalogId 'execution_predicate'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/recovery-read.ts#L11-L13
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/recovery-read.ts#L11-L13
       }
       find_by_id = component 'findFindingById' {
         style { color trace-backend; shape rectangle }
@@ -790,7 +790,7 @@ model {
           catalogId 'find_by_id'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo-read.ts#L66-L82
       }
       find_source_link = component 'findCreatedFindingSourceLink' {
         style { color trace-backend; shape rectangle }
@@ -798,7 +798,7 @@ model {
           catalogId 'find_source_link'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo-read.ts#L207-L231
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo-read.ts#L207-L231
       }
       lock_finding = component 'lockFindingById' {
         style { color trace-backend; shape rectangle }
@@ -806,7 +806,7 @@ model {
           catalogId 'lock_finding'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo.ts#L123-L139
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo.ts#L123-L139
       }
       update_status = component 'updateFindingStatus' {
         style { color trace-backend; shape rectangle }
@@ -814,7 +814,7 @@ model {
           catalogId 'update_status'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo.ts#L194-L245
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo.ts#L194-L245
       }
       insert_comment = component 'insertFindingComment' {
         style { color trace-backend; shape rectangle }
@@ -822,7 +822,7 @@ model {
           catalogId 'insert_comment'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo.ts#L194-L245
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo.ts#L194-L245
       }
       validate_owner = component 'validateOwner' {
         style { color trace-backend; shape rectangle }
@@ -830,7 +830,7 @@ model {
           catalogId 'validate_owner'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/record.ts#L226-L244
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/record.ts#L226-L244
       }
       find_owner_team = component 'findResponsibilityTeam' {
         style { color trace-backend; shape rectangle }
@@ -838,7 +838,7 @@ model {
           catalogId 'find_owner_team'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/core/responsibility-read-projections.ts#L6-L13
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/core/responsibility-read-projections.ts#L6-L13
       }
       lock_owner_actor = component 'lockWorkspaceActor' {
         style { color trace-backend; shape rectangle }
@@ -846,7 +846,7 @@ model {
           catalogId 'lock_owner_actor'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/auth/actor-lookup.ts#L64-L82
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/auth/actor-lookup.ts#L64-L82
       }
       update_owner = component 'updateFindingOwner' {
         style { color trace-backend; shape rectangle }
@@ -854,7 +854,7 @@ model {
           catalogId 'update_owner'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo.ts#L364-L381
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo.ts#L364-L381
       }
       lock_recovery = component 'lockRecoveryCommand' {
         style { color trace-backend; shape rectangle }
@@ -862,7 +862,7 @@ model {
           catalogId 'lock_recovery'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/recovery-command-lock.ts#L4-L9
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/recovery-command-lock.ts#L4-L9
       }
       idempotency = component 'runIdempotent' {
         style { color trace-backend; shape rectangle }
@@ -870,7 +870,7 @@ model {
           catalogId 'idempotency'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L144-L175
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L144-L175
       }
       audit = component 'auditService.record' {
         style { color trace-backend; shape rectangle }
@@ -878,7 +878,7 @@ model {
           catalogId 'audit'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/core/audit/audit-service.ts#L43-L61
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/core/audit/audit-service.ts#L43-L61
       }
       owner_recovery = component 'RecoveryRecorder' {
         style { color trace-backend; shape rectangle }
@@ -886,7 +886,7 @@ model {
           catalogId 'owner_recovery'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/dashboard/recorder.ts#L52-L68
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/dashboard/recorder.ts#L52-L68
       }
       outcome_recovery = component 'OutcomeRecoveryRecorder' {
         style { color trace-backend; shape rectangle }
@@ -902,7 +902,7 @@ model {
           catalogId 'finding_auth'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/authorization.ts#L19-L99
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/authorization.ts#L19-L99
       }
       list_system_candidates = component 'listPrimaryManagedSystemIds' {
         style { color trace-backend; shape rectangle }
@@ -910,7 +910,7 @@ model {
           catalogId 'list_system_candidates'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo-read.ts#L188-L198
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo-read.ts#L188-L198
       }
       permission_check = component 'CheckService.checkCapability' {
         style { color trace-backend; shape rectangle }
@@ -918,7 +918,7 @@ model {
           catalogId 'permission_check'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L221-L244
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L221-L244
       }
       highlight_query = component 'listEvidenceHighlightsByFinding' {
         style { color trace-backend; shape rectangle }
@@ -926,7 +926,7 @@ model {
           catalogId 'highlight_query'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/routes.ts#L346-L370
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/routes.ts#L346-L370
       }
       dynamic_sql = component '런타임 SQL 조합 (미추적)' {
         style { color trace-untraced; shape bucket }
@@ -934,7 +934,7 @@ model {
           catalogId 'dynamic_sql'
           evidenceStatus 'unknown'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/repo-read.ts#L123-L156
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/repo-read.ts#L123-L156
       }
       voc_list_operation = component 'GET /vocs' {
         style { color trace-api; shape component }
@@ -942,7 +942,7 @@ model {
           catalogId 'voc_list_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/routes/crud.ts#L300-L305
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/routes/crud.ts#L300-L305
       }
       voc_list_handler = component 'GET /vocs handler' {
         style { color trace-api; shape component }
@@ -950,7 +950,7 @@ model {
           catalogId 'voc_list_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/routes/crud.ts#L305-L325
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/routes/crud.ts#L305-L325
       }
       voc_detail_operation = component 'GET /vocs/:id' {
         style { color trace-api; shape component }
@@ -958,7 +958,7 @@ model {
           catalogId 'voc_detail_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/routes/crud.ts#L353-L359
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/routes/crud.ts#L353-L359
       }
       voc_detail_handler = component 'GET /vocs/:id handler' {
         style { color trace-api; shape component }
@@ -966,7 +966,7 @@ model {
           catalogId 'voc_detail_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/routes/crud.ts#L359-L391
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/routes/crud.ts#L359-L391
       }
       voc_patch_operation = component 'PATCH /vocs/:id' {
         style { color trace-api; shape component }
@@ -974,7 +974,7 @@ model {
           catalogId 'voc_patch_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/routes/crud.ts#L128-L137
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/routes/crud.ts#L128-L137
       }
       voc_patch_handler = component 'PATCH /vocs/:id handler' {
         style { color trace-api; shape component }
@@ -982,7 +982,7 @@ model {
           catalogId 'voc_patch_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/routes/crud.ts#L137-L149
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/routes/crud.ts#L137-L149
       }
       voc_list_vocs = component 'listVocs' {
         style { color trace-backend; shape rectangle }
@@ -990,7 +990,7 @@ model {
           catalogId 'voc_list_vocs'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/list.ts#L188-L243
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/list.ts#L188-L243
       }
       voc_get_voc_detail = component 'getVocDetail' {
         style { color trace-backend; shape rectangle }
@@ -998,7 +998,7 @@ model {
           catalogId 'voc_get_voc_detail'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/detail.ts#L182-L220
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/detail.ts#L182-L220
       }
       voc_update_voc_command = component 'updateVocCommand' {
         style { color trace-backend; shape rectangle }
@@ -1006,7 +1006,7 @@ model {
           catalogId 'voc_update_voc_command'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/commands/update-triage.ts#L435-L455
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/commands/update-triage.ts#L435-L455
       }
       voc_update_voc = component 'updateVoc' {
         style { color trace-backend; shape rectangle }
@@ -1014,7 +1014,7 @@ model {
           catalogId 'voc_update_voc'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/commands/update-triage.ts#L33-L77
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/commands/update-triage.ts#L33-L77
       }
       voc_list_vocs_for_read = component 'listVocsForRead' {
         style { color trace-backend; shape rectangle }
@@ -1022,7 +1022,7 @@ model {
           catalogId 'voc_list_vocs_for_read'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/repository-list.ts#L249-L260
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/repository-list.ts#L249-L260
       }
       voc_resolve_voc_access = component 'resolveVocAccess' {
         style { color trace-backend; shape rectangle }
@@ -1030,7 +1030,7 @@ model {
           catalogId 'voc_resolve_voc_access'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/detail.ts#L57-L96
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/detail.ts#L57-L96
       }
       voc_select_voc_by_id = component 'selectVocByIdForRead' {
         style { color trace-backend; shape rectangle }
@@ -1038,7 +1038,7 @@ model {
           catalogId 'voc_select_voc_by_id'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/repository-detail.ts#L14-L35
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/repository-detail.ts#L14-L35
       }
       voc_select_attachment_counts = component 'selectVocAttachmentCounts' {
         style { color trace-backend; shape rectangle }
@@ -1046,7 +1046,7 @@ model {
           catalogId 'voc_select_attachment_counts'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/repository-attachments.ts#L115-L129
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/repository-attachments.ts#L115-L129
       }
       voc_select_voc_attachments = component 'selectVocAttachments' {
         style { color trace-backend; shape rectangle }
@@ -1054,7 +1054,7 @@ model {
           catalogId 'voc_select_voc_attachments'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/repository-attachments.ts#L49-L65
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/repository-attachments.ts#L49-L65
       }
       voc_select_conversation = component 'selectConversationPage' {
         style { color trace-backend; shape rectangle }
@@ -1062,7 +1062,7 @@ model {
           catalogId 'voc_select_conversation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/repository-conversation.ts#L45-L151
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/repository-conversation.ts#L45-L151
       }
       voc_select_link_rows = component 'selectActiveLinksForEndpoint' {
         style { color trace-backend; shape rectangle }
@@ -1070,7 +1070,7 @@ model {
           catalogId 'voc_select_link_rows'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/entity-links/repo.ts#L245-L266
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/entity-links/repo.ts#L245-L266
       }
       voc_next_reporter_states = component 'nextReporterStates' {
         style { color trace-backend; shape rectangle }
@@ -1078,7 +1078,7 @@ model {
           catalogId 'voc_next_reporter_states'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/transitions.ts#L34-L54
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/transitions.ts#L34-L54
       }
       voc_select_permission_seed = component 'selectPermissionDecisionsSeed' {
         style { color trace-backend; shape rectangle }
@@ -1086,7 +1086,7 @@ model {
           catalogId 'voc_select_permission_seed'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/repository-detail.ts#L113-L126
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/repository-detail.ts#L113-L126
       }
       voc_select_voc_for_update = component 'selectVocForUpdate' {
         style { color trace-backend; shape rectangle }
@@ -1094,7 +1094,7 @@ model {
           catalogId 'voc_select_voc_for_update'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/repo.ts#L43-L79
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/repo.ts#L43-L79
       }
       voc_lock_managed_system = component 'lockManagedSystem' {
         style { color trace-backend; shape rectangle }
@@ -1102,7 +1102,7 @@ model {
           catalogId 'voc_lock_managed_system'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/managed-systems/repo.ts#L19-L43
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/managed-systems/repo.ts#L19-L43
       }
       voc_scope_for_capability = component 'actorScopeForCapability' {
         style { color trace-backend; shape rectangle }
@@ -1110,7 +1110,7 @@ model {
           catalogId 'voc_scope_for_capability'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/scope-service.ts#L38-L48
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/scope-service.ts#L38-L48
       }
       voc_assert_voc_triage = component 'assertVocTriage' {
         style { color trace-backend; shape rectangle }
@@ -1118,7 +1118,7 @@ model {
           catalogId 'voc_assert_voc_triage'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/authorization.ts#L149-L184
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/authorization.ts#L149-L184
       }
       voc_load_grants_and_denies = component 'loadDenyAndGrantRows' {
         style { color trace-backend; shape rectangle }
@@ -1126,7 +1126,7 @@ model {
           catalogId 'voc_load_grants_and_denies'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L411-L445
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L411-L445
       }
       voc_validate_owner = component 'validateOwner' {
         style { color trace-backend; shape rectangle }
@@ -1134,7 +1134,7 @@ model {
           catalogId 'voc_validate_owner'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/responsibility.ts#L18-L55
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/responsibility.ts#L18-L55
       }
       voc_validate_analytics_area = component 'assertActiveAnalyticsAreaForManagedSystem' {
         style { color trace-backend; shape rectangle }
@@ -1142,7 +1142,7 @@ model {
           catalogId 'voc_validate_analytics_area'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/analytics-areas/assertions.ts#L9-L35
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/analytics-areas/assertions.ts#L9-L35
       }
       voc_run_idempotent_command = component 'runIdempotentCommand' {
         style { color trace-backend; shape rectangle }
@@ -1150,7 +1150,7 @@ model {
           catalogId 'voc_run_idempotent_command'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L76
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L76
       }
       voc_idempotency_store = component 'idempotencyService' {
         style { color trace-backend; shape rectangle }
@@ -1158,7 +1158,7 @@ model {
           catalogId 'voc_idempotency_store'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L87-L143
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L87-L143
       }
       task_list_operation = component 'GET /tasks' {
         style { color trace-api; shape component }
@@ -1166,7 +1166,7 @@ model {
           catalogId 'task_list_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/routes.ts#L80-L88
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/routes.ts#L80-L88
       }
       task_list_handler = component 'GET /tasks 핸들러' {
         style { color trace-api; shape component }
@@ -1174,7 +1174,7 @@ model {
           catalogId 'task_list_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/routes.ts#L85-L103
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/routes.ts#L85-L103
       }
       task_detail_operation = component 'GET /tasks/:id' {
         style { color trace-api; shape component }
@@ -1182,7 +1182,7 @@ model {
           catalogId 'task_detail_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/routes.ts#L198-L204
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/routes.ts#L198-L204
       }
       task_detail_handler = component 'GET /tasks/:id 핸들러' {
         style { color trace-api; shape component }
@@ -1190,7 +1190,7 @@ model {
           catalogId 'task_detail_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/routes.ts#L203-L221
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/routes.ts#L203-L221
       }
       task_patch_operation = component 'PATCH /tasks/:id' {
         style { color trace-api; shape component }
@@ -1198,7 +1198,7 @@ model {
           catalogId 'task_patch_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/routes.ts#L106-L112
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/routes.ts#L106-L112
       }
       task_patch_handler = component 'PATCH /tasks/:id 핸들러' {
         style { color trace-api; shape component }
@@ -1206,7 +1206,7 @@ model {
           catalogId 'task_patch_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/routes.ts#L113-L149
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/routes.ts#L113-L149
       }
       task_list_service = component 'listTasks' {
         style { color trace-backend; shape rectangle }
@@ -1214,7 +1214,7 @@ model {
           catalogId 'task_list_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/service.ts#L1117-L1143
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/service.ts#L1117-L1143
       }
       task_detail_service = component 'getTask' {
         style { color trace-backend; shape rectangle }
@@ -1222,7 +1222,7 @@ model {
           catalogId 'task_detail_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/service.ts#L376-L407
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/service.ts#L376-L407
       }
       task_patch_service = component 'patchTaskStatus' {
         style { color trace-backend; shape rectangle }
@@ -1230,7 +1230,7 @@ model {
           catalogId 'task_patch_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/service.ts#L875-L950
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/service.ts#L875-L950
       }
       task_list_scope = component 'actorTaskListScope' {
         style { color trace-backend; shape rectangle }
@@ -1238,7 +1238,7 @@ model {
           catalogId 'task_list_scope'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/list-scope.ts#L8-L14
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/list-scope.ts#L8-L14
       }
       task_candidate_systems = component 'listPrimaryManagedSystemIds' {
         style { color trace-backend; shape rectangle }
@@ -1246,7 +1246,7 @@ model {
           catalogId 'task_candidate_systems'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L451-L461
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L451-L461
       }
       task_page_repo = component 'listTasksByWorkspace' {
         style { color trace-backend; shape rectangle }
@@ -1254,7 +1254,7 @@ model {
           catalogId 'task_page_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L428-L442
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L428-L442
       }
       task_count_repo = component 'countListRows' {
         style { color trace-backend; shape rectangle }
@@ -1262,7 +1262,7 @@ model {
           catalogId 'task_count_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L443-L448
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L443-L448
       }
       task_list_filters = component 'listPredicates' {
         style { color trace-backend; shape rectangle }
@@ -1270,7 +1270,7 @@ model {
           catalogId 'task_list_filters'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L362-L426
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L362-L426
       }
       task_detail_repo = component 'findTaskById' {
         style { color trace-backend; shape rectangle }
@@ -1278,7 +1278,7 @@ model {
           catalogId 'task_detail_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L255-L268
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L255-L268
       }
       task_source_repo = component 'resolveTaskSource' {
         style { color trace-backend; shape rectangle }
@@ -1286,7 +1286,7 @@ model {
           catalogId 'task_source_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L523-L587
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L523-L587
       }
       task_attach_source_voc = component 'attachSourceVoc' {
         style { color trace-backend; shape rectangle }
@@ -1294,7 +1294,7 @@ model {
           catalogId 'task_attach_source_voc'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/service.ts#L580-L592
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/service.ts#L580-L592
       }
       task_voc_reference = component 'resolveVocReference' {
         style { color trace-backend; shape rectangle }
@@ -1302,7 +1302,7 @@ model {
           catalogId 'task_voc_reference'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/reference.ts#L36-L70
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/reference.ts#L36-L70
       }
       task_voc_endpoint_check = component 'canReadEndpoint' {
         style { color trace-backend; shape rectangle }
@@ -1310,7 +1310,7 @@ model {
           catalogId 'task_voc_endpoint_check'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/entity-links/service.ts#L761-L770
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/entity-links/service.ts#L761-L770
       }
       task_voc_endpoint_provider = component 'vocEntityLinkProvider.canRead' {
         style { color trace-backend; shape rectangle }
@@ -1318,7 +1318,7 @@ model {
           catalogId 'task_voc_endpoint_provider'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/entity-link-provider.ts#L8-L17
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/entity-link-provider.ts#L8-L17
       }
       task_voc_access = component 'resolveVocAccess' {
         style { color trace-backend; shape rectangle }
@@ -1326,7 +1326,7 @@ model {
           catalogId 'task_voc_access'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/read/detail.ts#L57-L95
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/read/detail.ts#L57-L95
       }
       task_voc_source_check = component 'canReadVocAsSource' {
         description '신고자는 바로 허용하고, 그 외에는 VOC 관리 시스템의 voc.read 권한을 확인합니다.'
@@ -1335,7 +1335,7 @@ model {
           catalogId 'task_voc_source_check'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/authorization.ts#L68-L86
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/authorization.ts#L68-L86
       }
       task_lock_source_voc = component 'selectVocForUpdate' {
         style { color trace-backend; shape rectangle }
@@ -1343,7 +1343,7 @@ model {
           catalogId 'task_lock_source_voc'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/repo.ts#L43-L80
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/repo.ts#L43-L80
       }
       task_task_lock = component 'lockTaskById' {
         style { color trace-backend; shape rectangle }
@@ -1351,7 +1351,7 @@ model {
           catalogId 'task_task_lock'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L141-L155
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L141-L155
       }
       task_status_repo = component 'updateTaskStatus' {
         style { color trace-backend; shape rectangle }
@@ -1359,7 +1359,7 @@ model {
           catalogId 'task_status_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L157-L171
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L157-L171
       }
       task_comment_repo = component 'insertTaskComment' {
         style { color trace-backend; shape rectangle }
@@ -1367,7 +1367,7 @@ model {
           catalogId 'task_comment_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/repo.ts#L192-L218
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/repo.ts#L192-L218
       }
       task_check_manage = component 'checkFindingManage' {
         style { color trace-backend; shape rectangle }
@@ -1375,7 +1375,7 @@ model {
           catalogId 'task_check_manage'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/findings/authorization.ts#L80-L99
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/findings/authorization.ts#L80-L99
       }
       task_capability_loader = component 'loadDenyAndGrantRows' {
         style { color trace-backend; shape rectangle }
@@ -1383,7 +1383,7 @@ model {
           catalogId 'task_capability_loader'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L411-L445
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L411-L445
       }
       task_release_links = component 'selectEligibleVocLinksForReleasedTask' {
         style { color trace-backend; shape rectangle }
@@ -1391,7 +1391,7 @@ model {
           catalogId 'task_release_links'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/entity-links/repo.ts#L54-L77
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/entity-links/repo.ts#L54-L77
       }
       task_release_queue = component 'enqueueReleasedTaskReviewCandidates' {
         style { color trace-backend; shape rectangle }
@@ -1399,7 +1399,7 @@ model {
           catalogId 'task_release_queue'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/jobs/released-review-candidates-contract.ts#L3-L20
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/jobs/released-review-candidates-contract.ts#L3-L20
       }
       task_recovery_truth = component 'ownerRecoveryTruthReaders' {
         style { color trace-backend; shape rectangle }
@@ -1407,7 +1407,7 @@ model {
           catalogId 'task_recovery_truth'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/dashboard/truth.ts#L16-L72
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/dashboard/truth.ts#L16-L72
       }
       task_voc_scope = component 'resolveCapabilityScope' {
         style { color trace-backend; shape rectangle }
@@ -1415,8 +1415,8 @@ model {
           catalogId 'task_voc_scope'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L620-L636
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L639-L679
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L620-L636
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L639-L679
       }
       survey_list_operation = component 'GET /surveys' {
         style { color trace-api; shape component }
@@ -1424,7 +1424,7 @@ model {
           catalogId 'survey_list_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/routes.ts#L146-L159
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/routes.ts#L146-L159
       }
       survey_list_handler = component 'Fastify list handler' {
         style { color trace-api; shape component }
@@ -1432,7 +1432,7 @@ model {
           catalogId 'survey_list_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/routes.ts#L146-L159
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/routes.ts#L146-L159
       }
       survey_list_service = component 'listSurvey' {
         style { color trace-backend; shape rectangle }
@@ -1440,7 +1440,7 @@ model {
           catalogId 'survey_list_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/authoring.ts#L1184-L1193
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/authoring.ts#L1184-L1193
       }
       survey_form_operation = component 'GET /surveys/:id/form' {
         style { color trace-api; shape component }
@@ -1448,7 +1448,7 @@ model {
           catalogId 'survey_form_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/routes.ts#L210-L214
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/routes.ts#L210-L214
       }
       survey_form_handler = component 'Fastify form handler' {
         style { color trace-api; shape component }
@@ -1456,7 +1456,7 @@ model {
           catalogId 'survey_form_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/routes.ts#L210-L214
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/routes.ts#L210-L214
       }
       survey_form_service = component 'getRespondentForm' {
         style { color trace-backend; shape rectangle }
@@ -1464,7 +1464,7 @@ model {
           catalogId 'survey_form_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/authoring.ts#L1074-L1114
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/authoring.ts#L1074-L1114
       }
       survey_submit_operation = component 'POST /surveys/:id/responses' {
         style { color trace-api; shape component }
@@ -1472,7 +1472,7 @@ model {
           catalogId 'survey_submit_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/routes.ts#L428-L445
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/routes.ts#L428-L445
       }
       survey_submit_handler = component 'Fastify submit handler' {
         style { color trace-api; shape component }
@@ -1480,7 +1480,7 @@ model {
           catalogId 'survey_submit_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/routes.ts#L428-L445
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/routes.ts#L428-L445
       }
       survey_submit_service = component 'submitResponse' {
         style { color trace-backend; shape rectangle }
@@ -1488,7 +1488,7 @@ model {
           catalogId 'survey_submit_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/authoring.ts#L1115-L1183
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/authoring.ts#L1115-L1183
       }
       survey_list_scope = component 'actorSurveyReadScope' {
         style { color trace-backend; shape rectangle }
@@ -1496,7 +1496,7 @@ model {
           catalogId 'survey_list_scope'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/authorization.ts#L14-L25
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/authorization.ts#L14-L25
       }
       survey_candidate_systems = component 'listSurveyManagedSystemIds' {
         style { color trace-backend; shape rectangle }
@@ -1504,7 +1504,7 @@ model {
           catalogId 'survey_candidate_systems'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo-read.ts#L370-L375
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo-read.ts#L370-L375
       }
       survey_readable_systems = component 'readableSurveySystems' {
         style { color trace-backend; shape rectangle }
@@ -1512,7 +1512,7 @@ model {
           catalogId 'survey_readable_systems'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/authorization.ts#L47-L55
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/authorization.ts#L47-L55
       }
       survey_read_decision = component 'surveyReadDecision' {
         description '명시적 거부를 먼저 유지하고 나머지 Admin 판정을 허용합니다.'
@@ -1521,7 +1521,7 @@ model {
           catalogId 'survey_read_decision'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/authorization.ts#L57-L64
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/authorization.ts#L57-L64
       }
       survey_check_across = component 'checkCapabilityAcross' {
         style { color trace-backend; shape rectangle }
@@ -1529,7 +1529,7 @@ model {
           catalogId 'survey_check_across'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L145-L158
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L145-L158
       }
       survey_check_across_method = component 'CheckService.checkCapabilityAcross' {
         style { color trace-backend; shape rectangle }
@@ -1537,7 +1537,7 @@ model {
           catalogId 'survey_check_across_method'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L246-L259
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L246-L259
       }
       survey_load_capability_rows = component 'loadCapabilityRows' {
         style { color trace-backend; shape rectangle }
@@ -1545,7 +1545,7 @@ model {
           catalogId 'survey_load_capability_rows'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L217-L219
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L217-L219
       }
       survey_scope_adapter = component 'actorScopeForCapability' {
         style { color trace-backend; shape rectangle }
@@ -1553,7 +1553,7 @@ model {
           catalogId 'survey_scope_adapter'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/scope-service.ts#L38-L48
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/scope-service.ts#L38-L48
       }
       survey_list_repo = component 'listSurveys' {
         style { color trace-backend; shape rectangle }
@@ -1561,7 +1561,7 @@ model {
           catalogId 'survey_list_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo-read.ts#L336-L359
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo-read.ts#L336-L359
       }
       survey_list_predicates = component 'surveyListPredicates' {
         style { color trace-backend; shape rectangle }
@@ -1569,7 +1569,7 @@ model {
           catalogId 'survey_list_predicates'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo-read.ts#L314-L334
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo-read.ts#L314-L334
       }
       survey_find_repo = component 'findSurvey' {
         style { color trace-backend; shape rectangle }
@@ -1577,7 +1577,7 @@ model {
           catalogId 'survey_find_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo-read.ts#L308-L313
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo-read.ts#L308-L313
       }
       survey_questions_repo = component 'listQuestions' {
         style { color trace-backend; shape rectangle }
@@ -1585,7 +1585,7 @@ model {
           catalogId 'survey_questions_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo-read.ts#L376-L381
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo-read.ts#L376-L381
       }
       survey_answerable_repo = component 'actorCanAnswerSurvey' {
         style { color trace-backend; shape rectangle }
@@ -1593,7 +1593,7 @@ model {
           catalogId 'survey_answerable_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo-read.ts#L210-L226
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo-read.ts#L210-L226
       }
       survey_validate_answers = component 'validateResponseAnswers' {
         style { color trace-backend; shape rectangle }
@@ -1601,7 +1601,7 @@ model {
           catalogId 'survey_validate_answers'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/authoring.ts#L290-L343
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/authoring.ts#L290-L343
       }
       survey_lock_repo = component 'lockSurvey' {
         style { color trace-backend; shape rectangle }
@@ -1609,7 +1609,7 @@ model {
           catalogId 'survey_lock_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo.ts#L7-L16
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo.ts#L7-L16
       }
       survey_lock_questions_repo = component 'lockQuestions' {
         style { color trace-backend; shape rectangle }
@@ -1617,7 +1617,7 @@ model {
           catalogId 'survey_lock_questions_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo.ts#L17-L26
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo.ts#L17-L26
       }
       survey_response_repo = component 'insertResponse' {
         style { color trace-backend; shape rectangle }
@@ -1625,7 +1625,7 @@ model {
           catalogId 'survey_response_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo.ts#L109-L124
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo.ts#L109-L124
       }
       survey_answers_repo = component 'insertResponseAnswers' {
         style { color trace-backend; shape rectangle }
@@ -1633,7 +1633,7 @@ model {
           catalogId 'survey_answers_repo'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/repo.ts#L126-L150
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/repo.ts#L126-L150
       }
       survey_follow_up_lateral = component 'surveyFollowUpStateLateral' {
         style { color trace-backend; shape rectangle }
@@ -1641,7 +1641,7 @@ model {
           catalogId 'survey_follow_up_lateral'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/surveys/follow-up-sql.ts#L4-L7
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/surveys/follow-up-sql.ts#L4-L7
       }
       permreq_create_operation = component 'POST /permission-requests' {
         style { color trace-api; shape component }
@@ -1649,7 +1649,7 @@ model {
           catalogId 'permreq_create_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/routes.ts#L298-L336
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/routes.ts#L298-L336
       }
       permreq_create_handler = component 'Fastify create handler' {
         style { color trace-api; shape component }
@@ -1657,7 +1657,7 @@ model {
           catalogId 'permreq_create_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/routes.ts#L306-L336
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/routes.ts#L306-L336
       }
       permreq_detail_operation = component 'GET /permissions/requests/:id' {
         style { color trace-api; shape component }
@@ -1665,7 +1665,7 @@ model {
           catalogId 'permreq_detail_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/routes.ts#L483-L505
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/routes.ts#L483-L505
       }
       permreq_detail_handler = component 'Fastify detail handler' {
         style { color trace-api; shape component }
@@ -1673,7 +1673,7 @@ model {
           catalogId 'permreq_detail_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/routes.ts#L492-L505
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/routes.ts#L492-L505
       }
       permreq_decision_operation = component 'POST /permissions/requests/:id/{approve|reject|need-more-info|deny}' {
         style { color trace-api; shape component }
@@ -1681,7 +1681,7 @@ model {
           catalogId 'permreq_decision_operation'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/routes.ts#L780-L860
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/routes.ts#L780-L860
       }
       permreq_decision_handler = component 'Fastify decision handler' {
         style { color trace-api; shape component }
@@ -1689,7 +1689,7 @@ model {
           catalogId 'permreq_decision_handler'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/routes.ts#L830-L860
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/routes.ts#L830-L860
       }
       permreq_create_service = component 'createRequest' {
         style { color trace-backend; shape rectangle }
@@ -1697,7 +1697,7 @@ model {
           catalogId 'permreq_create_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/request-service.ts#L278-L319
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/request-service.ts#L278-L319
       }
       permreq_insert_request = component 'insertRequest' {
         style { color trace-backend; shape rectangle }
@@ -1705,7 +1705,7 @@ model {
           catalogId 'permreq_insert_request'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/request-service.ts#L132-L276
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/request-service.ts#L132-L276
       }
       permreq_recipients = component 'listWorkspaceAdminActorIds' {
         style { color trace-backend; shape rectangle }
@@ -1713,7 +1713,7 @@ model {
           catalogId 'permreq_recipients'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/auth/actor-lookup.ts#L41-L47
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/auth/actor-lookup.ts#L41-L47
       }
       permreq_validate_scope = component 'validateSupportedScope' {
         style { color trace-backend; shape rectangle }
@@ -1721,7 +1721,7 @@ model {
           catalogId 'permreq_validate_scope'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L110-L187
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L110-L187
       }
       permreq_scope_candidates = component 'supportedScopeCandidates' {
         style { color trace-backend; shape rectangle }
@@ -1729,7 +1729,7 @@ model {
           catalogId 'permreq_scope_candidates'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L45-L95
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L45-L95
       }
       permreq_system_ids = component 'allManagedSystemIds' {
         style { color trace-backend; shape rectangle }
@@ -1737,7 +1737,7 @@ model {
           catalogId 'permreq_system_ids'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/managed-systems/read-projections.ts#L9-L17
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/managed-systems/read-projections.ts#L9-L17
       }
       permreq_assert_no_deny = component 'assertNoOverlappingDeny' {
         style { color trace-backend; shape rectangle }
@@ -1745,7 +1745,7 @@ model {
           catalogId 'permreq_assert_no_deny'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/deny-overlap.ts#L30-L41
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/deny-overlap.ts#L30-L41
       }
       permreq_overlapping_denies = component 'overlappingDenies' {
         style { color trace-backend; shape rectangle }
@@ -1753,7 +1753,7 @@ model {
           catalogId 'permreq_overlapping_denies'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/deny-overlap.ts#L8-L28
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/deny-overlap.ts#L8-L28
       }
       permreq_covering_grant = component 'findCoveringSiteGrant' {
         style { color trace-backend; shape rectangle }
@@ -1761,7 +1761,7 @@ model {
           catalogId 'permreq_covering_grant'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L94-L100
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L94-L100
       }
       permreq_active_site_grants = component 'activeSiteGrants' {
         style { color trace-backend; shape rectangle }
@@ -1769,8 +1769,8 @@ model {
           catalogId 'permreq_active_site_grants'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L85-L93
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/grant-predicates.ts#L5-L11
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L85-L93
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/grant-predicates.ts#L5-L11
       }
       permreq_detail_service = component 'adminDetail' {
         style { color trace-backend; shape rectangle }
@@ -1778,7 +1778,7 @@ model {
           catalogId 'permreq_detail_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/selected-read-service.ts#L172-L346
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/selected-read-service.ts#L172-L346
       }
       permreq_review_authority = component 'reviewAuthority' {
         style { color trace-backend; shape rectangle }
@@ -1786,7 +1786,7 @@ model {
           catalogId 'permreq_review_authority'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/selected-read-service.ts#L60-L62
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/selected-read-service.ts#L60-L62
       }
       permreq_selected = component 'selected' {
         style { color trace-backend; shape rectangle }
@@ -1794,7 +1794,7 @@ model {
           catalogId 'permreq_selected'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/selected-read-service.ts#L52-L56
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/selected-read-service.ts#L52-L56
       }
       permreq_find_selected = component 'findSelected' {
         style { color trace-backend; shape rectangle }
@@ -1802,7 +1802,7 @@ model {
           catalogId 'permreq_find_selected'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/selected-read-service.ts#L37-L50
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/selected-read-service.ts#L37-L50
       }
       permreq_actor_display = component 'findWorkspaceActorDisplay' {
         style { color trace-backend; shape rectangle }
@@ -1810,7 +1810,7 @@ model {
           catalogId 'permreq_actor_display'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/auth/actor-lookup.ts#L85-L109
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/auth/actor-lookup.ts#L85-L109
       }
       permreq_detail_common = component 'common' {
         style { color trace-backend; shape rectangle }
@@ -1818,7 +1818,7 @@ model {
           catalogId 'permreq_detail_common'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/selected-read-service.ts#L91-L124
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/selected-read-service.ts#L91-L124
       }
       permreq_group_origin = component 'permissionGroupOrigin' {
         style { color trace-backend; shape rectangle }
@@ -1826,7 +1826,7 @@ model {
           catalogId 'permreq_group_origin'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/group-service.ts#L61-L66
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/group-service.ts#L61-L66
       }
       permreq_task_source = component 'permissionTaskSourceSummary' {
         style { color trace-backend; shape rectangle }
@@ -1834,7 +1834,7 @@ model {
           catalogId 'permreq_task_source'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/tasks/permission-source-projection.ts#L8-L42
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/tasks/permission-source-projection.ts#L8-L42
       }
       permreq_voc_source = component 'permissionVocSourceSummary' {
         style { color trace-backend; shape rectangle }
@@ -1842,7 +1842,7 @@ model {
           catalogId 'permreq_voc_source'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/permission-source-projection.ts#L8-L38
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/permission-source-projection.ts#L8-L38
       }
       permreq_voc_read_scope = component 'actorReadScope' {
         style { color trace-backend; shape rectangle }
@@ -1850,7 +1850,7 @@ model {
           catalogId 'permreq_voc_read_scope'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/authorization.ts#L92-L94
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/authorization.ts#L92-L94
       }
       permreq_voc_visible = component 'isVocVisibleToActor' {
         style { color trace-backend; shape rectangle }
@@ -1858,7 +1858,7 @@ model {
           catalogId 'permreq_voc_visible'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/voc/authorization.ts#L141-L147
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/voc/authorization.ts#L141-L147
       }
       permreq_detail_scope = component 'CheckService.capabilityScope' {
         style { color trace-backend; shape rectangle }
@@ -1866,7 +1866,7 @@ model {
           catalogId 'permreq_detail_scope'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L261-L272
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L261-L272
       }
       permreq_module_bypass = component 'applyAdminModuleBypass' {
         style { color trace-backend; shape rectangle }
@@ -1874,7 +1874,7 @@ model {
           catalogId 'permreq_module_bypass'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L701-L724
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L701-L724
       }
       permreq_detail_scope_admin_return = component 'Admin · 전체 범위 조기 반환' {
         style { color trace-backend; shape rectangle }
@@ -1882,7 +1882,7 @@ model {
           catalogId 'permreq_detail_scope_admin_return'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L628-L630
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L628-L630
       }
       permreq_detail_actions = component 'allowed_actions' {
         style { color trace-backend; shape rectangle }
@@ -1890,7 +1890,7 @@ model {
           catalogId 'permreq_detail_actions'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/selected-read-service.ts#L187-L342
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/selected-read-service.ts#L187-L342
       }
       permreq_decision_service = component 'decide' {
         style { color trace-backend; shape rectangle }
@@ -1898,7 +1898,7 @@ model {
           catalogId 'permreq_decision_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L84-L475
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L84-L475
       }
       permreq_approve_service = component 'approveRequest' {
         style { color trace-backend; shape rectangle }
@@ -1906,7 +1906,7 @@ model {
           catalogId 'permreq_approve_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L539-L544
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L539-L544
       }
       permreq_reject_service = component 'rejectRequest' {
         style { color trace-backend; shape rectangle }
@@ -1914,7 +1914,7 @@ model {
           catalogId 'permreq_reject_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L545-L550
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L545-L550
       }
       permreq_info_service = component 'needMoreInfoRequest' {
         style { color trace-backend; shape rectangle }
@@ -1922,7 +1922,7 @@ model {
           catalogId 'permreq_info_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L551-L556
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L551-L556
       }
       permreq_deny_service = component 'denyRequest' {
         style { color trace-backend; shape rectangle }
@@ -1930,7 +1930,7 @@ model {
           catalogId 'permreq_deny_service'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L557-L562
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L557-L562
       }
       permreq_decision_gate = component 'workspace.admin 재확인' {
         style { color trace-backend; shape rectangle }
@@ -1938,7 +1938,7 @@ model {
           catalogId 'permreq_decision_gate'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L98-L137
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L98-L137
       }
       permreq_decision_revision = component '상태·리비전 잠금' {
         style { color trace-backend; shape rectangle }
@@ -1946,7 +1946,7 @@ model {
           catalogId 'permreq_decision_revision'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L79-L181
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L79-L181
       }
       permreq_decision_update = component '요청 상태·리비전 저장' {
         style { color trace-backend; shape rectangle }
@@ -1954,7 +1954,7 @@ model {
           catalogId 'permreq_decision_update'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L323-L387
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L323-L387
       }
       permreq_self_approval_policy = component '자체 승인 정책' {
         style { color trace-backend; shape rectangle }
@@ -1962,7 +1962,7 @@ model {
           catalogId 'permreq_self_approval_policy'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L188-L215
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L188-L215
       }
       permreq_settings_read = component 'getResolvedWorkspaceSettings' {
         style { color trace-backend; shape rectangle }
@@ -1970,7 +1970,7 @@ model {
           catalogId 'permreq_settings_read'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/workspace-settings/service.ts#L48-L60
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/workspace-settings/service.ts#L48-L60
       }
       permreq_settings_find = component 'findWorkspaceSettings' {
         style { color trace-backend; shape rectangle }
@@ -1978,7 +1978,7 @@ model {
           catalogId 'permreq_settings_find'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/workspace-settings/repo.ts#L36-L48
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/workspace-settings/repo.ts#L36-L48
       }
       permreq_settings_write = component 'getResolvedWorkspaceSettingsForUpdate' {
         style { color trace-backend; shape rectangle }
@@ -1986,7 +1986,7 @@ model {
           catalogId 'permreq_settings_write'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/workspace-settings/service.ts#L62-L73
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/workspace-settings/service.ts#L62-L73
       }
       permreq_settings_lock = component 'ensureAndLockWorkspaceSettings' {
         style { color trace-backend; shape rectangle }
@@ -1994,7 +1994,7 @@ model {
           catalogId 'permreq_settings_lock'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/workspace-settings/repo.ts#L50-L68
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/workspace-settings/repo.ts#L50-L68
       }
       permreq_grant_writer = component 'writePermissionGrant' {
         style { color trace-backend; shape rectangle }
@@ -2002,7 +2002,7 @@ model {
           catalogId 'permreq_grant_writer'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/grant-command.ts#L17-L108
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/grant-command.ts#L17-L108
       }
       permreq_scope_narrowing = component 'assertScopeNarrowing' {
         style { color trace-backend; shape rectangle }
@@ -2010,7 +2010,7 @@ model {
           catalogId 'permreq_scope_narrowing'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L45-L51
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L45-L51
       }
       permreq_approval_managed_system_check = component '승인 관리 시스템 검증' {
         style { color trace-backend; shape rectangle }
@@ -2018,7 +2018,7 @@ model {
           catalogId 'permreq_approval_managed_system_check'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L267-L296
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L267-L296
       }
       permreq_deny_insert = component '명시적 거부 추가' {
         style { color trace-backend; shape rectangle }
@@ -2026,7 +2026,7 @@ model {
           catalogId 'permreq_deny_insert'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L352-L367
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L352-L367
       }
       permreq_review_response = component '거절·추가 정보 요청 입력 검증' {
         style { color trace-backend; shape rectangle }
@@ -2034,7 +2034,7 @@ model {
           catalogId 'permreq_review_response'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/decision-service.ts#L186-L235
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/decision-service.ts#L186-L235
       }
       permreq_explicit_deny = component 'decideFromRows' {
         style { color trace-backend; shape rectangle }
@@ -2042,7 +2042,7 @@ model {
           catalogId 'permreq_explicit_deny'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L528-L568
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/modules/permissions/check-service.ts#L528-L568
       }
     }
     postgresql = store 'PostgreSQL' {
@@ -2051,14 +2051,14 @@ model {
         catalogId 'postgresql'
         evidenceStatus 'verified'
       }
-      link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/client.ts#L51-L70
+      link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/client.ts#L51-L70
       findings = object 'finding.findings' {
         style { color trace-database; shape storage }
         metadata {
           catalogId 'findings'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/finding.ts#L15-L92
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/finding.ts#L15-L92
       }
       finding_comments = object 'finding.finding_comments' {
         style { color trace-database; shape storage }
@@ -2066,7 +2066,7 @@ model {
           catalogId 'finding_comments'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/finding.ts#L94-L132
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/finding.ts#L94-L132
       }
       evidence_highlights = object 'finding.evidence_highlights' {
         style { color trace-database; shape storage }
@@ -2074,7 +2074,7 @@ model {
           catalogId 'evidence_highlights'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/finding.ts#L134-L184
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/finding.ts#L134-L184
       }
       audit_log = object 'core.audit_log' {
         style { color trace-database; shape storage }
@@ -2082,7 +2082,7 @@ model {
           catalogId 'audit_log'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/core.ts#L250-L256
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/core.ts#L250-L256
       }
       idempotency_keys = object 'core.idempotency_keys' {
         style { color trace-database; shape storage }
@@ -2090,7 +2090,7 @@ model {
           catalogId 'idempotency_keys'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/core.ts#L592-L603
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/core.ts#L592-L603
       }
       entity_links_app = object 'core.entity_links_app' {
         style { color trace-database; shape storage }
@@ -2098,7 +2098,7 @@ model {
           catalogId 'entity_links_app'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0064_canonical_read_boundary.sql#L20-L35
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/migrations/0064_canonical_read_boundary.sql#L20-L35
       }
       workspaces = object 'core.workspaces' {
         style { color trace-database; shape storage }
@@ -2114,7 +2114,7 @@ model {
           catalogId 'actors'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/core.ts#L97-L105
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/core.ts#L97-L105
       }
       teams = object 'core.teams' {
         style { color trace-database; shape storage }
@@ -2122,7 +2122,7 @@ model {
           catalogId 'teams'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/core.ts#L374-L382
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/core.ts#L374-L382
       }
       managed_systems = object 'core.managed_systems' {
         style { color trace-database; shape storage }
@@ -2130,7 +2130,7 @@ model {
           catalogId 'managed_systems'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/core.ts#L402-L413
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/core.ts#L402-L413
       }
       analytics_areas = object 'core.analytics_areas' {
         style { color trace-database; shape storage }
@@ -2138,7 +2138,7 @@ model {
           catalogId 'analytics_areas'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/core.ts#L460-L470
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/core.ts#L460-L470
       }
       entity_links = object 'core.entity_links' {
         style { color trace-database; shape storage }
@@ -2146,7 +2146,7 @@ model {
           catalogId 'entity_links'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/core.ts#L494-L506
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/core.ts#L494-L506
       }
       milestones = object 'task.milestones' {
         style { color trace-database; shape storage }
@@ -2170,7 +2170,7 @@ model {
           catalogId 'recovery_identities'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/dashboard.ts#L17-L22
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/dashboard.ts#L17-L22
       }
       recovery_history = object 'dashboard.recovery_history' {
         style { color trace-database; shape storage }
@@ -2178,7 +2178,7 @@ model {
           catalogId 'recovery_history'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/dashboard.ts#L47-L53
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/dashboard.ts#L47-L53
       }
       outcome_identities = object 'survey.outcome_recovery_identities' {
         style { color trace-database; shape storage }
@@ -2202,7 +2202,7 @@ model {
           catalogId 'permission_grants'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/permission.ts#L95-L108
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/permission.ts#L95-L108
       }
       permission_denies = object 'permission.permission_denies' {
         style { color trace-database; shape storage }
@@ -2210,7 +2210,7 @@ model {
           catalogId 'permission_denies'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/permission.ts#L150-L164
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/permission.ts#L150-L164
       }
       voc_vocs = object 'voc.vocs' {
         style { color trace-database; shape storage }
@@ -2218,7 +2218,7 @@ model {
           catalogId 'voc_vocs'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/voc.ts#L53-L87
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/voc.ts#L53-L87
       }
       voc_attachments = object 'voc.voc_attachments' {
         style { color trace-database; shape storage }
@@ -2226,7 +2226,7 @@ model {
           catalogId 'voc_attachments'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/voc.ts#L427-L455
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/voc.ts#L427-L455
       }
       voc_public_updates = object 'voc.voc_public_updates' {
         style { color trace-database; shape storage }
@@ -2234,7 +2234,7 @@ model {
           catalogId 'voc_public_updates'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/voc.ts#L289-L305
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/voc.ts#L289-L305
       }
       voc_reporter_replies = object 'voc.voc_reporter_replies' {
         style { color trace-database; shape storage }
@@ -2242,7 +2242,7 @@ model {
           catalogId 'voc_reporter_replies'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/voc.ts#L386-L407
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/voc.ts#L386-L407
       }
       voc_internal_comments = object 'voc.voc_internal_comments' {
         style { color trace-database; shape storage }
@@ -2250,7 +2250,7 @@ model {
           catalogId 'voc_internal_comments'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/voc.ts#L409-L425
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/voc.ts#L409-L425
       }
       voc_reporter_transitions = object 'voc.reporter_facing_status_transitions' {
         style { color trace-database; shape storage }
@@ -2258,7 +2258,7 @@ model {
           catalogId 'voc_reporter_transitions'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/voc.ts#L518-L533
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/voc.ts#L518-L533
       }
       voc_permission_decisions_seed = object 'voc.voc_permission_decisions_seed_fixture' {
         style { color trace-database; shape storage }
@@ -2266,7 +2266,7 @@ model {
           catalogId 'voc_permission_decisions_seed'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/voc.ts#L507-L517
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/voc.ts#L507-L517
       }
       task_tasks_table = object 'task.tasks' {
         style { color trace-database; shape storage }
@@ -2274,7 +2274,7 @@ model {
           catalogId 'task_tasks_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/task.ts#L63-L90
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/task.ts#L63-L90
       }
       task_comments_table = object 'task.task_comments' {
         style { color trace-database; shape storage }
@@ -2282,7 +2282,7 @@ model {
           catalogId 'task_comments_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/task.ts#L130-L148
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/task.ts#L130-L148
       }
       task_requests_table = object 'task_request.task_requests' {
         style { color trace-database; shape storage }
@@ -2290,7 +2290,7 @@ model {
           catalogId 'task_requests_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/task-request.ts#L8-L27
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/task-request.ts#L8-L27
       }
       task_jobs_table = object 'pgboss.job / job_common' {
         style { color trace-database; shape storage }
@@ -2298,7 +2298,7 @@ model {
           catalogId 'task_jobs_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0002_dapper_pgboss.sql#L205-L209
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/migrations/0002_dapper_pgboss.sql#L205-L209
       }
       task_queue_table = object 'pgboss.queue' {
         style { color trace-database; shape storage }
@@ -2306,7 +2306,7 @@ model {
           catalogId 'task_queue_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0032_task_released_review_candidates.sql#L73-L81
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/migrations/0032_task_released_review_candidates.sql#L73-L81
       }
       survey_surveys_table = object 'survey.surveys' {
         style { color trace-database; shape storage }
@@ -2314,7 +2314,7 @@ model {
           catalogId 'survey_surveys_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/survey.ts#L23-L73
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/survey.ts#L23-L73
       }
       survey_questions_table = object 'survey.survey_questions' {
         style { color trace-database; shape storage }
@@ -2322,7 +2322,7 @@ model {
           catalogId 'survey_questions_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/survey.ts#L76-L130
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/survey.ts#L76-L130
       }
       survey_responses_table = object 'survey.survey_responses' {
         style { color trace-database; shape storage }
@@ -2330,7 +2330,7 @@ model {
           catalogId 'survey_responses_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/survey.ts#L132-L157
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/survey.ts#L132-L157
       }
       survey_answers_table = object 'survey.survey_response_answers' {
         style { color trace-database; shape storage }
@@ -2338,7 +2338,7 @@ model {
           catalogId 'survey_answers_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/survey.ts#L159-L193
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/survey.ts#L159-L193
       }
       survey_workspace_settings = object 'core.workspace_settings' {
         style { color trace-database; shape storage }
@@ -2346,7 +2346,7 @@ model {
           catalogId 'survey_workspace_settings'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/core.ts#L62-L90
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/core.ts#L62-L90
       }
       survey_follow_up_decisions_table = object 'survey.outcome_follow_up_decisions' {
         style { color trace-database; shape storage }
@@ -2354,7 +2354,7 @@ model {
           catalogId 'survey_follow_up_decisions_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/survey.ts#L236-L277
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/survey.ts#L236-L277
       }
       survey_answerable_sql = object 'survey.read_my_answerable_surveys' {
         style { color trace-database; shape storage }
@@ -2362,7 +2362,7 @@ model {
           catalogId 'survey_answerable_sql'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0056_survey_answerable_list.sql#L33-L54
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/migrations/0056_survey_answerable_list.sql#L33-L54
       }
       survey_follow_up_classifier = object 'survey.read_outcome_follow_up_survey_state' {
         style { color trace-database; shape storage }
@@ -2370,7 +2370,7 @@ model {
           catalogId 'survey_follow_up_classifier'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/migrations/0053_outcome_follow_up_read.sql#L46-L138
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/migrations/0053_outcome_follow_up_read.sql#L46-L138
       }
       permreq_requests_table = object 'permission.permission_requests' {
         style { color trace-database; shape storage }
@@ -2378,7 +2378,7 @@ model {
           catalogId 'permreq_requests_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/permission.ts#L177-L211
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/permission.ts#L177-L211
       }
       permreq_groups_table = object 'permission.permission_groups' {
         style { color trace-database; shape storage }
@@ -2386,7 +2386,7 @@ model {
           catalogId 'permreq_groups_table'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/db/schema/permission.ts#L29-L45
+        link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/apps/platform-api/src/db/schema/permission.ts#L29-L45
       }
     }
     storybook = external 'Storybook' {
@@ -2395,7 +2395,7 @@ model {
         catalogId 'storybook'
         evidenceStatus 'verified'
       }
-      link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/.github/workflows/pages.yml#L42-L53
+      link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/.github/workflows/pages.yml#L42-L53
     }
   }
   analytics = external '사내 분석 서버 (미추적)' {
@@ -2404,7 +2404,7 @@ model {
       catalogId 'analytics'
       evidenceStatus 'unknown'
     }
-    link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md#L6-L9
+    link https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md#L6-L9
   }
 
   platform.platform_web -> platform.platform_api '호출'
