@@ -21,7 +21,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "inbox_route",
+      "id": "voc_inbox_route",
       "kind": "route",
       "title": "/flow/inbox",
       "description": "Registers the inbox page and its focus and filter keys.",
@@ -37,7 +37,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "feature_inbox",
+      "id": "voc_feature_inbox",
       "kind": "component",
       "title": "FeatureInbox",
       "description": "Renders the inbox screen and a focus-driven detail drawer.",
@@ -53,7 +53,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "inbox_screen",
+      "id": "voc_inbox_screen",
       "kind": "screen",
       "title": "InboxScreen",
       "description": "Uses inbox state to derive the list.",
@@ -69,7 +69,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_inbox_state",
+      "id": "voc_use_inbox_state",
       "kind": "component",
       "title": "useInboxState",
       "description": "Passes inbox filters and pin state to the paginated list hook.",
@@ -85,7 +85,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_voc_list_pages",
+      "id": "voc_use_voc_list_pages",
       "kind": "component",
       "title": "useVocListPages",
       "description": "Loads cursor pages with the shared list transport.",
@@ -101,7 +101,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "triage_route",
+      "id": "voc_triage_route",
       "kind": "route",
       "title": "/flow/triage",
       "description": "Registers the triage queue and its deep-link keys.",
@@ -117,7 +117,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "feature_triage",
+      "id": "voc_feature_triage",
       "kind": "component",
       "title": "FeatureTriage",
       "description": "Renders TriageScreen.",
@@ -133,7 +133,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "triage_screen",
+      "id": "voc_triage_list_screen",
       "kind": "screen",
       "title": "TriageScreen",
       "description": "Supplies triage queue data and renders VocTriageScreen.",
@@ -150,7 +150,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_triage_pages",
+      "id": "voc_use_triage_pages",
       "kind": "component",
       "title": "useTriagePages",
       "description": "Loads the first page with useVocList and fetches additional cursor pages.",
@@ -166,7 +166,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_voc_list",
+      "id": "voc_use_voc_list",
       "kind": "component",
       "title": "useVocList",
       "description": "Runs a first-page list query using fetchVocListPage.",
@@ -182,7 +182,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "fetch_voc_list_page",
+      "id": "voc_fetch_voc_list_page",
       "kind": "component",
       "title": "fetchVocListPage",
       "description": "Sends GET /vocs with the selected list view and filters.",
@@ -214,7 +214,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_voc_detail_parts",
+      "id": "voc_use_voc_detail_parts",
       "kind": "component",
       "title": "useVocDetailParts",
       "description": "Loads the selected VOC with useVocDetail.",
@@ -230,7 +230,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_voc_detail",
+      "id": "voc_use_voc_detail",
       "kind": "component",
       "title": "useVocDetail",
       "description": "Sends GET /vocs/:id for the selected VOC.",
@@ -262,7 +262,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "triage_panel",
+      "id": "voc_triage_panel",
       "kind": "component",
       "title": "TriagePanel",
       "description": "Connects the selected VOC to the triage controller and confirmation action.",
@@ -279,7 +279,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_triage_panel_controller",
+      "id": "voc_use_triage_panel_controller",
       "kind": "component",
       "title": "useTriagePanelController",
       "description": "Reads detail and submits the staged classification with updated_at.",
@@ -297,7 +297,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_triage_command",
+      "id": "voc_use_triage_command",
       "kind": "component",
       "title": "useTriageCommand",
       "description": "Runs the triage mutation through patchVocTriage.",
@@ -314,7 +314,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "patch_voc_triage",
+      "id": "voc_patch_voc_triage",
       "kind": "component",
       "title": "patchVocTriage",
       "description": "Sends the PATCH request and supplies If-Match to the API client.",
@@ -504,6 +504,7 @@
       },
       "status": "verified",
       "evidence_refs": [
+        "voc-components-list-predicate-handoff",
         "trace-repository-list-429-450",
         "trace-repository-list-123-136"
       ],
@@ -547,7 +548,7 @@
       "id": "voc_select_attachment_counts",
       "kind": "use_case",
       "title": "selectVocAttachmentCounts",
-      "description": "Counts visible attachment rows in a batch of VOC IDs.",
+      "description": "Counts non-archived attachments grouped by supplied VOC ID.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
@@ -724,7 +725,7 @@
       "id": "voc_validate_owner",
       "kind": "use_case",
       "title": "validateOwner",
-      "description": "Checks team or internal actor eligibility for the managed system.",
+      "description": "Checks that a candidate team is non-archived and belongs to the workspace. A candidate actor must be an internal workspace member with voc.triage and voc.read on the managed system.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
@@ -737,7 +738,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_find_owner_team",
+      "id": "find_owner_team",
       "kind": "use_case",
       "title": "findResponsibilityTeam",
       "description": "Reads the selected owner team in the workspace.",
@@ -753,7 +754,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_lock_owner_actor",
+      "id": "lock_owner_actor",
       "kind": "use_case",
       "title": "lockWorkspaceActor",
       "description": "Locks the selected actor row in the workspace.",
@@ -762,6 +763,7 @@
       },
       "status": "verified",
       "evidence_refs": [
+        "voc-components-shared-actor-lock",
         "voc-trace-flow-erd-225"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
@@ -818,7 +820,7 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_record_audit",
+      "id": "audit",
       "kind": "use_case",
       "title": "auditService.record",
       "description": "Inserts an audit log event using the command transaction.",
@@ -827,6 +829,7 @@
       },
       "status": "verified",
       "evidence_refs": [
+        "trace-audit-service-43-61",
         "voc-trace-flow-erd-235"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
@@ -997,7 +1000,7 @@
       "id": "managed_systems",
       "kind": "db_table",
       "title": "core.managed_systems",
-      "description": "Stores managed-system membership and lifecycle data.",
+      "description": "Stores workspace-scoped managed system records and default owner assignments.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
@@ -1124,9 +1127,9 @@
   ],
   "edges": [
     {
-      "id": "voc-contains-inbox_route",
+      "id": "voc-contains-voc_inbox_route",
       "kind": "contains",
-      "to": "inbox_route",
+      "to": "voc_inbox_route",
       "description": "The VOC menu includes inbox.",
       "from": "voc",
       "status": "verified",
@@ -1138,9 +1141,9 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc-contains-triage_route",
+      "id": "voc-contains-voc_triage_route",
       "kind": "contains",
-      "to": "triage_route",
+      "to": "voc_triage_route",
       "description": "The VOC menu includes triage.",
       "from": "voc",
       "status": "verified",
@@ -1152,11 +1155,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "inbox_route-renders-feature_inbox",
+      "id": "voc_inbox_route-renders-voc_feature_inbox",
       "kind": "renders",
-      "to": "feature_inbox",
+      "to": "voc_feature_inbox",
       "description": "Lazy-loads FeatureInbox.",
-      "from": "inbox_route",
+      "from": "voc_inbox_route",
       "status": "verified",
       "evidence_refs": [
         "voc-components-314"
@@ -1166,11 +1169,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "feature_inbox-renders-inbox_screen",
+      "id": "voc_feature_inbox-renders-voc_inbox_screen",
       "kind": "renders",
-      "to": "inbox_screen",
+      "to": "voc_inbox_screen",
       "description": "Renders the inbox screen.",
-      "from": "feature_inbox",
+      "from": "voc_feature_inbox",
       "status": "verified",
       "evidence_refs": [
         "trace-featureinbox-14-21"
@@ -1180,11 +1183,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "inbox_screen-calls-use_inbox_state",
+      "id": "voc_inbox_screen-calls-voc_use_inbox_state",
       "kind": "calls",
-      "to": "use_inbox_state",
+      "to": "voc_use_inbox_state",
       "description": "Reads inbox screen state.",
-      "from": "inbox_screen",
+      "from": "voc_inbox_screen",
       "status": "verified",
       "evidence_refs": [
         "trace-inboxscreen-66-86"
@@ -1194,11 +1197,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_inbox_state-calls-use_voc_list_pages",
+      "id": "voc_use_inbox_state-calls-voc_use_voc_list_pages",
       "kind": "calls",
-      "to": "use_voc_list_pages",
+      "to": "voc_use_voc_list_pages",
       "description": "Loads inbox pages.",
-      "from": "use_inbox_state",
+      "from": "voc_use_inbox_state",
       "status": "verified",
       "evidence_refs": [
         "trace-useinboxstate-149-163"
@@ -1208,11 +1211,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_voc_list_pages-calls-fetch_voc_list_page",
+      "id": "voc_use_voc_list_pages-calls-voc_fetch_voc_list_page",
       "kind": "calls",
-      "to": "fetch_voc_list_page",
+      "to": "voc_fetch_voc_list_page",
       "description": "Fetches the next inbox page.",
-      "from": "use_voc_list_pages",
+      "from": "voc_use_voc_list_pages",
       "status": "verified",
       "evidence_refs": [
         "trace-usevoclistpages-100-120"
@@ -1222,11 +1225,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "triage_route-renders-feature_triage",
+      "id": "voc_triage_route-renders-voc_feature_triage",
       "kind": "renders",
-      "to": "feature_triage",
+      "to": "voc_feature_triage",
       "description": "Lazy-loads FeatureTriage.",
-      "from": "triage_route",
+      "from": "voc_triage_route",
       "status": "verified",
       "evidence_refs": [
         "voc-menu-26-36"
@@ -1236,11 +1239,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "feature_triage-renders-triage_screen",
+      "id": "voc_feature_triage-renders-voc_triage_list_screen",
       "kind": "renders",
-      "to": "triage_screen",
+      "to": "voc_triage_list_screen",
       "description": "Renders the triage screen.",
-      "from": "feature_triage",
+      "from": "voc_feature_triage",
       "status": "verified",
       "evidence_refs": [
         "trace-featuretriage-5-8"
@@ -1250,11 +1253,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "triage_screen-calls-use_triage_pages",
+      "id": "voc_triage_list_screen-calls-voc_use_triage_pages",
       "kind": "calls",
-      "to": "use_triage_pages",
+      "to": "voc_use_triage_pages",
       "description": "Loads triage pages.",
-      "from": "triage_screen",
+      "from": "voc_triage_list_screen",
       "status": "verified",
       "evidence_refs": [
         "triage-screen-89-135"
@@ -1264,11 +1267,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_triage_pages-calls-use_voc_list",
+      "id": "voc_use_triage_pages-calls-voc_use_voc_list",
       "kind": "calls",
-      "to": "use_voc_list",
+      "to": "voc_use_voc_list",
       "description": "Loads the first page.",
-      "from": "use_triage_pages",
+      "from": "voc_use_triage_pages",
       "status": "verified",
       "evidence_refs": [
         "trace-usetriagepages-6-10"
@@ -1278,11 +1281,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_triage_pages-calls-fetch_voc_list_page",
+      "id": "voc_use_triage_pages-calls-voc_fetch_voc_list_page",
       "kind": "calls",
-      "to": "fetch_voc_list_page",
+      "to": "voc_fetch_voc_list_page",
       "description": "Loads additional pages.",
-      "from": "use_triage_pages",
+      "from": "voc_use_triage_pages",
       "status": "verified",
       "evidence_refs": [
         "trace-usetriagepages-16-28"
@@ -1292,11 +1295,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_voc_list-calls-fetch_voc_list_page",
+      "id": "voc_use_voc_list-calls-voc_fetch_voc_list_page",
       "kind": "calls",
-      "to": "fetch_voc_list_page",
+      "to": "voc_fetch_voc_list_page",
       "description": "Makes the first-page request.",
-      "from": "use_voc_list",
+      "from": "voc_use_voc_list",
       "status": "verified",
       "evidence_refs": [
         "trace-usevoclist-106-116"
@@ -1306,11 +1309,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "fetch_voc_list_page-calls-voc_list_operation",
+      "id": "voc_fetch_voc_list_page-calls-voc_list_operation",
       "kind": "calls",
       "to": "voc_list_operation",
       "description": "Sends the GET list request.",
-      "from": "fetch_voc_list_page",
+      "from": "voc_fetch_voc_list_page",
       "status": "verified",
       "evidence_refs": [
         "voc-components-340"
@@ -1320,11 +1323,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "feature_inbox-renders-voc_detail_drawer",
+      "id": "voc_feature_inbox-renders-voc_detail_drawer",
       "kind": "renders",
       "to": "voc_detail_drawer",
       "description": "Opens the drawer when focus is set.",
-      "from": "feature_inbox",
+      "from": "voc_feature_inbox",
       "status": "verified",
       "evidence_refs": [
         "trace-featureinbox-14-21"
@@ -1334,9 +1337,9 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_detail_drawer-calls-use_voc_detail_parts",
+      "id": "voc_detail_drawer-calls-voc_use_voc_detail_parts",
       "kind": "calls",
-      "to": "use_voc_detail_parts",
+      "to": "voc_use_voc_detail_parts",
       "description": "Loads detail drawer parts.",
       "from": "voc_detail_drawer",
       "status": "verified",
@@ -1348,11 +1351,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_voc_detail_parts-calls-use_voc_detail",
+      "id": "voc_use_voc_detail_parts-calls-voc_use_voc_detail",
       "kind": "calls",
-      "to": "use_voc_detail",
+      "to": "voc_use_voc_detail",
       "description": "Loads the focused VOC.",
-      "from": "use_voc_detail_parts",
+      "from": "voc_use_voc_detail_parts",
       "status": "verified",
       "evidence_refs": [
         "trace-usevocdetailparts-70-77"
@@ -1362,11 +1365,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "triage_screen-renders-voc_triage_screen",
+      "id": "voc_triage_list_screen-renders-voc_triage_screen",
       "kind": "renders",
       "to": "voc_triage_screen",
       "description": "Passes queue data to the triage screen body.",
-      "from": "triage_screen",
+      "from": "voc_triage_list_screen",
       "status": "verified",
       "evidence_refs": [
         "trace-triagescreen-301-304"
@@ -1376,9 +1379,9 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_triage_screen-renders-triage_panel",
+      "id": "voc_triage_screen-renders-voc_triage_panel",
       "kind": "renders",
-      "to": "triage_panel",
+      "to": "voc_triage_panel",
       "description": "Renders a panel for the selected VOC.",
       "from": "voc_triage_screen",
       "status": "verified",
@@ -1390,11 +1393,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "triage_panel-calls-use_triage_panel_controller",
+      "id": "voc_triage_panel-calls-voc_use_triage_panel_controller",
       "kind": "calls",
-      "to": "use_triage_panel_controller",
+      "to": "voc_use_triage_panel_controller",
       "description": "Initializes the controller for the selected VOC.",
-      "from": "triage_panel",
+      "from": "voc_triage_panel",
       "status": "verified",
       "evidence_refs": [
         "voc-components-341"
@@ -1404,11 +1407,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_triage_panel_controller-calls-use_voc_detail",
+      "id": "voc_use_triage_panel_controller-calls-voc_use_voc_detail",
       "kind": "calls",
-      "to": "use_voc_detail",
+      "to": "voc_use_voc_detail",
       "description": "Queries detail for the active VOC.",
-      "from": "use_triage_panel_controller",
+      "from": "voc_use_triage_panel_controller",
       "status": "verified",
       "evidence_refs": [
         "trace-usetriagepanelcontroller-53-63"
@@ -1418,11 +1421,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_voc_detail-calls-voc_detail_operation",
+      "id": "voc_use_voc_detail-calls-voc_detail_operation",
       "kind": "calls",
       "to": "voc_detail_operation",
       "description": "Sends the GET detail request.",
-      "from": "use_voc_detail",
+      "from": "voc_use_voc_detail",
       "status": "verified",
       "evidence_refs": [
         "trace-usevocdetail-8-21"
@@ -1432,11 +1435,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_triage_panel_controller-calls-use_triage_command",
+      "id": "voc_use_triage_panel_controller-calls-voc_use_triage_command",
       "kind": "calls",
-      "to": "use_triage_command",
+      "to": "voc_use_triage_command",
       "description": "Configures and commits the staged triage update.",
-      "from": "use_triage_panel_controller",
+      "from": "voc_use_triage_panel_controller",
       "status": "verified",
       "evidence_refs": [
         "trace-usetriagepanelcontroller-131-142",
@@ -1447,11 +1450,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "use_triage_command-calls-patch_voc_triage",
+      "id": "voc_use_triage_command-calls-voc_patch_voc_triage",
       "kind": "calls",
-      "to": "patch_voc_triage",
+      "to": "voc_patch_voc_triage",
       "description": "Runs the mutation transport.",
-      "from": "use_triage_command",
+      "from": "voc_use_triage_command",
       "status": "verified",
       "evidence_refs": [
         "trace-usetriagecommand-103-118"
@@ -1461,11 +1464,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "patch_voc_triage-calls-voc_patch_operation",
+      "id": "voc_patch_voc_triage-calls-voc_patch_operation",
       "kind": "calls",
       "to": "voc_patch_operation",
       "description": "Sends the PATCH request with If-Match.",
-      "from": "patch_voc_triage",
+      "from": "voc_patch_voc_triage",
       "status": "verified",
       "evidence_refs": [
         "trace-triage-transport-22-29"
@@ -1814,9 +1817,9 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_update_voc-calls-voc_record_audit",
+      "id": "voc_update_voc-calls-audit",
       "kind": "calls",
-      "to": "voc_record_audit",
+      "to": "audit",
       "description": "Records audit events according to the applied changes.",
       "from": "voc_update_voc",
       "status": "verified",
@@ -1917,24 +1920,26 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "permission_check-calls-voc_load_grants_and_denies",
-      "kind": "calls",
+      "id": "permission_check-depends_on-voc_load_grants_and_denies",
+      "kind": "depends_on",
       "to": "voc_load_grants_and_denies",
-      "description": "Loads grant and deny rows on a cache miss.",
+      "description": "Delegates through loadCapabilityRows to loadDenyAndGrantRows on the supplied VOC transaction. Read-only checks can supply a row reader when no transaction is present.",
       "from": "permission_check",
       "status": "verified",
       "evidence_refs": [
-        "voc-components-356"
+        "voc-components-356",
+        "voc-auth-149-184",
+        "voc-components-358"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_validate_owner-calls-voc_find_owner_team",
+      "id": "voc_validate_owner-calls-find_owner_team",
       "kind": "calls",
-      "to": "voc_find_owner_team",
-      "description": "Checks the specified owner team.",
+      "to": "find_owner_team",
+      "description": "Looks up the candidate team in the workspace for the archive-status check.",
       "from": "voc_validate_owner",
       "status": "verified",
       "evidence_refs": [
@@ -1945,9 +1950,9 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_validate_owner-calls-voc_lock_owner_actor",
+      "id": "voc_validate_owner-calls-lock_owner_actor",
       "kind": "calls",
-      "to": "voc_lock_owner_actor",
+      "to": "lock_owner_actor",
       "description": "Locks the requested owner actor for the update.",
       "from": "voc_validate_owner",
       "status": "verified",
@@ -1962,7 +1967,7 @@
       "id": "voc_validate_owner-calls-permission_check",
       "kind": "calls",
       "to": "permission_check",
-      "description": "Requires voc.triage and voc.read for a candidate actor.",
+      "description": "Checks the candidate actor’s voc.triage and voc.read capabilities on the managed system using the transaction.",
       "from": "voc_validate_owner",
       "status": "verified",
       "evidence_refs": [
@@ -1990,10 +1995,11 @@
       "id": "voc_list_vocs_for_read-reads-entity_links_app",
       "kind": "reads",
       "to": "entity_links_app",
-      "description": "Reads the canonical view for link-based filters.",
+      "description": "For the no-task filter, listVocsForRead calls buildVocListPredicate, which reads core.entity_links_app.",
       "from": "voc_list_vocs_for_read",
       "status": "verified",
       "evidence_refs": [
+        "voc-components-list-predicate-handoff",
         "trace-repository-list-123-136"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
@@ -2043,6 +2049,20 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
+      "id": "voc_select_voc_attachments-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Joins voc.vocs to require the requested workspace and a non-archived VOC.",
+      "from": "voc_select_voc_attachments",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-187"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
       "id": "voc_select_conversation-reads-voc_public_updates",
       "kind": "reads",
       "to": "voc_public_updates",
@@ -2060,7 +2080,7 @@
       "id": "voc_select_conversation-reads-voc_reporter_replies",
       "kind": "reads",
       "to": "voc_reporter_replies",
-      "description": "Reads eligible reporter replies.",
+      "description": "Reads all reporter replies for triage actors, or only the requesting reporter’s own replies.",
       "from": "voc_select_conversation",
       "status": "verified",
       "evidence_refs": [
@@ -2074,11 +2094,25 @@
       "id": "voc_select_conversation-reads-voc_internal_comments",
       "kind": "reads",
       "to": "voc_internal_comments",
-      "description": "Reads internal comments when permitted.",
+      "description": "Reads internal comments only when the caller has triage access.",
       "from": "voc_select_conversation",
       "status": "verified",
       "evidence_refs": [
         "voc-components-360"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_conversation-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "All conversation branches join voc.vocs to require the requested workspace and a non-archived VOC.",
+      "from": "voc_select_conversation",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-conversation-scope-join"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
       "sensitivity": "public",
@@ -2117,6 +2151,20 @@
       "kind": "reads",
       "to": "voc_permission_decisions_seed",
       "description": "Reads the seed fixture for the VOC.",
+      "from": "voc_select_permission_seed",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-repository-detail-113-126"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_permission_seed-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Joins voc.vocs to require the requested workspace and a non-archived VOC.",
       "from": "voc_select_permission_seed",
       "status": "verified",
       "evidence_refs": [
@@ -2183,11 +2231,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_find_owner_team-reads-teams",
+      "id": "find_owner_team-reads-teams",
       "kind": "reads",
       "to": "teams",
       "description": "Reads the candidate team.",
-      "from": "voc_find_owner_team",
+      "from": "find_owner_team",
       "status": "verified",
       "evidence_refs": [
         "voc-trace-flow-erd-230"
@@ -2197,11 +2245,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_lock_owner_actor-reads-actors",
+      "id": "lock_owner_actor-reads-actors",
       "kind": "reads",
       "to": "actors",
       "description": "Locks the candidate actor row.",
-      "from": "voc_lock_owner_actor",
+      "from": "lock_owner_actor",
       "status": "verified",
       "evidence_refs": [
         "voc-trace-flow-erd-225"
@@ -2214,10 +2262,11 @@
       "id": "voc_validate_analytics_area-reads-analytics_areas",
       "kind": "reads",
       "to": "analytics_areas",
-      "description": "Reads and locks the analytics area through the area repository.",
+      "description": "Calls lockAnalyticsArea to read and lock the candidate analytics area.",
       "from": "voc_validate_analytics_area",
       "status": "verified",
       "evidence_refs": [
+        "voc-trace-flow-erd-232",
         "voc-trace-flow-erd-233"
       ],
       "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
@@ -2253,11 +2302,11 @@
       "verified_at": "2026-11-30T00:00:00Z"
     },
     {
-      "id": "voc_record_audit-writes-audit_log",
+      "id": "audit-writes-audit_log",
       "kind": "writes",
       "to": "audit_log",
       "description": "Inserts the audit event.",
-      "from": "voc_record_audit",
+      "from": "audit",
       "status": "verified",
       "evidence_refs": [
         "voc-trace-flow-erd-235"

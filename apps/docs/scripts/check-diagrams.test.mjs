@@ -8,17 +8,29 @@ import { fileURLToPath } from 'node:url';
 import { checkLikeC4, checkMermaid } from './check-diagrams.mjs';
 
 const vocFrontendOperations = {
-  voc_frontend: 'list',
-  voc_frontend_triage_list: 'list',
-  voc_frontend_detail: 'detail',
-  voc_frontend_triage_detail: 'detail',
-  voc_frontend_update: 'patch',
+  voc_frontend: ['voc_inbox_route', 'list'],
+  voc_frontend_triage_list: ['voc_triage_route', 'list'],
+  voc_frontend_detail: ['voc_feature_inbox', 'detail'],
+  voc_frontend_triage_detail: ['voc_triage_list_screen', 'detail'],
+  voc_frontend_update: ['voc_triage_list_screen', 'patch'],
 };
 const vocBackendIds = [
   'voc_api_service', 'voc_service_read', 'voc_service_write',
   'voc_read_tables', 'voc_conversation_tables', 'voc_detail_support',
-  'voc_write_tables', 'voc_authorization', 'voc_owner_validation', 'voc_supporting_tables',
+  'voc_write_tables', 'voc_authorization', 'voc_owner_validation', 'voc_analytics_area_validation',
+  'voc_supporting_tables',
 ];
+
+function hasDirectedPath({ edges }, entry, operation) {
+  const reachable = new Set([entry]);
+  for (const node of reachable) {
+    if (node === operation) return true;
+    for (const { source, target } of edges) {
+      if (source === node) reachable.add(target);
+    }
+  }
+  return false;
+}
 
 test('Mermaid reports the fence location and skips code examples in other languages', async (t) => {
   const root = mkdtempSync(path.join(os.tmpdir(), 'mermaid-gate-'));
@@ -75,9 +87,15 @@ test('Finding split keeps the component view coverage and the API handoff', (t) 
   assert.equal(new Set(steps.flatMap(relationIds)).size, 49);
   assert.equal(new Set([...frontend, ...steps].flatMap(nodeIds)).size, 54);
   assert.equal(new Set([...frontend, ...steps].flatMap(relationIds)).size, 63);
-  for (const [index, operation] of ['list_operation', 'detail_operation', 'patch_operation'].entries()) {
+  const handoffs = [
+    ['finding_screen_route', 'list_operation'],
+    ['feature_findings', 'detail_operation'],
+    ['full_finding_detail', 'patch_operation'],
+  ];
+  for (const [index, [entry, operation]] of handoffs.entries()) {
     const id = `platform.platform_api.${operation}`;
-    assert.ok(frontend[index].edges.some(({ source, target }) => source.startsWith('platform.platform_web.') && target === id), id);
+    const entryId = `platform.platform_web.finding.${entry}`;
+    assert.ok(hasDirectedPath(frontend[index], entryId, id), `${entryId} → ${id}`);
     assert.ok(backend.edges.some(({ source, target }) => source.endsWith('_handler') && target === id), id);
   }
 });
@@ -94,10 +112,10 @@ test('VOC component views connect each frontend path and handler to its API oper
   for (const id of [...Object.keys(vocFrontendOperations), ...vocBackendIds]) {
     assert.ok(views[id], id);
   }
-  for (const [id, operation] of Object.entries(vocFrontendOperations)) {
+  for (const [id, [entry, operation]] of Object.entries(vocFrontendOperations)) {
+    const entryId = `platform.platform_web.voc.${entry}`;
     const targetId = `platform.platform_api.voc_${operation}_operation`;
-    assert.ok(views[id].edges.some(({ source, target }) =>
-      source.startsWith('platform.platform_web.voc.') && target === targetId), id);
+    assert.ok(hasDirectedPath(views[id], entryId, targetId), `${id}: ${entryId} → ${targetId}`);
   }
   for (const operation of ['list', 'detail', 'patch']) {
     const handler = `platform.platform_api.voc_${operation}_handler`;

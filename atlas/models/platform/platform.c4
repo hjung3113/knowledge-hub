@@ -157,90 +157,90 @@ model {
           evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/index.ts#L16-L36
-        inbox_route = component '/flow/inbox' {
+        voc_inbox_route = component '/flow/inbox' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'inbox_route'
+            catalogId 'voc_inbox_route'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/index.ts#L17-L25
         }
-        feature_inbox = component 'FeatureInbox' {
+        voc_feature_inbox = component 'FeatureInbox' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'feature_inbox'
+            catalogId 'voc_feature_inbox'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/pages/FeatureInbox.tsx#L14-L21
         }
-        inbox_screen = component 'InboxScreen' {
+        voc_inbox_screen = component 'InboxScreen' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'inbox_screen'
+            catalogId 'voc_inbox_screen'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/routes/InboxScreen.tsx#L66-L86
         }
-        use_inbox_state = component 'useInboxState' {
+        voc_use_inbox_state = component 'useInboxState' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'use_inbox_state'
+            catalogId 'voc_use_inbox_state'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/routes/useInboxState.ts#L149-L163
         }
-        use_voc_list_pages = component 'useVocListPages' {
+        voc_use_voc_list_pages = component 'useVocListPages' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'use_voc_list_pages'
+            catalogId 'voc_use_voc_list_pages'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useVocListPages.ts#L100-L120
         }
-        triage_route = component '/flow/triage' {
+        voc_triage_route = component '/flow/triage' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'triage_route'
+            catalogId 'voc_triage_route'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/index.ts#L26-L36
         }
-        feature_triage = component 'FeatureTriage' {
+        voc_feature_triage = component 'FeatureTriage' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'feature_triage'
+            catalogId 'voc_feature_triage'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/pages/FeatureTriage.tsx#L5-L8
         }
-        triage_screen = component 'TriageScreen' {
+        voc_triage_list_screen = component 'TriageScreen' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'triage_screen'
+            catalogId 'voc_triage_list_screen'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/triage/TriageScreen.tsx#L89-L135
         }
-        use_triage_pages = component 'useTriagePages' {
+        voc_use_triage_pages = component 'useTriagePages' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'use_triage_pages'
+            catalogId 'voc_use_triage_pages'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useTriagePages.ts#L6-L28
         }
-        use_voc_list = component 'useVocList' {
+        voc_use_voc_list = component 'useVocList' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'use_voc_list'
+            catalogId 'voc_use_voc_list'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useVocList.ts#L86-L116
         }
-        fetch_voc_list_page = component 'fetchVocListPage' {
+        voc_fetch_voc_list_page = component 'fetchVocListPage' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'fetch_voc_list_page'
+            catalogId 'voc_fetch_voc_list_page'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useVocList.ts#L47-L84
@@ -253,18 +253,18 @@ model {
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/pages/VocDetailDrawer.tsx#L15-L26
         }
-        use_voc_detail_parts = component 'useVocDetailParts' {
+        voc_use_voc_detail_parts = component 'useVocDetailParts' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'use_voc_detail_parts'
+            catalogId 'voc_use_voc_detail_parts'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/detail/useVocDetailParts.tsx#L70-L77
         }
-        use_voc_detail = component 'useVocDetail' {
+        voc_use_voc_detail = component 'useVocDetail' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'use_voc_detail'
+            catalogId 'voc_use_voc_detail'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/cross-system/useVocDetail.ts#L8-L21
@@ -277,34 +277,34 @@ model {
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/triage/VocTriageScreen.tsx#L447-L455
         }
-        triage_panel = component 'TriagePanel' {
+        voc_triage_panel = component 'TriagePanel' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'triage_panel'
+            catalogId 'voc_triage_panel'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/triage/TriagePanel.tsx#L135-L149
         }
-        use_triage_panel_controller = component 'useTriagePanelController' {
+        voc_use_triage_panel_controller = component 'useTriagePanelController' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'use_triage_panel_controller'
+            catalogId 'voc_use_triage_panel_controller'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/triage/useTriagePanelController.tsx#L53-L63
         }
-        use_triage_command = component 'useTriageCommand' {
+        voc_use_triage_command = component 'useTriageCommand' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'use_triage_command'
+            catalogId 'voc_use_triage_command'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useTriageCommand.ts#L103-L118
         }
-        patch_voc_triage = component 'patchVocTriage' {
+        voc_patch_voc_triage = component 'patchVocTriage' {
           style { color trace-frontend; shape browser }
           metadata {
-            catalogId 'patch_voc_triage'
+            catalogId 'voc_patch_voc_triage'
             evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/lib/triage-transport.ts#L22-L29
@@ -660,7 +660,7 @@ model {
           catalogId 'voc_list_vocs_for_read'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/repository-list.ts#L429-L450
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/repository-list.ts#L249-L260
       }
       voc_resolve_voc_access = component 'resolveVocAccess' {
         style { color trace-backend; shape rectangle }
@@ -774,22 +774,6 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/responsibility.ts#L18-L55
       }
-      voc_find_owner_team = component 'findResponsibilityTeam' {
-        style { color trace-backend; shape rectangle }
-        metadata {
-          catalogId 'voc_find_owner_team'
-          evidenceStatus 'verified'
-        }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/responsibility-read-projections.ts#L6-L13
-      }
-      voc_lock_owner_actor = component 'lockWorkspaceActor' {
-        style { color trace-backend; shape rectangle }
-        metadata {
-          catalogId 'voc_lock_owner_actor'
-          evidenceStatus 'verified'
-        }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/auth/actor-lookup.ts#L64-L83
-      }
       voc_validate_analytics_area = component 'assertActiveAnalyticsAreaForManagedSystem' {
         style { color trace-backend; shape rectangle }
         metadata {
@@ -813,14 +797,6 @@ model {
           evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L87-L143
-      }
-      voc_record_audit = component 'auditService.record' {
-        style { color trace-backend; shape rectangle }
-        metadata {
-          catalogId 'voc_record_audit'
-          evidenceStatus 'verified'
-        }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/audit/audit-service.ts#L38-L64
       }
     }
     postgresql = store 'PostgreSQL' {
@@ -1142,29 +1118,29 @@ model {
   platform.platform_api.outcome_recovery -> platform.postgresql.outcome_history '쓰기'
   platform.platform_api.highlight_query -> platform.postgresql.evidence_highlights '읽기'
   platform.postgresql.entity_links_app -> platform.postgresql.entity_links '읽기'
-  platform.platform_web.voc.inbox_route -> platform.platform_web.voc.feature_inbox '렌더링'
-  platform.platform_web.voc.feature_inbox -> platform.platform_web.voc.inbox_screen '렌더링'
-  platform.platform_web.voc.inbox_screen -> platform.platform_web.voc.use_inbox_state '호출'
-  platform.platform_web.voc.use_inbox_state -> platform.platform_web.voc.use_voc_list_pages '호출'
-  platform.platform_web.voc.use_voc_list_pages -> platform.platform_web.voc.fetch_voc_list_page '호출'
-  platform.platform_web.voc.triage_route -> platform.platform_web.voc.feature_triage '렌더링'
-  platform.platform_web.voc.feature_triage -> platform.platform_web.voc.triage_screen '렌더링'
-  platform.platform_web.voc.triage_screen -> platform.platform_web.voc.use_triage_pages '호출'
-  platform.platform_web.voc.use_triage_pages -> platform.platform_web.voc.use_voc_list '첫 페이지'
-  platform.platform_web.voc.use_triage_pages -> platform.platform_web.voc.fetch_voc_list_page '추가 페이지'
-  platform.platform_web.voc.use_voc_list -> platform.platform_web.voc.fetch_voc_list_page '호출'
-  platform.platform_web.voc.fetch_voc_list_page -> platform.platform_api.voc_list_operation '호출'
-  platform.platform_web.voc.feature_inbox -> platform.platform_web.voc.voc_detail_drawer '렌더링'
-  platform.platform_web.voc.voc_detail_drawer -> platform.platform_web.voc.use_voc_detail_parts '호출'
-  platform.platform_web.voc.use_voc_detail_parts -> platform.platform_web.voc.use_voc_detail '호출'
-  platform.platform_web.voc.triage_screen -> platform.platform_web.voc.voc_triage_screen '렌더링'
-  platform.platform_web.voc.voc_triage_screen -> platform.platform_web.voc.triage_panel '렌더링'
-  platform.platform_web.voc.triage_panel -> platform.platform_web.voc.use_triage_panel_controller '호출'
-  platform.platform_web.voc.use_triage_panel_controller -> platform.platform_web.voc.use_voc_detail '호출'
-  platform.platform_web.voc.use_voc_detail -> platform.platform_api.voc_detail_operation '호출'
-  platform.platform_web.voc.use_triage_panel_controller -> platform.platform_web.voc.use_triage_command '호출'
-  platform.platform_web.voc.use_triage_command -> platform.platform_web.voc.patch_voc_triage '호출'
-  platform.platform_web.voc.patch_voc_triage -> platform.platform_api.voc_patch_operation '호출'
+  platform.platform_web.voc.voc_inbox_route -> platform.platform_web.voc.voc_feature_inbox '렌더링'
+  platform.platform_web.voc.voc_feature_inbox -> platform.platform_web.voc.voc_inbox_screen '렌더링'
+  platform.platform_web.voc.voc_inbox_screen -> platform.platform_web.voc.voc_use_inbox_state '호출'
+  platform.platform_web.voc.voc_use_inbox_state -> platform.platform_web.voc.voc_use_voc_list_pages '호출'
+  platform.platform_web.voc.voc_use_voc_list_pages -> platform.platform_web.voc.voc_fetch_voc_list_page '호출'
+  platform.platform_web.voc.voc_triage_route -> platform.platform_web.voc.voc_feature_triage '렌더링'
+  platform.platform_web.voc.voc_feature_triage -> platform.platform_web.voc.voc_triage_list_screen '렌더링'
+  platform.platform_web.voc.voc_triage_list_screen -> platform.platform_web.voc.voc_use_triage_pages '호출'
+  platform.platform_web.voc.voc_use_triage_pages -> platform.platform_web.voc.voc_use_voc_list '첫 페이지'
+  platform.platform_web.voc.voc_use_triage_pages -> platform.platform_web.voc.voc_fetch_voc_list_page '추가 페이지'
+  platform.platform_web.voc.voc_use_voc_list -> platform.platform_web.voc.voc_fetch_voc_list_page '호출'
+  platform.platform_web.voc.voc_fetch_voc_list_page -> platform.platform_api.voc_list_operation '호출'
+  platform.platform_web.voc.voc_feature_inbox -> platform.platform_web.voc.voc_detail_drawer '렌더링'
+  platform.platform_web.voc.voc_detail_drawer -> platform.platform_web.voc.voc_use_voc_detail_parts '호출'
+  platform.platform_web.voc.voc_use_voc_detail_parts -> platform.platform_web.voc.voc_use_voc_detail '호출'
+  platform.platform_web.voc.voc_triage_list_screen -> platform.platform_web.voc.voc_triage_screen '렌더링'
+  platform.platform_web.voc.voc_triage_screen -> platform.platform_web.voc.voc_triage_panel '렌더링'
+  platform.platform_web.voc.voc_triage_panel -> platform.platform_web.voc.voc_use_triage_panel_controller '호출'
+  platform.platform_web.voc.voc_use_triage_panel_controller -> platform.platform_web.voc.voc_use_voc_detail '호출'
+  platform.platform_web.voc.voc_use_voc_detail -> platform.platform_api.voc_detail_operation '호출'
+  platform.platform_web.voc.voc_use_triage_panel_controller -> platform.platform_web.voc.voc_use_triage_command '호출'
+  platform.platform_web.voc.voc_use_triage_command -> platform.platform_web.voc.voc_patch_voc_triage '호출'
+  platform.platform_web.voc.voc_patch_voc_triage -> platform.platform_api.voc_patch_operation '호출'
   platform.platform_api.voc_list_handler -> platform.platform_api.voc_list_operation '구현'
   platform.platform_api.voc_list_handler -> platform.platform_api.voc_list_vocs '호출'
   platform.platform_api.voc_detail_handler -> platform.platform_api.voc_detail_operation '구현'
@@ -1189,38 +1165,38 @@ model {
   platform.platform_api.voc_update_voc -> platform.platform_api.voc_lock_managed_system '호출'
   platform.platform_api.voc_update_voc -> platform.platform_api.voc_validate_owner '호출'
   platform.platform_api.voc_update_voc -> platform.platform_api.voc_validate_analytics_area '호출'
-  platform.platform_api.voc_update_voc -> platform.platform_api.voc_record_audit '호출'
+  platform.platform_api.voc_update_voc -> platform.platform_api.audit '호출'
   platform.platform_api.voc_update_voc -> platform.platform_api.voc_next_reporter_states '호출'
   platform.platform_api.voc_update_voc -> platform.postgresql.voc_vocs '쓰기'
   platform.platform_api.voc_list_vocs -> platform.platform_api.voc_scope_for_capability '의존'
   platform.platform_api.voc_resolve_voc_access -> platform.platform_api.voc_scope_for_capability '의존'
   platform.platform_api.voc_scope_for_capability -> platform.platform_api.voc_load_grants_and_denies '의존'
   platform.platform_api.voc_assert_voc_triage -> platform.platform_api.permission_check '호출'
-  platform.platform_api.permission_check -> platform.platform_api.voc_load_grants_and_denies '호출'
-  platform.platform_api.voc_validate_owner -> platform.platform_api.voc_find_owner_team '호출'
-  platform.platform_api.voc_validate_owner -> platform.platform_api.voc_lock_owner_actor '호출'
-  platform.platform_api.voc_validate_owner -> platform.platform_api.permission_check '호출'
+  platform.platform_api.permission_check -> platform.platform_api.voc_load_grants_and_denies '의존'
+  platform.platform_api.voc_validate_owner -> platform.platform_api.find_owner_team '호출'
+  platform.platform_api.voc_validate_owner -> platform.platform_api.lock_owner_actor '호출'
+  platform.platform_api.voc_validate_owner -> platform.platform_api.permission_check '호출 (voc.triage·voc.read)'
   platform.platform_api.voc_list_vocs_for_read -> platform.postgresql.voc_vocs '읽기'
   platform.platform_api.voc_list_vocs_for_read -> platform.postgresql.entity_links_app '읽기'
   platform.platform_api.voc_select_voc_by_id -> platform.postgresql.voc_vocs '읽기'
   platform.platform_api.voc_select_attachment_counts -> platform.postgresql.voc_attachments '읽기'
   platform.platform_api.voc_select_voc_attachments -> platform.postgresql.voc_attachments '읽기'
+  platform.platform_api.voc_select_voc_attachments -> platform.postgresql.voc_vocs '읽기 (워크스페이스·미보관 VOC 조인)'
   platform.platform_api.voc_select_conversation -> platform.postgresql.voc_public_updates '읽기'
-  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_reporter_replies '읽기'
-  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_internal_comments '읽기'
+  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_reporter_replies '읽기 (분류 권한 또는 제보자 본인 답글)'
+  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_internal_comments '읽기 (분류 권한 필요)'
+  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_vocs '읽기 (워크스페이스·미보관 VOC 조인)'
   platform.platform_api.voc_select_link_rows -> platform.postgresql.entity_links_app '읽기'
   platform.platform_api.voc_next_reporter_states -> platform.postgresql.voc_reporter_transitions '읽기'
   platform.platform_api.voc_select_permission_seed -> platform.postgresql.voc_permission_decisions_seed '읽기'
+  platform.platform_api.voc_select_permission_seed -> platform.postgresql.voc_vocs '읽기 (워크스페이스·미보관 VOC 조인)'
   platform.platform_api.voc_select_voc_for_update -> platform.postgresql.voc_vocs '읽기'
   platform.platform_api.voc_lock_managed_system -> platform.postgresql.managed_systems '읽기'
   platform.platform_api.voc_load_grants_and_denies -> platform.postgresql.permission_grants '읽기'
   platform.platform_api.voc_load_grants_and_denies -> platform.postgresql.permission_denies '읽기'
-  platform.platform_api.voc_find_owner_team -> platform.postgresql.teams '읽기'
-  platform.platform_api.voc_lock_owner_actor -> platform.postgresql.actors '읽기'
   platform.platform_api.voc_validate_analytics_area -> platform.postgresql.analytics_areas '읽기'
   platform.platform_api.voc_idempotency_store -> platform.postgresql.idempotency_keys '읽기'
   platform.platform_api.voc_idempotency_store -> platform.postgresql.idempotency_keys '쓰기'
-  platform.platform_api.voc_record_audit -> platform.postgresql.audit_log '쓰기'
 }
 
 views {
@@ -1407,57 +1383,57 @@ views {
     title '처리함 목록에서 API까지'
     autoLayout TopBottom 24 24
     style * { size sm; textSize sm; padding xs }
-    include platform.platform_web.voc.inbox_route
-    include platform.platform_web.voc.feature_inbox
-    include platform.platform_web.voc.inbox_screen
-    include platform.platform_web.voc.use_inbox_state
-    include platform.platform_web.voc.use_voc_list_pages
-    include platform.platform_web.voc.fetch_voc_list_page
+    include platform.platform_web.voc.voc_inbox_route
+    include platform.platform_web.voc.voc_feature_inbox
+    include platform.platform_web.voc.voc_inbox_screen
+    include platform.platform_web.voc.voc_use_inbox_state
+    include platform.platform_web.voc.voc_use_voc_list_pages
+    include platform.platform_web.voc.voc_fetch_voc_list_page
     include platform.platform_api.voc_list_operation
   }
   view voc_frontend_triage_list {
     title '분류 목록에서 API까지'
     autoLayout TopBottom 24 24
     style * { size sm; textSize sm; padding xs }
-    include platform.platform_web.voc.triage_route
-    include platform.platform_web.voc.feature_triage
-    include platform.platform_web.voc.triage_screen
-    include platform.platform_web.voc.use_triage_pages
-    include platform.platform_web.voc.use_voc_list
-    include platform.platform_web.voc.fetch_voc_list_page
+    include platform.platform_web.voc.voc_triage_route
+    include platform.platform_web.voc.voc_feature_triage
+    include platform.platform_web.voc.voc_triage_list_screen
+    include platform.platform_web.voc.voc_use_triage_pages
+    include platform.platform_web.voc.voc_use_voc_list
+    include platform.platform_web.voc.voc_fetch_voc_list_page
     include platform.platform_api.voc_list_operation
   }
   view voc_frontend_detail {
     title '처리함 상세 조회에서 API까지'
     autoLayout TopBottom 24 24
     style * { size sm; textSize sm; padding xs }
-    include platform.platform_web.voc.feature_inbox
+    include platform.platform_web.voc.voc_feature_inbox
     include platform.platform_web.voc.voc_detail_drawer
-    include platform.platform_web.voc.use_voc_detail_parts
-    include platform.platform_web.voc.use_voc_detail
+    include platform.platform_web.voc.voc_use_voc_detail_parts
+    include platform.platform_web.voc.voc_use_voc_detail
     include platform.platform_api.voc_detail_operation
   }
   view voc_frontend_triage_detail {
     title '분류 패널 상세 조회에서 API까지'
     autoLayout TopBottom 24 24
     style * { size sm; textSize sm; padding xs }
-    include platform.platform_web.voc.triage_screen
+    include platform.platform_web.voc.voc_triage_list_screen
     include platform.platform_web.voc.voc_triage_screen
-    include platform.platform_web.voc.triage_panel
-    include platform.platform_web.voc.use_triage_panel_controller
-    include platform.platform_web.voc.use_voc_detail
+    include platform.platform_web.voc.voc_triage_panel
+    include platform.platform_web.voc.voc_use_triage_panel_controller
+    include platform.platform_web.voc.voc_use_voc_detail
     include platform.platform_api.voc_detail_operation
   }
   view voc_frontend_update {
     title '분류 확정에서 API까지'
     autoLayout TopBottom 24 24
     style * { size sm; textSize sm; padding xs }
-    include platform.platform_web.voc.triage_screen
+    include platform.platform_web.voc.voc_triage_list_screen
     include platform.platform_web.voc.voc_triage_screen
-    include platform.platform_web.voc.triage_panel
-    include platform.platform_web.voc.use_triage_panel_controller
-    include platform.platform_web.voc.use_triage_command
-    include platform.platform_web.voc.patch_voc_triage
+    include platform.platform_web.voc.voc_triage_panel
+    include platform.platform_web.voc.voc_use_triage_panel_controller
+    include platform.platform_web.voc.voc_use_triage_command
+    include platform.platform_web.voc.voc_patch_voc_triage
     include platform.platform_api.voc_patch_operation
   }
   view voc_api_service {
@@ -1501,6 +1477,7 @@ views {
     include platform.platform_api.voc_select_voc_for_update
     include platform.platform_api.voc_lock_managed_system
     include platform.platform_api.voc_assert_voc_triage
+    include platform.platform_api.voc_next_reporter_states
   }
   view voc_read_tables {
     title '목록과 상세 조회에서 테이블까지'
@@ -1523,6 +1500,7 @@ views {
     include platform.postgresql.voc_public_updates
     include platform.postgresql.voc_reporter_replies
     include platform.postgresql.voc_internal_comments
+    include platform.postgresql.voc_vocs
   }
   view voc_detail_support {
     title '상세 연결·상태·권한 시드 조회'
@@ -1535,6 +1513,7 @@ views {
     include platform.postgresql.entity_links_app
     include platform.postgresql.voc_reporter_transitions
     include platform.postgresql.voc_permission_decisions_seed
+    include platform.postgresql.voc_vocs
   }
   view voc_write_tables {
     title '분류 변경에서 테이블까지'
@@ -1558,18 +1537,27 @@ views {
     include platform.platform_api.voc_load_grants_and_denies
     include platform.postgresql.permission_grants
     include platform.postgresql.permission_denies
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
   }
   view voc_owner_validation {
-    title '담당자와 분석 영역 검증'
+    title '담당 후보 검증'
     autoLayout LeftRight 16 16
     style * { size xs; textSize sm; padding xs }
     include platform.platform_api.voc_update_voc
     include platform.platform_api.voc_validate_owner
-    include platform.platform_api.voc_find_owner_team
-    include platform.platform_api.voc_lock_owner_actor
-    include platform.platform_api.voc_validate_analytics_area
+    include platform.platform_api.find_owner_team
+    include platform.platform_api.lock_owner_actor
+    include platform.platform_api.permission_check
     include platform.postgresql.teams
     include platform.postgresql.actors
+  }
+  view voc_analytics_area_validation {
+    title '분석 영역 검증'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_update_voc
+    include platform.platform_api.voc_validate_analytics_area
     include platform.postgresql.analytics_areas
   }
   view voc_supporting_tables {
@@ -1579,7 +1567,7 @@ views {
     include platform.platform_api.voc_run_idempotent_command
     include platform.platform_api.voc_update_voc
     include platform.platform_api.voc_idempotency_store
-    include platform.platform_api.voc_record_audit
+    include platform.platform_api.audit
     include platform.postgresql.idempotency_keys
     include platform.postgresql.audit_log
   }
