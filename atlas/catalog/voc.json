@@ -1,0 +1,2319 @@
+{
+  "catalog_id": "voc-components",
+  "bundle_id": "voc-overview",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "nodes": [
+    {
+      "id": "voc",
+      "kind": "feature",
+      "title": "VOC",
+      "description": "Declares the VOC inbox and triage menus.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-menu-16-36"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_inbox_route",
+      "kind": "route",
+      "title": "/flow/inbox",
+      "description": "Registers the inbox page and its focus and filter keys.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-314"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_feature_inbox",
+      "kind": "component",
+      "title": "FeatureInbox",
+      "description": "Renders the inbox screen and a focus-driven detail drawer.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-featureinbox-14-21"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_inbox_screen",
+      "kind": "screen",
+      "title": "InboxScreen",
+      "description": "Uses inbox state to derive the list.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-inboxscreen-66-86"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_inbox_state",
+      "kind": "component",
+      "title": "useInboxState",
+      "description": "Passes inbox filters and pin state to the paginated list hook.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-useinboxstate-149-163"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_voc_list_pages",
+      "kind": "component",
+      "title": "useVocListPages",
+      "description": "Loads cursor pages with the shared list transport.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usevoclistpages-100-120"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_route",
+      "kind": "route",
+      "title": "/flow/triage",
+      "description": "Registers the triage queue and its deep-link keys.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-menu-26-36"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_feature_triage",
+      "kind": "component",
+      "title": "FeatureTriage",
+      "description": "Renders TriageScreen.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-featuretriage-5-8"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_list_screen",
+      "kind": "screen",
+      "title": "TriageScreen",
+      "description": "Supplies triage queue data and renders VocTriageScreen.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "triage-screen-89-135",
+        "trace-triagescreen-301-304"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_triage_pages",
+      "kind": "component",
+      "title": "useTriagePages",
+      "description": "Loads the first page with useVocList and fetches additional cursor pages.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-258"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_voc_list",
+      "kind": "component",
+      "title": "useVocList",
+      "description": "Runs a first-page list query using fetchVocListPage.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-315"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_fetch_voc_list_page",
+      "kind": "component",
+      "title": "fetchVocListPage",
+      "description": "Sends GET /vocs with the selected list view and filters.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-316"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_detail_drawer",
+      "kind": "component",
+      "title": "VocDetailDrawer",
+      "description": "Loads the parts of the selected inbox VOC.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-vocdetaildrawer-15-26"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_voc_detail_parts",
+      "kind": "component",
+      "title": "useVocDetailParts",
+      "description": "Loads the selected VOC with useVocDetail.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usevocdetailparts-70-77"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_voc_detail",
+      "kind": "component",
+      "title": "useVocDetail",
+      "description": "Sends GET /vocs/:id for the selected VOC.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usevocdetail-8-21"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_screen",
+      "kind": "screen",
+      "title": "VocTriageScreen",
+      "description": "Renders TriagePanel for the active VOC.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-voctriagescreen-447-455"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_panel",
+      "kind": "component",
+      "title": "TriagePanel",
+      "description": "Connects the selected VOC to the triage controller and confirmation action.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-317",
+        "trace-triagepanel-311-319"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_triage_panel_controller",
+      "kind": "component",
+      "title": "useTriagePanelController",
+      "description": "Reads detail and submits the staged classification with updated_at.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usetriagepanelcontroller-53-63",
+        "trace-usetriagepanelcontroller-131-142",
+        "trace-usetriagepanelcontroller-157-178"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_triage_command",
+      "kind": "component",
+      "title": "useTriageCommand",
+      "description": "Runs the triage mutation through patchVocTriage.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usetriagecommand-103-118",
+        "trace-usetriagecommand-249-259"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_patch_voc_triage",
+      "kind": "component",
+      "title": "patchVocTriage",
+      "description": "Sends the PATCH request and supplies If-Match to the API client.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-triage-transport-22-29"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_operation",
+      "kind": "api_operation",
+      "title": "GET /vocs",
+      "description": "Fastify operation for GET /vocs.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-crud-300-305"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_handler",
+      "kind": "handler",
+      "title": "GET /vocs handler",
+      "description": "Validates and dispatches GET /vocs.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-318"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_detail_operation",
+      "kind": "api_operation",
+      "title": "GET /vocs/:id",
+      "description": "Fastify operation for GET /vocs/:id.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-crud-353-359"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_detail_handler",
+      "kind": "handler",
+      "title": "GET /vocs/:id handler",
+      "description": "Validates and dispatches GET /vocs/:id.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-319"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_patch_operation",
+      "kind": "api_operation",
+      "title": "PATCH /vocs/:id",
+      "description": "Fastify operation for PATCH /vocs/:id.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-crud-128-137"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_patch_handler",
+      "kind": "handler",
+      "title": "PATCH /vocs/:id handler",
+      "description": "Validates and dispatches PATCH /vocs/:id.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-320",
+        "trace-crud-159-174",
+        "trace-crud-195-209"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_vocs",
+      "kind": "use_case",
+      "title": "listVocs",
+      "description": "Resolves the list scope and requests the VOC page.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-282",
+        "trace-list-268-280"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_get_voc_detail",
+      "kind": "use_case",
+      "title": "getVocDetail",
+      "description": "Returns a summary or builds a full detail response.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-detail-182-220",
+        "trace-detail-221-261"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc_command",
+      "kind": "use_case",
+      "title": "updateVocCommand",
+      "description": "Runs the triage update in the idempotent command transaction.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-update-triage-435-455"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc",
+      "kind": "use_case",
+      "title": "updateVoc",
+      "description": "Locks and checks the VOC, applies a changed classification and shapes the response.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-321",
+        "voc-trace-flow-erd-297"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_vocs_for_read",
+      "kind": "use_case",
+      "title": "listVocsForRead",
+      "description": "Builds and executes the list page query.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-list-predicate-handoff",
+        "trace-repository-list-429-450",
+        "trace-repository-list-123-136"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_resolve_voc_access",
+      "kind": "use_case",
+      "title": "resolveVocAccess",
+      "description": "Loads a VOC and applies reporter and capability visibility.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-detail-57-96"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_voc_by_id",
+      "kind": "use_case",
+      "title": "selectVocByIdForRead",
+      "description": "Selects a live VOC by workspace and ID.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-repository-detail-14-35"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_attachment_counts",
+      "kind": "use_case",
+      "title": "selectVocAttachmentCounts",
+      "description": "Counts non-archived attachments grouped by supplied VOC ID.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-189"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_voc_attachments",
+      "kind": "use_case",
+      "title": "selectVocAttachments",
+      "description": "Reads attachments directly associated with the VOC.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-187"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_conversation",
+      "kind": "use_case",
+      "title": "selectConversationPage",
+      "description": "Combines visible public updates, reporter replies and internal comments.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-322"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_link_rows",
+      "kind": "use_case",
+      "title": "selectActiveLinksForEndpoint",
+      "description": "Reads active links for a VOC endpoint.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-206"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_next_reporter_states",
+      "kind": "use_case",
+      "title": "nextReporterStates",
+      "description": "Reads allowed reporter-facing transitions.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-193"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_permission_seed",
+      "kind": "use_case",
+      "title": "selectPermissionDecisionsSeed",
+      "description": "Reads the permission decisions seed fixture for the VOC.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-repository-detail-113-126"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_voc_for_update",
+      "kind": "use_case",
+      "title": "selectVocForUpdate",
+      "description": "Locks the VOC row within the transaction.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-323"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_lock_managed_system",
+      "kind": "use_case",
+      "title": "lockManagedSystem",
+      "description": "Locks the primary managed system row.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-214"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_scope_for_capability",
+      "kind": "use_case",
+      "title": "actorScopeForCapability",
+      "description": "Resolves a deny-aware scope for a single capability.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-scope-service-38-48",
+        "trace-check-service-599-616"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_assert_voc_triage",
+      "kind": "use_case",
+      "title": "assertVocTriage",
+      "description": "Checks voc.triage on the managed system inside the transaction.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-auth-149-184"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_load_grants_and_denies",
+      "kind": "use_case",
+      "title": "loadDenyAndGrantRows",
+      "description": "Loads explicit permission deny and grant rows.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-check-service-395-427"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_validate_owner",
+      "kind": "use_case",
+      "title": "validateOwner",
+      "description": "Checks that a candidate team is non-archived and belongs to the workspace. A candidate actor must be an internal workspace member with voc.triage and voc.read on the managed system.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-responsibility-18-55"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "find_owner_team",
+      "kind": "use_case",
+      "title": "findResponsibilityTeam",
+      "description": "Reads the selected owner team in the workspace.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-230"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "lock_owner_actor",
+      "kind": "use_case",
+      "title": "lockWorkspaceActor",
+      "description": "Locks the selected actor row in the workspace.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-shared-actor-lock",
+        "voc-trace-flow-erd-225"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_validate_analytics_area",
+      "kind": "use_case",
+      "title": "assertActiveAnalyticsAreaForManagedSystem",
+      "description": "Checks the requested analytics area belongs to the current system and is active.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-232",
+        "voc-trace-flow-erd-233"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_run_idempotent_command",
+      "kind": "use_case",
+      "title": "runIdempotentCommand",
+      "description": "Locks the command and checks replay before running and recording new work.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-236"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_idempotency_store",
+      "kind": "use_case",
+      "title": "idempotencyService",
+      "description": "Looks up and records cached command responses.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-237"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit",
+      "kind": "use_case",
+      "title": "auditService.record",
+      "description": "Inserts an audit log event using the command transaction.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-audit-service-43-61",
+        "voc-trace-flow-erd-235"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_vocs",
+      "kind": "db_table",
+      "title": "voc.vocs",
+      "description": "Main VOC record.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-300"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_attachments",
+      "kind": "db_table",
+      "title": "voc.voc_attachments",
+      "description": "VOC or conversation attachment metadata.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-303"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_public_updates",
+      "kind": "db_table",
+      "title": "voc.voc_public_updates",
+      "description": "Public updates shown in VOC conversation.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-301"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_reporter_replies",
+      "kind": "db_table",
+      "title": "voc.voc_reporter_replies",
+      "description": "Reporter replies shown according to visibility.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-324"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_internal_comments",
+      "kind": "db_table",
+      "title": "voc.voc_internal_comments",
+      "description": "Internal comments shown within the VOC detail scope.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-325"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_reporter_transitions",
+      "kind": "db_table",
+      "title": "voc.reporter_facing_status_transitions",
+      "description": "Allowed reporter-facing status transitions.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-326"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_permission_decisions_seed",
+      "kind": "db_table",
+      "title": "voc.voc_permission_decisions_seed_fixture",
+      "description": "Seeded permission decisions included in VOC detail.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-327"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit_log",
+      "kind": "db_table",
+      "title": "core.audit_log",
+      "description": "Stores audit events.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-core-249-255"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency_keys",
+      "kind": "db_table",
+      "title": "core.idempotency_keys",
+      "description": "Stores idempotency keys and cached outcomes.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "trace-core-591-602"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "entity_links_app",
+      "kind": "db_view",
+      "title": "core.entity_links_app",
+      "description": "Canonical application read view over core entity links.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-328"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "managed_systems",
+      "kind": "db_table",
+      "title": "core.managed_systems",
+      "description": "Stores workspace-scoped managed system records and default owner assignments.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-329"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "actors",
+      "kind": "db_table",
+      "title": "core.actors",
+      "description": "Stores workspace actors.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-330"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "teams",
+      "kind": "db_table",
+      "title": "core.teams",
+      "description": "Stores workspace teams.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-331"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "analytics_areas",
+      "kind": "db_table",
+      "title": "core.analytics_areas",
+      "description": "Stores analytics areas scoped to managed systems.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-332"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_grants",
+      "kind": "db_table",
+      "title": "permission.permission_grants",
+      "description": "Stores explicit capability grants.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-333"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_denies",
+      "kind": "db_table",
+      "title": "permission.permission_denies",
+      "description": "Stores explicit capability denies.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-334"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_check",
+      "kind": "use_case",
+      "title": "CheckService.checkCapability",
+      "description": "Evaluates an actor capability using grant and deny rows.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-335"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "lock_recovery",
+      "kind": "use_case",
+      "title": "lockRecoveryCommand",
+      "description": "Acquires the workspace-level transaction advisory lock.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-336"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "voc-contains-voc_inbox_route",
+      "kind": "contains",
+      "to": "voc_inbox_route",
+      "description": "The VOC menu includes inbox.",
+      "from": "voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-314"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc-contains-voc_triage_route",
+      "kind": "contains",
+      "to": "voc_triage_route",
+      "description": "The VOC menu includes triage.",
+      "from": "voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-menu-26-36"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_inbox_route-renders-voc_feature_inbox",
+      "kind": "renders",
+      "to": "voc_feature_inbox",
+      "description": "Lazy-loads FeatureInbox.",
+      "from": "voc_inbox_route",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-314"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_feature_inbox-renders-voc_inbox_screen",
+      "kind": "renders",
+      "to": "voc_inbox_screen",
+      "description": "Renders the inbox screen.",
+      "from": "voc_feature_inbox",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-featureinbox-14-21"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_inbox_screen-calls-voc_use_inbox_state",
+      "kind": "calls",
+      "to": "voc_use_inbox_state",
+      "description": "Reads inbox screen state.",
+      "from": "voc_inbox_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-inboxscreen-66-86"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_inbox_state-calls-voc_use_voc_list_pages",
+      "kind": "calls",
+      "to": "voc_use_voc_list_pages",
+      "description": "Loads inbox pages.",
+      "from": "voc_use_inbox_state",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-useinboxstate-149-163"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_voc_list_pages-calls-voc_fetch_voc_list_page",
+      "kind": "calls",
+      "to": "voc_fetch_voc_list_page",
+      "description": "Fetches the next inbox page.",
+      "from": "voc_use_voc_list_pages",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usevoclistpages-100-120"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_route-renders-voc_feature_triage",
+      "kind": "renders",
+      "to": "voc_feature_triage",
+      "description": "Lazy-loads FeatureTriage.",
+      "from": "voc_triage_route",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-menu-26-36"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_feature_triage-renders-voc_triage_list_screen",
+      "kind": "renders",
+      "to": "voc_triage_list_screen",
+      "description": "Renders the triage screen.",
+      "from": "voc_feature_triage",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-featuretriage-5-8"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_list_screen-calls-voc_use_triage_pages",
+      "kind": "calls",
+      "to": "voc_use_triage_pages",
+      "description": "Loads triage pages.",
+      "from": "voc_triage_list_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "triage-screen-89-135"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_triage_pages-calls-voc_use_voc_list",
+      "kind": "calls",
+      "to": "voc_use_voc_list",
+      "description": "Loads the first page.",
+      "from": "voc_use_triage_pages",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usetriagepages-6-10"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_triage_pages-calls-voc_fetch_voc_list_page",
+      "kind": "calls",
+      "to": "voc_fetch_voc_list_page",
+      "description": "Loads additional pages.",
+      "from": "voc_use_triage_pages",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usetriagepages-16-28"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_voc_list-calls-voc_fetch_voc_list_page",
+      "kind": "calls",
+      "to": "voc_fetch_voc_list_page",
+      "description": "Makes the first-page request.",
+      "from": "voc_use_voc_list",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usevoclist-106-116"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_fetch_voc_list_page-calls-voc_list_operation",
+      "kind": "calls",
+      "to": "voc_list_operation",
+      "description": "Sends the GET list request.",
+      "from": "voc_fetch_voc_list_page",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-340"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_feature_inbox-renders-voc_detail_drawer",
+      "kind": "renders",
+      "to": "voc_detail_drawer",
+      "description": "Opens the drawer when focus is set.",
+      "from": "voc_feature_inbox",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-featureinbox-14-21"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_detail_drawer-calls-voc_use_voc_detail_parts",
+      "kind": "calls",
+      "to": "voc_use_voc_detail_parts",
+      "description": "Loads detail drawer parts.",
+      "from": "voc_detail_drawer",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-vocdetaildrawer-15-26"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_voc_detail_parts-calls-voc_use_voc_detail",
+      "kind": "calls",
+      "to": "voc_use_voc_detail",
+      "description": "Loads the focused VOC.",
+      "from": "voc_use_voc_detail_parts",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usevocdetailparts-70-77"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_list_screen-renders-voc_triage_screen",
+      "kind": "renders",
+      "to": "voc_triage_screen",
+      "description": "Passes queue data to the triage screen body.",
+      "from": "voc_triage_list_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-triagescreen-301-304"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_screen-renders-voc_triage_panel",
+      "kind": "renders",
+      "to": "voc_triage_panel",
+      "description": "Renders a panel for the selected VOC.",
+      "from": "voc_triage_screen",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-voctriagescreen-447-455"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_triage_panel-calls-voc_use_triage_panel_controller",
+      "kind": "calls",
+      "to": "voc_use_triage_panel_controller",
+      "description": "Initializes the controller for the selected VOC.",
+      "from": "voc_triage_panel",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-341"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_triage_panel_controller-calls-voc_use_voc_detail",
+      "kind": "calls",
+      "to": "voc_use_voc_detail",
+      "description": "Queries detail for the active VOC.",
+      "from": "voc_use_triage_panel_controller",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usetriagepanelcontroller-53-63"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_voc_detail-calls-voc_detail_operation",
+      "kind": "calls",
+      "to": "voc_detail_operation",
+      "description": "Sends the GET detail request.",
+      "from": "voc_use_voc_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usevocdetail-8-21"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_triage_panel_controller-calls-voc_use_triage_command",
+      "kind": "calls",
+      "to": "voc_use_triage_command",
+      "description": "Configures and commits the staged triage update.",
+      "from": "voc_use_triage_panel_controller",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usetriagepanelcontroller-131-142",
+        "trace-usetriagepanelcontroller-157-178"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_use_triage_command-calls-voc_patch_voc_triage",
+      "kind": "calls",
+      "to": "voc_patch_voc_triage",
+      "description": "Runs the mutation transport.",
+      "from": "voc_use_triage_command",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-usetriagecommand-103-118"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_patch_voc_triage-calls-voc_patch_operation",
+      "kind": "calls",
+      "to": "voc_patch_operation",
+      "description": "Sends the PATCH request with If-Match.",
+      "from": "voc_patch_voc_triage",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-triage-transport-22-29"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_handler-implements-voc_list_operation",
+      "kind": "implements",
+      "to": "voc_list_operation",
+      "description": "Fastify attaches the handler to the operation.",
+      "from": "voc_list_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-crud-300-305"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_handler-calls-voc_list_vocs",
+      "kind": "calls",
+      "to": "voc_list_vocs",
+      "description": "Dispatches to the list reader.",
+      "from": "voc_list_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-crud-300-325"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_detail_handler-implements-voc_detail_operation",
+      "kind": "implements",
+      "to": "voc_detail_operation",
+      "description": "Fastify attaches the handler to the operation.",
+      "from": "voc_detail_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-crud-353-359"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_detail_handler-calls-voc_get_voc_detail",
+      "kind": "calls",
+      "to": "voc_get_voc_detail",
+      "description": "Dispatches to the detail reader.",
+      "from": "voc_detail_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-284"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_patch_handler-implements-voc_patch_operation",
+      "kind": "implements",
+      "to": "voc_patch_operation",
+      "description": "Fastify attaches the handler to the operation.",
+      "from": "voc_patch_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-crud-128-137"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_patch_handler-calls-voc_update_voc_command",
+      "kind": "calls",
+      "to": "voc_update_voc_command",
+      "description": "Dispatches the triage command.",
+      "from": "voc_patch_handler",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-crud-195-209"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_vocs-calls-voc_list_vocs_for_read",
+      "kind": "calls",
+      "to": "voc_list_vocs_for_read",
+      "description": "Loads a page of VOCs.",
+      "from": "voc_list_vocs",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-list-236-243"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_vocs-calls-voc_select_attachment_counts",
+      "kind": "calls",
+      "to": "voc_select_attachment_counts",
+      "description": "Loads counts for the listed VOCs.",
+      "from": "voc_list_vocs",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-list-268-280"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_get_voc_detail-calls-voc_resolve_voc_access",
+      "kind": "calls",
+      "to": "voc_resolve_voc_access",
+      "description": "Resolves visibility before loading full detail.",
+      "from": "voc_get_voc_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-342"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_resolve_voc_access-calls-voc_select_voc_by_id",
+      "kind": "calls",
+      "to": "voc_select_voc_by_id",
+      "description": "Reads the VOC row before determining visibility.",
+      "from": "voc_resolve_voc_access",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-343"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_get_voc_detail-calls-voc_select_voc_attachments",
+      "kind": "calls",
+      "to": "voc_select_voc_attachments",
+      "description": "Loads the VOC attachments for the full response.",
+      "from": "voc_get_voc_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-190"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_get_voc_detail-calls-voc_select_conversation",
+      "kind": "calls",
+      "to": "voc_select_conversation",
+      "description": "Loads the first page of visible conversation.",
+      "from": "voc_get_voc_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-191"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_get_voc_detail-depends_on-voc_select_link_rows",
+      "kind": "depends_on",
+      "to": "voc_select_link_rows",
+      "description": "Reads active links through the entity-links service.",
+      "from": "voc_get_voc_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-344",
+        "voc-components-345",
+        "voc-components-346"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_get_voc_detail-calls-voc_next_reporter_states",
+      "kind": "calls",
+      "to": "voc_next_reporter_states",
+      "description": "Includes next reporter-facing states in full detail.",
+      "from": "voc_get_voc_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-347"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_get_voc_detail-calls-voc_select_permission_seed",
+      "kind": "calls",
+      "to": "voc_select_permission_seed",
+      "description": "Loads permission decision seeds for the full response.",
+      "from": "voc_get_voc_detail",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-196"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc_command-calls-voc_run_idempotent_command",
+      "kind": "calls",
+      "to": "voc_run_idempotent_command",
+      "description": "Executes the command under idempotency and recovery locks.",
+      "from": "voc_update_voc_command",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-update-triage-435-455"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_run_idempotent_command-calls-voc_update_voc",
+      "kind": "calls",
+      "to": "voc_update_voc",
+      "description": "Runs the supplied update callback for a fresh command.",
+      "from": "voc_run_idempotent_command",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-idempotent-command-61-75",
+        "voc-trace-flow-erd-291"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_run_idempotent_command-calls-lock_recovery",
+      "kind": "calls",
+      "to": "lock_recovery",
+      "description": "Acquires the workspace recovery lock.",
+      "from": "voc_run_idempotent_command",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-289"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_run_idempotent_command-calls-voc_idempotency_store",
+      "kind": "calls",
+      "to": "voc_idempotency_store",
+      "description": "Looks up a prior outcome and persists a fresh success.",
+      "from": "voc_run_idempotent_command",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-idempotent-command-61-75"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc-calls-voc_select_voc_for_update",
+      "kind": "calls",
+      "to": "voc_select_voc_for_update",
+      "description": "Locks the VOC before comparing If-Match.",
+      "from": "voc_update_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-348"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc-calls-voc_assert_voc_triage",
+      "kind": "calls",
+      "to": "voc_assert_voc_triage",
+      "description": "Checks voc.triage for the locked record.",
+      "from": "voc_update_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-348"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc-calls-voc_lock_managed_system",
+      "kind": "calls",
+      "to": "voc_lock_managed_system",
+      "description": "Locks and checks the managed system.",
+      "from": "voc_update_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-349"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc-calls-voc_validate_owner",
+      "kind": "calls",
+      "to": "voc_validate_owner",
+      "description": "Validates a changed owner.",
+      "from": "voc_update_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-update-triage-174-202"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc-calls-voc_validate_analytics_area",
+      "kind": "calls",
+      "to": "voc_validate_analytics_area",
+      "description": "Validates a changed non-null analytics area.",
+      "from": "voc_update_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-350"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc-calls-audit",
+      "kind": "calls",
+      "to": "audit",
+      "description": "Records audit events according to the applied changes.",
+      "from": "voc_update_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-351"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc-calls-voc_next_reporter_states",
+      "kind": "calls",
+      "to": "voc_next_reporter_states",
+      "description": "Reads allowed states for a detail update response.",
+      "from": "voc_update_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-352"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_update_voc-writes-voc_vocs",
+      "kind": "writes",
+      "to": "voc_vocs",
+      "description": "Updates the VOC row after checking for an empty diff.",
+      "from": "voc_update_voc",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-297"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_vocs-depends_on-voc_scope_for_capability",
+      "kind": "depends_on",
+      "to": "voc_scope_for_capability",
+      "description": "Computes read and triage scopes through VOC authorization helpers.",
+      "from": "voc_list_vocs",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-353",
+        "trace-authorization-36-53",
+        "voc-components-354"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_resolve_voc_access-depends_on-voc_scope_for_capability",
+      "kind": "depends_on",
+      "to": "voc_scope_for_capability",
+      "description": "Computes read and triage scopes through VOC authorization helpers.",
+      "from": "voc_resolve_voc_access",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-355",
+        "trace-authorization-36-53",
+        "voc-components-354"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_scope_for_capability-depends_on-voc_load_grants_and_denies",
+      "kind": "depends_on",
+      "to": "voc_load_grants_and_denies",
+      "description": "Delegates to resolveCapabilityScope, which loads deny and grant rows.",
+      "from": "voc_scope_for_capability",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-scope-service-38-48",
+        "trace-check-service-599-616"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_assert_voc_triage-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "Evaluates voc.triage with the transaction.",
+      "from": "voc_assert_voc_triage",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-auth-149-184"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_check-depends_on-voc_load_grants_and_denies",
+      "kind": "depends_on",
+      "to": "voc_load_grants_and_denies",
+      "description": "Delegates through loadCapabilityRows to loadDenyAndGrantRows on the supplied VOC transaction. Read-only checks can supply a row reader when no transaction is present.",
+      "from": "permission_check",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-356",
+        "voc-auth-149-184",
+        "voc-components-358"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_validate_owner-calls-find_owner_team",
+      "kind": "calls",
+      "to": "find_owner_team",
+      "description": "Looks up the candidate team in the workspace for the archive-status check.",
+      "from": "voc_validate_owner",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-229"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_validate_owner-calls-lock_owner_actor",
+      "kind": "calls",
+      "to": "lock_owner_actor",
+      "description": "Locks the requested owner actor for the update.",
+      "from": "voc_validate_owner",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-357"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_validate_owner-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "Checks the candidate actor’s voc.triage and voc.read capabilities on the managed system using the transaction.",
+      "from": "voc_validate_owner",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-358"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_vocs_for_read-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Reads VOC rows for the requested page.",
+      "from": "voc_list_vocs_for_read",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-repository-list-429-450"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_list_vocs_for_read-reads-entity_links_app",
+      "kind": "reads",
+      "to": "entity_links_app",
+      "description": "For the no-task filter, listVocsForRead calls buildVocListPredicate, which reads core.entity_links_app.",
+      "from": "voc_list_vocs_for_read",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-list-predicate-handoff",
+        "trace-repository-list-123-136"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_voc_by_id-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Reads the matching live VOC row.",
+      "from": "voc_select_voc_by_id",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-repository-detail-14-35"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_attachment_counts-reads-voc_attachments",
+      "kind": "reads",
+      "to": "voc_attachments",
+      "description": "Groups attachment counts by VOC.",
+      "from": "voc_select_attachment_counts",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-189"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_voc_attachments-reads-voc_attachments",
+      "kind": "reads",
+      "to": "voc_attachments",
+      "description": "Reads attachment metadata for the VOC.",
+      "from": "voc_select_voc_attachments",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-187"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_voc_attachments-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Joins voc.vocs to require the requested workspace and a non-archived VOC.",
+      "from": "voc_select_voc_attachments",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-187"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_conversation-reads-voc_public_updates",
+      "kind": "reads",
+      "to": "voc_public_updates",
+      "description": "Reads the public-update branch.",
+      "from": "voc_select_conversation",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-repository-conversation-64-83"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_conversation-reads-voc_reporter_replies",
+      "kind": "reads",
+      "to": "voc_reporter_replies",
+      "description": "Reads all reporter replies for triage actors, or only the requesting reporter’s own replies.",
+      "from": "voc_select_conversation",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-359"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_conversation-reads-voc_internal_comments",
+      "kind": "reads",
+      "to": "voc_internal_comments",
+      "description": "Reads internal comments only when the caller has triage access.",
+      "from": "voc_select_conversation",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-360"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_conversation-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "All conversation branches join voc.vocs to require the requested workspace and a non-archived VOC.",
+      "from": "voc_select_conversation",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-conversation-scope-join"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_link_rows-reads-entity_links_app",
+      "kind": "reads",
+      "to": "entity_links_app",
+      "description": "Reads active links from the canonical application view.",
+      "from": "voc_select_link_rows",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-206"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_next_reporter_states-reads-voc_reporter_transitions",
+      "kind": "reads",
+      "to": "voc_reporter_transitions",
+      "description": "Reads transitions for the current state.",
+      "from": "voc_next_reporter_states",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-193"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_permission_seed-reads-voc_permission_decisions_seed",
+      "kind": "reads",
+      "to": "voc_permission_decisions_seed",
+      "description": "Reads the seed fixture for the VOC.",
+      "from": "voc_select_permission_seed",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-repository-detail-113-126"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_permission_seed-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Joins voc.vocs to require the requested workspace and a non-archived VOC.",
+      "from": "voc_select_permission_seed",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-repository-detail-113-126"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_select_voc_for_update-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "Takes a row lock on the matching VOC.",
+      "from": "voc_select_voc_for_update",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-components-323"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_lock_managed_system-reads-managed_systems",
+      "kind": "reads",
+      "to": "managed_systems",
+      "description": "Takes a row lock on the primary managed system.",
+      "from": "voc_lock_managed_system",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-214"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_load_grants_and_denies-reads-permission_grants",
+      "kind": "reads",
+      "to": "permission_grants",
+      "description": "Reads allowed capability grants.",
+      "from": "voc_load_grants_and_denies",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-check-service-395-427"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_load_grants_and_denies-reads-permission_denies",
+      "kind": "reads",
+      "to": "permission_denies",
+      "description": "Reads explicit capability denies.",
+      "from": "voc_load_grants_and_denies",
+      "status": "verified",
+      "evidence_refs": [
+        "trace-check-service-395-427"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "find_owner_team-reads-teams",
+      "kind": "reads",
+      "to": "teams",
+      "description": "Reads the candidate team.",
+      "from": "find_owner_team",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-230"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "lock_owner_actor-reads-actors",
+      "kind": "reads",
+      "to": "actors",
+      "description": "Locks the candidate actor row.",
+      "from": "lock_owner_actor",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-225"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_validate_analytics_area-reads-analytics_areas",
+      "kind": "reads",
+      "to": "analytics_areas",
+      "description": "Calls lockAnalyticsArea to read and lock the candidate analytics area.",
+      "from": "voc_validate_analytics_area",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-232",
+        "voc-trace-flow-erd-233"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_idempotency_store-reads-idempotency_keys",
+      "kind": "reads",
+      "to": "idempotency_keys",
+      "description": "Reads the stored response for a workspace actor and key.",
+      "from": "voc_idempotency_store",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-290"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_idempotency_store-writes-idempotency_keys",
+      "kind": "writes",
+      "to": "idempotency_keys",
+      "description": "Stores a new successful command result.",
+      "from": "voc_idempotency_store",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-281"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit-writes-audit_log",
+      "kind": "writes",
+      "to": "audit_log",
+      "description": "Inserts the audit event.",
+      "from": "audit",
+      "status": "verified",
+      "evidence_refs": [
+        "voc-trace-flow-erd-235"
+      ],
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    }
+  ]
+}

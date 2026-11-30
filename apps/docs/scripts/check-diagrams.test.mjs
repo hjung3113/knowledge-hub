@@ -7,6 +7,31 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { checkLikeC4, checkMermaid } from './check-diagrams.mjs';
 
+const vocFrontendOperations = {
+  voc_frontend: ['voc_inbox_route', 'list'],
+  voc_frontend_triage_list: ['voc_triage_route', 'list'],
+  voc_frontend_detail: ['voc_feature_inbox', 'detail'],
+  voc_frontend_triage_detail: ['voc_triage_list_screen', 'detail'],
+  voc_frontend_update: ['voc_triage_list_screen', 'patch'],
+};
+const vocBackendIds = [
+  'voc_api_service', 'voc_service_read', 'voc_service_write',
+  'voc_read_tables', 'voc_conversation_tables', 'voc_detail_support',
+  'voc_write_tables', 'voc_authorization', 'voc_owner_validation', 'voc_analytics_area_validation',
+  'voc_supporting_tables',
+];
+
+function hasDirectedPath({ edges }, entry, operation) {
+  const reachable = new Set([entry]);
+  for (const node of reachable) {
+    if (node === operation) return true;
+    for (const { source, target } of edges) {
+      if (source === node) reachable.add(target);
+    }
+  }
+  return false;
+}
+
 test('Mermaid reports the fence location and skips code examples in other languages', async (t) => {
   const root = mkdtempSync(path.join(os.tmpdir(), 'mermaid-gate-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -46,7 +71,10 @@ test('Finding split keeps the component view coverage and the API handoff', (t) 
     'finding_owner_validation', 'finding_supporting_tables',
   ];
   assert.deepEqual(Object.keys(views).sort(),
-    [...frontendIds, ...stepIds, 'index', 'platform_containers', 'platform_context'].sort());
+    [
+      ...frontendIds, ...stepIds, ...Object.keys(vocFrontendOperations), ...vocBackendIds,
+      'index', 'platform_containers', 'platform_context',
+    ].sort());
 
   const frontend = frontendIds.map((id) => views[id]);
   const steps = stepIds.map((id) => views[id]);
@@ -59,9 +87,40 @@ test('Finding split keeps the component view coverage and the API handoff', (t) 
   assert.equal(new Set(steps.flatMap(relationIds)).size, 49);
   assert.equal(new Set([...frontend, ...steps].flatMap(nodeIds)).size, 54);
   assert.equal(new Set([...frontend, ...steps].flatMap(relationIds)).size, 63);
-  for (const [index, operation] of ['list_operation', 'detail_operation', 'patch_operation'].entries()) {
+  const handoffs = [
+    ['finding_screen_route', 'list_operation'],
+    ['feature_findings', 'detail_operation'],
+    ['full_finding_detail', 'patch_operation'],
+  ];
+  for (const [index, [entry, operation]] of handoffs.entries()) {
     const id = `platform.platform_api.${operation}`;
-    assert.ok(frontend[index].edges.some(({ source, target }) => source.startsWith('platform.platform_web.') && target === id), id);
+    const entryId = `platform.platform_web.finding.${entry}`;
+    assert.ok(hasDirectedPath(frontend[index], entryId, id), `${entryId} → ${id}`);
     assert.ok(backend.edges.some(({ source, target }) => source.endsWith('_handler') && target === id), id);
+  }
+});
+
+test('VOC component views connect each frontend path and handler to its API operation', (t) => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'voc-views-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const model = fileURLToPath(new URL('../../../atlas/models/platform', import.meta.url));
+  const cli = fileURLToPath(new URL('../node_modules/.bin/likec4', import.meta.url));
+  const outfile = path.join(root, 'platform.json');
+  const result = spawnSync(cli, ['export', 'json', '--skip-layout', model, '-o', outfile], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+  const { views } = JSON.parse(readFileSync(outfile, 'utf8'));
+  for (const id of [...Object.keys(vocFrontendOperations), ...vocBackendIds]) {
+    assert.ok(views[id], id);
+  }
+  for (const [id, [entry, operation]] of Object.entries(vocFrontendOperations)) {
+    const entryId = `platform.platform_web.voc.${entry}`;
+    const targetId = `platform.platform_api.voc_${operation}_operation`;
+    assert.ok(hasDirectedPath(views[id], entryId, targetId), `${id}: ${entryId} → ${targetId}`);
+  }
+  for (const operation of ['list', 'detail', 'patch']) {
+    const handler = `platform.platform_api.voc_${operation}_handler`;
+    const operationId = `platform.platform_api.voc_${operation}_operation`;
+    assert.ok(views.voc_api_service.edges.some(({ source, target }) =>
+      source === handler && target === operationId), operationId);
   }
 });

@@ -150,6 +150,166 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx#L81-L91
         }
       }
+      voc = component 'VOC' {
+        style { color trace-frontend; shape browser; border solid; opacity 100% }
+        metadata {
+          catalogId 'voc'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/index.ts#L16-L36
+        voc_inbox_route = component '/flow/inbox' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_inbox_route'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/index.ts#L17-L25
+        }
+        voc_feature_inbox = component 'FeatureInbox' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_feature_inbox'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/pages/FeatureInbox.tsx#L14-L21
+        }
+        voc_inbox_screen = component 'InboxScreen' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_inbox_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/routes/InboxScreen.tsx#L66-L86
+        }
+        voc_use_inbox_state = component 'useInboxState' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_use_inbox_state'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/routes/useInboxState.ts#L149-L163
+        }
+        voc_use_voc_list_pages = component 'useVocListPages' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_use_voc_list_pages'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useVocListPages.ts#L100-L120
+        }
+        voc_triage_route = component '/flow/triage' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_triage_route'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/index.ts#L26-L36
+        }
+        voc_feature_triage = component 'FeatureTriage' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_feature_triage'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/pages/FeatureTriage.tsx#L5-L8
+        }
+        voc_triage_list_screen = component 'TriageScreen' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_triage_list_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/triage/TriageScreen.tsx#L89-L135
+        }
+        voc_use_triage_pages = component 'useTriagePages' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_use_triage_pages'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useTriagePages.ts#L6-L28
+        }
+        voc_use_voc_list = component 'useVocList' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_use_voc_list'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useVocList.ts#L86-L116
+        }
+        voc_fetch_voc_list_page = component 'fetchVocListPage' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_fetch_voc_list_page'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useVocList.ts#L47-L84
+        }
+        voc_detail_drawer = component 'VocDetailDrawer' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_detail_drawer'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/voc/src/pages/VocDetailDrawer.tsx#L15-L26
+        }
+        voc_use_voc_detail_parts = component 'useVocDetailParts' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_use_voc_detail_parts'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/detail/useVocDetailParts.tsx#L70-L77
+        }
+        voc_use_voc_detail = component 'useVocDetail' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_use_voc_detail'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/cross-system/useVocDetail.ts#L8-L21
+        }
+        voc_triage_screen = component 'VocTriageScreen' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_triage_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/triage/VocTriageScreen.tsx#L447-L455
+        }
+        voc_triage_panel = component 'TriagePanel' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_triage_panel'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/triage/TriagePanel.tsx#L135-L149
+        }
+        voc_use_triage_panel_controller = component 'useTriagePanelController' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_use_triage_panel_controller'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/components/triage/useTriagePanelController.tsx#L53-L63
+        }
+        voc_use_triage_command = component 'useTriageCommand' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_use_triage_command'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/hooks/useTriageCommand.ts#L103-L118
+        }
+        voc_patch_voc_triage = component 'patchVocTriage' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'voc_patch_voc_triage'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/voc/lib/triage-transport.ts#L22-L29
+        }
+      }
     }
     platform_api = container 'platform-api' {
       style { color trace-api; shape component; border dotted; opacity 100% }
@@ -414,6 +574,230 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/findings/repo-read.ts#L123-L156
       }
+      voc_list_operation = component 'GET /vocs' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'voc_list_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/crud.ts#L300-L305
+      }
+      voc_list_handler = component 'GET /vocs handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'voc_list_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/crud.ts#L305-L325
+      }
+      voc_detail_operation = component 'GET /vocs/:id' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'voc_detail_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/crud.ts#L353-L359
+      }
+      voc_detail_handler = component 'GET /vocs/:id handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'voc_detail_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/crud.ts#L359-L391
+      }
+      voc_patch_operation = component 'PATCH /vocs/:id' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'voc_patch_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/crud.ts#L128-L137
+      }
+      voc_patch_handler = component 'PATCH /vocs/:id handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'voc_patch_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/routes/crud.ts#L137-L149
+      }
+      voc_list_vocs = component 'listVocs' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_list_vocs'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/list.ts#L188-L243
+      }
+      voc_get_voc_detail = component 'getVocDetail' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_get_voc_detail'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L182-L220
+      }
+      voc_update_voc_command = component 'updateVocCommand' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_update_voc_command'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/commands/update-triage.ts#L435-L455
+      }
+      voc_update_voc = component 'updateVoc' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_update_voc'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/commands/update-triage.ts#L33-L77
+      }
+      voc_list_vocs_for_read = component 'listVocsForRead' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_list_vocs_for_read'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/repository-list.ts#L249-L260
+      }
+      voc_resolve_voc_access = component 'resolveVocAccess' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_resolve_voc_access'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/detail.ts#L57-L96
+      }
+      voc_select_voc_by_id = component 'selectVocByIdForRead' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_select_voc_by_id'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/repository-detail.ts#L14-L35
+      }
+      voc_select_attachment_counts = component 'selectVocAttachmentCounts' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_select_attachment_counts'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/repository-attachments.ts#L115-L129
+      }
+      voc_select_voc_attachments = component 'selectVocAttachments' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_select_voc_attachments'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/repository-attachments.ts#L49-L65
+      }
+      voc_select_conversation = component 'selectConversationPage' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_select_conversation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/repository-conversation.ts#L45-L151
+      }
+      voc_select_link_rows = component 'selectActiveLinksForEndpoint' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_select_link_rows'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/entity-links/repo.ts#L245-L266
+      }
+      voc_next_reporter_states = component 'nextReporterStates' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_next_reporter_states'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/transitions.ts#L34-L54
+      }
+      voc_select_permission_seed = component 'selectPermissionDecisionsSeed' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_select_permission_seed'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/read/repository-detail.ts#L113-L126
+      }
+      voc_select_voc_for_update = component 'selectVocForUpdate' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_select_voc_for_update'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/repo.ts#L43-L79
+      }
+      voc_lock_managed_system = component 'lockManagedSystem' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_lock_managed_system'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/managed-systems/repo.ts#L19-L43
+      }
+      voc_scope_for_capability = component 'actorScopeForCapability' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_scope_for_capability'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/scope-service.ts#L38-L48
+      }
+      voc_assert_voc_triage = component 'assertVocTriage' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_assert_voc_triage'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/authorization.ts#L149-L184
+      }
+      voc_load_grants_and_denies = component 'loadDenyAndGrantRows' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_load_grants_and_denies'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L395-L427
+      }
+      voc_validate_owner = component 'validateOwner' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_validate_owner'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/responsibility.ts#L18-L55
+      }
+      voc_validate_analytics_area = component 'assertActiveAnalyticsAreaForManagedSystem' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_validate_analytics_area'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/analytics-areas/assertions.ts#L9-L35
+      }
+      voc_run_idempotent_command = component 'runIdempotentCommand' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_run_idempotent_command'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotent-command.ts#L50-L76
+      }
+      voc_idempotency_store = component 'idempotencyService' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'voc_idempotency_store'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L87-L143
+      }
     }
     postgresql = store 'PostgreSQL' {
       style { color trace-database; shape storage; border solid; opacity 100% }
@@ -582,6 +966,62 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/permission.ts#L111-L125
       }
+      voc_vocs = object 'voc.vocs' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'voc_vocs'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/voc.ts#L53-L87
+      }
+      voc_attachments = object 'voc.voc_attachments' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'voc_attachments'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/voc.ts#L427-L455
+      }
+      voc_public_updates = object 'voc.voc_public_updates' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'voc_public_updates'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/voc.ts#L289-L305
+      }
+      voc_reporter_replies = object 'voc.voc_reporter_replies' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'voc_reporter_replies'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/voc.ts#L386-L407
+      }
+      voc_internal_comments = object 'voc.voc_internal_comments' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'voc_internal_comments'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/voc.ts#L409-L425
+      }
+      voc_reporter_transitions = object 'voc.reporter_facing_status_transitions' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'voc_reporter_transitions'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/voc.ts#L518-L533
+      }
+      voc_permission_decisions_seed = object 'voc.voc_permission_decisions_seed_fixture' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'voc_permission_decisions_seed'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/voc.ts#L507-L517
+      }
     }
     storybook = external 'Storybook' {
       style { color trace-external; shape document }
@@ -678,6 +1118,85 @@ model {
   platform.platform_api.outcome_recovery -> platform.postgresql.outcome_history '쓰기'
   platform.platform_api.highlight_query -> platform.postgresql.evidence_highlights '읽기'
   platform.postgresql.entity_links_app -> platform.postgresql.entity_links '읽기'
+  platform.platform_web.voc.voc_inbox_route -> platform.platform_web.voc.voc_feature_inbox '렌더링'
+  platform.platform_web.voc.voc_feature_inbox -> platform.platform_web.voc.voc_inbox_screen '렌더링'
+  platform.platform_web.voc.voc_inbox_screen -> platform.platform_web.voc.voc_use_inbox_state '호출'
+  platform.platform_web.voc.voc_use_inbox_state -> platform.platform_web.voc.voc_use_voc_list_pages '호출'
+  platform.platform_web.voc.voc_use_voc_list_pages -> platform.platform_web.voc.voc_fetch_voc_list_page '호출'
+  platform.platform_web.voc.voc_triage_route -> platform.platform_web.voc.voc_feature_triage '렌더링'
+  platform.platform_web.voc.voc_feature_triage -> platform.platform_web.voc.voc_triage_list_screen '렌더링'
+  platform.platform_web.voc.voc_triage_list_screen -> platform.platform_web.voc.voc_use_triage_pages '호출'
+  platform.platform_web.voc.voc_use_triage_pages -> platform.platform_web.voc.voc_use_voc_list '첫 페이지'
+  platform.platform_web.voc.voc_use_triage_pages -> platform.platform_web.voc.voc_fetch_voc_list_page '추가 페이지'
+  platform.platform_web.voc.voc_use_voc_list -> platform.platform_web.voc.voc_fetch_voc_list_page '호출'
+  platform.platform_web.voc.voc_fetch_voc_list_page -> platform.platform_api.voc_list_operation '호출'
+  platform.platform_web.voc.voc_feature_inbox -> platform.platform_web.voc.voc_detail_drawer '렌더링'
+  platform.platform_web.voc.voc_detail_drawer -> platform.platform_web.voc.voc_use_voc_detail_parts '호출'
+  platform.platform_web.voc.voc_use_voc_detail_parts -> platform.platform_web.voc.voc_use_voc_detail '호출'
+  platform.platform_web.voc.voc_triage_list_screen -> platform.platform_web.voc.voc_triage_screen '렌더링'
+  platform.platform_web.voc.voc_triage_screen -> platform.platform_web.voc.voc_triage_panel '렌더링'
+  platform.platform_web.voc.voc_triage_panel -> platform.platform_web.voc.voc_use_triage_panel_controller '호출'
+  platform.platform_web.voc.voc_use_triage_panel_controller -> platform.platform_web.voc.voc_use_voc_detail '호출'
+  platform.platform_web.voc.voc_use_voc_detail -> platform.platform_api.voc_detail_operation '호출'
+  platform.platform_web.voc.voc_use_triage_panel_controller -> platform.platform_web.voc.voc_use_triage_command '호출'
+  platform.platform_web.voc.voc_use_triage_command -> platform.platform_web.voc.voc_patch_voc_triage '호출'
+  platform.platform_web.voc.voc_patch_voc_triage -> platform.platform_api.voc_patch_operation '호출'
+  platform.platform_api.voc_list_handler -> platform.platform_api.voc_list_operation '구현'
+  platform.platform_api.voc_list_handler -> platform.platform_api.voc_list_vocs '호출'
+  platform.platform_api.voc_detail_handler -> platform.platform_api.voc_detail_operation '구현'
+  platform.platform_api.voc_detail_handler -> platform.platform_api.voc_get_voc_detail '호출'
+  platform.platform_api.voc_patch_handler -> platform.platform_api.voc_patch_operation '구현'
+  platform.platform_api.voc_patch_handler -> platform.platform_api.voc_update_voc_command '호출'
+  platform.platform_api.voc_list_vocs -> platform.platform_api.voc_list_vocs_for_read '호출'
+  platform.platform_api.voc_list_vocs -> platform.platform_api.voc_select_attachment_counts '호출'
+  platform.platform_api.voc_get_voc_detail -> platform.platform_api.voc_resolve_voc_access '호출'
+  platform.platform_api.voc_resolve_voc_access -> platform.platform_api.voc_select_voc_by_id '호출'
+  platform.platform_api.voc_get_voc_detail -> platform.platform_api.voc_select_voc_attachments '호출'
+  platform.platform_api.voc_get_voc_detail -> platform.platform_api.voc_select_conversation '호출'
+  platform.platform_api.voc_get_voc_detail -> platform.platform_api.voc_select_link_rows '의존'
+  platform.platform_api.voc_get_voc_detail -> platform.platform_api.voc_next_reporter_states '호출'
+  platform.platform_api.voc_get_voc_detail -> platform.platform_api.voc_select_permission_seed '호출'
+  platform.platform_api.voc_update_voc_command -> platform.platform_api.voc_run_idempotent_command '호출'
+  platform.platform_api.voc_run_idempotent_command -> platform.platform_api.voc_update_voc '새 요청 실행'
+  platform.platform_api.voc_run_idempotent_command -> platform.platform_api.lock_recovery '호출'
+  platform.platform_api.voc_run_idempotent_command -> platform.platform_api.voc_idempotency_store '호출'
+  platform.platform_api.voc_update_voc -> platform.platform_api.voc_select_voc_for_update '호출'
+  platform.platform_api.voc_update_voc -> platform.platform_api.voc_assert_voc_triage '호출'
+  platform.platform_api.voc_update_voc -> platform.platform_api.voc_lock_managed_system '호출'
+  platform.platform_api.voc_update_voc -> platform.platform_api.voc_validate_owner '호출'
+  platform.platform_api.voc_update_voc -> platform.platform_api.voc_validate_analytics_area '호출'
+  platform.platform_api.voc_update_voc -> platform.platform_api.audit '호출'
+  platform.platform_api.voc_update_voc -> platform.platform_api.voc_next_reporter_states '호출'
+  platform.platform_api.voc_update_voc -> platform.postgresql.voc_vocs '쓰기'
+  platform.platform_api.voc_list_vocs -> platform.platform_api.voc_scope_for_capability '의존'
+  platform.platform_api.voc_resolve_voc_access -> platform.platform_api.voc_scope_for_capability '의존'
+  platform.platform_api.voc_scope_for_capability -> platform.platform_api.voc_load_grants_and_denies '의존'
+  platform.platform_api.voc_assert_voc_triage -> platform.platform_api.permission_check '호출'
+  platform.platform_api.permission_check -> platform.platform_api.voc_load_grants_and_denies '의존'
+  platform.platform_api.voc_validate_owner -> platform.platform_api.find_owner_team '호출'
+  platform.platform_api.voc_validate_owner -> platform.platform_api.lock_owner_actor '호출'
+  platform.platform_api.voc_validate_owner -> platform.platform_api.permission_check '호출 (voc.triage·voc.read)'
+  platform.platform_api.voc_list_vocs_for_read -> platform.postgresql.voc_vocs '읽기'
+  platform.platform_api.voc_list_vocs_for_read -> platform.postgresql.entity_links_app '읽기'
+  platform.platform_api.voc_select_voc_by_id -> platform.postgresql.voc_vocs '읽기'
+  platform.platform_api.voc_select_attachment_counts -> platform.postgresql.voc_attachments '읽기'
+  platform.platform_api.voc_select_voc_attachments -> platform.postgresql.voc_attachments '읽기'
+  platform.platform_api.voc_select_voc_attachments -> platform.postgresql.voc_vocs '읽기 (워크스페이스·미보관 VOC 조인)'
+  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_public_updates '읽기'
+  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_reporter_replies '읽기 (분류 권한 또는 제보자 본인 답글)'
+  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_internal_comments '읽기 (분류 권한 필요)'
+  platform.platform_api.voc_select_conversation -> platform.postgresql.voc_vocs '읽기 (워크스페이스·미보관 VOC 조인)'
+  platform.platform_api.voc_select_link_rows -> platform.postgresql.entity_links_app '읽기'
+  platform.platform_api.voc_next_reporter_states -> platform.postgresql.voc_reporter_transitions '읽기'
+  platform.platform_api.voc_select_permission_seed -> platform.postgresql.voc_permission_decisions_seed '읽기'
+  platform.platform_api.voc_select_permission_seed -> platform.postgresql.voc_vocs '읽기 (워크스페이스·미보관 VOC 조인)'
+  platform.platform_api.voc_select_voc_for_update -> platform.postgresql.voc_vocs '읽기'
+  platform.platform_api.voc_lock_managed_system -> platform.postgresql.managed_systems '읽기'
+  platform.platform_api.voc_load_grants_and_denies -> platform.postgresql.permission_grants '읽기'
+  platform.platform_api.voc_load_grants_and_denies -> platform.postgresql.permission_denies '읽기'
+  platform.platform_api.voc_validate_analytics_area -> platform.postgresql.analytics_areas '읽기'
+  platform.platform_api.voc_idempotency_store -> platform.postgresql.idempotency_keys '읽기'
+  platform.platform_api.voc_idempotency_store -> platform.postgresql.idempotency_keys '쓰기'
 }
 
 views {
@@ -859,5 +1378,197 @@ views {
     include platform.postgresql.audit_log
     include platform.platform_api.highlight_query
     include platform.postgresql.evidence_highlights
+  }
+  view voc_frontend {
+    title '처리함 목록에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.voc.voc_inbox_route
+    include platform.platform_web.voc.voc_feature_inbox
+    include platform.platform_web.voc.voc_inbox_screen
+    include platform.platform_web.voc.voc_use_inbox_state
+    include platform.platform_web.voc.voc_use_voc_list_pages
+    include platform.platform_web.voc.voc_fetch_voc_list_page
+    include platform.platform_api.voc_list_operation
+  }
+  view voc_frontend_triage_list {
+    title '분류 목록에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.voc.voc_triage_route
+    include platform.platform_web.voc.voc_feature_triage
+    include platform.platform_web.voc.voc_triage_list_screen
+    include platform.platform_web.voc.voc_use_triage_pages
+    include platform.platform_web.voc.voc_use_voc_list
+    include platform.platform_web.voc.voc_fetch_voc_list_page
+    include platform.platform_api.voc_list_operation
+  }
+  view voc_frontend_detail {
+    title '처리함 상세 조회에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.voc.voc_feature_inbox
+    include platform.platform_web.voc.voc_detail_drawer
+    include platform.platform_web.voc.voc_use_voc_detail_parts
+    include platform.platform_web.voc.voc_use_voc_detail
+    include platform.platform_api.voc_detail_operation
+  }
+  view voc_frontend_triage_detail {
+    title '분류 패널 상세 조회에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.voc.voc_triage_list_screen
+    include platform.platform_web.voc.voc_triage_screen
+    include platform.platform_web.voc.voc_triage_panel
+    include platform.platform_web.voc.voc_use_triage_panel_controller
+    include platform.platform_web.voc.voc_use_voc_detail
+    include platform.platform_api.voc_detail_operation
+  }
+  view voc_frontend_update {
+    title '분류 확정에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.voc.voc_triage_list_screen
+    include platform.platform_web.voc.voc_triage_screen
+    include platform.platform_web.voc.voc_triage_panel
+    include platform.platform_web.voc.voc_use_triage_panel_controller
+    include platform.platform_web.voc.voc_use_triage_command
+    include platform.platform_web.voc.voc_patch_voc_triage
+    include platform.platform_api.voc_patch_operation
+  }
+  view voc_api_service {
+    title 'API에서 서비스까지'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    style platform.platform_api.voc_patch_handler { size md; textSize sm }
+    style platform.platform_api.voc_list_handler,
+      platform.platform_api.voc_detail_handler { size sm }
+    include platform.platform_api.voc_list_operation
+    include platform.platform_api.voc_detail_operation
+    include platform.platform_api.voc_patch_operation
+    include platform.platform_api.voc_list_handler
+    include platform.platform_api.voc_detail_handler
+    include platform.platform_api.voc_patch_handler
+    include platform.platform_api.voc_list_vocs
+    include platform.platform_api.voc_get_voc_detail
+    include platform.platform_api.voc_update_voc_command
+  }
+  view voc_service_read {
+    title '조회 서비스에서 저장소까지'
+    autoLayout LeftRight 32 32
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_list_vocs
+    include platform.platform_api.voc_get_voc_detail
+    include platform.platform_api.voc_resolve_voc_access
+    include platform.platform_api.voc_list_vocs_for_read
+    include platform.platform_api.voc_select_voc_by_id
+    include platform.platform_api.voc_select_attachment_counts
+    include platform.platform_api.voc_select_voc_attachments
+    include platform.platform_api.voc_select_conversation
+  }
+  view voc_service_write {
+    title '변경 서비스에서 저장소까지'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_update_voc_command
+    include platform.platform_api.voc_run_idempotent_command
+    include platform.platform_api.voc_update_voc
+    include platform.platform_api.lock_recovery
+    include platform.platform_api.voc_select_voc_for_update
+    include platform.platform_api.voc_lock_managed_system
+    include platform.platform_api.voc_assert_voc_triage
+    include platform.platform_api.voc_next_reporter_states
+  }
+  view voc_read_tables {
+    title '목록과 상세 조회에서 테이블까지'
+    autoLayout LeftRight 32 32
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_list_vocs_for_read
+    include platform.platform_api.voc_select_voc_by_id
+    include platform.platform_api.voc_select_attachment_counts
+    include platform.platform_api.voc_select_voc_attachments
+    include platform.postgresql.voc_vocs
+    include platform.postgresql.voc_attachments
+    include platform.postgresql.entity_links_app
+  }
+  view voc_conversation_tables {
+    title '대화 조회에서 테이블까지'
+    autoLayout LeftRight 32 32
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_get_voc_detail
+    include platform.platform_api.voc_select_conversation
+    include platform.postgresql.voc_public_updates
+    include platform.postgresql.voc_reporter_replies
+    include platform.postgresql.voc_internal_comments
+    include platform.postgresql.voc_vocs
+  }
+  view voc_detail_support {
+    title '상세 연결·상태·권한 시드 조회'
+    autoLayout LeftRight 32 32
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_get_voc_detail
+    include platform.platform_api.voc_select_link_rows
+    include platform.platform_api.voc_next_reporter_states
+    include platform.platform_api.voc_select_permission_seed
+    include platform.postgresql.entity_links_app
+    include platform.postgresql.voc_reporter_transitions
+    include platform.postgresql.voc_permission_decisions_seed
+    include platform.postgresql.voc_vocs
+  }
+  view voc_write_tables {
+    title '분류 변경에서 테이블까지'
+    autoLayout TopBottom 32 32
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_update_voc
+    include platform.platform_api.voc_select_voc_for_update
+    include platform.platform_api.voc_lock_managed_system
+    include platform.postgresql.voc_vocs
+    include platform.postgresql.managed_systems
+  }
+  view voc_authorization {
+    title '조회 범위와 분류 권한'
+    autoLayout TopBottom 16 8
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_list_vocs
+    include platform.platform_api.voc_resolve_voc_access
+    include platform.platform_api.voc_scope_for_capability
+    include platform.platform_api.voc_assert_voc_triage
+    include platform.platform_api.permission_check
+    include platform.platform_api.voc_load_grants_and_denies
+    include platform.postgresql.permission_grants
+    include platform.postgresql.permission_denies
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
+  }
+  view voc_owner_validation {
+    title '담당 후보 검증'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_update_voc
+    include platform.platform_api.voc_validate_owner
+    include platform.platform_api.find_owner_team
+    include platform.platform_api.lock_owner_actor
+    include platform.platform_api.permission_check
+    include platform.postgresql.teams
+    include platform.postgresql.actors
+  }
+  view voc_analytics_area_validation {
+    title '분석 영역 검증'
+    autoLayout LeftRight 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_update_voc
+    include platform.platform_api.voc_validate_analytics_area
+    include platform.postgresql.analytics_areas
+  }
+  view voc_supporting_tables {
+    title '멱등성 및 변경 감사'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.voc_run_idempotent_command
+    include platform.platform_api.voc_update_voc
+    include platform.platform_api.voc_idempotency_store
+    include platform.platform_api.audit
+    include platform.postgresql.idempotency_keys
+    include platform.postgresql.audit_log
   }
 }
