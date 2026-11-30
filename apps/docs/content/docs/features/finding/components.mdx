@@ -2,7 +2,7 @@
 title: 컴포넌트
 full: true
 description: Finding 화면에서 API와 데이터베이스까지의 호출 경로
-status: draft
+status: reviewed
 feature_bundle: finding
 source_repository: hjung3113/analytics-platform
 source_revision: afb089ae60715a300f4574175cb859df3f635607
@@ -138,8 +138,8 @@ source_revision: afb089ae60715a300f4574175cb859df3f635607
 
 - <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `Finding authorization` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L19-L99" />
 - <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `listPrimaryManagedSystemIds` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/findings/repo-read.ts" lines="L188-L198" />
-- <TraceLayer layer="backend" /> <EvidenceStatus status="unknown" /> `CheckService.checkCapability` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L221-L244" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L410-L445" status="unknown" />
-- <TraceLayer layer="database" /> <EvidenceStatus status="unknown" /> `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/permission.ts" lines="L95-L108" status="unknown" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `CheckService.checkCapability` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L221-L244" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/permissions/check-service.ts" lines="L411-L445" />
+- <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `permission.permission_grants` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/permission.ts" lines="L95-L108" />
 - <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `permission.permission_denies` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/permission.ts" lines="L150-L164" />
 
 </LikeC4>
@@ -152,7 +152,7 @@ source_revision: afb089ae60715a300f4574175cb859df3f635607
 
 - <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `validateOwner` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/findings/record.ts" lines="L226-L244" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/findings/responsibility.ts" lines="L19-L52" />
 - <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `findResponsibilityTeam` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/core/responsibility-read-projections.ts" lines="L6-L13" />
-- <TraceLayer layer="backend" /> <EvidenceStatus status="unknown" /> `lockWorkspaceActor` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/auth/actor-lookup.ts" lines="L64-L82" status="unknown" />
+- <TraceLayer layer="backend" /> <EvidenceStatus status="verified" /> `lockWorkspaceActor`는 같은 워크스페이스의 담당자 후보 Actor 행을 `FOR NO KEY UPDATE`로 잠급니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/auth/actor-lookup.ts" lines="L64-L82" />
 - <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.teams` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/core.ts" lines="L374-L382" />
 - <TraceLayer layer="database" /> <EvidenceStatus status="verified" /> `core.actors` <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/core.ts" lines="L97-L105" />
 

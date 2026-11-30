@@ -490,7 +490,7 @@ model {
           style { color trace-frontend; shape browser }
           metadata {
             catalogId 'survey_respond_page'
-            evidenceStatus 'unknown'
+            evidenceStatus 'verified'
           }
           link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/platform/my-activity/src/pages/SurveyRespond.tsx#L13-L27
         }
@@ -844,7 +844,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'lock_owner_actor'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/auth/actor-lookup.ts#L64-L82
       }
@@ -1124,7 +1124,7 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'voc_load_grants_and_denies'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L411-L445
       }
@@ -1381,9 +1381,9 @@ model {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'task_capability_loader'
-          evidenceStatus 'unknown'
+          evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L410-L444
+        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L411-L445
       }
       task_release_links = component 'selectEligibleVocLinksForReleasedTask' {
         style { color trace-backend; shape rectangle }
