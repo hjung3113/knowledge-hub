@@ -1874,13 +1874,21 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L681-L704
       }
+      permreq_detail_scope_admin_return = component 'Admin · 전체 범위 조기 반환' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_detail_scope_admin_return'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L608-L610
+      }
       permreq_detail_actions = component 'allowed_actions' {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_detail_actions'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/selected-read-service.ts#L187-L242
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/selected-read-service.ts#L187-L342
       }
       permreq_decision_service = component 'decide' {
         style { color trace-backend; shape rectangle }
@@ -1936,7 +1944,7 @@ model {
           catalogId 'permreq_decision_revision'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L142-L181
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L79-L181
       }
       permreq_decision_update = component '요청 상태·리비전 저장' {
         style { color trace-backend; shape rectangle }
@@ -1944,7 +1952,7 @@ model {
           catalogId 'permreq_decision_update'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L323-L331
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L323-L386
       }
       permreq_self_approval_policy = component '자체 승인 정책' {
         style { color trace-backend; shape rectangle }
@@ -2002,6 +2010,14 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L41-L47
       }
+      permreq_approval_managed_system_check = component '승인 관리 시스템 검증' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_approval_managed_system_check'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L267-L296
+      }
       permreq_deny_insert = component '명시적 거부 추가' {
         style { color trace-backend; shape rectangle }
         metadata {
@@ -2010,13 +2026,13 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L351-L366
       }
-      permreq_review_response = component '거절 또는 추가 정보 요청' {
+      permreq_review_response = component '거절·추가 정보 요청 입력 검증' {
         style { color trace-backend; shape rectangle }
         metadata {
           catalogId 'permreq_review_response'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L223-L235
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L186-L235
       }
       permreq_explicit_deny = component 'decideFromRows' {
         style { color trace-backend; shape rectangle }
@@ -2776,6 +2792,7 @@ model {
   platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_module_bypass '요청자 Role Level · capability · 기존 판정 · 레지스트리'
   platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_detail_scope '관리 시스템 계열 · 요청자 · capability · 워크스페이스 · tx'
   platform.platform_api.permreq_detail_scope -> platform.platform_api.task_voc_scope 'tx · 요청자 · capability · 시계 · 레지스트리'
+  platform.platform_api.task_voc_scope -> platform.platform_api.permreq_detail_scope_admin_return '요청자 Admin · adminModuleBypass: always'
   platform.platform_api.permreq_detail_service -> platform.postgresql.permission_grants '부여 판정에 grant_id가 있을 때 · 관리 시스템 종류 · 워크스페이스와 요청자'
   platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_overlapping_denies '관리 시스템 계열 · tx · 요청자 · capability · 요청 범위'
   platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_scope_candidates '관리 시스템 계열 · tx · 워크스페이스 · capability'
@@ -2791,7 +2808,8 @@ model {
   platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_self_approval_policy 'approve · 요청자 ID와 검토 Actor ID · self_approval'
   platform.platform_api.permreq_decision_service -> platform.platform_api.lock_owner_actor 'approve · tx · 워크스페이스 · 요청자 ID'
   platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_validate_scope 'approve · 요청 또는 승인 범위 · 잠근 요청자 역할'
-  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_scope_narrowing 'approve · 요청 범위 · 승인 범위'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_scope_narrowing 'approve · 요청·승인 범위 중 하나가 관리 시스템 외 또는 Site·공정 필드 지정'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_approval_managed_system_check 'approve · granted_managed_system_id 지정'
   platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_assert_no_deny '관리 시스템 계열 approve · 요청자의 원래 요청 범위'
   platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_grant_writer 'approve · tx · 요청자 · capability · 승인 범위와 만료 · 검토 Actor'
   platform.platform_api.permreq_grant_writer -> platform.postgresql.permission_grants '대상 행 FOR UPDATE · 만료된 선행 행 대체 · 새 부여 삽입'
@@ -3765,6 +3783,7 @@ views {
     include platform.platform_api.lock_owner_actor
     include platform.platform_api.permreq_validate_scope
     include platform.platform_api.permreq_scope_narrowing
+    include platform.platform_api.permreq_approval_managed_system_check
     include platform.platform_api.permreq_assert_no_deny
     include platform.platform_api.permreq_grant_writer
     include platform.postgresql.permission_grants
@@ -3817,12 +3836,14 @@ views {
     include platform.platform_api.task_capability_loader
     include platform.platform_api.permreq_detail_scope
     include platform.platform_api.task_voc_scope
+    include platform.platform_api.permreq_detail_scope_admin_return
     include platform.postgresql.permission_grants
     include platform.postgresql.permission_denies
     exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
     exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
     exclude platform.platform_api.permission_check -> platform.platform_api.task_capability_loader
     include platform.platform_api.survey_load_capability_rows -> platform.platform_api.task_capability_loader with { title 'tx · Actor · capability · 레지스트리' }
+    include platform.platform_api.task_voc_scope -> platform.platform_api.task_capability_loader with { title '조기 반환하지 않을 때 · tx · 요청자 · capability' }
   }
 
   view permreq_request_eligibility {

@@ -258,7 +258,7 @@ test('Survey Admin authorization shows the explicit-deny decision and both share
   assert.ok(rows.edges.every(({ source }) => source !== `${api}.permission_check`));
 });
 
-test('Permission request entries and handlers connect to their API operations', (t) => {
+test('Permission request API paths and conditional scope checks', async (t) => {
   const root = mkdtempSync(path.join(os.tmpdir(), 'permreq-views-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const model = fileURLToPath(new URL('../../../atlas/models/platform', import.meta.url));
@@ -282,4 +282,26 @@ test('Permission request entries and handlers connect to their API operations', 
       `${web}.permreq_review_route`, `${web}.permreq_selected_detail`),
     'the review menu reaches the selected-detail entry of the decision view',
   );
+
+  const api = 'platform.platform_api';
+  await t.test('the detail scope can return before loading permission rows', () => {
+    const { edges } = views.permreq_authorization_rows;
+    const resolver = `${api}.task_voc_scope`;
+    const loader = `${api}.task_capability_loader`;
+    const bypass = `${api}.permreq_detail_scope_admin_return`;
+    assert.ok(edges.some(({ source, target, label }) =>
+      source === resolver && target === bypass && label.includes('always')));
+    assert.ok(edges.some(({ source, target, label }) =>
+      source === resolver && target === loader && label.includes('조기 반환하지 않을 때')));
+    assert.ok(!hasDirectedPath({ edges }, bypass, loader));
+  });
+
+  await t.test('approval has separate Site and Managed System scope checks', () => {
+    const { edges } = views.permreq_decision_approve;
+    const guards = edges.filter(({ source }) => source === `${api}.permreq_decision_service`);
+    assert.ok(guards.some(({ target, label }) =>
+      target === `${api}.permreq_scope_narrowing` && label.includes('Site·공정')));
+    assert.ok(guards.some(({ target, label }) =>
+      target === `${api}.permreq_approval_managed_system_check` && label.includes('granted_managed_system_id')));
+  });
 });
