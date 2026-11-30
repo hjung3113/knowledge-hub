@@ -4,6 +4,7 @@ import re
 import subprocess
 from functools import lru_cache
 
+from automation.collectors._git import split_lines_keepends
 from automation.verification import excerpt_hash
 from automation.collectors.bundle import vc
 from automation.collectors.snapshot import build_db_views_snapshot
@@ -89,6 +90,20 @@ def mapped_range(start, end, old_count, edits):
     return (fragments[0][0], fragments[-1][1]) if fragments else None
 
 
+def unique_excerpt_range(old_data, new_data, start, end):
+    """Find an exact, unique match for the cited lines in the head blob."""
+    excerpt = split_lines_keepends(old_data)[start - 1:end]
+    lines = split_lines_keepends(new_data)
+    width = len(excerpt)
+    match = None
+    for offset in range(len(lines) - width + 1):
+        if lines[offset] == excerpt[0] and lines[offset:offset + width] == excerpt:
+            if match is not None:
+                return None
+            match = (offset + 1, offset + width)
+    return match
+
+
 def git_impact(repo, loc, base_blobs, head_blobs, renames):
     path = loc["path"]
     old = base_blobs.get(path)
@@ -105,6 +120,8 @@ def git_impact(repo, loc, base_blobs, head_blobs, renames):
     if not new or new.is_symlink or new.is_binary:
         return before, None, None
     mapped = mapped_range(start, end, old.line_count, hunks(repo, old.blob_id, new.blob_id))
+    if not mapped:
+        mapped = unique_excerpt_range(old.data, new.data, start, end)
     if not mapped:
         return before, None, None
     first, last = mapped
