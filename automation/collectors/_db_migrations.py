@@ -87,6 +87,21 @@ INLINE_FK = re.compile(rf'REFERENCES\s+({NAME})\s*\(\s*({COLUMN_LIST})\s*\)(.*)'
 COLUMN_MODIFIER = re.compile(rf'\b(?:NOT\s+NULL|PRIMARY\s+KEY)\b|{IDENT}|[()]', re.I)
 COMMAND = re.compile(rf'{IDENT}|[^\s]', re.I)
 TYPE_ALIASES = {"timestamp with time zone": "timestamptz", "timestamp": "timestamp without time zone"}
+VARCHAR = r"(?:varchar|character\s+varying)(?:\s*\(\s*([0-9]+)\s*\))?"
+
+
+def matched_type(expected, definition):
+    if varchar := re.fullmatch(VARCHAR, expected, re.I):
+        declared = re.match(rf"{VARCHAR}(?!\s*\()(?=\s|$)", definition, re.I)
+        if declared and (declared[1] == varchar[1] or
+                         declared[1] and varchar[1] and declared[1].lstrip("0") == varchar[1].lstrip("0")):
+            return declared
+        return None
+    types = [expected]
+    if alias := TYPE_ALIASES.get(expected):
+        types.append(alias)
+    pattern = "|".join(r"\s+".join(map(re.escape, kind.split())) for kind in reversed(types))
+    return re.match(rf"(?:{pattern})(?=\s|$)", definition, re.I)
 
 
 def top_level_tokens(masked, pattern):
@@ -106,11 +121,7 @@ def column_definition(clause, table, *, creating):
     col = next((row for row in table["columns"] if row["name"] == name), None)
     if not col or not col["type"]:
         return name, {"definition"}
-    types = [col["type"]]
-    if alias := TYPE_ALIASES.get(col["type"]):
-        types.append(alias)
-    type_pattern = "|".join(r"\s+".join(map(re.escape, kind.split())) for kind in reversed(types))
-    if not (data_type := re.match(rf'(?:{type_pattern})(?=\s|$)', match["definition"], re.I)):
+    if not (data_type := matched_type(col["type"], match["definition"])):
         return name, {"definition"}
     suffix = match["definition"][data_type.end():].strip()
     masked = _mask_sql(suffix)[0]

@@ -150,6 +150,73 @@ class DatabaseVarcharTests(unittest.TestCase):
         self.assertEqual(sql_gaps, [])
 
 
+    def test_varchar_unnamed_and_empty_name_overloads(self):
+        for arguments, expected in (
+            ("", "varchar"),
+            ("{ length: 16 }", "varchar(16)"),
+            ("{ 'length': 16 } as const", "varchar(16)"),
+            ("undefined", "varchar"),
+            ("''", "varchar"),
+            ("'', { length: 16 }", "varchar(16)"),
+        ):
+            with self.subTest(arguments=arguments):
+                table = self.parse_column(f"varchar({arguments}).primaryKey()")["platform.share_snapshots"]
+                self.assertEqual([(c["name"], c["type"]) for c in table["columns"]], [("id", expected)])
+                self.assertEqual(table["constraints"][0]["columns"], ["id"])
+                self.assertEqual(table["unparsed"], [])
+
+    def test_varchar_literal_options_and_unknown_types(self):
+        for arguments, expected in (
+            ("'snapshot_id', { length: 16 } as const", "varchar(16)"),
+            ("'snapshot_id', {} as const", "varchar"),
+            ("'snapshot_id', undefined", "varchar"),
+            ("'snapshot_id', { enum: ['a', 'b'] }", "varchar"),
+            ("'snapshot_id', { enum: values } as const", "varchar"),
+            ("'snapshot_id', { enum }", "varchar"),
+            ("'snapshot_id', { length: 16 } ?? options", None),
+            ("'snapshot_id', options", None),
+            ("'snapshot_id', { length: size }", None),
+            ("'snapshot_id', { length }", None),
+            ("'snapshot_id', { ...options }", None),
+            ("'snapshot_id', { length: '16' }", None),
+        ):
+            with self.subTest(arguments=arguments):
+                table = self.parse_column(f"varchar({arguments}).primaryKey()")["platform.share_snapshots"]
+                self.assertEqual([(c["name"], c["type"]) for c in table["columns"]], [("snapshot_id", expected)])
+                self.assertEqual(table["constraints"][0]["columns"], ["snapshot_id"])
+                self.assertEqual([gap["kind"] for gap in table["unparsed"]], ["column_type"] if expected is None else [])
+
+    def test_timestamp_distinguishes_const_objects_from_partial_expressions(self):
+        for options, expected in (
+            ("{ withTimezone: true } as const", "timestamp with time zone"),
+            ("{ withTimezone: false } as const", "timestamp"),
+            ("{} as const", "timestamp"),
+            ("{ withTimezone: true } ?? options", None),
+            ("{ withTimezone: true, ...options }", None),
+        ):
+            with self.subTest(options=options):
+                table = self.parse_column(f"timestamp('id', {options}).primaryKey()")["platform.share_snapshots"]
+                self.assertEqual(table["columns"][0]["type"], expected)
+                self.assertEqual(table["constraints"][0]["columns"], ["id"])
+                self.assertEqual([gap["kind"] for gap in table["unparsed"]], ["column_type"] if expected is None else [])
+
+    def test_varchar_sql_typmod_alias_spacing_and_exact_length(self):
+        for sql_type, expected in (
+            ("VARCHAR ( 16 )", []),
+            ("character  varying ( 16 )", []),
+            ("character varying ( 17 )", ["migration_ddl"]),
+            ("character varying", ["migration_ddl"]),
+        ):
+            with self.subTest(sql_type=sql_type):
+                tables = self.parse_column("varchar('id', { length: 16 }).primaryKey()")
+                apply_migrations(tables, {
+                    "0144_platform_share_snapshots.sql": (
+                        f'CREATE TABLE platform.share_snapshots (id {sql_type} PRIMARY KEY NOT NULL);'
+                    ),
+                })
+                self.assertEqual([gap["kind"] for gap in tables["platform.share_snapshots"]["unparsed"]], expected)
+
+
 class DatabaseSchemaTests(unittest.TestCase):
     def setUp(self):
         self.schemas, self.tables = parse_tables({
@@ -718,7 +785,7 @@ export type AdminService = ReturnType<typeof createAdminService>;
         self.assertEqual([(r["method"], r["route"]) for r in tables["child.items"]["apis"]],
                          [("POST", "/items"), ("GET", "/items")])
 
-    def trace_fixture(self, source, registrations, *, mounts=None):
+    def trace_fixture(self, source, registrations, *, mounts=None, contract=None, registration_end=None):
         file = MODULE_ROOT + "example/routes.ts"
         _, tables = parse_tables({SCHEMA + "parent.ts": PARENT, SCHEMA + "child.ts": CHILD})
         catalog = {"tables": tables}
@@ -727,10 +794,83 @@ export type AdminService = ReturnType<typeof createAdminService>;
             line, text = next((number, text) for number, text in enumerate(source.splitlines(), 1)
                               if marker in text)
             self.assertIn("app.", text)
-            routes.append(dict(file=file, start_line=line, end_line=line, method=method, path=path))
-        trace_routes(catalog, routes, {**(mounted("modules/example/routes", "register") if mounts is None else mounts),
-                                       file: DB + source})
+            end = line if registration_end is None else next(
+                number for number, text in enumerate(source.splitlines(), 1)
+                if number >= line and text.strip() == registration_end
+            )
+            routes.append(dict(file=file, start_line=line, end_line=end, method=method, path=path))
+        files = {**(mounted("modules/example/routes", "register") if mounts is None else mounts), file: DB + source}
+        if contract is not None:
+            files["packages/sdk/contract-schemas/src/index.ts"] = 'import { z } from "zod/v4";\n' + contract
+        trace_routes(catalog, routes, files)
         return catalog
+
+    def test_parsed_command_switch_refines_a_local_alias_per_case(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+import { commandSchema } from '@ap/contract-schemas';
+export function register(app) {
+  app.post('/commands', async (req, reply) => {
+    const parsed = commandSchema.safeParse(req.body);
+    if (!parsed.success) return reply.code(400).send({});
+    const command = parsed.data;
+    switch (command.op) {
+      case 'issue': return reply.code(200).send(await issue(command));
+      case 'revoke': return reply.code(200).send(await revoke(command));
+      default: return db.delete(people);
+    }
+  });
+}
+async function issue(cmd) {
+  if (cmd.op === 'issue') return db.insert(items).values({});
+  return db.delete(people);
+}
+async function revoke(cmd) {
+  if (cmd.op === 'revoke') return db.delete(items);
+  return db.delete(people);
+}
+""", [("app.post", "POST", "/commands")], registration_end="});", contract="""
+export const commandSchema = z.discriminatedUnion('op', [
+  z.strictObject({ op: z.literal('issue') }),
+  z.strictObject({ op: z.literal('revoke') }),
+]);
+""")
+        self.assertEqual({r["operation"]["line"] for r in catalog["tables"]["child.items"]["apis"]}, {17, 21})
+        self.assertEqual(catalog["tables"]["app.people"]["apis"], [])
+
+    def test_optional_parse_result_dispatches_through_service_parameter(self):
+        catalog = self.trace_fixture("""\
+import { items } from '../../db/schema/child.js';
+import { people } from '../../db/schema/parent.js';
+import { commandSchema } from '@ap/contract-schemas';
+const MALFORMED = Symbol();
+function createService() {
+  async function execute(session, cmd) {
+    switch (cmd.op) {
+      case 'list': return cmd.op === 'list' && db.select().from(items);
+      case 'remove': return cmd.op === 'remove' && db.delete(people);
+      case 'unreachable': return db.delete(items);
+    }
+  }
+  return { execute };
+}
+export function register(app) {
+  const service = createService();
+  app.post('/commands', async (req, reply) => {
+    const parsed = req.body === MALFORMED ? null : commandSchema.safeParse(req.body);
+    if (!parsed?.success) return reply.code(400).send({});
+    return reply.send(await service.execute({}, parsed.data));
+  });
+}
+""", [("app.post", "POST", "/commands")], registration_end="});", contract="""
+const command = (op, shape) => z.strictObject({ op: z.literal(op), ...shape });
+const union = z.discriminatedUnion('op', [command('list', {}), command('remove', {}), unknownVariant()]);
+export const commandSchema = z.unknown().refine(check).pipe(union);
+""")
+        self.assertEqual({r["operation"]["line"] for r in catalog["tables"]["child.items"]["apis"]}, {8})
+        self.assertEqual({r["operation"]["line"] for r in catalog["tables"]["app.people"]["apis"]}, {9})
+        self.assertEqual(catalog["route_trace"]["partial"].get("unresolved_branch"), 1)
 
     def test_notice_save_delete_only_reach_their_own_write_operations(self):
         catalog = self.trace_fixture("""\
