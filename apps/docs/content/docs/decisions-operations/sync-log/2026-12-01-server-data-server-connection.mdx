@@ -1,0 +1,214 @@
+---
+title: "2026-12-01 근거 변경 · server-data-server-connection"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: ebc6c013628a3f5a90697e425f70187b82465f5c
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform afb089a → ebc6c01 (커밋 15개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 영향 없음
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 2 / 이동 0 / 그대로 128
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 0 / 그대로 24
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 65
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 1
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 14 / 이동 21 / 그대로 116
+  - 백엔드 · 변경 0 / 이동 3 / 그대로 11
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 5 / 그대로 11
+- **features&#47;permission&#45;requests** · 검토 필요
+  - 기타 · 변경 0 / 이동 1 / 그대로 23
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 1 / 이동 10 / 그대로 267
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 69
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 2 / 이동 11 / 그대로 33
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 0 / 이동 4 / 그대로 129
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 23
+- **server&#45;data&#47;server&#45;connection** · 검토 필요
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 4 / 이동 6 / 그대로 52
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 2 / 이동 3 / 그대로 53
+  - 프런트엔드 · 변경 1 / 이동 0 / 그대로 7
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 1 / 그대로 29
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 8 / 그대로 128
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 10 / 그대로 195
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 25
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 0 / 이동 5 / 그대로 224
+  - 테스트 · 변경 1 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 49
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;components&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;e2e&#47;playwright&#46;config&#46;ts&#35;L13&#45;L17 &#8594; apps&#47;platform&#45;e2e&#47;playwright&#46;config&#46;ts&#35;L12&#45;L15
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;map&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;platform&#95;containers
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L76&#45;L83 &#8594; &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L82&#45;L89
+  - AGENTS&#46;md&#35;L54&#45;L64
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L76&#45;L83 &#8594; &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L82&#45;L89
+  - AGENTS&#46;md&#35;L54&#45;L61
+  - AGENTS&#46;md&#35;L54&#45;L62
+  - AGENTS&#46;md&#35;L54&#45;L82
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;menu&#45;composition&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L156 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L161
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L160 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1066&#45;L1083 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1163&#45;L1183
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L236&#45;L239 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L239&#45;L242
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L666&#45;L679 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L705&#45;L719
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L156 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L161
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L160 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1066&#45;L1083 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1163&#45;L1183
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L157&#45;L254 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L158&#45;L259
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L236&#45;L239 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L239&#45;L242
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L241&#45;L255 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L244&#45;L260
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L498&#45;L514 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L503&#45;L519
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L666&#45;L679 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L705&#45;L719
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;blocked&#45;screen&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;checks&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;index&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L304&#45;L313 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L331
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;menu&#45;declaration&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L304&#45;L313 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L331
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;0146&#95;platform&#95;address&#95;states&#46;sql
+  - apps&#47;platform&#45;api&#47;migrations&#47;0146&#95;platform&#95;address&#95;states&#46;sql&#35;L10&#45;L10
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L92&#45;L119 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L99&#45;L129
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L96&#45;L118 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L103&#45;L128
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;index&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1026 &#8594; apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1033
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;index&#46;ts&#35;L9&#45;L30 &#8594; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;index&#46;ts&#35;L9&#45;L31
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;boundary&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;web&#47;src&#47;real&#47;http&#45;assembly&#46;tsx&#35;L138&#45;L173 &#8594; apps&#47;platform&#45;web&#47;src&#47;real&#47;http&#45;assembly&#46;tsx&#35;L142&#45;L190
+  - packages&#47;host&#47;app&#45;host&#47;src&#47;index&#46;ts&#35;L1&#45;L6
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;index&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L102&#45;L118 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;steps&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L59&#45;L81 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L56&#45;L87
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L91&#45;L115 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L98&#45;L125
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L1145&#45;L1146 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L1165&#45;L1167
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L102&#45;L118 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L109&#45;L128 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L139&#45;L166
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;create&#95;operation · evidence changed in afb089a&#46;&#46;ebc6c01
+  - trace&#45;tiers&#45;23&#45;36&#58; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;decision&#95;operation · evidence changed in afb089a&#46;&#46;ebc6c01
+  - trace&#45;tiers&#45;23&#45;36&#58; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- paged&#45;102&#45;118 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148&#46; 관련 커밋&#58; 5ba116c fix&#40;&#35;3369&#41;&#58; PlatformDataTable 정렬 1번 &#61; commit 1번 &#8212; 파생 상태를 렌더 중 계산 &#40;&#35;3378&#41; &#40;PR &#35;3378&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L133-L148" /> <EvidenceStatus status="inferred" />
+- table&#45;1069&#45;1070 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L1165&#45;L1167&#46; 관련 커밋&#58; 5ba116c fix&#40;&#35;3369&#41;&#58; PlatformDataTable 정렬 1번 &#61; commit 1번 &#8212; 파생 상태를 렌더 중 계산 &#40;&#35;3378&#41; &#40;PR &#35;3378&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/table/PlatformDataTable.tsx" lines="L1165-L1167" /> <EvidenceStatus status="inferred" />
+- host&#45;1&#45;6 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;host&#47;app&#45;host&#47;src&#47;index&#46;ts&#35;L1&#45;L6&#46; 관련 커밋&#58; 4ff8449 feat&#40;&#35;3366&#41;&#58; 플랫폼 앱에서 짧은 상태 주소 켜기 &#8212; 슬라이스 3 다시 올림&#40;되돌림 원인 고침 포함&#41; &#40;&#35;3392&#41; &#40;PR &#35;3392&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/host/app-host/src/index.ts" lines="L1-L6" /> <EvidenceStatus status="inferred" />
+- assembly&#45;138&#45;173 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;web&#47;src&#47;real&#47;http&#45;assembly&#46;tsx&#35;L142&#45;L190&#46; 관련 커밋&#58; ebc6c01 fix&#40;&#35;3366&#41;&#58; 중단된 로그인의 이전 탭 복귀 기록 무효화&#44; E2E 기본 포트 분리 &#40;&#35;3393&#41; &#40;PR &#35;3393&#41; &#47; 4ff8449 feat&#40;&#35;3366&#41;&#58; 플랫폼 앱에서 짧은 상태 주소 켜기 &#8212; 슬라이스 3 다시 올림&#40;되돌림 원인 고침 포함&#41; &#40;&#35;3392&#41; &#40;PR &#35;3392&#41; &#47; 25b42cf revert&#58; &#35;3388 &#40;main 빨강 &#8212; 실서버 운영 빌드 typecheck&#45;assembly 실패&#41; &#40;&#35;3390&#41; &#40;PR &#35;3390&#41; &#47; 4b8568c feat&#40;&#35;3366&#41;&#58; 플랫폼 앱에서 짧은 상태 주소&#40;&#63;s&#61;&#41; 켜기 &#8212; 슬라이스 3 &#40;&#35;3388&#41; &#40;PR &#35;3388&#41; &#47; f4ada90 feat&#40;&#35;3366&#41;&#58; 짧은 상태 주소 &#8212; 실서버 저장소 &#40;슬라이스 2&#41; &#40;&#35;3380&#41; &#40;PR &#35;3380&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-web/src/real/http-assembly.tsx" lines="L142-L190" /> <EvidenceStatus status="inferred" />
+- apps&#45;platform&#45;api&#45;src&#45;modules&#45;platform&#45;port&#45;transport&#45;91&#45;115 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L98&#45;L125&#46; 관련 커밋&#58; 5accf39 fix&#40;&#35;3366&#41;&#58; 본문 파서 거부도 주소 상태 일반 한도에 계산 &#40;&#35;3383&#41; &#40;PR &#35;3383&#41; &#47; f4ada90 feat&#40;&#35;3366&#41;&#58; 짧은 상태 주소 &#8212; 실서버 저장소 &#40;슬라이스 2&#41; &#40;&#35;3380&#41; &#40;PR &#35;3380&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-api/src/modules/platform-port/transport.ts" lines="L98-L125" /> <EvidenceStatus status="inferred" />
+- apps&#45;platform&#45;api&#45;src&#45;modules&#45;platform&#45;port&#45;transport&#45;59&#45;81 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L56&#45;L87&#46; 관련 커밋&#58; 5accf39 fix&#40;&#35;3366&#41;&#58; 본문 파서 거부도 주소 상태 일반 한도에 계산 &#40;&#35;3383&#41; &#40;PR &#35;3383&#41; &#47; f4ada90 feat&#40;&#35;3366&#41;&#58; 짧은 상태 주소 &#8212; 실서버 저장소 &#40;슬라이스 2&#41; &#40;&#35;3380&#41; &#40;PR &#35;3380&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-api/src/modules/platform-port/transport.ts" lines="L56-L87" /> <EvidenceStatus status="inferred" />
+- packages&#45;sdk&#45;components&#45;src&#45;table&#45;usepagedrows&#45;109&#45;128 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L139&#45;L166&#46; 관련 커밋&#58; 5ba116c fix&#40;&#35;3369&#41;&#58; PlatformDataTable 정렬 1번 &#61; commit 1번 &#8212; 파생 상태를 렌더 중 계산 &#40;&#35;3378&#41; &#40;PR &#35;3378&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L139-L166" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 ebc6c01에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### usePagedRows&#58; 표시 응답과 페이지 보정
+- 이전에는 &#96;current&#46;identity&#96;의 Context 식별자가 현재 &#96;contextIdentity&#96;와 같을 때만 이전 응답을 &#96;shown&#96;으로 사용했습니다&#46; 변경 후에는 이 비교가 사라졌습니다&#46; 이제 &#96;shown &#61; current&#63;&#46;response &#63;&#63; null&#96;이며&#44; &#96;current&#96;가 있으면 &#96;shownPage&#96;를 항상 &#96;current&#46;identity&#96;에서 읽습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L133-L148" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 전후 코드에서 Context 비교가 이 블록에서 제거됐고&#44; &#96;current&#96;가 있으면 &#96;shownPage&#96;를 &#96;current&#46;identity&#96;에서 읽는 것을 확인했습니다&#46;
+- 이전에는 범위를 벗어난 페이지 보정을 하나의 &#96;useEffect&#96;가 처리했습니다&#46; &#96;urlState&#96;가 있으면 &#96;onChange&#40;&#46;&#46;&#46;&#44; &#39;clamp&#39;&#41;&#96;를 호출하고&#44; 없으면 &#96;setPage&#40;pageCount &#45; 1&#41;&#96;를 호출했습니다&#46; 중복 보정은 결과 객체 참조로 막았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L139-L166" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 이전 코드는 하나의 effect에서 URL 상태 유무에 따라 보정했고&#44; &#96;clampedFor&#96;에 마지막으로 보정한 결과 객체를 저장해 중복을 막았습니다&#46;
+- 변경 후에는 &#96;urlState&#96;가 없고 로딩이 아니며 범위를 벗어나면 렌더 중에 바로 &#96;setPage&#40;pageCount &#45; 1&#41;&#96;를 호출합니다&#46; effect는 &#96;urlState&#96;가 있을 때만 &#96;onChange&#40;&#46;&#46;&#46;&#44; &#39;clamp&#39;&#41;&#96;를 호출합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L139-L166" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 후 URL 상태 없는 보정은 렌더 중에 실행됩니다&#46; effect의 &#96;onChange&#96; 호출은 URL 상태가 있고 로딩이 끝났으며 현재 결과가 범위를 벗어난 경우로 제한됩니다&#46;
+- URL 보정의 중복 방지 기준이 응답 출처에 따라 나뉩니다&#46; &#96;current&#46;source &#61;&#61;&#61; &#39;local&#39;&#96;이면 identity와 pageCount 조합으로 한 번만 보정합니다&#46; 그 외&#40;remote&#41; 응답은 응답 객체마다 한 번씩 보정합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L139-L166" /> <EvidenceStatus status="unknown" />
+  - 검토 의견: 출처별 분기는 확인됩니다&#46; 다만 로컬 기록은 조건이 깨지면 초기화되고&#44; 그 외 분기는 모든 결과 객체가 아니라 마지막으로 보정한 객체만 기억합니다&#46;
+  - 수정 제안: 로컬 응답은 같은 보정 구간에서 직전에 기록한 &#96;identity&#96;와 &#96;pageCount&#96;가 모두 같으면 보정을 건너뜁니다&#46; 로컬 응답이 아니거나 URL 상태가 없거나 로딩 중이거나 범위 내로 돌아오면 이 기록을 초기화합니다&#46; 그 외 응답은 마지막으로 보정한 결과와 객체 참조가 같으면 보정을 건너뜁니다&#46;
+
+### PlatformDataTable&#58; 포커스 조정
+- &#96;useLayoutEffect&#96;가 추가되었습니다&#46; grid가 아니거나 &#96;showOutcome&#96;인 경우 매 커밋 후 &#96;cellNavigation&#46;reconcileFocus&#40;&#41;&#96;를 호출합니다&#46; 주석에 따르면 가상 행 영역이 없는 grid outcome의 포커스도 처리하기 위한 변경입니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/table/PlatformDataTable.tsx" lines="L1165-L1167" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 의존성 배열 없는 &#96;useLayoutEffect&#96;와 &#96;&#33;grid &#124;&#124; showOutcome&#96; 조건이 추가됐습니다&#46; 주석은 가상 행 영역이 없는 grid outcome의 포커스 처리도 변경 목적이라고 설명합니다&#46;
+
+### 앱 호스트 조립
+- &#96;&#64;&#8288;app&#45;host&#96; 진입점이 &#96;HostAssemblyInput&#96; 타입을 추가로 export합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/host/app-host/src/index.ts" lines="L1-L6" /> <EvidenceStatus status="unknown" />
+  - 검토 의견: &#96;HostAssemblyInput&#96; 타입이 진입점의 내보내기 목록에 추가된 것은 확인되지만&#44; &#96;&#64;&#8288;app&#45;host&#96;가 실제 패키지명이나 import 별칭인지는 확인되지 않습니다&#46;
+  - 수정 제안: &#96;packages&#47;host&#47;app&#45;host&#47;src&#47;index&#46;ts&#96;가 &#96;HostAssemblyInput&#96; 타입을 추가로 내보냅니다&#46;
+- &#96;createRealAssembly&#96;가 반환하는 함수가 이제 선택적 입력 &#96;&#123; basePath &#125;&#96;를 받습니다&#46; 기본값은 &#96;&#39;&#47;&#39;&#96;입니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-web/src/real/http-assembly.tsx" lines="L142-L190" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 반환 함수의 입력 객체와 &#96;basePath&#96; 속성이 모두 선택적이며&#44; &#96;basePath&#96;를 생략하면 &#96;&#39;&#47;&#39;&#96;를 사용합니다&#46;
+- &#96;onSessionLost&#96;는 &#96;redirecting&#96; 플래그로 한 번만 리디렉션하도록 바뀌었습니다&#46; ready 상태라면 세션 사용자 id로 &#96;retireAddressStateSession&#96;를 호출해 로그인 복귀 경로를 얻습니다&#46; 경로가 없고 사용자 id가 있으면 basePath 기반 위치에 대해 &#96;clearAddressStateCache&#96;를 호출합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-web/src/real/http-assembly.tsx" lines="L142-L190" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 같은 조립 실행에서 중복 리디렉션을 차단합니다&#46; ready 결과와 사용자 ID가 있으면 세션 정리 함수를 호출하고&#44; 반환값이 &#96;undefined&#96;이면 해당 ID로 &#96;basePath&#96; 기반 캐시를 지웁니다&#46;
+- &#96;loginDestination&#96;은 이제 대상 위치와 선택적 actorId를 인자로 받아 &#96;loginHref&#96;에 전달합니다&#46; &#96;restoreLoginReturn&#96;도 세션 사용자 id를 받습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-web/src/real/http-assembly.tsx" lines="L142-L190" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: &#96;loginDestination&#96;이 대상 위치와 선택적 &#96;actorId&#96;를 &#96;loginHref&#96;에 전달하고&#44; ready 분기에서 &#96;restoreLoginReturn&#96;에 세션 사용자 ID를 전달합니다&#46;
+- ready 결과에 &#96;addressMode&#58; platformAddressMode&#40;&#41;&#96;와 &#96;addressStates&#58; result&#46;addressStates&#96;가 추가되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-web/src/real/http-assembly.tsx" lines="L142-L190" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: ready 분기의 반환 객체에 &#96;addressMode&#58; platformAddressMode&#40;&#41;&#96;와 &#96;addressStates&#58; result&#46;addressStates&#96;가 모두 추가됐습니다&#46;
+
+### 플랫폼 포트 인증&#183;오류 처리
+- &#96;createAuthenticator&#96;가 두 번째 인자로 선택적 &#96;beforeReject&#96; 콜백을 받습니다&#46; 쿠키 없음&#44; 비활성 세션&#44; 워크스페이스 불일치로 거부할 때 오류를 보내기 전에 이 콜백을 await합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-api/src/modules/platform-port/transport.ts" lines="L98-L125" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 선택적 두 번째 인자 &#96;beforeReject&#96;가 추가됐으며&#44; 명시된 세 쿠키 세션 거부 분기에서 &#96;sendError&#96;보다 먼저 콜백을 기다립니다&#46;
+- 인라인 오류 핸들러가 export된 &#96;platformErrorHandler&#96; 함수로 분리되었고&#44; &#96;app&#46;setErrorHandler&#40;platformErrorHandler&#41;&#96;로 등록됩니다&#46; 응답 매핑 로직은 이전과 같습니다&#58; 알려진 코드&#44; 429 Retry&#45;After&#44; DB 타임아웃&#44; 4xx는 &#96;validation&#46;malformed&#95;request&#96;&#44; 그 외는 500&#46; 주석에 따르면 route 수준 핸들러가 자체 단계를 수행한 뒤 같은 형태로 응답하기 위한 분리입니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-api/src/modules/platform-port/transport.ts" lines="L56-L87" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 내보낸 함수로 분리해 등록했고 발췌의 응답 매핑은 유지됐습니다&#46; 주석은 라우트 수준 핸들러가 자체 처리 후 같은 형식으로 응답할 수 있도록 한 것이라고 설명합니다&#46;
+
+### 미확인
+- usePagedRows에서 Context 비교가 제거된 뒤에도 &#39;새 Context는 이전 행을 숨긴다&#39;는 주석의 동작이 다른 곳에서 보장되는지 확인할 수 없습니다&#46;
+- 변경 후 PlatformDataTable에서 &#96;showOutcome&#96;이 어떻게 정의되는지 head 발췌에는 보이지 않습니다&#46;
+- &#96;HostAssemblyInput&#96; 타입의 구체적 형태와 basePath 전달 경로를 알 수 없습니다&#46;
+- &#96;retireAddressStateSession&#96;&#44; &#96;clearAddressStateCache&#96;&#44; &#96;platformAddressMode&#96;의 정확한 의미를 알 수 없습니다&#46;
+- &#96;current&#46;source&#96; 필드가 어디서 설정되는지 알 수 없습니다&#46;
+- &#96;beforeReject&#96;와 &#96;platformErrorHandler&#96;를 실제로 사용하는 호출자를 알 수 없습니다&#46;
+- usePagedRows에서 렌더 중 &#96;setPage&#96;를 호출할 때의 재렌더 영향은 런타임 검증되지 않았습니다&#46;
+- 새 Context에서 기존 행을 숨기는지 확인할 수 있는 변경 후 &#96;usePagedRows&#96;의 &#96;current&#96; 선택&#183;초기화 코드와 Context 전환 테스트&#46;
+- 로컬&#183;원격 결과에 &#96;current&#46;source&#96;를 설정하는 코드와 로컬 보정 기록의 초기화 및 원격 중복 방지 동작을 검증하는 테스트&#46;
+- 렌더 중 &#96;setPage&#96; 호출이 범위를 벗어난 페이지를 보정하고 반복 렌더를 일으키지 않는지 확인하는 테스트&#46;
+- 변경 후 &#96;PlatformDataTable&#96;의 &#96;showOutcome&#96; 정의와 가상 행 영역이 없는 grid에서 포커스 복구를 검증하는 테스트&#46;
+- &#96;app&#45;host&#96;의 실제 패키지명 또는 별칭을 보여 주는 패키지 매니페스트나 모듈 설정&#44; &#96;HostAssemblyInput&#96; 정의&#44; 배포 &#96;basePath&#96;를 조립 함수에 넘기는 호출부&#46;
+- &#96;retireAddressStateSession&#96;&#44; &#96;clearAddressStateCache&#96;&#44; &#96;platformAddressMode&#96;의 구현과 세션 상실 시 로그인 복귀 URL 및 캐시 처리 테스트&#46;
+- &#96;beforeReject&#96;를 넘기는 &#96;createAuthenticator&#96; 호출부와 &#96;platformErrorHandler&#96;를 재사용하는 라우트 수준 오류 핸들러의 등록 코드&#46;
+
+</details>

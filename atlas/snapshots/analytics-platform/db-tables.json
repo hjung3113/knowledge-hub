@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "db_schema",
     "repository": "hjung3113/analytics-platform",
-    "revision": "afb089ae60715a300f4574175cb859df3f635607",
+    "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
     "locator": "apps/platform-api/src/db/schema",
     "extraction": "regex over drizzle pgSchema(...).table('name', ...) declarations; views, enums and migration-only objects are not included",
-    "entry_count": 160
+    "entry_count": 161
   },
   "tables": [
     {
@@ -572,6 +572,11 @@
       "schema": "permission",
       "table": "permission_requests",
       "locator": "apps/platform-api/src/db/schema/permission.ts#L177"
+    },
+    {
+      "schema": "platform",
+      "table": "address_states",
+      "locator": "apps/platform-api/src/db/schema/platform-address-states.ts#L5"
     },
     {
       "schema": "platform",

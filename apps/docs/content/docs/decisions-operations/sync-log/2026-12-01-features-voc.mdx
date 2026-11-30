@@ -1,0 +1,177 @@
+---
+title: "2026-12-01 근거 변경 · features-voc"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: ebc6c013628a3f5a90697e425f70187b82465f5c
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform afb089a → ebc6c01 (커밋 15개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 영향 없음
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 2 / 이동 0 / 그대로 128
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 0 / 그대로 24
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 65
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 1
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 14 / 이동 21 / 그대로 116
+  - 백엔드 · 변경 0 / 이동 3 / 그대로 11
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 5 / 그대로 11
+- **features&#47;permission&#45;requests** · 검토 필요
+  - 기타 · 변경 0 / 이동 1 / 그대로 23
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 1 / 이동 10 / 그대로 267
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 69
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 2 / 이동 11 / 그대로 33
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 0 / 이동 4 / 그대로 129
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 23
+- **server&#45;data&#47;server&#45;connection** · 검토 필요
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 4 / 이동 6 / 그대로 52
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 2 / 이동 3 / 그대로 53
+  - 프런트엔드 · 변경 1 / 이동 0 / 그대로 7
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 1 / 그대로 29
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 8 / 그대로 128
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 10 / 그대로 195
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 25
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 0 / 이동 5 / 그대로 224
+  - 테스트 · 변경 1 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 49
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;components&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;e2e&#47;playwright&#46;config&#46;ts&#35;L13&#45;L17 &#8594; apps&#47;platform&#45;e2e&#47;playwright&#46;config&#46;ts&#35;L12&#45;L15
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;map&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;platform&#95;containers
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L76&#45;L83 &#8594; &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L82&#45;L89
+  - AGENTS&#46;md&#35;L54&#45;L64
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L76&#45;L83 &#8594; &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L82&#45;L89
+  - AGENTS&#46;md&#35;L54&#45;L61
+  - AGENTS&#46;md&#35;L54&#45;L62
+  - AGENTS&#46;md&#35;L54&#45;L82
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;menu&#45;composition&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L156 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L161
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L160 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1066&#45;L1083 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1163&#45;L1183
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L236&#45;L239 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L239&#45;L242
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L666&#45;L679 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L705&#45;L719
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L156 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L161
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L160 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1066&#45;L1083 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1163&#45;L1183
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L157&#45;L254 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L158&#45;L259
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L236&#45;L239 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L239&#45;L242
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L241&#45;L255 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L244&#45;L260
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L498&#45;L514 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L503&#45;L519
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L666&#45;L679 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L705&#45;L719
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;blocked&#45;screen&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;checks&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;index&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L304&#45;L313 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L331
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;menu&#45;declaration&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L304&#45;L313 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L331
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;0146&#95;platform&#95;address&#95;states&#46;sql
+  - apps&#47;platform&#45;api&#47;migrations&#47;0146&#95;platform&#95;address&#95;states&#46;sql&#35;L10&#45;L10
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L92&#45;L119 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L99&#45;L129
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L96&#45;L118 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L103&#45;L128
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;index&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1026 &#8594; apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1033
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;index&#46;ts&#35;L9&#45;L30 &#8594; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;index&#46;ts&#35;L9&#45;L31
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;boundary&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;web&#47;src&#47;real&#47;http&#45;assembly&#46;tsx&#35;L138&#45;L173 &#8594; apps&#47;platform&#45;web&#47;src&#47;real&#47;http&#45;assembly&#46;tsx&#35;L142&#45;L190
+  - packages&#47;host&#47;app&#45;host&#47;src&#47;index&#46;ts&#35;L1&#45;L6
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;index&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L102&#45;L118 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;steps&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L59&#45;L81 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L56&#45;L87
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L91&#45;L115 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L98&#45;L125
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L1145&#45;L1146 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L1165&#45;L1167
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L102&#45;L118 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L109&#45;L128 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L139&#45;L166
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;create&#95;operation · evidence changed in afb089a&#46;&#46;ebc6c01
+  - trace&#45;tiers&#45;23&#45;36&#58; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;decision&#95;operation · evidence changed in afb089a&#46;&#46;ebc6c01
+  - trace&#45;tiers&#45;23&#45;36&#58; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- voc&#45;trace&#45;flow&#45;erd&#45;265 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;e2e&#47;playwright&#46;config&#46;ts&#35;L12&#45;L15&#46; 관련 커밋&#58; ebc6c01 fix&#40;&#35;3366&#41;&#58; 중단된 로그인의 이전 탭 복귀 기록 무효화&#44; E2E 기본 포트 분리 &#40;&#35;3393&#41; &#40;PR &#35;3393&#41; &#47; 4ff8449 feat&#40;&#35;3366&#41;&#58; 플랫폼 앱에서 짧은 상태 주소 켜기 &#8212; 슬라이스 3 다시 올림&#40;되돌림 원인 고침 포함&#41; &#40;&#35;3392&#41; &#40;PR &#35;3392&#41; &#47; 25b42cf revert&#58; &#35;3388 &#40;main 빨강 &#8212; 실서버 운영 빌드 typecheck&#45;assembly 실패&#41; &#40;&#35;3390&#41; &#40;PR &#35;3390&#41; &#47; 4b8568c feat&#40;&#35;3366&#41;&#58; 플랫폼 앱에서 짧은 상태 주소&#40;&#63;s&#61;&#41; 켜기 &#8212; 슬라이스 3 &#40;&#35;3388&#41; &#40;PR &#35;3388&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-e2e/playwright.config.ts" lines="L12-L15" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 ebc6c01에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### 변경 내용
+- apps&#47;platform&#45;e2e&#47;playwright&#46;config&#46;ts 상단 주석에서 &#39;단일 worker 사용&#39; 근거 설명이 삭제되었습니다&#46; 이전 주석은 mock 서버 시나리오가 탭 단위이지만 dev 서버를 공유하므로 직렬 실행이 계약 순서대로 증거 스크린샷을 유지한다고 설명했습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-e2e/playwright.config.ts" lines="L12-L15" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 이전 주석에는 탭별 mock 시나리오&#44; 공유 dev 서버&#44; 직렬 실행에 따른 스크린샷 순서 유지가 설명되어 있었고&#44; 변경 후 발췌에서는 해당 설명이 삭제됐습니다&#46; 실제 workers 설정은 발췌에 없습니다&#46;
+- 변경 후 주석에는 mock adapter 기반으로 조립된 앱을 블랙박스로 검사하는 플랫폼 계약 검사&#40;&#35;44&#41;라는 설명과 데스크톱 전용&#40;1440&#215;900&#41; 설명만 남아 있습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-e2e/playwright.config.ts" lines="L12-L15" /> <EvidenceStatus status="unknown" />
+  - 검토 의견: 계약 검사&#40;&#35;44&#41;와 데스크톱 전용 해상도 설명은 유지됐지만&#44; 브라우저 캐시와 PLAYWRIGHT&#95;BROWSERS&#95;PATH에 관한 문구도 남아 있어 &#8216;설명만&#8217;은 부정확합니다&#46;
+  - 수정 제안: 변경 후 주석에도 mock adapter로 조립한 앱을 블랙박스로 검사하는 플랫폼 계약 검사&#40;&#35;44&#41;와 데스크톱 전용 해상도&#40;1440&#215;900&#41; 설명이 유지됩니다&#46;
+- Playwright 브라우저를 기본 캐시에서 가져오고 PLAYWRIGHT&#95;BROWSERS&#95;PATH가 설정된 경우 그 경로를 사용한다는 주석 문장은 그대로 유지되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="apps/platform-e2e/playwright.config.ts" lines="L12-L15" /> <EvidenceStatus status="unknown" />
+  - 검토 의견: 기본 캐시와 PLAYWRIGHT&#95;BROWSERS&#95;PATH를 언급하는 문구는 동일하지만&#44; 발췌가 문장 중간에서 끝나므로 문장 전체가 유지됐는지는 확인할 수 없습니다&#46;
+  - 수정 제안: 제공된 발췌에서 Playwright 기본 브라우저 캐시와 PLAYWRIGHT&#95;BROWSERS&#95;PATH를 언급하는 문구는 변경 전후 동일합니다&#46;
+
+### 미확인
+- 제공된 발췌는 주석만 포함하므로 실제 workers 설정 값이 변경되었는지&#40;직렬 실행에서 병렬 실행으로 전환되었는지&#41;는 확인할 수 없습니다&#46;
+- worker 수가 변경되었다면 공유 dev 서버 사용 시 증거 스크린샷 순서나 mock 시나리오 격리에 어떤 영향이 있는지 알 수 없습니다&#46;
+- 이 설정 파일 변경이 VOC 계약 테스트&#40;contract&#45;features&#46;spec&#46;ts 등&#41;의 결과나 동작에 영향을 주는지는 소스만으로 판단할 수 없습니다&#46;
+- 브라우저 캐시와 PLAYWRIGHT&#95;BROWSERS&#95;PATH를 설명하는 주석 문장의 변경 전후 전체 원문&#46;
+- 실제 병렬 실행 여부를 확인할 수 있는 변경 전후 Playwright의 workers 및 병렬화 설정과 CI 실행 옵션&#46;
+- worker 수가 달라졌다면 공유 dev 서버에서 스크린샷 순서와 탭별 mock 시나리오 격리에 미친 영향을 보여 주는 비교 실행 기록&#46;
+- VOC 관련 계약 테스트의 동작 및 결과 변화를 확인할 수 있는 동일 조건의 변경 전후 실행 결과&#46;
+
+</details>

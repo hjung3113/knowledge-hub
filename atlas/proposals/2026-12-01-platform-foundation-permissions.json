@@ -1,0 +1,68 @@
+{
+  "doc_id": "platform-foundation/permissions",
+  "bundle_id": "permissions",
+  "title": "권한: PlatformProvider 메뉴 권한 필터 변경 요약",
+  "status": "draft",
+  "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+  "sections": [
+    {
+      "heading": "변경 범위",
+      "claims": [
+        {
+          "text": "PlatformProvider.tsx의 인용 구간이 base L293-L318에서 head L326-L336으로 바뀌었습니다. head 인용에는 spaceMenus 블록만 있고, base에 있던 can, canEnter, enters, canOpen 정의는 포함되어 있지 않습니다.",
+          "source_refs": [
+            "kernel-platform-provider"
+          ]
+        },
+        {
+          "text": "spaceMenus 블록의 위치가 base L308 부근에서 head L326 부근으로 이동했습니다. 인용된 범위 안에서는 코드 내용이 같습니다.",
+          "source_refs": [
+            "platformprovider-301-310",
+            "kernel-platform-provider"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "spaceMenus 동작 (head 인용 기준)",
+      "claims": [
+        {
+          "text": "spaceMenus는 registry.spaces의 각 space id에 빈 목록을 만듭니다. 이후 menuPermissions(m).every(can)를 통과하지 못한 메뉴는 건너뜁니다.",
+          "source_refs": [
+            "kernel-platform-provider"
+          ]
+        },
+        {
+          "text": "registry.spaceOf(m)가 null인 메뉴는 space 그룹에 넣지 않습니다. 메뉴의 소속은 메뉴가 아니라 그룹에 둔다는 주석이 그대로 유지됩니다.",
+          "source_refs": [
+            "kernel-platform-provider"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "base에서 확인되는 기존 동작",
+      "claims": [
+        {
+          "text": "base에서 can은 user.permissions.includes(p)로 판정했습니다. canEnter는 permission이 없는 space를 모든 로그인 사용자에게 열었습니다.",
+          "source_refs": [
+            "kernel-platform-provider"
+          ]
+        },
+        {
+          "text": "base의 canOpen은 등록되지 않은 menuId이면 예외 없이 false를 반환했습니다. 그 외에는 메뉴 권한 전체와 space 진입 조건(enters)을 함께 요구했습니다.",
+          "source_refs": [
+            "kernel-platform-provider"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "head 리비전에서 can, canEnter, enters, canOpen이 삭제되었는지, 이동했는지, 수정되었는지는 head 인용에 없어 확인할 수 없습니다.",
+    "head의 L293-L325 구간에 새로 추가되거나 변경된 코드의 내용은 확인할 수 없습니다.",
+    "spaceMenus 블록 이후(L336 이후)의 처리 변경 여부는 인용 범위 밖이라 알 수 없습니다.",
+    "이 변경이 메뉴 노출이나 진입 동작에 실제로 영향을 주는지는 런타임 검증 없이 판단할 수 없습니다."
+  ],
+  "review_required": true
+}

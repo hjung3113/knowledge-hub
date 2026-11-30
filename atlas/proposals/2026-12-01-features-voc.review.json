@@ -1,0 +1,63 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "voc-trace-flow-erd-265"
+      ],
+      "note": "이전 주석에는 탭별 mock 시나리오, 공유 dev 서버, 직렬 실행에 따른 스크린샷 순서 유지가 설명되어 있었고, 변경 후 발췌에서는 해당 설명이 삭제됐습니다. 실제 workers 설정은 발췌에 없습니다.",
+      "doc_id": "features/voc",
+      "bundle_id": "voc-overview",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:f4645d829fb90a5fffa29deb613602eb9d4a72532c2bb20732aa230499d46ae2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "voc-trace-flow-erd-265"
+      ],
+      "note": "계약 검사(#44)와 데스크톱 전용 해상도 설명은 유지됐지만, 브라우저 캐시와 PLAYWRIGHT_BROWSERS_PATH에 관한 문구도 남아 있어 ‘설명만’은 부정확합니다.",
+      "suggested_correction": "변경 후 주석에도 mock adapter로 조립한 앱을 블랙박스로 검사하는 플랫폼 계약 검사(#44)와 데스크톱 전용 해상도(1440×900) 설명이 유지됩니다.",
+      "doc_id": "features/voc",
+      "bundle_id": "voc-overview",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:f4645d829fb90a5fffa29deb613602eb9d4a72532c2bb20732aa230499d46ae2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "voc-trace-flow-erd-265"
+      ],
+      "note": "기본 캐시와 PLAYWRIGHT_BROWSERS_PATH를 언급하는 문구는 동일하지만, 발췌가 문장 중간에서 끝나므로 문장 전체가 유지됐는지는 확인할 수 없습니다.",
+      "suggested_correction": "제공된 발췌에서 Playwright 기본 브라우저 캐시와 PLAYWRIGHT_BROWSERS_PATH를 언급하는 문구는 변경 전후 동일합니다.",
+      "doc_id": "features/voc",
+      "bundle_id": "voc-overview",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:f4645d829fb90a5fffa29deb613602eb9d4a72532c2bb20732aa230499d46ae2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "브라우저 캐시와 PLAYWRIGHT_BROWSERS_PATH를 설명하는 주석 문장의 변경 전후 전체 원문.",
+    "실제 병렬 실행 여부를 확인할 수 있는 변경 전후 Playwright의 workers 및 병렬화 설정과 CI 실행 옵션.",
+    "worker 수가 달라졌다면 공유 dev 서버에서 스크린샷 순서와 탭별 mock 시나리오 격리에 미친 영향을 보여 주는 비교 실행 기록.",
+    "VOC 관련 계약 테스트의 동작 및 결과 변화를 확인할 수 있는 동일 조건의 변경 전후 실행 결과."
+  ]
+}

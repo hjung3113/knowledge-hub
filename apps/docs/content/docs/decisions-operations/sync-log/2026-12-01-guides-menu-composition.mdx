@@ -1,0 +1,233 @@
+---
+title: "2026-12-01 근거 변경 · guides-menu-composition"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: ebc6c013628a3f5a90697e425f70187b82465f5c
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform afb089a → ebc6c01 (커밋 15개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 영향 없음
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 2 / 이동 0 / 그대로 128
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 0 / 그대로 24
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 65
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 1
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 14 / 이동 21 / 그대로 116
+  - 백엔드 · 변경 0 / 이동 3 / 그대로 11
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 5 / 그대로 11
+- **features&#47;permission&#45;requests** · 검토 필요
+  - 기타 · 변경 0 / 이동 1 / 그대로 23
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 1 / 이동 10 / 그대로 267
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 69
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 2 / 이동 11 / 그대로 33
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 0 / 이동 4 / 그대로 129
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 23
+- **server&#45;data&#47;server&#45;connection** · 검토 필요
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 4 / 이동 6 / 그대로 52
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 2 / 이동 3 / 그대로 53
+  - 프런트엔드 · 변경 1 / 이동 0 / 그대로 7
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 1 / 그대로 29
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 8 / 그대로 128
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 10 / 그대로 195
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 25
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 0 / 이동 5 / 그대로 224
+  - 테스트 · 변경 1 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 49
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;components&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;e2e&#47;playwright&#46;config&#46;ts&#35;L13&#45;L17 &#8594; apps&#47;platform&#45;e2e&#47;playwright&#46;config&#46;ts&#35;L12&#45;L15
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;map&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;platform&#95;containers
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L76&#45;L83 &#8594; &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L82&#45;L89
+  - AGENTS&#46;md&#35;L54&#45;L64
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L76&#45;L83 &#8594; &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L82&#45;L89
+  - AGENTS&#46;md&#35;L54&#45;L61
+  - AGENTS&#46;md&#35;L54&#45;L62
+  - AGENTS&#46;md&#35;L54&#45;L82
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;menu&#45;composition&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L156 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L161
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L160 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1066&#45;L1083 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1163&#45;L1183
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L236&#45;L239 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L239&#45;L242
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L666&#45;L679 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L705&#45;L719
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L156 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L161
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L160 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1066&#45;L1083 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1163&#45;L1183
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L157&#45;L254 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L158&#45;L259
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L236&#45;L239 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L239&#45;L242
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L241&#45;L255 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L244&#45;L260
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L498&#45;L514 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L503&#45;L519
+  - packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L666&#45;L679 &#8594; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L705&#45;L719
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;blocked&#45;screen&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;checks&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;index&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L293&#45;L318 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L336
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L304&#45;L313 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L331
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;menu&#45;declaration&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L304&#45;L313 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;platform&#47;PlatformProvider&#46;tsx&#35;L326&#45;L331
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;0146&#95;platform&#95;address&#95;states&#46;sql
+  - apps&#47;platform&#45;api&#47;migrations&#47;0146&#95;platform&#95;address&#95;states&#46;sql&#35;L10&#45;L10
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L92&#45;L119 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L99&#45;L129
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L96&#45;L118 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L103&#45;L128
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;index&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1026 &#8594; apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1033
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;index&#46;ts&#35;L9&#45;L30 &#8594; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;index&#46;ts&#35;L9&#45;L31
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;boundary&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;web&#47;src&#47;real&#47;http&#45;assembly&#46;tsx&#35;L138&#45;L173 &#8594; apps&#47;platform&#45;web&#47;src&#47;real&#47;http&#45;assembly&#46;tsx&#35;L142&#45;L190
+  - packages&#47;host&#47;app&#45;host&#47;src&#47;index&#46;ts&#35;L1&#45;L6
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;index&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L102&#45;L118 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;steps&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L59&#45;L81 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L56&#45;L87
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L91&#45;L115 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;platform&#45;port&#47;transport&#46;ts&#35;L98&#45;L125
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L1145&#45;L1146 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L1165&#45;L1167
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L102&#45;L118 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L109&#45;L128 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L139&#45;L166
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;create&#95;operation · evidence changed in afb089a&#46;&#46;ebc6c01
+  - trace&#45;tiers&#45;23&#45;36&#58; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;decision&#95;operation · evidence changed in afb089a&#46;&#46;ebc6c01
+  - trace&#45;tiers&#45;23&#45;36&#58; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L23&#45;L36 &#8594; apps&#47;platform&#45;api&#47;src&#47;lib&#47;rate&#45;limit&#45;tiers&#46;ts&#35;L30&#45;L44
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- guide&#45;005 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+- guide&#45;016 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+- guide&#45;017 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L158&#45;L259&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L158-L259" /> <EvidenceStatus status="inferred" />
+- guide&#45;019 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L503&#45;L519&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L503-L519" /> <EvidenceStatus status="inferred" />
+- guide&#45;023 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L244&#45;L260&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L244-L260" /> <EvidenceStatus status="inferred" />
+- guide&#45;084 근거가 변경되었습니다&#46; 새 위치&#58; AGENTS&#46;md&#35;L54&#45;L61&#46; 관련 커밋&#58; 46be0db ci&#40;&#35;3355&#41;&#58; PR CI는 바뀐 패키지&#183;바뀐 spec만&#44; 병합 사이 대기 없앰 &#40;&#35;3361&#41; &#40;PR &#35;3361&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L61" /> <EvidenceStatus status="inferred" />
+- guide&#45;088 근거가 변경되었습니다&#46; 새 위치&#58; AGENTS&#46;md&#35;L54&#45;L62&#46; 관련 커밋&#58; 46be0db ci&#40;&#35;3355&#41;&#58; PR CI는 바뀐 패키지&#183;바뀐 spec만&#44; 병합 사이 대기 없앰 &#40;&#35;3361&#41; &#40;PR &#35;3361&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L62" /> <EvidenceStatus status="inferred" />
+- guide&#45;090 근거가 변경되었습니다&#46; 새 위치&#58; AGENTS&#46;md&#35;L54&#45;L82&#46; 관련 커밋&#58; 46be0db ci&#40;&#35;3355&#41;&#58; PR CI는 바뀐 패키지&#183;바뀐 spec만&#44; 병합 사이 대기 없앰 &#40;&#35;3361&#41; &#40;PR &#35;3361&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L82" /> <EvidenceStatus status="inferred" />
+- guide&#45;127 근거가 변경되었습니다&#46; 새 위치&#58; AGENTS&#46;md&#35;L54&#45;L64&#46; 관련 커밋&#58; 46be0db ci&#40;&#35;3355&#41;&#58; PR CI는 바뀐 패키지&#183;바뀐 spec만&#44; 병합 사이 대기 없앰 &#40;&#35;3361&#41; &#40;PR &#35;3361&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L64" /> <EvidenceStatus status="inferred" />
+- guide&#45;133 근거가 변경되었습니다&#46; 새 위치&#58; &#46;agents&#47;conductor&#47;PROFILE&#46;md&#35;L82&#45;L89&#46; 관련 커밋&#58; 46be0db ci&#40;&#35;3355&#41;&#58; PR CI는 바뀐 패키지&#183;바뀐 spec만&#44; 병합 사이 대기 없앰 &#40;&#35;3361&#41; &#40;PR &#35;3361&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L82-L89" /> <EvidenceStatus status="inferred" />
+- guide&#45;154 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L161&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <EvidenceStatus status="inferred" />
+- guide&#45;155 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L239&#45;L242&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L239-L242" /> <EvidenceStatus status="inferred" />
+- guide&#45;156 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L1163&#45;L1183&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1163-L1183" /> <EvidenceStatus status="inferred" />
+- chart&#45;frame&#45;point&#45;activation 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;chart&#47;AnalysisChartFrame&#46;tsx&#35;L705&#45;L719&#46; 관련 커밋&#58; ba3290e fix&#40;hw&#45;time&#41;&#58; 드릴 때 배치 유지 &#183; 막대 더블클릭은 1&#126;3단계 드릴 &#40;&#35;3356 &#35;3365&#41; &#40;&#35;3367&#41; &#40;PR &#35;3367&#41; &#47; 2d59ca0 fix&#40;&#35;3357 &#35;3363 &#35;3364&#41;&#58; 차트 지점 메뉴를 포인터 자리에&#44; 올린 조각 툴팁&#183;빈 줄 숨김 선택지 &#40;&#35;3371&#41; &#40;PR &#35;3371&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L705-L719" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 ebc6c01에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### pointActivation&#58; 더블클릭 시 나누기 기준 목록 건너뛰기
+- &#96;pointActivation&#96; 타입에 선택 필드 &#96;skipBasisOnDoubleClick&#63;&#58; boolean&#96;이 추가되었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L239-L242" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L158-L259" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 전후 타입 선언과 차트 계약에서 &#96;pointActivation&#96;에 선택 필드가 추가된 것을 확인했다&#46;
+- &#96;skipBasisOnDoubleClick&#96;을 켜면 네이티브 더블클릭은 나누기 기준 목록을 거치지 않고 &#96;onActivate&#96;를 바로 실행한다&#46; Enter&#183;&#96;선택 지점 실행&#96;&#183;&#96;다음 분석&#96;의 기준 선택은 기존 규칙을 따른다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 차트 계약은 옵션이 켜졌을 때 네이티브 더블클릭만 기준 목록을 건너뛰고&#44; 나머지 세 동작은 기존 기준 선택 규칙을 따른다고 명시한다&#46;
+- 구현에서 &#96;activatePoint&#96;는 &#96;source&#58; &#39;double&#45;click&#39;&#96; 옵션을 받고&#44; 이 값과 &#96;skipBasisOnDoubleClick &#61;&#61;&#61; true&#96;가 함께 있을 때만 &#96;basisDrill&#96; 분기를 건너뛴다&#46; dblclick 핸들러는 &#96;&#123; source&#58; &#39;double&#45;click&#39; &#125;&#96;을 전달한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L705-L719" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1163-L1183" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 더블클릭 핸들러가 &#96;source&#58; &#39;double&#45;click&#39;&#96;을 전달하며&#44; 활성화 함수는 이 값과 옵션의 &#96;true&#96;를 모두 확인해 기준 선택을 건너뛴다&#46;
+- &#96;bases&#96;를 선언한 다음 단계에서 기준 목록을 여는 동작은 이제 &#39;기본적으로&#39; 적용되는 규칙으로 문서화되었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경된 계약에 &#8216;기본적으로&#8217;가 추가됐다&#46; 다음 단계와 일치하는 드릴 대상이 있고 그릴 수 있는 막대인 경우에 적용되는 규칙이다&#46;
+
+### 지점 동작 메뉴 위치와 수명 &#40;&#35;3357&#41;
+- &#96;지점 동작&#96; 버튼은 버튼 아래에&#44; 오른쪽 클릭은 포인터 위치에&#40;화면 가장자리에서는 안쪽으로&#41;&#44; Shift&#43;F10&#183;ContextMenu 키는 선택 지점 옆에 메뉴를 연다&#46; 지점 위치를 구할 수 없으면 툴바 버튼 아래에 연다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 차트 계약에 버튼&#183;포인터&#183;키보드별 메뉴 위치&#44; 화면 가장자리 보정&#44; 지점 위치를 구하지 못할 때의 대체 위치가 명시돼 있다&#46;
+- 열린 메뉴는 처음 연 지점에 연결되며&#44; 지점이나 동작 목록이 사라지면 닫힌다&#46; 키보드로 연 메뉴는 지점 이동 시 위치를 갱신하고 지점이 표시 영역을 벗어나면 닫히며&#44; 오른쪽 클릭으로 연 메뉴는 차트가 움직이면 닫힌다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 차트 계약은 메뉴를 처음 연 지점에 연결하며&#44; 지점&#183;동작 목록 소실과 입력 방식별 위치 갱신 및 닫힘 조건을 명시한다&#46;
+- 지점에 직접 배치되는 메뉴는 패널의 &#171;더보기&#187;를 열지 않는다&#46; 함수형 &#96;pointActions&#96;는 &#39;메뉴를 연 지점&#39;으로 평가한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 차트 계약은 지점에 직접 배치한 메뉴가 &#171;더보기&#187;를 열지 않고&#44; 함수형 동작 목록은 메뉴를 연 지점으로 평가한다고 명시한다&#46;
+- 구현에서 &#96;openPointMenu&#96;는 &#96;&#40;point&#44; opener&#44; anchor&#63;&#41;&#96;를 받아 &#96;openMenu&#40;chartPointKey&#40;point&#41;&#44; opener&#44; anchor&#41;&#96;를 호출하고&#44; compact chrome에서는 anchor가 없을 때만 패널 도구를 연다&#46; &#96;movePointAnchor&#96;&#44; &#96;close&#96;&#44; 플롯 영역 측정 함수가 추가되었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L503-L519" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 프레임 코드에서 새 인자와 전달값&#44; 간소화 모드에서 앵커가 없을 때만 도구를 여는 조건&#44; &#96;movePointAnchor&#96;&#183;&#96;close&#96;를 꺼내 쓰는 코드와 플롯 측정 함수가 확인된다&#46;
+
+### 지점 툴팁 tooltipMode &#40;&#35;3363&#41;
+- &#96;AnalysisChartFrameProps&#96;에 &#96;tooltipMode&#63;&#58; &#39;axis&#39; &#124; &#39;item&#39;&#96;이 추가되었고 기본값은 &#96;&#39;axis&#39;&#96;이다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L244-L260" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L158-L259" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경된 prop 타입에 &#96;tooltipMode&#96;가 추가됐고&#44; 타입 주석은 기본값을 &#96;&#39;axis&#39;&#96;로 명시한다&#46;
+- 범주 막대&#40;세로&#183;가로&#183;누적&#41;와 범주 꺾은선에서 &#96;&#39;item&#39;&#96;은 가리킨 지점의 범주&#44; 시리즈 이름&#183;색&#44; 서식 적용 값&#183;단위를 표시한다&#46; null 지점에는 툴팁이 없고&#44; 꺾은선은 호버용 기호를 표시한다&#46; 경계&#183;상태&#183;최솟값&#47;최댓값 문구는 축 툴팁에서 보인다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 차트 계약에서 지원하는 범주 차트&#44; 지점 툴팁의 내용&#44; null 처리&#44; 꺾은선 기호와 축 툴팁에 남는 문구를 확인했다&#46;
+- 시간축에서 &#96;&#39;item&#39;&#96;을 지정하면 개발 진단을 내고 축 툴팁을 유지한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 차트 계약은 시간축에서 &#96;&#39;item&#39;&#96;을 지정하면 개발 진단을 내고 축 툴팁을 유지한다고 명시한다&#46;
+
+### 값 없는 줄 숨김 hideEmptyCategories &#40;&#35;3364&#41;
+- &#96;AnalysisChartHorizontalOptions&#96;에 &#96;hideEmptyCategories&#63;&#58; boolean&#96;&#40;기본 &#96;false&#96;&#41;이 추가되었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L158-L259" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 가로 옵션 타입에서 &#96;hideEmptyCategories&#63;&#58; boolean&#96;의 추가를&#44; 차트 계약에서 기본값 &#96;false&#96;를 확인했다&#46;
+- 켜면 표시 중인 시리즈 값이 모두 null인 행을 차트에서 빼고&#40;0은 값&#41;&#44; 숨긴 행이 있을 때만 &#171;값 없는 줄 N개 숨김&#187;을 알린다&#46; 표와 CSV는 숨긴 행을 포함한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="unknown" />
+  - 검토 의견: 계약상 표시 중인 시리즈가 하나 이상일 때만 숨김을 적용한다&#46; Top N을 함께 쓰면 표와 CSV는 기존 Top N 범위를 유지한다&#46;
+  - 수정 제안: 가로 범주 막대에서 표시 중인 시리즈가 하나 이상이고 해당 행의 표시 값이 모두 null일 때만 차트에서 그 행을 숨긴다&#40;0은 값으로 취급한다&#41;&#46; 숨긴 행이 있을 때만 개수를 알린다&#46; 표와 CSV는 숨김으로 행을 제외하지 않으며&#44; Top N을 함께 쓰면 기존 Top N 범위를 유지한다&#46;
+- &#96;emptyCategoryLabel&#96;과 함께 쓰면 숨김이 우선하며 개발 진단을 낸다&#46; &#96;rowGroups&#96; 구간과 &#96;rowPitch&#96; 높이는 남은 행으로 다시 계산하고&#44; Frame은 소비자의 &#96;activeCategory&#96;를 바꾸지 않는다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 차트 계약에 숨김 우선 및 개발 진단&#44; 남은 행 기준의 그룹 구간&#183;높이 재계산&#44; 소비자 &#96;activeCategory&#96; 유지가 명시돼 있다&#46;
+- 범주축 제외 규칙 문구가 &#39;축에 없는 범주&#39;에서 &#39;첫 입력 시리즈에 없는 범주&#39;로 명확해졌다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L161" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/chart.md" lines="L149-L163" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 전후 계약을 비교하면 제외 기준의 표현이 &#8216;첫 입력 시리즈에 없는 범주&#8217;로 구체화됐다&#46;
+
+### PR CI와 로컬 검증 범위 &#40;&#35;3355&#41;
+- PR CI는 typecheck&#44; lint&#44; 변경된 패키지 테스트와 변경된 E2E spec만 한 shard에서 실행한다&#46; 전체 E2E&#44; 백엔드 통합&#44; 릴리스 전용 검사는 main push와 수동 실행에서만 돈다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L62" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L64" /> <EvidenceStatus status="unknown" />
+  - 검토 의견: 검증 지침은 PR의 E2E 범위를 변경된 spec과 단일 샤드로 제한하지만&#44; SDK 코드 변경 PR에는 tarball&#183;kit 검사도 실행한다고 명시한다&#46;
+  - 수정 제안: PR CI는 타입 검사&#44; 린트&#44; 변경된 패키지의 테스트를 실행하고&#44; E2E는 PR에서 변경한 spec만 단일 샤드로 실행한다&#46; 전체 E2E&#183;백엔드 통합&#183;릴리스 전용 검사는 main push와 수동 실행에 한하며&#44; SDK 코드가 바뀐 PR에서는 SDK tarball&#183;kit 검사도 실행한다&#46;
+- push 전에 &#96;pnpm pr&#58;check&#96;로 PR guard와 test&#45;location 검사를 로컬에서 실행하도록 안내가 추가되었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L64" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경된 검증 지침에 push 전 &#96;pnpm pr&#58;check&#96;로 두 로컬 검사를 실행한다는 안내가 추가됐다&#46;
+- PROFILE&#46;md &#167;Verify 3은 PR CI가 PR이 바꾼 spec만 실행하므로 Impact describe는 머지 전 로컬에서만 실행되며&#44; main&#45;push CI는 모든 spec을 실행한다고 바뀌었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L82-L89" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: Verify 3의 변경본은 PR에서 변경된 spec만 실행하고&#44; Impact describe는 머지 전 로컬에서 확인하며&#44; main push에서는 모든 spec을 실행한다고 명시한다&#46;
+
+### 미확인
+- &#96;tooltipMode&#96;&#183;&#96;hideEmptyCategories&#96;의 실제 렌더링 구현은 제공된 변경 발췌에 타입 선언만 있어 확인할 수 없다&#46;
+- guide&#45;019 head에서 &#96;activeCategory&#96; 선언 줄이 해당 범위에서 빠졌으며&#44; 다른 위치로 이동했는지는 확인할 수 없다&#46;
+- &#96;pnpm pr&#58;check&#96; 스크립트 내용과 PROFILE&#46;md &#167;Verify 8의 세부 내용은 제공되지 않았다&#46;
+- &#96;&#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#96;의 spec 선택 로직 변경 여부는 알 수 없다&#46;
+- 기존 메뉴가 &#96;skipBasisOnDoubleClick&#96;&#183;&#96;tooltipMode&#96;&#183;&#96;hideEmptyCategories&#96;를 사용하는지는 확인되지 않았다&#46;
+- 이 변경들이 테스트로 검증되었거나 배포되었는지는 소스만으로 판단할 수 없다&#46;
+- 지점 동작 메뉴의 입력별 배치&#183;이동&#183;닫힘을 처리하는 이벤트 핸들러와 메뉴 훅 구현 또는 회귀 테스트&#46;
+- &#96;tooltipMode&#96;의 범주별 렌더링과 시간축 대체 동작&#44; &#96;hideEmptyCategories&#96;의 행 필터링과 표&#183;CSV 및 Top N 동작을 확인할 구현 또는 회귀 테스트&#46;
+- 가로 차트의 &#96;activeCategory&#96; 선언 위치와 숨김 처리 중 값이 유지되는지 확인할 프레임 코드&#46;
+- &#96;pnpm pr&#58;check&#96;의 스크립트 정의 및 PROFILE&#46;md &#167;Verify 8 본문&#46;
+- PR&#183;main push&#183;수동 실행별 검사 범위와 단일 샤드 설정을 확인할 CI 워크플로 및 &#96;&#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#96; 본문&#46;
+- 세 신규 옵션을 실제로 사용하는 메뉴 호출부&#44; 대상 리비전의 테스트 실행 기록&#44; 기능을 포함한 SDK 릴리스나 배포 기록&#46;
+
+</details>

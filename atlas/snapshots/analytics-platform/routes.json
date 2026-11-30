@@ -2,11 +2,11 @@
   "snapshot": {
     "kind": "api_routes",
     "repository": "hjung3113/analytics-platform",
-    "revision": "afb089ae60715a300f4574175cb859df3f635607",
+    "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
     "locator": "apps/platform-api/src/modules",
     "extraction": "Fastify route registrations (app.route and method shorthand) across apps/platform-api/src/modules/**",
-    "entry_count": 228,
-    "parsed_registrations": 210,
+    "entry_count": 229,
+    "parsed_registrations": 211,
     "unparsed_registrations": 0
   },
   "routes": [
@@ -1049,6 +1049,14 @@
       "start_line": 167,
       "end_line": 172,
       "locator": "apps/platform-api/src/modules/platform-port/routes.ts#L167-L172"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/address-states/commands",
+      "file": "apps/platform-api/src/modules/platform-address-states/routes.ts",
+      "start_line": 53,
+      "end_line": 99,
+      "locator": "apps/platform-api/src/modules/platform-address-states/routes.ts#L53-L99"
     },
     {
       "method": "POST",

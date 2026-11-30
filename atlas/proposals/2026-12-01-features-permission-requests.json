@@ -1,0 +1,39 @@
+{
+  "doc_id": "features/permission-requests",
+  "bundle_id": "permission-requests-p1",
+  "title": "권한 요청 기능 변경 요약: rate limit 티어 추가",
+  "status": "draft",
+  "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+  "sections": [
+    {
+      "heading": "Rate limit 티어 변경",
+      "claims": [
+        {
+          "text": "rate-limit-tiers.ts가 반환하는 티어 객체에 새 항목 addressStatePut이 추가되었습니다. 설정값은 max 600, timeWindow '1 hour', routeGroup 'address_state_put'입니다.",
+          "source_refs": [
+            "trace-tiers-23-36"
+          ]
+        },
+        {
+          "text": "새 addressStatePut 항목에는 다른 티어와 달리 keyGenerator가 지정되어 있지 않습니다.",
+          "source_refs": [
+            "trace-tiers-23-36"
+          ]
+        },
+        {
+          "text": "기존 similarityPreview(max 10/1분), mutation(max 10/1분), sensitive(max 5/1분) 티어의 설정값은 base와 head 발췌에서 동일하게 유지됩니다.",
+          "source_refs": [
+            "trace-tiers-23-36"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "addressStatePut 티어가 어떤 라우트에 적용되는지, 권한 요청 기능 라우트와 관련이 있는지는 제공된 발췌에서 확인할 수 없습니다.",
+    "keyGenerator가 생략된 addressStatePut의 요청 키 산정 방식(기본 키 생성 동작)은 발췌에서 확인할 수 없습니다.",
+    "이 변경이 권한 요청 생성·결정 API의 rate limit 동작에 영향을 주는지는 확인되지 않았습니다.",
+    "변경이 배포되었거나 런타임 테스트로 검증되었는지는 소스만으로 알 수 없습니다."
+  ],
+  "review_required": true
+}

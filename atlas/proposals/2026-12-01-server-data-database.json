@@ -1,0 +1,44 @@
+{
+  "doc_id": "server-data/database",
+  "bundle_id": "database",
+  "title": "데이터베이스 스키마 및 마이그레이션 변경 요약",
+  "status": "draft",
+  "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+  "sections": [
+    {
+      "heading": "스키마 export 변경",
+      "claims": [
+        {
+          "text": "apps/platform-api/src/db/schema/index.ts에 `export * from './platform-address-states.js';` 한 줄이 추가되었습니다. 이 줄은 './platform-share-snapshots.js'와 './knowledge.js' export 사이에 위치하며, 기존 export 목록은 그대로 유지됩니다.",
+          "source_refs": [
+            "database-inventory-schema"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "마이그레이션 저널 변경",
+      "claims": [
+        {
+          "text": "migrations/meta/_journal.json에 idx 146 항목이 새로 추가되었습니다. tag는 '0146_platform_address_states', version은 '7', when은 1796046681547, breakpoints는 true입니다.",
+          "source_refs": [
+            "database-inventory-migrations"
+          ]
+        },
+        {
+          "text": "idx 0~145의 기존 저널 항목은 변경되지 않았고, 직전 마지막 항목은 '0145_department_rules'입니다.",
+          "source_refs": [
+            "database-inventory-migrations"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "platform-address-states.js 스키마 모듈의 실제 테이블명, 컬럼, 제약조건, 인덱스는 제공된 발췌에 포함되어 있지 않습니다.",
+    "0146_platform_address_states 마이그레이션 SQL의 내용과 기존 데이터에 미치는 영향(백필, 권한 grant 등)은 확인할 수 없습니다.",
+    "새 스키마를 사용하는 API 라우트, 서비스, 이벤트, 그리고 데이터 계약 문서(15-data-contracts.md)의 갱신 여부는 발췌에서 확인되지 않습니다.",
+    "해당 마이그레이션의 실제 적용 여부와 런타임 검증 여부는 소스만으로 판단할 수 없습니다."
+  ],
+  "review_required": true
+}

@@ -1,6 +1,6 @@
 {
   "repository": "hjung3113/analytics-platform",
-  "revision": "afb089ae60715a300f4574175cb859df3f635607",
+  "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
   "schemas": [
     "core",
     "dashboard",
@@ -3741,13 +3741,13 @@
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-port/transport.ts",
-              "line": 92,
-              "end_line": 119
+              "line": 99,
+              "end_line": 129
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/transport.ts",
-              "line": 96,
-              "end_line": 118
+              "line": 103,
+              "end_line": 128
             },
             {
               "path": "apps/platform-api/src/modules/auth/session-service.ts",
@@ -8572,8 +8572,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1162,
-              "end_line": 1162
+              "line": 1173,
+              "end_line": 1173
             },
             {
               "path": "apps/platform-api/src/modules/api-tokens/service.ts",
@@ -12426,8 +12426,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -18245,8 +18245,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -32634,8 +32634,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -35165,13 +35165,13 @@
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-port/transport.ts",
-              "line": 92,
-              "end_line": 119
+              "line": 99,
+              "end_line": 129
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/transport.ts",
-              "line": 96,
-              "end_line": 118
+              "line": 103,
+              "end_line": 128
             },
             {
               "path": "apps/platform-api/src/modules/auth/session-service.ts",
@@ -39274,6 +39274,22 @@
           "source_table": "permission.permission_requests"
         },
         {
+          "path": "apps/platform-api/migrations/0146_platform_address_states.sql",
+          "line": 10,
+          "end_line": 10,
+          "raw": "ALTER TABLE \"platform\".\"address_states\" ADD CONSTRAINT \"address_states_workspace_id_workspaces_id_fk\" FOREIGN KEY (\"workspace_id\") REFERENCES \"core\".\"workspaces\"(\"id\") ON DELETE no action ON UPDATE no action;",
+          "name": "address_states_workspace_id_workspaces_id_fk",
+          "columns": [
+            "workspace_id"
+          ],
+          "target_table": "core.workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "on_delete": "no action",
+          "source_table": "platform.address_states"
+        },
+        {
           "path": "apps/platform-api/migrations/0075_platform_usage_client_errors.sql",
           "line": 40,
           "end_line": 40,
@@ -39888,7 +39904,8 @@
         "apps/platform-api/migrations/0134_attempt_diagnostic.sql",
         "apps/platform-api/migrations/0139_permission_groups.sql",
         "apps/platform-api/migrations/0144_platform_share_snapshots.sql",
-        "apps/platform-api/migrations/0145_department_rules.sql"
+        "apps/platform-api/migrations/0145_department_rules.sql",
+        "apps/platform-api/migrations/0146_platform_address_states.sql"
       ],
       "unparsed": [],
       "apis": []
@@ -50276,8 +50293,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -103308,6 +103325,186 @@
         }
       ]
     },
+    "platform.address_states": {
+      "schema": "platform",
+      "name": "address_states",
+      "symbol": "addressStates",
+      "path": "apps/platform-api/src/db/schema/platform-address-states.ts",
+      "line": 5,
+      "end_line": 18,
+      "columns": [
+        {
+          "symbol": "workspaceId",
+          "name": "workspace_id",
+          "type": "uuid",
+          "type_declaration": "uuid('workspace_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-address-states.ts",
+          "line": 8,
+          "end_line": 8
+        },
+        {
+          "symbol": "id",
+          "name": "id",
+          "type": "varchar(16)",
+          "type_declaration": "varchar('id', { length: 16 })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-address-states.ts",
+          "line": 9,
+          "end_line": 9
+        },
+        {
+          "symbol": "href",
+          "name": "href",
+          "type": "text",
+          "type_declaration": "text('href')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-address-states.ts",
+          "line": 10,
+          "end_line": 10
+        },
+        {
+          "symbol": "createdAt",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "type_declaration": "timestamp('created_at', { withTimezone: true })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-address-states.ts",
+          "line": 11,
+          "end_line": 11
+        },
+        {
+          "symbol": "lastUsedAt",
+          "name": "last_used_at",
+          "type": "timestamp with time zone",
+          "type_declaration": "timestamp('last_used_at', { withTimezone: true })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-address-states.ts",
+          "line": 12,
+          "end_line": 12
+        }
+      ],
+      "constraints": [
+        {
+          "path": "apps/platform-api/src/db/schema/platform-address-states.ts",
+          "line": 15,
+          "end_line": 15,
+          "raw": "primaryKey({ columns: [t.workspaceId, t.id] })",
+          "kind": "primary_key",
+          "columns": [
+            "workspace_id",
+            "id"
+          ]
+        },
+        {
+          "path": "apps/platform-api/migrations/0146_platform_address_states.sql",
+          "line": 11,
+          "end_line": 11,
+          "raw": "CREATE INDEX \"address_states_expiry_idx\" ON \"platform\".\"address_states\" USING btree (\"workspace_id\",\"last_used_at\");",
+          "name": "address_states_expiry_idx",
+          "kind": "index",
+          "keys": [
+            "\"workspace_id\"",
+            "\"last_used_at\""
+          ],
+          "columns": [
+            "workspace_id",
+            "last_used_at"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "path": "apps/platform-api/migrations/0146_platform_address_states.sql",
+          "line": 10,
+          "end_line": 10,
+          "raw": "ALTER TABLE \"platform\".\"address_states\" ADD CONSTRAINT \"address_states_workspace_id_workspaces_id_fk\" FOREIGN KEY (\"workspace_id\") REFERENCES \"core\".\"workspaces\"(\"id\") ON DELETE no action ON UPDATE no action;",
+          "name": "address_states_workspace_id_workspaces_id_fk",
+          "columns": [
+            "workspace_id"
+          ],
+          "target_table": "core.workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "on_delete": "no action"
+        }
+      ],
+      "referenced_by": [],
+      "migrations": [
+        "apps/platform-api/migrations/0146_platform_address_states.sql"
+      ],
+      "unparsed": [],
+      "apis": [
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/address-states/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-address-states/routes.ts",
+            "line": 53,
+            "end_line": 99
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-address-states/service.ts",
+              "line": 23,
+              "end_line": 58
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-address-states/service.ts",
+              "line": 37,
+              "end_line": 42
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-address-states/repository.ts",
+              "line": 39,
+              "end_line": 44
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/platform-address-states/repository.ts",
+            "line": 40,
+            "end_line": 40
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/address-states/commands",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-address-states/routes.ts",
+            "line": 53,
+            "end_line": 99
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-address-states/service.ts",
+              "line": 23,
+              "end_line": 58
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-address-states/service.ts",
+              "line": 25,
+              "end_line": 35
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-address-states/repository.ts",
+              "line": 25,
+              "end_line": 37
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/platform-address-states/repository.ts",
+            "line": 26,
+            "end_line": 26
+          }
+        }
+      ]
+    },
     "platform.client_errors": {
       "schema": "platform",
       "name": "client_errors",
@@ -132809,8 +133006,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -135431,8 +135628,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -135487,8 +135684,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -135543,8 +135740,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -135599,8 +135796,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -137178,8 +137375,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -137234,8 +137431,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1265,
-              "end_line": 1273
+              "line": 1276,
+              "end_line": 1284
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -137413,7 +137610,8 @@
     "apps/platform-api/migrations/0142_my_menus_usage.sql",
     "apps/platform-api/migrations/0143_hard_captain_flint.sql",
     "apps/platform-api/migrations/0144_platform_share_snapshots.sql",
-    "apps/platform-api/migrations/0145_department_rules.sql"
+    "apps/platform-api/migrations/0145_department_rules.sql",
+    "apps/platform-api/migrations/0146_platform_address_states.sql"
   ],
   "views": {
     "core.entity_links_app": {
@@ -137423,8 +137621,8 @@
     }
   },
   "route_trace": {
-    "total": 228,
-    "traced": 188,
+    "total": 229,
+    "traced": 189,
     "skipped": {
       "unresolved_registration": 6,
       "unresolved_call_or_branch": 31,
@@ -137434,9 +137632,9 @@
     "partial": {
       "dynamic_loop": 182,
       "unresolved_branch": 165,
-      "unresolved_call": 188,
+      "unresolved_call": 189,
       "unsupported_effect": 145,
-      "exception_handler": 51,
+      "exception_handler": 52,
       "unsupported_statement": 6
     }
   }

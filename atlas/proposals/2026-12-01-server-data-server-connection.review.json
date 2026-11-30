@@ -1,0 +1,219 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "paged-102-118"
+      ],
+      "note": "전후 코드에서 Context 비교가 이 블록에서 제거됐고, `current`가 있으면 `shownPage`를 `current.identity`에서 읽는 것을 확인했습니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "packages-sdk-components-src-table-usepagedrows-109-128"
+      ],
+      "note": "이전 코드는 하나의 effect에서 URL 상태 유무에 따라 보정했고, `clampedFor`에 마지막으로 보정한 결과 객체를 저장해 중복을 막았습니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "packages-sdk-components-src-table-usepagedrows-109-128"
+      ],
+      "note": "변경 후 URL 상태 없는 보정은 렌더 중에 실행됩니다. effect의 `onChange` 호출은 URL 상태가 있고 로딩이 끝났으며 현재 결과가 범위를 벗어난 경우로 제한됩니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "packages-sdk-components-src-table-usepagedrows-109-128"
+      ],
+      "note": "출처별 분기는 확인됩니다. 다만 로컬 기록은 조건이 깨지면 초기화되고, 그 외 분기는 모든 결과 객체가 아니라 마지막으로 보정한 객체만 기억합니다.",
+      "suggested_correction": "로컬 응답은 같은 보정 구간에서 직전에 기록한 `identity`와 `pageCount`가 모두 같으면 보정을 건너뜁니다. 로컬 응답이 아니거나 URL 상태가 없거나 로딩 중이거나 범위 내로 돌아오면 이 기록을 초기화합니다. 그 외 응답은 마지막으로 보정한 결과와 객체 참조가 같으면 보정을 건너뜁니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "table-1069-1070"
+      ],
+      "note": "의존성 배열 없는 `useLayoutEffect`와 `!grid || showOutcome` 조건이 추가됐습니다. 주석은 가상 행 영역이 없는 grid outcome의 포커스 처리도 변경 목적이라고 설명합니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "host-1-6"
+      ],
+      "note": "`HostAssemblyInput` 타입이 진입점의 내보내기 목록에 추가된 것은 확인되지만, `@app-host`가 실제 패키지명이나 import 별칭인지는 확인되지 않습니다.",
+      "suggested_correction": "`packages/host/app-host/src/index.ts`가 `HostAssemblyInput` 타입을 추가로 내보냅니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "assembly-138-173"
+      ],
+      "note": "반환 함수의 입력 객체와 `basePath` 속성이 모두 선택적이며, `basePath`를 생략하면 `'/'`를 사용합니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "assembly-138-173"
+      ],
+      "note": "같은 조립 실행에서 중복 리디렉션을 차단합니다. ready 결과와 사용자 ID가 있으면 세션 정리 함수를 호출하고, 반환값이 `undefined`이면 해당 ID로 `basePath` 기반 캐시를 지웁니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "assembly-138-173"
+      ],
+      "note": "`loginDestination`이 대상 위치와 선택적 `actorId`를 `loginHref`에 전달하고, ready 분기에서 `restoreLoginReturn`에 세션 사용자 ID를 전달합니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "assembly-138-173"
+      ],
+      "note": "ready 분기의 반환 객체에 `addressMode: platformAddressMode()`와 `addressStates: result.addressStates`가 모두 추가됐습니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "apps-platform-api-src-modules-platform-port-transport-91-115"
+      ],
+      "note": "선택적 두 번째 인자 `beforeReject`가 추가됐으며, 명시된 세 쿠키 세션 거부 분기에서 `sendError`보다 먼저 콜백을 기다립니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "apps-platform-api-src-modules-platform-port-transport-59-81"
+      ],
+      "note": "내보낸 함수로 분리해 등록했고 발췌의 응답 매핑은 유지됐습니다. 주석은 라우트 수준 핸들러가 자체 처리 후 같은 형식으로 응답할 수 있도록 한 것이라고 설명합니다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "proposal_hash": "sha256:4eda56f2bc361a35f6016d98c230e6934af224c72ac567d4627d20ae8441a673",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "새 Context에서 기존 행을 숨기는지 확인할 수 있는 변경 후 `usePagedRows`의 `current` 선택·초기화 코드와 Context 전환 테스트.",
+    "로컬·원격 결과에 `current.source`를 설정하는 코드와 로컬 보정 기록의 초기화 및 원격 중복 방지 동작을 검증하는 테스트.",
+    "렌더 중 `setPage` 호출이 범위를 벗어난 페이지를 보정하고 반복 렌더를 일으키지 않는지 확인하는 테스트.",
+    "변경 후 `PlatformDataTable`의 `showOutcome` 정의와 가상 행 영역이 없는 grid에서 포커스 복구를 검증하는 테스트.",
+    "`app-host`의 실제 패키지명 또는 별칭을 보여 주는 패키지 매니페스트나 모듈 설정, `HostAssemblyInput` 정의, 배포 `basePath`를 조립 함수에 넘기는 호출부.",
+    "`retireAddressStateSession`, `clearAddressStateCache`, `platformAddressMode`의 구현과 세션 상실 시 로그인 복귀 URL 및 캐시 처리 테스트.",
+    "`beforeReject`를 넘기는 `createAuthenticator` 호출부와 `platformErrorHandler`를 재사용하는 라우트 수준 오류 핸들러의 등록 코드."
+  ]
+}
