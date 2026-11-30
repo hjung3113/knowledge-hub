@@ -39,7 +39,7 @@ erDiagram
     vocs ||..o{ reporter_replies : voc_id
     vocs ||..o{ internal_comments : voc_id
     vocs |o..o{ attachments : voc_id
-    vocs ||..o| decisions_seed : voc_id
+    vocs ||--o| decisions_seed : voc_id
 ```
 
 ## 분류와 후속 조치
@@ -64,9 +64,9 @@ erDiagram
     actors ||..o{ vocs : reporter_id
     actors |o..o{ vocs : owner_user_id
     teams |o..o{ vocs : owner_team_id
-    vocs ||..o{ no_follow_up : voc_id
-    vocs ||..o{ members : voc_id
-    clusters ||..o{ members : cluster_id
+    vocs ||--o{ no_follow_up : voc_id
+    vocs ||--o{ members : voc_id
+    clusters ||--o{ members : cluster_id
 ```
 
 도식에는 주요 Drizzle 외래 키를 표시했습니다. 쿼리로 연결되는 경계 객체는 아래에서 확인할 수 있습니다.
@@ -76,14 +76,14 @@ erDiagram
 <details>
 <summary>VOC와 분류 필드</summary>
 
-<EvidenceStatus status="verified" /> 신고자와 주 관리 시스템은 필수이며, 분석 영역과 담당 Actor·팀 FK는 선택입니다. `vocs.cluster_id`는 FK가 없는 열입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L87" />
+<EvidenceStatus status="verified" /> 리포터와 주 관리 시스템은 필수이며, 분석 영역과 담당 Actor·팀 FK는 선택입니다. `vocs.cluster_id`는 FK가 없는 열입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L53-L87" />
 
 </details>
 
 <details>
 <summary>대화와 첨부</summary>
 
-<EvidenceStatus status="verified" /> 공개 소식, 제보자 답변, 내부 댓글은 `voc_id`로 VOC를 참조합니다. 첨부의 `voc_id`는 선택이며, 대화 첨부는 `comment_id`와 `comment_kind`로 대상을 구분합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L289-L305" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L386-L425" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L427-L455" />
+<EvidenceStatus status="verified" /> 공개 소식, 리포터 답변, 내부 댓글은 `voc_id`로 VOC를 참조합니다. 첨부의 `voc_id`는 선택이며, 대화 첨부는 `comment_id`와 `comment_kind`로 대상을 구분합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L289-L305" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L386-L425" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/db/schema/voc.ts" lines="L427-L455" />
 
 </details>
 

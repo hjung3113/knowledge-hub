@@ -47,13 +47,15 @@ sequenceDiagram
         alt 7. 키와 해시 일치
             S->>S: 7. 저장 응답 선택
         else 7. 같은 키와 다른 해시
-            S-->>A: 7. 멱등 키 재사용 충돌
+            S->>S: 7. 멱등 키 재사용 예외 발생
         else 8. 저장 응답 없음
             S->>D: 8. 복구 상태 수집과 VOC 행 잠금
             S->>S: 8. voc.triage 확인
-            alt 9. If-Match 불일치
-                S-->>A: 9. 이전 버전 충돌
-            else 9. If-Match 일치
+            alt 8. 권한 거부
+                S->>S: 8. 권한 거부 예외 발생
+            else 9. 권한 허용 · If-Match 불일치
+                S->>S: 9. 이전 버전 예외 발생
+            else 9. 권한 허용 · If-Match 일치
                 S->>D: 9. 관리 시스템 잠금
                 S->>S: 9. 적용할 필드와 변경 여부 확인
                 alt 10. 변경 없음
@@ -67,9 +69,12 @@ sequenceDiagram
             end
         end
     end
-    opt 12. 트랜잭션 정상 완료
+    alt 12. 트랜잭션 정상 완료
         S-->>A: 12. 상태 코드와 본문
         A-->>W: 12. 200 응답
+    else 12. 그림의 예외로 롤백 완료
+        S-->>A: 12. 예외 전파
+        A-->>W: 12. 오류 처리기가 403 또는 409 응답
     end
 ```
 
@@ -85,7 +90,7 @@ sequenceDiagram
 <details>
 <summary>**2단계.** 읽기·분류 범위의 교집합에서 목록을 읽습니다.</summary>
 
-<EvidenceStatus status="verified" /> 서비스가 `voc.read`와 `voc.triage`의 교집합으로 목록을 읽고 첨부 수, 유사 VOC 수와 페이지 정보를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L188-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/scope.ts" lines="L130-L182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L268-L280" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L321-L328" />
+<EvidenceStatus status="verified" /> 서비스가 `voc.read`와 `voc.triage`의 교집합으로 목록을 읽고 첨부 수, 유사 VOC 수와 페이지 정보를 반환합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L188-L243" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/scope.ts" lines="L130-L182" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L268-L280" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L281-L293" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/mappers.ts" lines="L18-L43" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/list.ts" lines="L321-L328" />
 
 </details>
 
@@ -99,7 +104,7 @@ sequenceDiagram
 <details>
 <summary>**4단계.** 조회 권한에 맞춰 상세 또는 요약을 반환합니다.</summary>
 
-<EvidenceStatus status="verified" /> 서비스가 보관되지 않은 VOC와 접근 범위를 읽습니다. 읽기 범위에 있거나 리포터 본인이면 상세 분기로, 그 외에 유효 범위에 있으면 요약 분기로 응답합니다. 비리포터가 유효 범위 밖이면 `404`입니다. 성공 응답에는 `ETag`를 붙입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L57-L96" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/repository-detail.ts" lines="L14-L33" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L182-L216" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L378-L389" />
+<EvidenceStatus status="verified" /> 서비스가 보관되지 않은 VOC와 접근 범위를 읽습니다. 읽기 범위에 있거나 리포터 본인이면 상세 분기로, 그 외에 유효 범위에 있으면 요약 분기로 응답합니다. 비리포터가 유효 범위 밖이면 `404`입니다. 성공 응답에는 `ETag`를 붙입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L57-L96" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/repository-detail.ts" lines="L14-L33" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/read/detail.ts" lines="L182-L216" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L378-L389" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/__tests__/get-voc.integration.test.ts" lines="L611-L669" />
 
 </details>
 
@@ -120,21 +125,21 @@ sequenceDiagram
 <details>
 <summary>**7단계.** 같은 요청을 재전송하면 저장된 결과를 반환합니다.</summary>
 
-<EvidenceStatus status="verified" /> 키와 해시가 일치하면 분류 변경의 권한 검사 전에 저장된 상태 코드와 본문을 반환합니다. 같은 키의 해시가 다르면 `409 conflict.idempotency_key_reuse`입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L443-L453" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L55-L72" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/__tests__/patch-voc.integration.test.ts" lines="L2039-L2072" />
+<EvidenceStatus status="verified" /> 키와 해시가 일치하면 분류 변경의 권한 검사 전에 저장된 상태 코드와 본문을 반환합니다. 같은 키의 해시가 다르면 `409 conflict.idempotency_key_reuse`입니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L443-L453" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L40-L59" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L55-L72" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/__tests__/patch-voc.integration.test.ts" lines="L2039-L2072" />
 
 </details>
 
 <details>
 <summary>**8단계.** 새 요청에서 VOC 행을 잠그고 권한을 확인합니다.</summary>
 
-<EvidenceStatus status="verified" /> 복구 상태를 수집하고 `selectVocForUpdate`로 VOC 행을 잠급니다. 행이 존재하고 보관되지 않은 경우, 트랜잭션 안에서 해당 관리 시스템의 `voc.triage`를 검사합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L40-L59" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/recorder.ts" lines="L52-L68" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/repo.ts" lines="L43-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/authorization.ts" lines="L149-L184" />
+<EvidenceStatus status="verified" /> 복구 상태를 수집하고 `selectVocForUpdate`로 VOC 행을 잠급니다. 행이 존재하고 보관되지 않은 경우, 트랜잭션 안에서 해당 관리 시스템의 `voc.triage`를 검사합니다. 권한이 없으면 `If-Match`를 비교하기 전에 예외가 발생합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L40-L59" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/dashboard/recorder.ts" lines="L52-L68" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/repo.ts" lines="L43-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/authorization.ts" lines="L149-L184" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/__tests__/patch-voc.integration.test.ts" lines="L545-L613" />
 
 </details>
 
 <details>
 <summary>**9단계.** 권한 검사 뒤 기준 시각과 변경 필드를 확인합니다.</summary>
 
-<EvidenceStatus status="verified" /> `If-Match`가 현재 `updated_at`과 다르면 `409 conflict.stale_write`입니다. 같으면 관리 시스템을 잠그고 보관 여부를 확인한 뒤, 바뀐 분석 영역이나 담당자가 있으면 검증합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L59-L101" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L174-L202" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/managed-systems/repo.ts" lines="L19-L43" />
+<EvidenceStatus status="verified" /> `If-Match`가 현재 `updated_at`과 다르면 `409 conflict.stale_write`입니다. 같으면 관리 시스템을 잠그고 보관 여부를 확인한 뒤, 분석 영역에 기존 값과 다른 null이 아닌 ID를 지정하면 해당 영역을 검증합니다. 담당자가 바뀌면 담당자도 검증합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L59-L101" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L174-L202" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/managed-systems/repo.ts" lines="L19-L43" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/__tests__/patch-voc.integration.test.ts" lines="L545-L613" />
 
 </details>
 
@@ -148,14 +153,14 @@ sequenceDiagram
 <details>
 <summary>**11단계.** 새 성공 응답을 멱등 키에 저장합니다.</summary>
 
-<EvidenceStatus status="verified" /> 새 요청이 성공하면 변경이 없는 분기를 포함해 서비스가 같은 트랜잭션에서 상태 코드와 본문을 기록합니다. 본문이 16 KiB를 초과하면 생략 표식과 변형된 해시를 기록하므로 같은 요청을 재전송해도 키 충돌로 처리됩니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L246-L259" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L435-L455" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L72-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L41-L46" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L61-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L116-L143" />
+<EvidenceStatus status="verified" /> 새 요청이 성공하면 변경이 없는 분기를 포함해 서비스가 같은 트랜잭션에서 상태 코드와 본문을 기록합니다. 본문이 16 KiB를 초과하면 생략 표식과 변형된 해시를 기록하므로 같은 요청을 재전송해도 키 충돌로 처리됩니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L246-L259" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/commands/update-triage.ts" lines="L435-L455" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L50-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L41-L46" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L61-L106" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotency-service.ts" lines="L116-L143" />
 
 </details>
 
 <details>
 <summary>**12단계.** 트랜잭션이 끝나면 응답을 전송합니다.</summary>
 
-<EvidenceStatus status="verified" /> Fastify 핸들러가 명령의 트랜잭션 결과를 기다렸다가 상태 코드와 본문을 전송합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L195-L209" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L50-L76" />
+<EvidenceStatus status="verified" /> Fastify 핸들러가 명령의 트랜잭션 결과를 기다렸다가 상태 코드와 본문을 전송합니다. 권한 거부나 충돌 예외로 롤백되면 Fastify 오류 처리기가 권한 거부는 `403`, 두 충돌은 `409`로 응답합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/voc/routes/crud.ts" lines="L195-L209" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/modules/core/idempotency/idempotent-command.ts" lines="L50-L76" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/server.ts" lines="L534-L538" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/http-error-handler.ts" lines="L11-L44" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/errors.ts" lines="L9-L14" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2fc1c6107e8d3768ac052c8a81839247dfb92d98" path="apps/platform-api/src/lib/errors.ts" lines="L31-L36" />
 
 </details>
 
