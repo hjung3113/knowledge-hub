@@ -1,0 +1,122 @@
+{
+  "doc_id": "server-data/database",
+  "bundle_id": "database",
+  "title": "데이터베이스 스키마 변경 요약 (부서 규칙, space 범위 권한, 내 메뉴)",
+  "status": "draft",
+  "source_revision": "afb089ae60715a300f4574175cb859df3f635607",
+  "sections": [
+    {
+      "heading": "core.actors: 부서 컬럼 추가",
+      "claims": [
+        {
+          "text": "core.actors 테이블에 nullable text 컬럼 `department`가 추가되었습니다. NOT NULL, 기본값, 인덱스, CHECK 제약은 정의되지 않았습니다.",
+          "source_refs": [
+            "database-02"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "permission.department_rules 신규 테이블",
+      "claims": [
+        {
+          "text": "permission 스키마에 `department_rules` 테이블이 추가되었습니다. 컬럼은 id, workspace_id, department, group_id(permission_groups FK), includes_managed_system(boolean, NOT NULL), managed_system_id, scope_kind('managed_system' | 'site' | 'site_room' 타입), scope_site, scope_room, created_by_actor_id, created_at, deleted_at입니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        },
+        {
+          "text": "`department_rules_department_check`는 department가 빈 문자열이 아니고, 데이터베이스 로캘과 무관한 ECMAScript 공백 문자 집합으로 btrim한 값과 같아야 한다고 강제합니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        },
+        {
+          "text": "`department_rules_scope_check`는 includes_managed_system이 false이면 managed_system_id가 NULL이어야 하고, scope_kind별로 managed_system은 includes_managed_system=true이고 site/room이 NULL, site는 비어 있지 않은 site와 NULL room, site_room은 비어 있지 않은 site와 room을 요구합니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        },
+        {
+          "text": "deleted_at IS NULL인 행에 대해 (workspace_id, department, group_id, includes_managed_system, scope_kind, coalesce된 managed_system_id/scope_site/scope_room) 부분 유니크 인덱스 `department_rules_live_uq`와 (workspace_id, group_id) 부분 인덱스 `department_rules_live_group_idx`가 정의되었습니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "permission.permission_grants: 부서 규칙 연결 및 space 범위",
+      "claims": [
+        {
+          "text": "permission_grants에 `department_rule_id`(department_rules FK)와 `scope_space` text 컬럼이 추가되었습니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        },
+        {
+          "text": "`permission_grants_scope_kind_check`가 변경되었습니다. managed_system 범위는 scope_space가 NULL이어야 하며 capability가 'scope.read'와 'saved_view.approve' 모두가 아니어야 합니다. site/site_room 범위도 scope_space NULL을 요구합니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        },
+        {
+          "text": "새 scope_kind 'space'가 허용됩니다. 이 경우 capability는 'saved_view.approve'여야 하고, scope_space는 비어 있지 않아야 하며, managed_system_id, scope_site, scope_room, object_type, object_id는 모두 NULL이어야 합니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        },
+        {
+          "text": "활성 grant 유니크 인덱스 `permission_grants_active_uq`의 키에 scope_space가 추가되었습니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        },
+        {
+          "text": "permission_requests 테이블 정의와 그 scope_kind CHECK는 이번 변경에서 바뀌지 않았습니다.",
+          "source_refs": [
+            "database-12"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "platform 저장 뷰 및 사용 이벤트",
+      "claims": [
+        {
+          "text": "platform.saved_views에 `my_menu` boolean 컬럼(NOT NULL, 기본값 false)이 추가되었습니다.",
+          "source_refs": [
+            "database-14"
+          ]
+        },
+        {
+          "text": "platform.usage_events의 `usage_events_via_check` 허용 값에 'my-menus'가 추가되었습니다.",
+          "source_refs": [
+            "database-15"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "권한 요청 서비스: 범위 후보 계산",
+      "claims": [
+        {
+          "text": "request-service의 `scopeCandidates`가 이제 `scopeCatalogCandidates`에 `capabilitiesOf(checkService)` 결과를 추가 인자로 전달합니다. `checkRequestTarget` 위임은 변경되지 않았습니다.",
+          "source_refs": [
+            "database-permission-check-service-delegation"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "이 스키마 변경에 대응하는 마이그레이션 SQL 파일과 번호는 제공된 소스에 없습니다.",
+    "core.actors.department 값이 어떤 경로(예: 인증 공급자 동기화)로 채워지는지는 소스에서 확인되지 않습니다.",
+    "department_rules가 permission_grants(department_rule_id)를 생성·회수하는 서비스 로직과 시점은 확인되지 않습니다.",
+    "permission_requests의 scope_kind CHECK에는 'space'가 없으므로 saved_view.approve를 space 범위로 요청하는 흐름이 있는지, managed_system 범위 요청과 grant CHECK 간 불일치가 어떻게 처리되는지 불명확합니다.",
+    "capabilitiesOf(checkService)의 정의와 scopeCatalogCandidates 결과에 미치는 구체적 영향은 확인되지 않습니다.",
+    "saved_views.my_menu와 usage_events via 'my-menus'를 사용하는 API 라우트·UI 동작은 제공된 소스에서 확인되지 않습니다.",
+    "docs/product/features/15-data-contracts.md 등 계약 문서가 이번 변경에 맞게 갱신되었는지는 알 수 없습니다."
+  ],
+  "review_required": true
+}

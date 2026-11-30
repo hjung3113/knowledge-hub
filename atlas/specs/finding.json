@@ -2,1144 +2,1642 @@
   "bundle_id": "finding-p1",
   "target_doc_id": "features/finding",
   "repository": "hjung3113/analytics-platform",
-  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "revision": "afb089ae60715a300f4574175cb859df3f635607",
   "locators": [
     {
       "ref": "web-route",
       "kind": "git",
       "path": "platform/findings/src/index.ts",
       "start_line": 24,
-      "end_line": 41
+      "end_line": 41,
+      "locator": "platform/findings/src/index.ts#L24-L41",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-page",
       "kind": "git",
       "path": "platform/findings/src/pages/FeatureFindings.tsx",
       "start_line": 11,
-      "end_line": 21
+      "end_line": 21,
+      "locator": "platform/findings/src/pages/FeatureFindings.tsx#L11-L21",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-screen",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
       "start_line": 219,
-      "end_line": 238
+      "end_line": 238,
+      "locator": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L219-L238",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-list",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/hooks/useFindingsList.ts",
       "start_line": 68,
-      "end_line": 82
+      "end_line": 82,
+      "locator": "packages/feature/screens/src/features/findings/hooks/useFindingsList.ts#L68-L82",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-detail",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts",
       "start_line": 8,
-      "end_line": 20
+      "end_line": 20,
+      "locator": "packages/feature/screens/src/features/findings/hooks/useFindingDetail.ts#L8-L20",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-status",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts",
       "start_line": 23,
-      "end_line": 31
+      "end_line": 31,
+      "locator": "packages/feature/screens/src/features/findings/hooks/useFindingStatusMutation.ts#L23-L31",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-handler",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/routes.ts",
       "start_line": 88,
-      "end_line": 129
+      "end_line": 129,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L88-L129",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "patch-transaction",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 180,
-      "end_line": 202
+      "end_line": 202,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L180-L202",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-repo",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo-read.ts",
       "start_line": 158,
-      "end_line": 186
+      "end_line": 186,
+      "locator": "apps/platform-api/src/modules/findings/repo-read.ts#L158-L186",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "status-repo",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo.ts",
       "start_line": 194,
-      "end_line": 245
+      "end_line": 245,
+      "locator": "apps/platform-api/src/modules/findings/repo.ts#L194-L245",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "findings-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/finding.ts",
       "start_line": 15,
-      "end_line": 92
+      "end_line": 92,
+      "locator": "apps/platform-api/src/db/schema/finding.ts#L15-L92",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "links-view",
       "kind": "git",
       "path": "apps/platform-api/migrations/0064_canonical_read_boundary.sql",
       "start_line": 20,
-      "end_line": 35
+      "end_line": 35,
+      "locator": "apps/platform-api/migrations/0064_canonical_read_boundary.sql#L20-L35",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "rail-test",
       "kind": "git",
       "path": "apps/platform-e2e/tests/features-findings.spec.ts",
       "start_line": 14,
-      "end_line": 25
+      "end_line": 25,
+      "locator": "apps/platform-e2e/tests/features-findings.spec.ts#L14-L25",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "bridge-drawer",
       "kind": "git",
       "path": "packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx",
       "start_line": 1,
-      "end_line": 20
+      "end_line": 29,
+      "locator": "packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx#L1-L29",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-story-code",
       "kind": "git",
       "path": "tooling/storybook/src/shell/Shells.stories.tsx",
       "start_line": 17,
-      "end_line": 41
+      "end_line": 41,
+      "locator": "tooling/storybook/src/shell/Shells.stories.tsx#L17-L41",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "detail-handler",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/routes.ts",
       "start_line": 131,
-      "end_line": 155
+      "end_line": 155,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L131-L155",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "patch-handler",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/routes.ts",
       "start_line": 229,
-      "end_line": 265
+      "end_line": 265,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L229-L265",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "source-repo",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo-read.ts",
       "start_line": 207,
-      "end_line": 231
+      "end_line": 231,
+      "locator": "apps/platform-api/src/modules/findings/repo-read.ts#L207-L231",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "comments-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/finding.ts",
       "start_line": 94,
-      "end_line": 132
+      "end_line": 132,
+      "locator": "apps/platform-api/src/db/schema/finding.ts#L94-L132",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "highlights-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/finding.ts",
       "start_line": 134,
-      "end_line": 184
+      "end_line": 184,
+      "locator": "apps/platform-api/src/db/schema/finding.ts#L134-L184",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "analytics-adr",
       "kind": "git",
       "path": "docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md",
       "start_line": 6,
-      "end_line": 9
+      "end_line": 9,
+      "locator": "docs/adr/0095-dual-backend-fastify-core-fastapi-analytics.md#L6-L9",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-controller",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts",
       "start_line": 137,
-      "end_line": 153
+      "end_line": 153,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts#L137-L153",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-owner",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx",
       "start_line": 81,
-      "end_line": 91
+      "end_line": 91,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx#L81-L91",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 128,
-      "end_line": 166
+      "end_line": 166,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L128-L166",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "detail-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 66,
-      "end_line": 82
+      "end_line": 82,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L66-L82",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "detail-repo",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo-read.ts",
       "start_line": 66,
-      "end_line": 82
+      "end_line": 82,
+      "locator": "apps/platform-api/src/modules/findings/repo-read.ts#L66-L82",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "patch-auth",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 211,
-      "end_line": 224
+      "end_line": 224,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L211-L224",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "owner-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 245,
-      "end_line": 268
+      "end_line": 268,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L245-L268",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "patch-owner-return",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 269,
-      "end_line": 284
+      "end_line": 284,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L269-L284",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "status-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 312,
-      "end_line": 341
+      "end_line": 341,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L312-L341",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "status-audit",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 343,
-      "end_line": 359
+      "end_line": 359,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L343-L359",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "lock-row",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo.ts",
       "start_line": 123,
-      "end_line": 139
+      "end_line": 139,
+      "locator": "apps/platform-api/src/modules/findings/repo.ts#L123-L139",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "owner-repo",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo.ts",
       "start_line": 364,
-      "end_line": 381
+      "end_line": 381,
+      "locator": "apps/platform-api/src/modules/findings/repo.ts#L364-L381",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "api-contract",
       "kind": "git",
       "path": "docs/architecture/platform-api/api/findings.md",
       "start_line": 8,
-      "end_line": 20
+      "end_line": 20,
+      "locator": "docs/architecture/platform-api/api/findings.md#L8-L20",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-drawer",
       "kind": "git",
       "path": "platform/findings/src/pages/FindingDrawer.tsx",
       "start_line": 9,
-      "end_line": 15
+      "end_line": 15,
+      "locator": "platform/findings/src/pages/FindingDrawer.tsx#L9-L15",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-parts-query",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
       "start_line": 92,
-      "end_line": 101
+      "end_line": 101,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L92-L101",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-parts-render",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx",
       "start_line": 151,
-      "end_line": 164
+      "end_line": 164,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingDetailParts.tsx#L151-L164",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "same-status",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 299,
-      "end_line": 310
+      "end_line": 310,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L299-L310",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "status-contract",
       "kind": "git",
       "path": "docs/architecture/platform-api/api/findings.md",
       "start_line": 40,
-      "end_line": 44
+      "end_line": 44,
+      "locator": "docs/architecture/platform-api/api/findings.md#L40-L44",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "audit-insert",
       "kind": "git",
       "path": "apps/platform-api/src/modules/core/audit/audit-service.ts",
       "start_line": 43,
-      "end_line": 61
+      "end_line": 61,
+      "locator": "apps/platform-api/src/modules/core/audit/audit-service.ts#L43-L61",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "audit-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
-      "start_line": 249,
-      "end_line": 255
+      "start_line": 250,
+      "end_line": 256,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L250-L256",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "cache-insert",
       "kind": "git",
       "path": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts",
       "start_line": 128,
-      "end_line": 141
+      "end_line": 141,
+      "locator": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L128-L141",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "cache-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
-      "start_line": 591,
-      "end_line": 602
+      "start_line": 592,
+      "end_line": 603,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L592-L603",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-owner-field",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx",
       "start_line": 150,
-      "end_line": 170
+      "end_line": 170,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx#L150-L170",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-full-detail",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx",
       "start_line": 55,
-      "end_line": 81
+      "end_line": 81,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx#L55-L81",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "cache-run",
       "kind": "git",
       "path": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts",
       "start_line": 144,
-      "end_line": 175
+      "end_line": 175,
+      "locator": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L144-L175",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-register",
       "kind": "git",
       "path": "apps/platform-web/src/menus.ts",
       "start_line": 135,
-      "end_line": 147
+      "end_line": 147,
+      "locator": "apps/platform-web/src/menus.ts#L135-L147",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-list-shell",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx",
       "start_line": 367,
-      "end_line": 379
+      "end_line": 379,
+      "locator": "packages/feature/screens/src/features/findings/routes/FindingsScreen.tsx#L367-L379",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-evidence-links",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/hooks/useFindingEvidenceVocs.ts",
       "start_line": 73,
-      "end_line": 108
+      "end_line": 108,
+      "locator": "packages/feature/screens/src/features/findings/hooks/useFindingEvidenceVocs.ts#L73-L108",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "api-register",
       "kind": "git",
       "path": "apps/platform-api/src/server.ts",
-      "start_line": 747,
-      "end_line": 765
+      "start_line": 762,
+      "end_line": 780,
+      "locator": "apps/platform-api/src/server.ts#L762-L780",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "api-compose",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/service.ts",
       "start_line": 20,
-      "end_line": 37
+      "end_line": 37,
+      "locator": "apps/platform-api/src/modules/findings/service.ts#L20-L37",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "postgres-client",
       "kind": "git",
       "path": "apps/platform-api/src/db/client.ts",
       "start_line": 51,
-      "end_line": 70
+      "end_line": 70,
+      "locator": "apps/platform-api/src/db/client.ts#L51-L70",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "storybook-build",
       "kind": "git",
       "path": ".github/workflows/pages.yml",
       "start_line": 42,
-      "end_line": 53
+      "end_line": 53,
+      "locator": ".github/workflows/pages.yml#L42-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "storybook-deploy",
       "kind": "git",
       "path": ".github/workflows/pages.yml",
       "start_line": 102,
-      "end_line": 119
+      "end_line": 119,
+      "locator": ".github/workflows/pages.yml#L102-L119",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-auth",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 101,
-      "end_line": 127
+      "end_line": 127,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L101-L127",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "auth-boundary",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/authorization.ts",
       "start_line": 19,
-      "end_line": 99
+      "end_line": 99,
+      "locator": "apps/platform-api/src/modules/findings/authorization.ts#L19-L99",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-scope",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/list-scope.ts",
       "start_line": 13,
-      "end_line": 35
+      "end_line": 35,
+      "locator": "apps/platform-api/src/modules/findings/list-scope.ts#L13-L35",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-system-candidates",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo-read.ts",
       "start_line": 188,
-      "end_line": 198
+      "end_line": 198,
+      "locator": "apps/platform-api/src/modules/findings/repo-read.ts#L188-L198",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "finding-capabilities",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/service-shared.ts",
       "start_line": 59,
-      "end_line": 91
+      "end_line": 91,
+      "locator": "apps/platform-api/src/modules/findings/service-shared.ts#L59-L91",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "permission-decision",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 220,
-      "end_line": 243
+      "start_line": 221,
+      "end_line": 244,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L221-L244",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "permission-rows-wrapper",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 216,
-      "end_line": 218
+      "start_line": 217,
+      "end_line": 219,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L217-L219",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "permission-loader",
       "kind": "git",
       "path": "apps/platform-api/src/modules/permissions/check-service.ts",
-      "start_line": 394,
-      "end_line": 427
+      "start_line": 410,
+      "end_line": 445,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L410-L445",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-predicates",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo-read.ts",
       "start_line": 123,
-      "end_line": 156
+      "end_line": 156,
+      "locator": "apps/platform-api/src/modules/findings/repo-read.ts#L123-L156",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-recovery-predicate",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/recovery-read.ts",
       "start_line": 11,
-      "end_line": 13
+      "end_line": 13,
+      "locator": "apps/platform-api/src/modules/findings/recovery-read.ts#L11-L13",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "execution-predicate",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/execution-predicate.ts",
       "start_line": 3,
-      "end_line": 11
+      "end_line": 11,
+      "locator": "apps/platform-api/src/modules/findings/execution-predicate.ts#L3-L11",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "status-check",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 286,
-      "end_line": 325
+      "end_line": 325,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L286-L325",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "patch-finish",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 361,
-      "end_line": 385
+      "end_line": 385,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L361-L385",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "before-replay",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 373,
-      "end_line": 381
+      "end_line": 381,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L373-L381",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "http-error-status",
       "kind": "git",
       "path": "apps/platform-api/src/lib/errors.ts",
       "start_line": 10,
-      "end_line": 15
+      "end_line": 15,
+      "locator": "apps/platform-api/src/lib/errors.ts#L10-L15",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "owner-validate-call",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 226,
-      "end_line": 244
+      "end_line": 244,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L226-L244",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "owner-validate",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/responsibility.ts",
       "start_line": 19,
-      "end_line": 52
+      "end_line": 52,
+      "locator": "apps/platform-api/src/modules/findings/responsibility.ts#L19-L52",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "owner-actor",
       "kind": "git",
       "path": "apps/platform-api/src/modules/auth/actor-lookup.ts",
       "start_line": 64,
-      "end_line": 82
+      "end_line": 82,
+      "locator": "apps/platform-api/src/modules/auth/actor-lookup.ts#L64-L82",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "owner-team",
       "kind": "git",
       "path": "apps/platform-api/src/modules/core/responsibility-read-projections.ts",
       "start_line": 6,
-      "end_line": 13
+      "end_line": 13,
+      "locator": "apps/platform-api/src/modules/core/responsibility-read-projections.ts#L6-L13",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "lock-recovery",
       "kind": "git",
       "path": "apps/platform-api/src/db/recovery-command-lock.ts",
       "start_line": 4,
-      "end_line": 9
+      "end_line": 9,
+      "locator": "apps/platform-api/src/db/recovery-command-lock.ts#L4-L9",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "cache-lookup",
       "kind": "git",
       "path": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts",
       "start_line": 87,
-      "end_line": 107
+      "end_line": 107,
+      "locator": "apps/platform-api/src/modules/core/idempotency/idempotency-service.ts#L87-L107",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "recovery-capture",
       "kind": "git",
       "path": "apps/platform-api/src/modules/dashboard/recorder.ts",
       "start_line": 52,
-      "end_line": 68
+      "end_line": 68,
+      "locator": "apps/platform-api/src/modules/dashboard/recorder.ts#L52-L68",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "recovery-finish",
       "kind": "git",
       "path": "apps/platform-api/src/modules/dashboard/recorder.ts",
       "start_line": 69,
-      "end_line": 129
+      "end_line": 129,
+      "locator": "apps/platform-api/src/modules/dashboard/recorder.ts#L69-L129",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "survey-recovery",
       "kind": "git",
       "path": "apps/platform-api/src/modules/surveys/recovery-presentation.ts",
       "start_line": 36,
-      "end_line": 105
+      "end_line": 105,
+      "locator": "apps/platform-api/src/modules/surveys/recovery-presentation.ts#L36-L105",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "highlight-handler",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/routes.ts",
       "start_line": 346,
-      "end_line": 370
+      "end_line": 370,
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L346-L370",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "highlight-service",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/evidence.ts",
       "start_line": 331,
-      "end_line": 350
+      "end_line": 350,
+      "locator": "apps/platform-api/src/modules/findings/evidence.ts#L331-L350",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "highlight-repo",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo.ts",
       "start_line": 301,
-      "end_line": 316
+      "end_line": 316,
+      "locator": "apps/platform-api/src/modules/findings/repo.ts#L301-L316",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "web-test",
       "kind": "git",
       "path": "platform/findings/src/pages/FeatureFindings.test.tsx",
       "start_line": 127,
-      "end_line": 151
+      "end_line": 151,
+      "locator": "platform/findings/src/pages/FeatureFindings.test.tsx#L127-L151",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "read-test",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts",
       "start_line": 449,
-      "end_line": 513
+      "end_line": 513,
+      "locator": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts#L449-L513",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "replay-test",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts",
       "start_line": 428,
-      "end_line": 447
+      "end_line": 447,
+      "locator": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts#L428-L447",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "owner-test",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/__tests__/create-finding.integration.test.ts",
       "start_line": 452,
-      "end_line": 494
+      "end_line": 494,
+      "locator": "apps/platform-api/src/modules/findings/__tests__/create-finding.integration.test.ts#L452-L494",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "status-test",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/__tests__/progress-comments.integration.test.ts",
       "start_line": 383,
-      "end_line": 431
+      "end_line": 431,
+      "locator": "apps/platform-api/src/modules/findings/__tests__/progress-comments.integration.test.ts#L383-L431",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "link-adr",
       "kind": "git",
       "path": "docs/adr/history/feedbackops/0024-finding-as-entity-link-target-and-provider-registry.md",
       "start_line": 23,
-      "end_line": 30
+      "end_line": 30,
+      "locator": "docs/adr/history/feedbackops/0024-finding-as-entity-link-target-and-provider-registry.md#L23-L30",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "comments-adr",
       "kind": "git",
       "path": "docs/adr/history/feedbackops/0049-finding-task-progress-notes.md",
       "start_line": 27,
-      "end_line": 54
+      "end_line": 54,
+      "locator": "docs/adr/history/feedbackops/0049-finding-task-progress-notes.md#L27-L54",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-story",
       "kind": "storybook",
-      "story_id": "셸·패널-셸--list"
+      "story_id": "셸·패널-셸--list",
+      "locator": "https://hjung3113.github.io/analytics-platform/storybook/index.json",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "list-route",
       "kind": "route",
       "method": "GET",
-      "path": "/findings"
+      "path": "/findings",
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L88-L129",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "detail-route",
       "kind": "route",
       "method": "GET",
-      "path": "/findings/:id"
+      "path": "/findings/:id",
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L131-L155",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "patch-route",
       "kind": "route",
       "method": "PATCH",
-      "path": "/findings/:id"
+      "path": "/findings/:id",
+      "locator": "apps/platform-api/src/modules/findings/routes.ts#L229-L267",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "entity-links-app-view",
       "kind": "db_view",
       "schema": "core",
-      "view": "entity_links_app"
+      "view": "entity_links_app",
+      "locator": "apps/platform-api/migrations/0064_canonical_read_boundary.sql#L21",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "workspaces-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 50,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L50-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "actors-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
       "start_line": 97,
-      "end_line": 105
+      "end_line": 105,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L97-L105",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "teams-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
-      "start_line": 373,
-      "end_line": 381
+      "start_line": 374,
+      "end_line": 382,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L374-L382",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "managed-systems-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
-      "start_line": 401,
-      "end_line": 412
+      "start_line": 402,
+      "end_line": 413,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L402-L413",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "analytics-areas-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
-      "start_line": 459,
-      "end_line": 469
+      "start_line": 460,
+      "end_line": 470,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L460-L470",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "entity-links-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/core.ts",
-      "start_line": 493,
-      "end_line": 505
+      "start_line": 494,
+      "end_line": 506,
+      "locator": "apps/platform-api/src/db/schema/core.ts#L494-L506",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "milestones-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/task.ts",
       "start_line": 19,
-      "end_line": 26
+      "end_line": 26,
+      "locator": "apps/platform-api/src/db/schema/task.ts#L19-L26",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "excerpt-approvals-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey.ts",
       "start_line": 195,
-      "end_line": 203
+      "end_line": 203,
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L195-L203",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "recovery-identities-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/dashboard.ts",
       "start_line": 17,
-      "end_line": 22
+      "end_line": 22,
+      "locator": "apps/platform-api/src/db/schema/dashboard.ts#L17-L22",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "recovery-history-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/dashboard.ts",
       "start_line": 47,
-      "end_line": 53
+      "end_line": 53,
+      "locator": "apps/platform-api/src/db/schema/dashboard.ts#L47-L53",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "outcome-identities-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
       "start_line": 17,
-      "end_line": 24
+      "end_line": 24,
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts#L17-L24",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "outcome-history-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/survey-recovery.ts",
       "start_line": 54,
-      "end_line": 60
+      "end_line": 60,
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts#L54-L60",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "permission-grants-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 60,
-      "end_line": 72
+      "start_line": 95,
+      "end_line": 108,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L95-L108",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "permission-denies-schema",
       "kind": "git",
       "path": "apps/platform-api/src/db/schema/permission.ts",
-      "start_line": 111,
-      "end_line": 125
+      "start_line": 150,
+      "end_line": 164,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L150-L164",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "findings-table",
       "kind": "db_table",
       "schema": "finding",
-      "table": "findings"
+      "table": "findings",
+      "locator": "apps/platform-api/src/db/schema/finding.ts#L21",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "finding-comments-table",
       "kind": "db_table",
       "schema": "finding",
-      "table": "finding_comments"
+      "table": "finding_comments",
+      "locator": "apps/platform-api/src/db/schema/finding.ts#L94",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "evidence-highlights-table",
       "kind": "db_table",
       "schema": "finding",
-      "table": "evidence_highlights"
+      "table": "evidence_highlights",
+      "locator": "apps/platform-api/src/db/schema/finding.ts#L134",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "audit-log-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "audit_log"
+      "table": "audit_log",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L253",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "idempotency-keys-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "idempotency_keys"
+      "table": "idempotency_keys",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L592",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "workspaces-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "workspaces"
+      "table": "workspaces",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L50",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "actors-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "actors"
+      "table": "actors",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L97",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "teams-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "teams"
+      "table": "teams",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L374",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "managed-systems-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "managed_systems"
+      "table": "managed_systems",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L402",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "analytics-areas-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "analytics_areas"
+      "table": "analytics_areas",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L460",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "entity-links-table",
       "kind": "db_table",
       "schema": "core",
-      "table": "entity_links"
+      "table": "entity_links",
+      "locator": "apps/platform-api/src/db/schema/core.ts#L494",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "milestones-table",
       "kind": "db_table",
       "schema": "task",
-      "table": "milestones"
+      "table": "milestones",
+      "locator": "apps/platform-api/src/db/schema/task.ts#L19",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "excerpt-approvals-table",
       "kind": "db_table",
       "schema": "survey",
-      "table": "survey_response_excerpt_approvals"
+      "table": "survey_response_excerpt_approvals",
+      "locator": "apps/platform-api/src/db/schema/survey.ts#L195",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "recovery-identities-table",
       "kind": "db_table",
       "schema": "dashboard",
-      "table": "recovery_identities"
+      "table": "recovery_identities",
+      "locator": "apps/platform-api/src/db/schema/dashboard.ts#L17",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "recovery-history-table",
       "kind": "db_table",
       "schema": "dashboard",
-      "table": "recovery_history"
+      "table": "recovery_history",
+      "locator": "apps/platform-api/src/db/schema/dashboard.ts#L47",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "outcome-identities-table",
       "kind": "db_table",
       "schema": "survey",
-      "table": "outcome_recovery_identities"
+      "table": "outcome_recovery_identities",
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts#L17",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "outcome-history-table",
       "kind": "db_table",
       "schema": "survey",
-      "table": "outcome_recovery_history"
+      "table": "outcome_recovery_history",
+      "locator": "apps/platform-api/src/db/schema/survey-recovery.ts#L54",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "permission-grants-table",
       "kind": "db_table",
       "schema": "permission",
-      "table": "permission_grants"
+      "table": "permission_grants",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L95",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "permission-denies-table",
       "kind": "db_table",
       "schema": "permission",
-      "table": "permission_denies"
+      "table": "permission_denies",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L150",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-glossary-finding",
       "kind": "git",
       "path": "GLOSSARY.md",
-      "start_line": 858,
-      "end_line": 860
+      "start_line": 914,
+      "end_line": 916,
+      "locator": "GLOSSARY.md#L914-L916",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-purpose",
       "kind": "git",
       "path": "docs/product/features/05-finding-insight-system.md",
       "start_line": 102,
-      "end_line": 118
+      "end_line": 118,
+      "locator": "docs/product/features/05-finding-insight-system.md#L102-L118",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-screen-manage",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts",
       "start_line": 131,
-      "end_line": 151
+      "end_line": 151,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/useFindingDetailController.ts#L131-L151",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-guide-entry",
       "kind": "git",
       "path": "docs/user-guide/features/manual.md",
       "start_line": 166,
-      "end_line": 170
+      "end_line": 170,
+      "locator": "docs/user-guide/features/manual.md#L166-L170",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-detail-fields-doc",
       "kind": "git",
       "path": "docs/product/features/05-finding-insight-system.md",
       "start_line": 208,
-      "end_line": 229
+      "end_line": 229,
+      "locator": "docs/product/features/05-finding-insight-system.md#L208-L229",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-status-doc",
       "kind": "git",
       "path": "docs/product/features/05-finding-insight-system.md",
       "start_line": 168,
-      "end_line": 176
+      "end_line": 176,
+      "locator": "docs/product/features/05-finding-insight-system.md#L168-L176",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-status-control",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx",
       "start_line": 401,
-      "end_line": 409
+      "end_line": 409,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx#L401-L409",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-owner-doc",
       "kind": "git",
       "path": "docs/product/features/05-finding-insight-system.md",
       "start_line": 281,
-      "end_line": 287
+      "end_line": 287,
+      "locator": "docs/product/features/05-finding-insight-system.md#L281-L287",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-owner-control",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx",
       "start_line": 110,
-      "end_line": 137
+      "end_line": 137,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx#L110-L137",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-initial-status",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo.ts",
       "start_line": 35,
-      "end_line": 45
+      "end_line": 45,
+      "locator": "apps/platform-api/src/modules/findings/repo.ts#L35-L45",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-status-transitions",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 39,
-      "end_line": 55
+      "end_line": 55,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L39-L55",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-glossary-evidence",
       "kind": "git",
       "path": "GLOSSARY.md",
-      "start_line": 862,
-      "end_line": 864
+      "start_line": 918,
+      "end_line": 920,
+      "locator": "GLOSSARY.md#L918-L920",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-glossary-system",
       "kind": "git",
       "path": "GLOSSARY.md",
-      "start_line": 955,
-      "end_line": 957
+      "start_line": 1015,
+      "end_line": 1017,
+      "locator": "GLOSSARY.md#L1015-L1017",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-glossary-task-request",
       "kind": "git",
       "path": "GLOSSARY.md",
-      "start_line": 870,
-      "end_line": 872
+      "start_line": 926,
+      "end_line": 928,
+      "locator": "GLOSSARY.md#L926-L928",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-glossary-task",
       "kind": "git",
       "path": "GLOSSARY.md",
-      "start_line": 902,
-      "end_line": 904
+      "start_line": 962,
+      "end_line": 964,
+      "locator": "GLOSSARY.md#L962-L964",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-creation-doc",
       "kind": "git",
       "path": "docs/product/features/05-finding-insight-system.md",
       "start_line": 140,
-      "end_line": 150
+      "end_line": 150,
+      "locator": "docs/product/features/05-finding-insight-system.md#L140-L150",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-cluster-source",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/commands.ts",
       "start_line": 49,
-      "end_line": 60
+      "end_line": 60,
+      "locator": "apps/platform-api/src/modules/findings/commands.ts#L49-L60",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-survey-doc",
       "kind": "git",
       "path": "docs/product/features/05-finding-insight-system.md",
       "start_line": 125,
-      "end_line": 132
+      "end_line": 132,
+      "locator": "docs/product/features/05-finding-insight-system.md#L125-L132",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-glossary-survey-excerpt",
       "kind": "git",
       "path": "GLOSSARY.md",
-      "start_line": 866,
-      "end_line": 868
+      "start_line": 922,
+      "end_line": 924,
+      "locator": "GLOSSARY.md#L922-L924",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-task-doc",
       "kind": "git",
       "path": "docs/product/features/05-finding-insight-system.md",
       "start_line": 183,
-      "end_line": 189
+      "end_line": 189,
+      "locator": "docs/product/features/05-finding-insight-system.md#L183-L189",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-task-link",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 454,
-      "end_line": 478
+      "end_line": 478,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L454-L478",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-task-context",
       "kind": "git",
       "path": "docs/product/expected-behavior/flow.md",
       "start_line": 43,
-      "end_line": 47
+      "end_line": 47,
+      "locator": "docs/product/expected-behavior/flow.md#L43-L47",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-guide-lifecycle",
       "kind": "git",
       "path": "docs/user-guide/features/manual.md",
       "start_line": 174,
-      "end_line": 181
+      "end_line": 181,
+      "locator": "docs/user-guide/features/manual.md#L174-L181",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-detail-status",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx",
       "start_line": 153,
-      "end_line": 155
+      "end_line": 155,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FullFindingDetail.tsx#L153-L155",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-owner-current-team",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx",
       "start_line": 68,
-      "end_line": 79
+      "end_line": 79,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx#L68-L79",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-owner-picker-options",
       "kind": "git",
       "path": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx",
       "start_line": 152,
-      "end_line": 174
+      "end_line": 174,
+      "locator": "packages/feature/screens/src/features/findings/components/FindingDetail/FindingOwnerField.tsx#L152-L174",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-owner-patch",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 226,
-      "end_line": 252
+      "end_line": 252,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L226-L252",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-survey-results-entry",
       "kind": "git",
       "path": "packages/feature/screens/src/features/surveys/components/results/SurveyResultsSummary.tsx",
       "start_line": 195,
-      "end_line": 230
+      "end_line": 230,
+      "locator": "packages/feature/screens/src/features/surveys/components/results/SurveyResultsSummary.tsx#L195-L230",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-survey-response-selection",
       "kind": "git",
       "path": "packages/feature/screens/src/features/surveys/components/results/CreateFindingDraftPanel.tsx",
       "start_line": 53,
-      "end_line": 61
+      "end_line": 61,
+      "locator": "packages/feature/screens/src/features/surveys/components/results/CreateFindingDraftPanel.tsx#L53-L61",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-survey-draft-submit",
       "kind": "git",
       "path": "packages/feature/screens/src/features/surveys/components/results/CreateFindingDraftPanel.tsx",
       "start_line": 91,
-      "end_line": 98
+      "end_line": 98,
+      "locator": "packages/feature/screens/src/features/surveys/components/results/CreateFindingDraftPanel.tsx#L91-L98",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-survey-create-route",
       "kind": "git",
       "path": "apps/platform-api/src/modules/surveys/routes.ts",
       "start_line": 336,
-      "end_line": 354
+      "end_line": 354,
+      "locator": "apps/platform-api/src/modules/surveys/routes.ts#L336-L354",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-survey-response-binding",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/creation.ts",
       "start_line": 274,
-      "end_line": 295
+      "end_line": 295,
+      "locator": "apps/platform-api/src/modules/findings/creation.ts#L274-L295",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-task-detail-source",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/service.ts",
       "start_line": 399,
-      "end_line": 406
+      "end_line": 406,
+      "locator": "apps/platform-api/src/modules/tasks/service.ts#L399-L406",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-task-request-source-finding",
       "kind": "git",
       "path": "apps/platform-api/src/modules/tasks/repo.ts",
       "start_line": 523,
-      "end_line": 557
+      "end_line": 557,
+      "locator": "apps/platform-api/src/modules/tasks/repo.ts#L523-L557",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-task-source-navigation",
       "kind": "git",
       "path": "packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx",
       "start_line": 302,
-      "end_line": 315
+      "end_line": 315,
+      "locator": "packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx#L302-L315",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-task-source-trail",
       "kind": "git",
       "path": "packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx",
       "start_line": 570,
-      "end_line": 582
+      "end_line": 582,
+      "locator": "packages/feature/screens/src/features/tasks/components/TaskDetailParts.tsx#L570-L582",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-patch-shared-permission",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/record.ts",
       "start_line": 211,
-      "end_line": 232
+      "end_line": 232,
+      "locator": "apps/platform-api/src/modules/findings/record.ts#L211-L232",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-patch-user-grants",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts",
       "start_line": 222,
-      "end_line": 225
+      "end_line": 225,
+      "locator": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts#L222-L225",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-patch-user-write-contract",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts",
       "start_line": 409,
-      "end_line": 425
+      "end_line": 425,
+      "locator": "apps/platform-api/src/modules/findings/__tests__/authorization-boundary.contract.test.ts#L409-L425",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     },
     {
       "ref": "overview-creation-source-types",
       "kind": "git",
       "path": "apps/platform-api/src/modules/findings/repo.ts",
       "start_line": 11,
-      "end_line": 19
+      "end_line": 19,
+      "locator": "apps/platform-api/src/modules/findings/repo.ts#L11-L19",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     }
   ]
 }

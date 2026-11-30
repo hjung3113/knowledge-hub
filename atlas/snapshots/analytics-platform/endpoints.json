@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "endpoint_catalog",
     "repository": "hjung3113/analytics-platform",
-    "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+    "revision": "afb089ae60715a300f4574175cb859df3f635607",
     "locator": "packages/sdk/contract-schemas/endpoints.json",
-    "content_hash": "sha256:2aa650f478c9d7eff597ca0d400cdaa7fc2b2c6bdc506f20546ad74c08baad3c",
-    "entry_count": 136
+    "content_hash": "sha256:cd1aab16e280ba9d600c561eb2f1bd91c6fe6c0d002b158b465ed012ddb7537b",
+    "entry_count": 137
   },
   "endpoints": [
     {
@@ -245,6 +245,11 @@
     },
     {
       "id": "hwTime.exportRows",
+      "menuId": "hw-time",
+      "permission": "analytics:view"
+    },
+    {
+      "id": "hwTime.hierarchy",
       "menuId": "hw-time",
       "permission": "analytics:view"
     },
