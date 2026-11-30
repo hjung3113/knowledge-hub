@@ -637,7 +637,7 @@ model {
             catalogId 'permreq_decision_form'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L509
+          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L772
         }
         permreq_decision_hook = component 'useDecidePermissionRequest' {
           style { color trace-frontend; shape browser }
@@ -1769,6 +1769,7 @@ model {
           evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L85-L93
+        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/grant-predicates.ts#L5-L11
       }
       permreq_detail_service = component 'adminDetail' {
         style { color trace-backend; shape rectangle }
