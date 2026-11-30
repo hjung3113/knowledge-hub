@@ -1,0 +1,111 @@
+{
+  "doc_id": "server-data/server-connection",
+  "bundle_id": "server-path",
+  "title": "서버 연결: 페이지 표, 앱 호스트 조립, 플랫폼 포트 인증·오류 처리 변경 요약",
+  "status": "draft",
+  "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+  "sections": [
+    {
+      "heading": "usePagedRows: 표시 응답과 페이지 보정",
+      "claims": [
+        {
+          "text": "이전에는 `current.identity`의 Context 식별자가 현재 `contextIdentity`와 같을 때만 이전 응답을 `shown`으로 사용했습니다. 변경 후에는 이 비교가 사라졌습니다. 이제 `shown = current?.response ?? null`이며, `current`가 있으면 `shownPage`를 항상 `current.identity`에서 읽습니다.",
+          "source_refs": [
+            "paged-102-118"
+          ]
+        },
+        {
+          "text": "이전에는 범위를 벗어난 페이지 보정을 하나의 `useEffect`가 처리했습니다. `urlState`가 있으면 `onChange(..., 'clamp')`를 호출하고, 없으면 `setPage(pageCount - 1)`를 호출했습니다. 중복 보정은 결과 객체 참조로 막았습니다.",
+          "source_refs": [
+            "packages-sdk-components-src-table-usepagedrows-109-128"
+          ]
+        },
+        {
+          "text": "변경 후에는 `urlState`가 없고 로딩이 아니며 범위를 벗어나면 렌더 중에 바로 `setPage(pageCount - 1)`를 호출합니다. effect는 `urlState`가 있을 때만 `onChange(..., 'clamp')`를 호출합니다.",
+          "source_refs": [
+            "packages-sdk-components-src-table-usepagedrows-109-128"
+          ]
+        },
+        {
+          "text": "URL 보정의 중복 방지 기준이 응답 출처에 따라 나뉩니다. `current.source === 'local'`이면 identity와 pageCount 조합으로 한 번만 보정합니다. 그 외(remote) 응답은 응답 객체마다 한 번씩 보정합니다.",
+          "source_refs": [
+            "packages-sdk-components-src-table-usepagedrows-109-128"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PlatformDataTable: 포커스 조정",
+      "claims": [
+        {
+          "text": "`useLayoutEffect`가 추가되었습니다. grid가 아니거나 `showOutcome`인 경우 매 커밋 후 `cellNavigation.reconcileFocus()`를 호출합니다. 주석에 따르면 가상 행 영역이 없는 grid outcome의 포커스도 처리하기 위한 변경입니다.",
+          "source_refs": [
+            "table-1069-1070"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "앱 호스트 조립",
+      "claims": [
+        {
+          "text": "`@app-host` 진입점이 `HostAssemblyInput` 타입을 추가로 export합니다.",
+          "source_refs": [
+            "host-1-6"
+          ]
+        },
+        {
+          "text": "`createRealAssembly`가 반환하는 함수가 이제 선택적 입력 `{ basePath }`를 받습니다. 기본값은 `'/'`입니다.",
+          "source_refs": [
+            "assembly-138-173"
+          ]
+        },
+        {
+          "text": "`onSessionLost`는 `redirecting` 플래그로 한 번만 리디렉션하도록 바뀌었습니다. ready 상태라면 세션 사용자 id로 `retireAddressStateSession`를 호출해 로그인 복귀 경로를 얻습니다. 경로가 없고 사용자 id가 있으면 basePath 기반 위치에 대해 `clearAddressStateCache`를 호출합니다.",
+          "source_refs": [
+            "assembly-138-173"
+          ]
+        },
+        {
+          "text": "`loginDestination`은 이제 대상 위치와 선택적 actorId를 인자로 받아 `loginHref`에 전달합니다. `restoreLoginReturn`도 세션 사용자 id를 받습니다.",
+          "source_refs": [
+            "assembly-138-173"
+          ]
+        },
+        {
+          "text": "ready 결과에 `addressMode: platformAddressMode()`와 `addressStates: result.addressStates`가 추가되었습니다.",
+          "source_refs": [
+            "assembly-138-173"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "플랫폼 포트 인증·오류 처리",
+      "claims": [
+        {
+          "text": "`createAuthenticator`가 두 번째 인자로 선택적 `beforeReject` 콜백을 받습니다. 쿠키 없음, 비활성 세션, 워크스페이스 불일치로 거부할 때 오류를 보내기 전에 이 콜백을 await합니다.",
+          "source_refs": [
+            "apps-platform-api-src-modules-platform-port-transport-91-115"
+          ]
+        },
+        {
+          "text": "인라인 오류 핸들러가 export된 `platformErrorHandler` 함수로 분리되었고, `app.setErrorHandler(platformErrorHandler)`로 등록됩니다. 응답 매핑 로직은 이전과 같습니다: 알려진 코드, 429 Retry-After, DB 타임아웃, 4xx는 `validation.malformed_request`, 그 외는 500. 주석에 따르면 route 수준 핸들러가 자체 단계를 수행한 뒤 같은 형태로 응답하기 위한 분리입니다.",
+          "source_refs": [
+            "apps-platform-api-src-modules-platform-port-transport-59-81"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "usePagedRows에서 Context 비교가 제거된 뒤에도 '새 Context는 이전 행을 숨긴다'는 주석의 동작이 다른 곳에서 보장되는지 확인할 수 없습니다.",
+    "변경 후 PlatformDataTable에서 `showOutcome`이 어떻게 정의되는지 head 발췌에는 보이지 않습니다.",
+    "`HostAssemblyInput` 타입의 구체적 형태와 basePath 전달 경로를 알 수 없습니다.",
+    "`retireAddressStateSession`, `clearAddressStateCache`, `platformAddressMode`의 정확한 의미를 알 수 없습니다.",
+    "`current.source` 필드가 어디서 설정되는지 알 수 없습니다.",
+    "`beforeReject`와 `platformErrorHandler`를 실제로 사용하는 호출자를 알 수 없습니다.",
+    "usePagedRows에서 렌더 중 `setPage`를 호출할 때의 재렌더 영향은 런타임 검증되지 않았습니다."
+  ],
+  "review_required": true
+}
