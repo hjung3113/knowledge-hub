@@ -43,6 +43,18 @@ const surveyBackendIds = [
   'survey_authorization_admin_rows',
   'survey_follow_up_filter', 'survey_follow_up_resolution', 'survey_supporting_tables',
 ];
+const permreqFrontendOperations = {
+  permreq_frontend_create: ['permreq_create_route', 'create'],
+  permreq_frontend_detail: ['permreq_review_route', 'detail'],
+  permreq_frontend_decision: ['permreq_selected_detail', 'decision'],
+};
+const permreqBackendIds = [
+  'permreq_review_drawer', 'permreq_api_service', 'permreq_create_write', 'permreq_create_tables',
+  'permreq_detail_read', 'permreq_detail_tables', 'permreq_source_metadata', 'permreq_source_voc',
+  'permreq_decision_handlers', 'permreq_decision_write', 'permreq_decision_approve', 'permreq_decision_deny',
+  'permreq_decision_review', 'permreq_authorization', 'permreq_authorization_rows',
+  'permreq_request_eligibility', 'permreq_self_approval', 'permreq_supporting_tables',
+];
 
 function hasDirectedPath({ edges }, entry, operation) {
   const reachable = new Set([entry]);
@@ -98,6 +110,7 @@ test('Finding split keeps the component view coverage and the API handoff', (t) 
       ...frontendIds, ...stepIds, ...Object.keys(vocFrontendOperations), ...vocBackendIds,
       ...Object.keys(taskFrontendOperations), ...taskBackendIds,
       ...Object.keys(surveyFrontendOperations), ...surveyBackendIds,
+      ...Object.keys(permreqFrontendOperations), ...permreqBackendIds,
       'index', 'platform_containers', 'platform_context',
     ].sort());
 
@@ -243,4 +256,30 @@ test('Survey Admin authorization shows the explicit-deny decision and both share
     assert.ok(rows.edges.some(({ source, target: end }) => source === loader && end === target), target);
   }
   assert.ok(rows.edges.every(({ source }) => source !== `${api}.permission_check`));
+});
+
+test('Permission request entries and handlers connect to their API operations', (t) => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'permreq-views-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const model = fileURLToPath(new URL('../../../atlas/models/platform', import.meta.url));
+  const cli = fileURLToPath(new URL('../node_modules/.bin/likec4', import.meta.url));
+  const outfile = path.join(root, 'platform.json');
+  const result = spawnSync(cli, ['export', 'json', '--skip-layout', model, '-o', outfile], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+  const { views } = JSON.parse(readFileSync(outfile, 'utf8'));
+  for (const [id, [entry, operation]] of Object.entries(permreqFrontendOperations)) {
+    assert.ok(views[id], id);
+    const entryId = `platform.platform_web.permreq.${entry}`;
+    const handlerId = `platform.platform_api.permreq_${operation}_handler`;
+    const operationId = `platform.platform_api.permreq_${operation}_operation`;
+    assert.ok(hasDirectedPath(views[id], entryId, operationId), `${entryId} → ${operationId}`);
+    assert.ok(views.permreq_api_service.edges.some(({ source, target }) =>
+      source === handlerId && target === operationId), `${handlerId} → ${operationId}`);
+  }
+  const web = 'platform.platform_web.permreq';
+  assert.ok(
+    hasDirectedPath(views.permreq_frontend_detail,
+      `${web}.permreq_review_route`, `${web}.permreq_selected_detail`),
+    'the review menu reaches the selected-detail entry of the decision view',
+  );
 });

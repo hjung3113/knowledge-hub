@@ -535,6 +535,143 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/client.ts#L87-L118
         }
       }
+      permreq = component '권한 요청' {
+        description '내 활동의 요청 보내기와 운영 콘솔의 단건 검토 화면을 묶습니다.'
+        style { color trace-frontend; shape browser }
+        metadata {
+          catalogId 'permreq_feature'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/my-activity/src/index.ts#L50-L56
+        permreq_create_route = component '/permission-requests' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_create_route'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/my-activity/src/index.ts#L50-L56
+        }
+        permreq_create_bridge = component 'PermissionRequests' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_create_bridge'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/my-activity/src/pages/PermissionRequests.tsx#L7-L24
+        }
+        permreq_create_screen = component 'PermissionRequestsScreen' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_create_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/home/permission-requests/PermissionRequestsScreen.tsx#L121-L129
+        }
+        permreq_create_form = component 'NewRequestForm' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_create_form'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/home/permission-requests/PermissionRequestsScreen.tsx#L141-L332
+        }
+        permreq_create_client = component 'createPermissionRequest' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_create_client'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/permission-requests.ts#L68-L83
+        }
+        permreq_review_route = component '/operations/permission-request-review' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_review_route'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/access/src/index.ts#L18-L25
+        }
+        permreq_review_bridge = component 'FeaturePermissionRequests' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_review_bridge'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/access/src/pages/FeaturePermissionRequests.tsx#L9-L13
+        }
+        permreq_review_screen = component 'PermissionRequestsScreen (검토)' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_review_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/admin/permissions/permission-requests-screen.tsx#L34-L148
+        }
+        permreq_selected_detail = component 'SelectedPermissionRequestDetail' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_selected_detail'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/admin/permissions/selected-permission-request-detail.tsx#L47-L126
+        }
+        permreq_detail_client = component 'fetchPermissionRequestAdminDetail' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_detail_client'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/permission-admin.ts#L144-L153
+        }
+        permreq_decision_detail = component 'PermissionRequestDetail' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_decision_detail'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/admin/permissions/permission-request-detail.tsx#L25-L173
+        }
+        permreq_decision_form = component 'PermissionRequestDecisionForm' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_decision_form'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L120-L504
+        }
+        permreq_decision_hook = component 'useDecidePermissionRequest' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_decision_hook'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/admin/permissions/useDecidePermissionRequest.ts#L37-L85
+        }
+        permreq_decision_client = component 'decidePermissionRequest' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_decision_client'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/permission-admin.ts#L102-L142
+        }
+        permreq_review_state = component 'usePermissionReviewState' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_review_state'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/admin/permissions/selected-permission-request-detail.tsx#L13-L45
+        }
+        permreq_decision_actions = component 'hasPermissionDecisionActions' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'permreq_decision_actions'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/admin/permissions/permission-decision-actions.ts#L3-L6
+        }
+      }
     }
     platform_api = container 'platform-api' {
       style { color trace-api; shape component; border dotted; opacity 100% }
@@ -1505,6 +1642,390 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/follow-up-sql.ts#L4-L7
       }
+      permreq_create_operation = component 'POST /permission-requests' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'permreq_create_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/routes.ts#L264-L302
+      }
+      permreq_create_handler = component 'Fastify create handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'permreq_create_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/routes.ts#L272-L302
+      }
+      permreq_detail_operation = component 'GET /permissions/requests/:id' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'permreq_detail_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/routes.ts#L449-L471
+      }
+      permreq_detail_handler = component 'Fastify detail handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'permreq_detail_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/routes.ts#L458-L471
+      }
+      permreq_decision_operation = component 'POST /permissions/requests/:id/{approve|reject|need-more-info|deny}' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'permreq_decision_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/routes.ts#L746-L826
+      }
+      permreq_decision_handler = component 'Fastify decision handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'permreq_decision_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/routes.ts#L796-L826
+      }
+      permreq_create_service = component 'createRequest' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_create_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/request-service.ts#L278-L319
+      }
+      permreq_insert_request = component 'insertRequest' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_insert_request'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/request-service.ts#L132-L276
+      }
+      permreq_recipients = component 'listWorkspaceAdminActorIds' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_recipients'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/auth/actor-lookup.ts#L41-L47
+      }
+      permreq_validate_scope = component 'validateSupportedScope' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_validate_scope'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L110-L174
+      }
+      permreq_scope_candidates = component 'supportedScopeCandidates' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_scope_candidates'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L45-L95
+      }
+      permreq_system_ids = component 'allManagedSystemIds' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_system_ids'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/managed-systems/read-projections.ts#L9-L17
+      }
+      permreq_assert_no_deny = component 'assertNoOverlappingDeny' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_assert_no_deny'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/deny-overlap.ts#L30-L41
+      }
+      permreq_overlapping_denies = component 'overlappingDenies' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_overlapping_denies'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/deny-overlap.ts#L8-L28
+      }
+      permreq_covering_grant = component 'findCoveringSiteGrant' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_covering_grant'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L85-L89
+      }
+      permreq_active_site_grants = component 'activeSiteGrants' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_active_site_grants'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L76-L84
+      }
+      permreq_detail_service = component 'adminDetail' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_detail_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/selected-read-service.ts#L172-L346
+      }
+      permreq_review_authority = component 'reviewAuthority' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_review_authority'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/selected-read-service.ts#L60-L62
+      }
+      permreq_selected = component 'selected' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_selected'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/selected-read-service.ts#L52-L56
+      }
+      permreq_find_selected = component 'findSelected' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_find_selected'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/selected-read-service.ts#L37-L50
+      }
+      permreq_actor_display = component 'findWorkspaceActorDisplay' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_actor_display'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/auth/actor-lookup.ts#L85-L109
+      }
+      permreq_detail_common = component 'common' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_detail_common'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/selected-read-service.ts#L91-L124
+      }
+      permreq_group_origin = component 'permissionGroupOrigin' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_group_origin'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/group-service.ts#L59-L64
+      }
+      permreq_task_source = component 'permissionTaskSourceSummary' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_task_source'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/tasks/permission-source-projection.ts#L8-L42
+      }
+      permreq_voc_source = component 'permissionVocSourceSummary' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_voc_source'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/permission-source-projection.ts#L8-L38
+      }
+      permreq_voc_read_scope = component 'actorReadScope' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_voc_read_scope'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/authorization.ts#L92-L94
+      }
+      permreq_voc_visible = component 'isVocVisibleToActor' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_voc_visible'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/voc/authorization.ts#L141-L147
+      }
+      permreq_detail_scope = component 'CheckService.capabilityScope' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_detail_scope'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L260-L271
+      }
+      permreq_module_bypass = component 'applyAdminModuleBypass' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_module_bypass'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L681-L704
+      }
+      permreq_detail_actions = component 'allowed_actions' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_detail_actions'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/selected-read-service.ts#L187-L242
+      }
+      permreq_decision_service = component 'decide' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_decision_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L84-L474
+      }
+      permreq_approve_service = component 'approveRequest' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_approve_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L538-L543
+      }
+      permreq_reject_service = component 'rejectRequest' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_reject_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L544-L549
+      }
+      permreq_info_service = component 'needMoreInfoRequest' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_info_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L550-L555
+      }
+      permreq_deny_service = component 'denyRequest' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_deny_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L556-L561
+      }
+      permreq_decision_gate = component 'workspace.admin 재확인' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_decision_gate'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L98-L137
+      }
+      permreq_decision_revision = component '상태·리비전 잠금' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_decision_revision'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L142-L181
+      }
+      permreq_decision_update = component '요청 상태·리비전 저장' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_decision_update'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L323-L331
+      }
+      permreq_self_approval_policy = component '자체 승인 정책' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_self_approval_policy'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L188-L215
+      }
+      permreq_settings_read = component 'getResolvedWorkspaceSettings' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_settings_read'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/workspace-settings/service.ts#L48-L60
+      }
+      permreq_settings_find = component 'findWorkspaceSettings' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_settings_find'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/workspace-settings/repo.ts#L36-L48
+      }
+      permreq_settings_write = component 'getResolvedWorkspaceSettingsForUpdate' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_settings_write'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/workspace-settings/service.ts#L62-L73
+      }
+      permreq_settings_lock = component 'ensureAndLockWorkspaceSettings' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_settings_lock'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/workspace-settings/repo.ts#L50-L68
+      }
+      permreq_grant_writer = component 'writePermissionGrant' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_grant_writer'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/grant-command.ts#L15-L98
+      }
+      permreq_scope_narrowing = component 'assertScopeNarrowing' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_scope_narrowing'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/site-scope-policy.ts#L41-L47
+      }
+      permreq_deny_insert = component '명시적 거부 추가' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_deny_insert'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L351-L366
+      }
+      permreq_review_response = component '거절 또는 추가 정보 요청' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_review_response'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/decision-service.ts#L223-L235
+      }
+      permreq_explicit_deny = component 'decideFromRows' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'permreq_explicit_deny'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L508-L548
+      }
     }
     postgresql = store 'PostgreSQL' {
       style { color trace-database; shape storage; border solid; opacity 100% }
@@ -1832,6 +2353,22 @@ model {
           evidenceStatus 'verified'
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0053_outcome_follow_up_read.sql#L46-L138
+      }
+      permreq_requests_table = object 'permission.permission_requests' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'permreq_requests_table'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/permission.ts#L138-L172
+      }
+      permreq_groups_table = object 'permission.permission_groups' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'permreq_groups_table'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/permission.ts#L29-L45
       }
     }
     storybook = external 'Storybook' {
@@ -2162,6 +2699,118 @@ model {
   platform.platform_api.survey_response_repo -> platform.postgresql.survey_responses_table '응답 행 · ON CONFLICT DO NOTHING'
   platform.platform_api.survey_answers_repo -> platform.postgresql.survey_answers_table '응답·문항 키 · JSONB'
   platform.platform_api.survey_readable_systems -> platform.platform_api.survey_read_decision 'Actor · 시스템별 권한 판정'
+
+  platform.platform_web.permreq.permreq_create_route -> platform.platform_web.permreq.permreq_create_bridge '권한 요청 메뉴 · 지연 로드'
+  platform.platform_web.permreq.permreq_create_bridge -> platform.platform_web.permreq.permreq_create_screen '초기 capability · 시스템 · 그룹 · 검증된 복귀 경로'
+  platform.platform_web.permreq.permreq_create_screen -> platform.platform_web.permreq.permreq_create_form '신청 화면 props'
+  platform.platform_web.permreq.permreq_create_form -> platform.platform_web.permreq.permreq_create_client '단건 또는 Site·공정 본문 · idempotencyKey'
+  platform.platform_web.permreq.permreq_review_route -> platform.platform_web.permreq.permreq_review_bridge '권한 요청 검토 메뉴 · 지연 로드'
+  platform.platform_web.permreq.permreq_review_bridge -> platform.platform_web.permreq.permreq_review_screen 'autoSelect=false · host drawer 렌더러'
+  platform.platform_web.permreq.permreq_review_screen -> platform.platform_web.permreq.permreq_selected_detail '단건 선택 · 요청 ID'
+  platform.platform_web.permreq.permreq_selected_detail -> platform.platform_web.permreq.permreq_detail_client '요청 ID · AbortSignal'
+  platform.platform_web.permreq.permreq_selected_detail -> platform.platform_web.permreq.permreq_decision_detail '조회 성공 · 상세 DTO · 검토 상태'
+  platform.platform_web.permreq.permreq_selected_detail -> platform.platform_web.permreq.permreq_review_state '조회한 단건 상세 또는 빈 목록'
+  platform.platform_web.permreq.permreq_decision_detail -> platform.platform_web.permreq.permreq_decision_actions '요청 상태 · allowed_actions · drawer 푸터 조건'
+  platform.platform_web.permreq.permreq_decision_form -> platform.platform_web.permreq.permreq_decision_actions '요청 상태 · allowed_actions · 폼 표시 조건'
+  platform.platform_web.permreq.permreq_decision_detail -> platform.platform_web.finding.feature_detail_drawer 'renderDetail 경유 · 제목 · 본문 · 푸터 · requestClose'
+  platform.platform_web.permreq.permreq_decision_detail -> platform.platform_web.permreq.permreq_decision_form '상세 DTO · 요청 ID와 리비전을 포함한 키'
+  platform.platform_web.permreq.permreq_decision_form -> platform.platform_web.permreq.permreq_decision_hook '요청 ID · expectedRevision · 결정 · 사유 · idempotencyKey'
+  platform.platform_web.permreq.permreq_decision_hook -> platform.platform_web.permreq.permreq_decision_client '단건 · ID · action · reason · 키 · 리비전 · 승인 옵션'
+  platform.platform_web.permreq.permreq_create_client -> platform.platform_web.survey.survey_transport 'POST · 신청 본문 · idempotencyKey'
+  platform.platform_web.permreq.permreq_detail_client -> platform.platform_web.survey.survey_transport 'GET · 요청 ID · 선택적 signal'
+  platform.platform_web.permreq.permreq_decision_client -> platform.platform_web.survey.survey_transport 'POST · 결정 접미사 · expected_revision · idempotencyKey'
+  platform.platform_web.survey.survey_send_request -> platform.platform_api.permreq_create_operation 'POST · 신청 JSON · Idempotency-Key'
+  platform.platform_web.survey.survey_send_request -> platform.platform_api.permreq_detail_operation 'GET · 요청 ID · 쿠키'
+  platform.platform_web.survey.survey_send_request -> platform.platform_api.permreq_decision_operation 'POST · 결정 JSON · Idempotency-Key'
+  platform.platform_api.permreq_create_handler -> platform.platform_api.permreq_create_operation 'Fastify 경로 구현'
+  platform.platform_api.permreq_detail_handler -> platform.platform_api.permreq_detail_operation 'Fastify 경로 구현'
+  platform.platform_api.permreq_decision_handler -> platform.platform_api.permreq_decision_operation 'Fastify 경로 구현'
+  platform.platform_api.permreq_create_handler -> platform.platform_api.permreq_create_service 'Actor · 신청 본문 · 선택적 멱등 키'
+  platform.platform_api.permreq_detail_handler -> platform.platform_api.permreq_detail_service 'Actor · 요청 UUID'
+  platform.platform_api.permreq_decision_handler -> platform.platform_api.permreq_approve_service 'approve · Actor · UUID · 검증 본문 · 선택적 멱등 키'
+  platform.platform_api.permreq_approve_service -> platform.platform_api.permreq_decision_service 'Actor · UUID · action=approve · 본문 · 옵션'
+  platform.platform_api.permreq_decision_handler -> platform.platform_api.permreq_reject_service 'reject · Actor · UUID · 검증 본문 · 선택적 멱등 키'
+  platform.platform_api.permreq_reject_service -> platform.platform_api.permreq_decision_service 'Actor · UUID · action=reject · 본문 · 옵션'
+  platform.platform_api.permreq_decision_handler -> platform.platform_api.permreq_info_service 'need-more-info · Actor · UUID · 검증 본문 · 선택적 멱등 키'
+  platform.platform_api.permreq_info_service -> platform.platform_api.permreq_decision_service 'Actor · UUID · action=need_more_info · 본문 · 옵션'
+  platform.platform_api.permreq_decision_handler -> platform.platform_api.permreq_deny_service 'deny · Actor · UUID · 검증 본문 · 선택적 멱등 키'
+  platform.platform_api.permreq_deny_service -> platform.platform_api.permreq_decision_service 'Actor · UUID · action=deny · 본문 · 옵션'
+  platform.platform_api.permreq_create_service -> platform.platform_api.lock_recovery 'tx · 워크스페이스'
+  platform.platform_api.permreq_create_service -> platform.platform_api.lock_owner_actor 'tx · 워크스페이스 · 요청자 Actor'
+  platform.platform_api.permreq_create_service -> platform.platform_api.idempotency '키가 있을 때 · tx · Actor · 키 · 해시 · 실행 콜백'
+  platform.platform_api.permreq_create_service -> platform.platform_api.permreq_insert_request '새 요청 · tx · Actor · 본문 · capability · 레지스트리'
+  platform.platform_api.permreq_insert_request -> platform.platform_api.permreq_validate_scope 'tx · 요청 범위 · capability · 요청자 역할'
+  platform.platform_api.permreq_insert_request -> platform.platform_api.permreq_covering_grant 'Site·공정 · tx · 워크스페이스 · 요청자 · 범위'
+  platform.platform_api.permreq_insert_request -> platform.platform_api.permission_check '관리 시스템 계열 · 요청자 · capability · 요청 범위 · tx'
+  platform.platform_api.permreq_insert_request -> platform.platform_api.permreq_assert_no_deny '관리 시스템 계열 · tx · 요청자 · capability · 요청 범위'
+  platform.platform_api.permreq_insert_request -> platform.postgresql.permreq_requests_table 'pending 행 삽입 · 결과 ID와 생성 시각'
+  platform.platform_api.permreq_insert_request -> platform.platform_api.permreq_recipients '알림 대상 · tx · 워크스페이스'
+  platform.platform_api.permreq_insert_request -> platform.platform_api.audit 'tx · permission_requested · 요청 ID · revision 1'
+  platform.platform_api.permreq_recipients -> platform.postgresql.actors '같은 워크스페이스 · admin 역할의 ID'
+  platform.platform_api.permreq_validate_scope -> platform.platform_api.permreq_scope_candidates '관리 시스템 계열 · tx · 워크스페이스 · capability'
+  platform.platform_api.permreq_scope_candidates -> platform.platform_api.permreq_system_ids '시스템별 후보 분기 · tx · 워크스페이스'
+  platform.platform_api.permreq_system_ids -> platform.postgresql.managed_systems '워크스페이스 · 보관되지 않은 시스템 ID'
+  platform.platform_api.permreq_assert_no_deny -> platform.platform_api.permreq_overlapping_denies 'tx · 워크스페이스 · Actor · capability · 관리 시스템 ID'
+  platform.platform_api.permreq_overlapping_denies -> platform.postgresql.permission_denies '같은 워크스페이스·Actor·capability · 미철회 · 겹치는 범위'
+  platform.platform_api.permreq_covering_grant -> platform.platform_api.permreq_active_site_grants 'tx · 워크스페이스 · Actor'
+  platform.platform_api.permreq_active_site_grants -> platform.postgresql.permission_grants 'scope.read · 활성 Site·공정 부여'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_review_authority '상세 조회 전 · tx · 검토 Actor'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_selected '권한 확인 후 · tx · Actor · 요청 ID · owner=false'
+  platform.platform_api.permreq_selected -> platform.platform_api.permreq_find_selected 'tx · Actor · ID · owner=false'
+  platform.platform_api.permreq_find_selected -> platform.postgresql.permreq_requests_table '요청 ID · 검토자의 워크스페이스'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_actor_display 'tx · 워크스페이스 · 요청 행의 requesterActorId'
+  platform.platform_api.permreq_actor_display -> platform.postgresql.actors '워크스페이스와 요청자 ID · ID·표시 이름·역할'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_detail_common 'tx · 검토 Actor · 선택 요청 행'
+  platform.platform_api.permreq_detail_common -> platform.platform_api.permreq_group_origin 'tx · 워크스페이스 · 요청 행의 permissionGroupId'
+  platform.platform_api.permreq_group_origin -> platform.postgresql.permreq_groups_table '연결된 그룹 · 같은 워크스페이스의 ID·이름'
+  platform.platform_api.permreq_detail_common -> platform.platform_api.permreq_task_source 'Task 출처 ID가 있을 때 · tx · CheckService · 검토 Actor'
+  platform.platform_api.permreq_task_source -> platform.postgresql.task_tasks_table 'admin·developer 역할 · 같은 워크스페이스와 출처 ID'
+  platform.platform_api.permreq_task_source -> platform.platform_api.task_check_manage 'Task 발견 시 · 주 관리 시스템 · requireElevatedRole=true · tx'
+  platform.platform_api.permreq_detail_common -> platform.platform_api.permreq_voc_source 'VOC 출처 ID가 있을 때 · tx · 검토 Actor'
+  platform.platform_api.permreq_voc_source -> platform.postgresql.voc_vocs '같은 워크스페이스와 출처 ID'
+  platform.platform_api.permreq_voc_source -> platform.platform_api.permreq_voc_read_scope 'VOC 발견 시 · tx · 검토 Actor'
+  platform.platform_api.permreq_voc_source -> platform.platform_api.permreq_voc_visible 'voc.read 범위 · Actor ID · VOC의 시스템과 제보자'
+  platform.platform_api.permreq_voc_read_scope -> platform.platform_api.voc_scope_for_capability 'tx · Actor · voc.read'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_covering_grant '카탈로그에 있는 Site·공정 · tx · 요청자 · 요청 범위'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permission_check '관리 시스템 계열 · 요청자 · capability · 요청 범위 · tx'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_module_bypass '요청자 Role Level · capability · 기존 판정 · 레지스트리'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_detail_scope '관리 시스템 계열 · 요청자 · capability · 워크스페이스 · tx'
+  platform.platform_api.permreq_detail_scope -> platform.platform_api.task_voc_scope 'tx · 요청자 · capability · 시계 · 레지스트리'
+  platform.platform_api.permreq_detail_service -> platform.postgresql.permission_grants '부여 판정에 grant_id가 있을 때 · 관리 시스템 종류 · 워크스페이스와 요청자'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_overlapping_denies '관리 시스템 계열 · tx · 요청자 · capability · 요청 범위'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_scope_candidates '관리 시스템 계열 · tx · 워크스페이스 · capability'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_settings_read 'tx · 워크스페이스'
+  platform.platform_api.permreq_detail_service -> platform.platform_api.permreq_detail_actions '요청 상태 · 자체 승인 정책 · 분기별 승인 조건'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.lock_recovery 'tx · 워크스페이스'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_decision_gate 'tx · 검토 Actor · 요청 ID'
+  platform.platform_api.permreq_decision_gate -> platform.postgresql.permreq_requests_table '권한 확인 후 · 워크스페이스와 요청 ID로 요청자 ID 읽기'
+  platform.platform_api.permreq_decision_gate -> platform.platform_api.lock_owner_actor 'tx · 워크스페이스 · 선택 행의 requesterActorId'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.idempotency '권한 확인 후 키가 있을 때 · tx · Actor · 키 · 해시 · 실행 콜백'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_decision_revision '새 결정 · 워크스페이스 · 요청 ID · expected_revision'
+  platform.platform_api.permreq_decision_revision -> platform.postgresql.permreq_requests_table '같은 워크스페이스 · 요청 ID · FOR UPDATE'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_self_approval_policy 'approve · 요청자 ID와 검토 Actor ID · self_approval'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.lock_owner_actor 'approve · tx · 워크스페이스 · 요청자 ID'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_validate_scope 'approve · 요청 또는 승인 범위 · 잠근 요청자 역할'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_scope_narrowing 'approve · 요청 범위 · 승인 범위'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_assert_no_deny '관리 시스템 계열 approve · 요청자의 원래 요청 범위'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_grant_writer 'approve · tx · 요청자 · capability · 승인 범위와 만료 · 검토 Actor'
+  platform.platform_api.permreq_grant_writer -> platform.postgresql.permission_grants '대상 행 FOR UPDATE · 만료된 선행 행 대체 · 새 부여 삽입'
+  platform.platform_api.permreq_grant_writer -> platform.platform_api.permreq_group_origin '부여 행에 그룹 ID가 있을 때 · tx · 워크스페이스 · 그룹 ID'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_deny_insert 'deny · 요청자 · capability · 관리 시스템 · reason · 검토 Actor'
+  platform.platform_api.permreq_deny_insert -> platform.postgresql.permission_denies '워크스페이스 · 요청자 · capability · 관리 시스템 · reason · 검토 Actor'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_review_response 'reject는 reason · need-more-info는 note'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.permreq_decision_update '모든 새 결정 · 새 상태 · revision + 1 · 갱신 시각'
+  platform.platform_api.permreq_decision_update -> platform.postgresql.permreq_requests_table '요청 ID · 상태 · 리비전 · 갱신 시각'
+  platform.platform_api.permreq_decision_service -> platform.platform_api.audit 'tx · 결정별 이벤트 · 요청 ID · 검토 Actor · 상세'
+  platform.platform_api.permreq_self_approval_policy -> platform.platform_api.permreq_settings_write 'approve · tx · 워크스페이스'
+  platform.platform_api.permreq_settings_write -> platform.platform_api.permreq_settings_lock 'tx · 워크스페이스'
+  platform.platform_api.permreq_settings_lock -> platform.postgresql.survey_workspace_settings '워크스페이스 기본 행 삽입 · FOR UPDATE'
+  platform.platform_api.permreq_settings_read -> platform.platform_api.permreq_settings_find 'DB 또는 tx · 워크스페이스'
+  platform.platform_api.permreq_settings_find -> platform.postgresql.survey_workspace_settings '워크스페이스 · 설정 행 하나'
+  platform.platform_api.permreq_review_authority -> platform.platform_api.permission_check '검토 Actor · workspace.admin · 워크스페이스 · tx'
+  platform.platform_api.permreq_decision_gate -> platform.platform_api.permission_check '검토 Actor · workspace.admin · tx · 본인 결정이면 잠근 역할로 재확인'
+  platform.platform_api.permission_check -> platform.platform_api.survey_load_capability_rows 'tx · Actor · capability'
+  platform.platform_api.permission_check -> platform.platform_api.permreq_explicit_deny 'Actor · capability · 범위 · 권한 행 · 현재 시각 · 레지스트리'
 }
 
 views {
@@ -2926,6 +3575,297 @@ views {
     include platform.platform_api.idempotency
     include platform.platform_api.audit
     include platform.postgresql.idempotency_keys
+    include platform.postgresql.audit_log
+  }
+
+  view permreq_frontend_create {
+    title '내 활동에서 권한 요청 보내기'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.permreq.permreq_create_route
+    include platform.platform_web.permreq.permreq_create_bridge
+    include platform.platform_web.permreq.permreq_create_screen
+    include platform.platform_web.permreq.permreq_create_form
+    include platform.platform_web.permreq.permreq_create_client
+    include platform.platform_web.survey.survey_transport
+    include platform.platform_web.survey.survey_send_request
+    include platform.platform_api.permreq_create_operation
+    include platform.platform_web.survey with { title '공통 HTTP 전송' }
+  }
+
+  view permreq_frontend_detail {
+    title '운영 콘솔에서 단건 검토 상세 열기'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.permreq.permreq_review_route
+    include platform.platform_web.permreq.permreq_review_bridge
+    include platform.platform_web.permreq.permreq_review_screen
+    include platform.platform_web.permreq.permreq_selected_detail
+    include platform.platform_web.permreq.permreq_detail_client
+    include platform.platform_web.survey.survey_transport
+    include platform.platform_web.survey.survey_send_request
+    include platform.platform_api.permreq_detail_operation
+    include platform.platform_web.survey with { title '공통 HTTP 전송' }
+  }
+
+  view permreq_frontend_decision {
+    title '단건 검토 화면에서 결정 보내기'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.permreq.permreq_selected_detail
+    include platform.platform_web.permreq.permreq_decision_detail
+    include platform.platform_web.permreq.permreq_decision_form
+    include platform.platform_web.permreq.permreq_decision_hook
+    include platform.platform_web.permreq.permreq_decision_client
+    include platform.platform_web.survey.survey_transport
+    include platform.platform_web.survey.survey_send_request
+    include platform.platform_api.permreq_decision_operation
+    include platform.platform_web.survey with { title '공통 HTTP 전송' }
+  }
+
+  view permreq_review_drawer {
+    title '검토 서랍과 결정 폼의 표시 조건'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_web.permreq.permreq_selected_detail
+    include platform.platform_web.permreq.permreq_review_state
+    include platform.platform_web.permreq.permreq_decision_detail
+    include platform.platform_web.permreq.permreq_decision_form
+    include platform.platform_web.permreq.permreq_decision_actions
+    include platform.platform_web.finding.feature_detail_drawer
+    include platform.platform_web.finding with { title '공통 상세 서랍' }
+  }
+
+  view permreq_api_service {
+    title 'Fastify 핸들러에서 서비스까지'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_create_operation
+    include platform.platform_api.permreq_create_handler
+    include platform.platform_api.permreq_create_service
+    include platform.platform_api.permreq_detail_operation
+    include platform.platform_api.permreq_detail_handler
+    include platform.platform_api.permreq_detail_service
+    include platform.platform_api.permreq_decision_operation
+    include platform.platform_api.permreq_decision_handler
+  }
+
+  view permreq_create_write {
+    title '요청 쓰기 트랜잭션과 범위 검증'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_create_service
+    include platform.platform_api.lock_recovery
+    include platform.platform_api.lock_owner_actor
+    include platform.platform_api.idempotency
+    include platform.platform_api.permreq_insert_request
+    include platform.platform_api.permreq_validate_scope
+    include platform.platform_api.permission_check
+    include platform.platform_api.permreq_covering_grant
+    include platform.platform_api.permreq_assert_no_deny
+  }
+
+  view permreq_create_tables {
+    title '신청 행, 알림 수신자와 범위 후보'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_insert_request
+    include platform.postgresql.permreq_requests_table
+    include platform.platform_api.permreq_recipients
+    include platform.postgresql.actors
+    include platform.platform_api.permreq_validate_scope
+    include platform.platform_api.permreq_scope_candidates
+    include platform.platform_api.permreq_system_ids
+    include platform.postgresql.managed_systems
+  }
+
+  view permreq_detail_read {
+    title '검토 상세의 읽기 전용 트랜잭션'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_detail_service
+    include platform.platform_api.permreq_review_authority
+    include platform.platform_api.permreq_selected
+    include platform.platform_api.permreq_find_selected
+    include platform.platform_api.permreq_actor_display
+    include platform.platform_api.permreq_detail_common
+    include platform.platform_api.permreq_module_bypass
+    include platform.platform_api.permreq_detail_scope
+    include platform.platform_api.permreq_scope_candidates
+    include platform.platform_api.permreq_detail_actions
+  }
+
+  view permreq_detail_tables {
+    title '검토 상세의 요청·작성자와 연결된 그룹'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_detail_service
+    include platform.platform_api.permreq_selected
+    include platform.platform_api.permreq_find_selected
+    include platform.postgresql.permreq_requests_table
+    include platform.platform_api.permreq_actor_display
+    include platform.postgresql.actors
+    include platform.platform_api.permreq_detail_common
+    include platform.platform_api.permreq_group_origin
+    include platform.postgresql.permreq_groups_table
+  }
+
+  view permreq_source_metadata {
+    title '권한에 따라 반환하는 Task 출처'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_detail_common
+    include platform.platform_api.permreq_task_source
+    include platform.platform_api.task_check_manage
+    include platform.postgresql.task_tasks_table
+    include platform.platform_api.permission_check
+  }
+
+  view permreq_source_voc {
+    title '권한에 따라 반환하는 VOC 출처'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_detail_common
+    include platform.platform_api.permreq_voc_source
+    include platform.platform_api.permreq_voc_read_scope
+    include platform.platform_api.voc_scope_for_capability
+    include platform.platform_api.permreq_voc_visible
+    include platform.postgresql.voc_vocs
+  }
+
+  view permreq_decision_handlers {
+    title '네 결정 핸들러의 서비스 위임'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_decision_handler
+    include platform.platform_api.permreq_approve_service
+    include platform.platform_api.permreq_reject_service
+    include platform.platform_api.permreq_info_service
+    include platform.platform_api.permreq_deny_service
+    include platform.platform_api.permreq_decision_service
+  }
+
+  view permreq_decision_write {
+    title '결정의 공통 쓰기 트랜잭션'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_decision_service
+    include platform.platform_api.lock_recovery
+    include platform.platform_api.permreq_decision_gate
+    include platform.platform_api.permreq_decision_revision
+    include platform.platform_api.permreq_decision_update
+    include platform.postgresql.permreq_requests_table
+  }
+
+  view permreq_decision_approve {
+    title '승인 · 범위 검증과 선행 부여 대체'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_decision_service
+    include platform.platform_api.lock_owner_actor
+    include platform.platform_api.permreq_validate_scope
+    include platform.platform_api.permreq_scope_narrowing
+    include platform.platform_api.permreq_assert_no_deny
+    include platform.platform_api.permreq_grant_writer
+    include platform.postgresql.permission_grants
+  }
+
+  view permreq_decision_deny {
+    title '명시적 거부 · 거부 행 삽입'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_decision_service
+    include platform.platform_api.permreq_deny_insert
+    include platform.postgresql.permission_denies
+    include platform.platform_api.permreq_decision_update
+    include platform.postgresql.permreq_requests_table
+    include platform.platform_api.audit
+  }
+
+  view permreq_decision_review {
+    title '거절과 추가 정보 요청'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_decision_service
+    include platform.platform_api.permreq_review_response
+    include platform.platform_api.permreq_decision_update
+    include platform.postgresql.permreq_requests_table
+    include platform.platform_api.audit
+  }
+
+  view permreq_authorization {
+    title '검토 권한 · workspace.admin'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_detail_service
+    include platform.platform_api.permreq_review_authority
+    include platform.platform_api.permreq_decision_service
+    include platform.platform_api.permreq_decision_gate
+    include platform.platform_api.lock_owner_actor
+    include platform.platform_api.permission_check
+    include platform.platform_api.permreq_explicit_deny
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
+  }
+
+  view permreq_authorization_rows {
+    title '트랜잭션의 권한 행 조회'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permission_check
+    include platform.platform_api.survey_load_capability_rows
+    include platform.platform_api.task_capability_loader
+    include platform.platform_api.permreq_detail_scope
+    include platform.platform_api.task_voc_scope
+    include platform.postgresql.permission_grants
+    include platform.postgresql.permission_denies
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
+    exclude platform.platform_api.permission_check -> platform.platform_api.task_capability_loader
+    include platform.platform_api.survey_load_capability_rows -> platform.platform_api.task_capability_loader with { title 'tx · Actor · capability · 레지스트리' }
+  }
+
+  view permreq_request_eligibility {
+    title '요청 범위별 부여·거부 조회'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_detail_service
+    include platform.platform_api.permreq_covering_grant
+    include platform.platform_api.permreq_active_site_grants
+    include platform.platform_api.permreq_assert_no_deny
+    include platform.platform_api.permreq_overlapping_denies
+    include platform.platform_api.permission_check
+    include platform.postgresql.permission_grants
+    include platform.postgresql.permission_denies
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
+  }
+
+  view permreq_self_approval {
+    title '자체 승인 정책과 워크스페이스 설정'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_detail_service
+    include platform.platform_api.permreq_detail_actions
+    include platform.platform_api.permreq_settings_read
+    include platform.platform_api.permreq_settings_find
+    include platform.platform_api.permreq_decision_service
+    include platform.platform_api.permreq_self_approval_policy
+    include platform.platform_api.permreq_settings_write
+    include platform.platform_api.permreq_settings_lock
+    include platform.postgresql.survey_workspace_settings
+  }
+
+  view permreq_supporting_tables {
+    title '멱등 응답과 권한 요청 감사 기록'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.permreq_create_service
+    include platform.platform_api.permreq_insert_request
+    include platform.platform_api.permreq_decision_service
+    include platform.platform_api.idempotency
+    include platform.postgresql.idempotency_keys
+    include platform.platform_api.audit
     include platform.postgresql.audit_log
   }
 }
