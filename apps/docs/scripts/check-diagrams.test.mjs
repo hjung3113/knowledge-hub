@@ -32,6 +32,16 @@ const taskBackendIds = [
   'task_source_authorization', 'task_source_endpoint_authorization', 'task_replay_authorization', 'task_supporting_tables',
   'task_release_tables', 'task_recovery',
 ];
+const surveyFrontendOperations = {
+  survey_frontend_list: ['survey_list_route', 'list'],
+  survey_frontend_form: ['survey_respond_route', 'form'],
+  survey_frontend_submit: ['survey_respond_route', 'submit'],
+};
+const surveyBackendIds = [
+  'survey_api_service', 'survey_service_read', 'survey_service_write',
+  'survey_read_tables', 'survey_write_tables', 'survey_authorization_admin', 'survey_authorization',
+  'survey_follow_up_filter', 'survey_follow_up_resolution', 'survey_supporting_tables',
+];
 
 function hasDirectedPath({ edges }, entry, operation) {
   const reachable = new Set([entry]);
@@ -86,6 +96,7 @@ test('Finding split keeps the component view coverage and the API handoff', (t) 
     [
       ...frontendIds, ...stepIds, ...Object.keys(vocFrontendOperations), ...vocBackendIds,
       ...Object.keys(taskFrontendOperations), ...taskBackendIds,
+      ...Object.keys(surveyFrontendOperations), ...surveyBackendIds,
       'index', 'platform_containers', 'platform_context',
     ].sort());
 
@@ -183,5 +194,27 @@ test('Task component views connect each frontend path and handler to its API ope
     const operationId = `platform.platform_api.task_${operation}_operation`;
     assert.ok(views.task_api_service.edges.some(({ source, target }) =>
       source === handler && target === operationId), operationId);
+  }
+});
+
+test('Survey component views connect each frontend path and handler to its API operation', (t) => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'survey-views-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const model = fileURLToPath(new URL('../../../atlas/models/platform', import.meta.url));
+  const cli = fileURLToPath(new URL('../node_modules/.bin/likec4', import.meta.url));
+  const outfile = path.join(root, 'platform.json');
+  const result = spawnSync(cli, ['export', 'json', '--skip-layout', model, '-o', outfile], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+  const { views } = JSON.parse(readFileSync(outfile, 'utf8'));
+  for (const id of [...Object.keys(surveyFrontendOperations), ...surveyBackendIds]) {
+    assert.ok(views[id], id);
+  }
+  for (const [id, [entry, operation]] of Object.entries(surveyFrontendOperations)) {
+    const entryId = `platform.platform_web.survey.${entry}`;
+    const handler = `platform.platform_api.survey_${operation}_handler`;
+    const targetId = `platform.platform_api.survey_${operation}_operation`;
+    assert.ok(hasDirectedPath(views[id], entryId, targetId), `${id}: ${entryId} → ${targetId}`);
+    assert.ok(views.survey_api_service.edges.some(({ source, target }) =>
+      source === handler && target === targetId), `${handler} → ${targetId}`);
   }
 });
