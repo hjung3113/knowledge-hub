@@ -3076,6 +3076,138 @@
       "path": "docs/product/features/09-permission-access.md",
       "start_line": 229,
       "end_line": 243
+    },
+    {
+      "ref": "fix1-http-error-handler-12-44",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/lib/http-error-handler.ts#L12-L44",
+      "content_hash": "sha256:bde36681adf12d7cd111fcba162d2937fd1b1700cc7b4dde240ffa51a3e1904f",
+      "path": "apps/platform-api/src/lib/http-error-handler.ts",
+      "start_line": 12,
+      "end_line": 44
+    },
+    {
+      "ref": "fix1-recovery-recorder-49-67",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/dashboard/recorder.ts#L49-L67",
+      "content_hash": "sha256:456551bb4e1e7fd08fd340916714fb5a7346da068e035c3fb99ac1e8b8cc4401",
+      "path": "apps/platform-api/src/modules/dashboard/recorder.ts",
+      "start_line": 49,
+      "end_line": 67
+    },
+    {
+      "ref": "fix1-decision-http-test-742-749",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/__tests__/decision.integration.test.ts#L742-L749",
+      "content_hash": "sha256:370659ca949b74a34c4f2f6e85523be733cba367005793024577783769327f1d",
+      "path": "apps/platform-api/src/modules/permissions/__tests__/decision.integration.test.ts",
+      "start_line": 742,
+      "end_line": 749
+    },
+    {
+      "ref": "fix1-selected-read-http-test-384-393",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/__tests__/selected-read.integration.test.ts#L384-L393",
+      "content_hash": "sha256:14a5f28f2b33220ec7abe43002855f6e8e96c842b55a0ce800ac6544f1c59c8f",
+      "path": "apps/platform-api/src/modules/permissions/__tests__/selected-read.integration.test.ts",
+      "start_line": 384,
+      "end_line": 393
+    },
+    {
+      "ref": "fix1-selected-read-http-test-413-439",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/__tests__/selected-read.integration.test.ts#L413-L439",
+      "content_hash": "sha256:03085e576fed5b07ad8d7e29b337c582c6bcd7cbe89d9d07964110ec23937d25",
+      "path": "apps/platform-api/src/modules/permissions/__tests__/selected-read.integration.test.ts",
+      "start_line": 413,
+      "end_line": 439
+    },
+    {
+      "ref": "fix1-decision-mapper-333-349",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/decision-service.ts#L333-L349",
+      "content_hash": "sha256:a9a0d26cdc888747aae30632171f7b49d19c82295442781bdc5bcd41272b0b4e",
+      "path": "apps/platform-api/src/modules/permissions/decision-service.ts",
+      "start_line": 333,
+      "end_line": 349
+    },
+    {
+      "ref": "fix1-grant-writer-64-88",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/grant-command.ts#L64-L88",
+      "content_hash": "sha256:8188170ca7f9108dbf396e0017b31d0e6fe1d7959739f0978be97a1053bf19e9",
+      "path": "apps/platform-api/src/modules/permissions/grant-command.ts",
+      "start_line": 64,
+      "end_line": 88
+    },
+    {
+      "ref": "fix1-decision-route-817-826",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/routes.ts#L817-L826",
+      "content_hash": "sha256:c86afeb779f4af62b3102b45257504139336f58bebb14b75b43732258f0a9a80",
+      "path": "apps/platform-api/src/modules/permissions/routes.ts",
+      "start_line": 817,
+      "end_line": 826
+    },
+    {
+      "ref": "fix1-fastify-root-533-538",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "apps/platform-api/src/server.ts#L533-L538",
+      "content_hash": "sha256:aa7651d86040ef64d45adae20998932a4bf1c65065a01dd03ee62b7fce1eafb0",
+      "path": "apps/platform-api/src/server.ts",
+      "start_line": 533,
+      "end_line": 538
+    },
+    {
+      "ref": "fix1-decision-form-labels-56-61",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx#L56-L61",
+      "content_hash": "sha256:059fc4bb2be1d7e7fc9a49975ec7a6f7fd23fbd6eec772236f393f8433ba4210",
+      "path": "packages/feature/screens/src/features/admin/permissions/permission-request-decision-form.tsx",
+      "start_line": 56,
+      "end_line": 61
+    },
+    {
+      "ref": "fix1-client-87-109",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/lib/api/client.ts#L87-L109",
+      "content_hash": "sha256:bd784fac932518dec44d89607cd9e3141463a776b1092186cc3c5062eb728579",
+      "path": "packages/feature/screens/src/lib/api/client.ts",
+      "start_line": 87,
+      "end_line": 109
     }
   ]
 }
