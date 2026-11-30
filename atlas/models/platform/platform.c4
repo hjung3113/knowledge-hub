@@ -431,6 +431,7 @@ model {
         }
       }
       survey = component 'Survey' {
+        description '설문 관리 목록과 응답 폼·제출을 묶는 Survey 기능 그룹입니다.'
         style { color trace-frontend; shape browser; border solid; opacity 100% }
         metadata {
           catalogId 'survey_feature'
@@ -499,7 +500,7 @@ model {
             catalogId 'survey_respond_screen'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/surveys/components/participation/SurveyParticipationScreens.tsx#L353-L375
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/surveys/components/participation/SurveyParticipationScreens.tsx#L353-L495
         }
         survey_form_hook = component 'useSurveyRespondentForm' {
           style { color trace-frontend; shape browser }
@@ -1373,7 +1374,16 @@ model {
           catalogId 'survey_readable_systems'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authorization.ts#L47-L64
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authorization.ts#L47-L55
+      }
+      survey_read_decision = component 'surveyReadDecision' {
+        description '명시적 거부를 먼저 유지하고 나머지 Admin 판정을 허용합니다.'
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_read_decision'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authorization.ts#L57-L64
       }
       survey_check_across = component 'checkCapabilityAcross' {
         style { color trace-backend; shape rectangle }
@@ -2151,6 +2161,7 @@ model {
   platform.platform_api.survey_lock_questions_repo -> platform.postgresql.survey_questions_table '워크스페이스 · 설문 UUID · FOR UPDATE'
   platform.platform_api.survey_response_repo -> platform.postgresql.survey_responses_table '응답 행 · ON CONFLICT DO NOTHING'
   platform.platform_api.survey_answers_repo -> platform.postgresql.survey_answers_table '응답·문항 키 · JSONB'
+  platform.platform_api.survey_readable_systems -> platform.platform_api.survey_read_decision 'Actor · 시스템별 권한 판정'
 }
 
 views {
@@ -2853,10 +2864,21 @@ views {
     include platform.platform_api.survey_candidate_systems
     include platform.postgresql.survey_surveys_table
     include platform.platform_api.survey_readable_systems
+    include platform.platform_api.survey_read_decision
+    include platform.platform_api.survey_check_across
+  }
+  view survey_authorization_admin_rows {
+    title '목록 권한 행 조회 · Admin'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
     include platform.platform_api.survey_check_across
     include platform.platform_api.survey_check_across_method
     include platform.platform_api.survey_load_capability_rows
     include platform.platform_api.task_capability_loader
+    include platform.postgresql.permission_grants
+    include platform.postgresql.permission_denies
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
   }
   view survey_authorization {
     title '목록 권한 범위 · Admin 외 역할'

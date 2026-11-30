@@ -40,6 +40,7 @@ const surveyFrontendOperations = {
 const surveyBackendIds = [
   'survey_api_service', 'survey_service_read', 'survey_service_write',
   'survey_read_tables', 'survey_write_tables', 'survey_authorization_admin', 'survey_authorization',
+  'survey_authorization_admin_rows',
   'survey_follow_up_filter', 'survey_follow_up_resolution', 'survey_supporting_tables',
 ];
 
@@ -217,4 +218,29 @@ test('Survey component views connect each frontend path and handler to its API o
     assert.ok(views.survey_api_service.edges.some(({ source, target }) =>
       source === handler && target === targetId), `${handler} → ${targetId}`);
   }
+});
+
+test('Survey Admin authorization shows the explicit-deny decision and both shared permission reads', (t) => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'survey-admin-views-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const model = fileURLToPath(new URL('../../../atlas/models/platform', import.meta.url));
+  const cli = fileURLToPath(new URL('../node_modules/.bin/likec4', import.meta.url));
+  const outfile = path.join(root, 'platform.json');
+  const result = spawnSync(cli, ['export', 'json', '--skip-layout', model, '-o', outfile], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+  const { views } = JSON.parse(readFileSync(outfile, 'utf8'));
+  const api = 'platform.platform_api';
+  const admin = views.survey_authorization_admin;
+  assert.ok(hasDirectedPath(admin, `${api}.survey_readable_systems`, `${api}.survey_read_decision`));
+  assert.ok(hasDirectedPath(admin, `${api}.survey_readable_systems`, `${api}.survey_check_across`));
+
+  const rows = views.survey_authorization_admin_rows;
+  assert.ok(rows);
+  const loader = `${api}.task_capability_loader`;
+  assert.ok(hasDirectedPath(rows, `${api}.survey_check_across`, loader));
+  for (const table of ['permission_grants', 'permission_denies']) {
+    const target = `platform.postgresql.${table}`;
+    assert.ok(rows.edges.some(({ source, target: end }) => source === loader && end === target), target);
+  }
+  assert.ok(rows.edges.every(({ source }) => source !== `${api}.permission_check`));
 });
