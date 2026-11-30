@@ -7,7 +7,8 @@ roles and launches through the shared dispatch scripts, as in conductor-engine's
 ## Flow
 
 - `<base>`: `main`. No release branch; a merge to `main` is the release (no deployment, issue #41).
-- Merge method: merge commit (repo history). The owner grants merges per session.
+- Merge method: squash, through `ship-pr.sh --merge` (history since #74 is squash commits). The owner grants merges per
+  session.
 - Branch prefix: `kimhyojung/kh-<n>-<slug>`. `$MAIN` = `KH_MAIN` = `~/orca/projects/knowledge-hub`. Worktree root:
   `~/orca/workspaces/knowledge-hub/<n>-<slug>`.
 - `<base>` is `main`, so this clone needs `git config workerops.protectedBases none` before the first `ship-pr.sh --merge`.
@@ -43,7 +44,9 @@ Run from the worktree root, each step logged with `exit=$?`:
    the platform clone and confirm the claim. Record them in VERIFY.
 
 **Final head:** CI (`docs-check.yml`) runs steps 1–2; step 4 is host-only and is rerun on any line range the fix round
-changed.
+changed. When CI cannot start (2026-11-30: GitHub Actions billing block, PR #77) and the owner has granted it for the
+wave, run steps 1–3 on the rebased final head and ship with `ship-pr.sh --verified-head <that SHA>`; record the run in
+VERIFY.
 
 ## Browser evidence
 
@@ -71,6 +74,8 @@ Static export served from `apps/docs/out`; no login or roles. Viewports 390 px a
 - Feature pages follow the Finding structure: `overview`, `trace`, `flow`, `erd`, `components` (#67–#70). A feature
   omits a page only with the reason stated on its overview.
 - One pinned platform revision per feature bundle; every cited range is in `atlas/specs/<feature>.json` and its bundle.
+  `validate_docs.py` requires each Git `SourceRef` and each LikeC4 element link to match a bundled range exactly, not
+  just fall inside one (#72); an element link spans the function declaration and its behaviour.
 - MDX uses only allowlisted components; no arbitrary JSX.
 - Release-blocker: a `verified` claim its source does not support, or content that breaks an `AGENTS.md` security gate.
 
