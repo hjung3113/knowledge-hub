@@ -70,9 +70,10 @@ class FindingEvidencePreservationTests(unittest.TestCase):
                 used.update(locators)
 
         # These refs supported the catalog or LikeC4 views before #18.
+        # sdk-detail-drawer-64-88 backs the catalog's verified DetailDrawer node (#92).
         elsewhere = {
             "api-compose", "api-register", "bridge-drawer", "postgres-client",
-            "recovery-capture", "storybook-build", "storybook-deploy", "web-register",
+            "recovery-capture", "sdk-detail-drawer-64-88", "storybook-build", "storybook-deploy", "web-register",
         }
         self.assertEqual(used, set(bundled.values()) - elsewhere)
 

@@ -425,8 +425,7 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-atlas-fix1-list-scope-8-14",
-        "task-scope-15-29",
+        "task-list-scope-8-30",
         "task-components-275"
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
@@ -597,7 +596,7 @@
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
-      "status": "unknown",
+      "status": "verified",
       "evidence_refs": [
         "task-atlas-fix1-voc-endpoint-provider-8-17",
         "task-atlas-fix1-endpoint-pool-725-736",
@@ -605,7 +604,7 @@
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
+      "verified_at": "2026-11-30T00:00:00Z",
       "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
@@ -732,16 +731,17 @@
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
-      "status": "unknown",
+      "status": "verified",
       "evidence_refs": [
         "task-atlas-check-394-426",
         "task-components-280",
         "task-components-275",
-        "task-components-281"
+        "task-components-281",
+        "task-list-scope-8-30"
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
+      "verified_at": "2026-11-30T00:00:00Z",
       "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
@@ -1079,7 +1079,8 @@
       "status": "verified",
       "evidence_refs": [
         "task-components-292",
-        "task-components-297",
+        "task-components-281",
+        "task-scope-from-rows-639-679",
         "task-components-309"
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
@@ -1094,13 +1095,13 @@
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
-      "status": "unknown",
+      "status": "verified",
       "evidence_refs": [
         "task-components-293"
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
+      "verified_at": "2026-11-30T00:00:00Z",
       "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
@@ -1163,7 +1164,8 @@
       },
       "status": "verified",
       "evidence_refs": [
-        "task-components-297",
+        "task-components-281",
+        "task-scope-from-rows-639-679",
         "task-components-298",
         "task-components-299"
       ],
@@ -1985,7 +1987,7 @@
       "to": "task_voc_source_check",
       "description": "Checks the source rule with the VOC reporter and Managed System through the pool-bound service.",
       "from": "task_voc_endpoint_provider",
-      "status": "unknown",
+      "status": "verified",
       "evidence_refs": [
         "task-atlas-fix1-voc-endpoint-provider-8-17",
         "task-atlas-vocauth-68-86",
@@ -1993,7 +1995,7 @@
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
+      "verified_at": "2026-11-30T00:00:00Z",
       "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
@@ -2051,7 +2053,8 @@
       "from": "task_voc_scope",
       "status": "verified",
       "evidence_refs": [
-        "task-components-297",
+        "task-components-281",
+        "task-scope-from-rows-639-679",
         "task-components-309"
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
@@ -2293,17 +2296,17 @@
       "to": "task_capability_loader",
       "description": "Reads permission rows through the pool or the supplied transaction. The Task list can supply its per-read memoizer.",
       "from": "permission_check",
-      "status": "unknown",
+      "status": "verified",
       "evidence_refs": [
         "task-components-275",
         "task-components-312",
-        "task-scope-15-29",
+        "task-list-scope-8-30",
         "task-atlas-fix1-check-pool-603-605",
         "task-atlas-fix1-voc-endpoint-provider-8-17"
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
+      "verified_at": "2026-11-30T00:00:00Z",
       "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
@@ -2312,13 +2315,13 @@
       "to": "permission_grants",
       "description": "Reads unsuperseded managed-system grants by workspace, actor and capability.",
       "from": "task_capability_loader",
-      "status": "unknown",
+      "status": "verified",
       "evidence_refs": [
         "task-atlas-check-394-426"
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
+      "verified_at": "2026-11-30T00:00:00Z",
       "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
@@ -2327,13 +2330,13 @@
       "to": "permission_denies",
       "description": "Reads non-revoked denies by workspace, actor and capability.",
       "from": "task_capability_loader",
-      "status": "unknown",
+      "status": "verified",
       "evidence_refs": [
         "task-atlas-check-394-426"
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
+      "verified_at": "2026-11-30T00:00:00Z",
       "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
@@ -2384,7 +2387,7 @@
       "to": "permission_check",
       "description": "For actors other than the reporter, checks voc.read on the VOC system. The fresh provider uses the pool and PATCH replay passes its transaction.",
       "from": "task_voc_source_check",
-      "status": "unknown",
+      "status": "verified",
       "evidence_refs": [
         "task-atlas-vocauth-68-86",
         "task-atlas-fix1-voc-endpoint-provider-8-17",
@@ -2394,7 +2397,7 @@
       ],
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
+      "verified_at": "2026-11-30T00:00:00Z",
       "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
