@@ -1,0 +1,70 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "DetailDrawer 및 FeatureDetailDrawer 변경 요약",
+  "status": "draft",
+  "source_revision": "afb089ae60715a300f4574175cb859df3f635607",
+  "sections": [
+    {
+      "heading": "FeatureDetailDrawer: insetBodyTop prop 추가",
+      "claims": [
+        {
+          "text": "FeatureDetailDrawer에 선택적 boolean prop `insetBodyTop`이 추가되었습니다. 소스 주석에 따르면 필드나 섹션으로 바로 시작하는 콘텐츠에 SDK 드로어의 상단 inset을 복원하기 위한 옵션입니다.",
+          "source_refs": [
+            "git-featuredetaildrawer-l14-l19"
+          ]
+        },
+        {
+          "text": "`insetBodyTop`이 true이면 detail 탭 본문 래퍼 클래스에 `pt-3`이 추가됩니다. false이거나 지정하지 않으면 기존 클래스(`fo-detail-body flex min-h-0 flex-1 flex-col overflow-y-auto`)가 그대로 유지됩니다.",
+          "source_refs": [
+            "git-featuredetaildrawer-l14-l19"
+          ]
+        },
+        {
+          "text": "`insetBodyTop`은 구조 분해로 분리되므로 나머지 `options`와 함께 DetailDrawer로 전달되지 않습니다. 그 밖의 DetailDrawer 전달 props(title, titleLines, subtitle, headerActions, footer, returnFocusRef, onClose, tabs)는 변경되지 않았습니다.",
+          "source_refs": [
+            "git-featuredetaildrawer-l14-l19"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 포커스 복원 소유권 판정 정리",
+      "claims": [
+        {
+          "text": "effect 내부에 `ownsFocusReturn()` 헬퍼가 추가되었습니다. 이 헬퍼는 `superseded`와 `paused`가 모두 false일 때만 true를 반환합니다.",
+          "source_refs": [
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "cleanup에서 따로 있던 `superseded.current` 검사와 `paused.current` 검사가 `ownsFocusReturn()` 한 번의 호출로 대체되었습니다.",
+          "source_refs": [
+            "detail-drawer-focus-restoration"
+          ]
+        },
+        {
+          "text": "폴백 포커스 계산 방식이 바뀌었습니다. 이전에는 `paneRootById(paneId)`로 구한 `paneRoot`를 `detailFocusFallback`에 넘겼지만, 이제는 `paneId`를 직접 전달하고 cleanup 안의 `paneRoot` 계산은 제거되었습니다.",
+          "source_refs": [
+            "detail-drawer-focus-restoration"
+          ]
+        },
+        {
+          "text": "새 `restoreIfUnclaimed` 함수가 추가되었습니다. 이 함수는 `document.activeElement`가 body 또는 null이고 호출 시점에도 `ownsFocusReturn()`이 true일 때만 `restoreFocus()`를 실행합니다.",
+          "source_refs": [
+            "detail-drawer-focus-restoration"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`restoreIfUnclaimed`가 어디서, 어떤 시점(예: 지연 실행)에 호출되는지는 제공된 발췌에 나타나지 않습니다.",
+    "`detailFocusFallback`이 `paneRoot` 대신 `paneId`를 받도록 시그니처와 내부 동작이 어떻게 바뀌었는지는 확인할 수 없습니다.",
+    "`paneRootById`가 다른 곳에서 여전히 사용되는지는 알 수 없습니다.",
+    "FeatureDetailDrawer 호출부 중 어느 곳이 `insetBodyTop`을 사용하는지는 알 수 없습니다.",
+    "`pt-3`이 SDK 드로어 기본 상단 inset 값과 일치하는지는 소스로 확인되지 않습니다.",
+    "이번 변경에 대응하는 테스트나 Story가 추가·수정되었는지는 제공된 변경 발췌로 확인할 수 없습니다."
+  ],
+  "review_required": true
+}

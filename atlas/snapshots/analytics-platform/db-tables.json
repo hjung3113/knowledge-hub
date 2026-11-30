@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "db_schema",
     "repository": "hjung3113/analytics-platform",
-    "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+    "revision": "afb089ae60715a300f4574175cb859df3f635607",
     "locator": "apps/platform-api/src/db/schema",
     "extraction": "regex over drizzle pgSchema(...).table('name', ...) declarations; views, enums and migration-only objects are not included",
-    "entry_count": 158
+    "entry_count": 160
   },
   "tables": [
     {
@@ -16,17 +16,17 @@
     {
       "schema": "core",
       "table": "analytics_areas",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L459"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L460"
     },
     {
       "schema": "core",
       "table": "api_tokens",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L215"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L216"
     },
     {
       "schema": "core",
       "table": "audit_log",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L252"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L253"
     },
     {
       "schema": "core",
@@ -36,42 +36,42 @@
     {
       "schema": "core",
       "table": "entity_links",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L493"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L494"
     },
     {
       "schema": "core",
       "table": "idempotency_keys",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L591"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L592"
     },
     {
       "schema": "core",
       "table": "managed_systems",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L401"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L402"
     },
     {
       "schema": "core",
       "table": "notifications",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L302"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L303"
     },
     {
       "schema": "core",
       "table": "rate_limits",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L353"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L354"
     },
     {
       "schema": "core",
       "table": "responsibility_default_failures",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L610"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L611"
     },
     {
       "schema": "core",
       "table": "saved_views",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L139"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L140"
     },
     {
       "schema": "core",
       "table": "sessions",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L180"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L181"
     },
     {
       "schema": "core",
@@ -81,7 +81,7 @@
     {
       "schema": "core",
       "table": "teams",
-      "locator": "apps/platform-api/src/db/schema/core.ts#L373"
+      "locator": "apps/platform-api/src/db/schema/core.ts#L374"
     },
     {
       "schema": "core",
@@ -540,13 +540,18 @@
     },
     {
       "schema": "permission",
+      "table": "department_rules",
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L60"
+    },
+    {
+      "schema": "permission",
       "table": "permission_denies",
-      "locator": "apps/platform-api/src/db/schema/permission.ts#L111"
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L150"
     },
     {
       "schema": "permission",
       "table": "permission_grants",
-      "locator": "apps/platform-api/src/db/schema/permission.ts#L60"
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L95"
     },
     {
       "schema": "permission",
@@ -566,7 +571,7 @@
     {
       "schema": "permission",
       "table": "permission_requests",
-      "locator": "apps/platform-api/src/db/schema/permission.ts#L138"
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L177"
     },
     {
       "schema": "platform",
@@ -586,37 +591,42 @@
     {
       "schema": "platform",
       "table": "saved_view_defaults",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L128"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L129"
     },
     {
       "schema": "platform",
       "table": "saved_view_group_members",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L95"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L96"
     },
     {
       "schema": "platform",
       "table": "saved_view_group_shares",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L114"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L115"
     },
     {
       "schema": "platform",
       "table": "saved_view_groups",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L78"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L79"
     },
     {
       "schema": "platform",
       "table": "saved_view_imports",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L147"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L148"
     },
     {
       "schema": "platform",
       "table": "saved_view_people",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L65"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L66"
     },
     {
       "schema": "platform",
       "table": "saved_views",
       "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L22"
+    },
+    {
+      "schema": "platform",
+      "table": "share_snapshots",
+      "locator": "apps/platform-api/src/db/schema/platform-share-snapshots.ts#L5"
     },
     {
       "schema": "platform",

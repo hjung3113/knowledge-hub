@@ -2,7 +2,7 @@
   "catalog_id": "finding-p1",
   "bundle_id": "finding-p1",
   "repository": "hjung3113/analytics-platform",
-  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "revision": "afb089ae60715a300f4574175cb859df3f635607",
   "nodes": [
     {
       "id": "platform",
@@ -17,7 +17,7 @@
         "web-register",
         "api-register"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -33,7 +33,7 @@
       "evidence_refs": [
         "web-register"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -49,7 +49,7 @@
       "evidence_refs": [
         "api-register"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -65,7 +65,7 @@
       "evidence_refs": [
         "postgres-client"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -82,7 +82,7 @@
         "storybook-build",
         "storybook-deploy"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -98,7 +98,7 @@
       "evidence_refs": [
         "analytics-adr"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": null,
       "reason": "The ADR assigns ownership but the pinned apps tree contains no implementation to trace."
@@ -116,7 +116,7 @@
         "web-route",
         "web-register"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -132,7 +132,7 @@
       "evidence_refs": [
         "web-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -148,7 +148,7 @@
       "evidence_refs": [
         "web-page"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -164,7 +164,7 @@
       "evidence_refs": [
         "web-screen"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -180,7 +180,7 @@
       "evidence_refs": [
         "web-list"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -196,7 +196,7 @@
       "evidence_refs": [
         "web-list-shell"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -212,7 +212,7 @@
       "evidence_refs": [
         "web-drawer"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -224,13 +224,14 @@
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "bridge-drawer"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "detail_drawer",
@@ -240,13 +241,14 @@
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "bridge-drawer"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "finding_detail_parts",
@@ -261,7 +263,7 @@
         "web-parts-query",
         "web-parts-render"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -277,7 +279,7 @@
       "evidence_refs": [
         "web-detail"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -294,7 +296,7 @@
         "web-full-detail",
         "web-owner-field"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -310,7 +312,7 @@
       "evidence_refs": [
         "web-controller"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -326,7 +328,7 @@
       "evidence_refs": [
         "web-status"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -342,7 +344,7 @@
       "evidence_refs": [
         "web-owner"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -376,7 +378,7 @@
         "list-route",
         "list-handler"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -392,7 +394,7 @@
       "evidence_refs": [
         "list-handler"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -409,7 +411,7 @@
         "detail-route",
         "detail-handler"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -425,7 +427,7 @@
       "evidence_refs": [
         "detail-handler"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -442,7 +444,7 @@
         "patch-route",
         "patch-handler"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -458,7 +460,7 @@
       "evidence_refs": [
         "patch-handler"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -475,7 +477,7 @@
         "api-compose",
         "api-register"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -492,7 +494,7 @@
         "list-auth",
         "list-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -508,7 +510,7 @@
       "evidence_refs": [
         "detail-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -526,7 +528,7 @@
         "owner-service",
         "status-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -542,7 +544,7 @@
       "evidence_refs": [
         "list-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -558,7 +560,7 @@
       "evidence_refs": [
         "list-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -575,7 +577,7 @@
         "list-recovery-predicate",
         "execution-predicate"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -591,7 +593,7 @@
       "evidence_refs": [
         "detail-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -607,7 +609,7 @@
       "evidence_refs": [
         "source-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -623,7 +625,7 @@
       "evidence_refs": [
         "lock-row"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -639,7 +641,7 @@
       "evidence_refs": [
         "status-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -655,7 +657,7 @@
       "evidence_refs": [
         "status-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -672,7 +674,7 @@
         "owner-validate-call",
         "owner-validate"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -688,7 +690,7 @@
       "evidence_refs": [
         "owner-team"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -700,13 +702,14 @@
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "owner-actor"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "update_owner",
@@ -720,7 +723,7 @@
       "evidence_refs": [
         "owner-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -736,7 +739,7 @@
       "evidence_refs": [
         "lock-recovery"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -754,7 +757,7 @@
         "cache-lookup",
         "cache-insert"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -770,7 +773,7 @@
       "evidence_refs": [
         "audit-insert"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -787,7 +790,7 @@
         "recovery-capture",
         "recovery-finish"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -803,7 +806,7 @@
       "evidence_refs": [
         "survey-recovery"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -819,7 +822,7 @@
       "evidence_refs": [
         "auth-boundary"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -835,7 +838,7 @@
       "evidence_refs": [
         "list-system-candidates"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -847,15 +850,16 @@
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "permission-decision",
         "permission-rows-wrapper",
         "permission-loader"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "highlight_query",
@@ -871,7 +875,7 @@
         "highlight-service",
         "highlight-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -888,7 +892,7 @@
         "list-predicates",
         "list-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": null,
       "reason": "The exact executed SQL and values depend on the request and resolved scope."
@@ -906,7 +910,7 @@
         "findings-schema",
         "findings-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -923,7 +927,7 @@
         "comments-schema",
         "finding-comments-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -940,7 +944,7 @@
         "highlights-schema",
         "evidence-highlights-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -957,7 +961,7 @@
         "audit-schema",
         "audit-log-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -974,7 +978,7 @@
         "cache-schema",
         "idempotency-keys-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -991,7 +995,7 @@
         "links-view",
         "entity-links-app-view"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1008,7 +1012,7 @@
         "workspaces-schema",
         "workspaces-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1025,7 +1029,7 @@
         "actors-schema",
         "actors-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1042,7 +1046,7 @@
         "teams-schema",
         "teams-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1059,7 +1063,7 @@
         "managed-systems-schema",
         "managed-systems-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1076,7 +1080,7 @@
         "analytics-areas-schema",
         "analytics-areas-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1093,7 +1097,7 @@
         "entity-links-schema",
         "entity-links-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1110,7 +1114,7 @@
         "milestones-schema",
         "milestones-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1127,7 +1131,7 @@
         "excerpt-approvals-schema",
         "excerpt-approvals-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1144,7 +1148,7 @@
         "recovery-identities-schema",
         "recovery-identities-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1161,7 +1165,7 @@
         "recovery-history-schema",
         "recovery-history-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1178,7 +1182,7 @@
         "outcome-identities-schema",
         "outcome-identities-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1195,7 +1199,7 @@
         "outcome-history-schema",
         "outcome-history-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1207,14 +1211,15 @@
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "permission-grants-schema",
         "permission-grants-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "permission_denies",
@@ -1229,7 +1234,7 @@
         "permission-denies-schema",
         "permission-denies-table"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1245,7 +1250,7 @@
       "evidence_refs": [
         "api-contract"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1261,7 +1266,7 @@
       "evidence_refs": [
         "comments-adr"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1277,7 +1282,7 @@
       "evidence_refs": [
         "link-adr"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1293,7 +1298,7 @@
       "evidence_refs": [
         "analytics-adr"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1309,7 +1314,7 @@
       "evidence_refs": [
         "rail-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1325,7 +1330,7 @@
       "evidence_refs": [
         "web-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1341,7 +1346,7 @@
       "evidence_refs": [
         "read-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1357,7 +1362,7 @@
       "evidence_refs": [
         "replay-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1373,7 +1378,7 @@
       "evidence_refs": [
         "owner-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1389,7 +1394,7 @@
       "evidence_refs": [
         "status-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     }
@@ -1405,7 +1410,7 @@
       "evidence_refs": [
         "web-register"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1419,7 +1424,7 @@
       "evidence_refs": [
         "api-register"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1433,7 +1438,7 @@
       "evidence_refs": [
         "postgres-client"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1447,7 +1452,7 @@
       "evidence_refs": [
         "storybook-deploy"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1463,7 +1468,7 @@
         "detail-handler",
         "patch-handler"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1478,7 +1483,7 @@
         "api-register",
         "postgres-client"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1493,7 +1498,7 @@
         "web-register",
         "web-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1507,7 +1512,7 @@
       "evidence_refs": [
         "web-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1521,7 +1526,7 @@
       "evidence_refs": [
         "web-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1535,7 +1540,7 @@
       "evidence_refs": [
         "web-page"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1549,7 +1554,7 @@
       "evidence_refs": [
         "web-page"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1563,7 +1568,7 @@
       "evidence_refs": [
         "web-list-shell"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1607,7 +1612,7 @@
       "evidence_refs": [
         "web-screen"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1621,7 +1626,7 @@
       "evidence_refs": [
         "web-drawer"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1635,7 +1640,7 @@
       "evidence_refs": [
         "web-drawer"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1645,13 +1650,14 @@
       "to": "detail_drawer",
       "description": "Places the parts in the shared drawer.",
       "from": "feature_detail_drawer",
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "bridge-drawer"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "finding_detail_parts-calls-use_finding_detail",
@@ -1663,7 +1669,7 @@
       "evidence_refs": [
         "web-parts-query"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1677,7 +1683,7 @@
       "evidence_refs": [
         "web-parts-render"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1691,7 +1697,7 @@
       "evidence_refs": [
         "web-full-detail"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1705,7 +1711,7 @@
       "evidence_refs": [
         "web-owner-field"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1719,7 +1725,7 @@
       "evidence_refs": [
         "web-controller"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1734,7 +1740,7 @@
         "web-list",
         "list-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1749,7 +1755,7 @@
         "api-register",
         "list-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1764,7 +1770,7 @@
         "list-handler",
         "list-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1779,7 +1785,7 @@
         "list-handler",
         "api-compose"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1794,7 +1800,7 @@
         "api-compose",
         "list-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1808,7 +1814,7 @@
       "evidence_refs": [
         "api-contract"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1823,7 +1829,7 @@
         "web-detail",
         "detail-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1838,7 +1844,7 @@
         "api-register",
         "detail-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1853,7 +1859,7 @@
         "detail-handler",
         "detail-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1868,7 +1874,7 @@
         "detail-handler",
         "api-compose"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1883,7 +1889,7 @@
         "api-compose",
         "detail-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1897,7 +1903,7 @@
       "evidence_refs": [
         "api-contract"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1912,7 +1918,7 @@
         "web-status",
         "patch-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1927,7 +1933,7 @@
         "api-register",
         "patch-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1942,7 +1948,7 @@
         "patch-handler",
         "patch-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1957,7 +1963,7 @@
         "patch-handler",
         "api-compose"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1972,7 +1978,7 @@
         "api-compose",
         "patch-transaction"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -1986,7 +1992,7 @@
       "evidence_refs": [
         "api-contract"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2001,7 +2007,7 @@
         "api-register",
         "api-compose"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2016,7 +2022,7 @@
         "web-owner",
         "patch-route"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2030,7 +2036,7 @@
       "evidence_refs": [
         "list-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2044,7 +2050,7 @@
       "evidence_refs": [
         "list-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2058,7 +2064,7 @@
       "evidence_refs": [
         "list-auth"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2072,7 +2078,7 @@
       "evidence_refs": [
         "list-scope"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2086,7 +2092,7 @@
       "evidence_refs": [
         "auth-boundary"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2100,7 +2106,7 @@
       "evidence_refs": [
         "detail-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2114,7 +2120,7 @@
       "evidence_refs": [
         "detail-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2128,7 +2134,7 @@
       "evidence_refs": [
         "detail-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2142,7 +2148,7 @@
       "evidence_refs": [
         "patch-transaction"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2156,7 +2162,7 @@
       "evidence_refs": [
         "patch-transaction"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2170,7 +2176,7 @@
       "evidence_refs": [
         "patch-transaction"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2184,7 +2190,7 @@
       "evidence_refs": [
         "patch-finish"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2198,7 +2204,7 @@
       "evidence_refs": [
         "patch-auth"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2214,7 +2220,7 @@
         "patch-transaction",
         "recovery-capture"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2230,7 +2236,7 @@
         "patch-transaction",
         "survey-recovery"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2244,7 +2250,7 @@
       "evidence_refs": [
         "owner-validate-call"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2258,7 +2264,7 @@
       "evidence_refs": [
         "owner-validate"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2272,7 +2278,7 @@
       "evidence_refs": [
         "owner-validate"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2286,7 +2292,7 @@
       "evidence_refs": [
         "owner-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2301,7 +2307,7 @@
         "status-check",
         "patch-owner-return"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2315,7 +2321,7 @@
       "evidence_refs": [
         "status-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2329,7 +2335,7 @@
       "evidence_refs": [
         "status-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2344,7 +2350,7 @@
         "status-audit",
         "owner-service"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2359,7 +2365,7 @@
         "list-repo",
         "findings-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2376,7 +2382,7 @@
         "list-recovery-predicate",
         "execution-predicate"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2391,7 +2397,7 @@
         "list-predicates",
         "list-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": null,
       "reason": "Static source shows the template and conditional fragments; runtime SQL and bound values were not captured."
@@ -2407,7 +2413,7 @@
         "list-repo",
         "findings-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2424,7 +2430,7 @@
         "list-recovery-predicate",
         "execution-predicate"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2439,7 +2445,7 @@
         "list-predicates",
         "list-repo"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": null,
       "reason": "Static source shows the template and conditional fragments; runtime SQL and bound values were not captured."
@@ -2455,7 +2461,7 @@
         "execution-predicate",
         "links-view"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2470,7 +2476,7 @@
         "list-system-candidates",
         "findings-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2480,16 +2486,17 @@
       "to": "permission_grants",
       "description": "CheckService.checkCapability delegates the permission.permission_grants read through loadCapabilityRows to loadDenyAndGrantRows, or uses supplied rows for a read-only check.",
       "from": "permission_check",
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "permission-decision",
         "permission-rows-wrapper",
         "permission-loader",
         "permission-grants-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "permission_check-reads-permission_denies",
@@ -2497,16 +2504,17 @@
       "to": "permission_denies",
       "description": "CheckService.checkCapability delegates the permission.permission_denies read through loadCapabilityRows to loadDenyAndGrantRows, or uses supplied rows for a read-only check.",
       "from": "permission_check",
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "permission-decision",
         "permission-rows-wrapper",
         "permission-loader",
         "permission-denies-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "find_by_id-reads-findings",
@@ -2519,7 +2527,7 @@
         "detail-repo",
         "findings-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2534,7 +2542,7 @@
         "source-repo",
         "links-view"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2549,7 +2557,7 @@
         "lock-row",
         "findings-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2564,7 +2572,7 @@
         "status-repo",
         "findings-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2579,7 +2587,7 @@
         "status-repo",
         "comments-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2594,7 +2602,7 @@
         "owner-repo",
         "findings-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2609,7 +2617,7 @@
         "owner-team",
         "teams-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2619,14 +2627,15 @@
       "to": "actors",
       "description": "lockWorkspaceActor reads core.actors.",
       "from": "lock_owner_actor",
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "owner-actor",
         "actors-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "audit-writes-audit_log",
@@ -2639,7 +2648,7 @@
         "audit-insert",
         "audit-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2654,7 +2663,7 @@
         "cache-lookup",
         "cache-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2669,7 +2678,7 @@
         "cache-insert",
         "cache-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2684,7 +2693,7 @@
         "recovery-finish",
         "recovery-identities-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2699,7 +2708,7 @@
         "recovery-finish",
         "recovery-identities-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2714,7 +2723,7 @@
         "recovery-finish",
         "recovery-history-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2729,7 +2738,7 @@
         "survey-recovery",
         "outcome-identities-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2744,7 +2753,7 @@
         "survey-recovery",
         "outcome-identities-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2759,7 +2768,7 @@
         "survey-recovery",
         "outcome-history-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2774,7 +2783,7 @@
         "highlight-repo",
         "highlights-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2789,7 +2798,7 @@
         "links-view",
         "entity-links-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2803,7 +2812,7 @@
       "evidence_refs": [
         "findings-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2817,7 +2826,7 @@
       "evidence_refs": [
         "comments-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2831,7 +2840,7 @@
       "evidence_refs": [
         "highlights-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2845,7 +2854,7 @@
       "evidence_refs": [
         "audit-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2859,7 +2868,7 @@
       "evidence_refs": [
         "cache-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2873,7 +2882,7 @@
       "evidence_refs": [
         "links-view"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2887,7 +2896,7 @@
       "evidence_refs": [
         "workspaces-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2901,7 +2910,7 @@
       "evidence_refs": [
         "actors-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2915,7 +2924,7 @@
       "evidence_refs": [
         "teams-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2929,7 +2938,7 @@
       "evidence_refs": [
         "managed-systems-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2943,7 +2952,7 @@
       "evidence_refs": [
         "analytics-areas-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2957,7 +2966,7 @@
       "evidence_refs": [
         "entity-links-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2971,7 +2980,7 @@
       "evidence_refs": [
         "milestones-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2985,7 +2994,7 @@
       "evidence_refs": [
         "excerpt-approvals-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -2999,7 +3008,7 @@
       "evidence_refs": [
         "recovery-identities-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3013,7 +3022,7 @@
       "evidence_refs": [
         "recovery-history-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3027,7 +3036,7 @@
       "evidence_refs": [
         "outcome-identities-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3041,7 +3050,7 @@
       "evidence_refs": [
         "outcome-history-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3051,13 +3060,14 @@
       "to": "permission_grants",
       "description": "Declares permission.permission_grants in the database schema.",
       "from": "postgresql",
-      "status": "verified",
+      "status": "unknown",
       "evidence_refs": [
         "permission-grants-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": "2026-11-26T00:00:00Z"
+      "verified_at": null,
+      "reason": "evidence changed in 2fc1c61..afb089a"
     },
     {
       "id": "postgresql-contains-permission_denies",
@@ -3069,7 +3079,7 @@
       "evidence_refs": [
         "permission-denies-schema"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3083,7 +3093,7 @@
       "evidence_refs": [
         "link-adr"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3097,7 +3107,7 @@
       "evidence_refs": [
         "comments-adr"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3111,7 +3121,7 @@
       "evidence_refs": [
         "analytics-adr"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3125,7 +3135,7 @@
       "evidence_refs": [
         "rail-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3139,7 +3149,7 @@
       "evidence_refs": [
         "web-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3153,7 +3163,7 @@
       "evidence_refs": [
         "read-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3167,7 +3177,7 @@
       "evidence_refs": [
         "read-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3181,7 +3191,7 @@
       "evidence_refs": [
         "replay-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3195,7 +3205,7 @@
       "evidence_refs": [
         "status-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     },
@@ -3209,7 +3219,7 @@
       "evidence_refs": [
         "owner-test"
       ],
-      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
       "verified_at": "2026-11-26T00:00:00Z"
     }
