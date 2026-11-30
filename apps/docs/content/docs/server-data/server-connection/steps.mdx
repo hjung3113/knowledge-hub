@@ -1,7 +1,7 @@
 ---
 title: 단계별 설명
 description: 개선 아이템 목록 조회의 담당 코드, 계약과 응답
-status: draft
+status: reviewed
 feature_bundle: server-path
 source_repository: hjung3113/analytics-platform
 source_revision: afb089ae60715a300f4574175cb859df3f635607
@@ -73,7 +73,7 @@ sequenceDiagram
   <details>
   <summary>근거</summary>
 
-  <EvidenceStatus status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="platform/improvement-items/src/endpoints.ts" lines="L49-L50" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L384-L402" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L485-L493" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L303-L318" />
+  <EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="platform/improvement-items/src/endpoints.ts" lines="L49-L50" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L384-L402" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L324-L327" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/contracts/src/menu/menu-query.ts" lines="L68-L93" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L405-L415" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L425-L427" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L485-L493" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/query/query.ts" lines="L303-L318" />
 
   </details>
 - **계약 · Decided (ADR-0019, Kernel §5).** 메뉴 선언이 권한, 적용 Context, 평가 종류, 한도, 허용 입력 키를 정합니다. 요청은 식별자·투영된 Context·입력으로 구성됩니다. **구현 형식 · Candidate (Kernel §5).** 고정 리비전의 TS 타입과 Zod 스키마 모두 `endpoint`, `context`, `params`를 사용합니다.
@@ -161,7 +161,7 @@ sequenceDiagram
 | --- | --- |
 | 개선 아이템 `improvement.item` | 목록 행과 전체 건수. <details><summary>근거</summary><EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/improvement.ts" lines="L46-L56" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/improvement-items/repositories/item-read.ts" lines="L55-L64" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/improvement-items/repositories/item-read.ts" lines="L130-L170" /></details> |
 | 연결 대상 `improvement.item_target` | 페이지에 들어온 아이템의 연결 대상. <details><summary>근거</summary><EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/improvement.ts" lines="L158-L172" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/improvement-items/repositories/item-read.ts" lines="L93-L104" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/improvement-items/repositories/item-read.ts" lines="L163-L170" /></details> |
-| 사용자 `core.actors` | 담당자의 표시명. <details><summary>근거</summary><EvidenceStatus status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/core.ts" lines="L97-L111" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/improvement-items/repositories/item-read.ts" lines="L55-L64" /></details> |
+| 사용자 `core.actors` | 담당자의 표시명. <details><summary>근거</summary><EvidenceStatus status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/db/schema/core.ts" lines="L97-L111" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/improvement-items/repositories/item-read.ts" lines="L55-L64" /></details> |
 
 - **계약 · Decided (ADR-0153).** 배포에서 라우팅을 선언한 조회는 코어의 범용 연결기를 통해 상류를 읽을 수 있습니다. 개선 아이템 목록 조회의 등록 코드는 위 내장 DB 읽기를 호출합니다. 배포 경로는 [공개 코드와 사내 코드의 경계](/docs/server-data/server-connection/boundary/)에 있습니다.
 
@@ -234,7 +234,7 @@ export async function listItems(tx: Tx, q: ItemListQuery): Promise<Page<ItemRow>
    <details>
    <summary>근거</summary>
 
-   <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md" lines="L15-L22" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/integration/in-house-rollout.md" lines="L85-L90" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/menu-dispatch/declared-endpoints.ts" lines="L97-L116" status="unknown" />
+   <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/adr/0156-core-server-checks-the-bundle-against-a-built-menu-snapshot.md" lines="L15-L22" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/integration/in-house-rollout.md" lines="L85-L90" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="apps/platform-api/src/modules/menu-dispatch/declared-endpoints.ts" lines="L97-L116" />
 
    </details>
 

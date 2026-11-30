@@ -1,7 +1,7 @@
 ---
 title: 패널 만들기
 description: 차트 틀, 표, 상세 서랍, 데이터 신뢰와 순서 트랙을 조립하는 법
-status: draft
+status: reviewed
 feature_bundle: menu-guide
 source_repository: hjung3113/analytics-platform
 source_revision: afb089ae60715a300f4574175cb859df3f635607
@@ -12,7 +12,7 @@ source_revision: afb089ae60715a300f4574175cb859df3f635607
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="AGENTS.md" lines="L23-L28" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/adr/0052-rich-content-stays-in-the-sdk.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" status="unknown" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="AGENTS.md" lines="L23-L28" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/adr/0052-rich-content-stays-in-the-sdk.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" />
 
 </details>
 
@@ -23,30 +23,30 @@ source_revision: afb089ae60715a300f4574175cb859df3f635607
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L10-L22" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L149-L160" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L157-L254" status="unknown" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L10-L22" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L149-L160" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L157-L254" />
 
 </details>
 
-**지점 선택과 실행.** 계약(Decided, §16)과 구현에서 차트 틀(`AnalysisChartFrame`)은 조작 가능한 지점을 한 번 클릭하면 선택합니다. 메뉴는 `nextAnalysisPointDrill.level` 또는 `analysisSelectionOutput`이 가리키는 집합(`shape: 'set'`) 출력의 `selection.drillLevel`을 다음 단계의 키에 맞추고 그 단계에 하나 이상의 `bases`를 선언합니다. 두 값이 있으면 명시한 `nextAnalysisPointDrill.level`이 우선합니다. 플랫폼 차트에서 메뉴를 열 권한이 있고 현재 경로가 유효하며 `zoomOnly`가 꺼져 있으면 결과를 나눌 축을 고를 수 있습니다. 더블클릭·차트의 Enter·‘선택 지점 실행’으로 유한한 값이 있는 막대 지점을 실행하고 다음 단계에 넘길 값이 있으면 기준 목록을 엽니다. 목록을 여는 조건을 충족하지 않으면 `pointActivation.onActivate`를 호출하고, `pointActivation`이 없으면 설정된 `onPointClick`을 호출합니다. `pointActivation.on`은 소스 호환용 필드입니다.
+**지점 선택과 실행.** 계약(Decided, §16)과 구현에서 차트 틀(`AnalysisChartFrame`)은 조작 가능한 지점을 한 번 클릭하면 선택합니다. 메뉴는 `nextAnalysisPointDrill.level` 또는 메뉴 패널에 선언한 집합(`shape: 'set'`) 출력의 `selection.drillLevel`을 다음 단계의 키에 맞추고 그 단계에 하나 이상의 `bases`를 선언합니다. 명시한 `nextAnalysisPointDrill.level`이 우선합니다. `analysisSelectionOutput`이 인스턴스 출력으로 해석되는 차트에서 기준 목록을 열려면 `nextAnalysisPointDrill.level`을 명시합니다. 플랫폼 차트에서 메뉴를 열 권한이 있고 현재 경로가 유효하며 `zoomOnly`가 꺼져 있으면 결과를 나눌 축을 고를 수 있습니다. 더블클릭·차트의 Enter·‘선택 지점 실행’으로 유한한 값이 있는 막대 지점을 실행하고 다음 단계에 넘길 값이 있으면 기준 목록을 엽니다. 목록을 여는 조건을 충족하지 않으면 `pointActivation.onActivate`를 호출하고, `pointActivation`이 없으면 설정된 `onPointClick`을 호출합니다. `pointActivation.on`은 소스 호환용 필드입니다.
 
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L149-L156" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L236-L239" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1066-L1083" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L354-L376" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L627-L631" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L666-L679" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1326-L1326" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1623-L1625" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L149-L156" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L236-L239" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1066-L1083" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L354-L381" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L259-L264" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/kernel/src/context/analysisSelection.ts" lines="L107-L128" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1629-L1636" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L627-L631" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L666-L679" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1326-L1326" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L1623-L1625" />
 
 </details>
 
-- **확대(Zoom).** SDK는 그림의 보이는 범위를 조절합니다. 메뉴가 어떤 축과 데이터를 그릴지 정합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L33" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L498-L514" status="unknown" />
+- **확대(Zoom).** SDK는 그림의 보이는 범위를 조절합니다. 메뉴가 어떤 축과 데이터를 그릴지 정합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L33" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L498-L514" />
 - **구간 선택(Brush).** SDK는 구간을 선택하고 요약합니다. 메뉴는 시간축에서 전역 기간에 적용할 수 있는지와 선택 후 추가 동작을 선언합니다.
 
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L10-L16" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L381-L385" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L150-L156" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L241-L255" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L10-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L381-L385" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L150-L156" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L241-L255" />
 
   </details>
-- **비교(Compare).** 메뉴가 비교 기능과 이전 기간 시리즈를 제공합니다. 구현에서 SDK는 비교 시리즈가 있고 기능이 켜져 있을 때 비교를 제공합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L375-L383" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L428-L469" status="unknown" />
-- **주석(Annotate).** SDK는 주석 조작을 제공하며 메뉴는 기능을 선언합니다. 구현은 기능 선언과 분석 접근 가능 여부를 확인합니다. 영구 주석은 저장 포트가 필요합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L375-L381" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L349-L395" status="unknown" />
+- **비교(Compare).** 메뉴가 비교 기능과 이전 기간 시리즈를 제공합니다. 구현에서 SDK는 비교 시리즈가 있고 기능이 켜져 있을 때 비교를 제공합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L375-L383" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L428-L469" />
+- **주석(Annotate).** SDK는 주석 조작을 제공하며 메뉴는 기능을 선언합니다. 구현은 기능 선언과 분석 접근 가능 여부를 확인합니다. 영구 주석은 저장 포트가 필요합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/chart.md" lines="L375-L381" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/chart/AnalysisChartFrame.tsx" lines="L349-L395" />
 
 **구현 예시 · HW Time.** 로그 탐색의 시퀀스는 아래의 순서 트랙을 씁니다. 차트 틀 예시는 HW Time 추세 패널입니다. 메뉴가 행으로 선 시리즈를 만들고 초 단위 표시를 넘기며, 이 범주 차트에서는 기간 적용을 끕니다.
 
@@ -64,7 +64,7 @@ function TrendChart({ chartId, title, description, data, fillMin }: { chartId: s
 
 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="menus/mars/hw-time/src/shared/panels/TrendPanel.tsx" lines="L50-L58" />
 
-**구현 예시 · 사이클타임.** 이 메뉴는 manifest에서 `compare`와 `annotate`를 켜고, 아래 차트에 현재 기간과 이전 기간의 시리즈를 전달합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="menus/mars/analytics/src/index.ts" lines="L44-L49" status="unknown" />
+**구현 예시 · 사이클타임.** 이 메뉴는 manifest에서 `compare`와 `annotate`를 켜고, 아래 차트에 현재 기간과 이전 기간의 시리즈를 전달합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="menus/mars/analytics/src/index.ts" lines="L44-L49" />
 
 
 ```tsx
@@ -90,7 +90,7 @@ function TrendChart({ chartId, title, description, data, fillMin }: { chartId: s
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/components.md" lines="L425-L439" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="menus/AGENTS.md" lines="L14-L16" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/table/PlatformDataTable.tsx" lines="L244-L321" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="menus/log-dev/log-analysis/src/pages/LogExplorer.tsx" lines="L194-L196" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="docs/contract/components.md" lines="L425-L439" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="menus/AGENTS.md" lines="L14-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="packages/sdk/components/src/table/PlatformDataTable.tsx" lines="L244-L321" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="afb089ae60715a300f4574175cb859df3f635607" path="menus/log-dev/log-analysis/src/pages/LogExplorer.tsx" lines="L194-L196" />
 
 </details>
 
