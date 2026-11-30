@@ -137,6 +137,56 @@ class InspectTests(unittest.TestCase):
         return export_bundle(self.hub / f"atlas/specs/{name}.json", self.repo, self.hub / SNAPSHOTS,
                              self.hub / f"atlas/bundles/{name}.json", policy_path=self.hub / POLICY)
 
+    def block_move_fixture(self, head_block, new_path="block.ts"):
+        anchor = "".join(f"retained line {i}\n" for i in range(30))
+        original = write(self.repo, "block.ts", "cited start\ncited end\n" + anchor)
+        self.base = commit(self.repo, "add cited block before the anchor")
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS,
+                          storybook_index=self.path / "stories.json",
+                          storybook_fetched_at="2026-11-24T00:00:00Z", storybook_deployment="1")
+        if new_path != "block.ts":
+            original.rename(self.repo / new_path)
+        write(self.repo, new_path, anchor + head_block)
+        head = commit(self.repo, "move cited block after the anchor")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        self.spec("block", [locator("cited-block", "block.ts", 1, 2)])
+        return head
+
+    def assert_block_relocated(self, head, new_locator):
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, self.path / "result", BATCH)
+        document, = impact["documents"]
+        source, = document["sources"]
+        self.assertEqual(source["classification"], "moved")
+        self.assertEqual(source["new"]["locator"], new_locator)
+        self.assertEqual(source["old"]["content_hash"], source["new"]["content_hash"])
+        self.assertEqual(impact["decision"], "skip")
+
+    def assert_block_missing(self, head):
+        out = self.path / "result"
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        document, = impact["documents"]
+        source, = document["sources"]
+        self.assertEqual(source["classification"], "missing")
+        self.assertIsNone(source["new"])
+        self.assertEqual(impact["decision"], "hold")
+        self.assertEqual({path.name for path in out.iterdir()}, {"impact.json", "summary.md"})
+
+    def test_unique_block_move_relocates_git_range(self):
+        head = self.block_move_fixture("cited start\ncited end\n")
+        self.assert_block_relocated(head, "block.ts#L31-L32")
+
+    def test_duplicated_block_move_holds_for_missing_git_range(self):
+        head = self.block_move_fixture("cited start\ncited end\n" * 2)
+        self.assert_block_missing(head)
+
+    def test_edited_block_move_holds_for_missing_git_range(self):
+        head = self.block_move_fixture("cited start\nedited end\n")
+        self.assert_block_missing(head)
+
+    def test_block_move_inside_renamed_file_relocates_git_range(self):
+        head = self.block_move_fixture("cited start\ncited end\n", new_path="renamed.ts")
+        self.assert_block_relocated(head, "renamed.ts#L31-L32")
+
     def test_inspect_requires_explicit_directory_baseline_for_fixtures(self):
         with self.assertRaisesRegex(ValueError, "no Git metadata.*--directory-baseline"):
             inspect_from_baseline(self.repo, REPOSITORY, self.head, self.hub, self.path / "out", BATCH)
@@ -678,6 +728,22 @@ export function register(app) {
             "  }\n}\nviews {\n  view index {\n    include *\n  }\n}\n"
         ))
         return page
+
+    def test_likec4_repins_verified_link_to_moved_block(self):
+        self.block_move_fixture("cited start\ncited end\n")
+        (self.hub / "atlas/specs/block.json").unlink()
+        self.likec4_fixture("block.ts", 1)
+        self.spec("review", [locator("edit", "edited.ts", 2)])
+        write(self.repo, "edited.ts", "prefix\nupdated again\nstay\nend\n")
+        head = commit(self.repo, "change independent cited evidence to trigger publish")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        original = (self.hub / PLATFORM_MODEL).read_text()
+        out = self.path / "result"
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "publish")
+        self.assertEqual((out / "tree" / PLATFORM_MODEL).read_text(), original.replace(
+            f"{self.base}/block.ts#L1", f"{head}/block.ts#L31",
+        ))
 
     def test_publish_repins_likec4_citation_with_the_page(self):
         page = self.likec4_fixture("rename.ts", 2)
