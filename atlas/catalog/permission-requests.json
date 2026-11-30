@@ -1,0 +1,3367 @@
+{
+  "catalog_id": "permreq_components",
+  "bundle_id": "permission-requests-p1",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "nodes": [
+    {
+      "id": "permreq_feature",
+      "kind": "feature",
+      "title": "권한 요청",
+      "description": "내 활동의 요청 보내기와 운영 콘솔의 단건 검토 화면을 묶습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "activity-50-56",
+        "access-18-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_route",
+      "kind": "route",
+      "title": "/permission-requests",
+      "description": "내 활동의 권한 요청 메뉴입니다. 노출 조건은 platform:view이며 PermissionRequests를 지연 로드합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "activity-50-56",
+        "permreq-components-index-1-3"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_bridge",
+      "kind": "component",
+      "title": "PermissionRequests",
+      "description": "FeatureBridge에 신청 화면을 연결합니다. 메뉴 파라미터의 그룹·capability·관리 시스템과 검증된 복귀 경로를 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permissionrequests-7-24"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_screen",
+      "kind": "screen",
+      "title": "PermissionRequestsScreen",
+      "description": "요청 화면이 초기 capability·관리 시스템·복귀 경로로 키를 만들어 신청 폼을 마운트합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permissionrequestsscreen-121-129"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_form",
+      "kind": "component",
+      "title": "NewRequestForm",
+      "description": "단건 capability 또는 Site·공정 요청 본문을 구성합니다. 유효한 제출에서 mutation을 호출하고 같은 본문의 재시도에는 키를 재사용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permissionrequestsscreen-141-332",
+        "permreq-components-permissionrequestsscreen-197-230",
+        "permreq-components-permissionrequestsscreen-273-301"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_client",
+      "kind": "component",
+      "title": "createPermissionRequest",
+      "description": "신청 본문과 idempotencyKey 옵션으로 POST를 호출하고 응답을 검증합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-client-68-83"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_route",
+      "kind": "route",
+      "title": "/operations/permission-request-review",
+      "description": "운영 콘솔의 권한 요청 검토 메뉴입니다. console:access와 추가 features:access를 요구하며 FeaturePermissionRequests를 지연 로드합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "access-18-25",
+        "permreq-components-index-1-6"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_bridge",
+      "kind": "component",
+      "title": "FeaturePermissionRequests",
+      "description": "FeatureScreenPage에 권한 요청 검토를 연결하고 host drawer 렌더러와 autoSelect=false를 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-featurepermissionrequests-9-13",
+        "permreq-components-featurepermissionrequests-5-6"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_screen",
+      "kind": "screen",
+      "title": "PermissionRequestsScreen (검토)",
+      "description": "행 선택을 해당 요청 ID로 처리합니다. 선택에 batch_id가 없을 때 단건 상세를 엽니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permission-requests-screen-34-148",
+        "trace-reviewlist-73-84"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_selected_detail",
+      "kind": "component",
+      "title": "SelectedPermissionRequestDetail",
+      "description": "선택한 ID와 취소 신호로 상세를 조회합니다. 성공한 마운트 후 조회에서 검토 상태와 상세를 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-selected-permission-request-detail-47-126",
+        "permreq-components-selected-permission-request-detail-65-73"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_client",
+      "kind": "component",
+      "title": "fetchPermissionRequestAdminDetail",
+      "description": "요청 ID로 검토 상세 GET을 호출하고 선택적 AbortSignal을 넘깁니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-adminclient-144-153"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_detail",
+      "kind": "component",
+      "title": "PermissionRequestDetail",
+      "description": "검토 상태와 요청을 결정 폼에 전달합니다. 요청이 pending 또는 needs_more_info이고 allowed_actions가 하나 이상이면 host drawer의 결정 푸터를 만듭니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permission-request-detail-25-173",
+        "permreq-components-permission-request-detail-138-154",
+        "permreq-components-permission-decision-actions-3-6"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_form",
+      "kind": "component",
+      "title": "PermissionRequestDecisionForm",
+      "description": "pending 또는 needs_more_info이고 allowed_actions가 하나 이상일 때 폼이 표시됩니다. allowed_actions로 선택지를 제한하고 scope.read의 deny를 제외합니다. 제출 시 ID·리비전·사유·멱등 키를 넘깁니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permission-request-decision-form-120-504",
+        "permreq-components-permission-decision-actions-3-6",
+        "permreq-components-permission-request-decision-form-362-411",
+        "trace-review-488-500"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_hook",
+      "kind": "component",
+      "title": "useDecidePermissionRequest",
+      "description": "단건 분기에서 ID·결정·사유·멱등 키·검토 리비전과 선택적 자체 승인·만료·범위를 클라이언트 함수에 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-usedecidepermissionrequest-37-85"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_client",
+      "kind": "component",
+      "title": "decidePermissionRequest",
+      "description": "URL에 요청 ID와 결정 접미사를 넣습니다. 본문에 expected_revision과 입력값에 따라 추가 정보 요청의 note 또는 다른 결정의 reason을 담습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permission-admin-102-142"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_state",
+      "kind": "component",
+      "title": "usePermissionReviewState",
+      "description": "선택 상세의 ID·리비전으로 검토 키를 구성합니다. 외부에서 갱신된 리비전과 자기 결정 응답을 구분해 이전 작성 내용을 처리합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-selected-permission-request-detail-13-45",
+        "permreq-components-selected-permission-request-detail-65-73"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_actions",
+      "kind": "component",
+      "title": "hasPermissionDecisionActions",
+      "description": "상태가 pending 또는 needs_more_info이고 allowed_actions가 하나 이상인지 확인합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permission-decision-actions-3-6",
+        "permreq-components-permission-request-decision-form-297-300",
+        "permreq-components-permission-request-detail-162-172"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "feature_detail_drawer",
+      "kind": "component",
+      "title": "FeatureDetailDrawer",
+      "description": "전달받은 상세 슬롯과 닫기 동작을 호스트 서랍에 연결합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-featuredetaildrawer-1-20",
+        "permreq-components-featurepermissionrequests-5-6"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_transport",
+      "kind": "component",
+      "title": "apiRequest",
+      "description": "메서드·경로·요청 옵션을 전송 함수에 넘기고 성공 JSON을 스키마로 검사합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-client-233-259"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_send_request",
+      "kind": "component",
+      "title": "sendRequest",
+      "description": "쿠키와 선택적 취소 신호를 사용합니다. 변경 요청에 Idempotency-Key를 설정하고 본문을 JSON으로 직렬화해 전송합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-client-87-118"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_operation",
+      "kind": "api_operation",
+      "title": "POST /permission-requests",
+      "description": "세션·워크스페이스 가드와 신청 본문 스키마를 적용합니다. 제한 설정이 있으면 mutation 경로 그룹에서 인증된 세션(Actor) 버킷(워크스페이스·Actor)당 분당 10회입니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-routes-264-302",
+        "trace-tiers-23-36",
+        "trace-server-644-657",
+        "trace-server-449-503",
+        "trace-server-525-531"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_handler",
+      "kind": "handler",
+      "title": "Fastify create handler",
+      "description": "Actor·신청 본문과 선택적 멱등 키를 createRequest에 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-routes-272-302"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_operation",
+      "kind": "api_operation",
+      "title": "GET /permissions/requests/:id",
+      "description": "세션·워크스페이스 가드와 UUID 경로 스키마를 적용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-routes-449-471"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_handler",
+      "kind": "handler",
+      "title": "Fastify detail handler",
+      "description": "세션의 Actor 문맥과 요청 UUID를 adminDetail에 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-routes-458-471",
+        "permreq-components-routes-449-452"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_operation",
+      "kind": "api_operation",
+      "title": "POST /permissions/requests/:id/{approve|reject|need-more-info|deny}",
+      "description": "네 결정 접미사를 등록합니다. 제한 설정이 있으면 sensitive 경로 그룹에서 인증된 세션(Actor) 버킷(워크스페이스·Actor)당 분당 5회입니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-routes-746-826",
+        "trace-tiers-23-36",
+        "trace-server-644-657",
+        "trace-server-449-503",
+        "trace-server-525-531"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_handler",
+      "kind": "handler",
+      "title": "Fastify decision handler",
+      "description": "접미사별 스키마로 본문을 검증하고 UUID·Actor·본문·선택적 멱등 키를 해당 결정 메서드로 넘깁니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-routes-796-826",
+        "trace-routes-746-788"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_service",
+      "kind": "use_case",
+      "title": "createRequest",
+      "description": "등록된 capability와 민감 권한 사유를 확인합니다. 트랜잭션에서 복구 잠금과 Actor 잠금을 건 뒤 새 요청을 실행하거나 멱등 응답을 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-request-278-319"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_insert_request",
+      "kind": "component",
+      "title": "insertRequest",
+      "description": "잠긴 트랜잭션에서 대상·역할·만료와 기존 접근을 검증합니다. pending 행을 삽입하고 감사 및 Admin 역할 수신자를 처리한 뒤 revision 1을 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-request-service-132-276",
+        "trace-request-141-181",
+        "trace-request-183-228",
+        "trace-request-232-275"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "lock_recovery",
+      "kind": "component",
+      "title": "lockRecoveryCommand",
+      "description": "워크스페이스를 키로 쓰는 트랜잭션 advisory lock을 잡습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-recoverlock-4-9"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "lock_owner_actor",
+      "kind": "component",
+      "title": "lockWorkspaceActor",
+      "description": "워크스페이스와 Actor ID로 행을 잠그고 Role Level과 Actor 유형을 검증합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-actors-64-82"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_recipients",
+      "kind": "component",
+      "title": "listWorkspaceAdminActorIds",
+      "description": "같은 워크스페이스에 속한 admin 역할의 Actor ID를 읽습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-actors-41-47"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_validate_scope",
+      "kind": "component",
+      "title": "validateSupportedScope",
+      "description": "Site·공정 형식과 카탈로그를 검증합니다. 관리 시스템 계열은 지원하는 범위와 수신자 역할을 검사하며 일반 workspace.admin 요청과 객체 권한을 막습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-supported-scope-policy-110-174",
+        "permreq-components-site-scope-policy-19-39"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_scope_candidates",
+      "kind": "component",
+      "title": "supportedScopeCandidates",
+      "description": "선언 capability와 지정된 워크스페이스 전용 capability에는 광역 후보를 반환합니다. 나머지 해당 capability에는 워크스페이스의 관리 시스템별 후보를 구합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-scope-45-95"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_system_ids",
+      "kind": "component",
+      "title": "allManagedSystemIds",
+      "description": "워크스페이스에서 보관되지 않은 관리 시스템 ID를 읽습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-read-projections-9-17",
+        "trace-scope-45-95"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_assert_no_deny",
+      "kind": "component",
+      "title": "assertNoOverlappingDeny",
+      "description": "요청 범위와 겹치는 철회되지 않은 거부가 있으면 conflict.capability_already_denied를 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-deny-overlap-30-41"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_overlapping_denies",
+      "kind": "component",
+      "title": "overlappingDenies",
+      "description": "워크스페이스·Actor·capability가 같은 철회되지 않은 거부를 조회합니다. 시스템 요청은 광역 또는 같은 시스템 거부로 제한합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-deny-overlap-8-28"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_covering_grant",
+      "kind": "component",
+      "title": "findCoveringSiteGrant",
+      "description": "같은 Site의 활성 광역 부여 또는 같은 공정의 활성 부여를 찾습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-site-scope-policy-85-89",
+        "permreq-components-site-scope-policy-76-84"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_active_site_grants",
+      "kind": "component",
+      "title": "activeSiteGrants",
+      "description": "같은 워크스페이스와 Actor의 scope.read Site·공정 부여 중 철회·대체되지 않고 만료되지 않은 행을 읽습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-site-scope-policy-76-84",
+        "permreq-components-site-scope-policy-85-89"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service",
+      "kind": "use_case",
+      "title": "adminDetail",
+      "description": "반복 가능 읽기 읽기 전용 트랜잭션에서 workspace.admin을 먼저 확인한 뒤 선택 요청을 읽습니다. 요청 범위와 상태·정책에 따라 검토 DTO를 구성합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-selected-read-service-172-346",
+        "permreq-components-selected-read-service-172-186",
+        "permreq-components-selected-read-service-314-346"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_authority",
+      "kind": "component",
+      "title": "reviewAuthority",
+      "description": "현재 검토 Actor의 workspace.admin을 상세 트랜잭션으로 확인합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-selected-read-service-60-62",
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_selected",
+      "kind": "component",
+      "title": "selected",
+      "description": "선택 행이 없으면 not_found.record를 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-selected-read-service-52-56",
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_find_selected",
+      "kind": "component",
+      "title": "findSelected",
+      "description": "요청 ID와 Actor의 워크스페이스로 조회합니다. 검토 상세는 owner=false라 요청자 일치 조건을 추가하지 않습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-selected-read-service-37-50",
+        "permreq-components-selected-read-service-52-56",
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_actor_display",
+      "kind": "component",
+      "title": "findWorkspaceActorDisplay",
+      "description": "워크스페이스와 요청자 ID로 Actor를 조회해 검증된 ID·Role Level·표시 이름을 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-actor-lookup-85-109",
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_common",
+      "kind": "component",
+      "title": "common",
+      "description": "선택 요청 행의 permissionGroupId와 요청 출처를 사용해 그룹과 출처 요약을 구성합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-selected-read-service-91-124",
+        "trace-read-187-242",
+        "permreq-components-selected-read-service-314-342"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_group_origin",
+      "kind": "component",
+      "title": "permissionGroupOrigin",
+      "description": "연결된 그룹 ID가 있을 때 같은 워크스페이스의 그룹 ID·이름을 조회합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-group-59-64",
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_source",
+      "kind": "component",
+      "title": "permissionTaskSourceSummary",
+      "description": "user 역할에는 빈 요약을 반환합니다. 그 외 허용 역할에서는 같은 워크스페이스의 Task를 읽고 시스템의 checkFindingManage 통과 시 ID·표시 ID·상태를 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-task-8-42",
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_check_manage",
+      "kind": "component",
+      "title": "checkFindingManage",
+      "description": "requireElevatedRole 경로에서 Admin은 통과하고 Developer는 대상 시스템의 finding.manage를 확인합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-authorization-80-99",
+        "trace-task-8-42"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_voc_source",
+      "kind": "component",
+      "title": "permissionVocSourceSummary",
+      "description": "같은 워크스페이스에서 VOC를 읽습니다. 가시성 검사를 통과한 경우 ID·표시 ID·제보자용 상태를 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-voc-8-38",
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_voc_read_scope",
+      "kind": "component",
+      "title": "actorReadScope",
+      "description": "읽기 트랜잭션에서 현재 Actor의 거부를 반영한 voc.read 범위를 구합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-authorization-92-94",
+        "permreq-components-permission-source-projection-20-37"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_voc_visible",
+      "kind": "component",
+      "title": "isVocVisibleToActor",
+      "description": "VOC의 주 관리 시스템이 읽기 범위에 있거나 현재 Actor가 제보자일 때 공개합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-authorization-141-147",
+        "permreq-components-permission-source-projection-20-37"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_scope",
+      "kind": "component",
+      "title": "CheckService.capabilityScope",
+      "description": "워크스페이스가 일치할 때 전달받은 트랜잭션으로 요청자의 capability 범위를 계산합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-check-service-260-271",
+        "permreq-components-selected-read-service-260-267"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_scope",
+      "kind": "component",
+      "title": "resolveCapabilityScope",
+      "description": "토큰 정책으로 거부하면 빈 범위를, 요청자가 Admin이고 우회 정책이 always이면 전체 범위를 즉시 반환합니다. 조기 반환하지 않을 때만 권한 행을 읽고 철회·만료와 거부를 반영합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-check-service-600-653",
+        "permreq-components-selected-read-service-260-267",
+        "permreq-components-capabilities-132-133"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_scope_admin_return",
+      "kind": "domain_concept",
+      "title": "Admin · 전체 범위 조기 반환",
+      "description": "토큰 정책을 통과한 요청자의 현재 역할이 Admin이고 capability의 adminModuleBypass가 always이면 권한 행을 읽기 전에 kind: all을 반환합니다. finding.read와 finding.manage가 이 정책을 사용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-check-service-608-610",
+        "permreq-components-capabilities-132-133",
+        "trace-read-187-242",
+        "permreq-components-selected-read-service-260-267"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_module_bypass",
+      "kind": "component",
+      "title": "applyAdminModuleBypass",
+      "description": "요청자의 역할과 capability 메타데이터에 따라 상위 모듈의 Admin 예외 규칙을 적용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-check-service-681-704",
+        "permreq-components-selected-read-service-244-259"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_actions",
+      "kind": "domain_concept",
+      "title": "allowed_actions",
+      "description": "pending·needs_more_info가 아니면 선택지가 없습니다. 열린 선언 제거 요청은 reject만, Site·공정은 reject·need_more_info와 카탈로그에 있고 자체 승인 정책이 허용할 때 approve를 냅니다. 관리 시스템 계열의 열린 요청은 reject·need_more_info·deny와 승인 후보가 있고 겹치는 deny가 없으며 자체 승인이 금지되지 않은 경우에 approve를 냅니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-read-187-242",
+        "permreq-components-selected-read-service-301-342",
+        "permreq-components-selected-read-service-187-342"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service",
+      "kind": "use_case",
+      "title": "decide",
+      "description": "트랜잭션에서 복구 잠금과 workspace.admin 확인, 요청자 잠금 및 필요한 권한 재확인 후 멱등 재응답 또는 새 결정을 처리합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-84-474",
+        "trace-decision-98-137",
+        "trace-decision-464-474"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_approve_service",
+      "kind": "component",
+      "title": "approveRequest",
+      "description": "ID·Actor·결정 본문·선택적 멱등 키를 공통 decide에 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-538-543",
+        "trace-routes-746-788"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_reject_service",
+      "kind": "component",
+      "title": "rejectRequest",
+      "description": "ID·Actor·결정 본문·선택적 멱등 키를 공통 decide에 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-544-549",
+        "trace-routes-746-788"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_info_service",
+      "kind": "component",
+      "title": "needMoreInfoRequest",
+      "description": "ID·Actor·결정 본문·선택적 멱등 키를 공통 decide에 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-550-555",
+        "trace-routes-746-788"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_deny_service",
+      "kind": "component",
+      "title": "denyRequest",
+      "description": "ID·Actor·결정 본문·선택적 멱등 키를 공통 decide에 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-556-561",
+        "trace-routes-746-788"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_gate",
+      "kind": "domain_concept",
+      "title": "workspace.admin 재확인",
+      "description": "멱등 재응답 전 workspace.admin을 확인합니다. 본인 결정이면 요청자 행을 잠근 뒤 그 역할로 capability를 다시 확인합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-decision-98-137"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_revision",
+      "kind": "domain_concept",
+      "title": "상태·리비전 잠금",
+      "description": "같은 워크스페이스의 요청을 잠급니다. pending 또는 needs_more_info 상태이고 expected_revision이 일치해야 변경합니다. 제거된 선언 capability는 reject만 처리합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-142-181",
+        "trace-decision-79-82",
+        "permreq-components-decision-service-79-181"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_update",
+      "kind": "domain_concept",
+      "title": "요청 상태·리비전 저장",
+      "description": "approve는 approved, need-more-info는 needs_more_info, reject와 deny는 rejected로 저장합니다. 리비전을 1 올리고 갱신 시각을 기록합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "decision-service-323-331",
+        "trace-decision-382-386",
+        "permreq-components-decision-service-323-386"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_self_approval_policy",
+      "kind": "domain_concept",
+      "title": "자체 승인 정책",
+      "description": "승인은 설정을 잠급니다. 자체 승인 금지면 거부하고 허용된 자체 승인에는 self_approval을 요구합니다. 타인 승인에는 이 증빙을 허용하지 않습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-188-215"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_settings_read",
+      "kind": "component",
+      "title": "getResolvedWorkspaceSettings",
+      "description": "상세의 정책을 읽습니다. 설정 행이 없으면 자체 승인 기본값 allowed를 사용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-service-48-60",
+        "permreq-components-service-22-24",
+        "permreq-components-selected-read-service-314-319"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_settings_find",
+      "kind": "component",
+      "title": "findWorkspaceSettings",
+      "description": "주어진 워크스페이스의 설정 행 하나를 읽습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-settings-36-48",
+        "permreq-components-service-48-60"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_settings_write",
+      "kind": "component",
+      "title": "getResolvedWorkspaceSettingsForUpdate",
+      "description": "승인 트랜잭션에 잠긴 설정 행의 자체 승인 정책을 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-service-62-73",
+        "permreq-components-decision-service-188-215"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_settings_lock",
+      "kind": "component",
+      "title": "ensureAndLockWorkspaceSettings",
+      "description": "해당 워크스페이스의 기본 행이 없으면 삽입하고 설정 행을 FOR UPDATE로 잠급니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-settings-50-68",
+        "permreq-components-service-62-73"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_grant_writer",
+      "kind": "component",
+      "title": "writePermissionGrant",
+      "description": "같은 워크스페이스·Actor·capability·범위의 미철회·미대체 부여를 잠급니다. 활성 선행 부여는 충돌, 만료된 선행 부여는 대체 표시 후 새 행을 삽입합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-grant-command-15-98",
+        "trace-decision-333-350"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_scope_narrowing",
+      "kind": "component",
+      "title": "assertScopeNarrowing",
+      "description": "Site·공정 승인은 같은 Site로 제한합니다. Site에서 공정으로 좁힐 수 있고 기존 공정을 이동할 수 없습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-site-41-47",
+        "permreq-components-decision-service-246-266"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_approval_managed_system_check",
+      "kind": "domain_concept",
+      "title": "승인 관리 시스템 검증",
+      "description": "granted_managed_system_id를 지정하면 요청에 특정 관리 시스템이 있는 경우 그 ID를 변경하거나 범위를 넓힐 수 없습니다. 이후 승인 범위와 잠근 요청자 역할을 검증합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-267-296"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_deny_insert",
+      "kind": "domain_concept",
+      "title": "명시적 거부 추가",
+      "description": "scope.read는 명시적 거부에서 제외합니다. 거부 가능한 요청은 요청자·capability·관리 시스템·사유·검토 Actor로 거부 행을 삽입합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-351-366",
+        "permreq-components-decision-service-178-181",
+        "permreq-components-decision-service-223-228"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_response",
+      "kind": "domain_concept",
+      "title": "거절·추가 정보 요청 입력 검증",
+      "description": "reject는 공백 제거 후 비어 있지 않은 reason, need-more-info는 공백 제거 후 비어 있지 않은 note를 요구합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-decision-service-186-235"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_check",
+      "kind": "component",
+      "title": "CheckService.checkCapability",
+      "description": "토큰과 워크스페이스 조건을 확인합니다. 전달된 트랜잭션에서 권한 행을 읽고 해당 Actor·capability·범위로 판정합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-check-service-220-243"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_load_capability_rows",
+      "kind": "component",
+      "title": "loadCapabilityRows",
+      "description": "호출에서 전달된 tx로 capability별 deny·grant 조회를 위임합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-check-service-216-218",
+        "permreq-components-check-service-220-243"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_capability_loader",
+      "kind": "component",
+      "title": "loadDenyAndGrantRows",
+      "description": "워크스페이스·Actor·capability의 미철회 deny와 관리 시스템 계열의 미대체 grant를 읽고 현재 역할에 따라 부여를 제외합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-check-service-394-426",
+        "permreq-components-check-service-374-392"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_explicit_deny",
+      "kind": "component",
+      "title": "decideFromRows",
+      "description": "워크스페이스 전체 또는 같은 관리 시스템의 명시적 거부를 직접 부여와 역할 확인보다 먼저 처리합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-check-service-508-548",
+        "permreq-components-check-service-220-243"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency",
+      "kind": "component",
+      "title": "runIdempotent",
+      "description": "Actor와 키로 잠그고 같은 해시의 저장된 응답을 재사용합니다. 처음 처리한 성공 응답을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-idempotency-service-144-175",
+        "permreq-components-idempotency-service-88-107",
+        "permreq-components-idempotency-service-109-142"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit",
+      "kind": "component",
+      "title": "auditService.record",
+      "description": "이벤트 유형과 상세 스키마를 검증해 트랜잭션에 감사 행을 추가합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-audit-service-43-61",
+        "permreq-components-audit-service-39-62"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_requests_table",
+      "kind": "db_table",
+      "title": "permission.permission_requests",
+      "description": "워크스페이스·요청자·요청 범위·선택적 그룹·출처·상태·리비전을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-pschema-138-172"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_groups_table",
+      "kind": "db_table",
+      "title": "permission.permission_groups",
+      "description": "워크스페이스별로 그룹 ID·이름·유형·소유자·보관 시각을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-pschema-29-45"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "actors",
+      "kind": "db_table",
+      "title": "core.actors",
+      "description": "워크스페이스·Actor ID·역할·표시 이름을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-core-97-105",
+        "permreq-components-core-97-122"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_grants",
+      "kind": "db_table",
+      "title": "permission.permission_grants",
+      "description": "부여의 대상, capability, 범위, 만료와 철회·대체 상태를 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-permission-60-72",
+        "permreq-components-permission-60-92"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_denies",
+      "kind": "db_table",
+      "title": "permission.permission_denies",
+      "description": "Actor·capability·범위·철회 정보를 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-pschema-111-125"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_workspace_settings",
+      "kind": "db_table",
+      "title": "core.workspace_settings",
+      "description": "워크스페이스별 자체 승인 설정을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-core-62-90"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_tasks_table",
+      "kind": "db_table",
+      "title": "task.tasks",
+      "description": "Task의 워크스페이스, 표시 ID, 상태와 주 관리 시스템을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-task-63-90",
+        "permreq-components-permission-source-projection-22-29"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_vocs",
+      "kind": "db_table",
+      "title": "voc.vocs",
+      "description": "VOC의 워크스페이스, 표시 ID, 제보자용 상태, 주 관리 시스템과 제보자 정보를 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-voc-53-87",
+        "permreq-components-permission-source-projection-20-28"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "managed_systems",
+      "kind": "db_table",
+      "title": "core.managed_systems",
+      "description": "워크스페이스의 관리 시스템과 보관 시각을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "trace-core-401-412",
+        "permreq-components-read-projections-9-17"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency_keys",
+      "kind": "db_table",
+      "title": "core.idempotency_keys",
+      "description": "Actor·키와 요청 해시, 응답 상태·본문을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-core-591-602"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit_log",
+      "kind": "db_table",
+      "title": "core.audit_log",
+      "description": "요청 전송·결정의 이벤트 및 상세 데이터를 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-core-249-255",
+        "permreq-components-core-249-278"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "voc_scope_for_capability",
+      "kind": "component",
+      "title": "actorScopeForCapability",
+      "description": "voc.read에 대해 Actor의 접근 범위를 도메인 Scope로 변환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permreq-components-scope-service-38-48",
+        "permreq-components-authorization-92-94"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "permreq_feature-contains-permreq_create_route",
+      "kind": "contains",
+      "to": "permreq_create_route",
+      "description": "내 활동 · 권한 요청",
+      "from": "permreq_feature",
+      "evidence_refs": [
+        "activity-50-56"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_feature-contains-permreq_review_route",
+      "kind": "contains",
+      "to": "permreq_review_route",
+      "description": "운영 콘솔 · 권한 요청 검토",
+      "from": "permreq_feature",
+      "evidence_refs": [
+        "access-18-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_route-renders-permreq_create_bridge",
+      "kind": "renders",
+      "to": "permreq_create_bridge",
+      "description": "권한 요청 메뉴 · 지연 로드",
+      "from": "permreq_create_route",
+      "evidence_refs": [
+        "activity-50-56"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_bridge-renders-permreq_create_screen",
+      "kind": "renders",
+      "to": "permreq_create_screen",
+      "description": "초기 capability · 시스템 · 그룹 · 검증된 복귀 경로",
+      "from": "permreq_create_bridge",
+      "evidence_refs": [
+        "permreq-components-permissionrequests-7-24"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_screen-renders-permreq_create_form",
+      "kind": "renders",
+      "to": "permreq_create_form",
+      "description": "신청 화면 props",
+      "from": "permreq_create_screen",
+      "evidence_refs": [
+        "permreq-components-permissionrequestsscreen-121-129"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_form-calls-permreq_create_client",
+      "kind": "calls",
+      "to": "permreq_create_client",
+      "description": "단건 또는 Site·공정 본문 · idempotencyKey",
+      "from": "permreq_create_form",
+      "evidence_refs": [
+        "permreq-components-permissionrequestsscreen-197-230"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_route-renders-permreq_review_bridge",
+      "kind": "renders",
+      "to": "permreq_review_bridge",
+      "description": "권한 요청 검토 메뉴 · 지연 로드",
+      "from": "permreq_review_route",
+      "evidence_refs": [
+        "access-18-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_bridge-renders-permreq_review_screen",
+      "kind": "renders",
+      "to": "permreq_review_screen",
+      "description": "autoSelect=false · host drawer 렌더러",
+      "from": "permreq_review_bridge",
+      "evidence_refs": [
+        "permreq-components-featurepermissionrequests-5-13"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_screen-renders-permreq_selected_detail",
+      "kind": "renders",
+      "to": "permreq_selected_detail",
+      "description": "단건 선택 · 요청 ID",
+      "from": "permreq_review_screen",
+      "evidence_refs": [
+        "trace-reviewlist-73-84"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_selected_detail-calls-permreq_detail_client",
+      "kind": "calls",
+      "to": "permreq_detail_client",
+      "description": "요청 ID · AbortSignal",
+      "from": "permreq_selected_detail",
+      "evidence_refs": [
+        "permreq-components-selected-permission-request-detail-65-73"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_selected_detail-renders-permreq_decision_detail",
+      "kind": "renders",
+      "to": "permreq_decision_detail",
+      "description": "조회 성공 · 상세 DTO · 검토 상태",
+      "from": "permreq_selected_detail",
+      "evidence_refs": [
+        "permreq-components-selected-permission-request-detail-65-125"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_selected_detail-calls-permreq_review_state",
+      "kind": "calls",
+      "to": "permreq_review_state",
+      "description": "조회한 단건 상세 또는 빈 목록",
+      "from": "permreq_selected_detail",
+      "evidence_refs": [
+        "permreq-components-selected-permission-request-detail-65-73"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_detail-calls-permreq_decision_actions",
+      "kind": "calls",
+      "to": "permreq_decision_actions",
+      "description": "요청 상태 · allowed_actions · drawer 푸터 조건",
+      "from": "permreq_decision_detail",
+      "evidence_refs": [
+        "permreq-components-permission-request-detail-162-172",
+        "permreq-components-permission-decision-actions-3-6"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_form-calls-permreq_decision_actions",
+      "kind": "calls",
+      "to": "permreq_decision_actions",
+      "description": "요청 상태 · allowed_actions · 폼 표시 조건",
+      "from": "permreq_decision_form",
+      "evidence_refs": [
+        "permreq-components-permission-request-decision-form-297-300",
+        "permreq-components-permission-request-decision-form-424-430",
+        "permreq-components-permission-decision-actions-3-6"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_detail-renders-feature_detail_drawer",
+      "kind": "renders",
+      "to": "feature_detail_drawer",
+      "description": "renderDetail 경유 · 제목 · 본문 · 푸터 · requestClose",
+      "from": "permreq_decision_detail",
+      "evidence_refs": [
+        "permreq-components-permission-request-detail-162-173",
+        "permreq-components-featurepermissionrequests-5-6"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_detail-renders-permreq_decision_form",
+      "kind": "renders",
+      "to": "permreq_decision_form",
+      "description": "상세 DTO · 요청 ID와 리비전을 포함한 키",
+      "from": "permreq_decision_detail",
+      "evidence_refs": [
+        "permreq-components-permission-request-detail-138-154"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_form-calls-permreq_decision_hook",
+      "kind": "calls",
+      "to": "permreq_decision_hook",
+      "description": "요청 ID · expectedRevision · 결정 · 사유 · idempotencyKey",
+      "from": "permreq_decision_form",
+      "evidence_refs": [
+        "permreq-components-permission-request-decision-form-362-411",
+        "permreq-components-permission-request-decision-form-253-277"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_hook-calls-permreq_decision_client",
+      "kind": "calls",
+      "to": "permreq_decision_client",
+      "description": "단건 · ID · action · reason · 키 · 리비전 · 승인 옵션",
+      "from": "permreq_decision_hook",
+      "evidence_refs": [
+        "permreq-components-usedecidepermissionrequest-37-85"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_client-calls-survey_transport",
+      "kind": "calls",
+      "to": "survey_transport",
+      "description": "POST · 신청 본문 · idempotencyKey",
+      "from": "permreq_create_client",
+      "evidence_refs": [
+        "trace-client-68-83"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_client-calls-survey_transport",
+      "kind": "calls",
+      "to": "survey_transport",
+      "description": "GET · 요청 ID · 선택적 signal",
+      "from": "permreq_detail_client",
+      "evidence_refs": [
+        "trace-adminclient-144-153"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_client-calls-survey_transport",
+      "kind": "calls",
+      "to": "survey_transport",
+      "description": "POST · 결정 접미사 · expected_revision · idempotencyKey",
+      "from": "permreq_decision_client",
+      "evidence_refs": [
+        "permreq-components-permission-admin-102-142"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_survey_transport-calls-survey_send_request",
+      "kind": "calls",
+      "to": "survey_send_request",
+      "description": "메서드 · 경로 · 요청 옵션",
+      "from": "survey_transport",
+      "evidence_refs": [
+        "permreq-components-client-233-259"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_survey_send_request-calls-permreq_create_operation",
+      "kind": "calls",
+      "to": "permreq_create_operation",
+      "description": "POST · 신청 JSON · Idempotency-Key",
+      "from": "survey_send_request",
+      "evidence_refs": [
+        "permreq-components-client-87-118",
+        "trace-client-68-83"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_survey_send_request-calls-permreq_detail_operation",
+      "kind": "calls",
+      "to": "permreq_detail_operation",
+      "description": "GET · 요청 ID · 쿠키",
+      "from": "survey_send_request",
+      "evidence_refs": [
+        "permreq-components-client-87-118",
+        "trace-adminclient-144-153"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_survey_send_request-calls-permreq_decision_operation",
+      "kind": "calls",
+      "to": "permreq_decision_operation",
+      "description": "POST · 결정 JSON · Idempotency-Key",
+      "from": "survey_send_request",
+      "evidence_refs": [
+        "permreq-components-client-87-118",
+        "permreq-components-permission-admin-102-142"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_handler-implements-permreq_create_operation",
+      "kind": "implements",
+      "to": "permreq_create_operation",
+      "description": "Fastify 경로 구현",
+      "from": "permreq_create_handler",
+      "evidence_refs": [
+        "trace-routes-264-302"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_handler-implements-permreq_detail_operation",
+      "kind": "implements",
+      "to": "permreq_detail_operation",
+      "description": "Fastify 경로 구현",
+      "from": "permreq_detail_handler",
+      "evidence_refs": [
+        "trace-routes-449-471"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_handler-implements-permreq_decision_operation",
+      "kind": "implements",
+      "to": "permreq_decision_operation",
+      "description": "Fastify 경로 구현",
+      "from": "permreq_decision_handler",
+      "evidence_refs": [
+        "trace-routes-746-826"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_handler-calls-permreq_create_service",
+      "kind": "calls",
+      "to": "permreq_create_service",
+      "description": "Actor · 신청 본문 · 선택적 멱등 키",
+      "from": "permreq_create_handler",
+      "evidence_refs": [
+        "permreq-components-routes-272-301"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_handler-calls-permreq_detail_service",
+      "kind": "calls",
+      "to": "permreq_detail_service",
+      "description": "Actor · 요청 UUID",
+      "from": "permreq_detail_handler",
+      "evidence_refs": [
+        "trace-routes-449-471"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_handler-calls-permreq_approve_service",
+      "kind": "calls",
+      "to": "permreq_approve_service",
+      "description": "approve · Actor · UUID · 검증 본문 · 선택적 멱등 키",
+      "from": "permreq_decision_handler",
+      "evidence_refs": [
+        "permreq-components-routes-756-763",
+        "trace-routes-790-826"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_approve_service-calls-permreq_decision_service",
+      "kind": "calls",
+      "to": "permreq_decision_service",
+      "description": "Actor · UUID · action=approve · 본문 · 옵션",
+      "from": "permreq_approve_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-538-543"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_handler-calls-permreq_reject_service",
+      "kind": "calls",
+      "to": "permreq_reject_service",
+      "description": "reject · Actor · UUID · 검증 본문 · 선택적 멱등 키",
+      "from": "permreq_decision_handler",
+      "evidence_refs": [
+        "permreq-components-routes-764-771",
+        "trace-routes-790-826"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_reject_service-calls-permreq_decision_service",
+      "kind": "calls",
+      "to": "permreq_decision_service",
+      "description": "Actor · UUID · action=reject · 본문 · 옵션",
+      "from": "permreq_reject_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-544-549"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_handler-calls-permreq_info_service",
+      "kind": "calls",
+      "to": "permreq_info_service",
+      "description": "need-more-info · Actor · UUID · 검증 본문 · 선택적 멱등 키",
+      "from": "permreq_decision_handler",
+      "evidence_refs": [
+        "permreq-components-routes-772-779",
+        "trace-routes-790-826"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_info_service-calls-permreq_decision_service",
+      "kind": "calls",
+      "to": "permreq_decision_service",
+      "description": "Actor · UUID · action=need_more_info · 본문 · 옵션",
+      "from": "permreq_info_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-550-555"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_handler-calls-permreq_deny_service",
+      "kind": "calls",
+      "to": "permreq_deny_service",
+      "description": "deny · Actor · UUID · 검증 본문 · 선택적 멱등 키",
+      "from": "permreq_decision_handler",
+      "evidence_refs": [
+        "permreq-components-routes-780-787",
+        "trace-routes-790-826"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_deny_service-calls-permreq_decision_service",
+      "kind": "calls",
+      "to": "permreq_decision_service",
+      "description": "Actor · UUID · action=deny · 본문 · 옵션",
+      "from": "permreq_deny_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-556-561"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_service-calls-lock_recovery",
+      "kind": "calls",
+      "to": "lock_recovery",
+      "description": "tx · 워크스페이스",
+      "from": "permreq_create_service",
+      "evidence_refs": [
+        "permreq-components-request-service-304-319"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_service-calls-lock_owner_actor",
+      "kind": "calls",
+      "to": "lock_owner_actor",
+      "description": "tx · 워크스페이스 · 요청자 Actor",
+      "from": "permreq_create_service",
+      "evidence_refs": [
+        "permreq-components-request-service-304-319"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_service-calls-idempotency",
+      "kind": "calls",
+      "to": "idempotency",
+      "description": "키가 있을 때 · tx · Actor · 키 · 해시 · 실행 콜백",
+      "from": "permreq_create_service",
+      "evidence_refs": [
+        "permreq-components-request-service-302-319"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_create_service-calls-permreq_insert_request",
+      "kind": "calls",
+      "to": "permreq_insert_request",
+      "description": "새 요청 · tx · Actor · 본문 · capability · 레지스트리",
+      "from": "permreq_create_service",
+      "evidence_refs": [
+        "permreq-components-request-service-304-319"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_insert_request-calls-permreq_validate_scope",
+      "kind": "calls",
+      "to": "permreq_validate_scope",
+      "description": "tx · 요청 범위 · capability · 요청자 역할",
+      "from": "permreq_insert_request",
+      "evidence_refs": [
+        "permreq-components-request-service-132-155"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_insert_request-calls-permreq_covering_grant",
+      "kind": "calls",
+      "to": "permreq_covering_grant",
+      "description": "Site·공정 · tx · 워크스페이스 · 요청자 · 범위",
+      "from": "permreq_insert_request",
+      "evidence_refs": [
+        "permreq-components-request-service-156-175"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_insert_request-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "관리 시스템 계열 · 요청자 · capability · 요청 범위 · tx",
+      "from": "permreq_insert_request",
+      "evidence_refs": [
+        "permreq-components-request-service-156-175"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_insert_request-calls-permreq_assert_no_deny",
+      "kind": "calls",
+      "to": "permreq_assert_no_deny",
+      "description": "관리 시스템 계열 · tx · 요청자 · capability · 요청 범위",
+      "from": "permreq_insert_request",
+      "evidence_refs": [
+        "permreq-components-request-service-156-181"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_insert_request-writes-permreq_requests_table",
+      "kind": "writes",
+      "to": "permreq_requests_table",
+      "description": "pending 행 삽입 · 결과 ID와 생성 시각",
+      "from": "permreq_insert_request",
+      "evidence_refs": [
+        "trace-request-183-228"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_insert_request-calls-permreq_recipients",
+      "kind": "calls",
+      "to": "permreq_recipients",
+      "description": "알림 대상 · tx · 워크스페이스",
+      "from": "permreq_insert_request",
+      "evidence_refs": [
+        "permreq-components-request-service-255-265"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_insert_request-calls-audit",
+      "kind": "calls",
+      "to": "audit",
+      "description": "tx · permission_requested · 요청 ID · revision 1",
+      "from": "permreq_insert_request",
+      "evidence_refs": [
+        "permreq-components-request-service-235-255"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_recipients-reads-actors",
+      "kind": "reads",
+      "to": "actors",
+      "description": "같은 워크스페이스 · admin 역할의 ID",
+      "from": "permreq_recipients",
+      "evidence_refs": [
+        "trace-actors-41-47",
+        "permreq-components-request-service-255-265"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_lock_owner_actor-reads-actors",
+      "kind": "reads",
+      "to": "actors",
+      "description": "같은 워크스페이스 · Actor ID · FOR UPDATE",
+      "from": "lock_owner_actor",
+      "evidence_refs": [
+        "trace-actors-64-82"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_validate_scope-calls-permreq_scope_candidates",
+      "kind": "calls",
+      "to": "permreq_scope_candidates",
+      "description": "관리 시스템 계열 · tx · 워크스페이스 · capability",
+      "from": "permreq_validate_scope",
+      "evidence_refs": [
+        "permreq-components-supported-scope-policy-110-174"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_scope_candidates-calls-permreq_system_ids",
+      "kind": "calls",
+      "to": "permreq_system_ids",
+      "description": "시스템별 후보 분기 · tx · 워크스페이스",
+      "from": "permreq_scope_candidates",
+      "evidence_refs": [
+        "trace-scope-45-95"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_system_ids-reads-managed_systems",
+      "kind": "reads",
+      "to": "managed_systems",
+      "description": "워크스페이스 · 보관되지 않은 시스템 ID",
+      "from": "permreq_system_ids",
+      "evidence_refs": [
+        "permreq-components-read-projections-9-17",
+        "trace-scope-45-95"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_assert_no_deny-calls-permreq_overlapping_denies",
+      "kind": "calls",
+      "to": "permreq_overlapping_denies",
+      "description": "tx · 워크스페이스 · Actor · capability · 관리 시스템 ID",
+      "from": "permreq_assert_no_deny",
+      "evidence_refs": [
+        "permreq-components-deny-overlap-30-41"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_overlapping_denies-reads-permission_denies",
+      "kind": "reads",
+      "to": "permission_denies",
+      "description": "같은 워크스페이스·Actor·capability · 미철회 · 겹치는 범위",
+      "from": "permreq_overlapping_denies",
+      "evidence_refs": [
+        "permreq-components-deny-overlap-8-28"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_covering_grant-calls-permreq_active_site_grants",
+      "kind": "calls",
+      "to": "permreq_active_site_grants",
+      "description": "tx · 워크스페이스 · Actor",
+      "from": "permreq_covering_grant",
+      "evidence_refs": [
+        "permreq-components-site-scope-policy-85-89"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_active_site_grants-reads-permission_grants",
+      "kind": "reads",
+      "to": "permission_grants",
+      "description": "scope.read · 활성 Site·공정 부여",
+      "from": "permreq_active_site_grants",
+      "evidence_refs": [
+        "permreq-components-site-scope-policy-76-84",
+        "permreq-components-site-scope-policy-85-89"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_review_authority",
+      "kind": "calls",
+      "to": "permreq_review_authority",
+      "description": "상세 조회 전 · tx · 검토 Actor",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_selected",
+      "kind": "calls",
+      "to": "permreq_selected",
+      "description": "권한 확인 후 · tx · Actor · 요청 ID · owner=false",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_selected-calls-permreq_find_selected",
+      "kind": "calls",
+      "to": "permreq_find_selected",
+      "description": "tx · Actor · ID · owner=false",
+      "from": "permreq_selected",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-37-56",
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_find_selected-reads-permreq_requests_table",
+      "kind": "reads",
+      "to": "permreq_requests_table",
+      "description": "요청 ID · 검토자의 워크스페이스",
+      "from": "permreq_find_selected",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-37-56",
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_actor_display",
+      "kind": "calls",
+      "to": "permreq_actor_display",
+      "description": "tx · 워크스페이스 · 요청 행의 requesterActorId",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_actor_display-reads-actors",
+      "kind": "reads",
+      "to": "actors",
+      "description": "워크스페이스와 요청자 ID · ID·표시 이름·역할",
+      "from": "permreq_actor_display",
+      "evidence_refs": [
+        "permreq-components-actor-lookup-85-109",
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_detail_common",
+      "kind": "calls",
+      "to": "permreq_detail_common",
+      "description": "tx · 검토 Actor · 선택 요청 행",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "trace-read-187-242",
+        "permreq-components-selected-read-service-314-342"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_common-calls-permreq_group_origin",
+      "kind": "calls",
+      "to": "permreq_group_origin",
+      "description": "tx · 워크스페이스 · 요청 행의 permissionGroupId",
+      "from": "permreq_detail_common",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_group_origin-reads-permreq_groups_table",
+      "kind": "reads",
+      "to": "permreq_groups_table",
+      "description": "연결된 그룹 · 같은 워크스페이스의 ID·이름",
+      "from": "permreq_group_origin",
+      "evidence_refs": [
+        "trace-group-59-64",
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_common-calls-permreq_task_source",
+      "kind": "calls",
+      "to": "permreq_task_source",
+      "description": "Task 출처 ID가 있을 때 · tx · CheckService · 검토 Actor",
+      "from": "permreq_detail_common",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_source-reads-task_tasks_table",
+      "kind": "reads",
+      "to": "task_tasks_table",
+      "description": "admin·developer 역할 · 같은 워크스페이스와 출처 ID",
+      "from": "permreq_task_source",
+      "evidence_refs": [
+        "trace-task-8-42",
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_source-calls-task_check_manage",
+      "kind": "calls",
+      "to": "task_check_manage",
+      "description": "Task 발견 시 · 주 관리 시스템 · requireElevatedRole=true · tx",
+      "from": "permreq_task_source",
+      "evidence_refs": [
+        "trace-task-8-42"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_check_manage-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "Developer · finding.manage",
+      "from": "task_check_manage",
+      "evidence_refs": [
+        "permreq-components-authorization-80-99",
+        "trace-task-8-42"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_common-calls-permreq_voc_source",
+      "kind": "calls",
+      "to": "permreq_voc_source",
+      "description": "VOC 출처 ID가 있을 때 · tx · 검토 Actor",
+      "from": "permreq_detail_common",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_voc_source-reads-voc_vocs",
+      "kind": "reads",
+      "to": "voc_vocs",
+      "description": "같은 워크스페이스와 출처 ID",
+      "from": "permreq_voc_source",
+      "evidence_refs": [
+        "trace-voc-8-38",
+        "permreq-components-selected-read-service-91-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_voc_source-calls-permreq_voc_read_scope",
+      "kind": "calls",
+      "to": "permreq_voc_read_scope",
+      "description": "VOC 발견 시 · tx · 검토 Actor",
+      "from": "permreq_voc_source",
+      "evidence_refs": [
+        "trace-voc-8-38"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_voc_source-calls-permreq_voc_visible",
+      "kind": "calls",
+      "to": "permreq_voc_visible",
+      "description": "voc.read 범위 · Actor ID · VOC의 시스템과 제보자",
+      "from": "permreq_voc_source",
+      "evidence_refs": [
+        "trace-voc-8-38"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_voc_read_scope-calls-voc_scope_for_capability",
+      "kind": "calls",
+      "to": "voc_scope_for_capability",
+      "description": "tx · Actor · voc.read",
+      "from": "permreq_voc_read_scope",
+      "evidence_refs": [
+        "permreq-components-authorization-92-94",
+        "trace-voc-8-38"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_covering_grant",
+      "kind": "calls",
+      "to": "permreq_covering_grant",
+      "description": "카탈로그에 있는 Site·공정 · tx · 요청자 · 요청 범위",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "selected-read-service-220-242"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "관리 시스템 계열 · 요청자 · capability · 요청 범위 · tx",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-244-259"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_module_bypass",
+      "kind": "calls",
+      "to": "permreq_module_bypass",
+      "description": "요청자 Role Level · capability · 기존 판정 · 레지스트리",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-244-259"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_detail_scope",
+      "kind": "calls",
+      "to": "permreq_detail_scope",
+      "description": "관리 시스템 계열 · 요청자 · capability · 워크스페이스 · tx",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-260-267"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_scope-calls-task_voc_scope",
+      "kind": "calls",
+      "to": "task_voc_scope",
+      "description": "tx · 요청자 · capability · 시계 · 레지스트리",
+      "from": "permreq_detail_scope",
+      "evidence_refs": [
+        "permreq-components-check-service-260-271",
+        "permreq-components-selected-read-service-260-267"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-reads-permission_grants",
+      "kind": "reads",
+      "to": "permission_grants",
+      "description": "부여 판정에 grant_id가 있을 때 · 관리 시스템 종류 · 워크스페이스와 요청자",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-268-285"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_overlapping_denies",
+      "kind": "calls",
+      "to": "permreq_overlapping_denies",
+      "description": "관리 시스템 계열 · tx · 요청자 · capability · 요청 범위",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-286-300"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_scope_candidates",
+      "kind": "calls",
+      "to": "permreq_scope_candidates",
+      "description": "관리 시스템 계열 · tx · 워크스페이스 · capability",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-301-313"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-calls-permreq_settings_read",
+      "kind": "calls",
+      "to": "permreq_settings_read",
+      "description": "tx · 워크스페이스",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "trace-read-187-242",
+        "permreq-components-selected-read-service-314-342"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_detail_service-produces-permreq_detail_actions",
+      "kind": "produces",
+      "to": "permreq_detail_actions",
+      "description": "요청 상태 · 자체 승인 정책 · 분기별 승인 조건",
+      "from": "permreq_detail_service",
+      "evidence_refs": [
+        "trace-read-187-242",
+        "permreq-components-selected-read-service-301-342"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-calls-lock_recovery",
+      "kind": "calls",
+      "to": "lock_recovery",
+      "description": "tx · 워크스페이스",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-98-110"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-depends_on-permreq_decision_gate",
+      "kind": "depends_on",
+      "to": "permreq_decision_gate",
+      "description": "tx · 검토 Actor · 요청 ID",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "trace-decision-98-137"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_gate-reads-permreq_requests_table",
+      "kind": "reads",
+      "to": "permreq_requests_table",
+      "description": "권한 확인 후 · 워크스페이스와 요청 ID로 요청자 ID 읽기",
+      "from": "permreq_decision_gate",
+      "evidence_refs": [
+        "permreq-components-decision-service-98-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_gate-calls-lock_owner_actor",
+      "kind": "calls",
+      "to": "lock_owner_actor",
+      "description": "tx · 워크스페이스 · 선택 행의 requesterActorId",
+      "from": "permreq_decision_gate",
+      "evidence_refs": [
+        "permreq-components-decision-service-111-137"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-calls-idempotency",
+      "kind": "calls",
+      "to": "idempotency",
+      "description": "권한 확인 후 키가 있을 때 · tx · Actor · 키 · 해시 · 실행 콜백",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "trace-decision-98-137",
+        "trace-decision-464-474"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-depends_on-permreq_decision_revision",
+      "kind": "depends_on",
+      "to": "permreq_decision_revision",
+      "description": "새 결정 · 워크스페이스 · 요청 ID · expected_revision",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-138-181",
+        "trace-decision-464-474"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_revision-reads-permreq_requests_table",
+      "kind": "reads",
+      "to": "permreq_requests_table",
+      "description": "같은 워크스페이스 · 요청 ID · FOR UPDATE",
+      "from": "permreq_decision_revision",
+      "evidence_refs": [
+        "permreq-components-decision-service-145-168"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-depends_on-permreq_self_approval_policy",
+      "kind": "depends_on",
+      "to": "permreq_self_approval_policy",
+      "description": "approve · 요청자 ID와 검토 Actor ID · self_approval",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-188-215"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-calls-lock_owner_actor",
+      "kind": "calls",
+      "to": "lock_owner_actor",
+      "description": "approve · tx · 워크스페이스 · 요청자 ID",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-237-255"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-calls-permreq_validate_scope",
+      "kind": "calls",
+      "to": "permreq_validate_scope",
+      "description": "approve · 요청 또는 승인 범위 · 잠근 요청자 역할",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-237-296"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-calls-permreq_scope_narrowing",
+      "kind": "calls",
+      "to": "permreq_scope_narrowing",
+      "description": "approve · 요청·승인 범위 중 하나가 관리 시스템 외 또는 Site·공정 필드 지정",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-246-266"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-depends_on-permreq_approval_managed_system_check",
+      "kind": "depends_on",
+      "to": "permreq_approval_managed_system_check",
+      "description": "approve · granted_managed_system_id 지정",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-267-296"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-calls-permreq_assert_no_deny",
+      "kind": "calls",
+      "to": "permreq_assert_no_deny",
+      "description": "관리 시스템 계열 approve · 요청자의 원래 요청 범위",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-316-321"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-calls-permreq_grant_writer",
+      "kind": "calls",
+      "to": "permreq_grant_writer",
+      "description": "approve · tx · 요청자 · capability · 승인 범위와 만료 · 검토 Actor",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "trace-decision-333-350"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_grant_writer-writes-permission_grants",
+      "kind": "writes",
+      "to": "permission_grants",
+      "description": "대상 행 FOR UPDATE · 만료된 선행 행 대체 · 새 부여 삽입",
+      "from": "permreq_grant_writer",
+      "evidence_refs": [
+        "permreq-components-grant-command-15-98",
+        "trace-decision-333-350"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_grant_writer-calls-permreq_group_origin",
+      "kind": "calls",
+      "to": "permreq_group_origin",
+      "description": "부여 행에 그룹 ID가 있을 때 · tx · 워크스페이스 · 그룹 ID",
+      "from": "permreq_grant_writer",
+      "evidence_refs": [
+        "permreq-components-grant-command-15-98",
+        "trace-decision-333-350"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-depends_on-permreq_deny_insert",
+      "kind": "depends_on",
+      "to": "permreq_deny_insert",
+      "description": "deny · 요청자 · capability · 관리 시스템 · reason · 검토 Actor",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-351-366"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_deny_insert-writes-permission_denies",
+      "kind": "writes",
+      "to": "permission_denies",
+      "description": "워크스페이스 · 요청자 · capability · 관리 시스템 · reason · 검토 Actor",
+      "from": "permreq_deny_insert",
+      "evidence_refs": [
+        "permreq-components-decision-service-351-366"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-depends_on-permreq_review_response",
+      "kind": "depends_on",
+      "to": "permreq_review_response",
+      "description": "reject는 reason · need-more-info는 note",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "permreq-components-decision-service-186-187",
+        "trace-decision-223-235"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-writes-permreq_decision_update",
+      "kind": "writes",
+      "to": "permreq_decision_update",
+      "description": "모든 새 결정 · 새 상태 · revision + 1 · 갱신 시각",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "decision-service-323-331",
+        "trace-decision-382-386"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_update-writes-permreq_requests_table",
+      "kind": "writes",
+      "to": "permreq_requests_table",
+      "description": "요청 ID · 상태 · 리비전 · 갱신 시각",
+      "from": "permreq_decision_update",
+      "evidence_refs": [
+        "trace-decision-382-386"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_service-calls-audit",
+      "kind": "calls",
+      "to": "audit",
+      "description": "tx · 결정별 이벤트 · 요청 ID · 검토 Actor · 상세",
+      "from": "permreq_decision_service",
+      "evidence_refs": [
+        "trace-decision-388-427"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_self_approval_policy-calls-permreq_settings_write",
+      "kind": "calls",
+      "to": "permreq_settings_write",
+      "description": "approve · tx · 워크스페이스",
+      "from": "permreq_self_approval_policy",
+      "evidence_refs": [
+        "permreq-components-decision-service-188-215"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_settings_write-calls-permreq_settings_lock",
+      "kind": "calls",
+      "to": "permreq_settings_lock",
+      "description": "tx · 워크스페이스",
+      "from": "permreq_settings_write",
+      "evidence_refs": [
+        "permreq-components-service-62-73",
+        "permreq-components-decision-service-188-215"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_settings_lock-writes-survey_workspace_settings",
+      "kind": "writes",
+      "to": "survey_workspace_settings",
+      "description": "워크스페이스 기본 행 삽입 · FOR UPDATE",
+      "from": "permreq_settings_lock",
+      "evidence_refs": [
+        "trace-settings-50-68",
+        "permreq-components-service-62-73"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_settings_read-calls-permreq_settings_find",
+      "kind": "calls",
+      "to": "permreq_settings_find",
+      "description": "DB 또는 tx · 워크스페이스",
+      "from": "permreq_settings_read",
+      "evidence_refs": [
+        "permreq-components-service-48-60",
+        "permreq-components-selected-read-service-314-319"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_settings_find-reads-survey_workspace_settings",
+      "kind": "reads",
+      "to": "survey_workspace_settings",
+      "description": "워크스페이스 · 설정 행 하나",
+      "from": "permreq_settings_find",
+      "evidence_refs": [
+        "trace-settings-36-48",
+        "permreq-components-service-48-60"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_review_authority-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "검토 Actor · workspace.admin · 워크스페이스 · tx",
+      "from": "permreq_review_authority",
+      "evidence_refs": [
+        "permreq-components-selected-read-service-60-62",
+        "permreq-components-selected-read-service-172-186"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_decision_gate-calls-permission_check",
+      "kind": "calls",
+      "to": "permission_check",
+      "description": "검토 Actor · workspace.admin · tx · 본인 결정이면 잠근 역할로 재확인",
+      "from": "permreq_decision_gate",
+      "evidence_refs": [
+        "trace-decision-98-137"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_permission_check-calls-survey_load_capability_rows",
+      "kind": "calls",
+      "to": "survey_load_capability_rows",
+      "description": "tx · Actor · capability",
+      "from": "permission_check",
+      "evidence_refs": [
+        "permreq-components-check-service-216-243"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_permission_check-calls-permreq_explicit_deny",
+      "kind": "calls",
+      "to": "permreq_explicit_deny",
+      "description": "Actor · capability · 범위 · 권한 행 · 현재 시각 · 레지스트리",
+      "from": "permission_check",
+      "evidence_refs": [
+        "permreq-components-check-service-220-243",
+        "permreq-components-check-service-508-548"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_survey_load_capability_rows-calls-task_capability_loader",
+      "kind": "calls",
+      "to": "task_capability_loader",
+      "description": "tx · Actor · capability · 레지스트리",
+      "from": "survey_load_capability_rows",
+      "evidence_refs": [
+        "permreq-components-check-service-216-243",
+        "permreq-components-check-service-394-426"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_capability_loader-reads-permission_grants",
+      "kind": "reads",
+      "to": "permission_grants",
+      "description": "관리 시스템 계열 · 미대체 · 워크스페이스·Actor·capability",
+      "from": "task_capability_loader",
+      "evidence_refs": [
+        "permreq-components-check-service-394-426"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_capability_loader-reads-permission_denies",
+      "kind": "reads",
+      "to": "permission_denies",
+      "description": "미철회 · 워크스페이스·Actor·capability",
+      "from": "task_capability_loader",
+      "evidence_refs": [
+        "permreq-components-check-service-394-426"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_voc_scope-calls-task_capability_loader",
+      "kind": "calls",
+      "to": "task_capability_loader",
+      "description": "조기 반환하지 않을 때 · tx · 요청자 · capability",
+      "from": "task_voc_scope",
+      "evidence_refs": [
+        "permreq-components-check-service-600-617"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_voc_scope-depends_on-permreq_detail_scope_admin_return",
+      "kind": "depends_on",
+      "to": "permreq_detail_scope_admin_return",
+      "description": "요청자 Admin · adminModuleBypass: always",
+      "from": "task_voc_scope",
+      "evidence_refs": [
+        "permreq-components-check-service-608-610",
+        "permreq-components-capabilities-132-133",
+        "trace-read-187-242",
+        "permreq-components-selected-read-service-260-267"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_task_voc_scope-reads-managed_systems",
+      "kind": "reads",
+      "to": "managed_systems",
+      "description": "광역 허용에 시스템별 거부가 있을 때 · 워크스페이스",
+      "from": "task_voc_scope",
+      "evidence_refs": [
+        "permreq-components-check-service-600-653",
+        "permreq-components-read-projections-9-17"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_idempotency-reads-idempotency_keys",
+      "kind": "reads",
+      "to": "idempotency_keys",
+      "description": "Actor·키로 조회한 응답의 요청 해시 비교",
+      "from": "idempotency",
+      "evidence_refs": [
+        "permreq-components-idempotency-service-144-175",
+        "permreq-components-idempotency-service-88-107"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_idempotency-writes-idempotency_keys",
+      "kind": "writes",
+      "to": "idempotency_keys",
+      "description": "첫 성공 응답의 상태와 캐시 본문 · Actor·키 충돌 시 쓰기 생략",
+      "from": "idempotency",
+      "evidence_refs": [
+        "permreq-components-idempotency-service-144-175",
+        "permreq-components-idempotency-service-109-142",
+        "permreq-components-idempotency-service-63-85"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permreq_audit-writes-audit_log",
+      "kind": "writes",
+      "to": "audit_log",
+      "description": "검증된 이벤트와 상세 · 같은 tx",
+      "from": "audit",
+      "evidence_refs": [
+        "permreq-components-audit-service-39-62"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    }
+  ]
+}
