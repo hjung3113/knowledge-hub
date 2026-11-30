@@ -1,0 +1,2111 @@
+{
+  "catalog_id": "survey-components",
+  "bundle_id": "survey-p1",
+  "repository": "hjung3113/analytics-platform",
+  "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+  "nodes": [
+    {
+      "id": "platform_web",
+      "kind": "service",
+      "title": "platform-web",
+      "description": "호스트의 메뉴 등록 지점입니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-menus-135-147",
+        "manifest-14-25",
+        "activity-43-48"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "platform_api",
+      "kind": "service",
+      "title": "platform-api",
+      "description": "설문 서비스와 세션·워크스페이스 가드, 읽기·변경 요청 제한을 연결합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-server-747-765",
+        "server-767-783",
+        "routes-104-109"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "postgresql",
+      "kind": "service",
+      "title": "PostgreSQL",
+      "description": "서버의 PostgreSQL 연결입니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-client-51-70"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_feature",
+      "kind": "feature",
+      "title": "Survey",
+      "description": "설문 관리 목록과 응답 폼·제출을 묶는 Survey 기능 그룹입니다. 설문 관리 목록은 설문 관리 메뉴의 features:access 및 survey.read를 사용하고, 응답 폼과 제출은 소통 메뉴의 platform:view를 사용하는 응답 경로에서 시작합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "manifest-14-25",
+        "activity-10-11",
+        "activity-43-48",
+        "survey-components-menus-124-147"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_route",
+      "kind": "route",
+      "title": "/flow/survey-management",
+      "description": "설문 관리 메뉴에서 features:access 권한과 survey.read 필수 권한으로 진입하며 FeatureSurveys를 지연 로드합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "manifest-14-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_feature_surveys",
+      "kind": "component",
+      "title": "FeatureSurveys",
+      "description": "기능 브리지 안에서 SurveysScreen을 렌더링합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-featuresurveys-14-21"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_surveys_screen",
+      "kind": "screen",
+      "title": "SurveysScreen",
+      "description": "검색 상태에서 필터를 구성하고 목록을 조회해 유효하지 않은 선택을 정리합니다. 같은 검색 문맥을 목록 화면에 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-surveysscreen-38-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_screen",
+      "kind": "screen",
+      "title": "SurveyListScreen",
+      "description": "전달받은 검색 문맥에서 같은 인자를 계산하고 관리 목록 쿼리를 호출합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-surveylistscreen-75-97"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_hook",
+      "kind": "component",
+      "title": "useSurveys",
+      "description": "관리 시스템, 분석 영역, 상태, 후속 조치 필터를 쿼리 문자열과 캐시 키에 반영합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-usesurveys-140-169"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_respond_route",
+      "kind": "route",
+      "title": "/survey/:surveyId/respond",
+      "description": "소통 메뉴의 응답 폼·제출 진입 경로와 별칭 /surveys/:surveyId/respond에 platform:view 권한을 적용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "activity-10-11",
+        "activity-43-48"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_respond_page",
+      "kind": "component",
+      "title": "SurveyRespond",
+      "description": "URL의 설문 ID를 검사하고 브리지 안에서 응답 화면을 렌더링합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-surveyrespond-13-27"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_respond_screen",
+      "kind": "screen",
+      "title": "RespondSurveyScreen",
+      "description": "설문 ID로 폼·제출 훅을 호출합니다. 보이는 문항의 응답을 검증하고 본문과 멱등 키를 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "surveyparticipationscreens-353-495"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_hook",
+      "kind": "component",
+      "title": "useSurveyRespondentForm",
+      "description": "설문 ID가 있을 때 취소 시그널을 포함해 폼을 조회합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-usesurveys-94-106"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_hook",
+      "kind": "component",
+      "title": "useSubmitSurveyResponse",
+      "description": "응답 본문과 멱등 키를 보내고 성공 시 응답 가능 목록·내 응답 기록 캐시를 무효화합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-usesurveys-108-134"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_transport",
+      "kind": "component",
+      "title": "apiRequest",
+      "description": "공통 전송 함수에 요청을 넘기고 성공 JSON을 전달받은 스키마로 검사합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-client-233-259"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_send_request",
+      "kind": "component",
+      "title": "sendRequest",
+      "description": "HTTP 요청에 쿠키를 포함합니다. POST에는 JSON 본문과 Idempotency-Key 헤더를 붙입니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-client-87-118"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_operation",
+      "kind": "api_operation",
+      "title": "GET /surveys",
+      "description": "세션·워크스페이스 가드 및 읽기 요청 제한을 적용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "routes-146-159",
+        "routes-104-109"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_handler",
+      "kind": "handler",
+      "title": "Fastify list handler",
+      "description": "목록 쿼리를 검사하고 managed_system_id=all이면 단일 시스템 필터를 생략합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "routes-146-159",
+        "survey-components-routes-93-103"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_service",
+      "kind": "use_case",
+      "title": "listSurvey",
+      "description": "설문 읽기 범위를 계산해 목록 쿼리와 교차 적용하고 결과를 DTO로 변환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "authoring-1184-1193"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_operation",
+      "kind": "api_operation",
+      "title": "GET /surveys/:id/form",
+      "description": "세션·워크스페이스 가드 및 읽기 요청 제한을 적용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "routes-210-214",
+        "routes-104-109"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_handler",
+      "kind": "handler",
+      "title": "Fastify form handler",
+      "description": "경로의 설문 ID를 UUID로 검사하고 세션의 Actor와 함께 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "routes-210-214",
+        "survey-components-routes-93-103"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_service",
+      "kind": "use_case",
+      "title": "getRespondentForm",
+      "description": "같은 워크스페이스의 열린 설문인지, Actor가 이미 응답했는지 확인한 뒤 문항을 반환합니다. survey.read 검사를 건너뜁니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "authoring-1074-1114"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_operation",
+      "kind": "api_operation",
+      "title": "POST /surveys/:id/responses",
+      "description": "세션·워크스페이스 가드 및 변경 요청 제한을 적용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "routes-428-445",
+        "routes-104-109"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_handler",
+      "kind": "handler",
+      "title": "Fastify submit handler",
+      "description": "설문 ID와 본문을 검사하고 UUIDv4 Idempotency-Key를 요구합니다. 본문·라우트 식별자·설문 ID를 해시합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "routes-428-445",
+        "survey-components-routes-93-103",
+        "survey-components-routes-110-119",
+        "survey-components-http-headers-18-36"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_service",
+      "kind": "use_case",
+      "title": "submitResponse",
+      "description": "트랜잭션에서 멱등 요청을 처리합니다. 새 요청이면 설문·문항을 잠그고 응답을 검증해 저장한 뒤 감사를 기록합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-authoring-1115-1183"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_surveys_table",
+      "kind": "db_table",
+      "title": "survey.surveys",
+      "description": "워크스페이스, 관리 시스템, 유형과 상태를 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-23-73"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_questions_table",
+      "kind": "db_table",
+      "title": "survey.survey_questions",
+      "description": "설문별 문항, 선택지, 순서 및 분기 조건을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-76-130"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_responses_table",
+      "kind": "db_table",
+      "title": "survey.survey_responses",
+      "description": "Actor와 설문 조합에 유일성을 적용하고 응답의 신원 보호 여부를 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-132-157"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_answers_table",
+      "kind": "db_table",
+      "title": "survey.survey_response_answers",
+      "description": "응답과 문항의 설문 ID를 외래 키로 확인하고 값을 JSONB로 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-159-193"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_workspace_settings",
+      "kind": "db_table",
+      "title": "core.workspace_settings",
+      "description": "워크스페이스별 설문 익명성 기준을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-core-62-90"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_decisions_table",
+      "kind": "db_table",
+      "title": "survey.outcome_follow_up_decisions",
+      "description": "응답별 후속 조치 결정 상태와 사유를 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-survey-236-277"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "entity_links",
+      "kind": "db_table",
+      "title": "core.entity_links",
+      "description": "후속 조치 판정에서 응답의 활성 generated_finding 연결을 조회합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-core-493-505",
+        "survey-components-0053_outcome_follow_up_read-114-127"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "findings",
+      "kind": "db_table",
+      "title": "finding.findings",
+      "description": "같은 워크스페이스의 연결 Finding이 draft, active, converted인지 검사합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-finding-15-92",
+        "survey-components-0053_outcome_follow_up_read-114-127"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "managed_systems",
+      "kind": "db_table",
+      "title": "core.managed_systems",
+      "description": "광역 허용에 시스템별 거부가 있으면 워크스페이스의 보관되지 않은 시스템 ID를 조회합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-core-401-412",
+        "survey-components-check-service-612-615",
+        "read-projections-9-17",
+        "survey-components-check-service-619-659"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_denies",
+      "kind": "db_table",
+      "title": "permission.permission_denies",
+      "description": "워크스페이스·Actor·권한이 일치하는 철회되지 않은 거부를 읽습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "permission-111-125",
+        "survey-components-check-service-394-426"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "permission_grants",
+      "kind": "db_table",
+      "title": "permission.permission_grants",
+      "description": "워크스페이스·Actor·권한이 일치하는 대체되지 않은 managed_system 허용 행을 읽습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-permission-60-72",
+        "survey-components-check-service-394-426"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency",
+      "kind": "use_case",
+      "title": "runIdempotent",
+      "description": "Actor와 키를 잠그고 요청 해시가 일치하면 저장된 응답을 반환합니다. 처음 처리한 성공 응답은 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "idempotency-service-144-175"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit",
+      "kind": "use_case",
+      "title": "auditService.record",
+      "description": "이벤트와 상세 정보 스키마를 검증한 뒤 같은 트랜잭션에서 감사 행을 추가합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-audit-service-43-61",
+        "audit-service-39-62"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency_keys",
+      "kind": "db_table",
+      "title": "core.idempotency_keys",
+      "description": "Actor·키와 요청 해시, 응답 상태 및 본문을 저장합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-core-591-602"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit_log",
+      "kind": "db_table",
+      "title": "core.audit_log",
+      "description": "제출 이벤트와 설문·응답 ID, 제출한 답변 수 및 신원 보호 여부를 기록합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-core-249-255",
+        "survey-components-authoring-1165-1178"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_capability_loader",
+      "kind": "component",
+      "title": "loadDenyAndGrantRows",
+      "description": "권한 행을 조회하고 현재 역할에 따른 허용 행 제외 규칙을 적용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-check-service-394-426"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_scope",
+      "kind": "component",
+      "title": "resolveCapabilityScope",
+      "description": "권한 행으로 전체 또는 시스템별 읽기 범위를 판정합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-check-service-600-653",
+        "survey-components-check-service-619-659"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_scope",
+      "kind": "component",
+      "title": "actorSurveyReadScope",
+      "description": "Admin은 설문이 있는 시스템만 후보로 삼고 그 외 역할은 일반 survey.read 범위를 계산합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "auth-14-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_candidate_systems",
+      "kind": "component",
+      "title": "listSurveyManagedSystemIds",
+      "description": "워크스페이스에 설문이 존재하는 관리 시스템 ID를 중복 없이 조회합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "repo-read-370-375"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_readable_systems",
+      "kind": "component",
+      "title": "readableSurveySystems",
+      "description": "후보별 survey.read 일괄 판정을 받고, Survey 읽기 정책이 허용한 시스템 ID를 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-authorization-47-55"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_read_decision",
+      "kind": "component",
+      "title": "surveyReadDecision",
+      "description": "시스템별 판정이 명시적 거부이면 그대로 적용하고, 그 외 Admin 판정은 허용합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-authorization-57-64"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_check_across",
+      "kind": "component",
+      "title": "checkCapabilityAcross",
+      "description": "서버가 주입한 서비스의 일괄 판정 메서드에 Actor, 권한과 시스템 ID를 전달합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-check-service-144-157",
+        "survey-components-server-601-605",
+        "server-767-783"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_check_across_method",
+      "kind": "component",
+      "title": "CheckService.checkCapabilityAcross",
+      "description": "후보가 있으면 권한 행을 한 번 읽어 시스템별 판정에 재사용합니다. 각 판정에서 워크스페이스 전체 또는 해당 시스템의 명시적 거부를 확인합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "check-service-245-258",
+        "survey-components-check-service-508-523"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_load_capability_rows",
+      "kind": "component",
+      "title": "loadCapabilityRows",
+      "description": "이 목록의 Admin 분기에서는 트랜잭션 인자 없이 풀에 연결된 DB 핸들로 권한 행을 읽습니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-check-service-216-218",
+        "auth-14-25",
+        "survey-components-authorization-47-55",
+        "check-service-245-258",
+        "survey-components-server-601-605",
+        "server-767-783",
+        "survey-components-client-51-70"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_scope_adapter",
+      "kind": "component",
+      "title": "actorScopeForCapability",
+      "description": "scope 판정에 DB·Actor·권한을 넘기고 시스템 ID 키를 읽기 모델의 형태로 변환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "scope-service-38-48"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_repo",
+      "kind": "component",
+      "title": "listSurveys",
+      "description": "읽기 범위를 먼저 적용한 뒤 선택적으로 후속 조치를 판정합니다. 생성 시각과 ID 내림차순으로 정렬합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "repo-read-336-359"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_predicates",
+      "kind": "component",
+      "title": "surveyListPredicates",
+      "description": "워크스페이스, 권한 범위와 시스템·분석 영역·상태 필터를 교차 적용합니다. 후속 조치 필터는 종료된 outcome 설문을 대상으로 합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-repo-read-314-334"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_find_repo",
+      "kind": "component",
+      "title": "findSurvey",
+      "description": "워크스페이스와 설문 ID가 일치하는 한 행을 조회합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-repo-read-308-313"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_questions_repo",
+      "kind": "component",
+      "title": "listQuestions",
+      "description": "설문 문항을 워크스페이스와 설문 ID로 조회해 순서와 ID로 정렬합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "repo-read-376-381"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_answerable_repo",
+      "kind": "component",
+      "title": "actorCanAnswerSurvey",
+      "description": "워크스페이스와 Actor로 DB 함수를 호출하고 지정한 설문 ID가 있는지 확인합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-repo-read-210-226"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_answerable_sql",
+      "kind": "db_stored_procedure",
+      "title": "survey.read_my_answerable_surveys",
+      "description": "워크스페이스의 열린 설문 중 해당 Actor가 아직 응답하지 않은 설문 ID를 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "0056_survey_answerable_list-33-54"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_validate_answers",
+      "kind": "component",
+      "title": "validateResponseAnswers",
+      "description": "잠근 문항으로 소속·중복·분기·필수 여부와 문항 유형별 값의 유효성을 검사합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "authoring-290-343"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_lock_repo",
+      "kind": "component",
+      "title": "lockSurvey",
+      "description": "워크스페이스와 설문 ID로 설문 행을 잠급니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "repo-7-16"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_lock_questions_repo",
+      "kind": "component",
+      "title": "lockQuestions",
+      "description": "같은 워크스페이스와 설문의 문항을 순서대로 잠급니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-repo-17-26"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_response_repo",
+      "kind": "component",
+      "title": "insertResponse",
+      "description": "응답 행을 삽입하고 충돌로 삽입되지 않으면 false를 반환합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-repo-109-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_answers_repo",
+      "kind": "component",
+      "title": "insertResponseAnswers",
+      "description": "응답·문항 ID와 JSONB 값을 담은 답변 행을 일괄 삽입합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-repo-126-150"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_lateral",
+      "kind": "component",
+      "title": "surveyFollowUpStateLateral",
+      "description": "허용된 설문 행의 워크스페이스와 설문 ID를 판정 함수에 넘기는 LATERAL 조인을 구성합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "survey-components-follow-up-sql-4-7",
+        "repo-read-336-359"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier",
+      "kind": "db_stored_procedure",
+      "title": "survey.read_outcome_follow_up_survey_state",
+      "description": "종료된 outcome 설문이 익명성 기준을 충족하고, 제외 조건을 적용한 뒤 낮은 평점이 달린 응답이 하나라도 남으면 후속 조치가 필요하다고 판정합니다. 같은 워크스페이스에 활성 generated_finding 연결이 있고 그 연결이 가리키는 Finding의 상태가 draft·active·converted 중 하나이면 해당 응답을 제외합니다. no_follow_up 결정이 있는 응답도 제외합니다.",
+      "owner": {
+        "repository": "hjung3113/analytics-platform"
+      },
+      "evidence_refs": [
+        "0053_outcome_follow_up_read-46-138",
+        "repo-read-336-359"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "survey_list_handler-implements-survey_list_operation",
+      "kind": "implements",
+      "to": "survey_list_operation",
+      "description": "GET /surveys 요청의 핸들러입니다.",
+      "from": "survey_list_handler",
+      "evidence_refs": [
+        "routes-146-159"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_handler-calls-survey_list_service",
+      "kind": "calls",
+      "to": "survey_list_service",
+      "description": "Actor · 관리 시스템 필터 · 목록 쿼리 인자로 listSurvey를 호출합니다.",
+      "from": "survey_list_handler",
+      "evidence_refs": [
+        "routes-146-159",
+        "survey-components-routes-93-103"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_handler-implements-survey_form_operation",
+      "kind": "implements",
+      "to": "survey_form_operation",
+      "description": "GET /surveys/:id/form 요청의 핸들러입니다.",
+      "from": "survey_form_handler",
+      "evidence_refs": [
+        "routes-210-214"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_handler-calls-survey_form_service",
+      "kind": "calls",
+      "to": "survey_form_service",
+      "description": "Actor · 설문 UUID 인자로 getRespondentForm를 호출합니다.",
+      "from": "survey_form_handler",
+      "evidence_refs": [
+        "routes-210-214",
+        "survey-components-routes-93-103"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_handler-implements-survey_submit_operation",
+      "kind": "implements",
+      "to": "survey_submit_operation",
+      "description": "POST /surveys/:id/responses 요청의 핸들러입니다.",
+      "from": "survey_submit_handler",
+      "evidence_refs": [
+        "routes-428-445"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_handler-calls-survey_submit_service",
+      "kind": "calls",
+      "to": "survey_submit_service",
+      "description": "Actor · 설문 UUID · 본문 · 멱등 키 · 요청 해시 인자로 submitResponse를 호출합니다.",
+      "from": "survey_submit_handler",
+      "evidence_refs": [
+        "routes-428-445",
+        "survey-components-routes-93-103"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_route-renders-survey_feature_surveys",
+      "kind": "renders",
+      "to": "survey_feature_surveys",
+      "description": "설문 관리 메뉴가 FeatureSurveys를 로드합니다.",
+      "from": "survey_list_route",
+      "evidence_refs": [
+        "manifest-14-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_feature_surveys-renders-survey_surveys_screen",
+      "kind": "renders",
+      "to": "survey_surveys_screen",
+      "description": "브리지 안에서 SurveysScreen을 렌더링합니다.",
+      "from": "survey_feature_surveys",
+      "evidence_refs": [
+        "survey-components-featuresurveys-14-21"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_surveys_screen-renders-survey_list_screen",
+      "kind": "renders",
+      "to": "survey_list_screen",
+      "description": "같은 검색 문맥으로 SurveyListScreen을 렌더링합니다.",
+      "from": "survey_surveys_screen",
+      "evidence_refs": [
+        "survey-components-surveysscreen-38-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_surveys_screen-calls-survey_list_hook",
+      "kind": "calls",
+      "to": "survey_list_hook",
+      "description": "선택 상태 정리를 위해 목록 쿼리를 호출합니다.",
+      "from": "survey_surveys_screen",
+      "evidence_refs": [
+        "survey-components-surveysscreen-38-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_screen-calls-survey_list_hook",
+      "kind": "calls",
+      "to": "survey_list_hook",
+      "description": "같은 인자로 관리 목록 쿼리를 구독합니다.",
+      "from": "survey_list_screen",
+      "evidence_refs": [
+        "survey-components-surveylistscreen-75-97"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_respond_route-renders-survey_respond_page",
+      "kind": "renders",
+      "to": "survey_respond_page",
+      "description": "기본 경로와 별칭에서 SurveyRespond를 로드합니다.",
+      "from": "survey_respond_route",
+      "evidence_refs": [
+        "activity-43-48"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_respond_page-renders-survey_respond_screen",
+      "kind": "renders",
+      "to": "survey_respond_screen",
+      "description": "검사를 통과한 설문 ID를 응답 화면에 전달합니다.",
+      "from": "survey_respond_page",
+      "evidence_refs": [
+        "survey-components-surveyrespond-13-27"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_respond_screen-calls-survey_form_hook",
+      "kind": "calls",
+      "to": "survey_form_hook",
+      "description": "설문 ID를 전달해 응답 폼을 조회합니다.",
+      "from": "survey_respond_screen",
+      "evidence_refs": [
+        "surveyparticipationscreens-353-375",
+        "surveyparticipationscreens-478-495"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_respond_screen-calls-survey_submit_hook",
+      "kind": "calls",
+      "to": "survey_submit_hook",
+      "description": "설문 ID로 훅을 만들고 검증된 본문과 멱등 키를 mutate에 넘깁니다.",
+      "from": "survey_respond_screen",
+      "evidence_refs": [
+        "surveyparticipationscreens-353-375",
+        "surveyparticipationscreens-478-495"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_hook-calls-survey_transport",
+      "kind": "calls",
+      "to": "survey_transport",
+      "description": "GET 경로, 목록 응답 스키마와 취소 시그널을 전달합니다.",
+      "from": "survey_list_hook",
+      "evidence_refs": [
+        "survey-components-usesurveys-140-169"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_hook-calls-survey_transport",
+      "kind": "calls",
+      "to": "survey_transport",
+      "description": "GET 폼 경로, 응답 스키마와 취소 시그널을 전달합니다.",
+      "from": "survey_form_hook",
+      "evidence_refs": [
+        "survey-components-usesurveys-94-106"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_hook-calls-survey_transport",
+      "kind": "calls",
+      "to": "survey_transport",
+      "description": "POST 경로, 응답 스키마, 본문과 멱등 키를 전달합니다.",
+      "from": "survey_submit_hook",
+      "evidence_refs": [
+        "survey-components-usesurveys-108-134"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_transport-calls-survey_send_request",
+      "kind": "calls",
+      "to": "survey_send_request",
+      "description": "HTTP 메서드, 경로, 요청 옵션을 전달합니다.",
+      "from": "survey_transport",
+      "evidence_refs": [
+        "survey-components-client-233-259"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_send_request-calls-survey_list_operation",
+      "kind": "calls",
+      "to": "survey_list_operation",
+      "description": "GET · 목록 쿼리 요청을 전송합니다.",
+      "from": "survey_send_request",
+      "evidence_refs": [
+        "survey-components-usesurveys-140-169",
+        "survey-components-client-87-118"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_send_request-calls-survey_form_operation",
+      "kind": "calls",
+      "to": "survey_form_operation",
+      "description": "GET · 설문 UUID 요청을 전송합니다.",
+      "from": "survey_send_request",
+      "evidence_refs": [
+        "survey-components-usesurveys-94-106",
+        "survey-components-client-87-118"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_send_request-calls-survey_submit_operation",
+      "kind": "calls",
+      "to": "survey_submit_operation",
+      "description": "POST · JSON · Idempotency-Key 요청을 전송합니다.",
+      "from": "survey_send_request",
+      "evidence_refs": [
+        "survey-components-usesurveys-108-134",
+        "survey-components-client-87-118"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_service-calls-survey_list_scope",
+      "kind": "calls",
+      "to": "survey_list_scope",
+      "description": "목록을 읽기 전에 Actor의 survey.read 범위를 계산합니다.",
+      "from": "survey_list_service",
+      "evidence_refs": [
+        "authoring-1184-1193"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_service-calls-survey_list_repo",
+      "kind": "calls",
+      "to": "survey_list_repo",
+      "description": "읽기 범위, 관리 시스템과 쿼리를 전달합니다.",
+      "from": "survey_list_service",
+      "evidence_refs": [
+        "authoring-1184-1193"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_scope-calls-survey_candidate_systems",
+      "kind": "calls",
+      "to": "survey_candidate_systems",
+      "description": "Admin 분기에서 설문이 있는 시스템을 조회합니다.",
+      "from": "survey_list_scope",
+      "evidence_refs": [
+        "auth-14-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_scope-calls-survey_readable_systems",
+      "kind": "calls",
+      "to": "survey_readable_systems",
+      "description": "Admin의 실제 후보 시스템에 읽기 판정을 적용합니다.",
+      "from": "survey_list_scope",
+      "evidence_refs": [
+        "auth-14-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_candidate_systems-reads-survey_surveys_table",
+      "kind": "reads",
+      "to": "survey_surveys_table",
+      "description": "워크스페이스의 설문에서 중복을 제거한 기본 관리 시스템 ID를 읽습니다.",
+      "from": "survey_candidate_systems",
+      "evidence_refs": [
+        "repo-read-370-375"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_readable_systems-calls-survey_check_across",
+      "kind": "calls",
+      "to": "survey_check_across",
+      "description": "Actor와 설문 읽기 권한, 후보 시스템 ID를 래퍼에 전달합니다.",
+      "from": "survey_readable_systems",
+      "evidence_refs": [
+        "survey-components-authorization-47-55"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_readable_systems-calls-survey_read_decision",
+      "kind": "calls",
+      "to": "survey_read_decision",
+      "description": "Actor와 시스템별 권한 판정을 Survey 읽기 정책에 전달합니다.",
+      "from": "survey_readable_systems",
+      "evidence_refs": [
+        "survey-components-authorization-47-55",
+        "survey-components-authorization-57-64"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_check_across-calls-survey_check_across_method",
+      "kind": "calls",
+      "to": "survey_check_across_method",
+      "description": "서버에서 구성한 CheckService의 일괄 메서드를 사용합니다.",
+      "from": "survey_check_across",
+      "evidence_refs": [
+        "survey-components-check-service-144-157",
+        "check-service-245-258",
+        "survey-components-server-601-605",
+        "server-767-783"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_check_across_method-calls-survey_load_capability_rows",
+      "kind": "calls",
+      "to": "survey_load_capability_rows",
+      "description": "후보가 있고 권한 판정을 진행할 때 시스템 전체에 필요한 권한 행을 한 번 조회합니다.",
+      "from": "survey_check_across_method",
+      "evidence_refs": [
+        "check-service-245-258"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_load_capability_rows-calls-task_capability_loader",
+      "kind": "calls",
+      "to": "task_capability_loader",
+      "description": "이 요청에서 tx가 생략되어 서비스의 풀 DB를 사용합니다.",
+      "from": "survey_load_capability_rows",
+      "evidence_refs": [
+        "survey-components-check-service-216-218",
+        "auth-14-25",
+        "survey-components-authorization-47-55",
+        "check-service-245-258",
+        "survey-components-server-601-605",
+        "server-767-783",
+        "survey-components-client-51-70"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_scope-calls-survey_scope_adapter",
+      "kind": "calls",
+      "to": "survey_scope_adapter",
+      "description": "Admin 외 역할의 목록 읽기 범위를 계산합니다.",
+      "from": "survey_list_scope",
+      "evidence_refs": [
+        "auth-14-25"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_scope_adapter-calls-task_voc_scope",
+      "kind": "calls",
+      "to": "task_voc_scope",
+      "description": "별도 권한 행 리더 없이 공통 권한 범위 판정에 위임합니다.",
+      "from": "survey_scope_adapter",
+      "evidence_refs": [
+        "scope-service-38-48"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_scope-calls-task_capability_loader",
+      "kind": "calls",
+      "to": "task_capability_loader",
+      "description": "주입된 권한 행 리더가 생략되어 공통 로더를 직접 호출합니다.",
+      "from": "task_voc_scope",
+      "evidence_refs": [
+        "scope-service-38-48",
+        "survey-components-check-service-600-616"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_voc_scope-reads-managed_systems",
+      "kind": "reads",
+      "to": "managed_systems",
+      "description": "광역 허용에서 시스템별 거부를 빼야 할 때 보관되지 않은 시스템을 간접 조회합니다.",
+      "from": "task_voc_scope",
+      "evidence_refs": [
+        "survey-components-check-service-600-616",
+        "survey-components-check-service-619-659",
+        "read-projections-9-17"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_capability_loader-reads-permission_grants",
+      "kind": "reads",
+      "to": "permission_grants",
+      "description": "워크스페이스·Actor·권한이 일치하는 대체되지 않은 managed_system 허용 행을 읽습니다.",
+      "from": "task_capability_loader",
+      "evidence_refs": [
+        "survey-components-check-service-394-426"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "task_capability_loader-reads-permission_denies",
+      "kind": "reads",
+      "to": "permission_denies",
+      "description": "워크스페이스·Actor·권한이 일치하는 철회되지 않은 거부를 읽습니다.",
+      "from": "task_capability_loader",
+      "evidence_refs": [
+        "survey-components-check-service-394-426"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_repo-calls-survey_list_predicates",
+      "kind": "calls",
+      "to": "survey_list_predicates",
+      "description": "범위가 비어 있지 않으면 조회 조건을 구성합니다.",
+      "from": "survey_list_repo",
+      "evidence_refs": [
+        "repo-read-336-359"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_repo-reads-survey_surveys_table",
+      "kind": "reads",
+      "to": "survey_surveys_table",
+      "description": "권한이 확인된 목록을 조회합니다. follow_up=needed라면 종료된 outcome 설문으로 한정합니다.",
+      "from": "survey_list_repo",
+      "evidence_refs": [
+        "survey-components-repo-read-314-334",
+        "repo-read-336-359"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_list_repo-calls-survey_follow_up_lateral",
+      "kind": "calls",
+      "to": "survey_follow_up_lateral",
+      "description": "권한 범위를 적용한 행에 한해 후속 조치 LATERAL 조인을 추가합니다.",
+      "from": "survey_list_repo",
+      "evidence_refs": [
+        "survey-components-repo-read-314-334",
+        "repo-read-336-359"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_lateral-calls-survey_follow_up_classifier",
+      "kind": "calls",
+      "to": "survey_follow_up_classifier",
+      "description": "권한을 확인한 목록 행의 후속 조치 플래그를 계산합니다.",
+      "from": "survey_follow_up_lateral",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "survey-components-0053_outcome_follow_up_read-46-55"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier-reads-survey_surveys_table",
+      "kind": "reads",
+      "to": "survey_surveys_table",
+      "description": "요청 설문의 유형과 종료 여부를 확인합니다.",
+      "from": "survey_follow_up_classifier",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "survey-components-0053_outcome_follow_up_read-59-80"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier-reads-survey_workspace_settings",
+      "kind": "reads",
+      "to": "survey_workspace_settings",
+      "description": "워크스페이스의 설문 익명성 임계값을 조회합니다. 설정 행이 없으면 5를 사용합니다.",
+      "from": "survey_follow_up_classifier",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "survey-components-0053_outcome_follow_up_read-59-80"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier-reads-survey_responses_table",
+      "kind": "reads",
+      "to": "survey_responses_table",
+      "description": "같은 워크스페이스와 설문의 응답을 세고 후속 조치 후보 응답을 찾습니다.",
+      "from": "survey_follow_up_classifier",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "0053_outcome_follow_up_read-59-113"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier-reads-survey_answers_table",
+      "kind": "reads",
+      "to": "survey_answers_table",
+      "description": "각 응답에 상관된 답변에서 문항을 조인해 낮은 평점이 있는지 확인합니다.",
+      "from": "survey_follow_up_classifier",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "survey-components-0053_outcome_follow_up_read-91-113"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier-reads-survey_questions_table",
+      "kind": "reads",
+      "to": "survey_questions_table",
+      "description": "답변과 같은 워크스페이스·설문·문항으로 평점 문항을 조인하고 평점 범위를 읽습니다.",
+      "from": "survey_follow_up_classifier",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "survey-components-0053_outcome_follow_up_read-91-113"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier-reads-entity_links",
+      "kind": "reads",
+      "to": "entity_links",
+      "description": "현재 응답에서 활성 generated_finding 연결을 찾습니다.",
+      "from": "survey_follow_up_classifier",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "survey-components-0053_outcome_follow_up_read-114-127"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier-reads-findings",
+      "kind": "reads",
+      "to": "findings",
+      "description": "연결된 Finding이 draft, active 또는 converted이면 해당 응답을 제외합니다.",
+      "from": "survey_follow_up_classifier",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "survey-components-0053_outcome_follow_up_read-114-127"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_follow_up_classifier-reads-survey_follow_up_decisions_table",
+      "kind": "reads",
+      "to": "survey_follow_up_decisions_table",
+      "description": "같은 워크스페이스의 응답에 no_follow_up 결정이 있으면 제외합니다.",
+      "from": "survey_follow_up_classifier",
+      "evidence_refs": [
+        "repo-read-336-359",
+        "survey-components-follow-up-sql-4-7",
+        "survey-components-0053_outcome_follow_up_read-128-134"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_service-calls-survey_find_repo",
+      "kind": "calls",
+      "to": "survey_find_repo",
+      "description": "같은 워크스페이스에서 설문을 가져와 열린 상태인지 확인합니다.",
+      "from": "survey_form_service",
+      "evidence_refs": [
+        "authoring-1074-1114"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_service-calls-survey_answerable_repo",
+      "kind": "calls",
+      "to": "survey_answerable_repo",
+      "description": "열린 설문에서 이미 응답했는지 검사합니다.",
+      "from": "survey_form_service",
+      "evidence_refs": [
+        "authoring-1074-1114"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_form_service-calls-survey_questions_repo",
+      "kind": "calls",
+      "to": "survey_questions_repo",
+      "description": "응답 가능한 경우에만 문항을 가져옵니다.",
+      "from": "survey_form_service",
+      "evidence_refs": [
+        "authoring-1074-1114"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_find_repo-reads-survey_surveys_table",
+      "kind": "reads",
+      "to": "survey_surveys_table",
+      "description": "같은 워크스페이스에서 설문 한 건을 읽습니다.",
+      "from": "survey_find_repo",
+      "evidence_refs": [
+        "survey-components-repo-read-308-313"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_questions_repo-reads-survey_questions_table",
+      "kind": "reads",
+      "to": "survey_questions_table",
+      "description": "같은 워크스페이스와 설문의 문항을 읽습니다.",
+      "from": "survey_questions_repo",
+      "evidence_refs": [
+        "repo-read-376-381"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_answerable_repo-calls-survey_answerable_sql",
+      "kind": "calls",
+      "to": "survey_answerable_sql",
+      "description": "DB 함수의 결과를 설문 ID로 한정해 존재 여부만 검사합니다.",
+      "from": "survey_answerable_repo",
+      "evidence_refs": [
+        "survey-components-repo-read-210-226"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_answerable_sql-reads-survey_surveys_table",
+      "kind": "reads",
+      "to": "survey_surveys_table",
+      "description": "워크스페이스에서 open 상태의 설문 ID를 읽습니다.",
+      "from": "survey_answerable_sql",
+      "evidence_refs": [
+        "survey-components-repo-read-210-226",
+        "0056_survey_answerable_list-33-54"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_answerable_sql-reads-survey_responses_table",
+      "kind": "reads",
+      "to": "survey_responses_table",
+      "description": "같은 워크스페이스·설문에 제출한 Actor의 응답을 찾아 해당 설문을 제외합니다.",
+      "from": "survey_answerable_sql",
+      "evidence_refs": [
+        "survey-components-repo-read-210-226",
+        "0056_survey_answerable_list-33-54"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_service-calls-idempotency",
+      "kind": "calls",
+      "to": "idempotency",
+      "description": "같은 트랜잭션에서 Actor와 키, 해시와 새 제출 콜백을 넘깁니다.",
+      "from": "survey_submit_service",
+      "evidence_refs": [
+        "authoring-1115-1128"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_service-calls-audit",
+      "kind": "calls",
+      "to": "audit",
+      "description": "응답과 답변을 삽입한 뒤 응답 ID 및 제출한 답변 수 등을 같은 트랜잭션에 기록합니다.",
+      "from": "survey_submit_service",
+      "evidence_refs": [
+        "survey-components-authoring-1153-1183"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency-reads-idempotency_keys",
+      "kind": "reads",
+      "to": "idempotency_keys",
+      "description": "Actor와 키로 저장된 해시·상태·본문을 조회합니다.",
+      "from": "idempotency",
+      "evidence_refs": [
+        "authoring-1115-1128",
+        "idempotency-service-144-175",
+        "survey-components-idempotency-service-88-107"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "idempotency-writes-idempotency_keys",
+      "kind": "writes",
+      "to": "idempotency_keys",
+      "description": "새 요청의 응답 상태와 본문을 요청 해시와 함께 기록합니다.",
+      "from": "idempotency",
+      "evidence_refs": [
+        "authoring-1115-1128",
+        "idempotency-service-144-175",
+        "survey-components-idempotency-service-109-142"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "audit-writes-audit_log",
+      "kind": "writes",
+      "to": "audit_log",
+      "description": "검증된 제출 감사 이벤트를 삽입합니다.",
+      "from": "audit",
+      "evidence_refs": [
+        "survey-components-authoring-1165-1178",
+        "audit-service-39-62"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_service-calls-survey_lock_repo",
+      "kind": "calls",
+      "to": "survey_lock_repo",
+      "description": "새 제출이면 대상 설문을 잠그고 열린 상태를 확인합니다.",
+      "from": "survey_submit_service",
+      "evidence_refs": [
+        "survey-components-authoring-1115-1136"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_service-calls-survey_lock_questions_repo",
+      "kind": "calls",
+      "to": "survey_lock_questions_repo",
+      "description": "같은 트랜잭션에서 열린 설문의 문항을 잠급니다.",
+      "from": "survey_submit_service",
+      "evidence_refs": [
+        "survey-components-authoring-1115-1136"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_service-calls-survey_validate_answers",
+      "kind": "calls",
+      "to": "survey_validate_answers",
+      "description": "제출 본문과 잠근 문항 행을 검증 함수에 전달합니다.",
+      "from": "survey_submit_service",
+      "evidence_refs": [
+        "survey-components-authoring-1115-1136"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_service-calls-survey_response_repo",
+      "kind": "calls",
+      "to": "survey_response_repo",
+      "description": "응답 ID, 워크스페이스, 설문, Actor, 신원 보호 여부와 제출 시각을 넘깁니다.",
+      "from": "survey_submit_service",
+      "evidence_refs": [
+        "survey-components-authoring-1137-1152"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_submit_service-calls-survey_answers_repo",
+      "kind": "calls",
+      "to": "survey_answers_repo",
+      "description": "워크스페이스, 설문, 응답 ID와 검증된 답변을 전달합니다.",
+      "from": "survey_submit_service",
+      "evidence_refs": [
+        "survey-components-authoring-1137-1158"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_lock_repo-reads-survey_surveys_table",
+      "kind": "reads",
+      "to": "survey_surveys_table",
+      "description": "같은 워크스페이스의 설문을 FOR UPDATE로 읽습니다.",
+      "from": "survey_lock_repo",
+      "evidence_refs": [
+        "repo-7-16"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_lock_questions_repo-reads-survey_questions_table",
+      "kind": "reads",
+      "to": "survey_questions_table",
+      "description": "같은 워크스페이스와 설문의 문항을 순서대로 FOR UPDATE로 읽습니다.",
+      "from": "survey_lock_questions_repo",
+      "evidence_refs": [
+        "survey-components-repo-17-26"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_response_repo-writes-survey_responses_table",
+      "kind": "writes",
+      "to": "survey_responses_table",
+      "description": "응답을 삽입합니다. 충돌이 있으면 삽입하지 않습니다.",
+      "from": "survey_response_repo",
+      "evidence_refs": [
+        "survey-components-repo-109-124"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    },
+    {
+      "id": "survey_answers_repo-writes-survey_answers_table",
+      "kind": "writes",
+      "to": "survey_answers_table",
+      "description": "워크스페이스, 설문, 응답과 문항으로 범위를 지정해 답변을 일괄 삽입합니다.",
+      "from": "survey_answers_repo",
+      "evidence_refs": [
+        "survey-components-repo-126-150"
+      ],
+      "status": "verified",
+      "revision": "2fc1c6107e8d3768ac052c8a81839247dfb92d98",
+      "sensitivity": "public",
+      "verified_at": "2026-11-30T00:00:00Z"
+    }
+  ]
+}

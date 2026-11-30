@@ -430,6 +430,111 @@ model {
           link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/tasks.ts#L72-L83
         }
       }
+      survey = component 'Survey' {
+        description '설문 관리 목록과 응답 폼·제출을 묶는 Survey 기능 그룹입니다.'
+        style { color trace-frontend; shape browser; border solid; opacity 100% }
+        metadata {
+          catalogId 'survey_feature'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/surveys/src/index.ts#L14-L25
+        survey_list_route = component '/flow/survey-management' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_list_route'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/surveys/src/index.ts#L14-L25
+        }
+        survey_feature_surveys = component 'FeatureSurveys' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_feature_surveys'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/surveys/src/pages/FeatureSurveys.tsx#L14-L21
+        }
+        survey_surveys_screen = component 'SurveysScreen' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_surveys_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/surveys/routes/SurveysScreen.tsx#L38-L124
+        }
+        survey_list_screen = component 'SurveyListScreen' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_list_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/surveys/components/list/SurveyListScreen.tsx#L75-L97
+        }
+        survey_list_hook = component 'useSurveys' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_list_hook'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L140-L169
+        }
+        survey_respond_route = component '/survey/:surveyId/respond' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_respond_route'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/my-activity/src/index.ts#L43-L48
+        }
+        survey_respond_page = component 'SurveyRespond' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_respond_page'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/platform/my-activity/src/pages/SurveyRespond.tsx#L13-L27
+        }
+        survey_respond_screen = component 'RespondSurveyScreen' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_respond_screen'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/surveys/components/participation/SurveyParticipationScreens.tsx#L353-L495
+        }
+        survey_form_hook = component 'useSurveyRespondentForm' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_form_hook'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L94-L106
+        }
+        survey_submit_hook = component 'useSubmitSurveyResponse' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_submit_hook'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/features/surveys/hooks/useSurveys.ts#L108-L134
+        }
+        survey_transport = component 'apiRequest' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_transport'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/client.ts#L233-L259
+        }
+        survey_send_request = component 'sendRequest' {
+          style { color trace-frontend; shape browser }
+          metadata {
+            catalogId 'survey_send_request'
+            evidenceStatus 'verified'
+          }
+          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/screens/src/lib/api/client.ts#L87-L118
+        }
+      }
     }
     platform_api = container 'platform-api' {
       style { color trace-api; shape component; border dotted; opacity 100% }
@@ -1175,6 +1280,231 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L600-L653
       }
+      survey_list_operation = component 'GET /surveys' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'survey_list_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/routes.ts#L146-L159
+      }
+      survey_list_handler = component 'Fastify list handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'survey_list_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/routes.ts#L146-L159
+      }
+      survey_list_service = component 'listSurvey' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_list_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authoring.ts#L1184-L1193
+      }
+      survey_form_operation = component 'GET /surveys/:id/form' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'survey_form_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/routes.ts#L210-L214
+      }
+      survey_form_handler = component 'Fastify form handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'survey_form_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/routes.ts#L210-L214
+      }
+      survey_form_service = component 'getRespondentForm' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_form_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authoring.ts#L1074-L1114
+      }
+      survey_submit_operation = component 'POST /surveys/:id/responses' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'survey_submit_operation'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/routes.ts#L428-L445
+      }
+      survey_submit_handler = component 'Fastify submit handler' {
+        style { color trace-api; shape component }
+        metadata {
+          catalogId 'survey_submit_handler'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/routes.ts#L428-L445
+      }
+      survey_submit_service = component 'submitResponse' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_submit_service'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authoring.ts#L1115-L1183
+      }
+      survey_list_scope = component 'actorSurveyReadScope' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_list_scope'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authorization.ts#L14-L25
+      }
+      survey_candidate_systems = component 'listSurveyManagedSystemIds' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_candidate_systems'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo-read.ts#L370-L375
+      }
+      survey_readable_systems = component 'readableSurveySystems' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_readable_systems'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authorization.ts#L47-L55
+      }
+      survey_read_decision = component 'surveyReadDecision' {
+        description '명시적 거부를 먼저 유지하고 나머지 Admin 판정을 허용합니다.'
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_read_decision'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authorization.ts#L57-L64
+      }
+      survey_check_across = component 'checkCapabilityAcross' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_check_across'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L144-L157
+      }
+      survey_check_across_method = component 'CheckService.checkCapabilityAcross' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_check_across_method'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L245-L258
+      }
+      survey_load_capability_rows = component 'loadCapabilityRows' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_load_capability_rows'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/check-service.ts#L216-L218
+      }
+      survey_scope_adapter = component 'actorScopeForCapability' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_scope_adapter'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/permissions/scope-service.ts#L38-L48
+      }
+      survey_list_repo = component 'listSurveys' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_list_repo'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo-read.ts#L336-L359
+      }
+      survey_list_predicates = component 'surveyListPredicates' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_list_predicates'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo-read.ts#L314-L334
+      }
+      survey_find_repo = component 'findSurvey' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_find_repo'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo-read.ts#L308-L313
+      }
+      survey_questions_repo = component 'listQuestions' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_questions_repo'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo-read.ts#L376-L381
+      }
+      survey_answerable_repo = component 'actorCanAnswerSurvey' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_answerable_repo'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo-read.ts#L210-L226
+      }
+      survey_validate_answers = component 'validateResponseAnswers' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_validate_answers'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/authoring.ts#L290-L343
+      }
+      survey_lock_repo = component 'lockSurvey' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_lock_repo'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo.ts#L7-L16
+      }
+      survey_lock_questions_repo = component 'lockQuestions' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_lock_questions_repo'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo.ts#L17-L26
+      }
+      survey_response_repo = component 'insertResponse' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_response_repo'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo.ts#L109-L124
+      }
+      survey_answers_repo = component 'insertResponseAnswers' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_answers_repo'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/repo.ts#L126-L150
+      }
+      survey_follow_up_lateral = component 'surveyFollowUpStateLateral' {
+        style { color trace-backend; shape rectangle }
+        metadata {
+          catalogId 'survey_follow_up_lateral'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/modules/surveys/follow-up-sql.ts#L4-L7
+      }
     }
     postgresql = store 'PostgreSQL' {
       style { color trace-database; shape storage; border solid; opacity 100% }
@@ -1439,6 +1769,70 @@ model {
         }
         link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0032_task_released_review_candidates.sql#L73-L81
       }
+      survey_surveys_table = object 'survey.surveys' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'survey_surveys_table'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/survey.ts#L23-L73
+      }
+      survey_questions_table = object 'survey.survey_questions' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'survey_questions_table'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/survey.ts#L76-L130
+      }
+      survey_responses_table = object 'survey.survey_responses' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'survey_responses_table'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/survey.ts#L132-L157
+      }
+      survey_answers_table = object 'survey.survey_response_answers' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'survey_answers_table'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/survey.ts#L159-L193
+      }
+      survey_workspace_settings = object 'core.workspace_settings' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'survey_workspace_settings'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/core.ts#L62-L90
+      }
+      survey_follow_up_decisions_table = object 'survey.outcome_follow_up_decisions' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'survey_follow_up_decisions_table'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/src/db/schema/survey.ts#L236-L277
+      }
+      survey_answerable_sql = object 'survey.read_my_answerable_surveys' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'survey_answerable_sql'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0056_survey_answerable_list.sql#L33-L54
+      }
+      survey_follow_up_classifier = object 'survey.read_outcome_follow_up_survey_state' {
+        style { color trace-database; shape storage }
+        metadata {
+          catalogId 'survey_follow_up_classifier'
+          evidenceStatus 'verified'
+        }
+        link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/apps/platform-api/migrations/0053_outcome_follow_up_read.sql#L46-L138
+      }
     }
     storybook = external 'Storybook' {
       style { color trace-external; shape document }
@@ -1701,6 +2095,73 @@ model {
   platform.platform_api.task_recovery_truth -> platform.postgresql.task_tasks_table 'Task 상태 판정'
   platform.platform_api.task_recovery_truth -> platform.postgresql.entity_links_app 'Task의 VOC 연결'
   platform.platform_api.task_recovery_truth -> platform.postgresql.voc_vocs '미해결 VOC 상태'
+
+  // Survey component traces
+  platform.platform_api.survey_list_handler -> platform.platform_api.survey_list_operation '구현'
+  platform.platform_api.survey_list_handler -> platform.platform_api.survey_list_service 'Actor · 관리 시스템 필터 · 목록 쿼리'
+  platform.platform_api.survey_form_handler -> platform.platform_api.survey_form_operation '구현'
+  platform.platform_api.survey_form_handler -> platform.platform_api.survey_form_service 'Actor · 설문 UUID'
+  platform.platform_api.survey_submit_handler -> platform.platform_api.survey_submit_operation '구현'
+  platform.platform_api.survey_submit_handler -> platform.platform_api.survey_submit_service 'Actor · 설문 UUID · 본문 · 멱등 키 · 요청 해시'
+  platform.platform_web.survey.survey_list_route -> platform.platform_web.survey.survey_feature_surveys '지연 로드'
+  platform.platform_web.survey.survey_feature_surveys -> platform.platform_web.survey.survey_surveys_screen '렌더링'
+  platform.platform_web.survey.survey_surveys_screen -> platform.platform_web.survey.survey_list_screen '검색 문맥 전달'
+  platform.platform_web.survey.survey_surveys_screen -> platform.platform_web.survey.survey_list_hook '관리 시스템 · 필터'
+  platform.platform_web.survey.survey_list_screen -> platform.platform_web.survey.survey_list_hook '관리 시스템 · 필터'
+  platform.platform_web.survey.survey_respond_route -> platform.platform_web.survey.survey_respond_page '지연 로드'
+  platform.platform_web.survey.survey_respond_page -> platform.platform_web.survey.survey_respond_screen '설문 UUID'
+  platform.platform_web.survey.survey_respond_screen -> platform.platform_web.survey.survey_form_hook '설문 UUID'
+  platform.platform_web.survey.survey_respond_screen -> platform.platform_web.survey.survey_submit_hook '설문 UUID · 본문 · 멱등 키'
+  platform.platform_web.survey.survey_list_hook -> platform.platform_web.survey.survey_transport '쿼리 문자열 · 시그널 · 응답 스키마'
+  platform.platform_web.survey.survey_form_hook -> platform.platform_web.survey.survey_transport '설문 UUID · 시그널 · 응답 스키마'
+  platform.platform_web.survey.survey_submit_hook -> platform.platform_web.survey.survey_transport '설문 UUID · 본문 · 멱등 키 · 응답 스키마'
+  platform.platform_web.survey.survey_transport -> platform.platform_web.survey.survey_send_request '메서드 · 경로 · 요청 옵션'
+  platform.platform_web.survey.survey_send_request -> platform.platform_api.survey_list_operation 'GET · 목록 쿼리'
+  platform.platform_web.survey.survey_send_request -> platform.platform_api.survey_form_operation 'GET · 설문 UUID'
+  platform.platform_web.survey.survey_send_request -> platform.platform_api.survey_submit_operation 'POST · JSON · Idempotency-Key'
+  platform.platform_api.survey_list_service -> platform.platform_api.survey_list_scope 'DB · CheckService · Actor'
+  platform.platform_api.survey_list_service -> platform.platform_api.survey_list_repo '워크스페이스 · 범위 · 목록 필터'
+  platform.platform_api.survey_list_scope -> platform.platform_api.survey_candidate_systems 'Admin · 워크스페이스'
+  platform.platform_api.survey_list_scope -> platform.platform_api.survey_readable_systems 'Admin · Actor · 후보 시스템 ID'
+  platform.platform_api.survey_candidate_systems -> platform.postgresql.survey_surveys_table '워크스페이스별 고유 시스템 ID'
+  platform.platform_api.survey_readable_systems -> platform.platform_api.survey_check_across 'survey.read · 후보 시스템 ID'
+  platform.platform_api.survey_check_across -> platform.platform_api.survey_check_across_method 'Actor · 권한 · 시스템 ID'
+  platform.platform_api.survey_check_across_method -> platform.platform_api.survey_load_capability_rows '후보가 있을 때 · Actor · 권한'
+  platform.platform_api.survey_load_capability_rows -> platform.platform_api.task_capability_loader '풀 DB · Actor · 권한'
+  platform.platform_api.survey_list_scope -> platform.platform_api.survey_scope_adapter 'Admin 외 · DB · Actor · survey.read'
+  platform.platform_api.survey_scope_adapter -> platform.platform_api.task_voc_scope 'DB · Actor · survey.read'
+  platform.platform_api.survey_list_repo -> platform.platform_api.survey_list_predicates '워크스페이스 · 범위 · 목록 필터'
+  platform.platform_api.survey_list_repo -> platform.postgresql.survey_surveys_table '워크스페이스 · 권한 범위 · 필터'
+  platform.platform_api.survey_list_repo -> platform.platform_api.survey_follow_up_lateral 'follow_up=needed · 워크스페이스 · s.id'
+  platform.platform_api.survey_follow_up_lateral -> platform.postgresql.survey_follow_up_classifier '워크스페이스 · 설문 UUID'
+  platform.postgresql.survey_follow_up_classifier -> platform.postgresql.survey_surveys_table '워크스페이스 · 설문 UUID'
+  platform.postgresql.survey_follow_up_classifier -> platform.postgresql.survey_workspace_settings '익명성 임계값 · 기본값 5'
+  platform.postgresql.survey_follow_up_classifier -> platform.postgresql.survey_responses_table '응답 수 · 같은 설문의 응답'
+  platform.postgresql.survey_follow_up_classifier -> platform.postgresql.survey_answers_table '응답 ID · 같은 워크스페이스/설문'
+  platform.postgresql.survey_follow_up_classifier -> platform.postgresql.survey_questions_table '문항·설문·워크스페이스로 조인'
+  platform.postgresql.survey_follow_up_classifier -> platform.postgresql.entity_links '응답의 활성 generated_finding 연결'
+  platform.postgresql.survey_follow_up_classifier -> platform.postgresql.findings 'Finding ID · 워크스페이스로 조인'
+  platform.postgresql.survey_follow_up_classifier -> platform.postgresql.survey_follow_up_decisions_table '응답 ID · no_follow_up'
+  platform.platform_api.survey_form_service -> platform.platform_api.survey_find_repo '워크스페이스 · 설문 UUID'
+  platform.platform_api.survey_form_service -> platform.platform_api.survey_answerable_repo '열린 설문 · 워크스페이스 · Actor · 설문 UUID'
+  platform.platform_api.survey_form_service -> platform.platform_api.survey_questions_repo '응답 가능할 때 · 워크스페이스 · 설문 UUID'
+  platform.platform_api.survey_find_repo -> platform.postgresql.survey_surveys_table '워크스페이스 · 설문 UUID'
+  platform.platform_api.survey_questions_repo -> platform.postgresql.survey_questions_table '워크스페이스 · 설문 UUID · 문항 순서'
+  platform.platform_api.survey_answerable_repo -> platform.postgresql.survey_answerable_sql '워크스페이스 · Actor'
+  platform.postgresql.survey_answerable_sql -> platform.postgresql.survey_surveys_table '같은 워크스페이스의 열린 설문'
+  platform.postgresql.survey_answerable_sql -> platform.postgresql.survey_responses_table '워크스페이스 · 설문 · 응답 Actor'
+  platform.platform_api.survey_submit_service -> platform.platform_api.idempotency '트랜잭션 · Actor · 멱등 키 · 요청 해시'
+  platform.platform_api.survey_submit_service -> platform.platform_api.audit '새 응답 · survey_response_submitted'
+  platform.platform_api.survey_submit_service -> platform.platform_api.survey_lock_repo '새 요청 · 워크스페이스 · 설문 UUID'
+  platform.platform_api.survey_submit_service -> platform.platform_api.survey_lock_questions_repo '열린 설문 · 워크스페이스 · 설문 UUID'
+  platform.platform_api.survey_submit_service -> platform.platform_api.survey_validate_answers '응답 본문 · 잠근 문항'
+  platform.platform_api.survey_submit_service -> platform.platform_api.survey_response_repo '검증 후 · 설문 · Actor · 신원 보호 여부'
+  platform.platform_api.survey_submit_service -> platform.platform_api.survey_answers_repo '응답 행 저장 후 · 응답 ID · 검증된 답변'
+  platform.platform_api.survey_lock_repo -> platform.postgresql.survey_surveys_table '워크스페이스 · 설문 UUID · FOR UPDATE'
+  platform.platform_api.survey_lock_questions_repo -> platform.postgresql.survey_questions_table '워크스페이스 · 설문 UUID · FOR UPDATE'
+  platform.platform_api.survey_response_repo -> platform.postgresql.survey_responses_table '응답 행 · ON CONFLICT DO NOTHING'
+  platform.platform_api.survey_answers_repo -> platform.postgresql.survey_answers_table '응답·문항 키 · JSONB'
+  platform.platform_api.survey_readable_systems -> platform.platform_api.survey_read_decision 'Actor · 시스템별 권한 판정'
 }
 
 views {
@@ -2290,5 +2751,181 @@ views {
     include platform.postgresql.voc_vocs
     include platform.postgresql.recovery_identities
     include platform.postgresql.recovery_history
+  }
+
+  view survey_frontend_list {
+    title '설문 관리 목록에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.survey.survey_list_route
+    include platform.platform_web.survey.survey_feature_surveys
+    include platform.platform_web.survey.survey_surveys_screen
+    include platform.platform_web.survey.survey_list_screen
+    include platform.platform_web.survey.survey_list_hook
+    include platform.platform_web.survey.survey_transport
+    include platform.platform_web.survey.survey_send_request
+    include platform.platform_api.survey_list_operation
+  }
+  view survey_frontend_form {
+    title '설문 응답 폼에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.survey.survey_respond_route
+    include platform.platform_web.survey.survey_respond_page
+    include platform.platform_web.survey.survey_respond_screen
+    include platform.platform_web.survey.survey_form_hook
+    include platform.platform_web.survey.survey_transport
+    include platform.platform_web.survey.survey_send_request
+    include platform.platform_api.survey_form_operation
+  }
+  view survey_frontend_submit {
+    title '설문 응답 제출에서 API까지'
+    autoLayout TopBottom 24 24
+    style * { size sm; textSize sm; padding xs }
+    include platform.platform_web.survey.survey_respond_route
+    include platform.platform_web.survey.survey_respond_page
+    include platform.platform_web.survey.survey_respond_screen
+    include platform.platform_web.survey.survey_submit_hook
+    include platform.platform_web.survey.survey_transport
+    include platform.platform_web.survey.survey_send_request
+    include platform.platform_api.survey_submit_operation
+  }
+  view survey_api_service {
+    title 'API 핸들러에서 서비스까지'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_list_operation
+    include platform.platform_api.survey_form_operation
+    include platform.platform_api.survey_submit_operation
+    include platform.platform_api.survey_list_handler
+    include platform.platform_api.survey_form_handler
+    include platform.platform_api.survey_submit_handler
+    include platform.platform_api.survey_list_service
+    include platform.platform_api.survey_form_service
+    include platform.platform_api.survey_submit_service
+  }
+  view survey_service_read {
+    title '목록·폼 서비스와 조회 함수'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_list_service
+    include platform.platform_api.survey_form_service
+    include platform.platform_api.survey_list_scope
+    include platform.platform_api.survey_list_repo
+    include platform.platform_api.survey_find_repo
+    include platform.platform_api.survey_answerable_repo
+    include platform.platform_api.survey_questions_repo
+  }
+  view survey_service_write {
+    title '응답 제출 서비스의 트랜잭션'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_submit_service
+    include platform.platform_api.idempotency
+    include platform.platform_api.survey_lock_repo
+    include platform.platform_api.survey_lock_questions_repo
+    include platform.platform_api.survey_validate_answers
+    include platform.platform_api.survey_response_repo
+    include platform.platform_api.survey_answers_repo
+    include platform.platform_api.audit
+  }
+  view survey_read_tables {
+    title '목록과 응답 폼이 읽는 데이터'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_list_repo
+    include platform.platform_api.survey_list_predicates
+    include platform.platform_api.survey_find_repo
+    include platform.platform_api.survey_questions_repo
+    include platform.platform_api.survey_answerable_repo
+    include platform.postgresql.survey_answerable_sql
+    include platform.postgresql.survey_surveys_table
+    include platform.postgresql.survey_questions_table
+    include platform.postgresql.survey_responses_table
+  }
+  view survey_write_tables {
+    title '응답 잠금과 저장 대상'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_lock_repo
+    include platform.platform_api.survey_lock_questions_repo
+    include platform.platform_api.survey_response_repo
+    include platform.platform_api.survey_answers_repo
+    include platform.postgresql.survey_surveys_table
+    include platform.postgresql.survey_questions_table
+    include platform.postgresql.survey_responses_table
+    include platform.postgresql.survey_answers_table
+  }
+  view survey_authorization_admin {
+    title '목록 권한 범위 · Admin'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_list_scope
+    include platform.platform_api.survey_candidate_systems
+    include platform.postgresql.survey_surveys_table
+    include platform.platform_api.survey_readable_systems
+    include platform.platform_api.survey_read_decision
+    include platform.platform_api.survey_check_across
+  }
+  view survey_authorization_admin_rows {
+    title '목록 권한 행 조회 · Admin'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_check_across
+    include platform.platform_api.survey_check_across_method
+    include platform.platform_api.survey_load_capability_rows
+    include platform.platform_api.task_capability_loader
+    include platform.postgresql.permission_grants
+    include platform.postgresql.permission_denies
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
+  }
+  view survey_authorization {
+    title '목록 권한 범위 · Admin 외 역할'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_list_scope
+    include platform.platform_api.survey_scope_adapter
+    include platform.platform_api.task_voc_scope
+    include platform.platform_api.task_capability_loader
+    include platform.postgresql.permission_grants
+    include platform.postgresql.permission_denies
+    include platform.postgresql.managed_systems
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_grants
+    exclude platform.platform_api.permission_check -> platform.postgresql.permission_denies
+  }
+  view survey_follow_up_filter {
+    title '목록의 후속 조치 필터와 익명성 기준'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_list_repo
+    include platform.platform_api.survey_list_predicates
+    include platform.platform_api.survey_follow_up_lateral
+    include platform.postgresql.survey_follow_up_classifier
+    include platform.postgresql.survey_surveys_table
+    include platform.postgresql.survey_workspace_settings
+    include platform.postgresql.survey_responses_table
+  }
+  view survey_follow_up_resolution {
+    title '응답별 후속 조치 판정 데이터'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.postgresql.survey_follow_up_classifier
+    include platform.postgresql.survey_responses_table
+    include platform.postgresql.survey_answers_table
+    include platform.postgresql.survey_questions_table
+    include platform.postgresql.entity_links
+    include platform.postgresql.findings
+    include platform.postgresql.survey_follow_up_decisions_table
+  }
+  view survey_supporting_tables {
+    title '멱등 응답과 제출 감사 기록'
+    autoLayout TopBottom 16 16
+    style * { size xs; textSize sm; padding xs }
+    include platform.platform_api.survey_submit_service
+    include platform.platform_api.idempotency
+    include platform.platform_api.audit
+    include platform.postgresql.idempotency_keys
+    include platform.postgresql.audit_log
   }
 }
