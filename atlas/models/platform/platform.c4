@@ -99,7 +99,7 @@ model {
             catalogId 'detail_drawer'
             evidenceStatus 'verified'
           }
-          link https://github.com/hjung3113/analytics-platform/blob/2fc1c6107e8d3768ac052c8a81839247dfb92d98/packages/feature/bridge/src/feature/FeatureDetailDrawer.tsx#L1-L20
+          link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/packages/sdk/components/src/drawer/DetailDrawer.tsx#L64-L88
         }
         finding_detail_parts = component 'useFindingDetailParts' {
           style { color trace-frontend; shape browser }
@@ -1415,7 +1415,8 @@ model {
           catalogId 'task_voc_scope'
           evidenceStatus 'verified'
         }
-        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L620-L673
+        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L620-L636
+        link https://github.com/hjung3113/analytics-platform/blob/afb089ae60715a300f4574175cb859df3f635607/apps/platform-api/src/modules/permissions/check-service.ts#L639-L679
       }
       survey_list_operation = component 'GET /surveys' {
         style { color trace-api; shape component }
