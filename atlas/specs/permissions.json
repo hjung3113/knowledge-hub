@@ -2144,6 +2144,96 @@
       "locator": "apps/platform-api/src/modules/findings/record.ts#L408-L424",
       "repository": "hjung3113/analytics-platform",
       "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "department-rules-schema",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 60,
+      "end_line": 90,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L60-L90",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "department-rules-migration",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0145_department_rules.sql",
+      "start_line": 1,
+      "end_line": 35,
+      "locator": "apps/platform-api/migrations/0145_department_rules.sql#L1-L35",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "department-rule-grant-eligibility",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/department-rule-policy.ts",
+      "start_line": 7,
+      "end_line": 21,
+      "locator": "apps/platform-api/src/modules/permissions/department-rule-policy.ts#L7-L21",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "load-managed-system-or-space-grants",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+      "start_line": 411,
+      "end_line": 445,
+      "locator": "apps/platform-api/src/modules/permissions/check-service.ts#L411-L445",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "space-approval-adr",
+      "kind": "git",
+      "path": "docs/adr/0176-user-analysis-menu-one-definition-two-homes.md",
+      "start_line": 44,
+      "end_line": 47,
+      "locator": "docs/adr/0176-user-analysis-menu-one-definition-two-homes.md#L44-L47",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "direct-grant-deny-preflight",
+      "kind": "git",
+      "path": "apps/platform-api/src/modules/permissions/direct-grant-preflight.ts",
+      "start_line": 8,
+      "end_line": 52,
+      "locator": "apps/platform-api/src/modules/permissions/direct-grant-preflight.ts#L8-L52",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "permission-grant-scope-check",
+      "kind": "git",
+      "path": "apps/platform-api/src/db/schema/permission.ts",
+      "start_line": 134,
+      "end_line": 140,
+      "locator": "apps/platform-api/src/db/schema/permission.ts#L134-L140",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "space-grant-migration-check",
+      "kind": "git",
+      "path": "apps/platform-api/migrations/0143_hard_captain_flint.sql",
+      "start_line": 17,
+      "end_line": 23,
+      "locator": "apps/platform-api/migrations/0143_hard_captain_flint.sql#L17-L23",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
+    },
+    {
+      "ref": "session-refresh-and-polling",
+      "kind": "git",
+      "path": "packages/host/http-adapter/src/session/session.ts",
+      "start_line": 115,
+      "end_line": 174,
+      "locator": "packages/host/http-adapter/src/session/session.ts#L115-L174",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "afb089ae60715a300f4574175cb859df3f635607"
     }
   ]
 }
