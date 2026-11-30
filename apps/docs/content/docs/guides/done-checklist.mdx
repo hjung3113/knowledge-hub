@@ -1,10 +1,11 @@
 ---
 title: 완료 기준
 description: 플랫폼 계약을 지켰는지 확인하는 메뉴 개발 체크리스트
-status: draft
+status: reviewed
 feature_bundle: menu-guide
 source_repository: hjung3113/analytics-platform
 source_revision: ebc6c013628a3f5a90697e425f70187b82465f5c
+verified_at: 2026-12-01
 ---
 
 메뉴 요구사항과 수치·CRUD·상태 전이의 정확성은 **Domain Done**에서 확인합니다. 아래는 **Platform Done**의 여섯 가지 항목입니다. §29 자체에는 항목별 결정 상태가 없으므로 각 항목에는 연결된 원칙의 상태를 적었습니다. **Decided**는 정해진 계약, **Candidate**는 후보, **Open**은 아직 결정할 입력입니다. 항목을 PR 본문에 복사해 점검할 때마다 표시하세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L7-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L258-L276" />
@@ -63,16 +64,16 @@ source_revision: ebc6c013628a3f5a90697e425f70187b82465f5c
 
   </details>
 
-리뷰에서는 §28의 공통 계약·재사용·데이터 신뢰·상호작용도 같이 봅니다. 차트 제목·단위·텍스트 요약·표 접근, 키보드 포커스, 오래 걸리는 조회의 취소와 오래된 데이터 표시는 §26·§27의 점검 항목입니다. 로컬 패키지 검사와 좁힌 E2E는 [로그 탐색의 테스트 단계](/docs/guides/log-dev-walkthrough/)를 참고하세요.
+리뷰에서는 §28의 공통 계약·재사용·데이터 신뢰·상호작용도 같이 봅니다. 차트 제목·단위·텍스트 요약·표 접근, 키보드 포커스, 오래 걸리는 조회의 취소와 오래된 데이터 표시는 §26·§27의 점검 항목입니다. 로컬 E2E는 변경하거나 추가한 `describe`와 작업 명세의 Impact `describe`를 `-g`로 골라 실행합니다. PR CI는 코드 변경에 대해 타입 검사·린트·변경 패키지 테스트를 실행합니다. E2E는 기본적으로 PR에서 바꾼 spec만 단일 샤드에서 실행하며, main push와 수동 실행에서는 전체 E2E를 실행합니다. [로그 탐색의 테스트 단계](/docs/guides/log-dev-walkthrough/)에서 실행 예를 확인하세요.
 
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L178-L200" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L205-L220" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L224-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L64" status="unknown" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L178-L200" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L205-L220" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L224-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L64" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L88-L88" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".github/scripts/select-e2e.mjs" lines="L64-L90" />
 
 </details>
 
-**플랫폼 PR 실행 항목.** 공용 lane 도구를 준비하고 `$LANES`를 `~/.agents/skills/issue-wave-conductor/scripts/lanes`로 설정한 뒤, 로그 디렉터리를 지정해 루트에서 `bash $LANES/verify-root.sh --light <log-dir>`를 실행하세요. 메뉴 manifest나 앱 Registry 조립 파일(`menus.ts`)을 바꿨으면 `node tooling/gen-menu/scripts/probe.ts`로 등록을 확인하세요. PROFILE의 §Verify를 기준으로 실행 결과를 남기세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L5-L5" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L82-L89" status="unknown" />
+**플랫폼 PR 실행 항목.** 공용 lane 도구를 준비하고 `$LANES`를 `~/.agents/skills/issue-wave-conductor/scripts/lanes`로 설정한 뒤, 로그 디렉터리를 지정해 루트에서 `bash $LANES/verify-root.sh --light <log-dir>`를 실행하세요. 메뉴 manifest나 앱 Registry 조립 파일(`menus.ts`)을 바꿨으면 `node tooling/gen-menu/scripts/probe.ts`로 등록을 확인하세요. push 전에는 `pnpm pr:check --body-file <PR 본문 파일>`로 PR guard와 테스트 파일 위치를 검사합니다. PROFILE의 §Verify를 기준으로 실행 결과를 남기세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L5-L5" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L82-L89" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L97-L97" />
 
 ## SDK에 올릴지 판단
 

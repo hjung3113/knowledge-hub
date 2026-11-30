@@ -2187,6 +2187,90 @@
       "path": "apps/platform-api/src/index.ts",
       "start_line": 172,
       "end_line": 186
+    },
+    {
+      "ref": "chart-point-activation-contract",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "docs/contract/chart.md#L153-L156",
+      "content_hash": "sha256:de1180b16acfc038c4a19ddc47d87baeae44edd8093eac4e1b193ede8512c7d4",
+      "path": "docs/contract/chart.md",
+      "start_line": 153,
+      "end_line": 156
+    },
+    {
+      "ref": "chart-frame-point-activation-prop",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx#L239-L240",
+      "content_hash": "sha256:e48e2c6b64cfd05d7213e99a8f9b65396364cbe19184e3b048f2d1652e68b262",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 239,
+      "end_line": 240
+    },
+    {
+      "ref": "chart-frame-wheel-zoom",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx#L510-L517",
+      "content_hash": "sha256:f2261d44ec05f9a2bdf4a013257054c3854c7c15b0e910e418e601490cdb40a1",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 510,
+      "end_line": 517
+    },
+    {
+      "ref": "chart-frame-brush-props",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx#L256-L259",
+      "content_hash": "sha256:c951fcdb1251df2ad1962ff4ca6c7d6ade119a9078e94f532b5134b209af1ec0",
+      "path": "packages/sdk/components/src/chart/AnalysisChartFrame.tsx",
+      "start_line": 256,
+      "end_line": 259
+    },
+    {
+      "ref": "platform-verify-e2e",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": ".agents/conductor/PROFILE.md#L88-L88",
+      "content_hash": "sha256:6879794446ae24b47bb61d593de999cd040fe173731ce4bd78e580fb36917200",
+      "path": ".agents/conductor/PROFILE.md",
+      "start_line": 88,
+      "end_line": 88
+    },
+    {
+      "ref": "platform-verify-pr-guard",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": ".agents/conductor/PROFILE.md#L97-L97",
+      "content_hash": "sha256:827ce6e16801cbc34acb79fff054668922618e064ecb152ce062ffff0a45e8e4",
+      "path": ".agents/conductor/PROFILE.md",
+      "start_line": 97,
+      "end_line": 97
+    },
+    {
+      "ref": "platform-ci-e2e-spec-selection",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
+      "classification": "public",
+      "locator": ".github/scripts/select-e2e.mjs#L64-L90",
+      "content_hash": "sha256:ae32b1c70f81ff4ba02039afe12d38f03fcda4a20e462575c552885ea6c4150f",
+      "path": ".github/scripts/select-e2e.mjs",
+      "start_line": 64,
+      "end_line": 90
     }
   ]
 }
