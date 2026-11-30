@@ -116,11 +116,10 @@
         "access-18-25",
         "permreq-components-index-1-6"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_review_bridge",
@@ -151,11 +150,10 @@
         "permreq-components-permission-requests-screen-34-148",
         "trace-reviewlist-73-84"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_selected_detail",
@@ -203,11 +201,10 @@
         "permreq-components-permission-request-detail-138-154",
         "permreq-components-permission-decision-actions-3-6"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_decision_form",
@@ -223,11 +220,10 @@
         "permreq-components-permission-request-decision-form-362-411",
         "trace-review-488-500"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_decision_hook",
@@ -308,11 +304,10 @@
         "permreq-components-featuredetaildrawer-1-20",
         "permreq-components-featurepermissionrequests-5-6"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "survey_transport",
@@ -361,11 +356,10 @@
         "trace-server-449-503",
         "trace-server-525-531"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_create_handler",
@@ -431,11 +425,10 @@
         "trace-server-449-503",
         "trace-server-525-531"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_decision_handler",
@@ -484,11 +477,10 @@
         "trace-request-183-228",
         "trace-request-232-275"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "lock_recovery",
@@ -510,18 +502,17 @@
       "id": "lock_owner_actor",
       "kind": "component",
       "title": "lockWorkspaceActor",
-      "description": "워크스페이스와 Actor ID로 행을 잠그고 Role Level과 Actor 유형을 검증합니다.",
+      "description": "워크스페이스와 Actor ID로 행을 FOR NO KEY UPDATE로 잠그고 Role Level과 Actor 유형을 검증합니다.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "evidence_refs": [
         "trace-actors-64-82"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_recipients",
@@ -543,7 +534,7 @@
       "id": "permreq_validate_scope",
       "kind": "component",
       "title": "validateSupportedScope",
-      "description": "Site·공정 형식과 카탈로그를 검증합니다. 관리 시스템 계열은 지원하는 범위와 수신자 역할을 검사하며 일반 workspace.admin 요청과 객체 권한을 막습니다.",
+      "description": "Site·공정 형식과 카탈로그를 검증합니다. 관리 시스템 계열은 지원하는 범위와 수신자 역할을 검사하며 일반 workspace.admin 요청과 객체 권한을 막습니다. saved_view.approve는 선언된 Space에 대한 직접 부여에서만 검증을 통과합니다.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
@@ -551,28 +542,26 @@
         "permreq-components-supported-scope-policy-110-174",
         "permreq-components-site-scope-policy-19-39"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_scope_candidates",
       "kind": "component",
       "title": "supportedScopeCandidates",
-      "description": "선언 capability와 지정된 워크스페이스 전용 capability에는 광역 후보를 반환합니다. 나머지 해당 capability에는 워크스페이스의 관리 시스템별 후보를 구합니다.",
+      "description": "선언 capability와 지정된 워크스페이스 전용 capability에는 광역 후보를 반환합니다. scope.read와 saved_view.approve의 관리 시스템 후보는 비어 있습니다. 나머지는 관리 시스템별 후보를 구하고 survey.export에는 광역 후보도 추가합니다.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "evidence_refs": [
         "trace-scope-45-95"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_system_ids",
@@ -586,11 +575,10 @@
         "permreq-components-read-projections-9-17",
         "trace-scope-45-95"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_assert_no_deny",
@@ -628,37 +616,37 @@
       "id": "permreq_covering_grant",
       "kind": "component",
       "title": "findCoveringSiteGrant",
-      "description": "같은 Site의 활성 광역 부여 또는 같은 공정의 활성 부여를 찾습니다.",
+      "description": "현재 capability 정책상 유효한 활성 부여 중 같은 Site의 광역 부여 또는 같은 공정의 부여를 찾습니다.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "evidence_refs": [
         "permreq-components-site-scope-policy-85-89",
-        "permreq-components-site-scope-policy-76-84"
+        "permreq-components-site-scope-policy-76-84",
+        "kh90-department-rule-policy-7-21"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_active_site_grants",
       "kind": "component",
       "title": "activeSiteGrants",
-      "description": "같은 워크스페이스와 Actor의 scope.read Site·공정 부여 중 철회·대체되지 않고 만료되지 않은 행을 읽습니다.",
+      "description": "같은 워크스페이스와 Actor의 scope.read Site·공정 부여 중 철회·대체되지 않고 만료되지 않은 행을 읽습니다. 부서 규칙에서 생성된 부여에는 현재 capability 정책도 적용합니다.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "evidence_refs": [
         "permreq-components-site-scope-policy-76-84",
-        "permreq-components-site-scope-policy-85-89"
+        "permreq-components-site-scope-policy-85-89",
+        "kh90-department-rule-policy-7-21"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_detail_service",
@@ -673,11 +661,10 @@
         "permreq-components-selected-read-service-172-186",
         "permreq-components-selected-read-service-314-346"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_review_authority",
@@ -761,11 +748,10 @@
         "trace-read-187-242",
         "permreq-components-selected-read-service-314-342"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_group_origin",
@@ -918,11 +904,10 @@
         "trace-read-187-242",
         "permreq-components-selected-read-service-260-267"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_module_bypass",
@@ -954,11 +939,10 @@
         "permreq-components-selected-read-service-301-342",
         "permreq-components-selected-read-service-187-342"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_decision_service",
@@ -973,11 +957,10 @@
         "trace-decision-98-137",
         "trace-decision-464-474"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_approve_service",
@@ -1094,11 +1077,10 @@
         "trace-decision-382-386",
         "permreq-components-decision-service-323-386"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_self_approval_policy",
@@ -1189,19 +1171,19 @@
       "id": "permreq_grant_writer",
       "kind": "component",
       "title": "writePermissionGrant",
-      "description": "같은 워크스페이스·Actor·capability·범위의 미철회·미대체 부여를 잠급니다. 활성 선행 부여는 충돌, 만료된 선행 부여는 대체 표시 후 새 행을 삽입합니다.",
+      "description": "같은 워크스페이스·Actor·capability·범위의 미철회·미대체 부여를 잠급니다. 정책상 유효하고 만료되지 않은 선행 부여는 충돌을 일으킵니다. 만료됐거나 현재 capability 정책상 유효하지 않으면 대체 표시 후 새 행을 삽입합니다.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "evidence_refs": [
         "permreq-components-grant-command-15-98",
-        "trace-decision-333-350"
+        "trace-decision-333-350",
+        "kh90-department-rule-policy-7-21"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_scope_narrowing",
@@ -1307,19 +1289,19 @@
       "id": "task_capability_loader",
       "kind": "component",
       "title": "loadDenyAndGrantRows",
-      "description": "워크스페이스·Actor·capability의 미철회 deny와 관리 시스템 계열의 미대체 grant를 읽고 현재 역할에 따라 부여를 제외합니다.",
+      "description": "워크스페이스·Actor·capability의 미철회 deny와 지정된 범위 종류의 미대체 grant를 읽습니다. 범위는 기본적으로 관리 시스템이며 Space도 지정할 수 있습니다. 부서 규칙의 capability 정책과 현재 역할을 적용해 부여를 걸러냅니다.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
       "evidence_refs": [
-        "permreq-components-check-service-394-426",
-        "permreq-components-check-service-374-392"
+        "trace-check-395-427",
+        "permreq-components-check-service-374-392",
+        "kh90-department-rule-policy-7-21"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_explicit_deny",
@@ -1417,17 +1399,16 @@
         "trace-core-97-105",
         "permreq-components-core-97-122"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permission_grants",
       "kind": "db_table",
       "title": "permission.permission_grants",
-      "description": "부여의 대상, capability, 범위, 만료와 철회·대체 상태를 저장합니다.",
+      "description": "부여의 대상, capability, 범위, 만료와 철회·대체 상태를 저장합니다. Space 범위와 부서 규칙 출처는 선택 열에 저장합니다.",
       "owner": {
         "repository": "hjung3113/analytics-platform"
       },
@@ -1435,11 +1416,10 @@
         "permreq-components-permission-60-72",
         "permreq-components-permission-60-92"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permission_denies",
@@ -2194,16 +2174,15 @@
       "id": "permreq_insert_request-calls-permreq_covering_grant",
       "kind": "calls",
       "to": "permreq_covering_grant",
-      "description": "Site·공정 · tx · 워크스페이스 · 요청자 · 범위",
+      "description": "Site·공정 · tx · 워크스페이스 · 요청자 · 범위 · capability 레지스트리",
       "from": "permreq_insert_request",
       "evidence_refs": [
         "permreq-components-request-service-156-175"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_insert_request-calls-permission_check",
@@ -2214,11 +2193,10 @@
       "evidence_refs": [
         "permreq-components-request-service-156-175"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_insert_request-calls-permreq_assert_no_deny",
@@ -2229,11 +2207,10 @@
       "evidence_refs": [
         "permreq-components-request-service-156-181"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_insert_request-writes-permreq_requests_table",
@@ -2296,16 +2273,15 @@
       "id": "permreq_lock_owner_actor-reads-actors",
       "kind": "reads",
       "to": "actors",
-      "description": "같은 워크스페이스 · Actor ID · FOR UPDATE",
+      "description": "같은 워크스페이스 · Actor ID · FOR NO KEY UPDATE",
       "from": "lock_owner_actor",
       "evidence_refs": [
         "trace-actors-64-82"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_validate_scope-calls-permreq_scope_candidates",
@@ -2316,11 +2292,10 @@
       "evidence_refs": [
         "permreq-components-supported-scope-policy-110-174"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_scope_candidates-calls-permreq_system_ids",
@@ -2331,11 +2306,10 @@
       "evidence_refs": [
         "trace-scope-45-95"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_system_ids-reads-managed_systems",
@@ -2347,11 +2321,10 @@
         "permreq-components-read-projections-9-17",
         "trace-scope-45-95"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_assert_no_deny-calls-permreq_overlapping_denies",
@@ -2385,32 +2358,31 @@
       "id": "permreq_covering_grant-calls-permreq_active_site_grants",
       "kind": "calls",
       "to": "permreq_active_site_grants",
-      "description": "tx · 워크스페이스 · Actor",
+      "description": "tx · 워크스페이스 · Actor · capability 레지스트리",
       "from": "permreq_covering_grant",
       "evidence_refs": [
         "permreq-components-site-scope-policy-85-89"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_active_site_grants-reads-permission_grants",
       "kind": "reads",
       "to": "permission_grants",
-      "description": "scope.read · 활성 Site·공정 부여",
+      "description": "scope.read · 활성 Site·공정 부여 · 부서 규칙 정책으로 필터링",
       "from": "permreq_active_site_grants",
       "evidence_refs": [
         "permreq-components-site-scope-policy-76-84",
-        "permreq-components-site-scope-policy-85-89"
+        "permreq-components-site-scope-policy-85-89",
+        "kh90-department-rule-policy-7-21"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_detail_service-calls-permreq_review_authority",
@@ -2509,11 +2481,10 @@
         "trace-read-187-242",
         "permreq-components-selected-read-service-314-342"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_detail_common-calls-permreq_group_origin",
@@ -2678,16 +2649,15 @@
       "id": "permreq_detail_service-calls-permreq_covering_grant",
       "kind": "calls",
       "to": "permreq_covering_grant",
-      "description": "카탈로그에 있는 Site·공정 · tx · 요청자 · 요청 범위",
+      "description": "카탈로그에 있는 Site·공정 · tx · 요청자 · 요청 범위 · capability 레지스트리",
       "from": "permreq_detail_service",
       "evidence_refs": [
         "selected-read-service-220-242"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_detail_service-calls-permission_check",
@@ -2798,11 +2768,10 @@
         "trace-read-187-242",
         "permreq-components-selected-read-service-314-342"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_detail_service-produces-permreq_detail_actions",
@@ -2814,11 +2783,10 @@
         "trace-read-187-242",
         "permreq-components-selected-read-service-301-342"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_decision_service-calls-lock_recovery",
@@ -3008,32 +2976,31 @@
       "id": "permreq_decision_service-calls-permreq_grant_writer",
       "kind": "calls",
       "to": "permreq_grant_writer",
-      "description": "approve · tx · 요청자 · capability · 승인 범위와 만료 · 검토 Actor",
+      "description": "approve · tx · 요청자 · capability · capability 레지스트리 · 승인 범위와 만료 · 검토 Actor",
       "from": "permreq_decision_service",
       "evidence_refs": [
         "trace-decision-333-350"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_grant_writer-writes-permission_grants",
       "kind": "writes",
       "to": "permission_grants",
-      "description": "대상 행 FOR UPDATE · 만료된 선행 행 대체 · 새 부여 삽입",
+      "description": "대상 행 FOR UPDATE · 만료됐거나 정책상 무효인 선행 행 대체 · 새 부여 삽입",
       "from": "permreq_grant_writer",
       "evidence_refs": [
         "permreq-components-grant-command-15-98",
-        "trace-decision-333-350"
+        "trace-decision-333-350",
+        "kh90-department-rule-policy-7-21"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_grant_writer-calls-permreq_group_origin",
@@ -3045,11 +3012,10 @@
         "permreq-components-grant-command-15-98",
         "trace-decision-333-350"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_decision_service-depends_on-permreq_deny_insert",
@@ -3279,11 +3245,10 @@
         "permreq-components-check-service-216-243",
         "permreq-components-check-service-394-426"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_task_capability_loader-reads-permission_grants",
@@ -3294,11 +3259,10 @@
       "evidence_refs": [
         "permreq-components-check-service-394-426"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_task_capability_loader-reads-permission_denies",
@@ -3309,11 +3273,10 @@
       "evidence_refs": [
         "permreq-components-check-service-394-426"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_task_voc_scope-calls-task_capability_loader",
@@ -3341,11 +3304,10 @@
         "trace-read-187-242",
         "permreq-components-selected-read-service-260-267"
       ],
-      "status": "unknown",
+      "status": "verified",
       "revision": "afb089ae60715a300f4574175cb859df3f635607",
       "sensitivity": "public",
-      "verified_at": null,
-      "reason": "evidence changed in 2fc1c61..afb089a"
+      "verified_at": "2026-11-30T00:00:00Z"
     },
     {
       "id": "permreq_task_voc_scope-reads-managed_systems",
