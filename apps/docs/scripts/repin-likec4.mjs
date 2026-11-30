@@ -52,12 +52,18 @@ for (const node of descendants(document.parseResult.value)) {
     if (!token) throw new Error(`Cannot locate LikeC4 link token: ${node.value}`);
     edits.push({ start: token.offset, end: token.end, value: urls[node.value] });
   }
-  if (node.$type === 'MetadataAttribute' && node.key === 'evidenceStatus' && node.value?.text === 'verified') {
+  if (node.$type === 'MetadataAttribute' && node.key === 'evidenceStatus' && node.value) {
     const ref = elementRef(node.$container.$container.$container);
     if (!demote.has(ref)) continue;
-    const token = node.value.$cstNode;
-    const value = token.text === '"verified"' ? '"unknown"' : "'unknown'";
-    edits.push({ start: token.offset, end: token.end, value });
+    const values = node.value.values ?? [node.value];
+    for (const entry of values) {
+      // A value that exports as 'verified' has one nonblank line after dedenting and trimming.
+      if ((entry.markdown ?? entry.text)?.trim() !== 'verified') continue;
+      const token = entry.$cstNode;
+      // The parser can decode escaped letters. Preserve the raw padding and quotes.
+      const value = token.text.replace(/\\?v\\?e\\?r\\?i\\?f\\?i\\?e\\?d/, 'unknown');
+      edits.push({ start: token.offset, end: token.end, value });
+    }
   }
 }
 

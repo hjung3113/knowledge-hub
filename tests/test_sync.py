@@ -855,6 +855,11 @@ export function register(app) {
             "  }\n}\nviews",
             "  }\n"
             f'  shared = system {{ metadata {{ evidenceStatus "verified" owner "team" }} link {old}\n  }}\n'
+            f"  padded = system {{ metadata {{ evidenceStatus ' verified ' }} link {old}\n  }}\n"
+            f'  markdown = system {{ metadata {{ evidenceStatus """verified""" }} link {old}\n  }}\n'
+            f"  array = system {{ metadata {{ evidenceStatus ['verified'] }} link {old}\n  }}\n"
+            f"  extended = system {{ link {old}\n  }}\n"
+            "  extend extended { metadata { evidenceStatus 'verified' } }\n"
             f"  stable = system {{ metadata {{ evidenceStatus 'verified' }} link {stable}\n  }}\n"
             "}\nviews",
         ).replace("    include *\n  }\n}", "    include *\n  }\n  view second { include * }\n}")
@@ -867,12 +872,17 @@ export function register(app) {
         self.assertEqual(impact["decision"], "publish")
         self.assertEqual(impact["diagram_demotions"], [
             {"element": element, "views": ["index", "second"], "citations": [{"old": old, "new": new}]}
-            for element in ("example", "shared")
+            for element in ("array", "example", "extended", "markdown", "padded", "shared")
         ])
         tree = out / "tree"
         self.assertEqual((tree / PLATFORM_MODEL).read_text(), original.replace(old, new)
                          .replace("evidenceStatus 'verified'", "evidenceStatus 'unknown'", 1)
                          .replace('evidenceStatus "verified"', 'evidenceStatus "unknown"')
+                         .replace("evidenceStatus ' verified '", "evidenceStatus ' unknown '")
+                         .replace('evidenceStatus """verified"""', 'evidenceStatus """unknown"""')
+                         .replace("evidenceStatus ['verified']", "evidenceStatus ['unknown']")
+                         .replace("extend extended { metadata { evidenceStatus 'verified' } }",
+                                  "extend extended { metadata { evidenceStatus 'unknown' } }")
                          .replace(stable, stable.replace(self.base, self.head)))
         self.assertIn("status: draft", (tree / page).read_text())
         self.assertEqual([item["reason"] for item in impact["page_demotions"]], ["cited evidence changed"])
