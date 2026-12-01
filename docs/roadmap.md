@@ -32,7 +32,7 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 - [x] Export the pinned Finding bundle with classified and hashed Git ranges, routes, DB objects and the Storybook locator, with offline resolution.
 - [x] Wire schema and pinned-reference checks into the sync job before its first provider call.
 - [x] Implement the pull-based workflow of [ADR-0004](decisions/0004-daily-sync-trigger.md). Inspect merged ranges, skip unaffected batches, hold on missing evidence, re-pin changed evidence and publish the proposed tree behind the gates. Exercise same-day refresh, duplicate detection and superseded PR handling locally.
-- [ ] Verify a live scheduled run and a manual run on the default branch, including one linked docs PR (D2). The owner needs to allow the workflow token to open pull requests.
+- [x] Verify a live scheduled run and a manual run on the default branch, including one linked docs PR (D2). *(Scheduled run 46490333879 ran live and held on missing evidence, fixed by #103. Manual run 46498316470 opened docs PR #106 at platform `ebc6c01`, merged after CI. Pages the sync demoted were re-verified in #110, #111 and #112.)*
 - [x] Build Claude structured drafting, the usage journal and independent OpenAI evidence review with missing evidence reporting. Exercise the path with synthetic SDK fixtures.
 - [ ] Make the first gated live provider call after the owner configures provider secrets and enablement. Verify reported usage and estimated spend against provider billing and replace synthetic captures with reviewed, sanitized live fixtures. Development remains capped at USD 20.
 - [x] Implement deterministic JSON-to-MDX rendering with allowlisted components, escaped text, pinned evidence and MDX checks.
