@@ -1,0 +1,94 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 후 «분석 Context» 바로 뒤에 «주소 상태»가 추가됐다. 메뉴 주소와 적용 조건을 함께 나타내는 서버 저장 상태로 정의하며, 상태 ID로 찾아 연다고 설명하고 ADR-0180을 링크한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:0de921e8a7cf83305782995ff4d4f42714ee6a2f61820e67715f25ee53866699",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 후 «상태 주소»가 추가됐다. 메뉴 경로와 주소 상태 ID(`?s=`)로 다시 열 수 있는 주소라고 정의하고 Kernel §6.4·§11을 링크한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:0de921e8a7cf83305782995ff4d4f42714ee6a2f61820e67715f25ee53866699",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 «상태 주소» 항목은 별도 공유 동작에서 발급되어 발급 시점의 조건을 가리키는 공유 스냅샷 링크와 상태 주소를 구분한다. 기존 «공유 스냅샷» 본문은 변경 전후가 같다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:0de921e8a7cf83305782995ff4d4f42714ee6a2f61820e67715f25ee53866699",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 후 «초안 / 적용» 바로 뒤에 «해당 없음»이 추가됐다. 구조상 측정할 항목이 없는 상태로 정의하며, 해당 Module 타입이 없는 설비를 예로 들고 차트 계약 §16을 링크한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:0de921e8a7cf83305782995ff4d4f42714ee6a2f61820e67715f25ee53866699",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 후 «미측정»이 추가됐다. 측정 대상이지만 조회 결과에 관측값이 없는 상태로 정의해 «해당 없음»과 구분하고 차트 계약 §16을 링크한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:0de921e8a7cf83305782995ff4d4f42714ee6a2f61820e67715f25ee53866699",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "주소 상태의 보관 기한, 열람 시 권한 재검증, `?s=`와 기존 v1 경로·쿼리(전역 키 및 page key)의 병행·대체 규칙을 확인할 ADR-0180 및 Kernel §6.4·§11 본문",
+    "«해당 없음»과 «미측정»에 대응하는 코드 타입·열거값 및 렌더링 차이를 확인할 차트 계약 §16 본문과 관련 타입 선언·렌더러 코드",
+    "주소 상태와 두 차트 계열 값의 실제 구현 및 배포 여부를 확인할 해당 리비전의 테스트 결과와 릴리스·배포 기록"
+  ]
+}
