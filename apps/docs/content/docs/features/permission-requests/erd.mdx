@@ -2,7 +2,7 @@
 title: ERD
 description: 권한 요청, 부여·거부와 연결된 PostgreSQL 테이블
 full: true
-status: draft
+status: reviewed
 feature_bundle: permission-requests
 source_repository: hjung3113/analytics-platform
 source_revision: 03f3fa004bac0cef13dcdf3c524a4b5dc371f79f
@@ -113,7 +113,7 @@ erDiagram
 | `granted_at` | timestamptz | 필수 · 기본값 `now()` |
 | `expires_at`, `superseded_at`, `revoked_at` | timestamptz | 선택 |
 
-승인은 요청자의 부여 행을 추가합니다. 동일 대상의 선행 부여가 만료됐거나 현재 capability 정책상 유효하지 않으면 대체 시각을 기록하고 새 ID를 발급합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/db/schema/permission.ts" lines="L95-L144" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/migrations/0003_modern_shadow_king.sql" lines="L25-L45" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/migrations/0006_permission_managed_system_fks.sql" lines="L14-L17" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/modules/permissions/grant-command.ts" lines="L17-L108" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/modules/permissions/decision-service.ts" lines="L333-L351" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/modules/permissions/department-rule-policy.ts" lines="L7-L27" status="unknown" />
+승인은 요청자의 부여 행을 추가합니다. 동일 대상의 선행 부여가 만료됐거나 현재 capability 정책상 유효하지 않으면 대체 시각을 기록하고 새 ID를 발급합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/db/schema/permission.ts" lines="L95-L144" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/migrations/0003_modern_shadow_king.sql" lines="L25-L45" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/migrations/0006_permission_managed_system_fks.sql" lines="L14-L17" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/modules/permissions/grant-command.ts" lines="L17-L108" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/modules/permissions/decision-service.ts" lines="L333-L351" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/modules/permissions/department-rule-policy.ts" lines="L7-L27" />
 
 </details>
 
