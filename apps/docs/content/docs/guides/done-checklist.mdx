@@ -1,21 +1,20 @@
 ---
 title: 완료 기준
 description: 플랫폼 계약을 지켰는지 확인하는 메뉴 개발 체크리스트
-status: reviewed
+status: draft
 feature_bundle: menu-guide
 source_repository: hjung3113/analytics-platform
-source_revision: ebc6c013628a3f5a90697e425f70187b82465f5c
-verified_at: 2026-12-01
+source_revision: 03f3fa004bac0cef13dcdf3c524a4b5dc371f79f
 ---
 
-메뉴 요구사항과 수치·CRUD·상태 전이의 정확성은 **Domain Done**에서 확인합니다. 아래는 **Platform Done**의 여섯 가지 항목입니다. §29 자체에는 항목별 결정 상태가 없으므로 각 항목에는 연결된 원칙의 상태를 적었습니다. **Decided**는 정해진 계약, **Candidate**는 후보, **Open**은 아직 결정할 입력입니다. 항목을 PR 본문에 복사해 점검할 때마다 표시하세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L7-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L258-L276" />
+메뉴 요구사항과 수치·CRUD·상태 전이의 정확성은 **Domain Done**에서 확인합니다. 아래는 **Platform Done**의 여섯 가지 항목입니다. §29 자체에는 항목별 결정 상태가 없으므로 각 항목에는 연결된 원칙의 상태를 적었습니다. **Decided**는 정해진 계약, **Candidate**는 후보, **Open**은 아직 결정할 입력입니다. 항목을 PR 본문에 복사해 점검할 때마다 표시하세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L7-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L258-L276" />
 
 - [ ] **공통 계약 위에 올라갔나요?** 등록·조회·URL 책임은 Decided(§5·§6), 일부 필드명은 Candidate입니다. 화면 유형과 레이아웃 상태는 §12.6을 확인하세요. [메뉴 구성](/docs/guides/menu-composition/)을 보며 Registry 입력과 manifest에 경로·권한·지원 Context·페이지 유형이 있는지 검토하고, 개발 화면에서 직접 주소로 열어 공통 슬롯과 패널이 표시되는지 확인하세요.
 
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L269-L269" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L230-L236" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/kernel.md" lines="L68-L94" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/kernel.md" lines="L367-L367" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/layout.md" lines="L280-L296" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L269-L269" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L230-L236" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/kernel.md" lines="L68-L94" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/kernel.md" lines="L367-L367" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/layout.md" lines="L280-L296" />
 
   </details>
 
@@ -24,7 +23,7 @@ verified_at: 2026-12-01
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L270-L270" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L250-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/kernel.md" lines="L244-L249" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/kernel.md" lines="L367-L367" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/cross-menu-links.md" lines="L26-L45" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/cross-menu-links.md" lines="L26-L43" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L270-L270" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L250-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/kernel.md" lines="L244-L249" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/kernel.md" lines="L367-L367" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/cross-menu-links.md" lines="L26-L45" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/cross-menu-links.md" lines="L26-L43" />
 
   </details>
 
@@ -33,7 +32,7 @@ verified_at: 2026-12-01
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L271-L271" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/kernel.md" lines="L76-L90" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/kernel.md" lines="L303-L321" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/kernel.md" lines="L652-L676" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L271-L271" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/kernel.md" lines="L76-L90" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/kernel.md" lines="L303-L321" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/kernel.md" lines="L652-L676" />
 
   </details>
 
@@ -42,7 +41,7 @@ verified_at: 2026-12-01
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L244-L248" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L272-L272" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/components.md" lines="L666-L692" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/components.md" lines="L712-L745" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/components.md" lines="L798-L815" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/components.md" lines="L751-L765" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L244-L248" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L272-L272" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/components.md" lines="L666-L692" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/components.md" lines="L712-L745" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/components.md" lines="L798-L815" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/components.md" lines="L751-L765" />
 
   </details>
 
@@ -51,7 +50,7 @@ verified_at: 2026-12-01
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L273-L273" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L166-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/adr/0052-rich-content-stays-in-the-sdk.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".github/pull_request_template.md" lines="L9-L16" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L273-L273" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L166-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/adr/0052-rich-content-stays-in-the-sdk.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path=".github/pull_request_template.md" lines="L9-L16" />
 
   </details>
 
@@ -60,7 +59,7 @@ verified_at: 2026-12-01
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L274-L274" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L162-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L23-L28" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L274-L274" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L162-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="AGENTS.md" lines="L23-L28" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" lines="L3-L11" />
 
   </details>
 
@@ -69,11 +68,11 @@ verified_at: 2026-12-01
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L178-L200" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L205-L220" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L224-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="AGENTS.md" lines="L54-L64" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L88-L88" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".github/scripts/select-e2e.mjs" lines="L64-L90" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L178-L200" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L205-L220" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L224-L254" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="AGENTS.md" lines="L54-L64" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path=".agents/conductor/PROFILE.md" lines="L88-L88" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path=".github/scripts/select-e2e.mjs" lines="L64-L90" />
 
 </details>
 
-**플랫폼 PR 실행 항목.** 공용 lane 도구를 준비하고 `$LANES`를 `~/.agents/skills/issue-wave-conductor/scripts/lanes`로 설정한 뒤, 로그 디렉터리를 지정해 루트에서 `bash $LANES/verify-root.sh --light <log-dir>`를 실행하세요. 메뉴 manifest나 앱 Registry 조립 파일(`menus.ts`)을 바꿨으면 `node tooling/gen-menu/scripts/probe.ts`로 등록을 확인하세요. push 전에는 `pnpm pr:check --body-file <PR 본문 파일>`로 PR guard와 테스트 파일 위치를 검사합니다. PROFILE의 §Verify를 기준으로 실행 결과를 남기세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L5-L5" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L82-L89" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".agents/conductor/PROFILE.md" lines="L97-L97" />
+**플랫폼 PR 실행 항목.** 공용 lane 도구를 준비하고 `$LANES`를 `~/.agents/skills/issue-wave-conductor/scripts/lanes`로 설정한 뒤, 로그 디렉터리를 지정해 루트에서 `bash $LANES/verify-root.sh --light <log-dir>`를 실행하세요. 메뉴 manifest나 앱 Registry 조립 파일(`menus.ts`)을 바꿨으면 `node tooling/gen-menu/scripts/probe.ts`로 등록을 확인하세요. push 전에는 `pnpm pr:check --body-file <PR 본문 파일>`로 PR guard와 테스트 파일 위치를 검사합니다. PROFILE의 §Verify를 기준으로 실행 결과를 남기세요. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path=".agents/conductor/PROFILE.md" lines="L5-L5" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path=".agents/conductor/PROFILE.md" lines="L82-L89" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path=".agents/conductor/PROFILE.md" lines="L97-L97" />
 
 ## SDK에 올릴지 판단
 
@@ -82,6 +81,6 @@ verified_at: 2026-12-01
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/platform-ui-contract.md" lines="L162-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/contract/components.md" lines="L372-L398" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path="docs/adr/0052-rich-content-stays-in-the-sdk.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="ebc6c013628a3f5a90697e425f70187b82465f5c" path=".github/pull_request_template.md" lines="L9-L12" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/platform-ui-contract.md" lines="L162-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/contract/components.md" lines="L372-L398" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="docs/adr/0052-rich-content-stays-in-the-sdk.md" lines="L3-L19" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path=".github/pull_request_template.md" lines="L9-L12" />
 
 </details>
