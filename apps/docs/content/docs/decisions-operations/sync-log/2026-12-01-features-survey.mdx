@@ -1,0 +1,154 @@
+---
+title: "2026-12-01 근거 변경 · features-survey"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 03f3fa004bac0cef13dcdf3c524a4b5dc371f79f
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform ebc6c01 → 03f3fa0 (커밋 19개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 영향 없음
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 130
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 6 / 그대로 18
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 66
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 9 / 이동 29 / 그대로 122
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 14
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 16
+- **features&#47;permission&#45;requests** · 검토 필요
+  - 기타 · 변경 0 / 이동 11 / 그대로 13
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 1 / 이동 0 / 그대로 277
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 1 / 이동 7 / 그대로 61
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 0 / 이동 1 / 그대로 53
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 1 / 이동 0 / 그대로 132
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 27
+- **server&#45;data&#47;server&#45;connection** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 0 / 이동 3 / 그대로 67
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 58
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
+- **features&#47;survey** · 검토 필요
+  - 기타 · 변경 0 / 이동 2 / 그대로 28
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 1 / 이동 0 / 그대로 135
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 17
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 205
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 2 / 그대로 70
+- **features&#47;voc** · 검토 필요
+  - 기타 · 변경 0 / 이동 4 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 1 / 이동 0 / 그대로 228
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 56
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;components&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;permreq&#95;frontend&#95;detail
+  - LikeC4 platform&#47;permreq&#95;frontend&#95;detail &#183; platform&#46;platform&#95;web&#46;permreq&#46;permreq&#95;review&#95;screen &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;ebc6c013628a3f5a90697e425f70187b82465f5c&#47;packages&#47;feature&#47;screens&#47;src&#47;features&#47;admin&#47;permissions&#47;permission&#45;requests&#45;screen&#46;tsx&#35;L34&#45;L151 &#8594; LikeC4 platform&#47;permreq&#95;frontend&#95;detail &#183; platform&#46;platform&#95;web&#46;permreq&#46;permreq&#95;review&#95;screen &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;03f3fa004bac0cef13dcdf3c524a4b5dc371f79f&#47;packages&#47;feature&#47;screens&#47;src&#47;features&#47;admin&#47;permissions&#47;permission&#45;requests&#45;screen&#46;tsx&#35;L34&#45;L141
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+  - packages&#47;feature&#47;screens&#47;src&#47;features&#47;admin&#47;permissions&#47;permission&#45;requests&#45;screen&#46;tsx&#35;L34&#45;L151 &#8594; packages&#47;feature&#47;screens&#47;src&#47;features&#47;admin&#47;permissions&#47;permission&#45;requests&#45;screen&#46;tsx&#35;L34&#45;L141
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;erd&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;flow&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;survey&#47;components&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;analysis&#45;layout&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md&#35;L603
+  - GLOSSARY&#46;md&#35;L606
+  - GLOSSARY&#46;md&#35;L850
+  - GLOSSARY&#46;md&#35;L853
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;analysis&#45;layout&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - AGENTS&#46;md&#35;L54&#45;L64
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - AGENTS&#46;md&#35;L54&#45;L61
+  - AGENTS&#46;md&#35;L54&#45;L62
+  - AGENTS&#46;md&#35;L54&#45;L82
+  - menus&#47;log&#45;dev&#47;log&#45;analysis&#47;package&#46;json&#35;L2&#45;L14
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;menu&#45;composition&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L150&#45;L164
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L149&#45;L163 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L150&#45;L164
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;model&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;service&#46;ts&#35;L113&#45;L163 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;service&#46;ts&#35;L111&#45;L161
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;service&#46;ts&#35;L66&#45;L302 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;service&#46;ts&#35;L66&#45;L300
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;permission&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L24&#45;L42 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L30&#45;L48
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;service&#46;ts&#35;L113&#45;L163 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;service&#46;ts&#35;L111&#45;L161
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;service&#46;ts&#35;L66&#45;L302 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;service&#46;ts&#35;L66&#45;L300
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;active&#95;site&#95;grants · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - kh90&#45;department&#45;rule&#45;policy&#45;7&#45;21&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;active&#95;site&#95;grants&#45;reads&#45;permission&#95;grants · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - kh90&#45;department&#45;rule&#45;policy&#45;7&#45;21&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;covering&#95;grant · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - kh90&#45;department&#45;rule&#45;policy&#45;7&#45;21&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;grant&#95;writer · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - kh90&#45;department&#45;rule&#45;policy&#45;7&#45;21&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;grant&#95;writer&#45;writes&#45;permission&#95;grants · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - kh90&#45;department&#45;rule&#45;policy&#45;7&#45;21&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;review&#95;screen · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - permreq&#45;components&#45;permission&#45;requests&#45;screen&#45;34&#45;148&#58; packages&#47;feature&#47;screens&#47;src&#47;features&#47;admin&#47;permissions&#47;permission&#45;requests&#45;screen&#46;tsx&#35;L34&#45;L151 &#8594; packages&#47;feature&#47;screens&#47;src&#47;features&#47;admin&#47;permissions&#47;permission&#45;requests&#45;screen&#46;tsx&#35;L34&#45;L141
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; task&#95;capability&#95;loader · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - kh90&#45;department&#45;rule&#45;policy&#45;7&#45;21&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- atlas&#47;catalog&#47;survey&#46;json &#167; task&#95;capability&#95;loader · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - department&#45;rule&#45;grant&#45;authorization&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;load&#95;grants&#95;and&#95;denies · evidence changed in ebc6c01&#46;&#46;03f3fa0
+  - department&#45;rule&#45;grant&#45;authorization&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L21 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- department&#45;rule&#45;grant&#45;authorization 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;department&#45;rule&#45;policy&#46;ts&#35;L7&#45;L27&#46; 관련 커밋&#58; 1be601b fix&#40;&#35;3344 &#35;3340 &#35;3338 &#35;3339&#41;&#58; 운영 콘솔 권한 &#8212; 관리자 여부 한 원천&#44; 목록 안내 공용화&#44; 건수 숨김&#44; 부서 규칙 422 code &#40;&#35;3398&#41; &#40;PR &#35;3398&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="03f3fa004bac0cef13dcdf3c524a4b5dc371f79f" path="apps/platform-api/src/modules/permissions/department-rule-policy.ts" lines="L7-L27" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 03f3fa0에서 재검증하지 않음
+
+## 모델 초안
+- 작성 안 함 (배치별 문서 수 제한 초과)
+
+</details>

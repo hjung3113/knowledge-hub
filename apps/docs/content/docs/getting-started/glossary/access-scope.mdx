@@ -5,14 +5,14 @@ full: true
 status: reviewed
 feature_bundle: glossary
 source_repository: hjung3113/analytics-platform
-source_revision: ebc6c013628a3f5a90697e425f70187b82465f5c
+source_revision: 03f3fa004bac0cef13dcdf3c524a4b5dc371f79f
 ---
 
 ## 물리 조직과 접근 범위
 
 | 용어 | 정의 | 피할 말 | 원문 | 허브 페이지 |
 | --- | --- | --- | --- | --- |
-| **Site** | 공장이 위치한 최상위 물리 조직 단위. | 사업장 — 기존 문서에서 느슨하게 쓰이던 표현으로, 앞으로는 Site로 통일한다. | [#L26](https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/GLOSSARY.md#L26) | [권한 요청 › 컴포넌트](/docs/features/permission-requests/components/) [권한 요청 › ERD](/docs/features/permission-requests/erd/) [권한 요청 › 흐름](/docs/features/permission-requests/flow/) [권한 요청 › 추적](/docs/features/permission-requests/trace/) [완료 기준](/docs/guides/done-checklist/) |
-| **Line**&#10;`lineNames` | Site 내부의 실제 생산 라인. | 공장, Factory — 구어로는 Line과 같은 뜻으로 쓰이지만, 공식 계층에는 Factory 레벨이 없으므로 Line만 쓴다. 근거: ADR-0005. | [#L31](https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/GLOSSARY.md#L31) | [2026-11-30 근거 변경 · data-apis](/docs/decisions-operations/sync-log/2026-11-30-data-apis/) [권한 구조](/docs/platform-foundation/permissions/model/) |
-| **Scope**&#10;`scopeId` | 사용자가 조회 한 번에 고르는 단일 접근·조회 범위로, 단위는 Site다 — 사용 권한이 보통 Site 단위로 나뉜다(데이터가 어느 DB에 있는지는 Scope와 무관하다, ADR-0153). | 범위, 조회 범위(단독) — 화면 문구도 `Scope`로 쓴다. 결과 크기를 말할 때는 범위 대신 조건·결과를 쓴다. | [#L35](https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/GLOSSARY.md#L35) | [2026-11-30 근거 변경 · guides-menu-composition](/docs/decisions-operations/sync-log/2026-11-30-guides-menu-composition/) [권한 요청 › 컴포넌트](/docs/features/permission-requests/components/) [완료 기준](/docs/guides/done-checklist/) [log-dev로 처음부터 끝까지](/docs/guides/log-dev-walkthrough/) [메뉴 구성 한눈에](/docs/guides/menu-composition/) |
-| **Scope 칩**&#10;`ScopeSelector layout="chip"` | 주 화면 페이지 머리 제목 줄 맨 앞(breadcrumb 앞)에 있는, 화면의 유일한 분석 Scope 선택기. | 사이드바 Scope 선택기 — 사이드바에는 공간의 `scopeControl`만 있다. | [#L39](https://github.com/hjung3113/analytics-platform/blob/ebc6c013628a3f5a90697e425f70187b82465f5c/GLOSSARY.md#L39) |  |
+| **Site** | 공장이 위치한 최상위 물리 조직 단위. | 사업장 — 기존 문서에서 느슨하게 쓰이던 표현으로, 앞으로는 Site로 통일한다. | [#L26](https://github.com/hjung3113/analytics-platform/blob/03f3fa004bac0cef13dcdf3c524a4b5dc371f79f/GLOSSARY.md#L26) | [권한 요청 › 컴포넌트](/docs/features/permission-requests/components/) [권한 요청 › ERD](/docs/features/permission-requests/erd/) [권한 요청 › 흐름](/docs/features/permission-requests/flow/) [권한 요청 › 추적](/docs/features/permission-requests/trace/) [완료 기준](/docs/guides/done-checklist/) |
+| **Line**&#10;`lineNames` | Site 내부의 실제 생산 라인. | 공장, Factory — 구어로는 Line과 같은 뜻으로 쓰이지만, 공식 계층에는 Factory 레벨이 없으므로 Line만 쓴다. 근거: ADR-0005. | [#L31](https://github.com/hjung3113/analytics-platform/blob/03f3fa004bac0cef13dcdf3c524a4b5dc371f79f/GLOSSARY.md#L31) | [2026-11-30 근거 변경 · data-apis](/docs/decisions-operations/sync-log/2026-11-30-data-apis/) [권한 구조](/docs/platform-foundation/permissions/model/) |
+| **Scope**&#10;`scopeId` | 사용자가 조회 한 번에 고르는 단일 접근·조회 범위로, 단위는 Site다 — 사용 권한이 보통 Site 단위로 나뉜다(데이터가 어느 DB에 있는지는 Scope와 무관하다, ADR-0153). | 범위, 조회 범위(단독) — 화면 문구도 `Scope`로 쓴다. 결과 크기를 말할 때는 범위 대신 조건·결과를 쓴다. | [#L35](https://github.com/hjung3113/analytics-platform/blob/03f3fa004bac0cef13dcdf3c524a4b5dc371f79f/GLOSSARY.md#L35) | [2026-11-30 근거 변경 · guides-menu-composition](/docs/decisions-operations/sync-log/2026-11-30-guides-menu-composition/) [권한 요청 › 컴포넌트](/docs/features/permission-requests/components/) [완료 기준](/docs/guides/done-checklist/) [log-dev로 처음부터 끝까지](/docs/guides/log-dev-walkthrough/) [메뉴 구성 한눈에](/docs/guides/menu-composition/) |
+| **Scope 칩**&#10;`ScopeSelector layout="chip"` | 주 화면 페이지 머리 제목 줄 맨 앞(breadcrumb 앞)에 있는, 화면의 유일한 분석 Scope 선택기. | 사이드바 Scope 선택기 — 사이드바에는 공간의 `scopeControl`만 있다. | [#L39](https://github.com/hjung3113/analytics-platform/blob/03f3fa004bac0cef13dcdf3c524a4b5dc371f79f/GLOSSARY.md#L39) |  |

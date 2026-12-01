@@ -5,15 +5,15 @@
       "claim_index": 0,
       "verdict": "verified",
       "source_refs": [
-        "guide-155",
-        "guide-017",
-        "guide-005"
+        "guide-005",
+        "guide-016",
+        "guide-154"
       ],
-      "note": "변경 전후 타입 선언과 차트 계약에서 `pointActivation`에 선택 필드가 추가된 것을 확인했다.",
+      "note": "전후 계약 문서에서 숨김 기준의 문구가 바뀌었고, 기본값은 `false`, 누락 값은 `null`, `0`은 유효한 값이라는 설명이 유지됐다. 구현 변경 여부는 확인되지 않는다.",
       "doc_id": "guides/menu-composition",
       "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:a489ab106820ba6eddecd4e5c11f8efa45e63963992c783c002b39e8bee4d240",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -24,14 +24,15 @@
       "claim_index": 1,
       "verdict": "verified",
       "source_refs": [
-        "guide-154",
-        "guide-016"
+        "guide-005",
+        "guide-016",
+        "guide-154"
       ],
-      "note": "차트 계약은 옵션이 켜졌을 때 네이티브 더블클릭만 기준 목록을 건너뛰고, 나머지 세 동작은 기존 기준 선택 규칙을 따른다고 명시한다.",
+      "note": "`emptyCategoryLabel`에 같은 빈 행 기준을 적용한다는 설명이 추가됐다. 두 옵션을 함께 지정할 때 숨김이 우선하고 개발 진단을 낸다는 규칙은 유지됐다.",
       "doc_id": "guides/menu-composition",
       "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:a489ab106820ba6eddecd4e5c11f8efa45e63963992c783c002b39e8bee4d240",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -40,284 +41,56 @@
     {
       "section_index": 0,
       "claim_index": 2,
-      "verdict": "verified",
-      "source_refs": [
-        "chart-frame-point-activation",
-        "guide-156"
-      ],
-      "note": "더블클릭 핸들러가 `source: 'double-click'`을 전달하며, 활성화 함수는 이 값과 옵션의 `true`를 모두 확인해 기준 선택을 건너뛴다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 0,
-      "claim_index": 3,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-005"
-      ],
-      "note": "변경된 계약에 ‘기본적으로’가 추가됐다. 다음 단계와 일치하는 드릴 대상이 있고 그릴 수 있는 막대인 경우에 적용되는 규칙이다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 1,
-      "claim_index": 0,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-154",
-        "guide-005"
-      ],
-      "note": "차트 계약에 버튼·포인터·키보드별 메뉴 위치, 화면 가장자리 보정, 지점 위치를 구하지 못할 때의 대체 위치가 명시돼 있다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 1,
-      "claim_index": 1,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-154"
-      ],
-      "note": "차트 계약은 메뉴를 처음 연 지점에 연결하며, 지점·동작 목록 소실과 입력 방식별 위치 갱신 및 닫힘 조건을 명시한다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 1,
-      "claim_index": 2,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-154",
-        "guide-016"
-      ],
-      "note": "차트 계약은 지점에 직접 배치한 메뉴가 «더보기»를 열지 않고, 함수형 동작 목록은 메뉴를 연 지점으로 평가한다고 명시한다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 1,
-      "claim_index": 3,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-019"
-      ],
-      "note": "프레임 코드에서 새 인자와 전달값, 간소화 모드에서 앵커가 없을 때만 도구를 여는 조건, `movePointAnchor`·`close`를 꺼내 쓰는 코드와 플롯 측정 함수가 확인된다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 2,
-      "claim_index": 0,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-023",
-        "guide-017"
-      ],
-      "note": "변경된 prop 타입에 `tooltipMode`가 추가됐고, 타입 주석은 기본값을 `'axis'`로 명시한다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 2,
-      "claim_index": 1,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-154",
-        "guide-016"
-      ],
-      "note": "차트 계약에서 지원하는 범주 차트, 지점 툴팁의 내용, null 처리, 꺾은선 기호와 축 툴팁에 남는 문구를 확인했다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 2,
-      "claim_index": 2,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-154"
-      ],
-      "note": "차트 계약은 시간축에서 `'item'`을 지정하면 개발 진단을 내고 축 툴팁을 유지한다고 명시한다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 3,
-      "claim_index": 0,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-017",
-        "guide-154"
-      ],
-      "note": "가로 옵션 타입에서 `hideEmptyCategories?: boolean`의 추가를, 차트 계약에서 기본값 `false`를 확인했다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 3,
-      "claim_index": 1,
       "verdict": "needs_revision",
       "source_refs": [
-        "guide-154",
-        "guide-016"
-      ],
-      "note": "계약상 표시 중인 시리즈가 하나 이상일 때만 숨김을 적용한다. Top N을 함께 쓰면 표와 CSV는 기존 Top N 범위를 유지한다.",
-      "suggested_correction": "가로 범주 막대에서 표시 중인 시리즈가 하나 이상이고 해당 행의 표시 값이 모두 null일 때만 차트에서 그 행을 숨긴다(0은 값으로 취급한다). 숨긴 행이 있을 때만 개수를 알린다. 표와 CSV는 숨김으로 행을 제외하지 않으며, Top N을 함께 쓰면 기존 Top N 범위를 유지한다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 3,
-      "claim_index": 2,
-      "verdict": "verified",
-      "source_refs": [
+        "guide-005",
+        "guide-016",
         "guide-154"
       ],
-      "note": "차트 계약에 숨김 우선 및 개발 진단, 남은 행 기준의 그룹 구간·높이 재계산, 소비자 `activeCategory` 유지가 명시돼 있다.",
+      "note": "L149와 L150은 발췌 시작점인 상위 절 제목의 위치다. `값 없는 줄 숨김` 항목의 시작 위치와는 다르다.",
+      "suggested_correction": "`메뉴가 조립하는 차트 조각` 절 제목의 위치가 L149에서 L150으로 바뀌었다. `값 없는 줄 숨김` 항목은 L161에서 L162로 한 줄 내려갔다.",
       "doc_id": "guides/menu-composition",
       "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:a489ab106820ba6eddecd4e5c11f8efa45e63963992c783c002b39e8bee4d240",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
       }
     },
     {
-      "section_index": 3,
-      "claim_index": 3,
+      "section_index": 1,
+      "claim_index": 0,
       "verdict": "verified",
       "source_refs": [
-        "guide-154",
-        "guide-005"
+        "guide-050",
+        "log-analysis-package-exports"
       ],
-      "note": "변경 전후 계약을 비교하면 제외 기준의 표현이 ‘첫 입력 시리즈에 없는 범주’로 구체화됐다.",
+      "note": "패키지 선언의 `ap.sdk`는 `>=0.55.0 <0.56.0`으로 바뀌어 0.54.x를 포함하지 않는다. 패키지 버전 `0.3.13`과 네 가지 export 항목은 그대로다.",
       "doc_id": "guides/menu-composition",
       "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:a489ab106820ba6eddecd4e5c11f8efa45e63963992c783c002b39e8bee4d240",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
       }
     },
     {
-      "section_index": 4,
+      "section_index": 2,
       "claim_index": 0,
-      "verdict": "needs_revision",
+      "verdict": "verified",
       "source_refs": [
         "guide-084",
         "guide-088",
         "guide-090",
         "guide-127"
       ],
-      "note": "검증 지침은 PR의 E2E 범위를 변경된 spec과 단일 샤드로 제한하지만, SDK 코드 변경 PR에는 tarball·kit 검사도 실행한다고 명시한다.",
-      "suggested_correction": "PR CI는 타입 검사, 린트, 변경된 패키지의 테스트를 실행하고, E2E는 PR에서 변경한 spec만 단일 샤드로 실행한다. 전체 E2E·백엔드 통합·릴리스 전용 검사는 main push와 수동 실행에 한하며, SDK 코드가 바뀐 PR에서는 SDK tarball·kit 검사도 실행한다.",
+      "note": "`AGENTS.md`는 변경된 E2E spec만 단일 샤드에서 실행하는 기본 규칙을 유지하면서, 선택기가 목록을 계산하지 못하거나 해당 작업이 실패하면 전체 mock 스위트를 실행한다는 예외를 추가했다. 실제 CI 동작은 확인되지 않는다.",
       "doc_id": "guides/menu-composition",
       "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 4,
-      "claim_index": 1,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-084",
-        "guide-127"
-      ],
-      "note": "변경된 검증 지침에 push 전 `pnpm pr:check`로 두 로컬 검사를 실행한다는 안내가 추가됐다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 4,
-      "claim_index": 2,
-      "verdict": "verified",
-      "source_refs": [
-        "guide-133"
-      ],
-      "note": "Verify 3의 변경본은 PR에서 변경된 spec만 실행하고, Impact describe는 머지 전 로컬에서 확인하며, main push에서는 모든 spec을 실행한다고 명시한다.",
-      "doc_id": "guides/menu-composition",
-      "bundle_id": "menu-guide",
-      "source_revision": "ebc6c013628a3f5a90697e425f70187b82465f5c",
-      "proposal_hash": "sha256:ba04439e10d385448e217431fa1e4a2312dbae442e9cb5926927fbba3637c259",
+      "source_revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+      "proposal_hash": "sha256:a489ab106820ba6eddecd4e5c11f8efa45e63963992c783c002b39e8bee4d240",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -325,11 +98,8 @@
     }
   ],
   "missing_evidence": [
-    "지점 동작 메뉴의 입력별 배치·이동·닫힘을 처리하는 이벤트 핸들러와 메뉴 훅 구현 또는 회귀 테스트.",
-    "`tooltipMode`의 범주별 렌더링과 시간축 대체 동작, `hideEmptyCategories`의 행 필터링과 표·CSV 및 Top N 동작을 확인할 구현 또는 회귀 테스트.",
-    "가로 차트의 `activeCategory` 선언 위치와 숨김 처리 중 값이 유지되는지 확인할 프레임 코드.",
-    "`pnpm pr:check`의 스크립트 정의 및 PROFILE.md §Verify 8 본문.",
-    "PR·main push·수동 실행별 검사 범위와 단일 샤드 설정을 확인할 CI 워크플로 및 `.github/scripts/select-e2e.mjs` 본문.",
-    "세 신규 옵션을 실제로 사용하는 메뉴 호출부, 대상 리비전의 테스트 실행 기록, 기능을 포함한 SDK 릴리스나 배포 기록."
+    "`AnalysisChartFrame`에서 미측정·해당 없음 값을 어떻게 표현하고, `hideEmptyCategories`와 `emptyCategoryLabel`이 같은 빈 행 판정 로직을 사용하는지 보여 주는 대상 리비전의 구현 및 테스트.",
+    "`@ap/menu-log-analysis`의 SDK 호환 범위 변경 이유와 0.54·0.55에서 메뉴에 영향을 주는 API 변경을 확인할 수 있는 SDK 릴리스 노트 또는 마이그레이션 기록.",
+    "선택기가 변경 spec을 산출하지 못하는 경우와 선택 작업이 실패하는 경우 모두에서 전체 mock 스위트가 실행되는지 확인할 수 있는 PR CI 워크플로 본문, 선택기 코드 및 실행 기록."
   ]
 }
