@@ -1,6 +1,6 @@
 # Provider HTTP fixtures
 
-Every checked-in exchange is **synthetic**. The real pinned Claude and OpenAI SDKs send
+Every checked-in exchange except `live-success.json` is **synthetic**. The real pinned Claude and OpenAI SDKs send
 requests to an HTTPX2 replay transport. The fixtures exercise success, schema-invalid JSON,
 refusal, truncation, rate-limit retry, exhausted server retries and transport timeouts.
 The Claude fallback fixture includes separate usage for both model attempts.
@@ -13,4 +13,6 @@ are discarded. `__SOURCE_REVISION__` is substituted with the fixture run's Git S
 An approved live run can set `KH_PROVIDER_RECORD_DIR` to capture exchanges in the
 same format with `synthetic: false`. Capture removes headers and redacts configured
 credential values. Capture can contain the approved request and response text.
-Review and minimize a capture before checking it in. The first live run is pending.
+Review and minimize a capture before checking it in.
+
+`anthropic/live-success.json` and `openai/live-success.json` come from manual run 46566750261 (2026-12-01). Request bodies keep only the fields replay checks; prompts, evidence and schemas were dropped. Response IDs and the thinking signature were replaced. Response text and reported usage are unchanged. The OpenAI usage reports cache writes that the client previously ignored.

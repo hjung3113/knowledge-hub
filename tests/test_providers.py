@@ -1,6 +1,7 @@
 """Exercise both pinned SDKs through HTTP fixtures and the sync pipeline."""
 
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from decimal import Decimal
 from importlib.util import find_spec
 import io
 import json
@@ -22,8 +23,9 @@ from automation.providers.transport import Exchange, provider_client, replay_fix
 from automation.sync.artifacts import input_hash, managed_path, write_json
 from automation.sync.draft import draft, main as draft_main
 from automation.sync.evidence import digest, manifest_digest
+from automation.providers import Usage
 from automation.sync.journal import (
-    Budget, amount, branch_entries, cycle_start, journal_history, local_entries, now, remote_journal_tip,
+    Budget, amount, read_prices, usage_cost, branch_entries, cycle_start, journal_history, local_entries, now, remote_journal_tip,
 )
 from automation.sync.publish import persist_usage, publish
 from automation.sync.publish_journal import append_to_branch, write_commit
@@ -83,6 +85,29 @@ class SDKTests(unittest.TestCase):
                         self.assertGreater(result.usage[0].output_tokens, 0)
                     elif case in {"server-error", "timeout"}:
                         self.assertEqual(observation.uncertain_attempts, 3)
+
+    def test_live_captures_replay_with_every_billed_token_class(self):
+        # Reviewed, minimized captures from manual run 46566750261 (2026-12-01).
+        prices = read_prices(ROOT)
+        for provider, adapter, model, expected, cost in (
+            ("anthropic", draft_proposal, "claude-opus-5-5",
+             Usage("claude-opus-5-5", 26601, 1949, cached_tokens=1110),
+             "0.145606"),  # equals the run journal's estimate
+            # input_tokens 29404 includes 29401 cache-write tokens billed at 1.25x input.
+            ("openai", review_claims, "gpt-6.2-sol",
+             Usage("gpt-6.2-sol", 3, 808, cache_write_tokens=29401),
+             "0.0815885"),  # the journal recorded 0.066888 before the fix
+        ):
+            with self.subTest(provider=provider), patch.dict(os.environ, {}, clear=True):
+                fixture = json.loads((FIXTURES / provider / "live-success.json").read_text(encoding="utf-8"))
+                self.assertFalse(fixture["synthetic"])
+                replay = Replay(**{provider: "live-success"})
+                with replay(provider, "fixture-only", ("fixture-only",), Exchange()) as client:
+                    result = adapter(client, model=model, system="fixture instructions", data="fixture evidence")
+                self.assertIsNone(result.failure)
+                self.assertTrue(result.value)
+                self.assertEqual(result.usage, (expected,))
+                self.assertEqual(usage_cost(prices, provider, result.usage[0]), Decimal(cost))
 
     def test_fallback_reports_answering_model_and_both_iterations(self):
         replay = Replay(anthropic="fallback")
