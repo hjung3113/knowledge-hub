@@ -1,0 +1,197 @@
+{
+  "synthetic": false,
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "body": {
+          "model": "gpt-6.2-sol",
+          "max_output_tokens": 16000,
+          "store": false,
+          "text": {
+            "format": {
+              "type": "json_schema",
+              "name": "evidence_review",
+              "strict": true
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "access_programs": {
+            "cyber": "standard"
+          },
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1796094941,
+          "created_at": 1796094931,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "id": "resp_live_fixture",
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": 16000,
+          "max_tool_calls": null,
+          "model": "gpt-6.2-sol",
+          "moderation": null,
+          "object": "response",
+          "output": [
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "{\n  \"verdicts\": [\n    {\n      \"section_index\": 0,\n      \"claim_index\": 0,\n      \"verdict\": \"verified\",\n      \"source_refs\": [\"guide-005\", \"guide-016\", \"guide-154\"],\n      \"note\": \"전후 계약 문서에서 숨김 기준의 문구가 바뀌었고, 기본값은 `false`, 누락 값은 `null`, `0`은 유효한 값이라는 설명이 유지됐다. 구현 변경 여부는 확인되지 않는다.\",\n      \"suggested_correction\": null\n    },\n    {\n      \"section_index\": 0,\n      \"claim_index\": 1,\n      \"verdict\": \"verified\",\n      \"source_refs\": [\"guide-005\", \"guide-016\", \"guide-154\"],\n      \"note\": \"`emptyCategoryLabel`에 같은 빈 행 기준을 적용한다는 설명이 추가됐다. 두 옵션을 함께 지정할 때 숨김이 우선하고 개발 진단을 낸다는 규칙은 유지됐다.\",\n      \"suggested_correction\": null\n    },\n    {\n      \"section_index\": 0,\n      \"claim_index\": 2,\n      \"verdict\": \"needs_revision\",\n      \"source_refs\": [\"guide-005\", \"guide-016\", \"guide-154\"],\n      \"note\": \"L149와 L150은 발췌 시작점인 상위 절 제목의 위치다. `값 없는 줄 숨김` 항목의 시작 위치와는 다르다.\",\n      \"suggested_correction\": \"`메뉴가 조립하는 차트 조각` 절 제목의 위치가 L149에서 L150으로 바뀌었다. `값 없는 줄 숨김` 항목은 L161에서 L162로 한 줄 내려갔다.\"\n    },\n    {\n      \"section_index\": 1,\n      \"claim_index\": 0,\n      \"verdict\": \"verified\",\n      \"source_refs\": [\"guide-050\", \"log-analysis-package-exports\"],\n      \"note\": \"패키지 선언의 `ap.sdk`는 `>=0.55.0 <0.56.0`으로 바뀌어 0.54.x를 포함하지 않는다. 패키지 버전 `0.3.13`과 네 가지 export 항목은 그대로다.\",\n      \"suggested_correction\": null\n    },\n    {\n      \"section_index\": 2,\n      \"claim_index\": 0,\n      \"verdict\": \"verified\",\n      \"source_refs\": [\"guide-084\", \"guide-088\", \"guide-090\", \"guide-127\"],\n      \"note\": \"`AGENTS.md`는 변경된 E2E spec만 단일 샤드에서 실행하는 기본 규칙을 유지하면서, 선택기가 목록을 계산하지 못하거나 해당 작업이 실패하면 전체 mock 스위트를 실행한다는 예외를 추가했다. 실제 CI 동작은 확인되지 않는다.\",\n      \"suggested_correction\": null\n    }\n  ],\n  \"missing_evidence\": [\n    \"`AnalysisChartFrame`에서 미측정·해당 없음 값을 어떻게 표현하고, `hideEmptyCategories`와 `emptyCategoryLabel`이 같은 빈 행 판정 로직을 사용하는지 보여 주는 대상 리비전의 구현 및 테스트.\",\n    \"`@ap/menu-log-analysis`의 SDK 호환 범위 변경 이유와 0.54·0.55에서 메뉴에 영향을 주는 API 변경을 확인할 수 있는 SDK 릴리스 노트 또는 마이그레이션 기록.\",\n    \"선택기가 변경 spec을 산출하지 못하는 경우와 선택 작업이 실패하는 경우 모두에서 전체 mock 스위트가 실행되는지 확인할 수 있는 PR CI 워크플로 본문, 선택기 코드 및 실행 기록.\"\n  ]\n}",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_live_fixture",
+              "phase": "final_answer",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "status": "completed",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "description": null,
+              "name": "evidence_review",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "verdicts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "section_index": {
+                          "type": "integer"
+                        },
+                        "claim_index": {
+                          "type": "integer"
+                        },
+                        "verdict": {
+                          "type": "string",
+                          "enum": [
+                            "verified",
+                            "needs_revision",
+                            "unknown",
+                            "blocked"
+                          ]
+                        },
+                        "source_refs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "note": {
+                          "type": "string"
+                        },
+                        "suggested_correction": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "section_index",
+                        "claim_index",
+                        "verdict",
+                        "source_refs",
+                        "note",
+                        "suggested_correction"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "missing_evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "verdicts",
+                  "missing_evidence"
+                ],
+                "additionalProperties": false
+              },
+              "strict": true,
+              "type": "json_schema"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 29404,
+            "input_tokens_details": {
+              "cache_write_tokens": 29401,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 29401
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 808,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 30212
+          },
+          "user": null,
+          "metadata": {}
+        }
+      }
+    }
+  ]
+}

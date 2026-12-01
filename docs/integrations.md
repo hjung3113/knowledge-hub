@@ -50,7 +50,7 @@ The publish job validates the artifact and runs all gates before it can push. It
 - A missing Anthropic key skips the stage. A missing OpenAI key allows the Claude draft with every claim marked as lacking independent review. Model usage may be zero when the stage skips or reuses a prior result.
 - The [price table](../automation/policy/pricing.json) supplies per-model rates and source dates. An unpriced requested model is refused. Budgets default to USD 200 Anthropic and USD 100 OpenAI per calendar month. Actual provider billing dates are unverified. Set `ANTHROPIC_BILLING_CYCLE_DAY` or `OPENAI_BILLING_CYCLE_DAY` to a confirmed day from 1 to 31. Short months use their last day.
 - The USD 20 all-time development cap is `DEV_SPEND_CAP_USD`. An owner can remove this cap explicitly with `off` after development. Both monthly limits still apply. Per-call checks reserve input, output, possible cache writes, and the documented Claude fallback. SDK retries are disabled. Attempts without usage retain the reserved cost.
-- Defaults are up to three new calls per stage per run and 300,000 bytes of serialized evidence per document. `SYNC_MAX_DOCS_PER_RUN` can lower the per-stage limit. Oversized inputs are reported without trimming. The first live run and billing reconciliation await the owner's repository secrets and enablement. A manual run can opt into `record_provider_fixtures` to capture sanitized exchanges in a separate private artifact.
+- Defaults are up to three new calls per stage per run and 300,000 bytes of serialized evidence per document. `SYNC_MAX_DOCS_PER_RUN` can lower the per-stage limit. Oversized inputs are reported without trimming. Live runs have used the owner's repository secrets since 2026-11-30. Billing reconciliation against the provider consoles is pending. A manual run can opt into `record_provider_fixtures` to capture sanitized exchanges in a separate private artifact.
 
 ## Access control before deploying to a team
 
@@ -66,7 +66,7 @@ Split personal vs team vs public publication audience. No cross-workspace docume
 | Offline doc checking | Yes; MDX gates, repository link checks, contract schemas and snapshot checks ([contracts](contracts.md)) |
 | Storybook source collector | Projects a captured index into an offline snapshot. Daily sync carries forward the observed deployment index. |
 | AFFiNE read-only MCP | No; optional and deferred |
-| Claude/OpenAI document jobs | Implemented with synthetic SDK replay and an append-only usage journal. Off by default. First live call and billing verification pending |
+| Claude/OpenAI document jobs | Implemented with synthetic and reviewed live SDK replay and an append-only usage journal. Enabled by repository variable. Billing reconciliation pending |
 | GitHub documentation PR bot | Deterministic inspect and gated publish implemented. Live schedule and GitHub PR creation await verification on the default branch. |
 | Auth / deployment | No; Cloudflare Pages + Access chosen (D4), static export verified locally, owner setup pending |
 

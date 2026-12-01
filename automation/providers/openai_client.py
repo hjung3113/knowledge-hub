@@ -43,8 +43,10 @@ def review_claims(client, *, model, system, data, max_tokens=OUTPUT_TOKENS):
     reported = response.usage
     usage = ()
     if reported is not None:
-        cached = reported.input_tokens_details.cached_tokens
-        usage = (Usage(model, reported.input_tokens - cached, reported.output_tokens, cached),)
+        # input_tokens includes cache reads and writes; writes bill at the cache-write rate.
+        details = reported.input_tokens_details
+        cached, written = details.cached_tokens, details.cache_write_tokens or 0
+        usage = (Usage(model, reported.input_tokens - cached - written, reported.output_tokens, cached, written),)
     if response.status == "incomplete":
         reason = response.incomplete_details.reason if response.incomplete_details else None
         failure = "provider_error" if reason == "content_filter" else "validation_failed"
