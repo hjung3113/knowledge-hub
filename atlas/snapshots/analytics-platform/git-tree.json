@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "git_tree",
     "repository": "hjung3113/analytics-platform",
-    "revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+    "revision": "f0456682458b01d69b02093b536460e73ae490c6",
     "locator": ".",
     "extraction": "git ls-tree -r -z -l <revision> and git cat-file --batch",
-    "entry_count": 7719
+    "entry_count": 7720
   },
   "entries": [
     {
@@ -3109,12 +3109,12 @@
     },
     {
       "path": ".planning/README.md",
-      "blob_id": "9f218a56ab01f58b6553bdc21651e8f0dcdb0d56",
-      "size": 29761,
-      "sha256": "sha256:85edccf469f3ee174e046cf01066549b7f76d88c42f2e2480e55b393402c727f",
+      "blob_id": "6efcc893ed0cf07792491421458ea2ad03b432c1",
+      "size": 29934,
+      "sha256": "sha256:fab0d12980b2ece8c46a82a04eaae1d389a4ee3c6a49ecd2456931370408dc83",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 82
+      "line_count": 83
     },
     {
       "path": ".planning/backlog.md",
@@ -3306,12 +3306,12 @@
     },
     {
       "path": "GLOSSARY.md",
-      "blob_id": "9d7bcf68204bb717e047fae4fb4b9695e5de612b",
-      "size": 137743,
-      "sha256": "sha256:d36830ac22655fc6e6256de3f50abc16ea219e6234c11cd92d8adf5439079e15",
+      "blob_id": "68639036675903b163f7503ec6c0930ebe99593e",
+      "size": 139392,
+      "sha256": "sha256:79b581f3be6d448f8a5846a20a27b2e20c82fe6f4ad5d4fc2adaadaf952fd2a1",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 1397
+      "line_count": 1414
     },
     {
       "path": "README.md",
@@ -10928,12 +10928,12 @@
     },
     {
       "path": "apps/platform-api/src/modules/log-knowledge/__tests__/search-read.integration.test.ts",
-      "blob_id": "72cb781f02a5d930955b6970dddc236f07935065",
-      "size": 51523,
-      "sha256": "sha256:6b1861f47c27236320f11c55f83049019aa7876d442574cd1f2809862608e2f9",
+      "blob_id": "f2f165922b7725acfe2482ee4618b1cc4a7b67e2",
+      "size": 54620,
+      "sha256": "sha256:63ef347921cdcfabb89ad22026fe562d35a2811b0ed1367ef2919178495dbe66",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 692
+      "line_count": 739
     },
     {
       "path": "apps/platform-api/src/modules/log-knowledge/__tests__/spec-actions-validate.test.ts",
@@ -11819,12 +11819,12 @@
     },
     {
       "path": "apps/platform-api/src/modules/log-knowledge/repositories/search-pg-adapter.ts",
-      "blob_id": "91162fcb93c235d20b3b7d502e11cb6671da92e3",
-      "size": 13309,
-      "sha256": "sha256:20596febb804c367bcc78abad9185944d8538bde4ca735f7d2c0d6b2ec6d7d9f",
+      "blob_id": "70a7b7e99709c200aed495f1174c50091832e390",
+      "size": 13992,
+      "sha256": "sha256:d3b6d906128259d637c7eac342b5a920ff89430889a0217fc446157dc19bdad2",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 194
+      "line_count": 211
     },
     {
       "path": "apps/platform-api/src/modules/log-knowledge/repositories/search-port.ts",
@@ -19510,12 +19510,12 @@
     },
     {
       "path": "apps/platform-e2e/tests/hw-time.spec.ts",
-      "blob_id": "ae7d1ee21c499bdd0ce667cf7880995e6699ab0f",
-      "size": 37859,
-      "sha256": "sha256:3637d77de827dd81523ab4528f449e339824a6071d26a1169920e1d430292a81",
+      "blob_id": "8c83636cfdaef098c36c7510d3244acaa7ea078b",
+      "size": 38535,
+      "sha256": "sha256:76eb0476c372d93786f76ca13d1ee1f7882b179bcafb628a5dee3424777bd35e",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 591
+      "line_count": 602
     },
     {
       "path": "apps/platform-e2e/tests/log-datasets.spec.ts",
@@ -22288,22 +22288,31 @@
       "line_count": 38
     },
     {
-      "path": "docs/adr/README.md",
-      "blob_id": "f6c13576bcf02799444f0581b5c4216000cd0f21",
-      "size": 55941,
-      "sha256": "sha256:7353f3d4bd2614b5e3d80d0dc112dafb68b0b24d809173c870795fb31f9e19eb",
+      "path": "docs/adr/0181-verification-item-decisions.md",
+      "blob_id": "bb52a53dfae5dfd971eaf5a34e7122c8bdc65a35",
+      "size": 11958,
+      "sha256": "sha256:9a4eab1c325be5e05640c77679866d095dfd2bec09214285c1f33a199c283d8a",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 227
+      "line_count": 38
+    },
+    {
+      "path": "docs/adr/README.md",
+      "blob_id": "4b237d398e8b89ebf8d753262eebe58ba971629e",
+      "size": 56149,
+      "sha256": "sha256:8932a83860ebd4357eb29fa8924965e657082aea3701d2280aa20fe991033618",
+      "is_symlink": false,
+      "is_binary": false,
+      "line_count": 228
     },
     {
       "path": "docs/adr/by-topic.md",
-      "blob_id": "9cef526416fc36d122c3017888006092ca5f7e06",
-      "size": 40480,
-      "sha256": "sha256:57f6cc8d982c6f95e282b0cc7193932945c7c215b77767dacbd9b849ee4d8708",
+      "blob_id": "1f400a320deb32f48f6852966749903fc8919fe5",
+      "size": 40634,
+      "sha256": "sha256:a54186020fd40d0daeeae1141865a9eb73a869931a26a0c87db60818c3e79deb",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 244
+      "line_count": 245
     },
     {
       "path": "docs/adr/history/eqv/0001-standalone-packages-thin-platform-consumer.md",
@@ -23198,12 +23207,12 @@
     },
     {
       "path": "docs/architecture/platform-api/05-permission-policy.md",
-      "blob_id": "8d838d8abd344e8746307bd965aed70953ee7740",
-      "size": 69073,
-      "sha256": "sha256:e286809d74fd0d4c435e3a3eed209d7cb19b40100ed9d160fa580bb80c57cf1e",
+      "blob_id": "84678ba570421edc9ac5c9559e2ac183d51a45d7",
+      "size": 71962,
+      "sha256": "sha256:c482d524183a8228d2afa3d3d856dc18dc7ecf4d2326969942ddd76a124a222f",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 665
+      "line_count": 681
     },
     {
       "path": "docs/architecture/platform-api/06-entity-linking-contract.md",
@@ -23342,12 +23351,12 @@
     },
     {
       "path": "docs/architecture/platform-api/api/log-lifecycle.md",
-      "blob_id": "66f43a3aba9170d7ef38a811d3b5606da0c6a99e",
-      "size": 88802,
-      "sha256": "sha256:a3323d84fb0f06a1cc05d3e5dba0a38f71971a7c4490f672fc0de5da26c8174d",
+      "blob_id": "25bed24101ebec0caa85d74f3541d62b1a0df1c9",
+      "size": 113166,
+      "sha256": "sha256:88343d050fe7f2e9cb174406e3f55376c236dc7b8b2f13dab8c2ed83ca4e1e9c",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 429
+      "line_count": 530
     },
     {
       "path": "docs/architecture/platform-api/api/log-rules.md",
@@ -23774,12 +23783,12 @@
     },
     {
       "path": "docs/design/features/log-lifecycle/README.md",
-      "blob_id": "79399c72c2af07c03077ff138e53371df97ab879",
-      "size": 52928,
-      "sha256": "sha256:eaa2e39b82135d4b4cf27dd68a24a2dee644605b65f416212c56041a1bc02242",
+      "blob_id": "c9b42bd0f9f045fc6521dc1cd2e330ff2551ce04",
+      "size": 66534,
+      "sha256": "sha256:07b78bac21d042ac3eb65a8c09765b1b6750bc3955a834462ada12cff666f924",
       "is_symlink": false,
       "is_binary": false,
-      "line_count": 334
+      "line_count": 394
     },
     {
       "path": "docs/design/features/log-lifecycle/diagnostic-report-parity.md",
