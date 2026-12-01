@@ -283,7 +283,7 @@ class Budget:
 
     def per_attempt(self, provider, model, text_bytes):
         # A byte-per-token estimate plus protocol and structured-output overhead.
-        # Full price on input, plus the maximum 5-minute cache write premium.
+        # Full price on input, or the default-lifetime cache write if that costs more.
         tokens = text_bytes + 2048
 
         def full_cost(name, input_tokens):
