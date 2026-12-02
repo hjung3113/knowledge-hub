@@ -17,6 +17,10 @@ class SourceDenied(ValueError):
     pass
 
 
+class InputTooLarge(ValueError):
+    pass
+
+
 def canonical_json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
@@ -133,6 +137,7 @@ class Evidence:
             valid = vc._validate_typed_source(locator, "source", filename, snapshot, entry, result)
         if not valid:
             raise ValueError("snapshot evidence drift")
+        return entry
 
     def validate_bundle(self, doc, bundle):
         if bundle["revision"] != self.impact["head"] or bundle["repository"] != self.impact["repository"]:

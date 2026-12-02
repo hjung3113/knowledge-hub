@@ -13,7 +13,7 @@ ATLAS = Path("atlas")
 PLATFORM_MODEL = ATLAS / "models/platform/platform.c4"
 CONTENT = Path("apps/docs/content/docs")
 JOURNAL_RESULTS = Path("journal/results")
-JOURNAL_RESULT_NAME = re.compile(r"[0-9a-f]{64}-[0-9a-f]{64}\.(?:proposal|review)\.json")
+JOURNAL_RESULT_NAME = re.compile(r"(?:credit-)?[0-9a-f]{64}-[0-9a-f]{64}\.(?:proposal|review)\.json")
 
 
 def write_json(path, value):

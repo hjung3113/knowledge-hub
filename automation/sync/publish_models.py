@@ -81,7 +81,7 @@ def journal_results(run_dir, draft_dir, root, impact, pending, *, spec=DOCS_SYNC
             validate_proposal(proposal, bundle)
             _, sensitivity = evidence.checked_payload(doc, bundle, spec.payload)
             if reusable(draft_entry, proposal) and draft_entry["sensitivity"] == sensitivity:
-                results[result_path(impact, doc, "draft")] = proposal
+                results[result_path(impact, doc, "draft", spec=spec)] = proposal
             if review_entry and review_entry["sensitivity"] == sensitivity:
                 review = {
                     "verdicts": read_optional(data / "verdicts.json"),
@@ -89,7 +89,7 @@ def journal_results(run_dir, draft_dir, root, impact, pending, *, spec=DOCS_SYNC
                 }
                 if reusable(review_entry, review):
                     validate_review(review["verdicts"], review["missing_evidence"], proposal, review_entry["model"])
-                    results[result_path(impact, doc, "review")] = review
+                    results[result_path(impact, doc, "review", spec=spec)] = review
         except (OSError, ValueError, KeyError, TypeError, RecursionError):
             continue
     return results

@@ -235,7 +235,8 @@ class CLITests(unittest.TestCase):
         self.addCleanup(setup.doCleanups)
         setup.setUp()
         setup.spec("stable", [fixture.locator("stable", "unchanged.ts")])
-        for path in ("automation/policy/pricing.json", "apps/agent/prompts/draft.md", "apps/agent/prompts/review.md"):
+        for path in ("automation/policy/pricing.json", "apps/agent/prompts/audit-draft.md",
+                     "apps/agent/prompts/audit-review.md"):
             target = setup.hub / path
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, target)
@@ -322,7 +323,8 @@ class CLITests(unittest.TestCase):
         for name in ("alpha", "beta", "gamma"):
             setup.spec(name, [fixture.locator("src", "unchanged.ts")])
         setup.spec("hold", [fixture.locator("src", "edited.ts", 4)])
-        for path in ("automation/policy/pricing.json", "apps/agent/prompts/draft.md", "apps/agent/prompts/review.md"):
+        for path in ("automation/policy/pricing.json", "apps/agent/prompts/audit-draft.md",
+                     "apps/agent/prompts/audit-review.md"):
             target = setup.hub / path
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, target)
@@ -342,7 +344,7 @@ class CLITests(unittest.TestCase):
             ("dry", {}, ["--dry-run"], True, None, ["features/beta", "features/gamma"]),
             ("enabled", {"SPARE_CREDIT_ENABLED": "true", "SPARE_MAX_DOCS_PER_RUN": "1"},
              [], True, None, ["features/beta"]),
-            ("run_cap", {"SPARE_MAX_USD_PER_RUN": "10"}, ["--dry-run"],
+            ("run_cap", {"SPARE_MAX_USD_PER_RUN": "1"}, ["--dry-run"],
              False, "run_cap", ["features/beta", "features/gamma"]),
             ("budget", {"MONTHLY_OPENAI_BUDGET_USD": "0"}, ["--dry-run"],
              False, "budget_exceeded", ["features/beta", "features/gamma"]),

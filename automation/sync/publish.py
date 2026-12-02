@@ -361,11 +361,13 @@ def update_pr(runner, repository, default, branch, title, body, active):
 
 
 def persist_usage(run_dir, runner, *, draft_dir=None, spec=DOCS_SYNC):
+    if not spec.enabled("settle"):
+        return {}, {}
     impact = read_impact(run_dir)
     digest = manifest_digest(impact)
     if (expected := os.environ.get("SYNC_INSPECT_DIGEST")) is not None:
         verify_manifest(impact, expected)
-    draft_dir = draft_dir if draft_dir is not None else run_dir / "draft"
+    draft_dir = draft_dir if draft_dir is not None else run_dir / spec.draft_directory
     pending = pending_journal(draft_dir, impact, spec=spec)
     if not pending:
         return {}, pending

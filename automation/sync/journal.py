@@ -41,6 +41,14 @@ def amount(value):
     return number
 
 
+def run_reserved_usd(history, job_kind, owner):
+    return sum(
+        (amount(entry["estimated_usd"]) for entry in history.values()
+         if entry["job_kind"] == job_kind and entry.get("reservation_owner") == owner),
+        Decimal(0),
+    )
+
+
 def read_prices(root):
     return vc.read_json(root / "automation/policy/pricing.json")
 
@@ -69,18 +77,19 @@ def job_id(impact, doc, stage, *, spec=DOCS_SYNC):
     return f"{spec.job_id_prefix}:{digest}:{impact['input_hash'].split(':')[1]}:{stage}"
 
 
-def result_path(impact, doc, stage):
-    _, document_hash, input_hash, _ = job_id(impact, doc, stage).split(":")
+def result_path(impact, doc, stage, *, spec=DOCS_SYNC):
+    _, document_hash, input_hash, _ = job_id(impact, doc, stage, spec=spec).split(":")
+    prefix = f"{spec.result_namespace}-" if spec.result_namespace else ""
     suffix = "proposal" if stage == "draft" else "review"
-    return JOURNAL_RESULTS / f"{document_hash}-{input_hash}.{suffix}.json"
+    return JOURNAL_RESULTS / f"{prefix}{document_hash}-{input_hash}.{suffix}.json"
 
 
 def find_entry(entries, impact, doc, stage, *, spec=DOCS_SYNC):
     coordinates = (doc["doc_id"], impact["repository"], impact["head"], impact["base"])
     key = job_id(impact, doc, stage, spec=spec)
     if entry := entries.get(key):
-        if (entry["doc_id"], entry["source_repository"], entry["source_revision"],
-                entry.get("base_revision")) != coordinates:
+        actual = (entry["doc_id"], entry["source_repository"], entry["source_revision"], entry.get("base_revision"))
+        if entry["job_kind"] != spec.job_kind or actual != coordinates:
             raise ValueError("journal job coordinates do not match input")
         return entry
     # Old runs recorded a date and a truncated hash. Match their original
@@ -90,8 +99,9 @@ def find_entry(entries, impact, doc, stage, *, spec=DOCS_SYNC):
     prefix = impact["input_hash"].split(":")[1][:16]
     for key, entry in entries.items():
         legacy = f"sync:{entry['batch_date']}:{document_slug(doc['doc_id'])}:{prefix}:{stage}"
-        if key == legacy and (entry["doc_id"], entry["source_repository"], entry["source_revision"],
-                              entry.get("base_revision")) == coordinates:
+        if key == legacy and entry["job_kind"] == spec.job_kind and (
+            entry["doc_id"], entry["source_repository"], entry["source_revision"], entry.get("base_revision")
+        ) == coordinates:
             return entry
     return None
 
@@ -274,6 +284,7 @@ def billing_day(provider):
 
 class Budget:
     def __init__(self, root, entries):
+        self.root = root
         self.prices = read_prices(root)
         self.entries = entries
         cap = os.environ.get("DEV_SPEND_CAP_USD") or "20"

@@ -1,6 +1,4 @@
-"""Plan a spare-credit evidence audit. Enabled runs and dry runs both only plan.
-This command makes no provider calls or journal reservations.
-"""
+"""Plan, reserve or draft a pinned spare-credit evidence audit."""
 
 import argparse
 import json
@@ -9,19 +7,22 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from decimal import InvalidOperation
 from pathlib import Path
 
 import yaml
 
+from automation.credit.audit import CREDIT_AUDIT, prepare_inputs
 from automation.credit.budget import CreditBudget, run_limits
-from automation.credit.manifest import audit_manifest
-from automation.credit.select import select_documents
 from automation.published import published_tree
-from automation.sync.artifacts import check_location, write_json
+from automation.sync.artifacts import check_location
+from automation.sync.draft import draft
+from automation.sync.evidence import manifest_digest
 from automation.sync.hub_git import hub_git
 from automation.sync.inputs import git
 from automation.sync.inspect import inspect_batch
 from automation.sync.journal import entries_from, journal_history, now, read_prices, remote_journal_tip
+from automation.sync.reserve import reserve
 
 REPOSITORY = "hjung3113/analytics-platform"
 
@@ -61,47 +62,71 @@ def plan(root, platform, run_dir, journal_file):
     if run_dir.exists() and any(run_dir.iterdir()):
         raise ValueError("run directory must be new or empty")
     doc_limit, usd_limit = run_limits()
-    today = now().date()
+    recorded_at = now()
+    today = recorded_at.date()
     head = git(platform, "rev-parse", "--verify", "HEAD^{commit}").strip()
-    with published_tree(root) as (published, _):
-        impact = inspect_batch(platform, REPOSITORY, head, root, published, run_dir / "inspection", today.isoformat(),
-                               spec_root=published)
     history = read_history(root, journal_file)
     budget = CreditBudget(root, history)
-    selected = select_documents(impact, history, doc_limit)
-    costs = {provider: len(selected) * quote for provider, quote in budget.quotes.items()}
-    reason = None
-    if sum(costs.values()) > usd_limit:
-        reason = "run_cap"
-    elif selected and not budget.allows_run(costs, today):
-        reason = "budget_exceeded"
-    write_json(run_dir / "impact.json", audit_manifest(impact, selected, today.isoformat()))
-    return {
-        "selected": [doc["doc_id"] for doc in selected],
-        "cost_usd": {provider: float(cost) for provider, cost in costs.items()},
-        "allowed": reason is None,
-        "reason": reason,
-    }
+    summary = {}
+
+    def prepare(impact, specs, base_dir, snapshots, blobs):
+        manifest, costs = prepare_inputs(root, run_dir, impact, specs, base_dir, snapshots, blobs,
+                                         history, recorded_at, doc_limit)
+        selected = [doc["doc_id"] for doc in manifest["documents"]]
+        reason = None
+        if sum(costs.values()) > usd_limit:
+            reason = "run_cap"
+        elif selected and not budget.allows_run(costs, today):
+            reason = "budget_exceeded"
+        summary.update(selected=selected, cost_usd={provider: float(cost) for provider, cost in costs.items()},
+                       allowed=reason is None, reason=reason, manifest_digest=manifest_digest(manifest))
+
+    with published_tree(root) as (published, _):
+        inspect_batch(platform, REPOSITORY, head, root, published, run_dir / "inspection", today.isoformat(),
+                      spec_root=published, on_inspected=prepare)
+    return summary
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    # The first planning interface accepted options without a subcommand.
+    if argv and argv[0].split("=")[0] in {"--hub-root", "--run-dir", "--platform-repo", "--journal-file", "--dry-run"}:
+        argv = ["plan", *argv]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--hub-root", type=Path, required=True)
-    parser.add_argument("--platform-repo", type=Path, required=True)
-    parser.add_argument("--run-dir", type=Path, required=True,
-                        help="New or empty directory outside both checkouts for inspection and audit")
-    parser.add_argument("--journal-file", type=Path, help="Local JSONL usage journal for offline planning")
-    parser.add_argument("--dry-run", action="store_true", help="Plan even if SPARE_CREDIT_ENABLED is not true")
+    shared = argparse.ArgumentParser(add_help=False)
+    shared.add_argument("--hub-root", type=Path, required=True)
+    shared.add_argument("--run-dir", type=Path, required=True)
+    commands = parser.add_subparsers(dest="command", required=True)
+    planning = commands.add_parser("plan", parents=[shared], help="Inspect and quote the selected audit inputs")
+    planning.add_argument("--platform-repo", type=Path, required=True)
+    planning.add_argument("--journal-file", type=Path, help="Local JSONL usage journal for offline planning")
+    planning.add_argument("--dry-run", action="store_true", help="Plan even if SPARE_CREDIT_ENABLED is not true")
+    commands.add_parser("reserve", parents=[shared], help="Reserve against the journal using key-presence flags")
+    commands.add_parser("draft", parents=[shared], help="Draft and review using confirmed reservations")
     args = parser.parse_args(argv)
-    if not args.dry_run and os.environ.get("SPARE_CREDIT_ENABLED") != "true":
+    command = args.command
+    if command == "plan":
+        if not args.dry_run and os.environ.get("SPARE_CREDIT_ENABLED") != "true":
+            return 0
+    elif not CREDIT_AUDIT.enabled(command):
         return 0
+
     try:
-        summary = plan(args.hub_root.resolve(), args.platform_repo.resolve(), args.run_dir.absolute(),
-                       args.journal_file.absolute() if args.journal_file is not None else None)
-    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError, yaml.YAMLError):
-        print("credit planning failed: check configuration, journal and inspection inputs", file=sys.stderr)
+        root, run_dir = args.hub_root.resolve(), args.run_dir.absolute()
+        if command == "plan":
+            journal_file = args.journal_file.absolute() if args.journal_file is not None else None
+            summary = plan(root, args.platform_repo.resolve(), run_dir, journal_file)
+            print(json.dumps(summary, allow_nan=False))
+        elif command == "reserve":
+            reserve(run_dir, root, review_key_present=CREDIT_AUDIT.enabled("reserve_review"),
+                    spec=CREDIT_AUDIT)
+        else:
+            result = draft(run_dir, root, spec=CREDIT_AUDIT)
+            print(f"credit draft: {result['state']}")
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError,
+            yaml.YAMLError):
+        print(f"credit {command} failed: check configuration, journal and audit inputs", file=sys.stderr)
         return 2
-    print(json.dumps(summary, allow_nan=False))
     return 0
 
 

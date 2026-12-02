@@ -4,7 +4,7 @@ import os
 from datetime import timedelta
 from decimal import Decimal, InvalidOperation
 
-from automation.sync.draft import PROVIDERS, call_estimate_bytes, limits
+from automation.sync.draft import PROVIDERS, limits
 from automation.sync.journal import Budget, amount, cycle_start, usage_date
 
 DAILY_TICKS = 2
@@ -37,16 +37,11 @@ class CreditBudget:
             for provider, default in DEFAULT_DAILY_HOLDBACK.items()
         }
         sync_docs, max_bytes = limits()
-        # Quote the maximum input size until the audit payload builder is wired.
-        self.quotes = {}
         self.sync_day = {}
-        for stage, (provider, _, _) in PROVIDERS.items():
-            model, _, quote = call_estimate_bytes(
-                root, self._budget, stage, max_bytes, review_upper_bound=stage == "review",
-            )
-            if quote is None:
+        for provider, default_model, _ in PROVIDERS.values():
+            model = os.environ.get(f"{provider.upper()}_MODEL") or default_model
+            if model not in self._budget.prices[provider]:
                 raise ValueError(f"missing price for the configured {provider} model")
-            self.quotes[provider] = quote
             self.sync_day[provider] = DAILY_TICKS * sync_docs * self._budget.reserve(provider, model, max_bytes)
 
     def monthly_holdback(self, provider, today):
