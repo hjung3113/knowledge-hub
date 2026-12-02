@@ -2,10 +2,11 @@
 title: "표준 로그 개발"
 description: "로그 지식 허브 명세와 표준 로그 개발(후보 용어 포함) 용어"
 full: true
-status: draft
+status: reviewed
 feature_bundle: glossary
 source_repository: hjung3113/analytics-platform
 source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
+verified_at: 2026-12-02
 ---
 
 ## 로그 지식 허브 명세
@@ -28,7 +29,7 @@ source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
 | **샘플 목록** 코드&#10;`sample_set` | 순서 있는 파일 참조(`fileRef`)·순서·해시와 Source 소유자. | 조사 세트, SampleSet | [#L75](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L75) | [log-dev로 처음부터 끝까지](/docs/guides/log-dev-walkthrough/) [log_datasets 스키마](/docs/server-data/database/log_datasets/) [log_explorer 스키마](/docs/server-data/database/log_explorer/) [log_lifecycle 스키마](/docs/server-data/database/log_lifecycle/) |
 | **Source** Source 소유자, 코드&#10;`sourceOwner` | 원본 로그와 Parser 결과를 가진 사내 시스템. | 수집 Source — 이 말은 데이터 수집 원천이며 이 항목이 아니다. | [#L79](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L79) | [log-dev로 처음부터 끝까지](/docs/guides/log-dev-walkthrough/) [knowledge 스키마](/docs/server-data/database/knowledge/) [log_lifecycle 스키마](/docs/server-data/database/log_lifecycle/) |
 | **Validator** (검증 엔진) | 사내에서 따로 개발 중인 스크립트 검증 엔진. | 검사 프로파일, validator_profile | [#L83](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L83) |  |
-| **검증 작업자** | 서비스 토큰의 `validation.worker` scope로 검증 요청을 가져가 Validator를 돌리고 결과를 제출하는 외부 프로세스. |  | [#L87](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L87) |  |
+| **검증 작업자** | 서비스 토큰의 `validation.worker` scope로 검증 요청을 가져가 Validator를 돌리고 결과를 제출하는 외부 프로세스. `validation.worker`는 서비스 토큰 전용 scope다. |  | [#L87–L88](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L87-L88) |  |
 | **검증 요청**&#10;`execution_request`&#10;**시도**&#10;`execution_attempt`&#10;**lease** | 검증 요청은 Round(또는 회귀 실행 항목) 하나에 대한 한 번의 실행 의뢰다. | 단독 «Run» — 의미에 따라 시도·검증 요청·회귀 실행으로 쓴다. | [#L90](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L90) | [Survey › 흐름](/docs/features/survey/flow/) [log-dev로 처음부터 끝까지](/docs/guides/log-dev-walkthrough/) [core 스키마](/docs/server-data/database/core/) [데이터베이스](/docs/server-data/database/) [log_lifecycle 스키마](/docs/server-data/database/log_lifecycle/) |
 | **실행 시간대** | 서버가 판단하는, 작업자가 요청을 가져갈 수 있는 시간대(Workspace 설정). | 유휴 시간(설명 문장 밖에서) | [#L94](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L94) | [2026-11-30 근거 변경 · guides-menu-composition](/docs/decisions-operations/sync-log/2026-11-30-guides-menu-composition/) [log_lifecycle 스키마](/docs/server-data/database/log_lifecycle/) |
 | **규칙 결과** 코드&#10;`rule_result`&#10;**verdict** | 한 시도에서 규칙 하나가 낸 결과(`PASS`·`FAIL`·`WARN`·`NOT_CHECKED`·`SKIPPED`·`NOT_APPLICABLE`·`ERROR`)와 근거 위치. | 검증 Finding — Finding은 다른 객체다(아래 Finding). | [#L98](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L98) | [core 스키마](/docs/server-data/database/core/) [log_lifecycle 스키마](/docs/server-data/database/log_lifecycle/) |
@@ -44,11 +45,6 @@ source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
 | **ValidationIssue** (Candidate) | 사람이 검증 중 발견한 관찰·검토 필요 사항·문제를 등록하는 항목. |  | [#L122](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L122) |  |
 | **IssueOccurrence** · **LinkedEvidence** (Candidate) | 사람 등록 항목이 특정 Round에서 관찰·재발·재검증된 기록과 그 기록에 연결된 근거 위치. |  | [#L125](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L125) |  |
 | **Round discussion** · **Issue thread** (Candidate) | Round 전체를 대상으로 하는 대화와 사람 등록 항목 하나를 대상으로 하는 대화. |  | [#L128](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L128) |  |
-| **VF 검토 스냅샷** (Candidate) | 원 검증 요청에서 검증 작업자가 제출한 병합 결과의 한 판(`verdict_revision`)을 사람이 검토할 수 있게 고정한 기록. |  | [#L133](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L133) |  |
-| **VF 검토 항목** (Candidate) | VF 검토 스냅샷에 있는 단일 검사 또는 검사 그룹 단위의 검토 대상으로, 결함 후보와 기타 검토 후보를 포함한다. |  | [#L136](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L136) | [2026-12-02 근거 변경 · data-apis](/docs/decisions-operations/sync-log/2026-12-02-data-apis/) [2026-12-02 근거 변경 · guides-menu-composition](/docs/decisions-operations/sync-log/2026-12-02-guides-menu-composition/) [2026-12-02 근거 변경 · platform-foundation-permissions](/docs/decisions-operations/sync-log/2026-12-02-platform-foundation-permissions/) |
-| **VF 검토 항목 결정** (Candidate) | 한 VF 검토 항목에 대해 사람이 사유와 함께 남긴 확인·거절·미확인 종료 기록. |  | [#L139](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L139) |  |
-| **VF 후속 처리 요청** (Candidate) | 원 검증 요청에 대해 사람이 검증 작업자에게 검토 묶음 적용 또는 재병합을 의뢰한 기록. |  | [#L142](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L142) |  |
-| **검토 묶음 적용** (Candidate) | 사람의 명시적 요청 시점에 결정 가능한 VF 검토 항목의 유효한 현재 결정 집합을 작업자가 내보내기 산출물과 보고서에 반영하는 작업. |  | [#L145](https://github.com/hjung3113/analytics-platform/blob/8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184/GLOSSARY.md#L145) |  |
 
 ### 표준 로그 개발의 기존 용어 (계속)
 

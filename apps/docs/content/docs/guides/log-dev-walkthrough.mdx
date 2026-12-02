@@ -1,10 +1,11 @@
 ---
 title: log-dev로 처음부터 끝까지
 description: 로그 탐색으로 패키지, 등록, 조회·권한, 패널, mock과 테스트까지 따라가기
-status: draft
+status: reviewed
 feature_bundle: menu-guide
 source_repository: hjung3113/analytics-platform
 source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
+verified_at: 2026-12-01
 ---
 
 **따라갈 메뉴는 로그 분석 패키지 `@ap/menu-log-analysis`의 로그 탐색입니다.** 실제 화면으로 연결된 진입 경로와 저장한 조사 경로가 있고, 같은 패키지에서 선언·화면·mock·테스트를 함께 볼 수 있어 골랐습니다. [log-dev 용어집](/docs/getting-started/glossary/log-dev/).
@@ -165,7 +166,7 @@ export const evidenceHandoff = write<HandoffInput, HandoffResult>('evidenceHando
 <details>
 <summary>근거</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/contract/kernel.md" lines="L76-L90" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/log-dev/log-analysis/src/index.ts" lines="L8-L12" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/log-dev/log-analysis/src/endpoints.ts" lines="L21-L24" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/menus.ts" lines="L49-L50" status="unknown" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/contract/platform-ui-contract.md" lines="L11-L16" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/contract/kernel.md" lines="L76-L90" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/log-dev/log-analysis/src/index.ts" lines="L8-L12" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/log-dev/log-analysis/src/endpoints.ts" lines="L21-L24" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/log-dev/log-analysis/src/endpoints.ts" lines="L4-L5" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/log-dev/log-analysis/src/endpoints.ts" lines="L38-L42" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/log-dev/log-analysis/src/endpoints.ts" lines="L52-L52" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/menus.ts" lines="L49-L50" />
 
 </details>
 
@@ -241,7 +242,7 @@ const modes = ['ok', 'partial', 'absent', 'revoked', 'truncated', 'unsupported']
   <details>
   <summary>근거</summary>
 
-  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L52-L60" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L12-L12" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L19-L20" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L189-L196" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/dev/mock-assembly.tsx" lines="L47-L69" status="unknown" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L322-L328" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L408-L408" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md" lines="L87-L93" />
+  <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L52-L60" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L12-L12" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L19-L20" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L189-L196" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/dev/mock-assembly.tsx" lines="L50-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L322-L328" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/__tests__/query/server-conformance.test.ts" lines="L408-L408" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="tooling/sdk/fixtures/out-of-repo-assembly/kit/README.md" lines="L87-L93" />
 
   </details>
 
