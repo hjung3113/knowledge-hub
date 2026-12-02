@@ -51,6 +51,7 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 - [ ] Normalize DB schema and migration evidence and generate feature onboarding guides. OpenAPI normalization waits for a verified source.
 - [ ] Improve feature-to-source navigation, GitHub work links and search.
 - [ ] Link real ADRs, runbooks and domain terminology from onboarding paths.
+- [ ] Learning handbook ("배우기" section): pilot chapters 2, 4, 8–9 with the practice check, then the rest of Part 1, troubleshooting, the menu track and role pages, and the one-page capability summary. [Design](handbook.md) · [ADR-0005](decisions/0005-learning-handbook.md)
 - [ ] Expose model cost and quality, failures, evidence coverage and validation lag in CI reports or a dashboard. Verify quota enforcement.
 
 ## P3 — Expand when needed

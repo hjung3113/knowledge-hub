@@ -47,13 +47,14 @@ const hooks = registerHooks({
     return { format: 'module', source: outputText, shortCircuit: true };
   },
 });
-const [{ ContentTable }, { SourceRef }, { Mermaid }, { StoryList }, { TraceLayer }, { EvidenceStatus }] = await Promise.all([
+const [{ ContentTable }, { SourceRef }, { Mermaid }, { StoryList }, { TraceLayer }, { EvidenceStatus }, { Shot, Mark }] = await Promise.all([
   import('../components/atlas/content-table.tsx'),
   import('../components/atlas/source-ref.tsx'),
   import('../components/atlas/mermaid.tsx'),
   import('../components/atlas/story-list.tsx'),
   import('../components/atlas/trace-layer.tsx'),
   import('../components/atlas/evidence-status.tsx'),
+  import('../components/atlas/handbook.tsx'),
 ]);
 hooks.deregister();
 
@@ -380,4 +381,31 @@ test('Mermaid fits the frame width without capping height and opens fitted to th
     await act(async () => root.unmount());
     window.close();
   }
+});
+
+test('handbook Shot keeps the raw capture and draws marks in its pixel space', () => {
+  const html = renderToStaticMarkup(h(Shot, {
+    src: '/learn/part1/home.jpg', alt: '홈 화면', label: '그림 2-1', width: '1440', height: '900',
+    marks: 'box hl 306 446 1104 142; pin 3 1380 455',
+  }, '플랫폼 홈'));
+  const { document } = new JSDOM(html).window;
+  assert.equal(document.querySelector('img').getAttribute('src'), '/learn/part1/home.jpg');
+  assert.equal(document.querySelector('svg').getAttribute('viewBox'), '0 0 1440 900');
+  assert.equal(document.querySelector('svg').getAttribute('aria-hidden'), 'true');
+  const box = document.querySelector('rect');
+  assert.deepEqual(['data-tone', 'x', 'y', 'width', 'height'].map((name) => box.getAttribute(name)),
+    ['hl', '306', '446', '1104', '142']);
+  assert.equal(document.querySelector('.hub-shot-pin text').textContent, '3');
+  assert.equal(document.querySelector('.hub-shot-pin circle').getAttribute('cx'), '1380');
+  assert.equal(document.querySelector('figcaption').textContent, '그림 2-1 플랫폼 홈');
+  const plain = new JSDOM(renderToStaticMarkup(h(Shot, {
+    src: '/learn/a.jpg', alt: '화면', label: '그림 1', width: '10', height: '10',
+  }))).window.document;
+  assert.equal(plain.querySelector('svg'), null);
+});
+
+test('handbook Mark names its meaning for screen readers', () => {
+  const html = renderToStaticMarkup(h(Mark, { kind: 'new' }));
+  assert.match(html, /role="img"/);
+  assert.match(html, /aria-label="다른 플랫폼 문서에서 찾지 못한 기능"/);
 });

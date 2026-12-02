@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { handbookAttributes } from './handbook-schema.mjs';
 
 export const evidenceStatus = z.enum(['verified', 'inferred', 'unknown', 'blocked']);
 export const traceLayer = z.enum(['frontend', 'api', 'backend', 'database', 'external', 'untraced']);
@@ -66,9 +67,10 @@ export const atlasAttributes = new Map([
   ['SourceRef', sourceRefSchema],
   ['StoryList', z.strictObject({ title: z.string().trim().min(1) })],
   ['TraceLayer', z.strictObject({ layer: traceLayer })],
+  ...handbookAttributes,
 ]);
 
 // These renderers have no slot for authored children.
 export const mdxLeafTags = new Set([
-  'EvidenceStatus', 'Mermaid', 'PropsTable', 'SourceRef', 'StoryList', 'TraceLayer', 'img',
+  'EvidenceStatus', 'Mark', 'Mermaid', 'PropsTable', 'SourceRef', 'StoryList', 'TraceLayer', 'img',
 ]);
