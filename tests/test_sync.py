@@ -1,6 +1,7 @@
 """Deterministic sync, inert rendering and local-only publishing fixtures."""
 
 import contextlib
+import hashlib
 import html
 import io
 import json
@@ -258,6 +259,49 @@ class InspectTests(unittest.TestCase):
         self.assertEqual(glossary_main([*args, "--check"]), 0)
         self.assertEqual(glossary_main(args), 0)
         self.assertEqual((self.hub / folder / "platform-architecture.mdx").read_text(), topic)
+
+    def test_inspect_regenerates_glossary_with_whole_file_and_range_sources(self):
+        old = "## Language\n\n### 플랫폼 구성\n\n**Kernel**:\nOld definition.\n"
+        write(self.repo, "GLOSSARY.md", old)
+        self.base = commit(self.repo, "add glossary with a cited term")
+        for filename in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / filename).unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("glossary", [
+            locator("glossary-kernel", "GLOSSARY.md", 5, 6),
+            locator("glossary-md", "GLOSSARY.md"),
+        ])
+        spec_path = Path("atlas/specs/glossary.json")
+        write_json(self.hub / spec_path, dict(vc.read_json(self.hub / spec_path),
+                                              target_doc_id="getting-started/glossary"))
+        self.published_bundle("glossary")
+
+        new = old.replace("Old definition.", "New definition.")
+        write(self.repo, "GLOSSARY.md", new)
+        head = commit(self.repo, "update the cited glossary term")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "glossary-sync"
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+
+        self.assertEqual(impact["decision"], "publish")
+        tree = out / "tree"
+        pages = tree / DOCS / "getting-started/glossary"
+        blob_url = f"https://github.com/{REPOSITORY}/blob/{head}/GLOSSARY.md"
+        self.assertIn(f"[`GLOSSARY.md`]({blob_url})", (pages / "index.mdx").read_text())
+        topic = (pages / "platform-architecture.mdx").read_text()
+        self.assertIn(f"New definition. |  | [#L5]({blob_url}#L5)", topic)
+        self.assertEqual(vc.read_json(tree / spec_path)["revision"], head)
+        bundle = vc.read_json(tree / "atlas/bundles/glossary.json")
+        self.assertEqual(bundle["revision"], head)
+        self.assertCountEqual(
+            [(source["ref"], source["locator"], source["revision"], source["content_hash"])
+             for source in bundle["sources"]],
+            [
+                ("glossary-md", "GLOSSARY.md", head, "sha256:" + hashlib.sha256(new.encode()).hexdigest()),
+                ("glossary-kernel", "GLOSSARY.md#L5-L6", head,
+                 "sha256:" + hashlib.sha256(b"**Kernel**:\nNew definition.\n").hexdigest()),
+            ],
+        )
 
     def database_fixture(self):
         schema = "apps/platform-api/src/db/schema/finding.ts"
