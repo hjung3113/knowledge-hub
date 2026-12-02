@@ -1,0 +1,172 @@
+---
+title: "2026-12-03 근거 변경 · guides-menu-composition"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: dcb022990299f296f2fbb8b64937c910cd57410b
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → dcb0229 (커밋 20개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 검토 필요
+  - Storybook · 변경 4 / 이동 0 / 그대로 39
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 130
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 0 / 그대로 24
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 66
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 1
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 12 / 이동 37 / 그대로 149
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 13
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 16
+- **features&#47;permission&#45;requests** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 24
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 278
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 73
+- **platform&#45;foundation&#47;permissions** · 영향 없음
+  - 기타 · 변경 0 / 이동 3 / 그대로 53
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 133
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 32
+- **server&#45;data&#47;server&#45;connection** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 0 / 이동 0 / 그대로 70
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 58
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 30
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 137
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 205
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 25
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 230
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 56
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L89 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L93&#45;L123 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L89 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L93&#45;L123 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L22 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L28
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;callout&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;display&#47;Callout&#46;stories&#46;tsx&#35;L9&#45;L22
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;detail&#45;drawer&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;floating&#47;DetailDrawer&#46;stories&#46;tsx&#35;L47&#45;L48
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;object&#45;row&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L14&#45;L31
+  - tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L33&#45;L41
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- guide&#45;005 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;chart&#46;md&#35;L156&#45;L170&#46; 관련 커밋&#58; 8ab8e31 fix&#40;components&#41;&#58; 선 많은 축 툴팁이 차트 높이 안에 &#8212; 넘치는 줄은 &#171;외 n개&#187; &#40;&#35;3499&#41; &#40;&#35;3522&#41; &#40;PR &#35;3522&#41; &#47; 9f91155 fix&#40;components&#41;&#58; 차트 종류 툴팁이 공통 HTML 툴팁&#183;&#35;3496 맞춤 규칙을 따름 &#40;&#35;3498&#41; &#40;&#35;3518&#41; &#40;PR &#35;3518&#41; &#47; 1e0d0ae fix&#40;components&#41;&#58; 산점도 툴팁에서 값 없는 경계 항목을 숨김 &#40;&#35;3500&#41; &#40;&#35;3506&#41; &#40;PR &#35;3506&#41; &#47; db91e39 fix&#40;components&#41;&#58; 긴 차트 툴팁이 차트 안에서 줄바꿈되어 다 보임 &#40;&#35;3496&#41; &#40;&#35;3502&#41; &#40;PR &#35;3502&#41; &#47; 2f6a0d6 fix&#40;components&#41;&#58; 좁은 묶음 가로 막대의 묶음 이름을 줄바꿈&#183;말줄임으로 &#40;&#35;3470&#41; &#40;&#35;3491&#41; &#40;PR &#35;3491&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <EvidenceStatus status="inferred" />
+- guide&#45;015 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L28&#46; 관련 커밋&#58; 8ab8e31 fix&#40;components&#41;&#58; 선 많은 축 툴팁이 차트 높이 안에 &#8212; 넘치는 줄은 &#171;외 n개&#187; &#40;&#35;3499&#41; &#40;&#35;3522&#41; &#40;PR &#35;3522&#41; &#47; 9f91155 fix&#40;components&#41;&#58; 차트 종류 툴팁이 공통 HTML 툴팁&#183;&#35;3496 맞춤 규칙을 따름 &#40;&#35;3498&#41; &#40;&#35;3518&#41; &#40;PR &#35;3518&#41; &#47; 1e0d0ae fix&#40;components&#41;&#58; 산점도 툴팁에서 값 없는 경계 항목을 숨김 &#40;&#35;3500&#41; &#40;&#35;3506&#41; &#40;PR &#35;3506&#41; &#47; db91e39 fix&#40;components&#41;&#58; 긴 차트 툴팁이 차트 안에서 줄바꿈되어 다 보임 &#40;&#35;3496&#41; &#40;&#35;3502&#41; &#40;PR &#35;3502&#41; &#47; 2f6a0d6 fix&#40;components&#41;&#58; 좁은 묶음 가로 막대의 묶음 이름을 줄바꿈&#183;말줄임으로 &#40;&#35;3470&#41; &#40;&#35;3491&#41; &#40;PR &#35;3491&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L10-L28" /> <EvidenceStatus status="inferred" />
+- guide&#45;016 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;chart&#46;md&#35;L156&#45;L170&#46; 관련 커밋&#58; 8ab8e31 fix&#40;components&#41;&#58; 선 많은 축 툴팁이 차트 높이 안에 &#8212; 넘치는 줄은 &#171;외 n개&#187; &#40;&#35;3499&#41; &#40;&#35;3522&#41; &#40;PR &#35;3522&#41; &#47; 9f91155 fix&#40;components&#41;&#58; 차트 종류 툴팁이 공통 HTML 툴팁&#183;&#35;3496 맞춤 규칙을 따름 &#40;&#35;3498&#41; &#40;&#35;3518&#41; &#40;PR &#35;3518&#41; &#47; 1e0d0ae fix&#40;components&#41;&#58; 산점도 툴팁에서 값 없는 경계 항목을 숨김 &#40;&#35;3500&#41; &#40;&#35;3506&#41; &#40;PR &#35;3506&#41; &#47; db91e39 fix&#40;components&#41;&#58; 긴 차트 툴팁이 차트 안에서 줄바꿈되어 다 보임 &#40;&#35;3496&#41; &#40;&#35;3502&#41; &#40;PR &#35;3502&#41; &#47; 2f6a0d6 fix&#40;components&#41;&#58; 좁은 묶음 가로 막대의 묶음 이름을 줄바꿈&#183;말줄임으로 &#40;&#35;3470&#41; &#40;&#35;3491&#41; &#40;PR &#35;3491&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <EvidenceStatus status="inferred" />
+- guide&#45;084 근거가 변경되었습니다&#46; 새 위치&#58; AGENTS&#46;md&#35;L54&#45;L61&#46; 관련 커밋&#58; fe152b9 fix&#40;ci&#41;&#58; PR E2E 선택을 예상 시험 시간으로 shard 나눔 &#40;&#35;3471&#41; &#40;&#35;3490&#41; &#40;PR &#35;3490&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="AGENTS.md" lines="L54-L61" /> <EvidenceStatus status="inferred" />
+- guide&#45;088 근거가 변경되었습니다&#46; 새 위치&#58; AGENTS&#46;md&#35;L54&#45;L62&#46; 관련 커밋&#58; fe152b9 fix&#40;ci&#41;&#58; PR E2E 선택을 예상 시험 시간으로 shard 나눔 &#40;&#35;3471&#41; &#40;&#35;3490&#41; &#40;PR &#35;3490&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="AGENTS.md" lines="L54-L62" /> <EvidenceStatus status="inferred" />
+- guide&#45;090 근거가 변경되었습니다&#46; 새 위치&#58; AGENTS&#46;md&#35;L54&#45;L82&#46; 관련 커밋&#58; fe152b9 fix&#40;ci&#41;&#58; PR E2E 선택을 예상 시험 시간으로 shard 나눔 &#40;&#35;3471&#41; &#40;&#35;3490&#41; &#40;PR &#35;3490&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="AGENTS.md" lines="L54-L82" /> <EvidenceStatus status="inferred" />
+- guide&#45;127 근거가 변경되었습니다&#46; 새 위치&#58; AGENTS&#46;md&#35;L54&#45;L64&#46; 관련 커밋&#58; fe152b9 fix&#40;ci&#41;&#58; PR E2E 선택을 예상 시험 시간으로 shard 나눔 &#40;&#35;3471&#41; &#40;&#35;3490&#41; &#40;PR &#35;3490&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="AGENTS.md" lines="L54-L64" /> <EvidenceStatus status="inferred" />
+- guide&#45;154 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;chart&#46;md&#35;L156&#45;L168&#46; 관련 커밋&#58; 8ab8e31 fix&#40;components&#41;&#58; 선 많은 축 툴팁이 차트 높이 안에 &#8212; 넘치는 줄은 &#171;외 n개&#187; &#40;&#35;3499&#41; &#40;&#35;3522&#41; &#40;PR &#35;3522&#41; &#47; 9f91155 fix&#40;components&#41;&#58; 차트 종류 툴팁이 공통 HTML 툴팁&#183;&#35;3496 맞춤 규칙을 따름 &#40;&#35;3498&#41; &#40;&#35;3518&#41; &#40;PR &#35;3518&#41; &#47; 1e0d0ae fix&#40;components&#41;&#58; 산점도 툴팁에서 값 없는 경계 항목을 숨김 &#40;&#35;3500&#41; &#40;&#35;3506&#41; &#40;PR &#35;3506&#41; &#47; db91e39 fix&#40;components&#41;&#58; 긴 차트 툴팁이 차트 안에서 줄바꿈되어 다 보임 &#40;&#35;3496&#41; &#40;&#35;3502&#41; &#40;PR &#35;3502&#41; &#47; 2f6a0d6 fix&#40;components&#41;&#58; 좁은 묶음 가로 막대의 묶음 이름을 줄바꿈&#183;말줄임으로 &#40;&#35;3470&#41; &#40;&#35;3491&#41; &#40;PR &#35;3491&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L168" /> <EvidenceStatus status="inferred" />
+- platform&#45;ci&#45;e2e&#45;spec&#45;selection 근거가 변경되었습니다&#46; 새 위치&#58; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111&#46; 관련 커밋&#58; fe152b9 fix&#40;ci&#41;&#58; PR E2E 선택을 예상 시험 시간으로 shard 나눔 &#40;&#35;3471&#41; &#40;&#35;3490&#41; &#40;PR &#35;3490&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L80-L111" /> <EvidenceStatus status="inferred" />
+- ci&#45;e2e&#45;selector&#45;fallback 근거가 변경되었습니다&#46; 새 위치&#58; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168&#46; 관련 커밋&#58; fe152b9 fix&#40;ci&#41;&#58; PR E2E 선택을 예상 시험 시간으로 shard 나눔 &#40;&#35;3471&#41; &#40;&#35;3490&#41; &#40;PR &#35;3490&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L114-L168" /> <EvidenceStatus status="inferred" />
+- ci&#45;e2e&#45;selector&#45;declarations 근거가 변경되었습니다&#46; 새 위치&#58; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67&#46; 관련 커밋&#58; fe152b9 fix&#40;ci&#41;&#58; PR E2E 선택을 예상 시험 시간으로 shard 나눔 &#40;&#35;3471&#41; &#40;&#35;3490&#41; &#40;PR &#35;3490&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L36-L67" /> <EvidenceStatus status="inferred" />
+- ci&#45;e2e&#45;base&#45;path&#45;selection 근거가 변경되었습니다&#46; 새 위치&#58; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110&#46; 관련 커밋&#58; fe152b9 fix&#40;ci&#41;&#58; PR E2E 선택을 예상 시험 시간으로 shard 나눔 &#40;&#35;3471&#41; &#40;&#35;3490&#41; &#40;PR &#35;3490&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L96-L110" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 dcb0229에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### 차트 계약&#58; 좁은 차트의 묶음 라벨 &#40;&#35;3470&#41;
+- 가로 범주 차트에서 두 라벨 칸을 한 줄로 다 그리면 플롯이 32px&#40;&#96;MIN&#95;PLOT&#95;WIDTH&#96;&#41;보다 좁아질 경우&#44; 칸을 줄여 플롯 폭을 지키도록 계약에 추가되었다&#46; 그래도 부족하면 각 칸의 최소 28px이 플롯을 0px까지 줄이고&#44; 그보다 좁으면 두 칸이 남은 폭을 나눈다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L168" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 후 계약은 플롯 폭 32px을 확보하도록 라벨 칸을 줄이고&#44; 공간이 더 부족하면 칸당 최소 28px을 우선해 플롯을 0px까지 줄인 뒤 두 칸이 남은 폭을 나눈다고 명시한다&#46;
+- 칸 폭은 글자 수 추정으로 정하고 실제 맞춤은 렌더러가 그릴 때 한다&#46; 그리드 왼쪽&#43;오른쪽 &#8804; 차트 폭이 모든 폭에서 성립하고 그룹 글자는 캔버스 안에서 시작한다고 명시한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L168" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 후 계약은 글자 수로 칸 폭을 추정하고 렌더링 시 실제로 맞추며&#44; 모든 폭에서 그리드 좌우 여백의 합이 차트 폭을 넘지 않고 그룹 글자가 캔버스 안에서 시작한다고 명시한다&#46;
+- 묶음 이름은 구간의 보이는 행 높이 안에서 &#96;&#45;&#96;&#183;&#96;&#95;&#96;&#183;공백 뒤를 기준으로 조각마다 한 줄씩 그리며&#40;조각이 없으면 글자 단위&#41;&#44; 한 행짜리 구간에서 넘치면 &#96;&#8230;&#96;로 끝나고&#44; Zoom 등으로 높이가 부족하면 들어가는 줄만 그린다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L168" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 후 계약은 구분자 뒤에서 줄을 나누고&#44; 한 행 구간에서 넘치면 말줄임표를 쓰며&#44; Zoom으로 잘린 경우에도 보이는 높이에 들어가는 줄만 표시한다고 명시한다&#46;
+- 그룹 칸이 가장 긴 묶음 이름보다 좁으면 그 칸의 모든 이름에 &#96;header&#58; 전체 이름&#96; 툴팁을 제공한다&#46; 이름이 한 줄로 다 들어가고 플롯이 32px 이상이면 이전과 같다&#40;툴팁 없음&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L170" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L156-L168" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 그룹 칸이 가장 긴 이름보다 좁으면 그 칸의 모든 이름에 마우스를 올려 전체 이름을 볼 수 있다&#46; 이름이 한 줄에 맞고 플롯이 32px 이상이면 툴팁을 표시하지 않는다&#46;
+
+### 차트 계약&#58; 툴팁 배치&#183;항목 툴팁&#183;축 툴팁 높이
+- &#40;&#35;3496&#41; Chart Frame과 &#96;AnalysisChart&#96;의 모든 ECharts 툴팁은 차트 상자 안에 가두고&#40;&#96;confine&#96;&#41;&#44; 차트보다 긴 HTML 툴팁은 차트 폭에서 줄바꿈한다&#40;&#96;CHART&#95;TOOLTIP&#95;FIT&#96;&#41;&#46; richText 툴팁은 가두기만 하며 차트보다 길면 끝이 잘린다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L10-L28" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: &#35;3496 계약은 ECharts 툴팁을 차트 상자 안에 가두고&#44; 폭을 넘는 HTML 툴팁은 줄바꿈하되 richText 툴팁은 줄바꿈 없이 끝을 자른다고 명시한다&#46;
+- &#40;&#35;3498&#41; &#96;AnalysisChart&#96;의 모든 종류&#40;히스토그램&#183;산점도&#183;상자 그림&#183;파레토&#183;Top&#45;N 막대&#183;히트맵&#183;도넛&#41;의 항목 툴팁은 종류가 툴팁 글을 선언하고 SDK가 공통 HTML 툴팁&#40;공통 테마&#44; &#96;CHART&#95;TOOLTIP&#95;FIT&#96;&#44; 서버 글 이스케이프&#44; 값 없는 항목 생략&#41;으로 그린다&#46; 보조기기가 툴팁 텍스트를 읽을 수 있도록 플롯과 나란한 요소에 그린다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L10-L28" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: &#35;3498 계약은 범주 산점도를 포함한 모든 AnalysisChart 종류에 공통 HTML 항목 툴팁을 적용하고&#44; 서버 글을 이스케이프하며&#44; 보조기기가 읽을 수 있도록 플롯과 나란한 요소에 그린다고 명시한다&#46;
+- &#40;&#35;3498&#41; 계약상 테스트는 종류별 항목 툴팁의 HTML 모드를 확인하고 &#96;packages&#47;sdk&#47;components&#47;src&#47;chart&#47;&#96;의 테스트 외 소스에서 &#96;richText&#96; 문자열 리터럴을 검사한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L10-L28" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 계약은 종류별 항목 툴팁의 HTML 모드와 차트 디렉터리 내 테스트 외 소스의 richText 문자열 리터럴을 검사한다고 명시한다&#46; 테스트 구현이나 실행 결과는 제시되지 않았다&#46;
+- &#40;&#35;3499&#41; 축 툴팁은 첫 줄에 서식 적용 축 라벨을 한 번 표시하고 시리즈마다 색 점&#183;이름&#183;굵은 값을 한 줄에 둔다&#46; 차트와 상위 스크롤&#183;잘림 영역의 겹침 영역에서 실제 툴팁과 같은 스타일로 높이를 재어 배치하며&#44; 넘칠 때만 큰 값 순 정렬&#40;값 없는 줄은 뒤로&#41; 후 줄을 덜어 내고 &#171;외 n개&#187; &#47; &#171;n more&#187;를 붙인다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L10-L28" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: &#35;3499 계약은 축 라벨과 시리즈 줄의 형식&#44; 차트와 상위 잘림 영역이 겹치는 곳에서의 높이 측정&#183;배치&#44; 넘칠 때만 정렬하고 줄을 덜어 생략 개수를 표시하는 동작을 명시한다&#46;
+- &#40;&#35;3499&#41; 줄을 덜 때 포인터에 가장 가까운 시리즈&#40;자체 값 축의 픽셀 위치 기준&#44; 가로 누적 막대는 포인터가 놓인 조각의 시작&#183;끝 기준&#41;는 남기고&#44; 거리가 같으면 먼저 받은 값을 남긴다&#46; 전체 값은 차트의 표에서 볼 수 있다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="docs/contract/chart.md" lines="L10-L28" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: &#35;3499 계약은 픽셀 거리로 가장 가까운 시리즈를 남기고&#44; 가로 누적 막대는 조각의 양 끝을 기준으로 삼으며&#44; 동률이면 먼저 받은 값을 남긴다고 명시한다&#46; 전체 값은 표에서 볼 수 있다&#46;
+
+### PR E2E 샤드 수 산정 &#40;&#35;3471&#41;
+- AGENTS&#46;md 검증 규칙이 &#39;PR은 변경된 E2E 스펙을 한 샤드에서 실행&#39;에서 &#39;추정 테스트 시간에 필요한 만큼의 샤드&#44; 동시에 최대 3개&#39;로 바뀌었다&#46; 변경 스펙을 알아낸 뒤 시간 추정이 실패하면&#40;읽을 수 없는 스펙 또는 잘못된 &#96;shard&#45;weights&#46;json&#96;&#41; 전체 mock 스위트를 실행한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="AGENTS.md" lines="L54-L61" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="AGENTS.md" lines="L54-L62" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="AGENTS.md" lines="L54-L82" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path="AGENTS.md" lines="L54-L64" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: AGENTS&#46;md의 변경 전후 본문은 단일 샤드에서 추정 시간 기반 샤딩으로 바뀌었으며&#44; 동시 실행은 최대 3개이고 시간 추정 실패 시 전체 mock 스위트로 전환한다고 명시한다&#46;
+- &#96;select&#40;&#41;&#96;가 &#96;estimate&#96; 인자를 받는다&#46; 변경 스펙 이름이 있으면 추정 초를 구하고&#44; 유한하지 않거나 음수이거나 예외면 &#96;ALL&#96;을 반환한다&#46; 샤드 수는 &#96;min&#40;8&#44; max&#40;1&#44; ceil&#40;초 &#47; 600&#41;&#41;&#41;&#96;이다&#46; base&#45;path 전용 선택은 여전히 샤드 1개다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L80-L111" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L96-L110" /> <EvidenceStatus status="unknown" />
+  - 검토 의견: 인용된 코드는 estimate 인자&#44; 유효하지 않은 추정의 ALL 반환&#44; 상수 이름을 사용한 산식&#44; base&#45;path 전용 1샤드를 보여 준다&#46; 상수값 8&#183;600과 유효성 검사 및 예외 처리의 정의는 이 두 발췌에 없다&#46;
+  - 수정 제안: 샤드 수를 &#96;min&#40;FULL&#95;SHARDS&#44; max&#40;1&#44; ceil&#40;추정 초 &#47; SHARD&#95;BUDGET&#95;SECONDS&#41;&#41;&#41;&#96;로 쓰고&#44; 8&#183;600 및 비유한 값&#183;음수&#183;예외를 명시하려면 상수와 검사 함수의 정의를 이 주장에 직접 인용한다&#46;
+- 새 상수 &#96;SHARD&#95;BUDGET&#95;SECONDS &#61; 600&#96;과 정적 호출 수 정규식 &#96;TEST&#95;CALL&#96;&#40;&#96;test&#40;&#96; 및 &#96;only&#124;skip&#124;fixme&#124;fail&#124;slow&#96; 수식자&#44; &#96;test&#46;describe&#96;&#183;&#96;test&#46;step&#96; 제외&#41;이 추가되었다&#46; 주석상 루프로 여러 테스트를 등록하는 호출 지점은 한 번만 세는 근사치다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L36-L67" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 전후 코드에서 600초 상수와 TEST&#95;CALL 정규식의 추가가 확인된다&#46; 주석은 루프가 등록한 실제 테스트 수가 아니라 정적 호출 지점 수를 세는 근사치라고 설명한다&#46;
+- &#96;estimateSeconds&#40;names&#44; cwd&#41;&#96;는 스펙별 호출 수 &#215; 가중치&#40;&#96;files&#91;name&#93; &#63;&#63; default&#96;&#41;의 합을 반환하며&#44; 파일을 읽을 수 없거나 가중치가 잘못되면 예외를 던진다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L114-L168" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 함수 본문은 호출 수와 스펙별 가중치의 곱을 합산하고&#44; 주석은 읽기 실패나 잘못된 가중치에서 예외가 난다고 명시한다&#46; 가중치 검증 자체는 발췌되지 않았다&#46;
+- &#96;run&#40;&#41;&#96;은 &#96;stderr&#96;&#183;&#96;exists&#96;&#183;&#96;estimateWith&#96;를 주입받고&#44; 추정 실패로 &#96;all&#96;이 되면 &#96;the time estimate failed &#40;&#46;&#46;&#46;&#41;&#96; 사유를 stderr에 기록한다&#46; &#96;main&#40;&#41;&#96;은 export되어 &#96;env&#96;&#183;&#96;cwd&#96;&#183;&#96;stdout&#96;&#183;&#96;stderr&#96;&#183;&#96;exists&#96;를 주입받으며&#44; &#96;e2eParallel&#96;에 &#96;total&#58; Number&#40;result&#46;e2e&#95;total&#41;&#96;을 함께 넘긴다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="dcb022990299f296f2fbb8b64937c910cd57410b" path=".github/scripts/select-e2e.mjs" lines="L114-L168" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 코드는 run과 main의 주입 인자&#44; 명시적 전체 실행 요청이 아닌 경우의 추정 실패 로그&#44; e2eParallel에 전달하는 숫자형 total을 보여 준다&#46;
+
+### 미확인
+- &#96;e2eParallel&#96;의 구현이 제공되지 않아&#44; 새 &#96;total&#96; 인자가 &#39;동시에 최대 3개&#39; 규칙을 어떻게 적용하는지 확인할 수 없다&#46;
+- &#96;readWeights&#96;의 구현과 &#96;shard&#45;weights&#46;json&#96;의 위치&#183;형식&#40;default&#183;files 구조 외&#41;은 제공된 발췌에서 확인할 수 없다&#46;
+- &#96;formatValue&#96;&#183;&#96;formatThrown&#96;의 출력 형식은 제공되지 않았다&#46;
+- &#46;github&#47;workflows&#47;ci&#46;yml이 새 &#96;e2e&#95;total&#96;&#183;&#96;e2e&#95;shards&#96; 출력을 소비하는 방식이 변경되었는지는 변경 발췌에 포함되지 않아 알 수 없다&#46;
+- 차트 계약 문서&#40;&#35;3470&#183;&#35;3496&#183;&#35;3498&#183;&#35;3499&#41;에 대응하는 &#96;AnalysisChartFrame&#96;&#47;&#96;AnalysisChart&#96; 구현 변경과 테스트 존재 여부는 변경 소스에 포함되지 않아 확인할 수 없다&#46;
+- 이 변경이 배포되었거나 CI&#183;런타임에서 검증되었는지는 소스만으로 알 수 없다&#46;
+- 추정 샤드 수에 동시 실행 상한 3개를 어떻게 적용하는지 확인할 &#96;e2eParallel&#96; 함수 본문과 관련 테스트&#46;
+- &#96;readWeights&#96; 함수 본문과 실제 &#96;shard&#45;weights&#46;json&#96;의 경로&#44; 구조 및 유효성 검사 기준&#46;
+- 추정 실패 로그에서 값과 예외가 어떻게 표시되는지 확인할 &#96;formatValue&#96;&#183;&#96;formatThrown&#96; 정의 또는 테스트&#46;
+- 선택기 출력 &#96;e2e&#95;total&#96;&#183;&#96;e2e&#95;shards&#96;&#183;&#96;e2e&#95;parallel&#96;이 샤드 행렬과 동시 실행 설정에 연결되고&#44; 선택기 작업 실패 시 전체 mock 스위트로 전환되는지 확인할 &#96;&#46;github&#47;workflows&#47;ci&#46;yml&#96;의 해당 본문과 전후 비교&#46;
+- &#35;3470&#183;&#35;3496&#183;&#35;3498&#183;&#35;3499의 계약을 구현한 &#96;AnalysisChartFrame&#96;&#183;&#96;AnalysisChart&#96; 변경 코드와 회귀 테스트 본문&#46;
+- 대상 리비전에서의 CI 실행 결과&#44; 차트 동작을 확인한 브라우저 검증 기록&#44; 배포 여부를 확인할 릴리스 또는 배포 기록&#46;
+
+</details>

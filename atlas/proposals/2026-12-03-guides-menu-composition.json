@@ -1,0 +1,129 @@
+{
+  "doc_id": "guides/menu-composition",
+  "bundle_id": "menu-guide",
+  "title": "메뉴 구성 가이드 변경 요약 (차트 툴팁·묶음 라벨, PR E2E 샤드 산정)",
+  "status": "draft",
+  "source_revision": "dcb022990299f296f2fbb8b64937c910cd57410b",
+  "sections": [
+    {
+      "heading": "차트 계약: 좁은 차트의 묶음 라벨 (#3470)",
+      "claims": [
+        {
+          "text": "가로 범주 차트에서 두 라벨 칸을 한 줄로 다 그리면 플롯이 32px(`MIN_PLOT_WIDTH`)보다 좁아질 경우, 칸을 줄여 플롯 폭을 지키도록 계약에 추가되었다. 그래도 부족하면 각 칸의 최소 28px이 플롯을 0px까지 줄이고, 그보다 좁으면 두 칸이 남은 폭을 나눈다.",
+          "source_refs": [
+            "guide-005",
+            "guide-016",
+            "guide-154"
+          ]
+        },
+        {
+          "text": "칸 폭은 글자 수 추정으로 정하고 실제 맞춤은 렌더러가 그릴 때 한다. 그리드 왼쪽+오른쪽 ≤ 차트 폭이 모든 폭에서 성립하고 그룹 글자는 캔버스 안에서 시작한다고 명시한다.",
+          "source_refs": [
+            "guide-005",
+            "guide-016",
+            "guide-154"
+          ]
+        },
+        {
+          "text": "묶음 이름은 구간의 보이는 행 높이 안에서 `-`·`_`·공백 뒤를 기준으로 조각마다 한 줄씩 그리며(조각이 없으면 글자 단위), 한 행짜리 구간에서 넘치면 `…`로 끝나고, Zoom 등으로 높이가 부족하면 들어가는 줄만 그린다.",
+          "source_refs": [
+            "guide-005",
+            "guide-016",
+            "guide-154"
+          ]
+        },
+        {
+          "text": "그룹 칸이 가장 긴 묶음 이름보다 좁으면 그 칸의 모든 이름에 `header: 전체 이름` 툴팁을 제공한다. 이름이 한 줄로 다 들어가고 플롯이 32px 이상이면 이전과 같다(툴팁 없음).",
+          "source_refs": [
+            "guide-005",
+            "guide-016",
+            "guide-154"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "차트 계약: 툴팁 배치·항목 툴팁·축 툴팁 높이",
+      "claims": [
+        {
+          "text": "(#3496) Chart Frame과 `AnalysisChart`의 모든 ECharts 툴팁은 차트 상자 안에 가두고(`confine`), 차트보다 긴 HTML 툴팁은 차트 폭에서 줄바꿈한다(`CHART_TOOLTIP_FIT`). richText 툴팁은 가두기만 하며 차트보다 길면 끝이 잘린다.",
+          "source_refs": [
+            "guide-015"
+          ]
+        },
+        {
+          "text": "(#3498) `AnalysisChart`의 모든 종류(히스토그램·산점도·상자 그림·파레토·Top-N 막대·히트맵·도넛)의 항목 툴팁은 종류가 툴팁 글을 선언하고 SDK가 공통 HTML 툴팁(공통 테마, `CHART_TOOLTIP_FIT`, 서버 글 이스케이프, 값 없는 항목 생략)으로 그린다. 보조기기가 툴팁 텍스트를 읽을 수 있도록 플롯과 나란한 요소에 그린다.",
+          "source_refs": [
+            "guide-015"
+          ]
+        },
+        {
+          "text": "(#3498) 계약상 테스트는 종류별 항목 툴팁의 HTML 모드를 확인하고 `packages/sdk/components/src/chart/`의 테스트 외 소스에서 `richText` 문자열 리터럴을 검사한다.",
+          "source_refs": [
+            "guide-015"
+          ]
+        },
+        {
+          "text": "(#3499) 축 툴팁은 첫 줄에 서식 적용 축 라벨을 한 번 표시하고 시리즈마다 색 점·이름·굵은 값을 한 줄에 둔다. 차트와 상위 스크롤·잘림 영역의 겹침 영역에서 실제 툴팁과 같은 스타일로 높이를 재어 배치하며, 넘칠 때만 큰 값 순 정렬(값 없는 줄은 뒤로) 후 줄을 덜어 내고 «외 n개» / «n more»를 붙인다.",
+          "source_refs": [
+            "guide-015"
+          ]
+        },
+        {
+          "text": "(#3499) 줄을 덜 때 포인터에 가장 가까운 시리즈(자체 값 축의 픽셀 위치 기준, 가로 누적 막대는 포인터가 놓인 조각의 시작·끝 기준)는 남기고, 거리가 같으면 먼저 받은 값을 남긴다. 전체 값은 차트의 표에서 볼 수 있다.",
+          "source_refs": [
+            "guide-015"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PR E2E 샤드 수 산정 (#3471)",
+      "claims": [
+        {
+          "text": "AGENTS.md 검증 규칙이 'PR은 변경된 E2E 스펙을 한 샤드에서 실행'에서 '추정 테스트 시간에 필요한 만큼의 샤드, 동시에 최대 3개'로 바뀌었다. 변경 스펙을 알아낸 뒤 시간 추정이 실패하면(읽을 수 없는 스펙 또는 잘못된 `shard-weights.json`) 전체 mock 스위트를 실행한다.",
+          "source_refs": [
+            "guide-084",
+            "guide-088",
+            "guide-090",
+            "guide-127"
+          ]
+        },
+        {
+          "text": "`select()`가 `estimate` 인자를 받는다. 변경 스펙 이름이 있으면 추정 초를 구하고, 유한하지 않거나 음수이거나 예외면 `ALL`을 반환한다. 샤드 수는 `min(8, max(1, ceil(초 / 600)))`이다. base-path 전용 선택은 여전히 샤드 1개다.",
+          "source_refs": [
+            "platform-ci-e2e-spec-selection",
+            "ci-e2e-base-path-selection"
+          ]
+        },
+        {
+          "text": "새 상수 `SHARD_BUDGET_SECONDS = 600`과 정적 호출 수 정규식 `TEST_CALL`(`test(` 및 `only|skip|fixme|fail|slow` 수식자, `test.describe`·`test.step` 제외)이 추가되었다. 주석상 루프로 여러 테스트를 등록하는 호출 지점은 한 번만 세는 근사치다.",
+          "source_refs": [
+            "ci-e2e-selector-declarations"
+          ]
+        },
+        {
+          "text": "`estimateSeconds(names, cwd)`는 스펙별 호출 수 × 가중치(`files[name] ?? default`)의 합을 반환하며, 파일을 읽을 수 없거나 가중치가 잘못되면 예외를 던진다.",
+          "source_refs": [
+            "ci-e2e-selector-fallback"
+          ]
+        },
+        {
+          "text": "`run()`은 `stderr`·`exists`·`estimateWith`를 주입받고, 추정 실패로 `all`이 되면 `the time estimate failed (...)` 사유를 stderr에 기록한다. `main()`은 export되어 `env`·`cwd`·`stdout`·`stderr`·`exists`를 주입받으며, `e2eParallel`에 `total: Number(result.e2e_total)`을 함께 넘긴다.",
+          "source_refs": [
+            "ci-e2e-selector-fallback"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`e2eParallel`의 구현이 제공되지 않아, 새 `total` 인자가 '동시에 최대 3개' 규칙을 어떻게 적용하는지 확인할 수 없다.",
+    "`readWeights`의 구현과 `shard-weights.json`의 위치·형식(default·files 구조 외)은 제공된 발췌에서 확인할 수 없다.",
+    "`formatValue`·`formatThrown`의 출력 형식은 제공되지 않았다.",
+    ".github/workflows/ci.yml이 새 `e2e_total`·`e2e_shards` 출력을 소비하는 방식이 변경되었는지는 변경 발췌에 포함되지 않아 알 수 없다.",
+    "차트 계약 문서(#3470·#3496·#3498·#3499)에 대응하는 `AnalysisChartFrame`/`AnalysisChart` 구현 변경과 테스트 존재 여부는 변경 소스에 포함되지 않아 확인할 수 없다.",
+    "이 변경이 배포되었거나 CI·런타임에서 검증되었는지는 소스만으로 알 수 없다."
+  ],
+  "review_required": true
+}
