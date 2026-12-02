@@ -1,5 +1,7 @@
 import { createFromSource, type AdvancedIndex } from 'fumadocs-core/search/server';
 import { fromMarkdown } from 'mdast-util-from-markdown';
+import { gfmTableFromMarkdown } from 'mdast-util-gfm-table';
+import { gfmTable } from 'micromark-extension-gfm-table';
 import { source } from '@/lib/source';
 import { createSearchTokenizer } from '@/lib/static-search';
 
@@ -31,7 +33,9 @@ function decodeSearchText(markdown: string) {
       cursor = end;
     }
   }
-  fromMarkdown(markdown).children.forEach(visit);
+  // Table rows arrive as GFM tables; parse cells the way the dialog does so code spans never cross a pipe.
+  fromMarkdown(markdown, { extensions: [gfmTable()], mdastExtensions: [gfmTableFromMarkdown()] })
+    .children.forEach(visit);
   return decoded + markdown.slice(cursor);
 }
 

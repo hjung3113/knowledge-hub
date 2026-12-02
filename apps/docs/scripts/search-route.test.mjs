@@ -16,6 +16,8 @@ const description = 'Description <em>literal</em> &amp; [label](example)';
 const prose = 'Line &#8594; next &#45; Caf&eacute;';
 const number = 'Literal number 8594';
 const code = 'Code `` `&#8594;` ``';
+// Fumadocs serializes a table row as a GFM table of the header and the row; backticks in two cells never pair.
+const tableRow = '| 앞 | 가운데 | 뒤 |\n| --- | --- | --- |\n| a` | Move &#8594; | b` |';
 const page = {
   path: 'fixture.mdx',
   url: '/docs/fixture/',
@@ -23,7 +25,7 @@ const page = {
 };
 const structuredData = {
   headings: [],
-  contents: [prose, number, code].map((content) => ({ content })),
+  contents: [prose, number, code, tableRow].map((content) => ({ content })),
 };
 
 const dialogUrl = new URL('../components/docs-search-dialog.tsx', import.meta.url).href;
@@ -76,6 +78,7 @@ test('the index decodes prose character references and preserves literal code', 
   assert.deepEqual(await texts('45'), []);
   assert.deepEqual(await texts('café'), [prose]);
   assert.deepEqual(await texts('eacute'), []);
+  assert.deepEqual(await texts('Move'), [tableRow]);
 });
 
 async function renderedResult(read) {
