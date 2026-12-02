@@ -16,7 +16,8 @@ from automation.providers import anthropic_client, openai_client
 from automation.providers.transport import Exchange, provider_client
 from automation.sync.artifacts import ATLAS, check_location, write_json
 from automation.sync.evidence import (
-    Evidence, SourceDenied, bundles_in, canonical_json, fresh_evidence, manifest_digest, read_impact, verify_manifest,
+    Evidence, InputTooLarge, SourceDenied, bundles_in, canonical_json, fresh_evidence, manifest_digest, read_impact,
+    verify_manifest,
 )
 from automation.sync.inputs import git
 from automation.sync.job import DOCS_SYNC
@@ -203,6 +204,8 @@ class DraftRun:
         try:
             evidence = fresh_evidence(self.run_dir, self.root, self.impact, self.expected)
             payload, sensitivity = evidence.checked_payload(doc, bundle, self.spec.payload)
+        except InputTooLarge:
+            return None, "input_too_large"
         except (OSError, ValueError, KeyError, TypeError):
             return None, "source_unavailable"
         raw = canonical_json(payload)
@@ -392,6 +395,8 @@ def draft(run_dir, root, *, platform=None, client_factory=provider_client, spec=
         except SourceDenied:
             if spec.accepts(doc):
                 documents[doc["doc_id"]] = {"draft": "source_denied", "review": "draft_unavailable"}
+        except InputTooLarge:
+            documents[doc["doc_id"]] = {"draft": "input_too_large", "review": "draft_unavailable"}
         except (OSError, ValueError, KeyError, TypeError):
             if spec.accepts(doc):
                 documents[doc["doc_id"]] = {"draft": "source_unavailable", "review": "draft_unavailable"}

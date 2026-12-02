@@ -2,7 +2,7 @@
 
 import argparse
 import os
-from decimal import InvalidOperation
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import subprocess
 import sys
@@ -12,7 +12,7 @@ from automation.sync.draft import PROVIDERS, call_estimate, limits, trusted_mani
 from automation.sync.evidence import Evidence, bundles_in, canonical_json, read_impact
 from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import (
-    Budget, find_entry, journal_entry, journal_history, now, remote_journal_tip, reservation_owner,
+    Budget, amount, find_entry, journal_entry, journal_history, now, remote_journal_tip, reservation_owner,
 )
 from automation.sync.publish import Runner
 from automation.sync.publish_journal import append_to_branch
@@ -34,6 +34,12 @@ def reserve(run_dir, root, *, review_key_present, platform=None, runner=None, sp
     budget = Budget(root, history)
     recorded_at = now()
     pending = {}
+    cap = spec.run_usd_cap() if spec.run_usd_cap else None
+    reserved = Decimal(0)
+    if cap is not None:
+        # Re-running the reserve step must account for reservations it already made.
+        reserved += sum(amount(entry["estimated_usd"]) for entry in history.values()
+                        if entry["job_kind"] == spec.job_kind and entry.get("reservation_owner") == owner)
     remaining = dict.fromkeys(PROVIDERS, limit)
     for doc in impact["documents"]:
         if not spec.accepts(doc):
@@ -56,13 +62,20 @@ def reserve(run_dir, root, *, review_key_present, platform=None, runner=None, sp
             model, _, cost = call_estimate(root, budget, stage, data, review_upper_bound=stage == "review", spec=spec)
             if cost is None or not spec.budget_allows(budget, provider, cost, recorded_at.date()):
                 continue
+            if cap is not None and reserved + cost > cap:
+                break
             entry = journal_entry(impact, doc, provider, Result(model), sensitivity, cost, None, spec=spec)
             entry.update(outcome="reserved", reservation_owner=owner, inspection_digest=expected,
                          recorded_at=recorded_at.isoformat())
             pending[entry["job_id"]] = history[entry["job_id"]] = entry
+            if cap is not None:
+                reserved += cost
             remaining[stage] -= 1
             if stage == "draft":
                 draft_available = True
+        else:
+            continue
+        break
     append_to_branch(runner or Runner(root), pending, {}, parent=parent)
 
 

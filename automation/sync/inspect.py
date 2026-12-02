@@ -384,7 +384,7 @@ def inspect(repo, repository, head, root, out, batch_date, *, directory_baseline
     return impact
 
 
-def inspect_batch(repo, repository, head, root, published, out, batch_date, *, spec_root=None):
+def inspect_batch(repo, repository, head, root, published, out, batch_date, *, spec_root=None, on_inspected=None):
     if date.fromisoformat(batch_date).isoformat() != batch_date:
         raise ValueError("batch date must use YYYY-MM-DD")
     if out.exists() and (not out.is_dir() or out.is_symlink() or any(out.iterdir())):
@@ -492,6 +492,8 @@ def inspect_batch(repo, repository, head, root, published, out, batch_date, *, s
         write_json(result / "impact.json", impact)
         write_summary(result, impact, route_changes)
         result.rename(out)
+        if on_inspected is not None:
+            on_inspected(impact, specs, base_dir, before, base_blobs)
     return impact
 
 

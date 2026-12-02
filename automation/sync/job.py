@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from decimal import Decimal
 import os
 import re
 from types import MappingProxyType
@@ -21,6 +22,7 @@ class JobSpec:
     document_limit: Callable[[], int]
     batch_ref_prefix: str
     branch_format: str
+    run_usd_cap: Callable[[], Decimal] | None = None
 
     def accepts(self, doc):
         return doc["decision"] == self.document_decision
