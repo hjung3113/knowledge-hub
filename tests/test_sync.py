@@ -1,6 +1,7 @@
 """Deterministic sync, inert rendering and local-only publishing fixtures."""
 
 import contextlib
+import hashlib
 import html
 import io
 import json
@@ -258,6 +259,103 @@ class InspectTests(unittest.TestCase):
         self.assertEqual(glossary_main([*args, "--check"]), 0)
         self.assertEqual(glossary_main(args), 0)
         self.assertEqual((self.hub / folder / "platform-architecture.mdx").read_text(), topic)
+
+    def test_inspect_regenerates_glossary_with_whole_file_and_range_sources(self):
+        old = "## Language\n\n### 플랫폼 구성\n\n**Kernel**:\nOld definition.\n"
+        write(self.repo, "GLOSSARY.md", old)
+        self.base = commit(self.repo, "add glossary with a cited term")
+        for filename in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / filename).unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        self.spec("glossary", [
+            locator("glossary-kernel", "GLOSSARY.md", 5, 6),
+            locator("glossary-md", "GLOSSARY.md"),
+        ])
+        spec_path = Path("atlas/specs/glossary.json")
+        write_json(self.hub / spec_path, dict(vc.read_json(self.hub / spec_path),
+                                              target_doc_id="getting-started/glossary"))
+        self.published_bundle("glossary")
+
+        new = old.replace("Old definition.", "New definition.")
+        write(self.repo, "GLOSSARY.md", new)
+        head = commit(self.repo, "update the cited glossary term")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "glossary-sync"
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+
+        self.assertEqual(impact["decision"], "publish")
+        tree = out / "tree"
+        pages = tree / DOCS / "getting-started/glossary"
+        blob_url = f"https://github.com/{REPOSITORY}/blob/{head}/GLOSSARY.md"
+        self.assertIn(f"[`GLOSSARY.md`]({blob_url})", (pages / "index.mdx").read_text())
+        topic = (pages / "platform-architecture.mdx").read_text()
+        self.assertIn(f"New definition. |  | [#L5]({blob_url}#L5)", topic)
+        self.assertEqual(vc.read_json(tree / spec_path)["revision"], head)
+        bundle = vc.read_json(tree / "atlas/bundles/glossary.json")
+        self.assertEqual(bundle["revision"], head)
+        self.assertCountEqual(
+            [(source["ref"], source["locator"], source["revision"], source["content_hash"])
+             for source in bundle["sources"]],
+            [
+                ("glossary-md", "GLOSSARY.md", head, "sha256:" + hashlib.sha256(new.encode()).hexdigest()),
+                ("glossary-kernel", "GLOSSARY.md#L5-L6", head,
+                 "sha256:" + hashlib.sha256(b"**Kernel**:\nNew definition.\n").hexdigest()),
+            ],
+        )
+
+    def test_publish_preserves_reviewed_glossary_when_unrelated_evidence_changes(self):
+        folder = DOCS / "getting-started/glossary"
+        glossary = (
+            "## Language\n\n### 표준 로그 개발 (log-dev)\n\n"
+            "**Validation worker**:\nRuns Validator. Uses a service token.\n\n"
+            "**VF review**:\nRecords a review.\n"
+        )
+        write(self.repo, "GLOSSARY.md", glossary)
+        self.base = commit(self.repo, "add glossary")
+        for filename in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / filename).unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        spec_path = self.hub / "atlas/specs/glossary.json"
+        self.spec("glossary", [locator("glossary-md", "GLOSSARY.md")])
+        write_json(spec_path, dict(vc.read_json(spec_path), target_doc_id="getting-started/glossary"))
+        self.spec("anchor", [locator("anchor", "edited.ts", 2)])
+        self.published_bundle("glossary")
+        self.published_bundle("anchor")
+
+        reviewed = {"index.mdx", "log-dev.mdx"}
+        verified_at = "2026-11-24"
+        pages = render_glossary_files(parse_glossary(glossary), repository=REPOSITORY, revision=self.base)
+        for name, content in pages.items():
+            if name in reviewed:
+                content = content.replace("status: draft\n", "status: reviewed\n").replace(
+                    f"source_revision: {self.base}\n", f"source_revision: {self.base}\nverified_at: {verified_at}\n",
+                )
+            write(self.hub, folder / name, content)
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "publish reviewed glossary")
+
+        write(self.repo, "edited.ts", "prefix\nnext\nstay\nend\n")
+        head = commit(self.repo, "change unrelated cited evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "glossary-sync"
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+
+        self.assertEqual(impact["decision"], "publish")
+        self.assertEqual({doc["doc_id"]: doc["decision"] for doc in impact["documents"]}, {
+            "getting-started/glossary": "unaffected", "features/anchor": "review",
+        })
+        prepared = out / "tree" / folder
+        self.assertEqual({path.name for path in prepared.iterdir()}, pages.keys())
+        for name in sorted(pages):
+            with self.subTest(page=name):
+                actual = (prepared / name).read_bytes()
+                baseline = subprocess.check_output(["git", "-C", str(self.hub), "show", f"HEAD:{folder / name}"])
+                # The batch advances the pin even when the glossary blob is unchanged.
+                self.assertEqual(actual, baseline.replace(self.base.encode(), head.encode()))
+                if name in reviewed:
+                    frontmatter = yaml.safe_load(actual.decode().split("---", 2)[1])
+                    self.assertEqual((frontmatter["status"], frontmatter["verified_at"].isoformat()),
+                                     ("reviewed", verified_at))
 
     def database_fixture(self):
         schema = "apps/platform-api/src/db/schema/finding.ts"
