@@ -1,0 +1,19 @@
+{
+  "doc_id": "features/stable",
+  "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "audited_at": "2026-12-06T21:40:00+09:00",
+  "models": {"draft": "claude-opus-5-5", "review": "gpt-6.2-sol"},
+  "verdicts": [{"section_index": 0, "claim_index": 0, "verdict": "needs_revision"}],
+  "actions": [{
+    "reason": "unsupported",
+    "text": "The page makes this claim.",
+    "source_refs": [],
+    "page": "features/stable/overview.mdx",
+    "line": 0
+  }],
+  "artifacts": {
+    "proposal": "atlas/proposals/credit/2026-12-06-features-stable.json",
+    "review": "atlas/proposals/credit/2026-12-06-features-stable.review.json",
+    "receipt": "atlas/proposals/credit/2026-12-06-features-stable.receipt.json"
+  }
+}

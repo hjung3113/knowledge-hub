@@ -130,7 +130,7 @@ def batch_branch(batch, *, spec=DOCS_SYNC):
     return spec.branch_format.format(date=batch)
 
 
-def checkout_batch(runner, branch, default):
+def checkout_batch(runner, branch, default, *, check_path=checked_relative):
     current = runner.git("symbolic-ref", "--quiet", "--short", "HEAD", check=False)
     if current.returncode not in {0, 1}:
         raise ValueError("could not determine current branch")
@@ -149,7 +149,7 @@ def checkout_batch(runner, branch, default):
     # Check what the batch branch contains before switching to it.
     merge_base = runner.git("merge-base", main_ref, start).stdout.strip()
     prior = {
-        checked_relative(path) for path in runner.git(
+        check_path(path) for path in runner.git(
             "diff", "--no-renames", "--name-only", "-z", merge_base, start, "--"
         ).stdout.split("\0") if path
     }

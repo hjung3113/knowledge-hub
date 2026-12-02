@@ -1,4 +1,4 @@
-"""Plan, reserve or draft a pinned spare-credit evidence audit."""
+"""Plan, reserve, draft or publish a pinned spare-credit evidence audit."""
 
 import argparse
 import json
@@ -14,6 +14,7 @@ import yaml
 
 from automation.credit.audit import CREDIT_AUDIT, prepare_inputs
 from automation.credit.budget import CreditBudget, run_limits
+from automation.credit.publish import publish
 from automation.published import published_tree
 from automation.sync.artifacts import check_location
 from automation.sync.draft import draft
@@ -103,6 +104,9 @@ def main(argv=None):
     planning.add_argument("--dry-run", action="store_true", help="Plan even if SPARE_CREDIT_ENABLED is not true")
     commands.add_parser("reserve", parents=[shared], help="Reserve against the journal using key-presence flags")
     commands.add_parser("draft", parents=[shared], help="Draft and review using confirmed reservations")
+    publishing = commands.add_parser("publish", parents=[shared], help="Settle usage and propose reviewed audit records")
+    publishing.add_argument("--draft-dir", type=Path, help="Downloaded draft artifact directory")
+    publishing.add_argument("--journal-only", action="store_true", help="Persist usage before publication setup")
     args = parser.parse_args(argv)
     command = args.command
     if command == "plan":
@@ -120,9 +124,11 @@ def main(argv=None):
         elif command == "reserve":
             reserve(run_dir, root, review_key_present=CREDIT_AUDIT.enabled("reserve_review"),
                     spec=CREDIT_AUDIT)
-        else:
+        elif command == "draft":
             result = draft(run_dir, root, spec=CREDIT_AUDIT)
             print(f"credit draft: {result['state']}")
+        else:
+            publish(run_dir, root, draft_dir=args.draft_dir, journal_only=args.journal_only)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError,
             yaml.YAMLError):
         print(f"credit {command} failed: check configuration, journal and audit inputs", file=sys.stderr)

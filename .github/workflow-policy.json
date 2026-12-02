@@ -63,6 +63,45 @@
           "external_repo": null
         }
       }
+    },
+    "credit-audit.yml": {
+      "jobs": {
+        "select": {
+          "permissions": {
+            "contents": "read"
+          },
+          "secrets": [],
+          "external_repo": "hjung3113/analytics-platform"
+        },
+        "key-check": {
+          "permissions": {},
+          "secrets": ["ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
+          "external_repo": null
+        },
+        "reserve": {
+          "permissions": {
+            "contents": "write"
+          },
+          "secrets": [],
+          "external_repo": null
+        },
+        "draft": {
+          "permissions": {
+            "contents": "read",
+            "pull-requests": "read"
+          },
+          "secrets": ["ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
+          "external_repo": null
+        },
+        "publish": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          },
+          "secrets": [],
+          "external_repo": null
+        }
+      }
     }
   }
 }

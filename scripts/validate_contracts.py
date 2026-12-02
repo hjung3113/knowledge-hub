@@ -28,6 +28,7 @@ SCHEMA_NAMES = {
     "catalog": "trace_catalog",
     "journal": "usage_journal",
     "credit_audit": "credit_audit_manifest",
+    "credit_audit_record": "credit_audit_record",
 }
 SNAPSHOT_TYPES = {
     "git": ("git-tree.json", "git_tree", "entries", ("path",), ("path",)),
@@ -567,6 +568,27 @@ def validate_atlas_sets(atlas_dir: Path = ROOT / "atlas") -> tuple[int, list[tup
     return len(names), results
 
 
+def validate_audit_records(atlas_dir: Path = ROOT / "atlas") -> ValidationResult:
+    from automation.sync.pages import document_slug
+
+    result = ValidationResult()
+    validator = read_validators(result).get(SCHEMA_NAMES["credit_audit_record"])
+    if validator is None:
+        return result
+    for path in sorted((atlas_dir / "audits").glob("*.json")):
+        label = f"atlas/audits/{path.name}"
+        try:
+            record = read_json(path)
+        except (OSError, ValueError):
+            result.issues.append(f"{label}: could not read JSON")
+            continue
+        issues = schema_issues(record, label, validator)
+        result.issues.extend(issues)
+        if not issues and path.stem != document_slug(record["doc_id"]):
+            result.issues.append(f"{label}: filename does not match doc_id")
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     parser = argparse.ArgumentParser(description=__doc__)
@@ -598,6 +620,7 @@ def main(argv: list[str] | None = None) -> int:
             journal=FIXTURES / "journal.jsonl", credit_audit=FIXTURES / "credit-audit-manifest.json",
         )
         atlas_count, atlas_results = validate_atlas_sets()
+        result.issues.extend(validate_audit_records().issues)
     all_issues = list(result.issues)
     all_unchecked = list(result.unchecked)
     for name, atlas_res in atlas_results:

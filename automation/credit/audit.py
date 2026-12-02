@@ -62,6 +62,8 @@ def cited_payload(evidence, doc, bundle):
 def credit_enabled(operation):
     if os.environ.get("SPARE_CREDIT_ENABLED") != "true" or os.environ.get("EXTERNAL_LLM_ENABLED") != "true":
         return False
+    if operation == "publish":
+        return all(os.environ.get(key) == "true" for key in ("SYNC_ANTHROPIC_KEY_PRESENT", "SYNC_OPENAI_KEY_PRESENT"))
     if operation in {"reserve", "reserve_review", "settle"}:
         return os.environ.get("SYNC_ANTHROPIC_KEY_PRESENT") == "true" and (
             operation != "reserve_review" or os.environ.get("SYNC_OPENAI_KEY_PRESENT") == "true"
