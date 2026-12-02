@@ -29,7 +29,7 @@ Official: https://getaffineapp.com/mcp
 
 - Use standalone Next.js application under `apps/docs`, not a migration of the existing React/Vite app.
 - Build static, versioned content from MDX files within `apps/docs/content/docs`.
-- Base route is `/docs`. Search stays disabled: the decided deployment is a static export (D4; nothing is deployed yet), so there is no server search endpoint. A static index is a later option.
+- The base route is `/docs`. The build exports a static search index at `/api/search`. The browser downloads the index and searches locally (D4).
 - Use the Fumadocs neutral theme with Hub-owned evidence and trace tokens. Mapping compatible `@ap/ui` design tokens depends on an owner decision about a shared look.
 - Dependencies are pinned by `apps/docs/package-lock.json`; CI `docs-build` runs `npm ci`, build and typecheck.
 - LikeC4 (`likec4` 1.61.1, generated React component loaded client-side) and Mermaid (`mermaid` 12.3.0 through the Fumadocs remark integration) render inside the portal; sample pages under `/docs/atlas-samples/`. Models live in `atlas/models/`. Node 22.23.3 or newer is required by the LikeC4 generator.

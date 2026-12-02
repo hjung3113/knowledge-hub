@@ -11,5 +11,7 @@ export const docs = defineDocs({
 export default defineConfig({
   mdxOptions: {
     remarkPlugins: [remarkMdxMermaid],
+    // Index the text inside MDX components without serializing their JSX attributes.
+    remarkStructureOptions: { filterElement: () => false },
   },
 });
