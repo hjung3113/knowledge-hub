@@ -16,10 +16,10 @@ from automation.providers import anthropic_client, openai_client
 from automation.providers.transport import Exchange, provider_client
 from automation.sync.artifacts import ATLAS, check_location, write_json
 from automation.sync.evidence import (
-    SourceDenied, bundles_in, canonical_json, manifest_digest, read_impact, verify_manifest,
+    Evidence, SourceDenied, bundles_in, canonical_json, fresh_evidence, manifest_digest, read_impact, verify_manifest,
 )
 from automation.sync.inputs import git
-from automation.sync.job import DOCS_SYNC, checked_payload as checked_payload
+from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import (
     Budget, amount, cycle_start, find_entry, job_id, journal_entry, journal_history, local_entries, now,
     read_ref_json, remote_journal_tip, reservation_owner, result_path, settles, usage_cost, usage_date, write_entry,
@@ -110,6 +110,11 @@ def trusted_manifest(root, impact, platform):
     return expected
 
 
+def checked_payload(run_dir, root, impact, expected, doc, bundle):
+    evidence = fresh_evidence(run_dir, root, impact, expected)
+    return evidence.checked_payload(doc, bundle, DOCS_SYNC.payload)
+
+
 def artifact_names(impact, doc):
     stem = f"{impact['batch_date']}-{document_slug(doc['doc_id'])}"
     return tuple(ATLAS / "proposals" / f"{stem}{suffix}.json"
@@ -196,7 +201,8 @@ class DraftRun:
     def run_call(self, stage, doc, bundle, validator, save, *, proposal=None):
         provider, _, adapter = PROVIDERS[stage]
         try:
-            payload, sensitivity = self.spec.payload(self.run_dir, self.root, self.impact, self.expected, doc, bundle)
+            evidence = fresh_evidence(self.run_dir, self.root, self.impact, self.expected)
+            payload, sensitivity = evidence.checked_payload(doc, bundle, self.spec.payload)
         except (OSError, ValueError, KeyError, TypeError):
             return None, "source_unavailable"
         raw = canonical_json(payload)
@@ -364,8 +370,8 @@ def draft(run_dir, root, *, platform=None, client_factory=provider_client, spec=
         if impact["decision"] != spec.impact_decision:
             return status(out, "skipped", reason="no_publish")
         bundles = bundles_in(run_dir, impact)
+        evidence = Evidence(run_dir, root, impact)
         expected = trusted_manifest(root, impact, platform)
-        prepare_payload = spec.prepare_payload(run_dir, root, impact, expected)
         keys = {"draft": key, "review": os.environ.get("OPENAI_API_KEY")}
         _, max_bytes = limits(spec=spec)
     except (OSError, ValueError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError):
@@ -373,19 +379,22 @@ def draft(run_dir, root, *, platform=None, client_factory=provider_client, spec=
 
     ready, documents = [], {}
     for doc in impact["documents"]:
-        if not spec.accepts(doc):
-            continue
         bundle = bundles[doc["doc_id"]]
         try:
-            payload, _ = prepare_payload(doc, bundle)
+            evidence.validate_bundle(doc, bundle)
+            if not spec.accepts(doc):
+                continue
+            payload = spec.payload(evidence, doc, bundle)
             if counted_bytes(canonical_json(payload)) > max_bytes:
                 documents[doc["doc_id"]] = {"draft": "input_too_large", "review": "draft_unavailable"}
             else:
                 ready.append((doc, bundle))
         except SourceDenied:
-            documents[doc["doc_id"]] = {"draft": "source_denied", "review": "draft_unavailable"}
+            if spec.accepts(doc):
+                documents[doc["doc_id"]] = {"draft": "source_denied", "review": "draft_unavailable"}
         except (OSError, ValueError, KeyError, TypeError):
-            documents[doc["doc_id"]] = {"draft": "source_unavailable", "review": "draft_unavailable"}
+            if spec.accepts(doc):
+                documents[doc["doc_id"]] = {"draft": "source_unavailable", "review": "draft_unavailable"}
 
     if ready:
         try:

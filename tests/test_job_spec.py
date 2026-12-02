@@ -1,16 +1,23 @@
 """Pin the daily job's outputs and exercise a second job namespace."""
 
+from contextlib import nullcontext, redirect_stderr, redirect_stdout
 from dataclasses import replace
 from datetime import datetime
+from functools import partial
+import io
 import os
+import shutil
+import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import test_sync as sync_fixture
-from test_providers import make_run
+from test_providers import ROOT, SETTINGS, make_run
 from automation.providers import Result
+from automation.sync import draft as draft_pipeline
+from automation.sync.artifacts import write_json
 from automation.sync.draft import batch_refs, call_estimate
-from automation.sync.evidence import manifest_digest, read_impact
+from automation.sync.evidence import manifest_digest, read_impact, snapshot_directory
 from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import Budget, branch_entries, find_entry, job_id, journal_entry
 from automation.sync.publish import batch_branch
@@ -33,6 +40,48 @@ class JobSpecTests(unittest.TestCase):
         self.addCleanup(case.doCleanups)
         case.setUp()
         return case
+
+    def reserve_run(self, inspect, run, remote, *, spec=DOCS_SYNC):
+        sync_fixture.git(inspect.hub, "init", "-b", "main")
+        sync_fixture.git(inspect.hub, "remote", "add", "origin", str(remote))
+        settings = dict(SETTINGS, GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1",
+                        SYNC_INSPECT_DIGEST=manifest_digest(read_impact(run)))
+        with patch.dict(os.environ, settings, clear=True):
+            reserve(run, inspect.hub, review_key_present=True, spec=spec)
+        return settings
+
+    def test_cli_validates_snapshots_cited_only_by_unaffected_documents(self):
+        inspect = self.fixture(sync_fixture.InspectTests())
+        endpoints = sync_fixture.git(inspect.repo, "show", f"{inspect.base}:{inspect.endpoint}")
+        (inspect.repo / inspect.endpoint).write_text(endpoints + "\n", encoding="utf-8")
+        inspect.head = sync_fixture.commit(inspect.repo, "restore endpoint evidence")
+        sync_fixture.git(inspect.repo, "update-ref", "refs/remotes/origin/main", inspect.head)
+        inspect.spec("a-unaffected", [dict(ref="endpoint", kind="endpoint", endpoint_id="find")])
+        inspect.spec("review", [sync_fixture.locator("edit", "edited.ts", 2)])
+        for relative in ("automation/policy/pricing.json", "apps/agent/prompts/draft.md", "apps/agent/prompts/review.md"):
+            path = inspect.hub / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / relative, path)
+        run = inspect.path / "run"
+        impact = sync_fixture.inspect(inspect.repo, sync_fixture.REPOSITORY, inspect.head,
+                                      inspect.hub, run, sync_fixture.BATCH)
+        self.assertEqual([(doc["decision"], doc["sources"][0]["kind"]) for doc in impact["documents"]],
+                         [("unaffected", "endpoint"), ("review", "git")])
+        publish = self.fixture(sync_fixture.PublishTests())
+        settings = self.reserve_run(inspect, run, publish.remote)
+        snapshot = snapshot_directory(run, impact, "new") / "endpoints.json"
+        depth = 10_000
+        snapshot.write_text("[" * depth + "0" + "]" * depth, encoding="utf-8")
+
+        client_factory = Mock(return_value=nullcontext(None))
+        offline_draft = partial(draft_pipeline.draft, client_factory=client_factory)
+        argv = ["draft", "--run-dir", str(run), "--hub-root", str(inspect.hub)]
+        with patch.dict(os.environ, settings, clear=True), patch("sys.argv", argv), patch.object(
+            draft_pipeline, "draft", offline_draft,
+        ), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as stderr:
+            exit_code = draft_pipeline.main()
+        self.assertEqual((exit_code, client_factory.call_count), (2, 0))
+        self.assertEqual(stderr.getvalue(), "draft: failed — could not write a safe draft artifact\n")
 
     def test_daily_job_matches_pre_refactor_outputs(self):
         with patch("automation.sync.journal.now", return_value=datetime.fromisoformat("2026-11-25T12:00:00+09:00")):
@@ -102,3 +151,35 @@ class JobSpecTests(unittest.TestCase):
             self.assertEqual(batch_refs(checkout, spec=toy), [
                 "refs/remotes/origin/main", "refs/remotes/origin/toy/audit-2026-11-25",
             ])
+
+        inspect = self.fixture(sync_fixture.InspectTests())
+        run = make_run(inspect)
+        impact = read_impact(run)
+
+        def build_payload(evidence, doc, bundle):
+            return evidence.payload(doc, bundle)
+
+        toy = replace(toy, payload=build_payload)
+        settings = self.reserve_run(inspect, run, publish.remote, spec=toy)
+        proposal = {
+            "doc_id": "features/review", "bundle_id": "review", "title": "Fixture proposal", "status": "draft",
+            "source_revision": inspect.head, "review_required": True, "unknowns": [],
+            "sections": [{"heading": "Evidence", "claims": [{"text": "Fixture claim", "source_refs": ["edit"]}]}],
+        }
+
+        def draft_adapter(client, *, model, system, data):
+            # Metadata outside input_hash changes while the excerpt and job ID stay valid.
+            write_json(run / "impact.json", dict(impact, pr_numbers=[6]))
+            return Result(model, value=proposal)
+
+        adapters = {
+            "draft": Mock(side_effect=draft_adapter),
+            "review": Mock(return_value=Result("gpt-6.2-sol", failure="provider_error")),
+        }
+        providers = {stage: (*draft_pipeline.PROVIDERS[stage][:2], adapter) for stage, adapter in adapters.items()}
+        with patch.dict(os.environ, settings, clear=True), patch.dict(draft_pipeline.PROVIDERS, providers):
+            status = draft_pipeline.draft(run, inspect.hub, spec=toy, client_factory=lambda *args: nullcontext(None))
+        adapters["draft"].assert_called_once()
+        adapters["review"].assert_not_called()
+        self.assertEqual(status["documents"]["features/review"],
+                         {"draft": "succeeded", "review": "source_unavailable"})

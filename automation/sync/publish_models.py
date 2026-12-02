@@ -5,7 +5,7 @@ from automation.collectors.snapshot import dump_json
 from automation.render import escape_text, render_model_sections
 from automation.sync.artifacts import check_location
 from automation.sync.draft import REASONS, artifact_names, read_optional, reusable
-from automation.sync.evidence import Evidence, bundles_in, manifest_digest
+from automation.sync.evidence import Evidence, bundles_in, fresh_evidence, manifest_digest
 from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import find_entry, job_id, local_entries, result_path
 from automation.sync.model_output import validate_proposal, validate_review
@@ -64,7 +64,7 @@ def journal_results(run_dir, draft_dir, root, impact, pending, *, spec=DOCS_SYNC
         return {}
     try:
         bundles = bundles_in(run_dir, impact)
-        prepare_payload = spec.prepare_payload(run_dir, root, impact, manifest_digest(impact))
+        evidence = fresh_evidence(run_dir, root, impact, manifest_digest(impact))
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
         # The money record must survive an invalid output or evidence artifact.
         return {}
@@ -79,7 +79,7 @@ def journal_results(run_dir, draft_dir, root, impact, pending, *, spec=DOCS_SYNC
             bundle = bundles[doc["doc_id"]]
             proposal = read_optional(data / "proposal.json")
             validate_proposal(proposal, bundle)
-            _, sensitivity = prepare_payload(doc, bundle)
+            _, sensitivity = evidence.checked_payload(doc, bundle, spec.payload)
             if reusable(draft_entry, proposal) and draft_entry["sensitivity"] == sensitivity:
                 results[result_path(impact, doc, "draft")] = proposal
             if review_entry and review_entry["sensitivity"] == sensitivity:

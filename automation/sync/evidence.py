@@ -44,6 +44,11 @@ def verify_manifest(impact, expected):
         raise ValueError("inspect manifest digest does not match")
 
 
+def fresh_evidence(run_dir, root, impact, expected):
+    verify_manifest(read_impact(run_dir), expected)
+    return Evidence(run_dir, root, impact)
+
+
 def snapshot_directory(run_dir, impact, side):
     suffix = ATLAS / "snapshots" / impact["repository"].split("/")[1]
     return run_dir / ("tree" if side == "new" else "base") / suffix
@@ -153,9 +158,9 @@ class Evidence:
                 raise ValueError("unresolved view change")
         return sensitivity
 
-    def checked_payload(self, doc, bundle):
+    def checked_payload(self, doc, bundle, build):
         sensitivity = self.validate_bundle(doc, bundle)
-        return self.payload(doc, bundle), sensitivity
+        return build(self, doc, bundle), sensitivity
 
     def payload(self, doc, bundle):
         path = self.run_dir / "excerpts" / f"{document_slug(doc['doc_id'])}.json"

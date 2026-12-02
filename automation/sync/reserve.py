@@ -9,7 +9,7 @@ import sys
 
 from automation.providers import Result
 from automation.sync.draft import PROVIDERS, call_estimate, limits, trusted_manifest
-from automation.sync.evidence import bundles_in, canonical_json, read_impact
+from automation.sync.evidence import Evidence, bundles_in, canonical_json, read_impact
 from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import (
     Budget, find_entry, journal_entry, journal_history, now, remote_journal_tip, reservation_owner,
@@ -27,7 +27,7 @@ def reserve(run_dir, root, *, review_key_present, platform=None, runner=None, sp
     if impact["decision"] != spec.impact_decision:
         return
     bundles = bundles_in(run_dir, impact)
-    prepare_payload = spec.prepare_payload(run_dir, root, impact, expected)
+    evidence = Evidence(run_dir, root, impact)
     limit, max_bytes = limits(spec=spec)
     parent = remote_journal_tip(root)
     history = journal_history(root, parent)
@@ -40,7 +40,7 @@ def reserve(run_dir, root, *, review_key_present, platform=None, runner=None, sp
             continue
         bundle = bundles[doc["doc_id"]]
         try:
-            payload, sensitivity = prepare_payload(doc, bundle)
+            payload, sensitivity = evidence.checked_payload(doc, bundle, spec.payload)
             data = canonical_json(payload)
         except (OSError, ValueError, KeyError, TypeError):
             continue
