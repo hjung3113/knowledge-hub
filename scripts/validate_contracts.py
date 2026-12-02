@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
+from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "apps/agent/contracts"
@@ -26,6 +27,7 @@ SCHEMA_NAMES = {
     "verdict": "review_verdict",
     "catalog": "trace_catalog",
     "journal": "usage_journal",
+    "credit_audit": "credit_audit_manifest",
 }
 SNAPSHOT_TYPES = {
     "git": ("git-tree.json", "git_tree", "entries", ("path",), ("path",)),
@@ -131,16 +133,21 @@ def repository_key(repository: str) -> str:
 
 
 def read_validators(result: ValidationResult) -> dict[str, Draft202012Validator]:
-    validators = {}
+    schemas = {}
     for path in sorted(SCHEMAS.glob("*.json")):
         try:
             schema = read_json(path)
             Draft202012Validator.check_schema(schema)
-            validators[path.name.removesuffix(".schema.json")] = Draft202012Validator(
-                schema, format_checker=FORMATS
-            )
+            schemas[path.name.removesuffix(".schema.json")] = schema
         except (OSError, ValueError, SchemaError):
             result.issues.append(f"{path.name}: invalid schema")
+    registry = Registry().with_resources(
+        (schema["$id"], Resource.from_contents(schema)) for schema in schemas.values() if "$id" in schema
+    )
+    validators = {
+        name: Draft202012Validator(schema, format_checker=FORMATS, registry=registry)
+        for name, schema in schemas.items()
+    }
     for name in SCHEMA_NAMES.values():
         if name not in validators:
             result.issues.append(f"{name}.schema.json: no usable schema")
@@ -467,11 +474,13 @@ def validate_verdict(verdict: dict, proposal: dict | None, result: ValidationRes
 def validate_contracts(
     bundle: Path, *, snapshots: Path = SNAPSHOTS, proposal: Path | None = None,
     verdict: Path | None = None, catalog: Path | None = None, journal: Path | None = None,
+    credit_audit: Path | None = None,
 ) -> ValidationResult:
     result = ValidationResult()
     validators = read_validators(result)
     documents = {}
-    for kind, path in (("bundle", bundle), ("proposal", proposal), ("verdict", verdict), ("catalog", catalog)):
+    for kind, path in (("bundle", bundle), ("proposal", proposal), ("verdict", verdict), ("catalog", catalog),
+                       ("credit_audit", credit_audit)):
         validator = validators.get(SCHEMA_NAMES[kind])
         if path is None or validator is None:
             continue
@@ -487,6 +496,19 @@ def validate_contracts(
             documents[kind] = value
     if journal is not None and "usage_journal" in validators:
         validate_journal(journal, validators["usage_journal"], result)
+    if audit := documents.get("credit_audit"):
+        # The shared impact module uses this validator for its schema helpers.
+        from automation.sync.artifacts import validate_impact_semantics
+
+        try:
+            validate_impact_semantics(audit)
+        except ValueError as exc:
+            result.issues.append(f"credit_audit: {exc}")
+        if audit["head"] != audit["base"] or any(
+            source["old"] != source["new"] or source["old"]["revision"] != audit["base"]
+            for doc in audit["documents"] for source in doc["sources"]
+        ):
+            result.issues.append("credit_audit: source coordinates must match the published pin on both sides")
     if "bundle" in documents:
         validate_relationships(documents, snapshots, result)
     if "verdict" in documents:
@@ -573,7 +595,7 @@ def main(argv: list[str] | None = None) -> int:
         result = validate_contracts(
             FIXTURES / "bundle.json", proposal=FIXTURES / "proposal.json",
             verdict=FIXTURES / "verdict.json", catalog=FIXTURES / "catalog.json",
-            journal=FIXTURES / "journal.jsonl",
+            journal=FIXTURES / "journal.jsonl", credit_audit=FIXTURES / "credit-audit-manifest.json",
         )
         atlas_count, atlas_results = validate_atlas_sets()
     all_issues = list(result.issues)
@@ -598,4 +620,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     sys.exit(main())
