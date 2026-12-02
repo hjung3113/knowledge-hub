@@ -10,17 +10,8 @@ import { chromium } from 'playwright';
 const origin = process.env.PLATFORM_ORIGIN ?? 'http://127.0.0.1:5173';
 const out = fileURLToPath(new URL('../public/learn/', import.meta.url));
 const viewport = { width: 1440, height: 900 };
-
-// Choose the MEM Scope the way a first-time user does; later pages reuse it through the analysis Context.
-async function chooseMemScope(page) {
-  const recent = page.getByRole('button', { name: /최근 Scope 적용/ }).first();
-  if (await recent.isVisible().catch(() => false)) {
-    await recent.click();
-    return;
-  }
-  await page.getByRole('button', { name: /^Scope:/ }).first().click();
-  await page.getByRole('menuitemradio', { name: /^MEM/ }).first().click();
-}
+// The MEM Scope, the PHOTO process and two days, as a shared HW Time address carries them.
+const HW_TIME = '/mars/hw-time?v=1&scopeId=MEM&roomNames=PHOTO&from=2026-09-24T00:00:00&to=2026-09-26T00:00:00';
 
 async function settle(page) {
   await page.waitForLoadState('networkidle');
@@ -34,31 +25,23 @@ const captures = {
   'ch2/home': async (page) => {
     await page.goto(new URL('/', origin).href);
   },
-  // Chapter 2: MARS productivity overview with the MEM Scope.
-  'ch2/productivity-overview': async (page) => {
-    await page.goto(new URL('/mars/productivity-overview', origin).href);
-    await chooseMemScope(page);
+  // Chapter 2: HW Time, the one menu ported from the existing MARS, at its first step.
+  'ch2/hw-time': async (page) => {
+    await page.goto(new URL(HW_TIME, origin).href);
   },
-  // Chapter 2: cycle time detail reached from the overview, one equipment chosen.
-  'ch2/cycle-time': async (page) => {
-    await page.goto(new URL('/mars/productivity-overview', origin).href);
-    await chooseMemScope(page);
+  // Chapter 2: HW Time one step down, at the LK Module type.
+  'ch2/hw-time-lk': async (page) => {
+    await page.goto(new URL(HW_TIME, origin).href);
     await settle(page);
-    await page.getByRole('link', { name: /사이클타임 상세 보기/ }).or(page.getByRole('button', { name: /사이클타임 상세 보기/ })).first().click();
-    await settle(page);
-    await page.getByText('공정을 선택하세요').first().click();
-    const target = page.getByRole('dialog', { name: '대상' });
-    await target.getByRole('button', { name: 'PHOTO만 선택' }).click();
-    await target.getByRole('checkbox', { name: 'PHOTO0106 선택' }).click();
-    await page.getByRole('button', { name: /^(조건|고정 .*) 적용/ }).click();
-    await page.getByRole('button', { name: '적용', exact: true }).click();
+    await page.getByRole('button', { name: 'LK 단계로 이동', exact: true }).click();
   },
-  // Chapter 2: the top of the VOC panel opened from the cycle time detail.
+  // Chapter 2: the top of the VOC panel opened from the LK step.
   'ch2/voc-panel': {
-    after: 'ch2/cycle-time',
+    after: 'ch2/hw-time-lk',
     clip: { x: 1000, y: 0, width: 440, height: 270 },
     run: async (page) => {
-      await page.getByRole('button', { name: 'VOC 등록' }).first().click();
+      await settle(page);
+      await page.getByRole('button', { name: 'VOC 등록', exact: true }).click();
     },
   },
   // Chapter 2: the top of the operations console change audit.
@@ -68,16 +51,17 @@ const captures = {
       await page.goto(new URL('/operations/admin-audit', origin).href);
     },
   },
-  // Chapter 4: equipment master before a Scope is chosen.
-  'ch4/equipment-no-scope': async (page) => {
-    await page.goto(new URL('/equipment', origin).href);
+  // Chapter 4: HW Time before a Scope is chosen.
+  'ch4/hw-time-no-scope': async (page) => {
+    await page.goto(new URL('/mars/hw-time', origin).href);
   },
-  // Chapter 4: equipment master with one row's detail drawer open.
-  'ch4/equipment-drawer': async (page) => {
-    await page.goto(new URL('/equipment', origin).href);
-    await chooseMemScope(page);
+  // Chapter 4: HW Time with the raw table open and one row's detail drawer.
+  'ch4/hw-time-drawer': async (page) => {
+    await page.goto(new URL(`${HW_TIME}&pins=table`, origin).href);
     await settle(page);
-    await page.getByRole('button', { name: 'PHOTO0106 보기', exact: true }).click();
+    await page.getByRole('tab', { name: '원본 표' }).click();
+    await settle(page);
+    await page.getByRole('button', { name: 'PHOTO0120 보기', exact: true }).click();
   },
 };
 

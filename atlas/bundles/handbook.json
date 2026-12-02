@@ -94,16 +94,38 @@
       "path": "docs/adr/0013-detail-panel-shell-docked-slot.md"
     },
     {
-      "ref": "equipment-manifest",
+      "ref": "hw-time-manifest",
       "kind": "git",
       "repository": "hjung3113/analytics-platform",
       "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
       "classification": "public",
-      "locator": "menus/mars/equipment/src/index.ts#L15-L23",
-      "content_hash": "sha256:da6be9fcd6257a9c5c4957269573ad49c0c0eb2001458eb30c031d44df4fa632",
-      "path": "menus/mars/equipment/src/index.ts",
-      "start_line": 15,
-      "end_line": 23
+      "locator": "menus/mars/hw-time/src/index.ts#L27-L44",
+      "content_hash": "sha256:49c1d11709aa6e44fdf33ca11bb011f964cbcdbfedaa092d27275dadd457430f",
+      "path": "menus/mars/hw-time/src/index.ts",
+      "start_line": 27,
+      "end_line": 44
+    },
+    {
+      "ref": "glossary-hw-time",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "GLOSSARY.md#L256-L273",
+      "content_hash": "sha256:de10719e19a68cac1b52ddb4f4743c4471941b3ddb7b7d636c4bcf4330ba519b",
+      "path": "GLOSSARY.md",
+      "start_line": 256,
+      "end_line": 273
+    },
+    {
+      "ref": "adr-0078",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "docs/adr/0078-hw-time-layout-recipes.md",
+      "content_hash": "sha256:6375d236fcae74d86257885862407eb582b91c317474cf88c6dd32ac250fc4aa",
+      "path": "docs/adr/0078-hw-time-layout-recipes.md"
     }
   ]
 }

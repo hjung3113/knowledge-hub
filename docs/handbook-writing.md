@@ -46,8 +46,9 @@ A chapter fits in three screens. Split it when longer.
 1. Desktop only, 1440×900, from the real app on mock data. Caption names the menu path and the figure number.
 2. Raw capture plus a separate SVG overlay (outlined regions, numbered pins, a legend), so a re-capture keeps the annotations. In MDX this is `<Shot src="/learn/<chapter>/<name>.jpg" width height label alt marks>` with the caption as children. `marks` is `box <plat|menu|slot|hl> x y w h; pin <1-99> cx cy` in the capture's pixels; `check:mdx` rejects marks outside the capture. Legend swatches are `<Mark kind>` followed by visible text.
 3. Each capture has an entry in `apps/docs/scripts/handbook-captures.mjs` that retakes it from a running platform (`pnpm dev`): `PLATFORM_ORIGIN=http://127.0.0.1:5173 node scripts/handbook-captures.mjs [name ...]`, with `CHROMIUM_PATH` set when Playwright has no bundled browser. After a retake, look at the image and move any mark whose target moved.
-4. Equipment and other IDs in captures and examples are fake and follow the platform's ID rule. Never show a real equipment ID.
-5. Diagrams use LikeC4 views already in the hub where one fits, Mermaid otherwise. Layer pictures such as the summary's map use `<Tier tone>` and `<TierGroup title>` around plain lists.
+4. Real versus sample menus. HW Time (`menus/mars/hw-time`) is the one menu ported from an existing system; every other menu screen is a sample that verifies platform functions, and real menus are built in-house. Show how people work only on HW Time and on platform functions (VOC, Task, survey, notices, operations console). When a platform function appears only on a sample menu, label that screen 시연용 and describe the function, not the menu's use.
+5. Equipment and other IDs in captures and examples are fake and follow the platform's ID rule. Never show a real equipment ID.
+6. Diagrams use LikeC4 views already in the hub where one fits, Mermaid otherwise. Layer pictures such as the summary's map use `<Tier tone>` and `<TierGroup title>` around plain lists.
 
 ## 7. The one-page platform summary
 
