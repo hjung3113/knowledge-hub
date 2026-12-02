@@ -552,7 +552,8 @@ class ComparisonTests(unittest.TestCase):
         other = render_source(another)
         supported = f"- **Reads** `first`. {cited}"
         context = {"headings": [], "labels": [], "body": [["text", "Reads "], ["code", "first"], ["text", "."]]}
-        page = f"{supported}\n- Writes first. {cited}\n- Reads first. {cited} {other}\n- Reads first. {other}\n"
+        page = (f"{supported}\n- Writes first. {cited}\n"
+                f"- **Reads** `first`. {cited} {other}\n- **Reads** `first`. {other}\n")
         proposal = dict(doc_id="features/stable", bundle_id="stable", title="Fixture", status="draft",
                         source_revision=rev, unknowns=[], review_required=True, sections=[{"heading": "Claims", "claims": [
             {"text": "claim-context " + json.dumps(context), "source_refs": ["first"]},
