@@ -385,3 +385,8 @@ test('rejects handbook figures whose image, marks or tones are wrong', () => {
     assertIssue({ 'index.mdx': page(body) }, expected);
   }
 });
+
+test('rejects reserved _openapi frontmatter before MDX compilation', () => {
+  assertIssue({ 'index.mdx': page('', frontmatter + '_openapi:\n  structuredData:\n    headings: []\n') },
+    /frontmatter _openapi/);
+});

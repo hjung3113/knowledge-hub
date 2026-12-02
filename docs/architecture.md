@@ -48,7 +48,7 @@ The publication job uses source SHAs to reconcile open PRs from this repository'
 - Host one Fumadocs portal. Render LikeC4 inside it at build time or on the client, and integrate Mermaid, ERDs and API views in the portal. Use the existing Storybook build for verified links or previews. A separate visualization server is out of scope.
 - Store the catalog as JSON in Git and build a static index as needed. Graph and vector databases are out of scope for the initial design.
 - Use shared tokens and allowlisted MDX components. Render structured proposals deterministically. Human approval and a merged docs PR are the only publication path.
-- Deploy a static export to Cloudflare Pages behind Cloudflare Access with an email allowlist (D4). The owner sets up the account, and the diagram spike checks static export. The design assumes no search endpoint or server-side auth in the portal.
+- The owner hosts the static export on an in-house server (D4, 2026-12-02). The diagram spike checks static export. During the build the portal generates a static search index, served under the same access control as the pages.
 - Keep OpenAPI/Scalar rendering contingent on a verified OpenAPI source. The pinned source snapshot currently supplies the platform endpoint catalog.
 
 ## 5. Page and navigation model
@@ -63,7 +63,7 @@ The publication job uses source SHAs to reconcile open PRs from this repository'
 | 메뉴 개발 가이드 | `/docs/guides/` | Getting started with source and docs, with a menu development guide planned |
 | 결정과 운영 | `/docs/decisions-operations/` | Design decisions, sync logs and platform issue and milestone links |
 
-The diagram samples retain their `/docs/atlas-samples/` routes and sample status. Every page shows its status from frontmatter, with source revision metadata when available. Evidence and trace layer chips pair colors with labels and shapes. Search stays disabled for the static export (D4). Each platform diagram has a static element list with pinned references for mobile and no-JavaScript use.
+The diagram samples retain their `/docs/atlas-samples/` routes and sample status. Every page shows its status from frontmatter, with source revision metadata when available. Evidence and trace layer chips pair colors with labels and shapes. Each platform diagram has a static element list with pinned references for mobile and no-JavaScript use.
 
 ## 6. Trace Catalog
 
@@ -90,7 +90,7 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 - Use short-lived, least-privilege credentials. `inspect` reads merged platform Git as data. `key-check` reports only whether keys are configured. `reserve` holds no provider keys and writes reservations before any request. `draft` holds provider keys and Hub read access and confirms the inspected evidence and each remote reservation. `publish` holds Hub branch and PR write access and settles valid usage before documentation gates. [Workflow policy gate](../scripts/check_workflows.py) · [ADR-0004](decisions/0004-daily-sync-trigger.md)
 - Validate settlement amounts against pinned prices using reconstructable per-call usage. A settlement without reconstructable usage must cover at least the reservation. Journal history retains the reservation when a settlement amount fails validation. [Usage journal contract](contracts.md#5-usage-journal)
 - External calls are off by default. When enabled, the draft job may transmit only allowlisted evidence classified `public`. Committed platform content is `public` (D3). In-house menus and company data outside Git remain excluded. The first live provider call remains pending.
-- Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify Cloudflare Access before serving internal material (D4).
+- Gate docs PRs on schema, evidence, diagrams, allowlisted MDX, links, build and leak checks. Keep internal metadata out of public issues and mirrors. Verify the in-house host's access control before serving internal material (D4).
 
 ## 9. Spare-credit recurring job
 

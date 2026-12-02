@@ -1,6 +1,6 @@
 # ADR-0003: Visual Developer Atlas v0.3 scope and owner decisions D1–D8
 
-Status: Accepted (scope and owner decisions D1–D8, 2026-11-25; P1-start decisions on D2, D3, D4 and D6 added the same day) · Date: 2026-11-25
+Status: Accepted (scope and owner decisions D1–D8, 2026-11-25; P1-start decisions on D2, D3, D4 and D6 added the same day; D4 hosting changed 2026-12-02) · Date: 2026-11-25
 
 ## Context
 
@@ -64,7 +64,7 @@ All answered 2026-11-25 in the comment linked above. The comment records D1 insi
 | D1 | Source of truth | Platform docs stay sourced in the platform repo; Hub owns atlas artifacts + onboarding and publishes/links platform docs pinned by SHA | Accepted |
 | D2 | Sync cadence | One daily batch after merges to `main`, one rolling docs PR per day; least-privilege trigger, pull-based ([ADR-0004](0004-daily-sync-trigger.md)) | Accepted |
 | D3 | External-LLM classification | Committed content of `analytics-platform` is `public`; in-house menus and company data excluded; calls may be enabled for those sources | Accepted |
-| D4 | Hosting and auth | Cloudflare Pages static deployment + Cloudflare Access (email allowlist) | Accepted; setup deferred to the owner |
+| D4 | Hosting and auth | Static export on an in-house server run by the owner (was Cloudflare Pages + Access until 2026-12-02) | Accepted; setup by the owner |
 | D5 | Board | No Hub board; link GitHub issues and milestones | Accepted |
 | D6 | API credit | Anthropic USD 200 + OpenAI USD 100 per billing cycle, use-or-lose; budgets match; spare-credit recurring job designed | Accepted |
 | D7 | P1 vertical slice | The `platform-api` feature recommended by the slice research: **Finding** | Accepted |
@@ -102,11 +102,11 @@ passes the per-bundle allowlist and classification gate first.
 
 ### D4 — hosting and auth
 
-The owner considered Tailscale for owner-only access and chose **Cloudflare Pages static deployment with
-Cloudflare Access** so email-allowlisted colleagues can use the portal. The owner sets up the account. The P0
-diagram-spike PR checks static export for the protected preview and P1 publication. The plan assumes no server
-search endpoint or application-side server auth. At the start of P1 the owner deferred the Cloudflare work: the
-owner sets up the account, and the P1 work does not touch Pages or Access.
+The owner considered Tailscale for owner-only access and first chose Cloudflare Pages static deployment with
+Cloudflare Access. On 2026-12-02 the owner replaced it: **the owner hosts the static export on an in-house server**,
+and Cloudflare is not used. Access control is the host's, outside the portal; it must be verified before internal
+docs are served. The P0 diagram-spike PR checks static export for publication. The browser searches a build-time
+index served as a static file. The portal has no search server or application-side server auth.
 
 ### D5 — board
 
@@ -140,7 +140,7 @@ Given by the owner to the P1 coordinator and recorded in
      requested, printed or committed.
    - Once the secrets exist, the first live call is allowed only after the source checks pass. Total spend during
      development stays under USD 20 and is tracked in the usage journal. The per-cycle budgets of D6 are unchanged.
-3. **Hosting (D4).** Cloudflare Pages and Access are deferred. The owner sets up the account; P1 does not work on it.
+3. **Hosting (D4).** In-house static hosting (2026-12-02, replacing the deferred Cloudflare setup). The owner sets up the host; P1 does not work on it.
 
 ### D7 — P1 vertical slice
 
@@ -160,10 +160,10 @@ slice research (D7).
 the first provider call, only on allowlisted sources classified `public` (D3), within the D6 budgets and the USD 20
 development cap; the vertical slice itself (D7).
 
-**Waits for the owner:** Cloudflare account and Access setup (D4, deferred); the two provider keys as repository
+**Waits for the owner:** the in-house host and its access control (D4); the two provider keys as repository
 secrets; the repository setting that lets the workflow token open pull requests (ADR-0004).
 
 **Planned after the first verified doc-sync run:** the spare-credit recurring job (D6).
 
-Costs: no server-side search or auth in the portal (D4); API contract pages wait for an OpenAPI source or use
-`endpoints.json` directly; traces outside `platform-api` stay partial.
+Search uses a static index, and access control sits outside the portal (D4). API contract pages wait for an OpenAPI
+source or use `endpoints.json` directly. Traces outside `platform-api` stay partial.

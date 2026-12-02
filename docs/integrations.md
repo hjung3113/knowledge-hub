@@ -29,7 +29,7 @@ Official: https://getaffineapp.com/mcp
 
 - Use standalone Next.js application under `apps/docs`, not a migration of the existing React/Vite app.
 - Build static, versioned content from MDX files within `apps/docs/content/docs`.
-- Base route is `/docs`. Search stays disabled: the decided deployment is a static export (D4; nothing is deployed yet), so there is no server search endpoint. A static index is a later option.
+- The base route is `/docs`. The build exports a static search index at `/api/search`. The browser downloads the index and searches locally (D4).
 - Use the Fumadocs neutral theme with Hub-owned evidence and trace tokens. Mapping compatible `@ap/ui` design tokens depends on an owner decision about a shared look.
 - Dependencies are pinned by `apps/docs/package-lock.json`; CI `docs-build` runs `npm ci`, build and typecheck.
 - LikeC4 (`likec4` 1.61.1, generated React component loaded client-side) and Mermaid (`mermaid` 12.3.0 through the Fumadocs remark integration) render inside the portal; sample pages under `/docs/atlas-samples/`. Models live in `atlas/models/`. Node 22.23.3 or newer is required by the LikeC4 generator.
@@ -49,12 +49,12 @@ The publish job validates the artifact and runs all gates before it can push. It
 - `EXTERNAL_LLM_ENABLED=false` by default. Calls require `true` and approved, cited source bytes. Committed platform content is classified `public` (D3). In-house menus and company data stay denied.
 - A missing Anthropic key skips the stage. A missing OpenAI key allows the Claude draft with every claim marked as lacking independent review. Model usage may be zero when the stage skips or reuses a prior result.
 - The [price table](../automation/policy/pricing.json) supplies per-model rates and source dates. An unpriced requested model is refused. Budgets default to USD 200 Anthropic and USD 100 OpenAI per calendar month. Actual provider billing dates are unverified. Set `ANTHROPIC_BILLING_CYCLE_DAY` or `OPENAI_BILLING_CYCLE_DAY` to a confirmed day from 1 to 31. Short months use their last day.
-- The USD 20 all-time development cap is `DEV_SPEND_CAP_USD`. An owner can remove this cap explicitly with `off` after development. Both monthly limits still apply. Per-call checks reserve input, output, possible cache writes, and the documented Claude fallback. SDK retries are disabled. Attempts without usage retain the reserved cost.
+- The all-time development cap is `DEV_SPEND_CAP_USD` (default USD 20; the repository variable overrides it). An owner can remove this cap explicitly with `off` after development. Both monthly limits still apply. Per-call checks reserve input, output, possible cache writes, and the documented Claude fallback. SDK retries are disabled. Attempts without usage retain the reserved cost. A stage the reserve step skipped for budget reports `budget_exceeded`, judged against the journal as the reserve step left it.
 - Defaults are up to three new calls per stage per run and 300,000 bytes of serialized evidence per document. `SYNC_MAX_DOCS_PER_RUN` can lower the per-stage limit. Oversized inputs are reported without trimming. Live runs have used the owner's repository secrets since scheduled run 45661101191 (2026-11-25 UTC). Billing reconciliation against the provider consoles is pending. A manual run can opt into `record_provider_fixtures` to capture sanitized exchanges in a separate private artifact.
 
 ## Access control before deploying to a team
 
-The scaffold provides **no authentication**. The chosen setup is a static export on Cloudflare Pages behind Cloudflare Access with an email allowlist (D4); the owner sets up the account. Until Access is verified, no internal material is deployed. A private GitHub repo does not make the deployed URL private.
+The scaffold provides **no authentication**. The chosen setup is a static export on an in-house server that the owner runs (D4, 2026-12-02). Until its access control is verified, no internal material is deployed. A private GitHub repo does not make the deployed URL private.
 
 Split personal vs team vs public publication audience. No cross-workspace document fetching by default.
 
@@ -68,5 +68,5 @@ Split personal vs team vs public publication audience. No cross-workspace docume
 | AFFiNE read-only MCP | No; optional and deferred |
 | Claude/OpenAI document jobs | Implemented with synthetic and reviewed live SDK replay and an append-only usage journal. Enabled by repository variable. Billing reconciliation pending |
 | GitHub documentation PR bot | Deterministic inspect and gated publish implemented. Live schedule and GitHub PR creation await verification on the default branch. |
-| Auth / deployment | No; Cloudflare Pages + Access chosen (D4), static export verified locally, owner setup pending |
+| Auth / deployment | No; in-house static hosting chosen (D4), static export verified locally, owner setup pending |
 

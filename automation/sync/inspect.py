@@ -286,7 +286,12 @@ def prepare_tree(root, published, out, snapshots, relative_snapshots, specs, imp
     if database:
         _, route_changes = regenerate_database(repo, snapshots, database, tree, baseline=published, directory_baseline=True, demotions=demotions)
     if glossary_bundle:
-        source, = glossary_bundle["sources"]
+        glossary_sources = [source for source in glossary_bundle["sources"] if source["ref"] == "glossary-md"]
+        if len(glossary_sources) != 1:
+            raise ValueError("glossary bundle must contain exactly one glossary-md source")
+        source = glossary_sources[0]
+        if source["kind"] != "git" or "start_line" in source or "end_line" in source:
+            raise ValueError("glossary-md must be a whole-file git source")
         revision = glossary_bundle["revision"]
         parsed = parse_glossary(read_glossary_from_git(repo, revision, source["path"]))
         options = dict(repository=glossary_bundle["repository"], revision=revision,

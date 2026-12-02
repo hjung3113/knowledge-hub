@@ -15,7 +15,7 @@ Recommended environment: Node.js 22.23.3 or newer. The pinned LikeC4 generator r
 
 Run `npm run build` before `npm run typecheck`. The build generates the LikeC4 view modules, the `.source` MDX module and Next route types.
 
-The search box is disabled on purpose. There is no backend index or source-grounded Q&A yet. Adding a decorative search UI that returns empty results would mislead users.
+The browser searches the static index exported to `out/api/search`. `postbuild` runs `scripts/check-static-search.mjs`, which queries the exported index and prints its size.
 
 ## LikeC4 browser checks
 
@@ -69,7 +69,7 @@ Serve `out/` on a static host. Trailing-slash routes are emitted as directories 
 
 ## Deployment restriction
 
-This scaffold has **no authentication/authorization**. Do not host private company docs publicly. The decided target is a static export on Cloudflare Pages behind Cloudflare Access with an email allowlist ([ADR-0003](../../docs/decisions/0003-visual-developer-atlas-scope.md) D4). Nothing is deployed until the owner has set up the account and Access is verified.
+This scaffold has **no authentication/authorization**. Do not host private company docs publicly. The decided target is a static export on an in-house server run by the owner ([ADR-0003](../../docs/decisions/0003-visual-developer-atlas-scope.md) D4). Nothing is deployed until the host's access control is verified.
 
 Reference: https://www.fumadocs.dev/docs/next/manual-installation
 
