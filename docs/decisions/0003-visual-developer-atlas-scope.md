@@ -104,9 +104,9 @@ passes the per-bundle allowlist and classification gate first.
 
 The owner considered Tailscale for owner-only access and chose **Cloudflare Pages static deployment with
 Cloudflare Access** so email-allowlisted colleagues can use the portal. The owner sets up the account. The P0
-diagram-spike PR checks static export for the protected preview and P1 publication. The plan assumes no server
-search endpoint or application-side server auth. At the start of P1 the owner deferred the Cloudflare work: the
-owner sets up the account, and the P1 work does not touch Pages or Access.
+diagram-spike PR checks static export for the protected preview and P1 publication. The browser searches a build-time
+index served as a static file. The portal has no search server or application-side server auth. At the start of P1
+the owner deferred Pages and Access setup until the account is ready.
 
 ### D5 — board
 
@@ -165,5 +165,5 @@ secrets; the repository setting that lets the workflow token open pull requests 
 
 **Planned after the first verified doc-sync run:** the spare-credit recurring job (D6).
 
-Costs: no server-side search or auth in the portal (D4); API contract pages wait for an OpenAPI source or use
-`endpoints.json` directly; traces outside `platform-api` stay partial.
+Search uses a static index, and access control sits outside the portal (D4). API contract pages wait for an OpenAPI
+source or use `endpoints.json` directly. Traces outside `platform-api` stay partial.

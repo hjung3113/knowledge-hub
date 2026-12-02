@@ -15,7 +15,7 @@ Recommended environment: Node.js 22.23.3 or newer. The pinned LikeC4 generator r
 
 Run `npm run build` before `npm run typecheck`. The build generates the LikeC4 view modules, the `.source` MDX module and Next route types.
 
-The search box is disabled on purpose. There is no backend index or source-grounded Q&A yet. Adding a decorative search UI that returns empty results would mislead users.
+The browser searches the static index exported to `out/api/search`. `postbuild` runs `scripts/check-static-search.mjs`, which queries the exported index and fails the build when the index file exceeds 24 MiB (Cloudflare Pages rejects files over 25 MiB).
 
 ## LikeC4 browser checks
 

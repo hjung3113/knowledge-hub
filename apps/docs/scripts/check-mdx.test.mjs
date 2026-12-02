@@ -346,3 +346,8 @@ test('portal fragment checks preserve mixed-case explicit IDs and punctuation', 
   assert.equal(issues.length, 1);
   assert.match(issues[0], /missing local heading fragment: #mixedcase/);
 });
+
+test('rejects reserved _openapi frontmatter before MDX compilation', () => {
+  assertIssue({ 'index.mdx': page('', frontmatter + '_openapi:\n  structuredData:\n    headings: []\n') },
+    /frontmatter _openapi/);
+});
