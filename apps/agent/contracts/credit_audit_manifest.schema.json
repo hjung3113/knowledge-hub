@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/knowledge-hub/credit-audit-manifest.schema.json",
+  "title": "Spare-Credit Audit Manifest",
+  "description": "A sync impact at the published pin on both sides. Membership in documents marks a target for audit.",
+  "$ref": "sync-impact.schema.json",
+  "properties": {
+    "decision": {"const": "skip"},
+    "pr_numbers": {"maxItems": 0},
+    "commits": {"maxItems": 0},
+    "changed_paths": {"maxItems": 0},
+    "remove_paths": {"maxItems": 0},
+    "documents": {
+      "items": {
+        "properties": {
+          "decision": {"const": "unaffected"},
+          "sources": {
+            "items": {
+              "properties": {
+                "classification": {"const": "unchanged"},
+                "new": {"type": "object"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "propertyNames": {
+    "not": {"enum": ["uncitable_paths", "page_demotions", "diagram_demotions", "unresolved_diagram_evidence"]}
+  }
+}

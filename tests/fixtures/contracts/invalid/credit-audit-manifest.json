@@ -1,0 +1,48 @@
+{
+  "batch_date": "2026-04-29",
+  "repository": "hjung3113/analytics-platform",
+  "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "decision": "publish",
+  "pr_numbers": [],
+  "commits": [],
+  "changed_paths": [],
+  "remove_paths": [],
+  "documents": [
+    {
+      "doc_id": "features/sample",
+      "decision": "unaffected",
+      "sources": [
+        {
+          "ref": "src",
+          "kind": "git",
+          "classification": "unchanged",
+          "old": {
+            "ref": "src",
+            "kind": "git",
+            "repository": "hjung3113/analytics-platform",
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "content_hash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "file.ts",
+            "path": "file.ts"
+          },
+          "new": {
+            "ref": "src",
+            "kind": "git",
+            "repository": "hjung3113/analytics-platform",
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "content_hash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "locator": "file.ts",
+            "path": "file.ts"
+          }
+        }
+      ]
+    }
+  ],
+  "storybook": {
+    "carried_forward": false,
+    "observed_revision": null,
+    "reverified": false
+  },
+  "input_hash": "sha256:6031d21441f21bac951d836257fc47f3a951a073092a5fdffd0b6208e648e05c"
+}
