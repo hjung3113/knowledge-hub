@@ -19,13 +19,13 @@ The handbook creates no new knowledge. It presents the same knowledge the way a 
 | --- | --- | --- |
 | When | Stuck mid-task | First weeks, or when taking on a new area |
 | How | Pick the page you need | Read in order |
-| Starts from | A feature or folder name | A question ("what is this?", "why is it like this?") |
+| Starts from | A feature or folder name | What the reader needs to learn next, in order |
 | Form | Maps, traces, tables, rule sentences | Diagrams, captures, practice, one running example |
 | Where | Hub atlas sections, platform `docs/`, folder `AGENTS.md` | Hub "배우기" section |
 
 The atlas is the detailed map; the handbook is the route through it. The handbook never replaces the atlas or the platform docs. Its goal is that a reader who finishes it can use the lookup documents alone. So the handbook has no feature-by-feature catalog; the atlas does that job.
 
-Links go both ways. Every handbook chapter ends with "더 알고 싶으면" pointing to atlas pages and platform docs. Atlas pages that a chapter teaches link back to that chapter ("처음이면 먼저").
+Links go both ways. Every handbook chapter ends with "더 읽을거리" pointing to atlas pages and platform docs. Atlas pages that a chapter teaches link back to that chapter ("처음이면 먼저").
 
 ### Goals
 
@@ -40,14 +40,16 @@ A junior who finishes the handbook can:
 
 ## 2. Writing principles
 
-1. **Start from a question.** A chapter title and its first paragraph are the question a junior would actually ask: "why can't some people see this equipment?" instead of "Scope".
-2. **Show, then explain.** A capture or diagram comes first; the text walks through it. Every chapter has at least one.
-3. **One running example.** The Part 1 practice grows one practice menu from start to finish; no new example per chapter.
-4. **Terms one at a time.** No glossary to memorise up front. A term appears first where it is needed and gets its meaning there.
-5. **Why first.** Before a rule, show what goes wrong without it. Link the decision's ADR for the reason.
-6. **End with hands.** Each chapter ends with one "해 보기" task and two or three "이제 할 수 있는 것" lines.
-7. **Own no rule.** Rules and contracts are linked to their source, pinned by SHA, as everywhere in the Hub. A copied rule drifts.
-8. **Hand over to lookup.** Each chapter's "더 알고 싶으면" gives one or two atlas pages or platform docs, so the reader gets used to the lookup layer.
+1. **Read like a textbook.** Write the way a book that teaches a programming language reads, not like a chat. Chapter titles name the subject ("4장. 화면의 구성"); sections are numbered (4.1, 4.2); figures, examples and tables are numbered (그림 4-1, 예제 4-1, 표 4-1) and the text refers to them by number. The first paragraph says what the chapter covers.
+2. **Plain register, one ending.** Body text uses the 한다체 plain written form throughout ("~한다", "~이다"), never conversational endings ("~요", "~거예요", "~했죠?"). Practice steps are written as instructions in the same form ("메뉴를 연다").
+3. **Words anyone understands.** Use full, ordinary words a reader from outside this team understands. Do not abbreviate, compress several ideas into one coined phrase, or use team shorthand ("칸", "조각", "선언 한 장"). When the code or the docs use another name, give the plain name first and the code name once in parentheses: "메뉴 목록(코드에서는 사이드바, sidebar)". After that, use the plain name.
+4. **Show, then explain.** A capture or diagram comes first; the text walks through it. Every chapter has at least one.
+5. **One running example.** The Part 1 practice grows one practice menu from start to finish; no new example per chapter.
+6. **Define every term.** Each chapter opens with a short "먼저 알아 둘 용어" list (three to five terms the chapter relies on). A term new to this chapter is defined in one sentence where it first appears. Abbreviations (ADR, SSO, VOC) are spelled out on first use in each chapter.
+7. **Why first.** Before a rule, show what goes wrong without it. Link the decision's ADR for the reason.
+8. **Goals up front, practice at the end.** Each chapter opens with two to four "학습 목표" lines ("~을 설명할 수 있다") and ends with a numbered "실습" task.
+9. **Own no rule.** Rules and contracts are linked to their source, pinned by SHA, as everywhere in the Hub. A copied rule drifts.
+10. **Hand over to lookup.** Each chapter's "더 읽을거리" gives one or two atlas pages or platform docs, so the reader gets used to the lookup layer.
 
 ## 3. Structure
 
@@ -102,17 +104,20 @@ Research what platforms and frameworks usually provide, and state in one table w
 
 - Rows: start from the platform's five areas and the groups in `docs/product/platform-requirements.md` §1.1, then add industry rows the platform lacks (i18n, search, feature flags, background jobs, server observability, …). Ordering by a generic framework list alone would hide the platform's distinctive parts (cross-menu links, global Context, time contract, data trust).
 - Comparison set: extensible analytics platforms (Superset, Kibana), a micro-frontend shell (single-spa), an internal developer platform (Backstage), enterprise UI (SAP Fiori), an admin framework (Ant Design Pro), one low-code builder (Retool).
-- Columns: area, what is usually provided, our status (provided / planned / not planned with the reason), where to read more. Status uses the platform-requirements wording and links to it.
+- Shape: brief, not an explanation. Top: one diagram of what the platform contains, in words or short noun phrases only (menus on top, the platform's areas as blocks, data connection and developer tools below). Below it: one table with columns item, general meaning (what the item usually means on any platform), on this platform (one short line), status (제공 / 일부 제공 / 결정 대기 / 사내 답 대기). Then a short "하지 않는 것" table with the reason. Features found in none of the compared products are marked in both the diagram and the table, with a note that "not found" is not "confirmed absent".
+- Status follows the platform-requirements wording and links to it.
 
 ## 4. Shape of one chapter
 
-1. Question: one line the junior would ask
-2. Diagram or capture: the shape of the answer first
-3. Explanation: short, following the picture; new terms introduced here
-4. Why: what breaks without it; the decision's reason (ADR link)
-5. 해 보기: one thing to do
-6. 이제 할 수 있는 것: two or three lines
-7. 더 알고 싶으면: one or two lookup documents (atlas first)
+1. Title and opening paragraph: the subject and what the chapter covers
+2. 학습 목표: two to four lines
+3. 먼저 알아 둘 용어: three to five terms
+4. Figure or capture, numbered: the shape of the answer first
+5. Numbered sections that explain the figure; new terms defined where they appear
+6. Why: what breaks without it; the decision's reason (ADR link, abbreviation spelled out)
+7. 정리: a numbered summary table
+8. 실습: numbered steps
+9. 더 읽을거리: one or two lookup documents (atlas first)
 
 A chapter fits in three screens. Split it when longer.
 
