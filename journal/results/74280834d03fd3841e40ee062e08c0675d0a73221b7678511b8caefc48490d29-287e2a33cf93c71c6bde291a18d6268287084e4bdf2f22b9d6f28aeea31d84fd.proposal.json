@@ -1,0 +1,103 @@
+{
+  "doc_id": "data-apis",
+  "bundle_id": "data-apis-index",
+  "title": "데이터 API 엔드포인트 계약 변경 요약",
+  "status": "draft",
+  "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+  "sections": [
+    {
+      "heading": "개요",
+      "claims": [
+        {
+          "text": "packages/sdk/contract-schemas/endpoints.json에 logLifecycle 계열 엔드포인트 3개(logLifecycle.vfDefects, logLifecycle.vfMyQueue, logLifecycle.vfReviewItems)가 logLifecycle.validationIssues 항목 뒤에 추가되었다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "제공된 base/head 발췌를 비교한 결과, 이 3개 항목 외 기존 엔드포인트 정의에서는 변경이 확인되지 않았다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "신규 엔드포인트: logLifecycle.vfDefects",
+      "claims": [
+        {
+          "text": "menuId는 \"log-defects\"이며 paramKeys는 limit, cursor, modelId, period, order, reconfirmCursor이다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "permission은 \"platform:view\", requiresScope는 false, context와 kinds는 비어 있고 mergeTimeDomain은 false이다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "신규 엔드포인트: logLifecycle.vfMyQueue",
+      "claims": [
+        {
+          "text": "menuId는 \"log-my-queue\"이며 paramKeys는 limit, cursor, order이다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "permission은 \"platform:view\", requiresScope는 false, context와 kinds는 비어 있고 mergeTimeDomain은 false이다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "신규 엔드포인트: logLifecycle.vfReviewItems",
+      "claims": [
+        {
+          "text": "menuId는 \"log-model-round\"이며 paramKeys는 roundId, requestId, attemptId, itemId, filter, exceptions, limit, cursor이다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "permission은 \"platform:view\", requiresScope는 false, context와 kinds는 비어 있고 mergeTimeDomain은 false이다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "공통 특성",
+      "claims": [
+        {
+          "text": "신규 3개 엔드포인트는 모두 limit/cursor 기반 paramKeys를 가지며 limits 필드는 정의되어 있지 않다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "신규 menuId인 log-defects, log-my-queue, log-model-round는 base 버전의 endpoints.json에는 등장하지 않는다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "신규 엔드포인트(vfDefects, vfMyQueue, vfReviewItems)에 대응하는 실제 HTTP 라우트, 서버 핸들러 구현 및 응답 타입은 제공된 소스에서 확인할 수 없다.",
+    "menuId log-defects, log-my-queue, log-model-round가 메뉴/라우팅 정의에 등록되어 있는지 확인할 수 없다.",
+    "각 paramKey(period, order, reconfirmCursor, filter, exceptions 등)의 타입, 허용 값, 필수 여부는 소스에 정의되어 있지 않다.",
+    "'vf' 접두어의 의미와 이 엔드포인트들이 사용하는 데이터베이스 테이블/마이그레이션 변경 여부는 알 수 없다(portal-db-guide는 위치 정보만 제공됨).",
+    "이 계약 변경이 SDK 클라이언트 코드 생성이나 기존 소비자에 미치는 영향은 소스만으로 판단할 수 없다.",
+    "런타임 테스트, 배포 여부는 소스로 확인할 수 없다."
+  ],
+  "review_required": true
+}

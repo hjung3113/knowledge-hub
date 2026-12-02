@@ -1,0 +1,183 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "세 VF 항목은 base에 없으며 head에서 logLifecycle.validationIssues 바로 뒤에 추가되었다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "제공된 base와 head에서 세 신규 항목을 제외한 기존 엔드포인트 정의는 동일하다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "vfDefects의 menuId와 여섯 paramKeys가 head 정의와 일치한다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "vfDefects의 권한·스코프·병합 설정과 빈 context·kinds가 계약에 명시되어 있다. 실제 권한 집행은 확인되지 않는다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "vfMyQueue의 menuId와 세 paramKeys가 head 정의와 일치한다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "vfMyQueue의 권한·스코프·병합 설정과 빈 context·kinds가 계약에 명시되어 있다. 실제 권한 집행은 확인되지 않는다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "vfReviewItems의 menuId와 여덟 paramKeys가 head 정의와 일치한다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "vfReviewItems의 권한·스코프·병합 설정과 빈 context·kinds가 계약에 명시되어 있다. 실제 권한 집행은 확인되지 않는다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "세 항목 모두 paramKeys에 limit과 cursor가 있고 limits 필드는 없다. 실제 페이지네이션 동작이나 서버 제한은 확인되지 않는다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "제공된 base의 엔드포인트 정의에는 세 menuId가 모두 없다. 별도 메뉴 등록 여부는 확인되지 않는다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "proposal_hash": "sha256:e931703239cfcdebb65a185323bcf07ab6a5a0e353efc21ebef4e7b41d5b3480",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "세 엔드포인트의 HTTP 메서드와 경로를 명시한 라우트 등록 코드, 서버 핸들러 및 응답 타입 정의",
+    "세 menuId에 대응하는 메뉴 레지스트리와 화면 라우팅 설정",
+    "각 요청 파라미터의 타입, 허용 값, 필수 여부, 기본값과 페이지네이션 제한을 확인할 수 있는 요청 스키마 또는 검증 코드",
+    "platform:view 검사와 스코프 처리 방식을 확인할 수 있는 서버 인가 코드 및 테스트",
+    "vf 접두어의 의미를 설명하는 설계 문서, 관련 데이터 접근 코드와 마이그레이션 변경 내역, 그리고 위치만 제공된 portal-db-guide의 본문",
+    "해당 리비전의 SDK 생성 결과와 기존 소비자 호환성 테스트",
+    "세 엔드포인트의 런타임 통합 테스트 결과 및 해당 리비전의 배포 기록"
+  ]
+}
