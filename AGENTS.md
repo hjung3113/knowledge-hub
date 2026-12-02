@@ -15,6 +15,10 @@ Read `README.md`, `docs/architecture.md`, `docs/contracts.md`, and `docs/roadmap
 5. Validate frontmatter, locators, internal links, schema, tests and Next.js build before proposing publication.
 6. Write documentation updates through reviewable PRs; do not bypass human approval or publish unverified output.
 
+## Handbook pages
+
+The learning handbook (`apps/docs/content/docs/learn/`) and the one-page platform summary follow [docs/handbook-writing.md](docs/handbook-writing.md). Read it before writing or editing one; change it in the same PR when a page needs a new rule.
+
 ## Security gates
 
 - Do not send company internal code, equipment logs, credentials, personally identifiable information, or non-approved AFFiNE material to OpenAI/Anthropic.
