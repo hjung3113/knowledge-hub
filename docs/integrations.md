@@ -52,6 +52,16 @@ The publish job validates the artifact and runs all gates before it can push. It
 - The all-time development cap is `DEV_SPEND_CAP_USD` (default USD 20; the repository variable overrides it). An owner can remove this cap explicitly with `off` after development. Both monthly limits still apply. Per-call checks reserve input, output, possible cache writes, and the documented Claude fallback. SDK retries are disabled. Attempts without usage retain the reserved cost. A stage the reserve step skipped for budget reports `budget_exceeded`, judged against the journal as the reserve step left it.
 - Defaults are up to three new calls per stage per run and 300,000 bytes of serialized evidence per document. `SYNC_MAX_DOCS_PER_RUN` can lower the per-stage limit. Oversized inputs are reported without trimming. Live runs have used the owner's repository secrets since scheduled run 45661101191 (2026-11-25 UTC). Billing reconciliation against the provider consoles is pending. A manual run can opt into `record_provider_fixtures` to capture sanitized exchanges in a separate private artifact.
 
+The spare-credit evidence audit uses the same provider, billing and daily sync settings. Its repository variables are:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `SPARE_CREDIT_ENABLED` | `false` | Enable live audits after the owner decides the development cap. Requires `EXTERNAL_LLM_ENABLED=true` and both provider keys |
+| `SPARE_MAX_DOCS_PER_RUN` | `2` | Maximum audited docs per run. Can be lowered |
+| `SPARE_MAX_USD_PER_RUN` | `15` | Combined reservation cap in USD per audit run |
+| `SPARE_HOLDBACK_ANTHROPIC_USD_PER_DAY` | `5` | Anthropic budget set aside in USD for each remaining day in the cycle |
+| `SPARE_HOLDBACK_OPENAI_USD_PER_DAY` | `2` | OpenAI budget set aside in USD for each remaining day in the cycle |
+
 ## Access control before deploying to a team
 
 The scaffold provides **no authentication**. The chosen setup is a static export on an in-house server that the owner runs (D4, 2026-12-02). Until its access control is verified, no internal material is deployed. A private GitHub repo does not make the deployed URL private.

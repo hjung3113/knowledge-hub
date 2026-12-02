@@ -1,0 +1,254 @@
+name: Spare-credit evidence audit
+
+on:
+  schedule:
+    - cron: '40 12 * * 0'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Plan the audit and report estimated costs
+        type: boolean
+        default: true
+
+concurrency:
+  group: ${{ inputs.dry_run && 'credit-dry-run' || 'docs-sync' }}
+  cancel-in-progress: false
+
+env:
+  SPARE_CREDIT_ENABLED: ${{ vars.SPARE_CREDIT_ENABLED || 'false' }}
+  EXTERNAL_LLM_ENABLED: ${{ vars.EXTERNAL_LLM_ENABLED || 'false' }}
+  ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-opus-5-5' }}
+  OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6.2-sol' }}
+  MONTHLY_ANTHROPIC_BUDGET_USD: ${{ vars.MONTHLY_ANTHROPIC_BUDGET_USD || '200' }}
+  MONTHLY_OPENAI_BUDGET_USD: ${{ vars.MONTHLY_OPENAI_BUDGET_USD || '100' }}
+  ANTHROPIC_BILLING_CYCLE_DAY: ${{ vars.ANTHROPIC_BILLING_CYCLE_DAY }}
+  OPENAI_BILLING_CYCLE_DAY: ${{ vars.OPENAI_BILLING_CYCLE_DAY }}
+  DEV_SPEND_CAP_USD: ${{ vars.DEV_SPEND_CAP_USD || '20' }}
+  SYNC_MAX_DOCS_PER_RUN: ${{ vars.SYNC_MAX_DOCS_PER_RUN || '3' }}
+  SYNC_MAX_INPUT_BYTES: ${{ vars.SYNC_MAX_INPUT_BYTES || '300000' }}
+  SPARE_MAX_DOCS_PER_RUN: ${{ vars.SPARE_MAX_DOCS_PER_RUN || '2' }}
+  SPARE_MAX_USD_PER_RUN: ${{ vars.SPARE_MAX_USD_PER_RUN || '15' }}
+  SPARE_HOLDBACK_ANTHROPIC_USD_PER_DAY: ${{ vars.SPARE_HOLDBACK_ANTHROPIC_USD_PER_DAY || '5' }}
+  SPARE_HOLDBACK_OPENAI_USD_PER_DAY: ${{ vars.SPARE_HOLDBACK_OPENAI_USD_PER_DAY || '2' }}
+
+jobs:
+  select:
+    if: vars.SPARE_CREDIT_ENABLED == 'true' || inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.plan.outputs.ready }}
+      hub_sha: ${{ steps.plan.outputs.hub_sha }}
+      manifest_digest: ${{ steps.plan.outputs.manifest_digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+        working-directory: apps/docs
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Fetch platform main anonymously as Git data
+        env:
+          PLATFORM_DIR: ${{ runner.temp }}/platform
+        run: |
+          git init "$PLATFORM_DIR"
+          git -C "$PLATFORM_DIR" fetch --no-tags https://github.com/hjung3113/analytics-platform.git refs/heads/main:refs/remotes/origin/main
+          git -C "$PLATFORM_DIR" update-ref HEAD refs/remotes/origin/main
+      - name: Plan the audit from the published pin and usage journal
+        id: plan
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM_DIR: ${{ runner.temp }}/platform
+          RUN_DIR: ${{ runner.temp }}/credit-audit
+        run: |
+          plan_flags=(--hub-root . --platform-repo "$PLATFORM_DIR" --run-dir "$RUN_DIR")
+          if [[ "$DRY_RUN" == true ]]; then plan_flags+=(--dry-run); fi
+          plan="$(python -m automation.credit plan "${plan_flags[@]}")"
+          printf '### Credit audit plan\n\n```json\n%s\n```\n' "$plan" >> "$GITHUB_STEP_SUMMARY"
+          printf 'hub_sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          python -c 'import json, sys; p = json.load(sys.stdin); print("manifest_digest=" + p["manifest_digest"]); print("ready=true" if p["allowed"] and p["selected"] else "ready=false")' <<< "$plan" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: '!inputs.dry_run'
+        with:
+          name: credit-audit-inputs
+          path: |
+            ${{ runner.temp }}/credit-audit/impact.json
+            ${{ runner.temp }}/credit-audit/base
+            ${{ runner.temp }}/credit-audit/tree
+            ${{ runner.temp }}/credit-audit/excerpts
+          if-no-files-found: error
+
+  key-check:
+    if: >-
+      vars.SPARE_CREDIT_ENABLED == 'true' && vars.EXTERNAL_LLM_ENABLED == 'true' && !inputs.dry_run &&
+      github.ref_name == github.event.repository.default_branch && needs.select.outputs.ready == 'true'
+    needs: [select]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    outputs:
+      anthropic: ${{ steps.keys.outputs.anthropic }}
+      openai: ${{ steps.keys.outputs.openai }}
+    steps:
+      - id: keys
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [[ -n "$ANTHROPIC_API_KEY" ]]; then printf 'anthropic=true\n' >> "$GITHUB_OUTPUT"; fi
+          if [[ -n "$OPENAI_API_KEY" ]]; then printf 'openai=true\n' >> "$GITHUB_OUTPUT"; fi
+
+  reserve:
+    if: >-
+      vars.SPARE_CREDIT_ENABLED == 'true' && vars.EXTERNAL_LLM_ENABLED == 'true' && !inputs.dry_run &&
+      github.ref_name == github.event.repository.default_branch &&
+      needs.key-check.outputs.anthropic == 'true' && needs.key-check.outputs.openai == 'true'
+    needs: [select, key-check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.select.outputs.hub_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: credit-audit-inputs
+          path: ${{ runner.temp }}/credit-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Reserve usage on the journal branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_DIR: ${{ runner.temp }}/credit-audit
+          SYNC_INSPECT_DIGEST: ${{ needs.select.outputs.manifest_digest }}
+          SYNC_ANTHROPIC_KEY_PRESENT: ${{ needs.key-check.outputs.anthropic }}
+          SYNC_OPENAI_KEY_PRESENT: ${{ needs.key-check.outputs.openai }}
+        run: python -m automation.credit reserve --run-dir "$RUN_DIR" --hub-root .
+
+  draft:
+    if: >-
+      vars.SPARE_CREDIT_ENABLED == 'true' && vars.EXTERNAL_LLM_ENABLED == 'true' && !inputs.dry_run &&
+      github.ref_name == github.event.repository.default_branch
+    needs: [select, reserve]
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_name: ${{ steps.artifact.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.select.outputs.hub_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: credit-audit-inputs
+          path: ${{ runner.temp }}/credit-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install --require-hashes -r requirements-providers.txt
+      - name: Identify open audit branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          CREDIT_AUDIT_OPEN_BRANCHES_FILE: ${{ runner.temp }}/credit-audit-open-branches
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls" --method GET \
+            -f state=open -f base="$HUB_DEFAULT_BRANCH" -F per_page=100 \
+            --jq '.[] | select(.head.repo.id == .base.repo.id) | .head.ref' > "$CREDIT_AUDIT_OPEN_BRANCHES_FILE"
+      - name: Draft and independently review reserved audits
+        timeout-minutes: 55
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_DIR: ${{ runner.temp }}/credit-audit
+          HUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          CREDIT_AUDIT_OPEN_BRANCHES_FILE: ${{ runner.temp }}/credit-audit-open-branches
+          SYNC_INSPECT_DIGEST: ${{ needs.select.outputs.manifest_digest }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -m automation.credit draft --run-dir "$RUN_DIR" --hub-root .
+      - id: artifact
+        if: always()
+        run: printf 'name=credit-audit-draft-%s\n' "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ runner.temp }}/credit-audit/credit-draft
+          if-no-files-found: ignore
+
+  publish:
+    if: >-
+      ${{ !cancelled() && needs.select.result == 'success' && needs.draft.outputs.artifact_id != '' &&
+      vars.SPARE_CREDIT_ENABLED == 'true' && vars.EXTERNAL_LLM_ENABLED == 'true' && !inputs.dry_run &&
+      github.ref_name == github.event.repository.default_branch }}
+    needs: [select, key-check, draft]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      RUN_DIR: ${{ runner.temp }}/credit-audit
+      DRAFT_DIR: ${{ runner.temp }}/credit-audit-draft
+      HUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      HUB_INSPECT_SHA: ${{ needs.select.outputs.hub_sha }}
+      SYNC_INSPECT_DIGEST: ${{ needs.select.outputs.manifest_digest }}
+      SYNC_ANTHROPIC_KEY_PRESENT: ${{ needs.key-check.outputs.anthropic }}
+      SYNC_OPENAI_KEY_PRESENT: ${{ needs.key-check.outputs.openai }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.select.outputs.hub_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: credit-audit-inputs
+          path: ${{ runner.temp }}/credit-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.draft.outputs.artifact_name }}
+          path: ${{ runner.temp }}/credit-audit-draft
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Persist usage before publication setup and gates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m automation.credit publish --run-dir "$RUN_DIR" --draft-dir "$DRAFT_DIR" --hub-root . --journal-only
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/docs/package-lock.json
+      - run: npm ci
+        working-directory: apps/docs
+      - name: Validate and propose the rolling audit records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m automation.credit publish --run-dir "$RUN_DIR" --draft-dir "$DRAFT_DIR" --hub-root .

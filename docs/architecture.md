@@ -94,12 +94,11 @@ The Feature Traceability Catalog indexes evidence-backed nodes and relationships
 
 ## 9. Spare-credit recurring job
 
-**Planned (D6). Implementation and enablement are pending.**
+The audit workflow ships disabled (D6). It is scheduled for Sundays at 12:40 UTC. Manual dispatch defaults to a dry run that writes the selection and cost estimates to the job summary.
 
-- After the first verified doc-sync run, use scheduled GitHub Actions for bounded evidence reviews against the current SHA, drift or stale reports, and catalog coverage gaps. Submit changes as proposals through the same docs PR checks and human approval. No always-on service is needed.
-- Restrict input to allowlisted sources classified `public` (D3). Require working collectors, validators, a usage journal and `EXTERNAL_LLM_ENABLED=true`.
-- Credits renew on each billing date and expire. Read per-cycle limits from `MONTHLY_ANTHROPIC_BUDGET_USD` (200) and `MONTHLY_OPENAI_BUDGET_USD` (100). Use the daily sync journal on `sync-journal` as the record of spend across doc-sync and future scheduled runs. Calendar months are the default while provider billing dates remain unverified. Stop before a call would exceed the provider's remaining budget and bound retries. Record provider, model, tokens, estimated cost, result and failure reason without sensitive source content.
-- The billing dates and API visibility of unused credit are unverified.
+- Select docs whose cited evidence still matches platform main at the published pin. Audit never-attempted docs first, then the oldest attempts. Draft with Claude and review each claim with OpenAI using allowlisted public platform evidence.
+- Live runs require `SPARE_CREDIT_ENABLED=true`, `EXTERNAL_LLM_ENABLED=true` and both keys. They share the `docs-sync` concurrency group and `sync-journal`. Each run defaults to two docs and USD 15. Provider cycle holdbacks cover the remaining days plus one worst-case sync day. The development cap reserves one sync day across both providers.
+- Publish checks the settled journal, validates the proposal and bound review, and compares reviewed claims with pinned portal pages. The Korean PR on `docs-audit/<date>` lists actions and carries one rolling JSON record per doc in `atlas/audits/`, with links to the credit artifacts. Page status stays as published. All publication gates run before a push, and a human approves merges.
 
 ## 10. Acceptance sequence
 
