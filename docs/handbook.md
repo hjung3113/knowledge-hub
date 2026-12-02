@@ -138,8 +138,8 @@ Repeat both with the first real new hire.
 
 - Source: MDX in this repository under a new top-level portal section "배우기" (`apps/docs/content/docs/learn/`), listed first in `meta.json`. Same frontmatter contract, allowlisted components and checks as other pages.
 - Diagrams: system and layer pictures (Part 1 chapters 5, 6, 12) reuse views of the LikeC4 platform model (`atlas/models/platform`); the same structure is not drawn twice. Request flow and diagnosis order are Mermaid. Chapter 4's marked-up screen is a raw capture plus a separate SVG annotation layer, so the capture can be retaken without redrawing the marks.
-- Captures: stored with the script that retakes them. A capture without a script is not added. Part 1 keeps to about ten captures.
-- Evidence: platform documents and code are linked by repository + SHA, as Hub rules require.
+- Captures: stored with the script that retakes them. A capture without a script is not added. Part 1 keeps to about ten captures. Images live in `apps/docs/public/learn/<chapter>/` (the content folder holds only MDX and `meta.json`); the script is `apps/docs/scripts/handbook-captures.mjs`; pages place them with the `Shot` component, whose marks are validated against the capture size.
+- Evidence: platform documents and code are linked by repository + SHA, as Hub rules require: typed `SourceRef`s backed by the `handbook` source bundle (`atlas/specs/handbook.json`).
 
 ## 8. Staying current
 

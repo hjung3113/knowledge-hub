@@ -104,7 +104,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 0.5rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   vertical-align: baseline;
 }
 
@@ -138,7 +138,7 @@
   margin-block: 0.75rem 1.25rem;
   border-block: 1px solid var(--color-fd-border);
   padding-block: 0.625rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-size: 0.8125rem;
 }
 
@@ -182,7 +182,7 @@
 .hub-snapshot-title {
   font-size: 0.9375rem;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .hub-snapshot-count {
@@ -201,7 +201,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.78125rem;
   line-height: 1.4;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   word-break: break-word;
 }
 
@@ -249,7 +249,7 @@
   border-bottom: 1px solid var(--color-fd-border);
   text-align: left;
   vertical-align: top;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .hub-glossary table {
@@ -261,7 +261,7 @@
 }
 
 .hub-glossary td {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .hub-glossary td:has(> a[href*='/GLOSSARY.md#L']) {
@@ -380,7 +380,7 @@
 .hub-snapshot-meta dd {
   margin: 0;
   min-inline-size: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .hub-inline-codes {
@@ -424,7 +424,7 @@
 /* Prefer path separators. Only an oversized segment needs an emergency break. */
 .hub-source-label {
   word-break: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 @media (width < 40rem) {
@@ -458,7 +458,7 @@
     display: block;
     padding: 0.5rem 0.75rem;
     border: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .hub-source-table tbody td + td {
@@ -499,7 +499,7 @@
 
 .prose > details {
   border-block-start: 1px solid var(--color-fd-border);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .prose > details > summary {
@@ -674,4 +674,62 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Handbook figures and the capability map (components/atlas/handbook.tsx). */
+:root {
+  --hub-mark-plat: #2457c5;
+  --hub-mark-menu: #c77700;
+  --hub-mark-slot: #7a3fc1;
+  --hub-mark-hl: #e8590c;
+}
+.dark {
+  --hub-mark-plat: #7ea6ff;
+  --hub-mark-menu: #f0a83a;
+  --hub-mark-slot: #b78cf0;
+  --hub-mark-hl: #ff8a4c;
+}
+.hub-shot { margin-block: 1.75rem; }
+.hub-shot-frame { position: relative; border: 1px solid var(--color-fd-border); border-radius: 0.5rem; overflow: hidden; }
+.hub-shot-frame img { display: block; inline-size: 100%; block-size: auto; margin: 0; }
+.hub-shot-marks { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.hub-shot-marks rect { fill: none; stroke-width: 4; }
+.hub-shot-marks rect[data-tone='plat'] { stroke: var(--hub-mark-plat); }
+.hub-shot-marks rect[data-tone='menu'] { stroke: var(--hub-mark-menu); }
+.hub-shot-marks rect[data-tone='slot'] { stroke: var(--hub-mark-slot); stroke-dasharray: 14 8; }
+.hub-shot-marks rect[data-tone='hl'] { stroke: var(--hub-mark-hl); stroke-width: 3; }
+.hub-shot-pin circle { fill: #1b2230; stroke: #ffffff; stroke-width: 3; }
+.hub-shot-pin text { fill: #ffffff; font: 700 20px var(--default-font-family, sans-serif); text-anchor: middle; }
+.hub-shot figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--color-fd-muted-foreground); }
+.hub-shot figcaption b { color: var(--color-fd-foreground); margin-inline-end: 0.35rem; }
+.hub-shot figcaption p { display: inline; margin: 0; }
+
+.hub-mark { display: inline-block; inline-size: 1rem; block-size: 0.65rem; border: 2.5px solid; border-radius: 2px; vertical-align: middle; margin-inline: 0.25rem; }
+.hub-mark[data-kind='plat'] { border-color: var(--hub-mark-plat); }
+.hub-mark[data-kind='menu'] { border-color: var(--hub-mark-menu); }
+.hub-mark[data-kind='slot'] { border-color: var(--hub-mark-slot); border-style: dashed; }
+.hub-mark[data-kind='new'] { inline-size: 0.5rem; block-size: 0.5rem; border: none; border-radius: 50%; background: var(--hub-mark-menu); }
+.hub-mark[data-kind='inhouse'] { border: 1.5px dashed var(--color-fd-muted-foreground); border-radius: 0.4rem; }
+.hub-mark[data-kind='undecided'] { border: 1.5px dotted var(--color-fd-muted-foreground); border-radius: 0.4rem; }
+
+.hub-tier { border: 1px solid var(--color-fd-border); border-radius: 0.6rem; padding: 0.85rem 1rem; margin-block: 0.6rem; background: var(--color-fd-card); }
+.hub-tier header { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; margin-bottom: 0.6rem; font-size: 0.875rem; }
+.hub-tier header span { margin-inline-start: auto; color: var(--color-fd-muted-foreground); font-size: 0.8125rem; }
+.hub-tier[data-tone='menu'] { border-color: var(--hub-mark-menu); }
+.hub-tier[data-tone='menu'] header b { color: var(--hub-mark-menu); }
+.hub-tier[data-tone='plat'] { border: 2px solid var(--hub-mark-plat); }
+.hub-tier[data-tone='plat'] header b { color: var(--hub-mark-plat); }
+.hub-tier[data-tone='fw'] { border: 2px solid var(--hub-mark-slot); }
+.hub-tier[data-tone='fw'] header b { color: var(--hub-mark-slot); }
+.hub-tier-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0.5rem; }
+.hub-tier-body > ul { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.hub-tier-body > ul > li { margin: 0; padding: 0.15rem 0.65rem; border: 1px solid var(--color-fd-border); border-radius: 999px; font-size: 0.8125rem; background: var(--color-fd-background); }
+.hub-tier-group { border: 1px solid var(--color-fd-border); border-radius: 0.4rem; padding: 0.55rem 0.7rem; background: var(--color-fd-background); font-size: 0.875rem; }
+.hub-tier-group ul { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.15rem; color: var(--color-fd-muted-foreground); font-size: 0.8125rem; }
+.hub-tier-group li { margin: 0; }
+
+/* Korean table cells wrap at spaces, so short columns such as 누가 or 상태 keep whole words. */
+.prose :where(th, td) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
