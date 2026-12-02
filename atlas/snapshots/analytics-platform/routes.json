@@ -2,11 +2,11 @@
   "snapshot": {
     "kind": "api_routes",
     "repository": "hjung3113/analytics-platform",
-    "revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+    "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
     "locator": "apps/platform-api/src/modules",
     "extraction": "Fastify route registrations (app.route and method shorthand) across apps/platform-api/src/modules/**",
-    "entry_count": 229,
-    "parsed_registrations": 211,
+    "entry_count": 233,
+    "parsed_registrations": 215,
     "unparsed_registrations": 0
   },
   "routes": [
@@ -958,9 +958,9 @@
       "method": "POST",
       "path": "/",
       "file": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
-      "start_line": 62,
-      "end_line": 94,
-      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L62-L94"
+      "start_line": 64,
+      "end_line": 96,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L64-L96"
     },
     {
       "method": "POST",
@@ -1038,9 +1038,9 @@
       "method": "POST",
       "path": "/api/v1/menu-action",
       "file": "apps/platform-api/src/modules/menu-dispatch/routes.ts",
-      "start_line": 131,
-      "end_line": 139,
-      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L131-L139"
+      "start_line": 133,
+      "end_line": 141,
+      "locator": "apps/platform-api/src/modules/menu-dispatch/routes.ts#L133-L141"
     },
     {
       "method": "POST",
@@ -1198,13 +1198,21 @@
       "method": "POST",
       "path": "/api/v1/validation-queue/claim",
       "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
-      "start_line": 79,
-      "end_line": 84,
-      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L79-L84"
+      "start_line": 87,
+      "end_line": 92,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L87-L92"
     },
     {
       "method": "POST",
       "path": "/api/v1/validation-queue/requests/:id/attempts/:attemptNo/diagnostics",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 110,
+      "end_line": 117,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L110-L117"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/requests/:id/attempts/:attemptNo/opinions",
       "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
       "start_line": 102,
       "end_line": 109,
@@ -1212,35 +1220,59 @@
     },
     {
       "method": "POST",
-      "path": "/api/v1/validation-queue/requests/:id/attempts/:attemptNo/opinions",
+      "path": "/api/v1/validation-queue/requests/:id/attempts/:attemptNo/vf-review-snapshots",
       "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
-      "start_line": 94,
-      "end_line": 101,
-      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L94-L101"
+      "start_line": 139,
+      "end_line": 157,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L139-L157"
     },
     {
       "method": "POST",
       "path": "/api/v1/validation-queue/requests/:id/fail",
       "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
-      "start_line": 91,
-      "end_line": 93,
-      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L91-L93"
+      "start_line": 99,
+      "end_line": 101,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L99-L101"
     },
     {
       "method": "POST",
       "path": "/api/v1/validation-queue/requests/:id/heartbeat",
       "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
-      "start_line": 85,
-      "end_line": 87,
-      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L85-L87"
+      "start_line": 93,
+      "end_line": 95,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L93-L95"
     },
     {
       "method": "POST",
       "path": "/api/v1/validation-queue/requests/:id/result",
       "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
-      "start_line": 88,
-      "end_line": 90,
-      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L88-L90"
+      "start_line": 96,
+      "end_line": 98,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L96-L98"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/vf-followups/:id/heartbeat",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 133,
+      "end_line": 135,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L133-L135"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/vf-followups/:id/result",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 136,
+      "end_line": 138,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L136-L138"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/validation-queue/vf-followups/claim",
+      "file": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts",
+      "start_line": 127,
+      "end_line": 132,
+      "locator": "apps/platform-api/src/modules/log-lifecycle/worker-routes.ts#L127-L132"
     },
     {
       "method": "POST",
