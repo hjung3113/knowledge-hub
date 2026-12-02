@@ -4,6 +4,7 @@ import { checkProvenance, provenanceFields } from './atlas-schema.mjs';
 
 export const frontmatterSchema = pageSchema.extend({
   ...provenanceFields,
+  _openapi: z.never().optional(),
   title: z.string().trim().min(1),
   feature_bundle: z.string().regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*(?![\s\S])/, 'Expected a lowercase feature slug').optional(),
 }).superRefine((page, ctx) => {
