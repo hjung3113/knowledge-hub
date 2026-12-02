@@ -72,4 +72,4 @@ Node.js 22.23.3 or newer, Next.js 16 and Tailwind CSS 4 are the target baseline.
 - Every generated factual claim must carry a resolvable source locator and version.
 - AI-assisted changes become Git pull requests for human approval, not direct changes to protected documentation.
 
-Deployment target is decided ([ADR-0003](docs/decisions/0003-visual-developer-atlas-scope.md) D4): a static export on Cloudflare Pages behind Cloudflare Access with an email allowlist. Nothing is deployed yet; the owner's account setup and the Access check come first. The license remains **undecided**; this private repository has no license grant.
+Deployment target is decided ([ADR-0003](docs/decisions/0003-visual-developer-atlas-scope.md) D4): the owner hosts the static export on an in-house server (owner decision 2026-12-02, replacing Cloudflare Pages and Access). Nothing is deployed yet; the owner sets up the host, and access control is checked before internal docs are served. The license remains **undecided**; this private repository has no license grant.
