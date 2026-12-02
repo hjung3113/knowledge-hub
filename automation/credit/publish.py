@@ -2,6 +2,7 @@
 
 import os
 import re
+from datetime import datetime
 from pathlib import Path
 
 from automation.collectors.bundle import vc
@@ -144,9 +145,47 @@ def audit_files(run_dir, draft_dir, root, impact, journal, docs):
     return files, records
 
 
+def prior_blob(runner, ref, path):
+    entry = runner.git("ls-tree", "--full-tree", ref, "--", path.as_posix()).stdout
+    if not entry:
+        return None
+    if not entry.startswith(("100644 blob ", "100755 blob ")):
+        raise ValueError("prior audit output is not a regular file")
+    return runner.git("show", f"{ref}:{path.as_posix()}").stdout
+
+
+def carry_audits(runner, branch, impact, prior, files, records):
+    # checkout_batch may rebuild HEAD from the current default tree. Read the
+    # earlier outputs from the remote-tracking batch tip in either case.
+    ref = f"refs/remotes/origin/{branch}"
+    for path in sorted(relative for relative in prior if relative.parent == AUDITS):
+        text = prior_blob(runner, ref, path)
+        if text is None:
+            continue
+        record = vc.parse_json(text)
+        validate_shape(record, "credit_audit_record")
+        if path.stem != document_slug(record["doc_id"]):
+            raise ValueError("prior audit record filename does not match doc_id")
+        if current := records.get(path):
+            if current["doc_id"] != record["doc_id"]:
+                raise ValueError("audit documents share a record path")
+            if datetime.fromisoformat(current["audited_at"]) > datetime.fromisoformat(record["audited_at"]):
+                continue
+        paths = artifact_names(impact, record, spec=CREDIT_AUDIT)
+        if record["artifacts"] != dict(zip(("proposal", "review", "receipt"), (item.as_posix() for item in paths))):
+            raise ValueError("prior audit record has mismatched artifact paths")
+        for artifact in paths:
+            contents = prior_blob(runner, ref, artifact)
+            if contents is None or not isinstance(vc.parse_json(contents), dict):
+                raise ValueError("prior audit artifact is missing or invalid")
+            files[artifact] = contents.encode("utf-8")
+        records[path] = record
+        files[path] = text.encode("utf-8")
+
+
 def pr_body(records, gates):
     lines = ["## 여유 크레딧 증거 감사", "", "감사 기록을 검토한 뒤 병합해 주세요."]
-    for path, record in records.items():
+    for path, record in sorted(records.items()):
         lines.extend(("", f"### {escape_text(record['doc_id'])}", "", f"- 근거 SHA `{record['pin']}`",
                       f"- 전체 조치 목록과 산출물 경로는 `{path}`에서 확인할 수 있습니다.", "", "#### 조치 목록"))
         actions = record["actions"]
@@ -218,6 +257,7 @@ def publish(run_dir, root, *, draft_dir=None, journal_only=False, runner=None):
             raise ValueError("Hub checkout or default branch differs from credit selection")
     files, records = audit_files(run_dir, draft_dir, root, impact, journal, docs)
     main_ref, prior, merged = checkout_batch(runner, branch, default, check_path=checked_credit_path)
+    carry_audits(runner, branch, impact, prior, files, records)
     stage_tree(runner, root, main_ref, prior, files, set())
     gates = runner.gates()
     title = f"docs: 근거 감사 {impact['batch_date']}"

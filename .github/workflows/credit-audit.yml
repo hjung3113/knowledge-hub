@@ -78,7 +78,9 @@ jobs:
           printf 'hub_sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           python -c 'import json, sys; p = json.load(sys.stdin); print("manifest_digest=" + p["manifest_digest"]); print("ready=true" if p["allowed"] and p["selected"] else "ready=false")' <<< "$plan" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: '!inputs.dry_run'
+        if: >-
+          vars.SPARE_CREDIT_ENABLED == 'true' && vars.EXTERNAL_LLM_ENABLED == 'true' && !inputs.dry_run &&
+          github.ref_name == github.event.repository.default_branch && steps.plan.outputs.ready == 'true'
         with:
           name: credit-audit-inputs
           path: |
@@ -87,6 +89,7 @@ jobs:
             ${{ runner.temp }}/credit-audit/tree
             ${{ runner.temp }}/credit-audit/excerpts
           if-no-files-found: error
+          retention-days: 1
 
   key-check:
     if: >-

@@ -14,10 +14,13 @@ import test_credit_audit as audit_fixture
 import test_sync as fixture
 from automation.credit.audit import CREDIT_AUDIT
 from automation.published import published_tree
-from automation.render import render_source
+from automation.render import escape_text, render_source
 from automation.sync.artifacts import write_json
+from automation.sync.draft import artifact_names
+from automation.sync.evidence import manifest_digest
 from automation.sync.journal import entry_json, find_entry, journal_history, remote_journal_tip
 from automation.sync.model_output import bind_review
+from automation.sync.pages import document_slug
 from automation.sync.publish import Runner, batch_branch
 from automation.sync.reserve import reserve
 from scripts import validate_contracts as contracts
@@ -67,7 +70,8 @@ class CreditWorkflowTests(unittest.TestCase):
         for forbidden in ("git push", "automation.credit reserve", "automation.credit draft", "automation.credit publish"):
             self.assertNotIn(forbidden, shell)
         upload, = [step for step in select if step.get("uses", "").startswith("actions/upload-artifact@")]
-        self.assertEqual(upload["if"], "!inputs.dry_run")
+        self.assertCountEqual(upload["if"].split(" && "), common + ["steps.plan.outputs.ready == 'true'"])
+        self.assertEqual(upload["with"].get("retention-days"), "1")
         self.assertNotIn("/inspection", upload["with"]["path"])
 
 
@@ -320,3 +324,130 @@ source_revision: {audit.setup.base}
         for phrase in ("조치 목록", "Existing unsupported claim", "Check this claim", "누락"):
             self.assertIn(phrase, body)
         self.assertNotIn("Synthetic gap detail.", body)
+
+    def publish_prevalidated(self, names, stamp, *, open_pr=False):
+        # Replay the publication boundary with outputs from distinct successful audits.
+        record_fixture = contracts.read_json(FIXTURES / "credit-audit-record.json")
+        documents, files, records = [], {}, {}
+        for name in names:
+            doc_id = f"features/{name}"
+            doc = dict(self.doc, doc_id=doc_id)
+            documents.append(doc)
+            paths = artifact_names(self.impact, doc, spec=CREDIT_AUDIT)
+            record = dict(
+                record_fixture, doc_id=doc_id, pin=self.impact["head"], audited_at=stamp,
+                actions=[dict(record_fixture["actions"][0], text=f"Review {name} as of {stamp}")],
+                artifacts=dict(zip(("proposal", "review", "receipt"), map(str, paths))),
+            )
+            proposal = dict(self.proposal, doc_id=doc_id, title=f"Proposal for {name} at {stamp}")
+            review = bind_review(self.review, proposal, record["models"]["review"])
+            path = Path(f"atlas/audits/{document_slug(doc_id)}.json")
+            records[path] = record
+            for output, value in zip((*paths, path), (
+                proposal, review, {"input_hash": self.impact["input_hash"]}, record,
+            )):
+                files[output] = json.dumps(value).encode("utf-8")
+        impact = dict(self.impact, documents=documents)
+        write_json(self.target.parent / "status.json", {"state": "completed", "documents": {
+            doc["doc_id"]: {"draft": "succeeded", "review": "succeeded"} for doc in documents
+        }})
+        fixture.git(self.hub, "switch", "--detach", "refs/remotes/origin/main")
+        pr = {"number": 1, "url": "https://example.invalid/audit/1", "headRefName": self.branch,
+              "baseRefName": "main", "isCrossRepository": False}
+        gh = self.runner.gh
+
+        def respond(*args, **kwargs):
+            result = gh(*args, **kwargs)
+            if open_pr and args[:2] == ("pr", "list"):
+                result.stdout = json.dumps([pr])
+            return result
+
+        with (
+            patch.dict(os.environ, self.env | {"SYNC_INSPECT_DIGEST": manifest_digest(impact)}, clear=True),
+            patch("automation.credit.publish.read_impact", return_value=impact),
+            patch("automation.credit.publish.persist_usage", return_value=({}, {"settled": {}})),
+            patch("automation.credit.publish.audit_files", return_value=(files.copy(), records)),
+            patch.object(self.runner, "gh", side_effect=respond),
+        ):
+            self.publish()
+        return files
+
+    def assert_published_outputs(self, expected):
+        remote = f"refs/remotes/origin/{self.branch}"
+        paths = fixture.git(self.hub, "diff", "--name-only", "refs/remotes/origin/main", remote).splitlines()
+        self.assertCountEqual(paths, list(map(str, expected)))
+        for path, contents in expected.items():
+            self.assertEqual(fixture.git(self.hub, "show", f"{remote}:{path}").encode(), contents)
+
+    def test_disjoint_same_day_runs_keep_all_records_artifacts_and_pr_actions(self):
+        first = self.publish_prevalidated(("alpha", "beta"), "2026-12-03T01:00:00Z")
+        # A new default-branch commit makes checkout_batch rebuild the branch tree.
+        fixture.git(self.hub, "switch", "--detach", self.main_sha)
+        fixture.write(self.hub, Path("README.md"), "Advanced default branch\n")
+        fixture.commit(self.hub, "Advance default branch between audits")
+        fixture.git(self.hub, "push", "origin", "HEAD:refs/heads/main")
+        second = self.publish_prevalidated(("gamma", "delta"), "2026-12-03T02:00:00Z", open_pr=True)
+        self.assert_published_outputs(first | second)
+        edit, = [call for call in self.runner.prs if call[:2] == ("pr", "edit")]
+        body = edit[edit.index("--body") + 1]
+        for name in ("alpha", "beta", "gamma", "delta"):
+            self.assertIn(f"Review {name} as of", body)
+
+    def test_same_day_reaudit_replaces_record_artifacts_and_pr_actions(self):
+        old = "2026-12-03T01:00:00Z"
+        new = "2026-12-03T02:00:00Z"
+        self.publish_prevalidated(("alpha",), old)
+        expected = self.publish_prevalidated(("alpha",), new, open_pr=True)
+        self.assert_published_outputs(expected)
+        edit, = [call for call in self.runner.prs if call[:2] == ("pr", "edit")]
+        body = edit[edit.index("--body") + 1]
+        self.assertEqual(body.count("Review alpha as of"), 1)
+        self.assertIn(escape_text(f"Review alpha as of {new}"), body)
+
+    def test_replaying_older_or_equal_audit_keeps_current_record_and_artifacts(self):
+        expected = self.publish_prevalidated(("alpha",), "2026-12-03T02:00:00Z")
+        for stamp in ("2026-12-03T10:00:00+09:00", "2026-12-03T11:00:00+09:00"):
+            with self.subTest(stamp=stamp):
+                self.publish_prevalidated(("alpha",), stamp, open_pr=True)
+                self.assert_published_outputs(expected)
+
+    def test_refuses_invalid_prior_outputs_before_gates_or_publication(self):
+        first = self.publish_prevalidated(("alpha", "beta"), "2026-12-03T01:00:00Z")
+        alpha = Path("atlas/audits/features-alpha.json")
+        record = json.loads(first[alpha])
+        beta = json.loads(first[Path("atlas/audits/features-beta.json")])
+        wrong_refs = dict(record["artifacts"], proposal=beta["artifacts"]["proposal"])
+        proposal = Path(record["artifacts"]["proposal"])
+        for path, contents, error in (
+            (alpha, json.dumps(dict(record, pin="invalid")).encode(), "credit_audit_record"),
+            (alpha, json.dumps(dict(record, doc_id=beta["doc_id"])).encode(), "filename does not match"),
+            (alpha, json.dumps(dict(record, artifacts=wrong_refs)).encode(), "mismatched artifact paths"),
+            (proposal, None, "artifact is missing or invalid"),
+            (proposal, b"[]", "artifact is missing or invalid"),
+            (proposal, alpha, "prior audit output is not a regular file"),
+        ):
+            with self.subTest(path=path, error=error):
+                target = self.hub / path
+                if isinstance(contents, Path):
+                    target.unlink()
+                    target.symlink_to(self.hub / contents)
+                elif contents is None:
+                    target.unlink()
+                else:
+                    target.write_bytes(contents)
+                fixture.commit(self.hub, "Corrupt prior audit output")
+                fixture.git(self.hub, "push", "origin", f"HEAD:refs/heads/{self.branch}")
+                self.runner.events.clear()
+                self.runner.prs.clear()
+                with self.assertRaisesRegex(ValueError, error):
+                    self.publish_prevalidated(("gamma",), "2026-12-03T02:00:00Z", open_pr=True)
+                self.assertEqual(self.runner.events, [])
+                self.assertEqual(self.runner.prs, [])
+                if target.is_symlink():
+                    target.unlink()
+                target.write_bytes(first[path])
+
+    def test_refuses_prior_and_current_docs_with_the_same_slug(self):
+        self.publish_prevalidated(("alpha-beta",), "2026-12-03T01:00:00Z")
+        with self.assertRaisesRegex(ValueError, "audit documents share a record path"):
+            self.publish_prevalidated(("alpha/beta",), "2026-12-03T02:00:00Z", open_pr=True)

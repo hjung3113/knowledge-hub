@@ -98,6 +98,7 @@ The audit workflow ships disabled (D6). It is scheduled for Sundays at 12:40 UTC
 
 - Select docs whose cited evidence still matches platform main at the published pin. Audit never-attempted docs first, then the oldest attempts. Draft with Claude and review each claim with OpenAI using allowlisted public platform evidence.
 - Live runs require `SPARE_CREDIT_ENABLED=true`, `EXTERNAL_LLM_ENABLED=true` and both keys. They share the `docs-sync` concurrency group and `sync-journal`. Each run defaults to two docs and USD 15. Provider cycle holdbacks cover the remaining days plus one worst-case sync day. The development cap reserves one sync day across both providers.
+- Eligible live selections hand off allowlisted public excerpts and snapshots in a one-day Actions artifact. [Issue #143](https://github.com/hjung3113/knowledge-hub/issues/143) tracks moving to locator and hash handoffs.
 - Publish checks the settled journal, validates the proposal and bound review, and compares reviewed claims with pinned portal pages. The Korean PR on `docs-audit/<date>` lists actions and carries one rolling JSON record per doc in `atlas/audits/`, with links to the credit artifacts. Page status stays as published. All publication gates run before a push, and a human approves merges.
 
 ## 10. Acceptance sequence
