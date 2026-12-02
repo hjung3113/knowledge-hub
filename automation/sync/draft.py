@@ -16,9 +16,10 @@ from automation.providers import anthropic_client, openai_client
 from automation.providers.transport import Exchange, provider_client
 from automation.sync.artifacts import ATLAS, check_location, write_json
 from automation.sync.evidence import (
-    Evidence, SourceDenied, bundles_in, canonical_json, manifest_digest, read_impact, verify_manifest,
+    SourceDenied, bundles_in, canonical_json, manifest_digest, read_impact, verify_manifest,
 )
 from automation.sync.inputs import git
+from automation.sync.job import DOCS_SYNC, checked_payload as checked_payload
 from automation.sync.journal import (
     Budget, amount, cycle_start, find_entry, job_id, journal_entry, journal_history, local_entries, now,
     read_ref_json, remote_journal_tip, reservation_owner, result_path, settles, usage_cost, usage_date, write_entry,
@@ -71,22 +72,23 @@ def counted_bytes(*values):
     return sum(len(value.encode("utf-8")) for value in values)
 
 
-def limits():
-    limit = int(os.environ.get("SYNC_MAX_DOCS_PER_RUN") or 3)
+def limits(*, spec=DOCS_SYNC):
+    limit = spec.document_limit()
     max_bytes = int(os.environ.get("SYNC_MAX_INPUT_BYTES") or 300000)
     if limit < 0 or max_bytes < 0:
         raise ValueError("invalid draft limits")
-    return min(limit, 3), max_bytes
+    return limit, max_bytes
 
 
-def call_estimate(root, budget, stage, data, *, review_upper_bound=False):
-    return call_estimate_bytes(root, budget, stage, counted_bytes(data), review_upper_bound=review_upper_bound)
+def call_estimate(root, budget, stage, data, *, review_upper_bound=False, spec=DOCS_SYNC):
+    return call_estimate_bytes(root, budget, stage, counted_bytes(data),
+                               review_upper_bound=review_upper_bound, spec=spec)
 
 
-def call_estimate_bytes(root, budget, stage, data_bytes, *, review_upper_bound=False):
+def call_estimate_bytes(root, budget, stage, data_bytes, *, review_upper_bound=False, spec=DOCS_SYNC):
     provider, default_model, _ = PROVIDERS[stage]
     model = os.environ.get(f"{provider.upper()}_MODEL") or default_model
-    system = (root / "apps/agent/prompts" / f"{stage}.md").read_text(encoding="utf-8")
+    system = (root / "apps/agent/prompts" / spec.prompt_names[stage]).read_text(encoding="utf-8")
     if model not in budget.prices[provider]:
         return model, system, None
     wire = anthropic_client.proposal_schema() if stage == "draft" else openai_client.REVIEW_SCHEMA
@@ -94,13 +96,6 @@ def call_estimate_bytes(root, budget, stage, data_bytes, *, review_upper_bound=F
     if review_upper_bound:
         size += len(',"untrusted_proposal":') + MAX_PROPOSAL_BYTES
     return model, system, budget.reserve(provider, model, size)
-
-
-def checked_payload(run_dir, root, impact, expected, doc, bundle):
-    verify_manifest(read_impact(run_dir), expected)
-    evidence = Evidence(run_dir, root, impact)
-    sensitivity = evidence.validate_bundle(doc, bundle)
-    return evidence.payload(doc, bundle), sensitivity
 
 
 def trusted_manifest(root, impact, platform):
@@ -121,7 +116,7 @@ def artifact_names(impact, doc):
                  for suffix in ("", ".review", ".receipt"))
 
 
-def batch_refs(root):
+def batch_refs(root, *, spec=DOCS_SYNC):
     prefix = "refs/remotes/origin/"
     default = prefix + os.environ.get("HUB_DEFAULT_BRANCH", "main")
     refs = [default] if git(root, "show-ref", "--verify", "--quiet", default, check=False) == 0 else ["HEAD"]
@@ -129,10 +124,10 @@ def batch_refs(root):
         branches = Path(path).read_text(encoding="utf-8").splitlines()
     else:
         branches = [ref.removeprefix(prefix) for ref in git(
-            root, "for-each-ref", "--format=%(refname)", prefix + "docs-sync/"
+            root, "for-each-ref", "--format=%(refname)", prefix + spec.batch_ref_prefix
         ).splitlines()]
     refs.extend(prefix + branch for branch in sorted(set(branches), reverse=True)
-                if re.fullmatch(r"docs-sync/\d{4}-\d{2}-\d{2}", branch))
+                if spec.matches_branch(branch))
     return refs
 
 
@@ -162,7 +157,8 @@ def reusable(entry, value):
 
 
 class DraftRun:
-    def __init__(self, run_dir, root, impact, expected, keys, client_factory):
+    def __init__(self, run_dir, root, impact, expected, keys, client_factory, *, spec=DOCS_SYNC):
+        self.spec = spec
         self.run_dir, self.expected = run_dir, expected
         self.root, self.impact, self.keys = root, impact, keys
         self.owner = reservation_owner()
@@ -180,9 +176,9 @@ class DraftRun:
             if prior is None or (prior != entry and not settles(prior, entry, self.budget.prices)):
                 raise ValueError("conflicting usage journal entries")
             self.entries[key] = entry
-        self.limit, self.max_bytes = limits()
+        self.limit, self.max_bytes = limits(spec=spec)
         self.client_factory = client_factory
-        self.refs = batch_refs(root)
+        self.refs = batch_refs(root, spec=spec)
 
     def keep(self, entry):
         key = entry["job_id"]
@@ -190,7 +186,7 @@ class DraftRun:
         self.local[key] = self.entries[key] = entry
 
     def existing_entry(self, doc, stage):
-        entry = find_entry(self.entries, self.impact, doc, stage)
+        entry = find_entry(self.entries, self.impact, doc, stage, spec=self.spec)
         if entry and entry["outcome"] == "reserved" and self.owner and (
             entry.get("reservation_owner") == self.owner and entry["job_id"] not in self.local
         ):
@@ -200,7 +196,7 @@ class DraftRun:
     def run_call(self, stage, doc, bundle, validator, save, *, proposal=None):
         provider, _, adapter = PROVIDERS[stage]
         try:
-            payload, sensitivity = checked_payload(self.run_dir, self.root, self.impact, self.expected, doc, bundle)
+            payload, sensitivity = self.spec.payload(self.run_dir, self.root, self.impact, self.expected, doc, bundle)
         except (OSError, ValueError, KeyError, TypeError):
             return None, "source_unavailable"
         raw = canonical_json(payload)
@@ -211,10 +207,10 @@ class DraftRun:
                 return None, "input_too_large"
             payload["untrusted_proposal"] = proposal
         data = canonical_json(payload)
-        model, system, estimate = call_estimate(self.root, self.budget, stage, data)
+        model, system, estimate = call_estimate(self.root, self.budget, stage, data, spec=self.spec)
         if estimate is None:
             return None, "no_price"
-        key = job_id(self.impact, doc, stage)
+        key = job_id(self.impact, doc, stage, spec=self.spec)
         reservation = self.remote.get(key)
         if reservation is None:
             allocated = sum(entry["provider"] == provider and entry.get("reservation_owner") == self.owner
@@ -223,8 +219,8 @@ class DraftRun:
                 return None, "doc_limit"
             bound = estimate
             if stage == "review":
-                _, _, bound = call_estimate(self.root, self.budget, stage, raw, review_upper_bound=True)
-            reason = ("reservation_unconfirmed" if self.reserved_budget.allows(provider, bound, now().date())
+                _, _, bound = call_estimate(self.root, self.budget, stage, raw, review_upper_bound=True, spec=self.spec)
+            reason = ("reservation_unconfirmed" if self.spec.budget_allows(self.reserved_budget, provider, bound, now().date())
                       else "budget_exceeded")
             return None, reason
         reserve = amount(reservation["estimated_usd"])
@@ -239,7 +235,7 @@ class DraftRun:
         self.keep(reservation)
         try:
             confirmed = journal_history(self.root, remote_journal_tip(self.root))
-            if find_entry(confirmed, self.impact, doc, stage) != reservation or (
+            if find_entry(confirmed, self.impact, doc, stage, spec=self.spec) != reservation or (
                 cycle_start(usage_date(reservation), billing_day) != cycle_start(now().date(), billing_day)
             ):
                 return None, "reservation_unconfirmed"
@@ -283,7 +279,7 @@ class DraftRun:
                 result = replace(result, value=None, failure="validation_failed")
         if value is not None:
             save(value)
-        entry = journal_entry(self.impact, doc, provider, result, sensitivity, cost, output_hash)
+        entry = journal_entry(self.impact, doc, provider, result, sensitivity, cost, output_hash, spec=self.spec)
         if single_call:
             entry["usage_scope"] = "single_call"
         for field in ("recorded_at", "reservation_owner", "inspection_digest"):
@@ -353,7 +349,7 @@ class DraftRun:
         return {"draft": "succeeded", "review": "succeeded"}
 
 
-def draft(run_dir, root, *, platform=None, client_factory=provider_client):
+def draft(run_dir, root, *, platform=None, client_factory=provider_client, spec=DOCS_SYNC):
     out = run_dir / "draft"
     check_location(out, allow_missing=True, directory=True)
     if os.environ.get("EXTERNAL_LLM_ENABLED") != "true":
@@ -365,38 +361,35 @@ def draft(run_dir, root, *, platform=None, client_factory=provider_client):
     out.mkdir(parents=True, exist_ok=True)
     try:
         impact = read_impact(run_dir)
-        if impact["decision"] != "publish":
+        if impact["decision"] != spec.impact_decision:
             return status(out, "skipped", reason="no_publish")
         bundles = bundles_in(run_dir, impact)
-        evidence = Evidence(run_dir, root, impact)
         expected = trusted_manifest(root, impact, platform)
+        prepare_payload = spec.prepare_payload(run_dir, root, impact, expected)
         keys = {"draft": key, "review": os.environ.get("OPENAI_API_KEY")}
-        _, max_bytes = limits()
+        _, max_bytes = limits(spec=spec)
     except (OSError, ValueError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError):
         return status(out, "skipped", reason="source_unavailable")
 
     ready, documents = [], {}
     for doc in impact["documents"]:
+        if not spec.accepts(doc):
+            continue
         bundle = bundles[doc["doc_id"]]
         try:
-            evidence.validate_bundle(doc, bundle)
-            if doc["decision"] != "review":
-                continue
-            payload = evidence.payload(doc, bundle)
+            payload, _ = prepare_payload(doc, bundle)
             if counted_bytes(canonical_json(payload)) > max_bytes:
                 documents[doc["doc_id"]] = {"draft": "input_too_large", "review": "draft_unavailable"}
             else:
                 ready.append((doc, bundle))
         except SourceDenied:
-            if doc["decision"] == "review":
-                documents[doc["doc_id"]] = {"draft": "source_denied", "review": "draft_unavailable"}
+            documents[doc["doc_id"]] = {"draft": "source_denied", "review": "draft_unavailable"}
         except (OSError, ValueError, KeyError, TypeError):
-            if doc["decision"] == "review":
-                documents[doc["doc_id"]] = {"draft": "source_unavailable", "review": "draft_unavailable"}
+            documents[doc["doc_id"]] = {"draft": "source_unavailable", "review": "draft_unavailable"}
 
     if ready:
         try:
-            run = DraftRun(run_dir, root, impact, expected, keys, client_factory)
+            run = DraftRun(run_dir, root, impact, expected, keys, client_factory, spec=spec)
         except (OSError, ValueError, KeyError, TypeError, InvalidOperation, subprocess.SubprocessError):
             return status(out, "skipped", reason="reservation_unconfirmed", documents=documents)
     for doc, bundle in ready:

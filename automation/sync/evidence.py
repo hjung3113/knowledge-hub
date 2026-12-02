@@ -153,6 +153,10 @@ class Evidence:
                 raise ValueError("unresolved view change")
         return sensitivity
 
+    def checked_payload(self, doc, bundle):
+        sensitivity = self.validate_bundle(doc, bundle)
+        return self.payload(doc, bundle), sensitivity
+
     def payload(self, doc, bundle):
         path = self.run_dir / "excerpts" / f"{document_slug(doc['doc_id'])}.json"
         check_location(path)

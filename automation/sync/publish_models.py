@@ -5,7 +5,8 @@ from automation.collectors.snapshot import dump_json
 from automation.render import escape_text, render_model_sections
 from automation.sync.artifacts import check_location
 from automation.sync.draft import REASONS, artifact_names, read_optional, reusable
-from automation.sync.evidence import Evidence, bundles_in
+from automation.sync.evidence import Evidence, bundles_in, manifest_digest
+from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import find_entry, job_id, local_entries, result_path
 from automation.sync.model_output import validate_proposal, validate_review
 from automation.sync.pages import DOCS, document_slug, render_sync_log, summary_proposal
@@ -32,16 +33,16 @@ LABELS = {
 }
 
 
-def pending_journal(draft_dir, impact):
+def pending_journal(draft_dir, impact, *, spec=DOCS_SYNC):
     path = draft_dir / "journal.jsonl"
     entries = local_entries(path)
     if not entries:
         return entries
-    if impact["decision"] != "publish":
+    if impact["decision"] != spec.impact_decision:
         raise ValueError("unexpected journal for non-publish impact")
     seen = {
-        job_id(impact, doc, stage): (doc["doc_id"], provider)
-        for doc in impact["documents"] if doc["decision"] == "review"
+        job_id(impact, doc, stage, spec=spec): (doc["doc_id"], provider)
+        for doc in impact["documents"] if spec.accepts(doc)
         for stage, provider in (("draft", "anthropic"), ("review", "openai"))
     }
     for key, entry in entries.items():
@@ -50,7 +51,7 @@ def pending_journal(draft_dir, impact):
             entry["job_kind"], entry.get("pr_numbers"),
         ) != (
             impact["batch_date"], impact["repository"], impact["head"], impact["base"],
-            "doc_sync_batch", impact["pr_numbers"],
+            spec.job_kind, impact["pr_numbers"],
         ):
             raise ValueError("journal entry does not match inspected batch")
         if entry["cached_tokens"] + entry.get("cache_write_tokens", 0) > entry["input_tokens"]:
@@ -58,28 +59,27 @@ def pending_journal(draft_dir, impact):
     return entries
 
 
-def journal_results(run_dir, draft_dir, root, impact, pending):
+def journal_results(run_dir, draft_dir, root, impact, pending, *, spec=DOCS_SYNC):
     if not any(entry["outcome"] == "succeeded" for entry in pending.values()):
         return {}
     try:
         bundles = bundles_in(run_dir, impact)
-        evidence = Evidence(run_dir, root, impact)
+        prepare_payload = spec.prepare_payload(run_dir, root, impact, manifest_digest(impact))
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
         # The money record must survive an invalid output or evidence artifact.
         return {}
     results = {}
     for doc in impact["documents"]:
-        if doc["decision"] != "review":
+        if not spec.accepts(doc):
             continue
-        draft_entry = pending.get(job_id(impact, doc, "draft"))
-        review_entry = pending.get(job_id(impact, doc, "review"))
+        draft_entry = pending.get(job_id(impact, doc, "draft", spec=spec))
+        review_entry = pending.get(job_id(impact, doc, "review", spec=spec))
         data = draft_dir / document_slug(doc["doc_id"])
         try:
             bundle = bundles[doc["doc_id"]]
             proposal = read_optional(data / "proposal.json")
             validate_proposal(proposal, bundle)
-            sensitivity = evidence.validate_bundle(doc, bundle)
-            evidence.payload(doc, bundle)
+            _, sensitivity = prepare_payload(doc, bundle)
             if reusable(draft_entry, proposal) and draft_entry["sensitivity"] == sensitivity:
                 results[result_path(impact, doc, "draft")] = proposal
             if review_entry and review_entry["sensitivity"] == sensitivity:
@@ -118,7 +118,7 @@ def read_status(path, doc_ids, job_failed):
 
 
 def model_files(run_dir, draft_dir, root, impact, journal, files, *, job_failed=False):
-    docs = [doc for doc in impact["documents"] if doc["decision"] == "review"]
+    docs = [doc for doc in impact["documents"] if DOCS_SYNC.accepts(doc)]
     default_reason, outcomes = read_status(draft_dir / "status.json",
                                            {doc["doc_id"] for doc in docs}, job_failed)
     if not (run_dir / "proposals").exists():

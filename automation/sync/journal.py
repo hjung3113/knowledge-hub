@@ -19,6 +19,7 @@ from automation.render import validate_shape
 from automation.sync.artifacts import JOURNAL_RESULTS, check_location, managed_path
 from automation.sync.hub_git import hub_git
 from automation.sync.inputs import git
+from automation.sync.job import DOCS_SYNC
 from automation.sync.pages import document_slug
 
 JOURNAL_BRANCH = "sync-journal"
@@ -63,9 +64,9 @@ def usage_date(entry):
     return date.fromisoformat(entry["batch_date"])
 
 
-def job_id(impact, doc, stage):
+def job_id(impact, doc, stage, *, spec=DOCS_SYNC):
     digest = hashlib.sha256(doc["doc_id"].encode("utf-8")).hexdigest()
-    return f"sync:{digest}:{impact['input_hash'].split(':')[1]}:{stage}"
+    return f"{spec.job_id_prefix}:{digest}:{impact['input_hash'].split(':')[1]}:{stage}"
 
 
 def result_path(impact, doc, stage):
@@ -74,9 +75,9 @@ def result_path(impact, doc, stage):
     return JOURNAL_RESULTS / f"{document_hash}-{input_hash}.{suffix}.json"
 
 
-def find_entry(entries, impact, doc, stage):
+def find_entry(entries, impact, doc, stage, *, spec=DOCS_SYNC):
     coordinates = (doc["doc_id"], impact["repository"], impact["head"], impact["base"])
-    key = job_id(impact, doc, stage)
+    key = job_id(impact, doc, stage, spec=spec)
     if entry := entries.get(key):
         if (entry["doc_id"], entry["source_repository"], entry["source_revision"],
                 entry.get("base_revision")) != coordinates:
@@ -84,6 +85,8 @@ def find_entry(entries, impact, doc, stage):
         return entry
     # Old runs recorded a date and a truncated hash. Match their original
     # input revisions and document before using them to suppress a repeat.
+    if spec.job_id_prefix != "sync":
+        return None
     prefix = impact["input_hash"].split(":")[1][:16]
     for key, entry in entries.items():
         legacy = f"sync:{entry['batch_date']}:{document_slug(doc['doc_id'])}:{prefix}:{stage}"
@@ -312,10 +315,10 @@ class Budget:
         return dev + reserve <= self.cap and monthly + reserve <= self.limits[provider]
 
 
-def journal_entry(impact, doc, provider, result, sensitivity, cost, output_hash):
+def journal_entry(impact, doc, provider, result, sensitivity, cost, output_hash, *, spec=DOCS_SYNC):
     stage = "draft" if provider == "anthropic" else "review"
     entry = {
-        "job_id": job_id(impact, doc, stage), "job_kind": "doc_sync_batch",
+        "job_id": job_id(impact, doc, stage, spec=spec), "job_kind": spec.job_kind,
         "source_repository": impact["repository"], "source_revision": impact["head"],
         "base_revision": impact["base"], "batch_date": impact["batch_date"], "doc_id": doc["doc_id"],
         "pr_numbers": impact["pr_numbers"], "recorded_at": now().isoformat(),
