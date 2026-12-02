@@ -18,7 +18,7 @@ from automation.render import escape_text, render_source
 from automation.sync.artifacts import write_json
 from automation.sync.draft import artifact_names
 from automation.sync.evidence import manifest_digest
-from automation.sync.journal import entry_json, find_entry, journal_history, remote_journal_tip
+from automation.sync.journal import entry_json, find_entry, job_id, journal_history, remote_journal_tip
 from automation.sync.model_output import bind_review
 from automation.sync.pages import document_slug
 from automation.sync.publish import Runner, batch_branch
@@ -160,6 +160,7 @@ source_revision: {audit.setup.base}
         self.doc, = self.impact["documents"]
         self.env = audit.env
         self.runner = CreditRunner(self.hub)
+        self.prevalidated_history = {}
         self.branch = batch_branch(self.impact["batch_date"], spec=CREDIT_AUDIT)
         self.main_sha = fixture.git(self.hub, "rev-parse", "HEAD").strip()
         fixture.git(self.hub, "switch", "--detach")
@@ -325,29 +326,40 @@ source_revision: {audit.setup.base}
             self.assertIn(phrase, body)
         self.assertNotIn("Synthetic gap detail.", body)
 
-    def publish_prevalidated(self, names, stamp, *, open_pr=False):
+    def publish_prevalidated(self, names, stamp, *, open_pr=False, pin=None):
         # Replay the publication boundary with outputs from distinct successful audits.
         record_fixture = contracts.read_json(FIXTURES / "credit-audit-record.json")
         documents, files, records = [], {}, {}
+        pin = pin or self.impact["head"]
+        impact = dict(self.impact, documents=documents, head=pin, base=pin,
+                      input_hash=contracts.proposal_hash([names, stamp, pin]))
+        settled = {}
         for name in names:
             doc_id = f"features/{name}"
             doc = dict(self.doc, doc_id=doc_id)
             documents.append(doc)
             paths = artifact_names(self.impact, doc, spec=CREDIT_AUDIT)
             record = dict(
-                record_fixture, doc_id=doc_id, pin=self.impact["head"], audited_at=stamp,
+                record_fixture, doc_id=doc_id, pin=pin, audited_at=stamp,
                 actions=[dict(record_fixture["actions"][0], text=f"Review {name} as of {stamp}")],
                 artifacts=dict(zip(("proposal", "review", "receipt"), map(str, paths))),
             )
-            proposal = dict(self.proposal, doc_id=doc_id, title=f"Proposal for {name} at {stamp}")
+            proposal = dict(self.proposal, doc_id=doc_id, source_revision=pin, title=f"Proposal for {name} at {stamp}")
             review = bind_review(self.review, proposal, record["models"]["review"])
+            for stage, value in (("draft", proposal), ("review", review)):
+                key = job_id(impact, doc, stage, spec=CREDIT_AUDIT)
+                settled[key] = {
+                    "job_kind": CREDIT_AUDIT.job_kind, "doc_id": doc_id, "source_repository": impact["repository"],
+                    "source_revision": impact["head"], "base_revision": impact["base"], "recorded_at": stamp,
+                    "reservation_owner": "fixture", "outcome": "succeeded", "sensitivity": "public",
+                    "result_hash": contracts.proposal_hash(value), "model": record["models"][stage],
+                }
             path = Path(f"atlas/audits/{document_slug(doc_id)}.json")
             records[path] = record
             for output, value in zip((*paths, path), (
-                proposal, review, {"input_hash": self.impact["input_hash"]}, record,
+                proposal, review, {"input_hash": impact["input_hash"]}, record,
             )):
                 files[output] = json.dumps(value).encode("utf-8")
-        impact = dict(self.impact, documents=documents)
         write_json(self.target.parent / "status.json", {"state": "completed", "documents": {
             doc["doc_id"]: {"draft": "succeeded", "review": "succeeded"} for doc in documents
         }})
@@ -365,11 +377,12 @@ source_revision: {audit.setup.base}
         with (
             patch.dict(os.environ, self.env | {"SYNC_INSPECT_DIGEST": manifest_digest(impact)}, clear=True),
             patch("automation.credit.publish.read_impact", return_value=impact),
-            patch("automation.credit.publish.persist_usage", return_value=({}, {"settled": {}})),
+            patch("automation.credit.publish.persist_usage", return_value=(self.prevalidated_history, settled)),
             patch("automation.credit.publish.audit_files", return_value=(files.copy(), records)),
             patch.object(self.runner, "gh", side_effect=respond),
         ):
             self.publish()
+        self.prevalidated_history.update(settled)
         return files
 
     def assert_published_outputs(self, expected):
@@ -386,12 +399,47 @@ source_revision: {audit.setup.base}
         fixture.write(self.hub, Path("README.md"), "Advanced default branch\n")
         fixture.commit(self.hub, "Advance default branch between audits")
         fixture.git(self.hub, "push", "origin", "HEAD:refs/heads/main")
-        second = self.publish_prevalidated(("gamma", "delta"), "2026-12-03T02:00:00Z", open_pr=True)
+        second = self.publish_prevalidated(("gamma", "delta"), "2026-12-03T02:00:00Z", open_pr=True, pin="f" * 40)
         self.assert_published_outputs(first | second)
         edit, = [call for call in self.runner.prs if call[:2] == ("pr", "edit")]
         body = edit[edit.index("--body") + 1]
         for name in ("alpha", "beta", "gamma", "delta"):
             self.assertIn(f"Review {name} as of", body)
+
+    def assert_disjoint_rerun_refuses(self, corrupt, error):
+        first = self.publish_prevalidated(("alpha", "beta"), "2026-12-03T01:00:00Z")
+        alpha = Path("atlas/audits/features-alpha.json")
+        record = json.loads(first[alpha])
+        proposal_path = Path(record["artifacts"]["proposal"])
+        path, value = corrupt(alpha, record, proposal_path, json.loads(first[proposal_path]))
+        write_json(self.hub / path, value)
+        fixture.commit(self.hub, "Corrupt carried audit")
+        fixture.git(self.hub, "push", "origin", f"HEAD:refs/heads/{self.branch}")
+        self.runner.events.clear()
+        self.runner.prs.clear()
+        with self.assertRaisesRegex(ValueError, error):
+            self.publish_prevalidated(("gamma", "delta"), "2026-12-03T02:00:00Z", open_pr=True)
+        self.assertEqual(self.runner.events, [])
+        self.assert_no_audit_push()
+
+    def test_disjoint_rerun_refuses_empty_prior_proposal(self):
+        self.assert_disjoint_rerun_refuses(
+            lambda _path, _record, proposal_path, _proposal: (proposal_path, {}), "settled journal",
+        )
+
+    def test_disjoint_rerun_refuses_changed_prior_proposal(self):
+        self.assert_disjoint_rerun_refuses(
+            lambda _path, _record, proposal_path, proposal: (proposal_path, dict(proposal, title="Changed proposal")),
+            "settled journal",
+        )
+
+    def test_disjoint_rerun_refuses_disagreeing_prior_verdict_summary(self):
+        self.assert_disjoint_rerun_refuses(
+            lambda path, record, _proposal_path, _proposal: (
+                path, dict(record, verdicts=[dict(record["verdicts"][0], verdict="verified")]),
+            ),
+            "prior audit record summary",
+        )
 
     def test_same_day_reaudit_replaces_record_artifacts_and_pr_actions(self):
         old = "2026-12-03T01:00:00Z"

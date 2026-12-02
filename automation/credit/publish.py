@@ -101,11 +101,34 @@ def page_actions(pages, proposal, review, bundle):
     return actions
 
 
-def settled_entry(journal, impact, doc, stage, value, sensitivity):
+def settled_entry(journal, impact, doc, stage, value):
     entry = find_entry(journal, impact, doc, stage, spec=CREDIT_AUDIT)
-    if not reusable(entry, value) or not entry.get("reservation_owner") or entry["sensitivity"] != sensitivity:
+    if not reusable(entry, value) or not entry.get("reservation_owner"):
         raise ValueError("audit output does not match a settled journal entry")
     return entry
+
+
+def validate_audit_outputs(journal, impact, doc, proposal, review, *, bundle=None, sensitivity=None):
+    drafted = settled_entry(journal, impact, doc, "draft", proposal)
+    reviewed = settled_entry(journal, impact, doc, "review", review)
+    if drafted["sensitivity"] != reviewed["sensitivity"] or (
+        sensitivity is not None and drafted["sensitivity"] != sensitivity
+    ):
+        raise ValueError("audit sensitivity does not match the settled journal")
+    if bundle is None:
+        # The settled hash binds the original bundle-checked output even after its input artifact expires.
+        validate_shape(proposal, "doc_proposal")
+        if (proposal["doc_id"], proposal["source_revision"]) != (doc["doc_id"], impact["head"]):
+            raise ValueError("proposal coordinates do not match prior audit")
+    else:
+        validate_proposal(proposal, bundle)
+    validate_review(review["verdicts"], review["missing_evidence"], proposal, reviewed["model"])
+    return {
+        "audited_at": reviewed["recorded_at"],
+        "models": {"draft": drafted["model"], "review": reviewed["model"]},
+        "verdicts": [{key: item[key] for key in ("section_index", "claim_index", "verdict")}
+                     for item in review["verdicts"]],
+    }
 
 
 def audit_files(run_dir, draft_dir, root, impact, journal, docs):
@@ -122,18 +145,12 @@ def audit_files(run_dir, draft_dir, root, impact, journal, docs):
         review = {"verdicts": read_optional(path / "verdicts.json"),
                   "missing_evidence": read_optional(path / "missing-evidence.json")}
         _, sensitivity = evidence.checked_payload(doc, bundle, CREDIT_AUDIT.payload)
-        drafted = settled_entry(journal, impact, doc, "draft", proposal, sensitivity)
-        reviewed = settled_entry(journal, impact, doc, "review", review, sensitivity)
-        validate_proposal(proposal, bundle)
-        validate_review(review["verdicts"], review["missing_evidence"], proposal, reviewed["model"])
+        summary = validate_audit_outputs(journal, impact, doc, proposal, review, bundle=bundle, sensitivity=sensitivity)
         paths = artifact_names(impact, doc, spec=CREDIT_AUDIT)
         record = {
             "doc_id": doc_id,
             "pin": impact["head"],
-            "audited_at": reviewed["recorded_at"],
-            "models": {"draft": drafted["model"], "review": reviewed["model"]},
-            "verdicts": [{key: item[key] for key in ("section_index", "claim_index", "verdict")}
-                         for item in review["verdicts"]],
+            **summary,
             "actions": page_actions(pages[doc_id], proposal, review, bundle),
             "artifacts": dict(zip(("proposal", "review", "receipt"), (path.as_posix() for path in paths))),
         }
@@ -154,7 +171,7 @@ def prior_blob(runner, ref, path):
     return runner.git("show", f"{ref}:{path.as_posix()}").stdout
 
 
-def carry_audits(runner, branch, impact, prior, files, records):
+def carry_audits(runner, branch, impact, journal, prior, files, records):
     # checkout_batch may rebuild HEAD from the current default tree. Read the
     # earlier outputs from the remote-tracking batch tip in either case.
     ref = f"refs/remotes/origin/{branch}"
@@ -174,11 +191,25 @@ def carry_audits(runner, branch, impact, prior, files, records):
         paths = artifact_names(impact, record, spec=CREDIT_AUDIT)
         if record["artifacts"] != dict(zip(("proposal", "review", "receipt"), (item.as_posix() for item in paths))):
             raise ValueError("prior audit record has mismatched artifact paths")
+        blobs, values = {}, []
         for artifact in paths:
             contents = prior_blob(runner, ref, artifact)
-            if contents is None or not isinstance(vc.parse_json(contents), dict):
+            value = vc.parse_json(contents) if contents is not None else None
+            if not isinstance(value, dict):
                 raise ValueError("prior audit artifact is missing or invalid")
-            files[artifact] = contents.encode("utf-8")
+            values.append(value)
+            blobs[artifact] = contents.encode("utf-8")
+        proposal, review, receipt = values
+        input_hash = receipt.get("input_hash")
+        if set(receipt) != {"input_hash"} or not isinstance(input_hash, str) or not re.fullmatch(
+            r"sha256:[0-9a-f]{64}", input_hash
+        ):
+            raise ValueError("invalid prior audit receipt")
+        original = dict(repository=impact["repository"], input_hash=input_hash, head=record["pin"], base=record["pin"])
+        summary = validate_audit_outputs(journal, original, record, proposal, review)
+        if any(record[key] != value for key, value in summary.items()):
+            raise ValueError("prior audit record summary does not match the settled outputs")
+        files.update(blobs)
         records[path] = record
         files[path] = text.encode("utf-8")
 
@@ -257,7 +288,7 @@ def publish(run_dir, root, *, draft_dir=None, journal_only=False, runner=None):
             raise ValueError("Hub checkout or default branch differs from credit selection")
     files, records = audit_files(run_dir, draft_dir, root, impact, journal, docs)
     main_ref, prior, merged = checkout_batch(runner, branch, default, check_path=checked_credit_path)
-    carry_audits(runner, branch, impact, prior, files, records)
+    carry_audits(runner, branch, impact, journal, prior, files, records)
     stage_tree(runner, root, main_ref, prior, files, set())
     gates = runner.gates()
     title = f"docs: 근거 감사 {impact['batch_date']}"
