@@ -23,7 +23,8 @@ from automation.sync.inputs import git
 from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import (
     Budget, amount, cycle_start, find_entry, job_id, journal_entry, journal_history, local_entries, now,
-    read_ref_json, remote_journal_tip, reservation_owner, result_path, settles, usage_cost, usage_date, write_entry,
+    read_ref_json, remote_journal_tip, reservation_owner, result_path, run_reserved_usd, settles, usage_cost,
+    usage_date, write_entry,
 )
 from automation.sync.model_output import bind_review, validate_proposal, validate_review
 from automation.sync.pages import document_slug
@@ -263,6 +264,9 @@ class DraftRun:
             return None, "disabled"
         if self.spec.recheck_send_budget:
             # The confirmed history already includes this reservation.
+            if (self.spec.run_usd_cap is not None
+                    and run_reserved_usd(confirmed, self.spec.job_kind, self.owner) > self.spec.run_usd_cap()):
+                return None, "budget_exceeded"
             if not self.spec.budget_allows(Budget(self.root, confirmed), provider, Decimal(0), today):
                 return None, "budget_exceeded"
             self.keep(reservation)

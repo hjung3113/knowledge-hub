@@ -208,11 +208,17 @@ class AuditTests(unittest.TestCase):
             reserve(self.run_dir, self.hub, review_key_present=False, spec=CREDIT_AUDIT)
             history = journal_history(self.hub, remote_journal_tip(self.hub))
             self.assertEqual(find_entry(history, impact, doc, "draft", spec=CREDIT_AUDIT)["outcome"], "reserved")
-            with patch.dict(os.environ, {"SPARE_HOLDBACK_ANTHROPIC_USD_PER_DAY": "1000"}):
-                result = draft(self.run_dir, self.hub, client_factory=client, spec=CREDIT_AUDIT)
-        self.assertEqual(result["reason"], "budget_exceeded")
-        client.assert_not_called()
-        self.assertFalse((self.run_dir / "credit-draft/journal.jsonl").exists())
+            for setting, value in (
+                ("SPARE_HOLDBACK_ANTHROPIC_USD_PER_DAY", "1000"),
+                ("SPARE_MAX_USD_PER_RUN", "0"),
+            ):
+                with self.subTest(setting=setting), patch.dict(os.environ, {setting: value}):
+                    result = draft(self.run_dir, self.hub, client_factory=client, spec=CREDIT_AUDIT)
+                    self.assertEqual(
+                        (result.get("reason"), client.call_count,
+                         (self.run_dir / "credit-draft/journal.jsonl").exists()),
+                        ("budget_exceeded", 0, False),
+                    )
 
     @unittest.skipUnless(HAS_SDKS, "provider SDKs unavailable; install requirements-providers.txt --require-hashes")
     def test_credit_review_rechecks_the_latest_journal(self):
@@ -456,6 +462,46 @@ class LegacyJournalTests(unittest.TestCase):
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_compare_requires_typed_segments_and_explicit_heading_boundaries(self):
+        from automation.credit.audit import compare_page
+        from automation.render import render_source
+
+        rev = "a" * 40
+        source = dict(ref="roles", kind="git", repository=fixture.REPOSITORY, revision=rev,
+                      path="roles.ts", start_line=1)
+        bundle = dict(target_doc_id="features/stable", bundle_id="stable", revision=rev, sources=[source])
+        cited = render_source(source)
+        review = {"verdicts": [
+            {"section_index": 0, "claim_index": 0, "verdict": "verified", "source_refs": ["roles"]},
+        ]}
+        component = '<TraceLayer layer="api" />'
+        cases = (
+            ("inline code", f"## Admin\n\n- {component} Can update records. {cited}",
+             f"## Admin\n\n- `{component}` Can update records. {cited}",
+             f"Admin: {component} Can update records.",
+             {"headings": ["## Admin"], "labels": [],
+              "body": [["component", component], ["text", " Can update records."]]}),
+            ("nested heading", f"## Admin: Support\n\n- Can update records. {cited}",
+             f"## Admin\n\n### Support\n\n- Can update records. {cited}",
+             "Admin: Support: Can update records.",
+             {"headings": ["## Admin: Support"], "labels": [], "body": [["text", "Can update records."]]}),
+        )
+        for name, exact, collision, ambiguous, context in cases:
+            exact_parsed, collision_parsed = extract_mdx([exact, collision])
+            for page, parsed, claim_text, expected in (
+                (collision, collision_parsed, ambiguous, ["unsupported"]),
+                (collision, collision_parsed, "claim-context " + json.dumps(context), ["unsupported"]),
+                (exact, exact_parsed, "claim-context " + json.dumps(context), []),
+            ):
+                with self.subTest(case=name, claim_text=claim_text, expected=expected):
+                    proposal = dict(doc_id="features/stable", bundle_id="stable", title="Fixture", status="draft",
+                                    source_revision=rev, unknowns=[], review_required=True,
+                                    sections=[{"heading": "Claims", "claims": [
+                                        {"text": claim_text, "source_refs": ["roles"]},
+                                    ]}])
+                    actions = compare_page(page, parsed, proposal, review, bundle=bundle)
+                    self.assertEqual([action["reason"] for action in actions], expected)
+
     def test_compare_preserves_role_headings_and_rendered_qualifiers(self):
         from automation.credit.audit import compare_page
         from automation.render import render_source
@@ -465,7 +511,9 @@ class ComparisonTests(unittest.TestCase):
                       path="roles.ts", start_line=1)
         bundle = dict(target_doc_id="features/stable", bundle_id="stable", revision=rev, sources=[source])
         cited = render_source(source)
-        supported_text = 'Admin: <TraceLayer layer="api" /> Can update records.'
+        context = {"headings": ["## Admin"], "labels": [],
+                   "body": [["component", '<TraceLayer layer="api" />'], ["text", " Can update records."]]}
+        supported_text = "claim-context " + json.dumps(context)
         proposal = dict(doc_id="features/stable", bundle_id="stable", title="Fixture", status="draft",
                         source_revision=rev, unknowns=[], review_required=True,
                         sections=[{"heading": "Claims", "claims": [{"text": supported_text, "source_refs": ["roles"]}]}])
@@ -485,7 +533,8 @@ class ComparisonTests(unittest.TestCase):
             compare_page(page, parsed, proposal, review)
         jsx_page = page.replace("## Admin", "<h2>Admin</h2>").replace("## Viewer", "<h2>Viewer</h2>")
         parsed, = extract_mdx([jsx_page])
-        jsx_claim = {"text": supported_text.replace("Admin:", "<h2>Admin</h2>:"), "source_refs": ["roles"]}
+        jsx_claim = {"text": "claim-context " + json.dumps(dict(context, headings=["<h2>Admin</h2>"])),
+                     "source_refs": ["roles"]}
         jsx_proposal = dict(proposal, sections=[{"heading": "Claims", "claims": [jsx_claim]}])
         actions = compare_page(jsx_page, parsed, jsx_proposal, review, bundle=bundle)
         self.assertEqual([item["line"] for item in actions], [4, 8])
@@ -502,10 +551,11 @@ class ComparisonTests(unittest.TestCase):
         cited = render_source(src)
         other = render_source(another)
         supported = f"- **Reads** `first`. {cited}"
+        context = {"headings": [], "labels": [], "body": [["text", "Reads "], ["code", "first"], ["text", "."]]}
         page = f"{supported}\n- Writes first. {cited}\n- Reads first. {cited} {other}\n- Reads first. {other}\n"
         proposal = dict(doc_id="features/stable", bundle_id="stable", title="Fixture", status="draft",
                         source_revision=rev, unknowns=[], review_required=True, sections=[{"heading": "Claims", "claims": [
-            {"text": "Reads first.", "source_refs": ["first"]},
+            {"text": "claim-context " + json.dumps(context), "source_refs": ["first"]},
             {"text": "Writes first.", "source_refs": ["first"]},
             {"text": "Unknown behavior.", "source_refs": ["first"]},
             {"text": "Blocked behavior.", "source_refs": ["first"]},
@@ -525,6 +575,12 @@ class ComparisonTests(unittest.TestCase):
         clean_proposal = dict(proposal, sections=[{"heading": "Claims", "claims": proposal["sections"][0]["claims"][:1]}])
         clean_review = {"verdicts": review["verdicts"][:1]}
         self.assertEqual(compare_page(supported, parsed, clean_proposal, clean_review, bundle=bundle), [])
+        prose = supported.replace("`first`", "first")
+        prose_parsed, = extract_mdx([prose])
+        prose_proposal = dict(clean_proposal, sections=[{"heading": "Claims", "claims": [
+            {"text": "Reads first.", "source_refs": ["first"]},
+        ]}])
+        self.assertEqual(compare_page(prose, prose_parsed, prose_proposal, clean_review, bundle=bundle), [])
         incomplete = {"verdicts": [dict(clean_review["verdicts"][0], source_refs=[])]}
         actions = compare_page(supported, parsed, clean_proposal, incomplete, bundle=bundle)
         self.assertEqual([item["reason"] for item in actions], ["unsupported"])

@@ -41,6 +41,14 @@ def amount(value):
     return number
 
 
+def run_reserved_usd(history, job_kind, owner):
+    return sum(
+        (amount(entry["estimated_usd"]) for entry in history.values()
+         if entry["job_kind"] == job_kind and entry.get("reservation_owner") == owner),
+        Decimal(0),
+    )
+
+
 def read_prices(root):
     return vc.read_json(root / "automation/policy/pricing.json")
 

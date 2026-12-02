@@ -12,7 +12,7 @@ from automation.sync.draft import PROVIDERS, call_estimate, limits, trusted_mani
 from automation.sync.evidence import Evidence, bundles_in, canonical_json, read_impact
 from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import (
-    Budget, amount, find_entry, journal_entry, journal_history, now, remote_journal_tip, reservation_owner,
+    Budget, find_entry, journal_entry, journal_history, now, remote_journal_tip, reservation_owner, run_reserved_usd,
 )
 from automation.sync.publish import Runner
 from automation.sync.publish_journal import append_to_branch
@@ -41,8 +41,7 @@ def reserve(run_dir, root, *, review_key_present, platform=None, runner=None, sp
     reserved = Decimal(0)
     if cap is not None:
         # Re-running the reserve step must account for reservations it already made.
-        reserved += sum(amount(entry["estimated_usd"]) for entry in history.values()
-                        if entry["job_kind"] == spec.job_kind and entry.get("reservation_owner") == owner)
+        reserved = run_reserved_usd(history, spec.job_kind, owner)
     remaining = dict.fromkeys(PROVIDERS, limit)
     for doc in impact["documents"]:
         if not spec.accepts(doc):

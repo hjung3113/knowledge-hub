@@ -1,6 +1,7 @@
 """Build pinned audit inputs and compare model findings with published claims."""
 
 from collections import defaultdict
+import json
 import os
 import re
 import shutil
@@ -21,7 +22,7 @@ from automation.sync.model_output import validate_proposal
 from automation.sync.page_evidence import PageSource
 from automation.sync.pages import document_slug
 from scripts.source_refs import defining_git, git_fields, git_ref_key
-from scripts.validate_docs import literal_attributes, starts_claim
+from scripts.validate_docs import JSX_NODES, literal_attributes, starts_claim
 
 
 def excerpt_path(run_dir, doc):
@@ -182,37 +183,88 @@ def normalize_text(text):
     return " ".join(text.split())
 
 
-def claim_text(page, node):
+CONTEXT_PREFIX = "claim-context "
+
+
+def claim_segments(page, node):
     kind = node["type"]
     name = node.get("name")
     if name in {"SourceRef", "EvidenceStatus"}:
-        return ""
+        return
     if kind in {"text", "inlineCode"}:
-        return node["value"]
-    if kind == "break":
-        return " "
-    if kind not in {"paragraph", "heading", "listItem", "tableRow", "tableCell", "strong", "emphasis"}:
-        return page.resolved_text(node)[0]
-    children = (child for child in node.get("children", ()) if not starts_claim(child))
-    separator = " | " if kind == "tableRow" else " " if kind == "listItem" else ""
-    return separator.join(claim_text(page, child) for child in children)
+        yield ("text" if kind == "text" else "code"), node["value"]
+    elif kind == "break":
+        yield "text", " "
+    elif kind in {"paragraph", "heading", "listItem", "tableRow", "tableCell", "strong", "emphasis"}:
+        for index, child in enumerate(child for child in node.get("children", ()) if not starts_claim(child)):
+            if index and kind == "tableRow":
+                yield "cell-boundary", " | "
+            elif index and kind == "listItem":
+                yield "block-boundary", " "
+            yield from claim_segments(page, child)
+    else:
+        yield ("component" if kind in JSX_NODES else kind), page.resolved_text(node)[0]
+
+
+def body_segments(page, claim):
+    body = []
+    for kind, value in claim_segments(page, claim):
+        if kind == "text":
+            if body and body[-1][0] == "text":
+                value = body.pop()[1] + value
+            value = re.sub(r"\s+", " ", value)
+        body.append((kind, value))
+    if body and body[0][0] == "text":
+        body[0] = ("text", body[0][1].lstrip())
+    if body and body[-1][0] == "text":
+        body[-1] = ("text", body[-1][1].rstrip())
+    return [(kind, value) for kind, value in body if kind != "text" or value]
+
+
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("duplicate claim context field")
+    return fields
+
+
+def proposal_claim_key(text):
+    if not text.startswith(CONTEXT_PREFIX):
+        return "plain", normalize_text(text)
+    try:
+        context = json.loads(text.removeprefix(CONTEXT_PREFIX), object_pairs_hook=unique_fields)
+        return "context", canonical_json(context)
+    except (ValueError, RecursionError):
+        return None
 
 
 def qualified_claim(page, claim, nodes):
-    body = normalize_text(claim_text(page, claim))
+    body = body_segments(page, claim)
     context, (_, claim_links), _ = page.claim_identity(claim, nodes[0])
     path, headings = context
+    # Raw, separately bounded headings and labels retain their Markdown/MDX syntax.
+    labels = [(kind, role, *resolved) for kind, _, label, enclosing in path
+              for role, resolved in (("label", label), ("enclosing", enclosing)) if resolved]
     qualifiers = [re.sub(r"\s+#+$", "", re.sub(r"^#{1,6}\s+", "", text))
                   for _, (text, _), _ in headings]
-    labels = [resolved for _, _, label, enclosing in path for resolved in (label, enclosing) if resolved]
-    qualifiers.extend(text for text, _ in labels)
+    qualifiers.extend(text for _, _, text, _ in labels)
+    body_text = normalize_text("".join(value for _, value in body))
+    text = normalize_text(": ".join((*qualifiers, body_text))) if body_text else ""
     # The approval identity includes wrapper hashes and resolved link targets.
-    # A plain proposal string cannot bind those independently.
+    # The proposal representation cannot bind those independently.
     comparable = (all(page.contexts[id(node)] == context for node in nodes)
                   and not any(scope for _, scope, _, _ in path)
-                  and not claim_links and not any(links for _, links in labels)
+                  and not claim_links and not any(links for _, _, _, links in labels)
                   and not any(links for _, (_, links), _ in headings))
-    return normalize_text(": ".join((*qualifiers, body))) if body else "", comparable
+    if not comparable:
+        return text, None
+    if not headings and not labels and len(body) == 1 and body[0][0] == "text":
+        return text, ("plain", body_text)
+    return text, ("context", canonical_json({
+        "headings": [raw for _, (raw, _), _ in headings],
+        "labels": [(kind, role, raw) for kind, role, raw, _ in labels],
+        "body": body,
+    }))
 
 
 def compare_page(page_text, parsed, proposal, review, *, bundle):
@@ -231,8 +283,9 @@ def compare_page(page_text, parsed, proposal, review, *, bundle):
             })
         elif state == "verified" and set(verdict["source_refs"]) == set(claim["source_refs"]):
             keys = frozenset(ref_keys.get(ref) for ref in claim["source_refs"])
-            if keys and None not in keys:
-                verified.add((normalize_text(claim["text"]), keys))
+            key = proposal_claim_key(claim["text"])
+            if key is not None and keys and None not in keys:
+                verified.add((key, keys))
 
     page = PageSource(page_text, parsed, jsx_headings=True)
     citations = defaultdict(list)
@@ -249,11 +302,11 @@ def compare_page(page_text, parsed, proposal, review, *, bundle):
         nodes[key].append(element)
     actions = []
     for key, claim in claims.items():
-        text, comparable = qualified_claim(page, claim, nodes[key])
+        text, claim_key = qualified_claim(page, claim, nodes[key])
         refs = citations[key]
         if not text:
             continue
-        identity = (text, frozenset(source_ref_key(fields) for fields in refs))
-        if not comparable or identity not in verified:
+        identity = (claim_key, frozenset(source_ref_key(fields) for fields in refs))
+        if identity not in verified:
             actions.append({"reason": "unsupported", "text": text, "source_refs": refs, "line": claim["line"]})
     return actions + sorted(proposal_actions, key=lambda item: (item["section_index"], item["claim_index"]))
