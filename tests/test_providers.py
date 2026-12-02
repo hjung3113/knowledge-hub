@@ -21,8 +21,8 @@ from automation.providers.anthropic_client import draft_proposal
 from automation.providers.openai_client import review_claims
 from automation.providers.transport import Exchange, provider_client, replay_fixture
 from automation.sync.artifacts import input_hash, managed_path, write_json
-from automation.sync.draft import draft, main as draft_main
-from automation.sync.evidence import digest, manifest_digest
+from automation.sync.draft import call_estimate, checked_payload, draft, main as draft_main
+from automation.sync.evidence import bundles_in, canonical_json, digest, manifest_digest, read_impact
 from automation.providers import Usage
 from automation.sync.journal import (
     Budget, amount, read_prices, usage_cost, branch_entries, cycle_start, journal_history, local_entries, now, remote_journal_tip,
@@ -356,6 +356,23 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(self.replay.calls, [])
         self.assertFalse((denied / "draft/journal.jsonl").exists())
         self.assertEqual(sync_fixture.git(self.remote, "branch", "--list", "sync-journal"), "")
+
+    def test_stage_the_reserve_step_could_not_afford_reports_budget_exceeded(self):
+        # Settled calls cost less than their reservations; the reason must still name the budget.
+        impact = read_impact(self.run)
+        doc = next(item for item in impact["documents"] if item["doc_id"] == "features/review")
+        payload, _ = checked_payload(self.run, self.hub, impact, self.trusted, doc, bundles_in(self.run, impact)[doc["doc_id"]])
+        data = canonical_json(payload)
+        with patch.dict(os.environ, SETTINGS, clear=True):
+            prices = Budget(self.hub, {})
+            draft_cost = call_estimate(self.hub, prices, "draft", data)[2]
+            review_cost = call_estimate(self.hub, prices, "review", data, review_upper_bound=True)[2]
+        cap = draft_cost + review_cost / 2
+        result = self.run_draft(settings=dict(SETTINGS, DEV_SPEND_CAP_USD=str(cap)))
+        self.assertEqual(self.replay.calls, ["anthropic"])
+        settled = sum(amount(entry["estimated_usd"]) for entry in local_entries(self.run / "draft/journal.jsonl").values())
+        self.assertLessEqual(settled + review_cost, cap)
+        self.assertEqual(result["documents"]["features/review"]["review"], "budget_exceeded")
 
     def test_unknown_model_and_review_budget_make_no_provider_call_for_that_stage(self):
         result = self.run_draft(settings=dict(SETTINGS, ANTHROPIC_MODEL="unknown-model"))

@@ -169,6 +169,8 @@ class DraftRun:
         self.remote = journal_history(root, self.tip)
         self.entries = self.remote.copy()
         self.budget = Budget(root, self.entries)
+        # The journal as the reserve step left it, before this run settled any call.
+        self.reserved_budget = Budget(root, self.remote)
         for key, entry in self.local.items():
             prior = self.remote.get(key)
             if prior is None or (prior != entry and not settles(prior, entry, self.budget.prices)):
@@ -218,7 +220,7 @@ class DraftRun:
             bound = estimate
             if stage == "review":
                 _, _, bound = call_estimate(self.root, self.budget, stage, raw, review_upper_bound=True)
-            reason = ("reservation_unconfirmed" if self.budget.allows(provider, bound, now().date())
+            reason = ("reservation_unconfirmed" if self.reserved_budget.allows(provider, bound, now().date())
                       else "budget_exceeded")
             return None, reason
         reserve = amount(reservation["estimated_usd"])
