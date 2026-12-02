@@ -1295,11 +1295,11 @@
       "repository": "hjung3113/analytics-platform",
       "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
       "classification": "public",
-      "locator": "platform/improvement-items/src/endpoints.ts#L49-L61",
-      "content_hash": "sha256:f5120aca305011b0461b984f5907bd2775f07896c0713f8ad9fa91e30b5888c9",
+      "locator": "platform/improvement-items/src/endpoints.ts#L49-L67",
+      "content_hash": "sha256:9ebdaa4e4d3dda9f322509b743cf51803d57a191c882d4f1c0bc352c18a4f12d",
       "path": "platform/improvement-items/src/endpoints.ts",
       "start_line": 49,
-      "end_line": 61
+      "end_line": 67
     },
     {
       "ref": "registry-343-351",
@@ -2983,6 +2983,90 @@
       "path": "apps/platform-api/src/index.ts",
       "start_line": 172,
       "end_line": 186
+    },
+    {
+      "ref": "platform-web-menus-improvement-import",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "apps/platform-web/src/menus.ts#L43-L43",
+      "content_hash": "sha256:1bb1df54fb0d51e8a97af0dbabb3aa1f018e13ac2353be791ac1e74c7a28e97e",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 43,
+      "end_line": 43
+    },
+    {
+      "ref": "platform-web-menus-improvement-spread",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "apps/platform-web/src/menus.ts#L154-L154",
+      "content_hash": "sha256:89bc63504f692d991c7615fbb6b690028fa77447b79884255d6c5fc1c53bc458",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 154,
+      "end_line": 154
+    },
+    {
+      "ref": "platform-web-menus-registry",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "apps/platform-web/src/menus.ts#L194-L198",
+      "content_hash": "sha256:1ee461d824132e1d4c9981f64ecc9069f6d54ac73c4da0c98c387444de8aaa06",
+      "path": "apps/platform-web/src/menus.ts",
+      "start_line": 194,
+      "end_line": 198
+    },
+    {
+      "ref": "platform-web-declarations-import",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "apps/platform-web/src/main.tsx#L28-L28",
+      "content_hash": "sha256:303117b69f87457ee5f284430155b687320d4e8b70432a40236fa1d3e28c1b0e",
+      "path": "apps/platform-web/src/main.tsx",
+      "start_line": 28,
+      "end_line": 28
+    },
+    {
+      "ref": "platform-web-start-app-host",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "apps/platform-web/src/main.tsx#L44-L47",
+      "content_hash": "sha256:6bf3882e524fdf77fcfe49f9cfbc7fa3bf6e92081d876138c60b3d5cac1266d8",
+      "path": "apps/platform-web/src/main.tsx",
+      "start_line": 44,
+      "end_line": 47
+    },
+    {
+      "ref": "app-host-start-builds-registry",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "packages/host/app-host/src/start.tsx#L19-L24",
+      "content_hash": "sha256:99c7c1584c82a8b56643df3d6c0210a5d7f694c07abf27bc914ae4d042b60cd1",
+      "path": "packages/host/app-host/src/start.tsx",
+      "start_line": 19,
+      "end_line": 24
+    },
+    {
+      "ref": "app-host-build-registry",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "packages/host/app-host/src/build-registry.ts#L10-L12",
+      "content_hash": "sha256:1794c581b43566c5d8563e8efdbc3f864c06d91318beb3d7a0b4f69e8e563e23",
+      "path": "packages/host/app-host/src/build-registry.ts",
+      "start_line": 10,
+      "end_line": 12
     }
   ]
 }
