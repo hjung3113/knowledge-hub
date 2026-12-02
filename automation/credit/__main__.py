@@ -47,10 +47,15 @@ def read_history(root, journal_file):
 
 def plan(root, platform, run_dir, journal_file):
     check_location(run_dir, allow_missing=True, directory=True)
+    # Normalize lexically so `missing/..` is never created later, and use this path for every check and write.
+    run_dir = Path(os.path.abspath(run_dir))
+    check_location(run_dir, allow_missing=True, directory=True)
     resolved_run = run_dir.resolve()
+    # Protect whole checkouts: git accepts a subdirectory and works on its enclosing top level.
+    checkouts = [Path(git(checkout, "rev-parse", "--show-toplevel").strip()) for checkout in (root, platform)]
     # Compare directory identities so alternate casing on a case-insensitive volume is refused too.
     if any(parent.exists() and parent.samefile(checkout)
-           for checkout in (root, platform) if checkout.exists()
+           for checkout in checkouts
            for parent in (resolved_run, *resolved_run.parents)):
         raise ValueError("run directory must be outside both checkouts")
     if run_dir.exists() and any(run_dir.iterdir()):

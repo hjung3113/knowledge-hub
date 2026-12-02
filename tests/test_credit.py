@@ -274,6 +274,25 @@ class CLITests(unittest.TestCase):
         self.assertEqual(list(empty.iterdir()), [])
         self.assertEqual([path.name for path in occupied.iterdir()], ["keep"])
 
+        # A missing parent followed by `..` must not leave that parent behind inside a checkout.
+        missing = setup.hub / "missing"
+        # A platform argument below its checkout root must still protect the whole checkout.
+        subdir = setup.repo / "sub"
+        subdir.mkdir()
+        cases = [(setup.repo, missing / ".." / "inside-run", True),
+                 (setup.repo, missing / ".." / ".." / "outside-run", False),
+                 (subdir, setup.repo / "sibling-run", True)]
+        for platform, run, refused in cases:
+            with self.subTest(platform=platform, run=run):
+                with (patch.dict(os.environ, env, clear=True), contextlib.redirect_stderr(io.StringIO()),
+                      contextlib.redirect_stdout(io.StringIO())):
+                    result = main(["--hub-root", str(setup.hub), "--platform-repo", str(platform),
+                                   "--run-dir", str(run), "--dry-run", "--journal-file", str(journal)])
+                self.assertFalse(missing.exists())
+                if refused:
+                    self.assertEqual(result, 2)
+                    self.assertFalse(Path(os.path.normpath(run)).exists())
+
     def test_dry_run_selects_committed_specs_while_daily_inspection_reads_local_edits(self):
         from automation.sync.inspect import inspect
 
