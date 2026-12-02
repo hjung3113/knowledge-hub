@@ -54,7 +54,7 @@ The publish job validates the artifact and runs all gates before it can push. It
 
 ## Access control before deploying to a team
 
-The scaffold provides **no authentication**. The chosen setup is a static export on Cloudflare Pages behind Cloudflare Access with an email allowlist (D4); the owner sets up the account. Until Access is verified, no internal material is deployed. A private GitHub repo does not make the deployed URL private.
+The scaffold provides **no authentication**. The chosen setup is a static export on an in-house server that the owner runs (D4, 2026-12-02). Until its access control is verified, no internal material is deployed. A private GitHub repo does not make the deployed URL private.
 
 Split personal vs team vs public publication audience. No cross-workspace document fetching by default.
 
@@ -68,5 +68,5 @@ Split personal vs team vs public publication audience. No cross-workspace docume
 | AFFiNE read-only MCP | No; optional and deferred |
 | Claude/OpenAI document jobs | Implemented with synthetic and reviewed live SDK replay and an append-only usage journal. Enabled by repository variable. Billing reconciliation pending |
 | GitHub documentation PR bot | Deterministic inspect and gated publish implemented. Live schedule and GitHub PR creation await verification on the default branch. |
-| Auth / deployment | No; Cloudflare Pages + Access chosen (D4), static export verified locally, owner setup pending |
+| Auth / deployment | No; in-house static hosting chosen (D4), static export verified locally, owner setup pending |
 

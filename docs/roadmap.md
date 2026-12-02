@@ -18,7 +18,7 @@ Priority is measured by verified documentation quality.
 - [x] LikeC4 client embed (generated React component, client-only) and Mermaid render spike on two hand-written sample pages. Light/dark and static export verified locally (`output: 'export'`, D4).
 - [x] Add the nine Epic §1 portal entries, light/dark evidence and trace tokens, allowlisted SourceRef and revision components, and automatic page provenance.
 - [x] Research and recommend a `platform-api` feature for the P1 slice (D7): **Finding**, screen `/flow/findings` with three endpoints, runner-up Task. [Slice research](research/p1-slice-candidates.md)
-- [ ] Configure a protected Cloudflare Pages preview with Cloudflare Access email allowlisting before serving internal docs (D4). Waiting on the owner's account setup.
+- [ ] Serve the static export from the owner's in-house host and verify its access control before serving internal docs (D4, 2026-12-02; replaces the Cloudflare Pages + Access plan). Waiting on the owner's host setup.
 - [x] Choose the least-privilege trigger and check its trust separation offline: a pull-based scheduled workflow in this repository ([ADR-0004](decisions/0004-daily-sync-trigger.md)), with `scripts/check_workflows.py` enforcing triggers, per-job permissions, secrets and action pins on synthetic and real workflows. The live run is P1 (D2).
 
 Exit gate — The local preview and offline checks pass, the diagram spike checks static export, and product claims have reviewable evidence. Protected preview waits on owner setup and access checks.
