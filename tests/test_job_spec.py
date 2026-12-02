@@ -131,7 +131,7 @@ class JobSpecTests(unittest.TestCase):
 
     def test_second_job_uses_its_own_journal_and_batch_branches(self):
         toy = replace(DOCS_SYNC, job_kind="manual", job_id_prefix="toy", batch_ref_prefix="toy/",
-                      branch_format="toy/audit-{date}")
+                      branch_format="toy/audit-{date}", enablement=lambda operation: True)
         key = (
             "toy:daf4d4697e5838182967a012ceaa2541aee473c0c9e4ef7b23c9d43a7ecbe1f2:"
             "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc:draft"

@@ -19,6 +19,9 @@ from automation.sync.publish_journal import append_to_branch
 
 
 def reserve(run_dir, root, *, review_key_present, platform=None, runner=None, spec=DOCS_SYNC):
+    if not spec.enabled("reserve"):
+        return
+    review_key_present = review_key_present and spec.enabled("reserve_review")
     impact = read_impact(run_dir)
     expected = trusted_manifest(root, impact, platform)
     owner = reservation_owner()

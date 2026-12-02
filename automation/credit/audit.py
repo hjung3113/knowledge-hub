@@ -1,6 +1,8 @@
 """Build pinned audit inputs and compare model findings with published claims."""
 
 from collections import defaultdict
+import os
+import re
 import shutil
 from types import MappingProxyType
 
@@ -56,6 +58,20 @@ def cited_payload(evidence, doc, bundle):
     return payload_from_excerpts(evidence, doc, bundle, git_text)
 
 
+def credit_enabled(operation):
+    if os.environ.get("SPARE_CREDIT_ENABLED") != "true" or os.environ.get("EXTERNAL_LLM_ENABLED") != "true":
+        return False
+    if operation in {"reserve", "reserve_review", "settle"}:
+        return os.environ.get("SYNC_ANTHROPIC_KEY_PRESENT") == "true" and (
+            operation != "reserve_review" or os.environ.get("SYNC_OPENAI_KEY_PRESENT") == "true"
+        )
+    if operation in {"draft", "review"}:
+        return bool(os.environ.get("ANTHROPIC_API_KEY") and (
+            operation == "draft" or os.environ.get("OPENAI_API_KEY")
+        ))
+    return False
+
+
 CREDIT_AUDIT = JobSpec(
     job_kind="credit_use",
     job_id_prefix="credit",
@@ -70,6 +86,9 @@ CREDIT_AUDIT = JobSpec(
     batch_ref_prefix="docs-audit/",
     branch_format="docs-audit/{date}",
     run_usd_cap=lambda: run_limits()[1],
+    enablement=credit_enabled,
+    recheck_send_budget=True,
+    open_branches_env="CREDIT_AUDIT_OPEN_BRANCHES_FILE",
 )
 
 
@@ -146,7 +165,7 @@ def source_ref_key(fields):
 
 def bundle_ref_keys(bundle):
     keys = {}
-    for source in (bundle or {}).get("sources", ()):
+    for source in bundle["sources"]:
         if source["kind"] == "git":
             fields = git_fields(source)
         elif source["kind"] == "storybook":
@@ -163,24 +182,42 @@ def normalize_text(text):
     return " ".join(text.split())
 
 
-def claim_text(node):
-    if node["type"] in {"text", "inlineCode"}:
+def claim_text(page, node):
+    kind = node["type"]
+    name = node.get("name")
+    if name in {"SourceRef", "EvidenceStatus"}:
+        return ""
+    if kind in {"text", "inlineCode"}:
         return node["value"]
+    if kind == "break":
+        return " "
+    if kind not in {"paragraph", "heading", "listItem", "tableRow", "tableCell", "strong", "emphasis"}:
+        return page.resolved_text(node)[0]
     children = (child for child in node.get("children", ()) if not starts_claim(child))
-    separator = " " if node["type"] in {"tableRow", "listItem"} or node.get("name") == "details" else ""
-    return separator.join(claim_text(child) for child in children)
+    separator = " | " if kind == "tableRow" else " " if kind == "listItem" else ""
+    return separator.join(claim_text(page, child) for child in children)
 
 
-def compare_page(page_text, parsed, proposal, review, *, bundle=None):
-    """Match visible claim text (whitespace collapsed) and the entire SourceRef set.
+def qualified_claim(page, claim, nodes):
+    body = normalize_text(claim_text(page, claim))
+    context, (_, claim_links), _ = page.claim_identity(claim, nodes[0])
+    path, headings = context
+    qualifiers = [re.sub(r"\s+#+$", "", re.sub(r"^#{1,6}\s+", "", text))
+                  for _, (text, _), _ in headings]
+    labels = [resolved for _, _, label, enclosing in path for resolved in (label, enclosing) if resolved]
+    qualifiers.extend(text for text, _ in labels)
+    # The approval identity includes wrapper hashes and resolved link targets.
+    # A plain proposal string cannot bind those independently.
+    comparable = (all(page.contexts[id(node)] == context for node in nodes)
+                  and not any(scope for _, scope, _, _ in path)
+                  and not claim_links and not any(links for _, links in labels)
+                  and not any(links for _, (_, links), _ in headings))
+    return normalize_text(": ".join((*qualifiers, body))) if body else "", comparable
 
-    Only a verified verdict citing every proposal ref can support a claim. The
-    matching pinned bundle resolves opaque proposal IDs to Git or Storybook
-    coordinates. Unresolved refs provide no match. Use validated proposal and
-    review artifacts from the draft stage.
-    """
-    if bundle is not None:
-        validate_proposal(proposal, bundle)
+
+def compare_page(page_text, parsed, proposal, review, *, bundle):
+    """Match a qualified page occurrence against a verified claim and its entire SourceRef set."""
+    validate_proposal(proposal, bundle)
     ref_keys = bundle_ref_keys(bundle)
     verified, proposal_actions = set(), []
     for verdict in review["verdicts"]:
@@ -197,8 +234,9 @@ def compare_page(page_text, parsed, proposal, review, *, bundle=None):
             if keys and None not in keys:
                 verified.add((normalize_text(claim["text"]), keys))
 
-    page = PageSource(page_text, parsed)
+    page = PageSource(page_text, parsed, jsx_headings=True)
     citations = defaultdict(list)
+    nodes = defaultdict(list)
     claims = {}
     approvals = page.claim_approvals()
     for claim, element in page.elements():
@@ -206,14 +244,16 @@ def compare_page(page_text, parsed, proposal, review, *, bundle=None):
             citations[id(claim)].append(literal_attributes(element))
         elif id(element) not in approvals:
             continue
-        claims[id(claim)] = claim
+        key = id(claim)
+        claims[key] = claim
+        nodes[key].append(element)
     actions = []
     for key, claim in claims.items():
-        text = normalize_text(claim_text(claim))
+        text, comparable = qualified_claim(page, claim, nodes[key])
         refs = citations[key]
         if not text:
             continue
         identity = (text, frozenset(source_ref_key(fields) for fields in refs))
-        if identity not in verified:
+        if not comparable or identity not in verified:
             actions.append({"reason": "unsupported", "text": text, "source_refs": refs, "line": claim["line"]})
     return actions + sorted(proposal_actions, key=lambda item: (item["section_index"], item["claim_index"]))

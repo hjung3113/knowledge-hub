@@ -105,13 +105,10 @@ def main(argv=None):
     commands.add_parser("draft", parents=[shared], help="Draft and review using confirmed reservations")
     args = parser.parse_args(argv)
     command = args.command
-    if not getattr(args, "dry_run", False) and os.environ.get("SPARE_CREDIT_ENABLED") != "true":
-        return 0
-    if command != "plan" and os.environ.get("EXTERNAL_LLM_ENABLED") != "true":
-        return 0
-    if command == "reserve" and os.environ.get("SYNC_ANTHROPIC_KEY_PRESENT") != "true":
-        return 0
-    if command == "draft" and not os.environ.get("ANTHROPIC_API_KEY"):
+    if command == "plan":
+        if not args.dry_run and os.environ.get("SPARE_CREDIT_ENABLED") != "true":
+            return 0
+    elif not CREDIT_AUDIT.enabled(command):
         return 0
 
     try:
@@ -121,7 +118,7 @@ def main(argv=None):
             summary = plan(root, args.platform_repo.resolve(), run_dir, journal_file)
             print(json.dumps(summary, allow_nan=False))
         elif command == "reserve":
-            reserve(run_dir, root, review_key_present=os.environ.get("SYNC_OPENAI_KEY_PRESENT") == "true",
+            reserve(run_dir, root, review_key_present=CREDIT_AUDIT.enabled("reserve_review"),
                     spec=CREDIT_AUDIT)
         else:
             result = draft(run_dir, root, spec=CREDIT_AUDIT)

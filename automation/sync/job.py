@@ -23,6 +23,20 @@ class JobSpec:
     batch_ref_prefix: str
     branch_format: str
     run_usd_cap: Callable[[], Decimal] | None = None
+    enablement: Callable[[str], bool] | None = None
+    recheck_send_budget: bool = False
+    open_branches_env: str | None = None
+
+    def enabled(self, operation):
+        return self is DOCS_SYNC or (self.enablement is not None and self.enablement(operation))
+
+    @property
+    def result_namespace(self):
+        return "" if self.job_id_prefix == "sync" else self.job_id_prefix
+
+    @property
+    def draft_directory(self):
+        return f"{self.result_namespace}-draft" if self.result_namespace else "draft"
 
     def accepts(self, doc):
         return doc["decision"] == self.document_decision
@@ -43,4 +57,5 @@ DOCS_SYNC = JobSpec(
     document_limit=lambda: min(int(os.environ.get("SYNC_MAX_DOCS_PER_RUN") or 3), 3),
     batch_ref_prefix="docs-sync/",
     branch_format="docs-sync/{date}",
+    open_branches_env="DOCS_SYNC_OPEN_BRANCHES_FILE",
 )

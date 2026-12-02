@@ -3,7 +3,7 @@
 import argparse
 from dataclasses import replace
 from pathlib import Path
-from decimal import InvalidOperation
+from decimal import Decimal, InvalidOperation
 import os
 import re
 import subprocess
@@ -116,9 +116,14 @@ def checked_payload(run_dir, root, impact, expected, doc, bundle):
     return evidence.checked_payload(doc, bundle, DOCS_SYNC.payload)
 
 
-def artifact_names(impact, doc):
+def proposal_directory(spec):
+    directory = ATLAS / "proposals"
+    return directory / spec.result_namespace if spec.result_namespace else directory
+
+
+def artifact_names(impact, doc, *, spec=DOCS_SYNC):
     stem = f"{impact['batch_date']}-{document_slug(doc['doc_id'])}"
-    return tuple(ATLAS / "proposals" / f"{stem}{suffix}.json"
+    return tuple(proposal_directory(spec) / f"{stem}{suffix}.json"
                  for suffix in ("", ".review", ".receipt"))
 
 
@@ -126,7 +131,7 @@ def batch_refs(root, *, spec=DOCS_SYNC):
     prefix = "refs/remotes/origin/"
     default = prefix + os.environ.get("HUB_DEFAULT_BRANCH", "main")
     refs = [default] if git(root, "show-ref", "--verify", "--quiet", default, check=False) == 0 else ["HEAD"]
-    if path := os.environ.get("DOCS_SYNC_OPEN_BRANCHES_FILE"):
+    if spec.open_branches_env and (path := os.environ.get(spec.open_branches_env)):
         branches = Path(path).read_text(encoding="utf-8").splitlines()
     else:
         branches = [ref.removeprefix(prefix) for ref in git(
@@ -137,14 +142,16 @@ def batch_refs(root, *, spec=DOCS_SYNC):
     return refs
 
 
-def read_batch_results(root, refs, impact, doc):
+def read_batch_results(root, refs, impact, doc, *, spec=DOCS_SYNC):
     slug = document_slug(doc["doc_id"])
+    directory = proposal_directory(spec).as_posix()
+    pattern = re.compile(rf"{re.escape(directory)}/\d{{4}}-\d{{2}}-\d{{2}}-{re.escape(slug)}\.receipt\.json")
     for ref in refs:
         if git(root, "rev-parse", "--verify", ref, check=False):
             continue
-        paths = git(root, "ls-tree", "-r", "--name-only", ref, "--", "atlas/proposals").splitlines()
+        paths = git(root, "ls-tree", "-r", "--name-only", ref, "--", directory).splitlines()
         for path in reversed(paths):
-            if re.fullmatch(rf"atlas/proposals/\d{{4}}-\d{{2}}-\d{{2}}-{re.escape(slug)}\.receipt\.json", path):
+            if pattern.fullmatch(path):
                 receipt = read_ref_json(root, ref, Path(path))
                 if isinstance(receipt, dict) and receipt.get("input_hash") == impact["input_hash"]:
                     stem = path.removesuffix(".receipt.json")
@@ -168,7 +175,7 @@ class DraftRun:
         self.run_dir, self.expected = run_dir, expected
         self.root, self.impact, self.keys = root, impact, keys
         self.owner = reservation_owner()
-        self.out = run_dir / "draft"
+        self.out = run_dir / spec.draft_directory
         self.journal = self.out / "journal.jsonl"
         self.local = local_entries(self.journal)
         self.tip = remote_journal_tip(root)
@@ -241,15 +248,24 @@ class DraftRun:
             or reservation["sensitivity"] != sensitivity or amount(float(estimate)) > reserve
         ):
             return None, "reservation_unconfirmed"
-        self.keep(reservation)
+        if not self.spec.recheck_send_budget:
+            self.keep(reservation)
         try:
             confirmed = journal_history(self.root, remote_journal_tip(self.root))
+            today = now().date()
             if find_entry(confirmed, self.impact, doc, stage, spec=self.spec) != reservation or (
-                cycle_start(usage_date(reservation), billing_day) != cycle_start(now().date(), billing_day)
+                cycle_start(usage_date(reservation), billing_day) != cycle_start(today, billing_day)
             ):
                 return None, "reservation_unconfirmed"
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
             return None, "reservation_unconfirmed"
+        if not self.spec.enabled(stage):
+            return None, "disabled"
+        if self.spec.recheck_send_budget:
+            # The confirmed history already includes this reservation.
+            if not self.spec.budget_allows(Budget(self.root, confirmed), provider, Decimal(0), today):
+                return None, "budget_exceeded"
+            self.keep(reservation)
         observation = Exchange()
         try:
             with self.client_factory(provider, self.keys[stage], tuple(filter(None, self.keys.values())),
@@ -305,10 +321,10 @@ class DraftRun:
         review_entry = self.existing_entry(doc, "review")
         # Materialize candidates once so the review can come from a different
         # copy of the same proposal, such as a later publication of its verdicts.
-        committed = list(read_batch_results(self.root, self.refs, self.impact, doc))
+        committed = list(read_batch_results(self.root, self.refs, self.impact, doc, spec=self.spec))
         local_proposal = proposal = read_optional(proposal_file)
         if not reusable(entry, proposal):
-            cached = read_ref_json(self.root, self.tip, result_path(self.impact, doc, "draft")) if self.tip else None
+            cached = self.cached_result(doc, "draft")
             proposal = next((value for value in (cached, *(item[0] for item in committed))
                              if reusable(entry, value)), None)
         if reusable(entry, proposal):
@@ -331,7 +347,7 @@ class DraftRun:
         local_review = review = ({"verdicts": verdicts, "missing_evidence": missing}
                                  if verdicts is not None and missing is not None else None)
         if not reusable(review_entry, review):
-            cached = read_ref_json(self.root, self.tip, result_path(self.impact, doc, "review")) if self.tip else None
+            cached = self.cached_result(doc, "review")
             review = next((value for value in (cached, *(item[1] for item in committed))
                            if reusable(review_entry, value)), None)
 
@@ -357,15 +373,21 @@ class DraftRun:
                 return {"draft": "succeeded", "review": reason}
         return {"draft": "succeeded", "review": "succeeded"}
 
+    def cached_result(self, doc, stage):
+        if self.tip:
+            return read_ref_json(self.root, self.tip, result_path(self.impact, doc, stage, spec=self.spec))
+
 
 def draft(run_dir, root, *, platform=None, client_factory=provider_client, spec=DOCS_SYNC):
-    out = run_dir / "draft"
+    out = run_dir / spec.draft_directory
     check_location(out, allow_missing=True, directory=True)
     if os.environ.get("EXTERNAL_LLM_ENABLED") != "true":
         return status(out, "skipped", reason="disabled")
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         return status(out, "skipped", reason="anthropic_key_missing")
+    if not spec.enabled("draft"):
+        return status(out, "skipped", reason="disabled")
 
     out.mkdir(parents=True, exist_ok=True)
     try:

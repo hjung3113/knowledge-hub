@@ -69,10 +69,11 @@ def job_id(impact, doc, stage, *, spec=DOCS_SYNC):
     return f"{spec.job_id_prefix}:{digest}:{impact['input_hash'].split(':')[1]}:{stage}"
 
 
-def result_path(impact, doc, stage):
-    _, document_hash, input_hash, _ = job_id(impact, doc, stage).split(":")
+def result_path(impact, doc, stage, *, spec=DOCS_SYNC):
+    _, document_hash, input_hash, _ = job_id(impact, doc, stage, spec=spec).split(":")
+    prefix = f"{spec.result_namespace}-" if spec.result_namespace else ""
     suffix = "proposal" if stage == "draft" else "review"
-    return JOURNAL_RESULTS / f"{document_hash}-{input_hash}.{suffix}.json"
+    return JOURNAL_RESULTS / f"{prefix}{document_hash}-{input_hash}.{suffix}.json"
 
 
 def find_entry(entries, impact, doc, stage, *, spec=DOCS_SYNC):

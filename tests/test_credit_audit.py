@@ -195,6 +195,175 @@ class AuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "journal job"):
             find_entry({key: dict(entries[key], job_kind="doc_sync_batch")}, impact, doc, "draft", spec=CREDIT_AUDIT)
 
+    def test_confirmed_credit_reservation_requires_current_holdback(self):
+        from automation.credit.audit import CREDIT_AUDIT
+        from automation.sync.draft import draft
+        from automation.sync.reserve import reserve
+
+        self.setup.spec("review", [fixture.locator("edit", "unchanged.ts", 1)])
+        _, impact = self.plan(remote=True)
+        doc, = impact["documents"]
+        client = Mock(side_effect=AssertionError("unexpected provider call"))
+        with patch.dict(os.environ, self.env | SYNTHETIC, clear=True):
+            reserve(self.run_dir, self.hub, review_key_present=False, spec=CREDIT_AUDIT)
+            history = journal_history(self.hub, remote_journal_tip(self.hub))
+            self.assertEqual(find_entry(history, impact, doc, "draft", spec=CREDIT_AUDIT)["outcome"], "reserved")
+            with patch.dict(os.environ, {"SPARE_HOLDBACK_ANTHROPIC_USD_PER_DAY": "1000"}):
+                result = draft(self.run_dir, self.hub, client_factory=client, spec=CREDIT_AUDIT)
+        self.assertEqual(result["reason"], "budget_exceeded")
+        client.assert_not_called()
+        self.assertFalse((self.run_dir / "credit-draft/journal.jsonl").exists())
+
+    @unittest.skipUnless(HAS_SDKS, "provider SDKs unavailable; install requirements-providers.txt --require-hashes")
+    def test_credit_review_rechecks_the_latest_journal(self):
+        from automation.credit.audit import CREDIT_AUDIT
+        from automation.sync.draft import draft
+        from automation.sync.reserve import reserve
+
+        self.setup.spec("review", [fixture.locator("edit", "unchanged.ts", 1)])
+        _, impact = self.plan(remote=True)
+        doc, = impact["documents"]
+        replay = Replay(self.setup.base)
+        with patch.dict(os.environ, self.env | SYNTHETIC, clear=True):
+            reserve(self.run_dir, self.hub, review_key_present=True, spec=CREDIT_AUDIT)
+            history = journal_history(self.hub, remote_journal_tip(self.hub))
+            review_entry = find_entry(history, impact, doc, "review", spec=CREDIT_AUDIT)
+            added = dict(review_entry, estimated_usd=100, job_kind="doc_sync_batch")
+            confirmed_review = {**history, "other-job": added}
+            with patch("automation.sync.draft.journal_history", side_effect=[history, history, confirmed_review]):
+                result = draft(self.run_dir, self.hub, client_factory=replay, spec=CREDIT_AUDIT)
+        self.assertEqual(result["documents"][doc["doc_id"]], {"draft": "succeeded", "review": "budget_exceeded"})
+        self.assertEqual(replay.calls, ["anthropic"])
+
+    @unittest.skipUnless(HAS_SDKS, "provider SDKs unavailable; install requirements-providers.txt --require-hashes")
+    def test_credit_rechecks_enablement_before_review_send(self):
+        from automation.credit.audit import CREDIT_AUDIT
+        from automation.sync.draft import draft
+        from automation.sync.reserve import reserve
+
+        self.setup.spec("review", [fixture.locator("edit", "unchanged.ts", 1)])
+        _, impact = self.plan(remote=True)
+        doc, = impact["documents"]
+        replay = Replay(self.setup.base)
+
+        @contextlib.contextmanager
+        def revoke_after_draft(provider, *args):
+            with replay(provider, *args) as client:
+                yield client
+            if provider == "anthropic":
+                os.environ.pop("SPARE_CREDIT_ENABLED")
+
+        with patch.dict(os.environ, self.env | SYNTHETIC, clear=True):
+            reserve(self.run_dir, self.hub, review_key_present=True, spec=CREDIT_AUDIT)
+            result = draft(self.run_dir, self.hub, client_factory=revoke_after_draft, spec=CREDIT_AUDIT)
+        self.assertEqual(result["documents"][doc["doc_id"]], {"draft": "succeeded", "review": "disabled"})
+        self.assertEqual(replay.calls, ["anthropic"])
+
+    @unittest.skipUnless(HAS_SDKS, "provider SDKs unavailable; install requirements-providers.txt --require-hashes")
+    def test_sync_receipt_cannot_suppress_credit_and_credit_results_are_reusable(self):
+        from automation.credit.audit import CREDIT_AUDIT
+        from automation.sync.draft import artifact_names, batch_refs, draft, read_batch_results
+        from automation.sync.journal import read_ref_json, result_path
+        from automation.sync.publish import Runner, persist_usage
+        from automation.sync.reserve import reserve
+
+        self.setup.spec("review", [fixture.locator("edit", "unchanged.ts", 1)])
+        _, impact = self.plan(remote=True)
+        doc, = impact["documents"]
+        sync_proposal, _, sync_receipt = artifact_names(impact, doc)
+        write_json(self.hub / sync_proposal, {"fixture": "sync"})
+        write_json(self.hub / sync_receipt, {"input_hash": impact["input_hash"]})
+        fixture.commit(self.hub, "seed docs-sync receipt at the same input hash")
+        fixture.git(self.hub, "push", "origin", "HEAD:main")
+
+        replay = Replay(self.setup.base)
+        with patch.dict(os.environ, self.env | SYNTHETIC, clear=True):
+            reserve(self.run_dir, self.hub, review_key_present=True, spec=CREDIT_AUDIT)
+            result = draft(self.run_dir, self.hub, client_factory=replay, spec=CREDIT_AUDIT)
+            self.assertEqual(result["documents"][doc["doc_id"]], {"draft": "succeeded", "review": "succeeded"})
+            self.assertEqual(replay.calls, ["anthropic", "openai"])
+            persist_usage(self.run_dir, Runner(self.hub), spec=CREDIT_AUDIT)
+            tip = remote_journal_tip(self.hub)
+            for stage in ("draft", "review"):
+                self.assertIsNone(read_ref_json(self.hub, tip, result_path(impact, doc, stage)))
+                self.assertIsNotNone(read_ref_json(self.hub, tip, result_path(impact, doc, stage, spec=CREDIT_AUDIT)))
+            sync_handoff = self.run_dir / "draft/journal.jsonl"
+            self.assertFalse(sync_handoff.parent.exists())
+            sync_handoff.parent.mkdir()
+            sync_handoff.write_text("unrelated sync handoff\n", encoding="utf-8")
+            shutil.rmtree(self.run_dir / "credit-draft")
+            self.assertEqual(draft(self.run_dir, self.hub, client_factory=replay, spec=CREDIT_AUDIT), result)
+            self.assertEqual(replay.calls, ["anthropic", "openai"])
+            self.assertEqual(sync_handoff.read_text(encoding="utf-8"), "unrelated sync handoff\n")
+
+            credit_proposal, _, credit_receipt = artifact_names(impact, doc, spec=CREDIT_AUDIT)
+            write_json(self.hub / credit_proposal, {"fixture": "credit"})
+            write_json(self.hub / credit_receipt, {"input_hash": impact["input_hash"]})
+            fixture.commit(self.hub, "seed credit result at the same input hash")
+            fixture.git(self.hub, "push", "origin", "HEAD:main")
+            self.assertEqual(list(read_batch_results(self.hub, batch_refs(self.hub), impact, doc)),
+                             [({"fixture": "sync"}, None)])
+            self.assertEqual(list(read_batch_results(self.hub, batch_refs(self.hub, spec=CREDIT_AUDIT),
+                                                     impact, doc, spec=CREDIT_AUDIT)),
+                             [({"fixture": "credit"}, None)])
+
+    def test_callable_credit_gates_precede_journal_and_provider_access(self):
+        from automation.credit.audit import CREDIT_AUDIT
+        from automation.sync.draft import draft
+        from automation.sync.publish import Runner, persist_usage
+        from automation.sync.reserve import reserve
+
+        self.setup.spec("review", [fixture.locator("edit", "unchanged.ts", 1)])
+        self.plan(remote=True)
+        env = {key: value for key, value in self.env.items() if key != "SYNC_OPENAI_KEY_PRESENT"}
+        with patch.dict(os.environ, env, clear=True):
+            reserve(self.run_dir, self.hub, review_key_present=True, spec=CREDIT_AUDIT)
+            history = journal_history(self.hub, remote_journal_tip(self.hub))
+        self.assertEqual({entry["provider"] for entry in history.values()}, {"anthropic"})
+        with (
+            patch("automation.sync.reserve.remote_journal_tip", side_effect=AssertionError("unexpected reserve access")),
+            patch("automation.sync.reserve.append_to_branch") as reserve_write,
+            patch("automation.sync.publish.read_impact", side_effect=AssertionError("unexpected settlement access")),
+            patch("automation.sync.publish.append_to_branch") as settle_write,
+        ):
+            for flag in ("SPARE_CREDIT_ENABLED", "EXTERNAL_LLM_ENABLED", "SYNC_ANTHROPIC_KEY_PRESENT"):
+                env = {key: value for key, value in self.env.items() if key != flag}
+                with patch.dict(os.environ, env, clear=True):
+                    with self.subTest(stage="reserve", flag=flag):
+                        reserve(self.run_dir, self.hub, review_key_present=False, spec=CREDIT_AUDIT)
+                    with self.subTest(stage="settle", flag=flag):
+                        self.assertEqual(persist_usage(self.run_dir, Runner(self.hub), spec=CREDIT_AUDIT), ({}, {}))
+            reserve_write.assert_not_called()
+            settle_write.assert_not_called()
+        for flag, reason in (
+            ("SPARE_CREDIT_ENABLED", "disabled"), ("EXTERNAL_LLM_ENABLED", "disabled"),
+            ("ANTHROPIC_API_KEY", "anthropic_key_missing"),
+        ):
+            env = {key: value for key, value in (self.env | SYNTHETIC).items() if key != flag}
+            with self.subTest(stage="draft", flag=flag), patch.dict(os.environ, env, clear=True):
+                client = Mock(side_effect=AssertionError("unexpected provider call"))
+                with patch("automation.sync.draft.read_impact", side_effect=AssertionError("unexpected draft access")):
+                    result = draft(self.run_dir, self.hub, client_factory=client, spec=CREDIT_AUDIT)
+                client.assert_not_called()
+                self.assertEqual((result["state"], result["reason"]), ("skipped", reason))
+
+    def test_credit_batch_refs_ignore_the_docs_sync_branch_filter(self):
+        from automation.credit.audit import CREDIT_AUDIT
+        from automation.sync.draft import batch_refs
+
+        self.setup.spec("review", [fixture.locator("edit", "unchanged.ts", 1)])
+        self.plan(remote=True)
+        fixture.git(self.hub, "update-ref", "refs/remotes/origin/docs-audit/2026-04-29", "HEAD")
+        branches = self.setup.path / "sync-branches"
+        branches.write_text("docs-sync/2026-04-29\n", encoding="utf-8")
+        with patch.dict(os.environ, ENV | {"DOCS_SYNC_OPEN_BRANCHES_FILE": str(branches)}, clear=True):
+            self.assertEqual(batch_refs(self.hub), [
+                "refs/remotes/origin/main", "refs/remotes/origin/docs-sync/2026-04-29",
+            ])
+            self.assertEqual(batch_refs(self.hub, spec=CREDIT_AUDIT), [
+                "refs/remotes/origin/main", "refs/remotes/origin/docs-audit/2026-04-29",
+            ])
+
     @unittest.skipUnless(HAS_SDKS, "provider SDKs unavailable; install requirements-providers.txt --require-hashes")
     def test_replay_reserves_and_drafts_without_reusing_sync_jobs(self):
         from automation.credit.__main__ import main
@@ -223,7 +392,7 @@ class AuditTests(unittest.TestCase):
             self.assertEqual(main(["draft", *flags]), 0)
         self.assertEqual(replay.calls, ["anthropic", "openai"])
         self.assertEqual({entry["job_kind"] for entry in history.values()}, {"credit_use"})
-        entries = local_entries(self.run_dir / "draft/journal.jsonl")
+        entries = local_entries(self.run_dir / "credit-draft/journal.jsonl")
         self.assertEqual(set(entries), set(history))
         self.assertEqual({(entry["job_kind"], entry["outcome"]) for entry in entries.values()},
                          {("credit_use", "succeeded")})
@@ -270,7 +439,57 @@ class GateTests(unittest.TestCase):
                     self.assertIs(reserve.call_args.kwargs["review_key_present"], enabled)
 
 
+class LegacyJournalTests(unittest.TestCase):
+    def test_legacy_lookup_only_recovers_correctly_typed_sync_records(self):
+        from automation.credit.audit import CREDIT_AUDIT
+
+        impact = dict(repository=fixture.REPOSITORY, base="a" * 40, head="b" * 40, input_hash="sha256:" + "c" * 64)
+        doc = {"doc_id": "features/stable"}
+        key = "sync:2026-04-29:features-stable:" + "c" * 16 + ":draft"
+        record = dict(job_id=key, job_kind="doc_sync_batch", doc_id=doc["doc_id"],
+                      source_repository=impact["repository"], source_revision=impact["head"],
+                      base_revision=impact["base"], batch_date="2026-04-29")
+        self.assertEqual(find_entry({key: record}, impact, doc, "draft"), record)
+        wrong_kind = {key: dict(record, job_kind="credit_use")}
+        self.assertIsNone(find_entry(wrong_kind, impact, doc, "draft"))
+        self.assertIsNone(find_entry(wrong_kind, impact, doc, "draft", spec=CREDIT_AUDIT))
+
+
 class ComparisonTests(unittest.TestCase):
+    def test_compare_preserves_role_headings_and_rendered_qualifiers(self):
+        from automation.credit.audit import compare_page
+        from automation.render import render_source
+
+        rev = "a" * 40
+        source = dict(ref="roles", kind="git", repository=fixture.REPOSITORY, revision=rev,
+                      path="roles.ts", start_line=1)
+        bundle = dict(target_doc_id="features/stable", bundle_id="stable", revision=rev, sources=[source])
+        cited = render_source(source)
+        supported_text = 'Admin: <TraceLayer layer="api" /> Can update records.'
+        proposal = dict(doc_id="features/stable", bundle_id="stable", title="Fixture", status="draft",
+                        source_revision=rev, unknowns=[], review_required=True,
+                        sections=[{"heading": "Claims", "claims": [{"text": supported_text, "source_refs": ["roles"]}]}])
+        review = {"verdicts": [
+            {"section_index": 0, "claim_index": 0, "verdict": "verified", "source_refs": ["roles"]},
+        ]}
+        page = (f'## Admin\n\n- <TraceLayer layer="api" /> Can update records. {cited}\n'
+                f'- <TraceLayer layer="database" /> Can update records. {cited}\n\n'
+                f'## Viewer\n\n- <TraceLayer layer="api" /> Can update records. {cited}\n')
+        parsed, = extract_mdx([page])
+        actions = compare_page(page, parsed, proposal, review, bundle=bundle)
+        self.assertEqual([(item["line"], item["text"]) for item in actions], [
+            (4, 'Admin: <TraceLayer layer="database" /> Can update records.'),
+            (8, 'Viewer: <TraceLayer layer="api" /> Can update records.'),
+        ])
+        with self.assertRaisesRegex(TypeError, "required keyword-only argument: 'bundle'"):
+            compare_page(page, parsed, proposal, review)
+        jsx_page = page.replace("## Admin", "<h2>Admin</h2>").replace("## Viewer", "<h2>Viewer</h2>")
+        parsed, = extract_mdx([jsx_page])
+        jsx_claim = {"text": supported_text.replace("Admin:", "<h2>Admin</h2>:"), "source_refs": ["roles"]}
+        jsx_proposal = dict(proposal, sections=[{"heading": "Claims", "claims": [jsx_claim]}])
+        actions = compare_page(jsx_page, parsed, jsx_proposal, review, bundle=bundle)
+        self.assertEqual([item["line"] for item in actions], [4, 8])
+
     def test_compare_requires_exact_visible_text_citations_and_verified_review(self):
         from automation.credit.audit import compare_page
         from automation.render import render_source
@@ -306,8 +525,6 @@ class ComparisonTests(unittest.TestCase):
         clean_proposal = dict(proposal, sections=[{"heading": "Claims", "claims": proposal["sections"][0]["claims"][:1]}])
         clean_review = {"verdicts": review["verdicts"][:1]}
         self.assertEqual(compare_page(supported, parsed, clean_proposal, clean_review, bundle=bundle), [])
-        self.assertEqual([item["reason"] for item in compare_page(supported, parsed, clean_proposal, clean_review)],
-                         ["unsupported"])
         incomplete = {"verdicts": [dict(clean_review["verdicts"][0], source_refs=[])]}
         actions = compare_page(supported, parsed, clean_proposal, incomplete, bundle=bundle)
         self.assertEqual([item["reason"] for item in actions], ["unsupported"])

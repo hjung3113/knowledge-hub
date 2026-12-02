@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 from scripts.source_refs import defining_git, git_fields
 from scripts.validate_docs import (
-    CLAIM_NODES, JSX_NODES, SOURCE_LINES, diagram_git_ref, literal_attributes, mdx_nodes, starts_claim,
+    CLAIM_NODES, HEADING_TAGS, JSX_NODES, SOURCE_LINES, diagram_git_ref, literal_attributes, mdx_nodes, starts_claim,
 )
 
 from automation.collectors.bundle import vc
@@ -15,7 +15,7 @@ from automation.verification import excerpt_hash
 
 
 class PageSource:
-    def __init__(self, text, parsed):
+    def __init__(self, text, parsed, *, jsx_headings=False):
         if "error" in parsed:
             raise ValueError(f"MDX evidence parse error: {parsed['error']}")
         self.fields = parsed["data"]
@@ -30,6 +30,7 @@ class PageSource:
             if node["type"] == "definition":
                 self.definitions.setdefault(node["identifier"], (node["url"], node.get("title")))
         self.contexts = {}
+        self.jsx_headings = jsx_headings
         self.index_context(self.tree, (), ())
 
     def index_context(self, node, path, headings, container=None):
@@ -49,15 +50,21 @@ class PageSource:
             kind = child["type"]
             if kind == "definition":
                 continue
-            if kind == "heading":
-                depth = child["depth"]
+            depth = child["depth"] if kind == "heading" else None
+            if self.jsx_headings:
+                # Inline JSX headings appear as a paragraph with one JSX child.
+                nested = child.get("children", ())
+                tag = nested[0].get("name") if kind == "paragraph" and len(nested) == 1 else child.get("name")
+                if tag in HEADING_TAGS:
+                    depth = int(tag[1])
+            if depth is not None:
                 headings = tuple(heading for heading in headings if heading[0] < depth)
             context = label_text if label is not child else None
             # A disclosure owns its evidence, but the enclosing row or item supplies its claim.
             enclosing_claim = (self.resolved_text(container)
                                if container is not None and child.get("name") == "details" else None)
             self.index_context(child, (*path, (kind, scope, context, enclosing_claim)), headings, container)
-            if kind == "heading":
+            if depth is not None:
                 section = (depth, self.resolved_text(child))
                 section_occurrences[headings, section] += 1
                 headings = (*headings, (*section, section_occurrences[headings, section]))
@@ -97,14 +104,17 @@ class PageSource:
         occurrences = defaultdict(list)
         for claim, node in self.elements():
             if node["name"] in {"EvidenceStatus", "SourceRef"} and literal_attributes(node).get("status") == "verified":
-                offset = self.bounds(node)[0] - self.bounds(claim)[0]
-                identity = self.contexts[id(node)], self.resolved_text(claim), offset
+                identity = self.claim_identity(claim, node)
                 occurrences[identity].append(id(node))
         # A changed duplicate count makes the corresponding occurrences ambiguous.
         return {
             node: (identity, index, len(nodes))
             for identity, nodes in occurrences.items() for index, node in enumerate(nodes)
         }
+
+    def claim_identity(self, claim, node):
+        offset = self.bounds(node)[0] - self.bounds(claim)[0]
+        return self.contexts[id(node)], self.resolved_text(claim), offset
 
 
 def citation_label(fields):
