@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "endpoint_catalog",
     "repository": "hjung3113/analytics-platform",
-    "revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+    "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
     "locator": "packages/sdk/contract-schemas/endpoints.json",
-    "content_hash": "sha256:cd1aab16e280ba9d600c561eb2f1bd91c6fe6c0d002b158b465ed012ddb7537b",
-    "entry_count": 137
+    "content_hash": "sha256:175fe1befbb9acd3f32b712b550e2d7c77624a0c237dbbd8c3b7ac7ea8f8fd74",
+    "entry_count": 140
   },
   "endpoints": [
     {
@@ -616,6 +616,21 @@
     {
       "id": "logLifecycle.validationIssues",
       "menuId": "log-models",
+      "permission": "platform:view"
+    },
+    {
+      "id": "logLifecycle.vfDefects",
+      "menuId": "log-defects",
+      "permission": "platform:view"
+    },
+    {
+      "id": "logLifecycle.vfMyQueue",
+      "menuId": "log-my-queue",
+      "permission": "platform:view"
+    },
+    {
+      "id": "logLifecycle.vfReviewItems",
+      "menuId": "log-model-round",
       "permission": "platform:view"
     },
     {

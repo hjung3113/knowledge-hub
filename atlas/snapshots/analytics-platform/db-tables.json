@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "db_schema",
     "repository": "hjung3113/analytics-platform",
-    "revision": "03f3fa004bac0cef13dcdf3c524a4b5dc371f79f",
+    "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
     "locator": "apps/platform-api/src/db/schema",
     "extraction": "regex over drizzle pgSchema(...).table('name', ...) declarations; views, enums and migration-only objects are not included",
-    "entry_count": 161
+    "entry_count": 166
   },
   "tables": [
     {
@@ -411,112 +411,137 @@
     {
       "schema": "log_lifecycle",
       "table": "attempt_diagnostic",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L793"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L796"
     },
     {
       "schema": "log_lifecycle",
       "table": "attempt_diagnostic_item",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L813"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L816"
     },
     {
       "schema": "log_lifecycle",
       "table": "attempt_opinion",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L468"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L471"
     },
     {
       "schema": "log_lifecycle",
       "table": "development_event",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L77"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L80"
     },
     {
       "schema": "log_lifecycle",
       "table": "development_project",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L36"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L39"
     },
     {
       "schema": "log_lifecycle",
       "table": "excerpt_reader",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L517"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L520"
     },
     {
       "schema": "log_lifecycle",
       "table": "execution_attempt",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L277"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L280"
     },
     {
       "schema": "log_lifecycle",
       "table": "execution_request",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L192"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L195"
     },
     {
       "schema": "log_lifecycle",
       "table": "gate_decision",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L546"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L549"
     },
     {
       "schema": "log_lifecycle",
       "table": "queue_settings",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L434"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L437"
     },
     {
       "schema": "log_lifecycle",
       "table": "round_comment",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L719"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L722"
     },
     {
       "schema": "log_lifecycle",
       "table": "round_evidence_ref",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L596"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L599"
     },
     {
       "schema": "log_lifecycle",
       "table": "rule_result",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L332"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L335"
     },
     {
       "schema": "log_lifecycle",
       "table": "rule_result_evidence",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L373"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L376"
     },
     {
       "schema": "log_lifecycle",
       "table": "rule_result_excerpt",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L399"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L402"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L636"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L639"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_comment",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L702"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L705"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_event",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L736"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L739"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_evidence_ref",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L685"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L688"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_occurrence",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L658"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L661"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_transition",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L762"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L765"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_round",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L114"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L117"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "vf_followup_request",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L843"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "vf_item_decision",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L993"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "vf_item_decision_current",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L1036"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "vf_review_item",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L948"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "vf_review_snapshot",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L911"
     },
     {
       "schema": "log_rules",

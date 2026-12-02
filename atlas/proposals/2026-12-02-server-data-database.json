@@ -1,0 +1,151 @@
+{
+  "doc_id": "server-data/database",
+  "bundle_id": "database",
+  "title": "데이터베이스 변경 요약: VF 리뷰 스냅샷·항목 결정·후속 요청 테이블 추가",
+  "status": "draft",
+  "source_revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+  "sections": [
+    {
+      "heading": "마이그레이션 저널",
+      "claims": [
+        {
+          "text": "마이그레이션 저널에 idx 147~149 항목 3개가 추가되었습니다. 태그는 `0147_vf_review_snapshot`, `0148_vf_item_decision`, `0149_vf_followup_request`이며 모두 version \"7\", breakpoints true입니다. 기존 항목 0~146은 변경되지 않았습니다.",
+          "source_refs": [
+            "database-inventory-migrations"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "log_lifecycle 스키마: 신규 테이블 개요",
+      "claims": [
+        {
+          "text": "`log-lifecycle.ts`에 `vf_followup_request`, `vf_review_snapshot`, `vf_review_item`, `vf_item_decision`, `vf_item_decision_current` 테이블 5개가 추가되었습니다. 기존 테이블 정의는 변경되지 않았습니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "신규 테이블의 jsonb 및 text 컬럼 타입은 `modules/log-lifecycle/domain/vf-followup.js`, `vf-item-decision.js`, `vf-review-snapshot.js`에서 type import로 지정합니다(`$type<...>`).",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "기존 테이블은 `workspace_id`를 `core.workspaces`에 직접 FK로 연결합니다. 반면 신규 VF 테이블의 `workspace_id`는 `notNull()`만 선언되어 있고 `workspaces` 직접 참조가 없습니다. 대신 log_lifecycle 내부의 복합 FK로 연결됩니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "vf_followup_request",
+      "claims": [
+        {
+          "text": "원 요청(`execution_request`)에 대한 후속 요청 테이블입니다. `(workspace_id, request_id)`가 `execution_request`를 복합 FK로 참조합니다(ON DELETE RESTRICT). `(workspace_id, creation_command_id)`는 유니크입니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "`vfFollowupOpenPredicate`(`state in ('queued','claimed')`) 조건의 부분 유니크 인덱스가 있어, 원 요청당 열린 후속 요청은 최대 1개로 제한됩니다. 이력 조회용 인덱스와, kind='apply'·state='succeeded' 조건의 최신 적용 인덱스도 추가되었습니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "pin 체크에 따라 kind='apply'이면 `decision_set_digest`(64자리 hex)와 비어 있지 않은 `frozen_decisions` 배열이 필수입니다. kind='remerge'이면 두 컬럼 모두 null이어야 합니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "lease 체크 조건은 다음과 같습니다: `max_attempts`=3 고정, `attempt_no`는 0~max_attempts 범위, attempt_no=0과 worker 미지정이 동치, claimed 상태와 `lease_expires_at` 존재가 동치. 또한 queued·cancelled 외 상태에서는 attempt_no>0이어야 합니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "cancelled 상태와 `cancelled_at`, `cancelled_by_actor_id`, `cancel_reason`의 존재는 서로 동치입니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "succeeded·failed 상태에서만 `result_digest`, `result_response`, `result_outcome`이 존재합니다. `result_outcome='unchanged'`는 remerge가 succeeded인 경우에만 허용되며, `unchanged` 컬럼과 일치해야 합니다. failed 상태와 `failure_code` 존재는 동치입니다. apply가 succeeded이면 `export_digest`와 `report_ref`가 필수입니다. `late`=true이면 result_digest가 필요합니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "vf_review_snapshot / vf_review_item",
+      "claims": [
+        {
+          "text": "`vf_review_snapshot`의 PK는 `(workspace_id, request_id, verdict_revision)`입니다. `(workspace_id, request_id, attempt_id)`가 `execution_attempt`를 복합 FK로 참조합니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "선행 리비전은 자기 참조 FK로 연결됩니다. 요청당 루트(선행 없음) 1개만 허용하는 부분 유니크와 선행별 후속 1개 유니크가 있어 선형 이력을 강제합니다. 선행 리비전 부재와 `followup_id` 부재는 동치이고, 선행은 자기 자신일 수 없습니다. `followup_id`는 `vf_followup_request`를 복합 FK로 참조합니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "snapshot·payload digest는 64자리 hex여야 하고, `item_count`는 0~500입니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "`vf_review_item`은 스냅샷을 복합 FK로 참조하며, PK는 `(workspace_id, request_id, verdict_revision, item_id)`입니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "`vf_review_item`의 체크 조건은 다음과 같습니다.\n- ordinal: 0~499, 리비전 내 유니크\n- `check_ids`: 1~100개\n- `evidence_refs`: 1~20개\n- `rule_result_ids`: 최대 20개\n- item_kind: single(member_count=1) 또는 group(2 이상)\n- review_kind: `defect_candidate` 또는 `review_candidate`\n- review_state: `decidable` 또는 `hold`(hold 상태와 `hold_reason_code` 존재가 동치)\n- 4개 digest: 64자리 hex",
+          "source_refs": [
+            "database-10"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "vf_item_decision / vf_item_decision_current",
+      "claims": [
+        {
+          "text": "`vf_item_decision`의 PK는 `(workspace_id, decision_id)`입니다. `vf_review_item`을 복합 FK로 참조하고, `(workspace_id, request_id, item_id, decision_version)`은 유니크입니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "choice는 `confirm`, `reject`, `close_unverified` 중 하나이고, reason은 1~1000자입니다. `previous_decision_id`는 자기 참조 FK이며 decision_version=1일 때만 null입니다. 모든 digest는 64자리 hex여야 합니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "`vf_item_decision_current`는 `(workspace_id, request_id, item_id)`당 현재 결정 1행을 보관합니다. `(… , decision_version, decision_id)` 복합 FK로 `vf_item_decision`을 참조합니다(ON DELETE RESTRICT).",
+          "source_refs": [
+            "database-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "0147~0149 마이그레이션 SQL 본문이 제공되지 않았습니다. 런타임 role 권한(GRANT), append-only 트리거, 가드 로직의 존재 여부는 확인할 수 없습니다.",
+    "`vf_followup_request.state`의 허용값 전체 목록이 불명확합니다. `VfFollowupState` 타입 정의가 제공되지 않았고, 상태 값을 열거하는 DB 체크도 스키마에서 보이지 않습니다.",
+    "신규 VF 테이블이 `core.workspaces`에 직접 FK를 두지 않은 의도와 영향은 소스만으로 판단할 수 없습니다.",
+    "`vf_item_decision_previous_fk`에는 onDelete가 지정되어 있지 않습니다. 이에 따른 실제 삭제 동작은 마이그레이션 SQL로 확인해야 합니다.",
+    "이 테이블들을 사용하는 route, 서비스, 이벤트, 도메인 타입(`VfFollowupCreateInput`, `VfFrozenDecision`, `VfArtifactRef`, `VfReviewItem`, `VfDecisionReceipt` 등)의 구조는 제공된 소스에 없습니다.",
+    "변경의 배포 여부와 런타임 테스트 검증 여부는 소스만으로 알 수 없습니다."
+  ],
+  "review_required": true
+}

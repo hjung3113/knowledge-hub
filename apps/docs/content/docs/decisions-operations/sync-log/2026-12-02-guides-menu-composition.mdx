@@ -1,0 +1,358 @@
+---
+title: "2026-12-02 근거 변경 · guides-menu-composition"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 03f3fa0 → 8753ba8 (커밋 36개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 영향 없음
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 검토 필요
+  - API · 변경 1 / 이동 0 / 그대로 0
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 2 / 이동 22 / 그대로 106
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 6 / 그대로 18
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 65
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 0 / 이동 13 / 그대로 178
+  - 백엔드 · 변경 0 / 이동 2 / 그대로 12
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 2 / 이동 5 / 그대로 9
+- **features&#47;permission&#45;requests** · 검토 필요
+  - 기타 · 변경 0 / 이동 5 / 그대로 19
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 1 / 이동 15 / 그대로 262
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 12 / 그대로 61
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 0 / 이동 2 / 그대로 52
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 1 / 이동 9 / 그대로 123
+  - 프런트엔드 · 변경 1 / 이동 0 / 그대로 26
+- **server&#45;data&#47;server&#45;connection** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 0 / 이동 0 / 그대로 70
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 0 / 이동 7 / 그대로 51
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 2 / 그대로 28
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 10 / 그대로 127
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 17
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 10 / 그대로 195
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 0 / 이동 7 / 그대로 223
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 2 / 그대로 54
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;components&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;permreq&#95;create&#95;tables
+  - LikeC4 platform&#47;permreq&#95;create&#95;tables &#183; platform&#46;platform&#95;api&#46;permreq&#95;scope&#95;candidates &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;03f3fa004bac0cef13dcdf3c524a4b5dc371f79f&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L95 &#8594; LikeC4 platform&#47;permreq&#95;create&#95;tables &#183; platform&#46;platform&#95;api&#46;permreq&#95;scope&#95;candidates &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L97
+  - LikeC4 platform&#47;permreq&#95;detail&#95;read
+  - LikeC4 platform&#47;permreq&#95;detail&#95;read &#183; platform&#46;platform&#95;api&#46;permreq&#95;scope&#95;candidates &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;03f3fa004bac0cef13dcdf3c524a4b5dc371f79f&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L95 &#8594; LikeC4 platform&#47;permreq&#95;detail&#95;read &#183; platform&#46;platform&#95;api&#46;permreq&#95;scope&#95;candidates &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L97
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L95 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L97
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md&#35;L133
+  - GLOSSARY&#46;md&#35;L136
+  - GLOSSARY&#46;md&#35;L139
+  - GLOSSARY&#46;md&#35;L142
+  - GLOSSARY&#46;md&#35;L145
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;web&#47;src&#47;dev&#47;mock&#45;assembly&#46;tsx&#35;L45&#45;L65 &#8594; apps&#47;platform&#45;web&#47;src&#47;dev&#47;mock&#45;assembly&#46;tsx&#35;L47&#45;L69
+  - apps&#47;platform&#45;web&#47;src&#47;menus&#46;ts&#35;L49&#45;L50
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;menu&#45;declaration&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;web&#47;src&#47;menus&#46;ts&#35;L49&#45;L51
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql&#35;L43&#45;L43
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L59&#45;L59
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L60&#45;L60
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L61&#45;L61
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;api&#45;tokens&#47;service&#46;ts&#35;L379&#45;L388 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;api&#45;tokens&#47;service&#46;ts&#35;L380&#45;L389
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;api&#45;tokens&#47;service&#46;ts&#35;L380&#45;L389
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;api&#45;tokens&#47;service&#46;ts&#35;L383&#45;L383
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;api&#45;tokens&#47;service&#46;ts&#35;L85&#45;L458 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;api&#45;tokens&#47;service&#46;ts&#35;L86&#45;L459
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;api&#45;tokens&#47;service&#46;ts&#35;L85&#45;L458 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;api&#45;tokens&#47;service&#46;ts&#35;L86&#45;L459
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L101&#45;L289 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L106&#45;L113 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L113&#45;L120
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L122&#45;L174 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L123&#45;L173 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L176&#45;L189 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L186&#45;L199
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L177&#45;L188 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L186&#45;L199
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L187&#45;L198
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L191&#45;L246 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L201&#45;L256
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L196&#45;L245 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L201&#45;L256
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L206&#45;L255
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L30&#45;L33
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L31&#45;L31
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L35&#45;L43
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L38&#45;L41
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L54&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L56&#45;L56
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L128&#45;L135
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L250&#45;L307 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;admission&#46;ts&#35;L17&#45;L22
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;admission&#46;ts&#35;L30&#45;L37
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L112&#45;L151
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L119&#45;L150
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L23&#45;L154
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L28&#45;L41
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L43&#45;L93
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L95&#45;L110
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L99&#45;L109
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L21&#45;L114
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L26&#45;L111
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L27&#45;L110
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L127&#45;L132
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L128&#45;L131
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L133&#45;L135
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L134&#45;L134
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L136&#45;L138
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L137&#45;L137
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L139&#45;L157
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L147&#45;L157
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L76&#45;L85
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L93&#45;L95
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L94&#45;L94
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L96&#45;L98
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L97&#45;L97
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L13&#45;L15
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L47&#45;L58
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L95 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L97
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;index&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1033 &#8594; apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1054
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;knowledge&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L101&#45;L289 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L106&#45;L113 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L113&#45;L120
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L122&#45;L174 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L123&#45;L173 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L176&#45;L189 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L186&#45;L199
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L177&#45;L188 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L187&#45;L198
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L191&#45;L246 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L201&#45;L256
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L196&#45;L245 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L206&#45;L255
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L30&#45;L33
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L31&#45;L31
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L35&#45;L43
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L38&#45;L41
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L54&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L56&#45;L56
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L128&#45;L135
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L250&#45;L307 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;admission&#46;ts&#35;L17&#45;L22
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;admission&#46;ts&#35;L30&#45;L37
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L112&#45;L151
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L119&#45;L150
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L23&#45;L154
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L95&#45;L110
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L99&#45;L109
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L21&#45;L114
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L26&#45;L111
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L27&#45;L110
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L133&#45;L135
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L134&#45;L134
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L136&#45;L138
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L137&#45;L137
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L139&#45;L157
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L147&#45;L157
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L76&#45;L85
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L47&#45;L58
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;knowledge&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;log&#95;lifecycle&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;migrations&#47;0147&#95;vf&#95;review&#95;snapshot&#46;sql
+  - apps&#47;platform&#45;api&#47;migrations&#47;0147&#95;vf&#95;review&#95;snapshot&#46;sql&#35;L60&#45;L60
+  - apps&#47;platform&#45;api&#47;migrations&#47;0147&#95;vf&#95;review&#95;snapshot&#46;sql&#35;L61&#45;L61
+  - apps&#47;platform&#45;api&#47;migrations&#47;0147&#95;vf&#95;review&#95;snapshot&#46;sql&#35;L62&#45;L62
+  - apps&#47;platform&#45;api&#47;migrations&#47;0147&#95;vf&#95;review&#95;snapshot&#46;sql&#35;L63&#45;L63
+  - apps&#47;platform&#45;api&#47;migrations&#47;0147&#95;vf&#95;review&#95;snapshot&#46;sql&#35;L73&#45;L74
+  - apps&#47;platform&#45;api&#47;migrations&#47;0147&#95;vf&#95;review&#95;snapshot&#46;sql&#35;L76&#45;L77
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql&#35;L42&#45;L42
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql&#35;L43&#45;L43
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql&#35;L44&#45;L44
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql&#35;L45&#45;L45
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql&#35;L50&#45;L51
+  - apps&#47;platform&#45;api&#47;migrations&#47;0148&#95;vf&#95;item&#95;decision&#46;sql&#35;L73&#45;L74
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L111&#45;L112
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L59&#45;L59
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L60&#45;L60
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L61&#45;L61
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L62&#45;L62
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L63&#45;L63
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L64&#45;L64
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L65&#45;L65
+  - apps&#47;platform&#45;api&#47;migrations&#47;0149&#95;vf&#95;followup&#95;request&#46;sql&#35;L66&#45;L66
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L1013&#45;L1013
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L1014&#45;L1014
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L1015&#45;L1015
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L1026&#45;L1029
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L1030&#45;L1033
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L1036&#45;L1052
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L1043&#45;L1043
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L843&#45;L908
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L844&#45;L844
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L876&#45;L876
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L877&#45;L877
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L882&#45;L885
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L886&#45;L890
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L891&#45;L894
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L895&#45;L907
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L911&#45;L946
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L923&#45;L923
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L940&#45;L940
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L941&#45;L943
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L944&#45;L944
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L945&#45;L945
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L948&#45;L991
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L970&#45;L970
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L976&#45;L976
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L977&#45;L981
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L982&#45;L987
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L988&#45;L990
+  - apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L993&#45;L1034
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L101&#45;L289 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L106&#45;L113 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L113&#45;L120
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L122&#45;L174 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L123&#45;L173 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L176&#45;L189 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L186&#45;L199
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L177&#45;L188 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L187&#45;L198
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L191&#45;L246 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L201&#45;L256
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L196&#45;L245 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L206&#45;L255
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L30&#45;L33
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L31&#45;L31
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L35&#45;L43
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L38&#45;L41
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L54&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;access&#45;visibility&#46;ts&#35;L56&#45;L56
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L128&#45;L135
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L131&#45;L131
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L180&#45;L210 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L181&#45;L211
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L250&#45;L307 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L52&#45;L63
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L53&#45;L53
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followup&#45;worker&#46;ts&#35;L18&#45;L21
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followup&#45;worker&#46;ts&#35;L19&#45;L19
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followup&#45;worker&#46;ts&#35;L29&#45;L35
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followup&#45;worker&#46;ts&#35;L30&#45;L30
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followup&#45;worker&#46;ts&#35;L31&#45;L31
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followup&#45;worker&#46;ts&#35;L32&#45;L32
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followup&#45;worker&#46;ts&#35;L77&#45;L87
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followup&#45;worker&#46;ts&#35;L80&#45;L80
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followups&#46;ts&#35;L34&#45;L38
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;followups&#46;ts&#35;L35&#45;L35
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;review&#45;snapshots&#46;ts&#35;L23&#45;L30
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;vf&#45;review&#45;snapshots&#46;ts&#35;L25&#45;L25
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;admission&#46;ts&#35;L17&#45;L22
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;admission&#46;ts&#35;L24&#45;L28
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;admission&#46;ts&#35;L30&#45;L37
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L112&#45;L151
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L119&#45;L150
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L23&#45;L154
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L28&#45;L41
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L43&#45;L93
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L44&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L95&#45;L110
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;followup&#45;worker&#45;service&#46;ts&#35;L99&#45;L109
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L21&#45;L114
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L26&#45;L111
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;vf&#45;review&#45;snapshot&#45;service&#46;ts&#35;L27&#45;L110
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L127&#45;L132
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L128&#45;L131
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L133&#45;L135
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L134&#45;L134
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L136&#45;L138
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L137&#45;L137
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L139&#45;L157
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L147&#45;L157
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L76&#45;L85
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L45&#45;L60
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L46&#45;L59
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;token&#46;ts&#35;L47&#45;L58
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;log&#95;lifecycle&#46;mdx · published claim text changed
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;scope&#95;candidates · evidence changed in 03f3fa0&#46;&#46;8753ba8
+  - trace&#45;scope&#45;45&#45;95&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L95 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L97
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;scope&#95;candidates&#45;calls&#45;permreq&#95;system&#95;ids · evidence changed in 03f3fa0&#46;&#46;8753ba8
+  - trace&#45;scope&#45;45&#45;95&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L95 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L97
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;system&#95;ids · evidence changed in 03f3fa0&#46;&#46;8753ba8
+  - trace&#45;scope&#45;45&#45;95&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L95 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L97
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;system&#95;ids&#45;reads&#45;managed&#95;systems · evidence changed in 03f3fa0&#46;&#46;8753ba8
+  - trace&#45;scope&#45;45&#45;95&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L95 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;supported&#45;scope&#45;policy&#46;ts&#35;L45&#45;L97
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- guide&#45;074 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;web&#47;src&#47;menus&#46;ts&#35;L49&#45;L50&#46; 관련 커밋&#58; 8b0b008 feat&#40;&#35;3426&#41;&#58; Round VF 검토 항목 탭 읽기 경로 &#40;part a&#41; &#40;&#35;3473&#41; &#40;PR &#35;3473&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/menus.ts" lines="L49-L50" /> <EvidenceStatus status="inferred" />
+- guide&#45;mock&#45;endpoint&#45;registration 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;web&#47;src&#47;dev&#47;mock&#45;assembly&#46;tsx&#35;L47&#45;L69&#46; 관련 커밋&#58; d301e68 feat&#40;&#35;3428&#41;&#58; 내 검증 대기 &#8212; VF 결정이 필요한 항목 목록 &#40;&#35;3480&#41; &#40;PR &#35;3480&#41; &#47; 1646db2 feat&#40;&#35;3427&#41;&#58; 결함 큐 &#8212; VF 검토에서 확인된 결함 화면 &#40;&#35;3476&#41; &#40;PR &#35;3476&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="apps/platform-web/src/dev/mock-assembly.tsx" lines="L47-L69" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 8753ba8에서 재검증하지 않음
+
+## 모델 초안
+- 작성 안 함 (원격 비용 예약을 확인할 수 없음)
+
+</details>
