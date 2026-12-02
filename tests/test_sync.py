@@ -303,6 +303,60 @@ class InspectTests(unittest.TestCase):
             ],
         )
 
+    def test_publish_preserves_reviewed_glossary_when_unrelated_evidence_changes(self):
+        folder = DOCS / "getting-started/glossary"
+        glossary = (
+            "## Language\n\n### 표준 로그 개발 (log-dev)\n\n"
+            "**Validation worker**:\nRuns Validator. Uses a service token.\n\n"
+            "**VF review**:\nRecords a review.\n"
+        )
+        write(self.repo, "GLOSSARY.md", glossary)
+        self.base = commit(self.repo, "add glossary")
+        for filename in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / filename).unlink()
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS)
+        spec_path = self.hub / "atlas/specs/glossary.json"
+        self.spec("glossary", [locator("glossary-md", "GLOSSARY.md")])
+        write_json(spec_path, dict(vc.read_json(spec_path), target_doc_id="getting-started/glossary"))
+        self.spec("anchor", [locator("anchor", "edited.ts", 2)])
+        self.published_bundle("glossary")
+        self.published_bundle("anchor")
+
+        reviewed = {"index.mdx", "log-dev.mdx"}
+        verified_at = "2026-11-24"
+        pages = render_glossary_files(parse_glossary(glossary), repository=REPOSITORY, revision=self.base)
+        for name, content in pages.items():
+            if name in reviewed:
+                content = content.replace("status: draft\n", "status: reviewed\n").replace(
+                    f"source_revision: {self.base}\n", f"source_revision: {self.base}\nverified_at: {verified_at}\n",
+                )
+            write(self.hub, folder / name, content)
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "publish reviewed glossary")
+
+        write(self.repo, "edited.ts", "prefix\nnext\nstay\nend\n")
+        head = commit(self.repo, "change unrelated cited evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", head)
+        out = self.path / "glossary-sync"
+        impact = inspect(self.repo, REPOSITORY, head, self.hub, out, BATCH)
+
+        self.assertEqual(impact["decision"], "publish")
+        self.assertEqual({doc["doc_id"]: doc["decision"] for doc in impact["documents"]}, {
+            "getting-started/glossary": "unaffected", "features/anchor": "review",
+        })
+        prepared = out / "tree" / folder
+        self.assertEqual({path.name for path in prepared.iterdir()}, pages.keys())
+        for name in sorted(pages):
+            with self.subTest(page=name):
+                actual = (prepared / name).read_bytes()
+                baseline = subprocess.check_output(["git", "-C", str(self.hub), "show", f"HEAD:{folder / name}"])
+                # The batch advances the pin even when the glossary blob is unchanged.
+                self.assertEqual(actual, baseline.replace(self.base.encode(), head.encode()))
+                if name in reviewed:
+                    frontmatter = yaml.safe_load(actual.decode().split("---", 2)[1])
+                    self.assertEqual((frontmatter["status"], frontmatter["verified_at"].isoformat()),
+                                     ("reviewed", verified_at))
+
     def database_fixture(self):
         schema = "apps/platform-api/src/db/schema/finding.ts"
         contract = "contracts/finding.md"
