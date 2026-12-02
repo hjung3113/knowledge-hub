@@ -47,13 +47,20 @@ def read_history(root, journal_file):
 
 def plan(root, platform, run_dir, journal_file):
     check_location(run_dir, allow_missing=True, directory=True)
+    resolved_run = run_dir.resolve()
+    # Compare directory identities so alternate casing on a case-insensitive volume is refused too.
+    if any(parent.exists() and parent.samefile(checkout)
+           for checkout in (root, platform) if checkout.exists()
+           for parent in (resolved_run, *resolved_run.parents)):
+        raise ValueError("run directory must be outside both checkouts")
     if run_dir.exists() and any(run_dir.iterdir()):
         raise ValueError("run directory must be new or empty")
     doc_limit, usd_limit = run_limits()
     today = now().date()
     head = git(platform, "rev-parse", "--verify", "HEAD^{commit}").strip()
     with published_tree(root) as (published, _):
-        impact = inspect_batch(platform, REPOSITORY, head, root, published, run_dir / "inspection", today.isoformat())
+        impact = inspect_batch(platform, REPOSITORY, head, root, published, run_dir / "inspection", today.isoformat(),
+                               spec_root=published)
     history = read_history(root, journal_file)
     budget = CreditBudget(root, history)
     selected = select_documents(impact, history, doc_limit)
@@ -76,7 +83,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hub-root", type=Path, required=True)
     parser.add_argument("--platform-repo", type=Path, required=True)
-    parser.add_argument("--run-dir", type=Path, required=True, help="New or empty directory for inspection and audit")
+    parser.add_argument("--run-dir", type=Path, required=True,
+                        help="New or empty directory outside both checkouts for inspection and audit")
     parser.add_argument("--journal-file", type=Path, help="Local JSONL usage journal for offline planning")
     parser.add_argument("--dry-run", action="store_true", help="Plan even if SPARE_CREDIT_ENABLED is not true")
     args = parser.parse_args(argv)

@@ -4,7 +4,7 @@ import os
 from datetime import timedelta
 from decimal import Decimal, InvalidOperation
 
-from automation.sync.draft import PROVIDERS, call_estimate, limits
+from automation.sync.draft import PROVIDERS, call_estimate_bytes, limits
 from automation.sync.journal import Budget, amount, cycle_start, usage_date
 
 DAILY_TICKS = 2
@@ -26,10 +26,10 @@ def run_limits():
     return min(documents, DEFAULT_RUN_DOCS), env_amount("SPARE_MAX_USD_PER_RUN", 15)
 
 
-class CreditBudget(Budget):
+class CreditBudget:
     def __init__(self, root, entries):
         try:
-            super().__init__(root, entries)
+            self._budget = Budget(root, entries)
         except InvalidOperation as exc:
             raise ValueError("invalid daily sync budget amount") from exc
         self.per_day = {
@@ -38,18 +38,19 @@ class CreditBudget(Budget):
         }
         sync_docs, max_bytes = limits()
         # Quote the maximum input size until the audit payload builder is wired.
-        payload_ceiling = " " * max_bytes
         self.quotes = {}
         self.sync_day = {}
         for stage, (provider, _, _) in PROVIDERS.items():
-            model, _, quote = call_estimate(root, self, stage, payload_ceiling, review_upper_bound=stage == "review")
+            model, _, quote = call_estimate_bytes(
+                root, self._budget, stage, max_bytes, review_upper_bound=stage == "review",
+            )
             if quote is None:
                 raise ValueError(f"missing price for the configured {provider} model")
             self.quotes[provider] = quote
-            self.sync_day[provider] = DAILY_TICKS * sync_docs * self.reserve(provider, model, max_bytes)
+            self.sync_day[provider] = DAILY_TICKS * sync_docs * self._budget.reserve(provider, model, max_bytes)
 
     def monthly_holdback(self, provider, today):
-        day = self.days[provider]
+        day = self._budget.days[provider]
         start = cycle_start(today, day)
         # Thirty-two days from the start always lands in the next billing cycle.
         next_start = cycle_start(start + timedelta(days=32), day)
@@ -59,16 +60,17 @@ class CreditBudget(Budget):
         return self.allows_run({provider: cost}, today)
 
     def allows_run(self, costs, today):
-        starts = {provider: cycle_start(today, self.days[provider]) for provider in costs}
+        budget = self._budget
+        starts = {provider: cycle_start(today, budget.days[provider]) for provider in costs}
         monthly = dict.fromkeys(costs, Decimal(0))
         dev = Decimal(0)
-        for entry in self.entries.values():
+        for entry in budget.entries.values():
             cost = amount(entry["estimated_usd"])
             dev += cost
             provider = entry["provider"]
             if provider in starts and usage_date(entry) >= starts[provider]:
                 monthly[provider] += cost
-        return dev + sum(costs.values()) + sum(self.sync_day.values()) <= self.cap and all(
-            monthly[provider] + cost + self.monthly_holdback(provider, today) <= self.limits[provider]
+        return dev + sum(costs.values()) + sum(self.sync_day.values()) <= budget.cap and all(
+            monthly[provider] + cost + self.monthly_holdback(provider, today) <= budget.limits[provider]
             for provider, cost in costs.items()
         )

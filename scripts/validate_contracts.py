@@ -497,6 +497,13 @@ def validate_contracts(
     if journal is not None and "usage_journal" in validators:
         validate_journal(journal, validators["usage_journal"], result)
     if audit := documents.get("credit_audit"):
+        # The shared impact module uses this validator for its schema helpers.
+        from automation.sync.artifacts import validate_impact_semantics
+
+        try:
+            validate_impact_semantics(audit)
+        except ValueError as exc:
+            result.issues.append(f"credit_audit: {exc}")
         if audit["head"] != audit["base"] or any(
             source["old"] != source["new"] or source["old"]["revision"] != audit["base"]
             for doc in audit["documents"] for source in doc["sources"]
@@ -613,4 +620,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     sys.exit(main())

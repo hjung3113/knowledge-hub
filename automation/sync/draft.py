@@ -80,13 +80,17 @@ def limits():
 
 
 def call_estimate(root, budget, stage, data, *, review_upper_bound=False):
+    return call_estimate_bytes(root, budget, stage, counted_bytes(data), review_upper_bound=review_upper_bound)
+
+
+def call_estimate_bytes(root, budget, stage, data_bytes, *, review_upper_bound=False):
     provider, default_model, _ = PROVIDERS[stage]
     model = os.environ.get(f"{provider.upper()}_MODEL") or default_model
     system = (root / "apps/agent/prompts" / f"{stage}.md").read_text(encoding="utf-8")
     if model not in budget.prices[provider]:
         return model, system, None
     wire = anthropic_client.proposal_schema() if stage == "draft" else openai_client.REVIEW_SCHEMA
-    size = counted_bytes(system, data, canonical_json(wire))
+    size = data_bytes + counted_bytes(system, canonical_json(wire))
     if review_upper_bound:
         size += len(',"untrusted_proposal":') + MAX_PROPOSAL_BYTES
     return model, system, budget.reserve(provider, model, size)

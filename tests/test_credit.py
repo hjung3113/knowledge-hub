@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import tempfile
+import tracemalloc
 import unittest
 from datetime import date
 from decimal import Decimal
@@ -27,6 +28,42 @@ ONE_TICK_DOC = ZERO_HOLDBACK | {"SYNC_MAX_DOCS_PER_RUN": "1", "SYNC_MAX_INPUT_BY
 
 
 class BudgetTests(unittest.TestCase):
+    def test_credit_budget_is_distinct_from_the_base_reservation_predicate(self):
+        from automation.credit.budget import CreditBudget
+        from automation.sync.journal import Budget
+
+        cost = Decimal("1")
+        env = {"SYNC_MAX_DOCS_PER_RUN": "0", "DEV_SPEND_CAP_USD": "off", "MONTHLY_OPENAI_BUDGET_USD": "1"}
+        with patch.dict(os.environ, env, clear=True):
+            daily = Budget(ROOT, {})
+            credit = CreditBudget(ROOT, {})
+            self.assertTrue(daily.allows("openai", reserve=cost, today=BATCH))
+            self.assertFalse(credit.allows("openai", cost=cost, today=BATCH))
+            self.assertNotIsInstance(credit, Budget)
+
+    def test_large_input_ceiling_is_quoted_without_a_payload_allocation(self):
+        from automation.credit.budget import CreditBudget
+        from automation.sync.journal import Budget
+
+        max_bytes = 20_000_000
+        env = ONE_TICK_DOC | {"SYNC_MAX_INPUT_BYTES": str(max_bytes)}
+        with patch.dict(os.environ, env, clear=True), patch.object(Budget, "reserve", return_value=Decimal(1)) as reserve:
+            with patch.dict(os.environ, {"SYNC_MAX_INPUT_BYTES": "0"}):
+                CreditBudget(ROOT, {})
+            overhead_calls = [call.args for call in reserve.call_args_list]
+            reserve.reset_mock()
+
+            tracemalloc.start()
+            try:
+                CreditBudget(ROOT, {})
+                _, peak_bytes = tracemalloc.get_traced_memory()
+            finally:
+                tracemalloc.stop()
+
+            self.assertEqual([call.args for call in reserve.call_args_list],
+                             [(provider, model, size + max_bytes) for provider, model, size in overhead_calls])
+            self.assertLess(peak_bytes, 5_000_000)
+
     def test_monthly_boundary_and_reserved_spend(self):
         from automation.credit.budget import CreditBudget
 
@@ -113,6 +150,24 @@ class SelectionTests(unittest.TestCase):
 
 
 class ManifestTests(unittest.TestCase):
+    def test_contract_gate_and_impact_reader_reject_wrong_input_hash(self):
+        valid = vc.read_json(vc.FIXTURES / "credit-audit-manifest.json")
+        bundle = vc.FIXTURES / "bundle.json"
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory).resolve()
+            path = run / "impact.json"
+            write_json(path, valid)
+            self.assertEqual(vc.validate_contracts(bundle, credit_audit=path).issues, [])
+            self.assertEqual(read_impact(run), valid)
+
+            wrong_hash = "sha256:" + "0" * 64
+            self.assertNotEqual(valid["input_hash"], wrong_hash)
+            write_json(path, dict(valid, input_hash=wrong_hash))
+            with self.assertRaisesRegex(ValueError, "input hash disagrees"):
+                read_impact(run)
+            self.assertTrue(any("input hash disagrees" in issue
+                                for issue in vc.validate_contracts(bundle, credit_audit=path).issues))
+
     def test_fixture_audit_marks_membership_at_original_pin_and_is_readable(self):
         from automation.credit.manifest import audit_manifest
 
@@ -174,6 +229,72 @@ class CLITests(unittest.TestCase):
         run = self.path / "disabled"
         self.assertEqual(self.invoke(run, {"SPARE_CREDIT_ENABLED": "false"}, hub=self.path / "missing"), "")
         self.assertFalse(run.exists())
+
+    def published_fixture(self):
+        setup = fixture.InspectTests()
+        self.addCleanup(setup.doCleanups)
+        setup.setUp()
+        setup.spec("stable", [fixture.locator("stable", "unchanged.ts")])
+        for path in ("automation/policy/pricing.json", "apps/agent/prompts/draft.md", "apps/agent/prompts/review.md"):
+            target = setup.hub / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / path, target)
+        fixture.git(setup.hub, "init", "-b", "main")
+        return setup
+
+    def test_dry_run_refuses_checkout_paths_and_nonempty_output(self):
+        from automation.credit.__main__ import main
+
+        setup = self.published_fixture()
+        fixture.commit(setup.hub, "published atlas")
+        journal = self.path / "empty.jsonl"
+        journal.touch()
+        occupied = self.path / "occupied"
+        occupied.mkdir()
+        (occupied / "keep").touch()
+        empty = setup.hub / "empty-run"
+        empty.mkdir()
+        alias = self.path / "alias"
+        alias.symlink_to(setup.hub, target_is_directory=True)
+        env = {"PATH": os.environ["PATH"], "GIT_ALLOW_PROTOCOL": "file"}
+        runs = [setup.hub, setup.repo, setup.hub / "new-run", setup.repo / "new-run", empty, occupied,
+                setup.hub / ".." / setup.repo.name / "other-run", alias / "alias-run"]
+        other_case = setup.hub.with_name(setup.hub.name.upper())
+        if other_case.exists() and other_case.samefile(setup.hub):
+            runs.append(other_case / "case-run")
+        for run in runs:
+            with self.subTest(run=run):
+                with (patch.dict(os.environ, env, clear=True), contextlib.redirect_stderr(io.StringIO()),
+                      contextlib.redirect_stdout(io.StringIO())):
+                    result = main(["--hub-root", str(setup.hub), "--platform-repo", str(setup.repo),
+                                   "--run-dir", str(run), "--dry-run", "--journal-file", str(journal)])
+                self.assertEqual(result, 2)
+                if run not in (setup.hub, setup.repo, empty, occupied):
+                    self.assertFalse(run.exists())
+        self.assertEqual(list(empty.iterdir()), [])
+        self.assertEqual([path.name for path in occupied.iterdir()], ["keep"])
+
+    def test_dry_run_selects_committed_specs_while_daily_inspection_reads_local_edits(self):
+        from automation.sync.inspect import inspect
+
+        setup = self.published_fixture()
+        setup.spec("edited-locally", [fixture.locator("source", "edited.ts", 2)])
+        fixture.commit(setup.hub, "published atlas")
+        setup.spec("edited-locally", [fixture.locator("source", "unchanged.ts")])
+        journal = self.path / "empty.jsonl"
+        journal.touch()
+        run = self.path / "credit"
+        summary = json.loads(self.invoke(run, ZERO_HOLDBACK, "--dry-run", "--journal-file", str(journal),
+                                         hub=setup.hub, platform=setup.repo))
+        self.assertEqual(summary["selected"], ["features/stable"])
+        credit_impact = read_impact(run / "inspection")
+        self.assertEqual({doc["doc_id"]: doc["decision"] for doc in credit_impact["documents"]},
+                         {"features/edited-locally": "review", "features/stable": "unaffected"})
+
+        daily_impact = inspect(setup.repo, fixture.REPOSITORY, setup.head, setup.hub,
+                               self.path / "daily", BATCH.isoformat())
+        self.assertEqual({doc["doc_id"]: doc["decision"] for doc in daily_impact["documents"]},
+                         {"features/edited-locally": "unaffected", "features/stable": "unaffected"})
 
     def test_dry_run_uses_local_head_and_journal_and_applies_caps(self):
         setup = fixture.InspectTests()

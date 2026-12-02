@@ -48,6 +48,11 @@ def batch_decision(impact):
 
 def validate_impact(impact):
     validate_shape(impact, "sync_impact")
+    validate_impact_semantics(impact)
+
+
+def validate_impact_semantics(impact):
+    """Check relationships and the input hash after schema validation."""
     documents = impact["documents"]
     ids = [doc["doc_id"] for doc in documents]
     if len(set(ids)) != len(ids):
