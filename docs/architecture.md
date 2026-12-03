@@ -1,6 +1,6 @@
 # Architecture — Visual Developer Atlas
 
-Status: **Draft v0.3** · Updated: 2026-11-25 · Audience: implementers.
+Status: **Draft v0.3** · Updated: 2026-12-03 · Audience: implementers.
 
 ## 1. Objective
 

@@ -19,9 +19,9 @@ This repository is the **documentation/publishing layer**, not a replacement for
 ## Repository status
 
 - `apps/docs/`: Fumadocs/Next.js documentation portal scaffold.
-- `apps/agent/`: documentation agent interface **specification**; provider calls and GitHub write-back are not implemented yet.
+- `apps/agent/`: prompts and JSON contracts for model drafting and review; the sync and credit-audit automation in `automation/` calls the providers and writes back through reviewable PRs.
 - `docs/`: architecture, contracts, integration boundaries, roadmap.
-- `.github/workflows/`: lightweight offline document checks.
+- `.github/workflows/`: offline document checks, the twice-daily docs sync ([ADR-0004](docs/decisions/0004-daily-sync-trigger.md)) and the weekly spare-credit evidence audit (ADR-0003 D6).
 
 The portal includes the Finding atlas and five verified Storybook component reference pages (pinned to `hjung3113/analytics-platform` at `5f443aeff4ab5bba800ba19374b51366f81b370d`), alongside illustrative sample pages under [`apps/docs/content/docs/atlas-samples/`](apps/docs/content/docs/atlas-samples/). The portal has no public deployment yet.
 
