@@ -1,0 +1,183 @@
+---
+title: "2026-12-03 근거 변경 · data-apis"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 1fe48b96370c2d4e2d2804dd4b363ddd242cb654
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 1fe48b9 (커밋 33개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 검토 필요
+  - Storybook · 변경 4 / 이동 0 / 그대로 39
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 검토 필요
+  - API · 변경 1 / 이동 0 / 그대로 0
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 130
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 6 / 그대로 18
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 66
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **learn** · 영향 없음
+  - 기타 · 변경 0 / 이동 1 / 그대로 17
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 15 / 이동 59 / 그대로 124
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 13
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 1 / 이동 0 / 그대로 15
+- **features&#47;permission&#45;requests** · 영향 없음
+  - 기타 · 변경 0 / 이동 5 / 그대로 19
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 278
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 73
+- **platform&#45;foundation&#47;permissions** · 영향 없음
+  - 기타 · 변경 0 / 이동 6 / 그대로 50
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 133
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 32
+- **server&#45;data&#47;server&#45;connection** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 0 / 이동 1 / 그대로 69
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 58
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 2 / 그대로 28
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 137
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 17
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 205
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 230
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 56
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md&#35;L133 &#8594; GLOSSARY&#46;md&#35;L135
+  - GLOSSARY&#46;md&#35;L136 &#8594; GLOSSARY&#46;md&#35;L139
+  - GLOSSARY&#46;md&#35;L139 &#8594; GLOSSARY&#46;md&#35;L142
+  - GLOSSARY&#46;md&#35;L142 &#8594; GLOSSARY&#46;md&#35;L145
+  - GLOSSARY&#46;md&#35;L145 &#8594; GLOSSARY&#46;md&#35;L148
+  - GLOSSARY&#46;md&#35;L151
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L89 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L93&#45;L123 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L89 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L93&#45;L123 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168
+  - apps&#47;platform&#45;web&#47;src&#47;&#95;&#95;tests&#95;&#95;&#47;query&#47;server&#45;conformance&#46;test&#46;ts&#35;L189&#45;L196
+  - menus&#47;log&#45;dev&#47;AGENTS&#46;md&#35;L1&#45;L5
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L22 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L28
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;callout&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;display&#47;Callout&#46;stories&#46;tsx&#35;L9&#45;L22
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;detail&#45;drawer&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;floating&#47;DetailDrawer&#46;stories&#46;tsx&#35;L47&#45;L48
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;object&#45;row&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L14&#45;L31
+  - tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L33&#45;L41
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;knowledge&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;log&#95;lifecycle&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- portal&#45;endpoints 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;contract&#45;schemas&#47;endpoints&#46;json&#46; 관련 커밋&#58; 59fc18d feat&#40;&#35;3485&#41;&#58; Configuration 비교 대상을 공통 조회 조건에서 받기 &#8212; 합성 설비 키 EQ0k 제거 &#40;&#35;3513&#41; &#40;PR &#35;3513&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 1fe48b9에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### 변경 범위
+- packages&#47;sdk&#47;contract&#45;schemas&#47;endpoints&#46;json에서 계약 변경은 menuId가 configuration인 엔드포인트 7개&#40;configuration&#46;detail&#44; configuration&#46;export&#44; configuration&#46;history&#44; configuration&#46;lending&#44; configuration&#46;pivot&#44; configuration&#46;tree&#44; configuration&#46;tree&#45;navigation&#41;에서 확인됩니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 전후 스키마를 비교하면 열거된 configuration 메뉴 엔드포인트 7개에서 계약 변경이 확인됩니다&#46;
+- 이 엔드포인트들의 permission&#40;analytics&#58;view&#41;&#44; requiresScope&#40;true&#41;&#44; kinds&#40;collection&#44; coverage&#41;&#44; mergeTimeDomain&#40;false&#41; 값은 변경 전후가 같습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 7개 모두 스키마의 permission은 analytics&#58;view&#44; requiresScope는 true&#44; kinds는 &#91;collection&#44; coverage&#93;&#44; mergeTimeDomain은 false로 유지됩니다&#46;
+
+### paramKeys 변경
+- configuration&#46;detail&#44; configuration&#46;export&#44; configuration&#46;pivot&#44; configuration&#46;tree&#44; configuration&#46;tree&#45;navigation의 paramKeys에서 eq가 제거되었습니다&#46; 나머지 키&#40;mode&#44; ref&#44; status&#44; q&#44; asOf&#44; coreOnly&#44; filters&#44; levels 등&#41;는 유지됩니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 열거된 5개 엔드포인트의 paramKeys에서 eq만 제거되었으며 나머지 키와 순서는 그대로입니다&#46;
+- configuration&#46;lending의 paramKeys가 &#91;itemId&#44; equipment&#93;에서 &#91;itemId&#93;로 바뀌어 equipment가 제거되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: configuration&#46;lending의 paramKeys는 &#91;itemId&#44; equipment&#93;에서 &#91;itemId&#93;로 바뀌었습니다&#46;
+- configuration&#46;history의 paramKeys는 &#91;itemId&#44; equipment&#93;로 변경되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: configuration&#46;history의 paramKeys는 변경 전후 모두 &#91;itemId&#44; equipment&#93;입니다&#46;
+
+### context 및 requiredAnyContext 변경
+- configuration 엔드포인트 7개 모두 context가 time만 apply하던 형태에서 time&#44; roomNames&#44; line&#44; prcGroup&#44; condition&#44; selection을 apply하는 형태로 확장되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 7개 모두 time&#58; apply를 유지하면서 roomNames&#44; line&#44; prcGroup&#44; condition&#44; selection을 각각 apply로 추가했습니다&#46;
+- configuration 엔드포인트 7개 모두에 requiredAnyContext &#91;roomNames&#44; line&#44; prcGroup&#44; condition&#44; selection&#93;가 새로 추가되었습니다&#46; 이는 hwTime&#46;&#42; 엔드포인트에 이미 정의된 requiredAnyContext와 같은 목록입니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 7개 모두에 추가된 requiredAnyContext 목록은 스키마의 hwTime&#46;&#42; 항목에 이미 있던 목록과 순서까지 같습니다&#46; 런타임 검증 동작은 이 목록만으로 확인할 수 없습니다&#46;
+- configuration&#46;export의 limits&#46;maxRows는 10000으로 변경되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: configuration&#46;export의 limits&#46;maxRows는 변경 전후 모두 10000입니다&#46;
+
+### 미확인
+- requiredAnyContext가 런타임에서 어떻게 검증&#183;강제되는지&#40;요청 거부 여부&#44; 오류 형태&#41;는 제공된 소스만으로 확인할 수 없습니다&#46;
+- 제거된 eq&#183;equipment 파라미터의 역할이 새 context 항목&#40;예&#58; selection&#41;으로 대체되었는지는 소스에 명시되어 있지 않습니다&#46;
+- 기존 클라이언트 호출부&#44; 저장된 URL 상태&#44; 서버 핸들러가 이 계약 변경에 맞게 함께 수정되었는지는 확인되지 않았습니다&#46;
+- configuration&#46;history는 equipment 파라미터를 유지하지만 configuration&#46;lending에서는 제거된 이유를 소스에서 확인할 수 없습니다&#46;
+- portal&#45;db&#45;guide&#40;apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#41;는 위치 정보만 제공되어 이번 변경과의 관련성을 판단할 수 없습니다&#46;
+- 이 변경이 배포되었거나 런타임 테스트로 검증되었는지는 소스만으로 알 수 없습니다&#46;
+- requiredAnyContext의 검증&#183;강제 로직과 필수 컨텍스트 누락 시 요청 거부 여부 및 오류 응답을 보여 주는 서버 코드나 테스트 결과
+- 제거된 eq&#183;equipment의 역할을 새 컨텍스트가 대체하는지&#44; 그리고 history에서는 equipment를 유지하고 lending에서는 제거한 이유를 설명하는 매핑 코드나 설계 기록
+- 기존 SDK&#183;클라이언트 호출부&#44; 저장된 URL 상태 처리&#44; 서버 핸들러가 새 계약과 호환되는지 확인할 수 있는 변경분 또는 호환성 테스트
+- portal&#45;db&#45;guide의 본문과 이번 계약 변경에 관련된 구절&#46; 제공된 위치 정보만으로는 관련성을 판단할 수 없습니다&#46;
+- 대상 리비전의 배포 여부를 확인할 수 있는 릴리스 기록과 런타임 동작을 확인할 수 있는 통합 테스트 결과
+
+</details>

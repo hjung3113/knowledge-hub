@@ -1,0 +1,81 @@
+{
+  "doc_id": "data-apis",
+  "bundle_id": "data-apis-index",
+  "title": "데이터 API 엔드포인트 계약 변경 요약: configuration 메뉴",
+  "status": "draft",
+  "source_revision": "1fe48b96370c2d4e2d2804dd4b363ddd242cb654",
+  "sections": [
+    {
+      "heading": "변경 범위",
+      "claims": [
+        {
+          "text": "packages/sdk/contract-schemas/endpoints.json에서 계약 변경은 menuId가 configuration인 엔드포인트 7개(configuration.detail, configuration.export, configuration.history, configuration.lending, configuration.pivot, configuration.tree, configuration.tree-navigation)에서 확인됩니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "이 엔드포인트들의 permission(analytics:view), requiresScope(true), kinds(collection, coverage), mergeTimeDomain(false) 값은 변경 전후가 같습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "paramKeys 변경",
+      "claims": [
+        {
+          "text": "configuration.detail, configuration.export, configuration.pivot, configuration.tree, configuration.tree-navigation의 paramKeys에서 eq가 제거되었습니다. 나머지 키(mode, ref, status, q, asOf, coreOnly, filters, levels 등)는 유지됩니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "configuration.lending의 paramKeys가 [itemId, equipment]에서 [itemId]로 바뀌어 equipment가 제거되었습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "configuration.history의 paramKeys는 [itemId, equipment]로 변경되지 않았습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "context 및 requiredAnyContext 변경",
+      "claims": [
+        {
+          "text": "configuration 엔드포인트 7개 모두 context가 time만 apply하던 형태에서 time, roomNames, line, prcGroup, condition, selection을 apply하는 형태로 확장되었습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "configuration 엔드포인트 7개 모두에 requiredAnyContext [roomNames, line, prcGroup, condition, selection]가 새로 추가되었습니다. 이는 hwTime.* 엔드포인트에 이미 정의된 requiredAnyContext와 같은 목록입니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "configuration.export의 limits.maxRows는 10000으로 변경되지 않았습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "requiredAnyContext가 런타임에서 어떻게 검증·강제되는지(요청 거부 여부, 오류 형태)는 제공된 소스만으로 확인할 수 없습니다.",
+    "제거된 eq·equipment 파라미터의 역할이 새 context 항목(예: selection)으로 대체되었는지는 소스에 명시되어 있지 않습니다.",
+    "기존 클라이언트 호출부, 저장된 URL 상태, 서버 핸들러가 이 계약 변경에 맞게 함께 수정되었는지는 확인되지 않았습니다.",
+    "configuration.history는 equipment 파라미터를 유지하지만 configuration.lending에서는 제거된 이유를 소스에서 확인할 수 없습니다.",
+    "portal-db-guide(apps/platform-api/docs/04-database-and-migrations.md)는 위치 정보만 제공되어 이번 변경과의 관련성을 판단할 수 없습니다.",
+    "이 변경이 배포되었거나 런타임 테스트로 검증되었는지는 소스만으로 알 수 없습니다."
+  ],
+  "review_required": true
+}

@@ -1,0 +1,173 @@
+---
+title: "2026-12-03 근거 변경 · design-system-components"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 1fe48b96370c2d4e2d2804dd4b363ddd242cb654
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 1fe48b9 (커밋 33개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 검토 필요
+  - Storybook · 변경 4 / 이동 0 / 그대로 39
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 검토 필요
+  - API · 변경 1 / 이동 0 / 그대로 0
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 130
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 6 / 그대로 18
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 66
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **learn** · 영향 없음
+  - 기타 · 변경 0 / 이동 1 / 그대로 17
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 15 / 이동 59 / 그대로 124
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 13
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 1 / 이동 0 / 그대로 15
+- **features&#47;permission&#45;requests** · 영향 없음
+  - 기타 · 변경 0 / 이동 5 / 그대로 19
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 278
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 73
+- **platform&#45;foundation&#47;permissions** · 영향 없음
+  - 기타 · 변경 0 / 이동 6 / 그대로 50
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 133
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 32
+- **server&#45;data&#47;server&#45;connection** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 0 / 이동 1 / 그대로 69
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 58
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 2 / 그대로 28
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 137
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 17
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 205
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 230
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 56
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md&#35;L133 &#8594; GLOSSARY&#46;md&#35;L135
+  - GLOSSARY&#46;md&#35;L136 &#8594; GLOSSARY&#46;md&#35;L139
+  - GLOSSARY&#46;md&#35;L139 &#8594; GLOSSARY&#46;md&#35;L142
+  - GLOSSARY&#46;md&#35;L142 &#8594; GLOSSARY&#46;md&#35;L145
+  - GLOSSARY&#46;md&#35;L145 &#8594; GLOSSARY&#46;md&#35;L148
+  - GLOSSARY&#46;md&#35;L151
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L89 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L93&#45;L123 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L89 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L93&#45;L123 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168
+  - apps&#47;platform&#45;web&#47;src&#47;&#95;&#95;tests&#95;&#95;&#47;query&#47;server&#45;conformance&#46;test&#46;ts&#35;L189&#45;L196
+  - menus&#47;log&#45;dev&#47;AGENTS&#46;md&#35;L1&#45;L5
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L22 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L28
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;callout&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;display&#47;Callout&#46;stories&#46;tsx&#35;L9&#45;L22
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;detail&#45;drawer&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;floating&#47;DetailDrawer&#46;stories&#46;tsx&#35;L47&#45;L48
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;object&#45;row&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L14&#45;L31
+  - tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L33&#45;L41
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;knowledge&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;log&#95;lifecycle&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- git&#45;detaildrawer&#45;stories&#45;l47&#45;l48 근거가 변경되었습니다&#46; 새 위치&#58; tooling&#47;storybook&#47;src&#47;floating&#47;DetailDrawer&#46;stories&#46;tsx&#35;L47&#45;L48&#46; 관련 커밋&#58; e89e671 feat&#40;&#35;3448&#41;&#58; 설비 ID 규칙 플랫폼 하나&#40;영문&#183;숫자 1&#8211;10자&#41; &#8212; &#64;&#8288;ap&#47;contracts 원본&#183;고정값 대응표 교체 &#40;&#35;3469&#41; &#40;PR &#35;3469&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="tooling/storybook/src/floating/DetailDrawer.stories.tsx" lines="L47-L48" /> <EvidenceStatus status="inferred" />
+- git&#45;objectrow&#45;stories&#45;l14&#45;l31 근거가 변경되었습니다&#46; 새 위치&#58; tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L14&#45;L31&#46; 관련 커밋&#58; e89e671 feat&#40;&#35;3448&#41;&#58; 설비 ID 규칙 플랫폼 하나&#40;영문&#183;숫자 1&#8211;10자&#41; &#8212; &#64;&#8288;ap&#47;contracts 원본&#183;고정값 대응표 교체 &#40;&#35;3469&#41; &#40;PR &#35;3469&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="tooling/storybook/src/table/ObjectRow.stories.tsx" lines="L14-L31" /> <EvidenceStatus status="inferred" />
+- git&#45;objectrow&#45;stories&#45;l33&#45;l41 근거가 변경되었습니다&#46; 새 위치&#58; tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L33&#45;L41&#46; 관련 커밋&#58; e89e671 feat&#40;&#35;3448&#41;&#58; 설비 ID 규칙 플랫폼 하나&#40;영문&#183;숫자 1&#8211;10자&#41; &#8212; &#64;&#8288;ap&#47;contracts 원본&#183;고정값 대응표 교체 &#40;&#35;3469&#41; &#40;PR &#35;3469&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="tooling/storybook/src/table/ObjectRow.stories.tsx" lines="L33-L41" /> <EvidenceStatus status="inferred" />
+- git&#45;callout&#45;stories&#45;l9&#45;l22 근거가 변경되었습니다&#46; 새 위치&#58; tooling&#47;storybook&#47;src&#47;display&#47;Callout&#46;stories&#46;tsx&#35;L9&#45;L22&#46; 관련 커밋&#58; e89e671 feat&#40;&#35;3448&#41;&#58; 설비 ID 규칙 플랫폼 하나&#40;영문&#183;숫자 1&#8211;10자&#41; &#8212; &#64;&#8288;ap&#47;contracts 원본&#183;고정값 대응표 교체 &#40;&#35;3469&#41; &#40;PR &#35;3469&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L9-L22" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 1fe48b9에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### DetailDrawer 스토리
+- Missing 스토리에서 DetailDrawer에 전달하는 id 예시 값이 &#39;EQ&#45;0999&#39;에서 &#39;EQ0999&#39;로 바뀌었습니다&#46; missing&#44; focusOnOpen&#61;&#123;false&#125;&#44; onClose 전달 방식은 그대로입니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="tooling/storybook/src/floating/DetailDrawer.stories.tsx" lines="L47-L48" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 전후 발췌에서 Missing 스토리의 id만 &#39;EQ&#45;0999&#39;에서 &#39;EQ0999&#39;로 바뀌었으며&#44; missing&#44; focusOnOpen&#44; onClose 전달은 그대로입니다&#46;
+
+### ObjectRow 스토리
+- ObjectRow 스토리 meta의 기본 args id 값이 &#39;EQ&#45;0207&#39;에서 &#39;EQ0207&#39;로 바뀌었습니다&#46; 그 밖의 args&#44; argTypes&#44; decorators&#44; docs 파라미터는 변경되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="tooling/storybook/src/table/ObjectRow.stories.tsx" lines="L14-L31" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 전후 발췌에서 기본 args의 id만 &#39;EQ&#45;0207&#39;에서 &#39;EQ0207&#39;로 바뀌었으며&#44; 나머지 args&#44; argTypes&#44; decorators&#44; docs 설정은 동일합니다&#46;
+- List 스토리의 초기 선택 상태 값&#40;useState 초기값&#41;이 &#39;EQ&#45;0207&#39;에서 &#39;EQ0207&#39;로 바뀌었습니다&#46; 렌더 로직과 ObjectRow에 전달하는 props 구성은 그대로입니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="tooling/storybook/src/table/ObjectRow.stories.tsx" lines="L33-L41" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: useState 초기값만 &#39;EQ&#45;0207&#39;에서 &#39;EQ0207&#39;로 바뀌었으며&#44; 렌더링 로직과 전달하는 props는 그대로입니다&#46; 실제로 처음 선택되는 행이 있는지는 이 발췌로 확인할 수 없습니다&#46;
+
+### Callout 스토리
+- Callout 스토리 meta의 기본 children 문구에 있는 설비 ID가 &#39;EQ&#45;0207&#39;에서 &#39;EQ0207&#39;로 바뀌었습니다&#46; tone&#44; title&#44; decorators&#44; docs 파라미터는 변경되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="1fe48b96370c2d4e2d2804dd4b363ddd242cb654" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L9-L22" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 기본 children 문구의 설비 ID만 &#39;EQ&#45;0207&#39;에서 &#39;EQ0207&#39;로 바뀌었으며&#44; tone&#44; title&#44; decorators&#44; docs 설정은 동일합니다&#46;
+
+### 미확인
+- ObjectRow List 스토리의 초기 선택값 &#39;EQ0207&#39;이 EQUIPMENT 데이터의 id 형식과 일치하는지는 제공된 발췌로 확인할 수 없습니다&#46; 일치하지 않으면 초기 선택 행이 표시되지 않을 수 있습니다&#46;
+- 이번 변경이 Storybook 예시 데이터에만 해당하는지&#44; 컴포넌트 코드나 실제 ID 형식 규약의 변경과 연관되는지는 확인할 수 없습니다&#46;
+- 변경된 스토리의 렌더링 결과나 시각적 회귀 여부는 소스만으로 검증되지 않았습니다&#46;
+- 대상 리비전의 EQUIPMENT 정의에서 List가 렌더링하는 첫 5개 항목의 실제 id 값&#46;
+- 변경 범위가 Storybook 예시에 한정되는지 확인할 전체 변경 파일 목록과 diff&#44; 실제 설비 ID 형식과의 관련성을 확인할 규약 또는 스키마&#46;
+- 대상 리비전의 변경된 스토리 렌더링 결과와 기준 리비전 대비 시각적 회귀 검사 결과&#46;
+
+</details>
