@@ -124,9 +124,11 @@ Each run defaults to two documents and USD 15. It protects daily sync capacity w
 shared usage journal. A human reviews and merges the audit PR. The billing dates and API visibility of unused credit
 are unverified. [Spare-credit recurring job](../architecture.md#9-spare-credit-recurring-job)
 
-The repository's all-time `DEV_SPEND_CAP_USD` is USD 50 (workflow fallback USD 20). Before setting
-`SPARE_CREDIT_ENABLED=true`, the owner must decide whether to set the development cap to `off`, raise it, or keep
-it at USD 50. The monthly provider caps apply in all three cases.
+Owner decision 2026-12-03: raise the all-time `DEV_SPEND_CAP_USD` from USD 50 to **USD 100** (workflow fallback USD 20)
+and run the audit as a four-week trial (Sundays 2026-12-06 to 2026-12-27). At USD 50 the first dry-run plan was refused:
+all-time spend USD 14.17 + run reservation USD 8.69 + worst-case daily-sync holdback USD 30.80. The monthly provider
+caps still apply. The trial is evaluated in [#147](https://github.com/hjung3113/knowledge-hub/issues/147) (findings per
+doc, false positives, review time, settled spend), which decides whether to keep, shrink or disable the job.
 
 ### P1-start decisions (2026-11-25)
 
@@ -140,7 +142,7 @@ Given by the owner to the P1 coordinator and recorded in
 2. **Provider calls (D3, D6).** External model calls may be enabled (`EXTERNAL_LLM_ENABLED=true`) for allowlisted
    sources classified `public`, which is committed `analytics-platform` content. In-house menus and company data stay
    excluded.
-   - No API key exists yet, neither as a repository secret nor in any environment. The owner adds
+   - At this decision no API key existed (both were added later and the first live call was verified in P1). The owner adds
      `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` as repository secrets. The provider path is built and tested with
      recorded fixtures, and a job skips cleanly (no failure, one clear log line) when a key is missing. Keys are never
      requested, printed or committed.
@@ -154,7 +156,7 @@ Options on the table: the `platform-api` features with a full FE→API→BE→DB
 survey, VOC). Decided: the feature recommended with evidence in the
 [slice research](../research/p1-slice-candidates.md). That recommendation is **Finding**: screen `/flow/findings`
 with `GET /findings`, `GET /findings/:id` and `PATCH /findings/:id` traced first. Runner-up: Task. The research
-records what would change the choice. The slice itself is P1 work and has not started.
+records what would change the choice. The slice was built in P1 (the Finding atlas).
 
 ## Consequences
 
