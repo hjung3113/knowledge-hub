@@ -4,7 +4,7 @@ description: 여섯 영역마다 그리는 패키지와 메뉴가 넘기는 값,
 status: draft
 feature_bundle: handbook
 source_repository: hjung3113/analytics-platform
-source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
+source_revision: 0487bf4ecba9708570ec437cde24d6614434491c
 ---
 
 <Callout title="시험판">
@@ -49,7 +49,7 @@ menus/mars/hw-time/src/
 
 ## 4.2 메뉴 정의 (거의 전부)
 
-A판 예제 4-1에서 줄였던 항목을 대부분 보인다. 짧은 설명(paletteDescription)과 주소 값 세부 목록 두 개(repeatedPageKeys, hiddenPageKeys)는 뺐다. 주석의 번호는 그림 4-1의 영역이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/index.ts" lines="L27-L44" />
+A판 예제 4-1에서 줄였던 항목을 대부분 보인다. 짧은 설명(paletteDescription)과 주소 값 세부 목록 두 개(repeatedPageKeys, hiddenPageKeys)는 뺐다. 주석의 번호는 그림 4-1의 영역이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="menus/mars/hw-time/src/index.ts" lines="L27-L44" />
 
 ```ts
 {
@@ -75,7 +75,7 @@ A판 예제 4-1에서 줄였던 항목을 대부분 보인다. 짧은 설명(pal
 
 ## 4.3 조회 선언
 
-manifest의 `context`와 조회 선언의 `context`는 같은 상수 `HW_TIME_CONTEXT`를 쓴다. 조건 막대에 보이는 조건과 서버에 가는 조건이 어긋나지 않게 하기 위해서다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/endpoints.ts" lines="L116-L135" />
+manifest의 `context`와 조회 선언의 `context`는 같은 상수 `HW_TIME_CONTEXT`를 쓴다. 조건 막대에 보이는 조건과 서버에 가는 조건이 어긋나지 않게 하기 위해서다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="menus/mars/hw-time/src/endpoints.ts" lines="L116-L135" />
 
 ```ts
 // menus/mars/hw-time/src/endpoints.ts (줄임)
@@ -102,7 +102,7 @@ export const hwTime = {
 
 ## 4.4 왜 이렇게 나눴나
 
-메뉴가 선언(데이터)만 넘기면 플랫폼은 그 선언으로 화면 틀, 주소, 권한, 조회를 모두 같은 방식으로 처리할 수 있다. 서버도 같은 선언의 사본으로 판정하므로, mock과 실서버를 바꿔 끼워도 메뉴 코드는 바뀌지 않는다. 결정과 이유는 ADR-0043 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/adr/0043-platform-sdk-is-the-app-contract-and-unified-framework.md" />과 ADR-0019 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/adr/0019-menu-query-endpoint-declaration.md" />에 있다.
+메뉴가 선언(데이터)만 넘기면 플랫폼은 그 선언으로 화면 틀, 주소, 권한, 조회를 모두 같은 방식으로 처리할 수 있다. 서버도 같은 선언의 사본으로 판정하므로, mock과 실서버를 바꿔 끼워도 메뉴 코드는 바뀌지 않는다. 결정과 이유는 ADR-0043 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="docs/adr/0043-platform-sdk-is-the-app-contract-and-unified-framework.md" />과 ADR-0019 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="docs/adr/0019-menu-query-endpoint-declaration.md" />에 있다.
 
 ## 실습 4-1
 

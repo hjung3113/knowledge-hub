@@ -1,0 +1,164 @@
+---
+title: "2026-12-04 근거 변경 · platform-foundation-permissions"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 0487bf4ecba9708570ec437cde24d6614434491c
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 0487bf4 (커밋 38개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 검토 필요
+  - Storybook · 변경 4 / 이동 0 / 그대로 39
+  - 기타 · 변경 0 / 이동 0 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 87
+- **data&#45;apis** · 검토 필요
+  - API · 변경 1 / 이동 0 / 그대로 0
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 130
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 6 / 그대로 18
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 66
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **learn** · 영향 없음
+  - 기타 · 변경 0 / 이동 1 / 그대로 17
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 16 / 이동 59 / 그대로 123
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 13
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 1 / 이동 0 / 그대로 15
+- **features&#47;permission&#45;requests** · 영향 없음
+  - 기타 · 변경 0 / 이동 5 / 그대로 19
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 278
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 73
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 1 / 이동 5 / 그대로 50
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 133
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 32
+- **server&#45;data&#47;server&#45;connection** · 검토 필요
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 5 / 이동 14 / 그대로 51
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 58
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 2 / 그대로 28
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 137
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 17
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 205
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 21
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 230
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 56
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md&#35;L133 &#8594; GLOSSARY&#46;md&#35;L135
+  - GLOSSARY&#46;md&#35;L136 &#8594; GLOSSARY&#46;md&#35;L139
+  - GLOSSARY&#46;md&#35;L139 &#8594; GLOSSARY&#46;md&#35;L142
+  - GLOSSARY&#46;md&#35;L142 &#8594; GLOSSARY&#46;md&#35;L145
+  - GLOSSARY&#46;md&#35;L145 &#8594; GLOSSARY&#46;md&#35;L148
+  - GLOSSARY&#46;md&#35;L151
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L89 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L93&#45;L123 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L89 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L96&#45;L110
+  - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L93&#45;L123 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L114&#45;L168
+  - apps&#47;platform&#45;web&#47;src&#47;&#95;&#95;tests&#95;&#95;&#47;query&#47;server&#45;conformance&#46;test&#46;ts&#35;L189&#45;L196
+  - menus&#47;log&#45;dev&#47;AGENTS&#46;md&#35;L1&#45;L5
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;panels&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L22 &#8594; docs&#47;contract&#47;chart&#46;md&#35;L10&#45;L28
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L244&#45;L321 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;PlatformDataTable&#46;tsx&#35;L244&#45;L322
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;callout&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;display&#47;Callout&#46;stories&#46;tsx&#35;L9&#45;L22
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;detail&#45;drawer&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;floating&#47;DetailDrawer&#46;stories&#46;tsx&#35;L47&#45;L48
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;object&#45;row&#46;mdx · cited evidence changed
+  - tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L14&#45;L31
+  - tooling&#47;storybook&#47;src&#47;table&#47;ObjectRow&#46;stories&#46;tsx&#35;L33&#45;L41
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;blocked&#45;screen&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;kernel&#46;md&#35;L652&#45;L686 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L653&#45;L691
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;checks&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;kernel&#46;md&#35;L652&#45;L686 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L653&#45;L691
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;knowledge&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;log&#95;lifecycle&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L102&#45;L299 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L103&#45;L304
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L129&#45;L184 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L131&#45;L189
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L130&#45;L183 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;queue&#45;service&#46;ts&#35;L135&#45;L188
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L251&#45;L308 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;repositories&#47;queue&#45;write&#46;ts&#35;L262&#45;L320
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L87&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;log&#45;lifecycle&#47;worker&#45;routes&#46;ts&#35;L88&#45;L91
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;boundary&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L384&#45;L402 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L385&#45;L403
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;index&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L142&#45;L156
+  - packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L324&#45;L327 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L324&#45;L328
+  - packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L384&#45;L402 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L385&#45;L403
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;steps&#46;mdx · cited evidence changed
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L104&#45;L131 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L110&#45;L140
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L133&#45;L148 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L142&#45;L156
+  - packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L63&#45;L73 &#8594; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L64&#45;L78
+  - packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L324&#45;L327 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L324&#45;L328
+  - packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L384&#45;L402 &#8594; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L385&#45;L403
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- kernel&#45;ux&#45;contract 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;kernel&#46;md&#35;L653&#45;L691&#46; 관련 커밋&#58; 8be4694 feat&#40;&#35;3549&#41;&#58; 보호된 커서 목록 훅 useProtectedCursorList &#40;&#64;&#8288;ap&#47;kernel&#41; &#8212; 결함 큐&#183;내 검증 대기가 사용 &#40;&#35;3564 대체&#41; &#40;&#35;3568&#41; &#40;PR &#35;3568&#41; &#47; ba2720e fix&#40;kernel&#41;&#58; 운영 홈 최근 방문도 지금 조회 조건을 따라감 &#40;&#35;3507&#41; &#40;&#35;3516&#41; &#40;PR &#35;3516&#41; &#47; c467ba2 fix&#40;kernel&#41;&#58; 최근 방문으로 열어도 지금 조회 조건을 따라감 &#40;&#35;3504&#41; &#40;&#35;3512&#41; &#40;PR &#35;3512&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="docs/contract/kernel.md" lines="L653-L691" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 0487bf4에서 재검증하지 않음
+
+## 모델 초안
+- 작성 안 함 (배치별 문서 수 제한 초과)
+
+</details>
