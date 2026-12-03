@@ -1,0 +1,54 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "컴포넌트 문서 변경 요약: Storybook 예시 ID 표기 변경",
+  "status": "draft",
+  "source_revision": "1fe48b96370c2d4e2d2804dd4b363ddd242cb654",
+  "sections": [
+    {
+      "heading": "DetailDrawer 스토리",
+      "claims": [
+        {
+          "text": "Missing 스토리에서 DetailDrawer에 전달하는 id 예시 값이 'EQ-0999'에서 'EQ0999'로 바뀌었습니다. missing, focusOnOpen={false}, onClose 전달 방식은 그대로입니다.",
+          "source_refs": [
+            "git-detaildrawer-stories-l47-l48"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "ObjectRow 스토리",
+      "claims": [
+        {
+          "text": "ObjectRow 스토리 meta의 기본 args id 값이 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. 그 밖의 args, argTypes, decorators, docs 파라미터는 변경되지 않았습니다.",
+          "source_refs": [
+            "git-objectrow-stories-l14-l31"
+          ]
+        },
+        {
+          "text": "List 스토리의 초기 선택 상태 값(useState 초기값)이 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. 렌더 로직과 ObjectRow에 전달하는 props 구성은 그대로입니다.",
+          "source_refs": [
+            "git-objectrow-stories-l33-l41"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Callout 스토리",
+      "claims": [
+        {
+          "text": "Callout 스토리 meta의 기본 children 문구에 있는 설비 ID가 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. tone, title, decorators, docs 파라미터는 변경되지 않았습니다.",
+          "source_refs": [
+            "git-callout-stories-l9-l22"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "ObjectRow List 스토리의 초기 선택값 'EQ0207'이 EQUIPMENT 데이터의 id 형식과 일치하는지는 제공된 발췌로 확인할 수 없습니다. 일치하지 않으면 초기 선택 행이 표시되지 않을 수 있습니다.",
+    "이번 변경이 Storybook 예시 데이터에만 해당하는지, 컴포넌트 코드나 실제 ID 형식 규약의 변경과 연관되는지는 확인할 수 없습니다.",
+    "변경된 스토리의 렌더링 결과나 시각적 회귀 여부는 소스만으로 검증되지 않았습니다."
+  ],
+  "review_required": true
+}
