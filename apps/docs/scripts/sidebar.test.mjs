@@ -39,6 +39,6 @@ test('sidebar folders use their landing pages as links without repeating their t
     }
   }
 
-  assert.equal(pageTree.children.length, 7);
+  assert.equal(pageTree.children.length, 8);
   visit(pageTree.children);
 });

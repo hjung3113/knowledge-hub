@@ -2,6 +2,8 @@
 
 The Finding atlas traces `/flow/findings` and its three Finding REST operations at a fixed platform revision.
 
+`atlas/audits/` holds one rolling evidence audit record per doc, with review actions and paths to the proposal, verdicts and receipt.
+
 1. Review pinned Git ranges and snapshot locators in [specs](specs/finding.json).
 2. Export the [bundle](bundles/finding.json) from a local platform clone. The collector hashes exact Git ranges and canonical snapshot entries.
 3. Update the [catalog](catalog/finding.json) with evidence-backed relationships and reasons for unknown entries. Use catalog IDs and edges in the [platform model](models/platform/platform.c4). Keep the static list below each diagram in sync with its view.

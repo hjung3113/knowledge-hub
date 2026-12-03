@@ -21,6 +21,7 @@ from automation.sync.draft import MESSAGES
 from automation.sync.evidence import manifest_digest, read_impact, verify_manifest
 from automation.sync.hub_git import hub_git
 from automation.sync.inputs import git as platform_git
+from automation.sync.job import DOCS_SYNC
 from automation.sync.journal import amount, branch_entries, journal_history, read_prices, remote_journal_tip, settles
 from automation.sync.publish_journal import append_to_branch
 from automation.sync.publish_models import journal_results, model_files, pending_journal
@@ -30,7 +31,6 @@ BOT = "github-actions[bot]"
 BOT_EMAIL = f"41898282+{BOT}@users.noreply.github.com"
 BOT_CONFIG = ("-c", f"user.name={BOT}", "-c", f"user.email={BOT_EMAIL}", "-c", "commit.gpgsign=false")
 DEFAULT_REPO = "hjung3113/knowledge-hub"
-BATCH_BRANCH = re.compile(r"docs-sync/[0-9]{4}-[0-9]{2}-[0-9]{2}")
 PLATFORM_MAIN = "refs/remotes/origin/main"
 GATE_RUN_PREFIXES = ("SYNC_", "HUB_", "DOCS_SYNC_")
 GATE_RUN_KEYS = {"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GITHUB_STEP_SUMMARY", "KH_PROVIDER_RECORD_DIR",
@@ -124,7 +124,13 @@ def artifact_files(run_dir):
     return impact, files, removals
 
 
-def checkout_batch(runner, branch, default):
+def batch_branch(batch, *, spec=DOCS_SYNC):
+    if date.fromisoformat(batch).isoformat() != batch:
+        raise ValueError("batch date must use YYYY-MM-DD")
+    return spec.branch_format.format(date=batch)
+
+
+def checkout_batch(runner, branch, default, *, check_path=checked_relative):
     current = runner.git("symbolic-ref", "--quiet", "--short", "HEAD", check=False)
     if current.returncode not in {0, 1}:
         raise ValueError("could not determine current branch")
@@ -143,7 +149,7 @@ def checkout_batch(runner, branch, default):
     # Check what the batch branch contains before switching to it.
     merge_base = runner.git("merge-base", main_ref, start).stdout.strip()
     prior = {
-        checked_relative(path) for path in runner.git(
+        check_path(path) for path in runner.git(
             "diff", "--no-renames", "--name-only", "-z", merge_base, start, "--"
         ).stdout.split("\0") if path
     }
@@ -312,7 +318,7 @@ def on_platform_main(platform, revision):
             and is_ancestor(platform, revision, PLATFORM_MAIN))
 
 
-def open_proposals(runner, repository, default, platform, impact, snapshot_path):
+def open_proposals(runner, repository, default, platform, impact, snapshot_path, *, spec=DOCS_SYNC):
     if not on_platform_main(platform, impact["head"]):
         raise ValueError("inspection head is not on fetched platform main")
     result = runner.gh("pr", "list", "--repo", repository, "--state", "open", "--limit", "1000",
@@ -323,7 +329,7 @@ def open_proposals(runner, repository, default, platform, impact, snapshot_path)
         raise ValueError("cannot reconcile a truncated open PR list")
     for pr in prs:
         name = pr["headRefName"]
-        if pr["isCrossRepository"] or pr["baseRefName"] != default or not BATCH_BRANCH.fullmatch(name):
+        if pr["isCrossRepository"] or pr["baseRefName"] != default or not spec.matches_branch(name, flags=re.ASCII):
             continue
         oid = pr["headRefOid"]
         local = runner.git("rev-parse", "--verify", f"refs/remotes/origin/{name}", check=False)
@@ -354,13 +360,15 @@ def update_pr(runner, repository, default, branch, title, body, active):
     return url
 
 
-def persist_usage(run_dir, runner, *, draft_dir=None):
+def persist_usage(run_dir, runner, *, draft_dir=None, spec=DOCS_SYNC):
+    if not spec.enabled("settle"):
+        return {}, {}
     impact = read_impact(run_dir)
     digest = manifest_digest(impact)
     if (expected := os.environ.get("SYNC_INSPECT_DIGEST")) is not None:
         verify_manifest(impact, expected)
-    draft_dir = draft_dir if draft_dir is not None else run_dir / "draft"
-    pending = pending_journal(draft_dir, impact)
+    draft_dir = draft_dir if draft_dir is not None else run_dir / spec.draft_directory
+    pending = pending_journal(draft_dir, impact, spec=spec)
     if not pending:
         return {}, pending
     parent = remote_journal_tip(runner.root)
@@ -372,7 +380,7 @@ def persist_usage(run_dir, runner, *, draft_dir=None):
             entry != prior and not settles(prior, entry, prices)
         ):
             raise ValueError("journal entry does not match a durable reservation for the inspected batch")
-    results = journal_results(run_dir, draft_dir, runner.root, impact, pending)
+    results = journal_results(run_dir, draft_dir, runner.root, impact, pending, spec=spec)
     append_to_branch(runner, pending, results, parent=parent)
     return history, pending
 
@@ -428,9 +436,7 @@ def publish(run_dir, root, *, draft_dir=None, platform=None, dry_run=False, runn
     if vc.repository_key(impact["repository"]) not in allowlist:
         raise ValueError("impact repository is not on the source allowlist")
     batch = impact["batch_date"]
-    if date.fromisoformat(batch).isoformat() != batch:
-        raise ValueError("batch date must use YYYY-MM-DD")
-    branch = f"docs-sync/{batch}"
+    branch = batch_branch(batch)
     default = os.environ.get("HUB_DEFAULT_BRANCH", "main")
     repository = os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO)
     if not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+", repository):

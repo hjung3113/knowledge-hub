@@ -422,6 +422,21 @@ def _check_context_paths(
     return declared, unresolved_secret
 
 
+# `runner` exists only once a job runs on a runner. In workflow or job `env` it makes the whole workflow
+# unparsable (HTTP 422 on dispatch), which no other rule here would notice. `steps`, `job` and `env` are
+# equally unavailable there but are not checked yet (existing synthetic fixtures place them in job env).
+STEP_ONLY_CONTEXTS = frozenset({"runner"})
+
+
+def _check_env_contexts(env: Any, filename: str, target: str, scope: str, violations: list[Violation]) -> None:
+    roots = {path[0] for text in _iter_strings(env) for path, _ in _embedded_expression_paths(text)}
+    for root in sorted(roots & STEP_ONLY_CONTEXTS):
+        violations.append(Violation(
+            filename, target, "WF-CONTEXT",
+            f"'{root}' context is not available in {scope}-level env; set it in a step's env instead",
+        ))
+
+
 def _is_continue_on_error_enabled(value: Any) -> bool:
     if value is None or value is False:
         return False
@@ -643,6 +658,7 @@ def check_workflow(
 
     # Workflow-level secret leaks (outside jobs, e.g. workflow env).
     non_job_section = {k: v for k, v in workflow.items() if k != "jobs"}
+    _check_env_contexts(workflow.get("env"), filename, "workflow", "workflow", violations)
     wf_declared_secrets, _ = _check_context_paths(non_job_section, filename, "workflow", violations)
     if wf_declared_secrets:
         violations.append(
@@ -720,6 +736,7 @@ def check_workflow(
                 violations.append(
                     Violation(filename, job_id, "WF-SECRETS", "'secrets: inherit' is forbidden")
                 )
+        _check_env_contexts(job.get("env"), filename, job_id, "job", violations)
         declared_secrets, unresolved_secret = _check_context_paths(job, filename, job_id, violations, job_scope=True)
         if job_policy is not None:
             allowed_secrets = {name.upper() for name in job_policy["secrets"]}

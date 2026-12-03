@@ -17,6 +17,10 @@ class SourceDenied(ValueError):
     pass
 
 
+class InputTooLarge(ValueError):
+    pass
+
+
 def canonical_json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
@@ -42,6 +46,11 @@ def manifest_digest(impact):
 def verify_manifest(impact, expected):
     if not expected or manifest_digest(impact) != expected:
         raise ValueError("inspect manifest digest does not match")
+
+
+def fresh_evidence(run_dir, root, impact, expected):
+    verify_manifest(read_impact(run_dir), expected)
+    return Evidence(run_dir, root, impact)
 
 
 def snapshot_directory(run_dir, impact, side):
@@ -128,6 +137,7 @@ class Evidence:
             valid = vc._validate_typed_source(locator, "source", filename, snapshot, entry, result)
         if not valid:
             raise ValueError("snapshot evidence drift")
+        return entry
 
     def validate_bundle(self, doc, bundle):
         if bundle["revision"] != self.impact["head"] or bundle["repository"] != self.impact["repository"]:
@@ -152,6 +162,10 @@ class Evidence:
             ):
                 raise ValueError("unresolved view change")
         return sensitivity
+
+    def checked_payload(self, doc, bundle, build):
+        sensitivity = self.validate_bundle(doc, bundle)
+        return build(self, doc, bundle), sensitivity
 
     def payload(self, doc, bundle):
         path = self.run_dir / "excerpts" / f"{document_slug(doc['doc_id'])}.json"

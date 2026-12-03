@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
+from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "apps/agent/contracts"
@@ -26,6 +27,8 @@ SCHEMA_NAMES = {
     "verdict": "review_verdict",
     "catalog": "trace_catalog",
     "journal": "usage_journal",
+    "credit_audit": "credit_audit_manifest",
+    "credit_audit_record": "credit_audit_record",
 }
 SNAPSHOT_TYPES = {
     "git": ("git-tree.json", "git_tree", "entries", ("path",), ("path",)),
@@ -131,16 +134,21 @@ def repository_key(repository: str) -> str:
 
 
 def read_validators(result: ValidationResult) -> dict[str, Draft202012Validator]:
-    validators = {}
+    schemas = {}
     for path in sorted(SCHEMAS.glob("*.json")):
         try:
             schema = read_json(path)
             Draft202012Validator.check_schema(schema)
-            validators[path.name.removesuffix(".schema.json")] = Draft202012Validator(
-                schema, format_checker=FORMATS
-            )
+            schemas[path.name.removesuffix(".schema.json")] = schema
         except (OSError, ValueError, SchemaError):
             result.issues.append(f"{path.name}: invalid schema")
+    registry = Registry().with_resources(
+        (schema["$id"], Resource.from_contents(schema)) for schema in schemas.values() if "$id" in schema
+    )
+    validators = {
+        name: Draft202012Validator(schema, format_checker=FORMATS, registry=registry)
+        for name, schema in schemas.items()
+    }
     for name in SCHEMA_NAMES.values():
         if name not in validators:
             result.issues.append(f"{name}.schema.json: no usable schema")
@@ -467,11 +475,13 @@ def validate_verdict(verdict: dict, proposal: dict | None, result: ValidationRes
 def validate_contracts(
     bundle: Path, *, snapshots: Path = SNAPSHOTS, proposal: Path | None = None,
     verdict: Path | None = None, catalog: Path | None = None, journal: Path | None = None,
+    credit_audit: Path | None = None,
 ) -> ValidationResult:
     result = ValidationResult()
     validators = read_validators(result)
     documents = {}
-    for kind, path in (("bundle", bundle), ("proposal", proposal), ("verdict", verdict), ("catalog", catalog)):
+    for kind, path in (("bundle", bundle), ("proposal", proposal), ("verdict", verdict), ("catalog", catalog),
+                       ("credit_audit", credit_audit)):
         validator = validators.get(SCHEMA_NAMES[kind])
         if path is None or validator is None:
             continue
@@ -487,6 +497,19 @@ def validate_contracts(
             documents[kind] = value
     if journal is not None and "usage_journal" in validators:
         validate_journal(journal, validators["usage_journal"], result)
+    if audit := documents.get("credit_audit"):
+        # The shared impact module uses this validator for its schema helpers.
+        from automation.sync.artifacts import validate_impact_semantics
+
+        try:
+            validate_impact_semantics(audit)
+        except ValueError as exc:
+            result.issues.append(f"credit_audit: {exc}")
+        if audit["head"] != audit["base"] or any(
+            source["old"] != source["new"] or source["old"]["revision"] != audit["base"]
+            for doc in audit["documents"] for source in doc["sources"]
+        ):
+            result.issues.append("credit_audit: source coordinates must match the published pin on both sides")
     if "bundle" in documents:
         validate_relationships(documents, snapshots, result)
     if "verdict" in documents:
@@ -545,6 +568,27 @@ def validate_atlas_sets(atlas_dir: Path = ROOT / "atlas") -> tuple[int, list[tup
     return len(names), results
 
 
+def validate_audit_records(atlas_dir: Path = ROOT / "atlas") -> ValidationResult:
+    from automation.sync.pages import document_slug
+
+    result = ValidationResult()
+    validator = read_validators(result).get(SCHEMA_NAMES["credit_audit_record"])
+    if validator is None:
+        return result
+    for path in sorted((atlas_dir / "audits").glob("*.json")):
+        label = f"atlas/audits/{path.name}"
+        try:
+            record = read_json(path)
+        except (OSError, ValueError):
+            result.issues.append(f"{label}: could not read JSON")
+            continue
+        issues = schema_issues(record, label, validator)
+        result.issues.extend(issues)
+        if not issues and path.stem != document_slug(record["doc_id"]):
+            result.issues.append(f"{label}: filename does not match doc_id")
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     parser = argparse.ArgumentParser(description=__doc__)
@@ -573,9 +617,10 @@ def main(argv: list[str] | None = None) -> int:
         result = validate_contracts(
             FIXTURES / "bundle.json", proposal=FIXTURES / "proposal.json",
             verdict=FIXTURES / "verdict.json", catalog=FIXTURES / "catalog.json",
-            journal=FIXTURES / "journal.jsonl",
+            journal=FIXTURES / "journal.jsonl", credit_audit=FIXTURES / "credit-audit-manifest.json",
         )
         atlas_count, atlas_results = validate_atlas_sets()
+        result.issues.extend(validate_audit_records().issues)
     all_issues = list(result.issues)
     all_unchecked = list(result.unchecked)
     for name, atlas_res in atlas_results:
@@ -598,4 +643,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     sys.exit(main())

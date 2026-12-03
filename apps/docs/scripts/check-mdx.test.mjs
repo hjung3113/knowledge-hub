@@ -347,6 +347,45 @@ test('portal fragment checks preserve mixed-case explicit IDs and punctuation', 
   assert.match(issues[0], /missing local heading fragment: #mixedcase/);
 });
 
+test('accepts handbook figures, tiers and marks with valid attributes', () => {
+  const body = [
+    '<Shot src="/learn/part1/home.jpg" alt="홈 화면" label="그림 2-1" width="1440" height="900" ' +
+      'marks="box hl 306 446 1104 142; pin 1 1380 455">',
+    '플랫폼 홈 <Mark kind="plat" /> 플랫폼이 그림',
+    '</Shot>',
+    '<Tier title="플랫폼" tone="plat" note="메뉴는 본문만 만든다">',
+    '<TierGroup title="화면 틀">',
+    '- 공통 바깥 틀 <Mark kind="new" />',
+    '</TierGroup>',
+    '</Tier>',
+  ].join('\n\n');
+  assert.deepEqual(checkFiles({ 'index.mdx': page(body) }), []);
+});
+
+test('rejects handbook figures whose image, marks or tones are wrong', () => {
+  const shot = (attributes) => `<Shot alt="화면" label="그림 1" width="1440" height="900" ${attributes}>캡션</Shot>`;
+  const cases = [
+    [shot('src="https://example.com/a.jpg"'), /Shot src/],
+    [shot('src="/learn/../secret.jpg"'), /Shot src/],
+    [shot('src="/learn/a.svg"'), /Shot src/],
+    [shot('src="/learn/a.jpg" marks="box hl 10 10 0 5"'), /Shot marks.*size/],
+    [shot('src="/learn/a.jpg" marks="box red 10 10 5 5"'), /Shot marks.*box <tone>/],
+    [shot('src="/learn/a.jpg" marks="pin 0 10 10"'), /Shot marks.*pin <1-99>/],
+    [shot('src="/learn/a.jpg" marks="pin 1 -4 10"'), /Shot marks.*whole pixel/],
+    [shot('src="/learn/a.jpg" marks="circle 1 10 10"'), /Shot marks.*unknown mark/],
+    [shot('src="/learn/a.jpg" marks="box hl 1400 10 41 5"'), /Shot marks.*outside the 1440x900/],
+    [shot('src="/learn/a.jpg" marks="pin 2 10 901"'), /Shot marks.*outside the 1440x900/],
+    ['<Shot src="/learn/a.jpg" alt="화면" width="1440" height="900">캡션</Shot>', /Shot label/],
+    ['<Tier title="플랫폼" tone="grey">x</Tier>', /Tier tone/],
+    ['<TierGroup>x</TierGroup>', /TierGroup title/],
+    ['<Mark kind="star" />', /Mark kind/],
+    ['<Mark kind="new">x</Mark>', /Mark cannot have children/],
+  ];
+  for (const [body, expected] of cases) {
+    assertIssue({ 'index.mdx': page(body) }, expected);
+  }
+});
+
 test('rejects reserved _openapi frontmatter before MDX compilation', () => {
   assertIssue({ 'index.mdx': page('', frontmatter + '_openapi:\n  structuredData:\n    headings: []\n') },
     /frontmatter _openapi/);

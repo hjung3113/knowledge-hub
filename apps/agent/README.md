@@ -39,3 +39,9 @@ With no arguments, `validate_contracts.py` validates both the frozen test fixtur
 `validate_docs.py` checks the content file set, navigation JSON, proposal schema gates and repository Markdown links and anchors. Run `npm run check:mdx` in `apps/docs` to check allowed MDX syntax, frontmatter and local content links. The Node gate runs before every portal build.
 
 Use `python scripts/validate_contracts.py --print-proposal-hash <file>` to compute a verdict's `proposal_hash`. Passing verdicts are structurally valid only. Approval takes effect through authenticated human review in the docs PR.
+
+## Spare-credit claim matching
+
+`compare_page` requires the pinned source bundle and validated proposal and review artifacts. A verified verdict must cite the complete proposal ref set, which must resolve to the same pinned SourceRef coordinates as the page occurrence. Claim text must match exactly after whitespace collapse. Include ancestor headings and container labels in order, delimited by `: `, and retain inline qualifier source such as `<TraceLayer layer="api" />`. Markdown emphasis and inline code delimiters are removed from the claim body. SourceRef and EvidenceStatus tags supply evidence metadata. When enclosing MDX wrappers, internally resolved link references or differing citation contexts cannot be bound to a proposal string, the occurrence is reported as unsupported.
+
+Credit handoffs use `credit-draft/`. Committed proposals, reviews and receipts use `atlas/proposals/credit/`. Journal result files under `journal/results/` start with `credit-`. Credit checks the default branch for credit receipts and discovers `docs-audit/*` batch branches. A caller may supply an open-branch list with `CREDIT_AUDIT_OPEN_BRANCHES_FILE`.

@@ -66,7 +66,7 @@ All answered 2026-11-25 in the comment linked above. The comment records D1 insi
 | D3 | External-LLM classification | Committed content of `analytics-platform` is `public`; in-house menus and company data excluded; calls may be enabled for those sources | Accepted |
 | D4 | Hosting and auth | Static export on an in-house server run by the owner (was Cloudflare Pages + Access until 2026-12-02) | Accepted; setup by the owner |
 | D5 | Board | No Hub board; link GitHub issues and milestones | Accepted |
-| D6 | API credit | Anthropic USD 200 + OpenAI USD 100 per billing cycle, use-or-lose; budgets match; spare-credit recurring job designed | Accepted |
+| D6 | API credit | Anthropic USD 200 + OpenAI USD 100 per billing cycle, use-or-lose; spare-credit evidence audit built and disabled | Accepted |
 | D7 | P1 vertical slice | The `platform-api` feature recommended by the slice research: **Finding** | Accepted |
 | D8 | Product repository | `hjung3113/analytics-platform` | Accepted |
 
@@ -118,9 +118,17 @@ and drops the Projects access check. P1 adds the links. GitHub Projects is added
 
 The options were to retain the v0.2 soft budgets (USD 90 OpenAI and USD 180 Anthropic) or match the available
 credit. The owner set per-cycle budgets of **Anthropic USD 200 and OpenAI USD 100**. Credits renew on each billing
-date and expire. P0 records the budgets and designs the spare-credit job. P1 provider calls use those limits, and
-work on the recurring job follows the first verified sync. The billing dates and API visibility of unused credit
-are unverified. [Spare-credit recurring job design](../architecture.md#9-spare-credit-recurring-job)
+date and expire. The spare-credit job ships disabled. Live audits require the first verified doc-sync run,
+`SPARE_CREDIT_ENABLED=true`, `EXTERNAL_LLM_ENABLED=true`, both provider keys and allowlisted public evidence.
+Each run defaults to two documents and USD 15. It protects daily sync capacity with budget holdbacks and uses the
+shared usage journal. A human reviews and merges the audit PR. The billing dates and API visibility of unused credit
+are unverified. [Spare-credit recurring job](../architecture.md#9-spare-credit-recurring-job)
+
+Owner decision 2026-12-03: raise the all-time `DEV_SPEND_CAP_USD` from USD 50 to **USD 100** (workflow fallback USD 20)
+and run the audit as a four-week trial (Sundays 2026-12-06 to 2026-12-27). At USD 50 the first dry-run plan was refused:
+all-time spend USD 14.17 + run reservation USD 8.69 + worst-case daily-sync holdback USD 30.80. The monthly provider
+caps still apply. The trial is evaluated in [#147](https://github.com/hjung3113/knowledge-hub/issues/147) (findings per
+doc, false positives, review time, settled spend), which decides whether to keep, shrink or disable the job.
 
 ### P1-start decisions (2026-11-25)
 
@@ -134,7 +142,7 @@ Given by the owner to the P1 coordinator and recorded in
 2. **Provider calls (D3, D6).** External model calls may be enabled (`EXTERNAL_LLM_ENABLED=true`) for allowlisted
    sources classified `public`, which is committed `analytics-platform` content. In-house menus and company data stay
    excluded.
-   - No API key exists yet, neither as a repository secret nor in any environment. The owner adds
+   - At this decision no API key existed (both were added later and the first live call was verified in P1). The owner adds
      `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` as repository secrets. The provider path is built and tested with
      recorded fixtures, and a job skips cleanly (no failure, one clear log line) when a key is missing. Keys are never
      requested, printed or committed.
@@ -148,7 +156,7 @@ Options on the table: the `platform-api` features with a full FE→API→BE→DB
 survey, VOC). Decided: the feature recommended with evidence in the
 [slice research](../research/p1-slice-candidates.md). That recommendation is **Finding**: screen `/flow/findings`
 with `GET /findings`, `GET /findings/:id` and `PATCH /findings/:id` traced first. Runner-up: Task. The research
-records what would change the choice. The slice itself is P1 work and has not started.
+records what would change the choice. The slice was built in P1 (the Finding atlas).
 
 ## Consequences
 
@@ -163,7 +171,7 @@ development cap; the vertical slice itself (D7).
 **Waits for the owner:** the in-house host and its access control (D4); the two provider keys as repository
 secrets; the repository setting that lets the workflow token open pull requests (ADR-0004).
 
-**Planned after the first verified doc-sync run:** the spare-credit recurring job (D6).
+**Built and disabled:** the spare-credit recurring job (D6). Enablement follows the first verified doc-sync run and the owner's development cap decision.
 
 Search uses a static index, and access control sits outside the portal (D4). API contract pages wait for an OpenAPI
 source or use `endpoints.json` directly. Traces outside `platform-api` stay partial.

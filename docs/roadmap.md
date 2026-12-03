@@ -40,7 +40,7 @@ Exit gate — The local preview and offline checks pass, the diagram spike check
 - [ ] Verify protected preview and human-approved publication with a live provider-drafted proposal.
 - [x] Verify mobile alternative navigation, light/dark readability and diagram detail views. Checked in a browser at 390 px and 1440 px in both themes on the Finding, atlas, flow, ERD, component, token and project pages; evidence tables become row cards on phones, diagrams show an overview with a full-size view, and the mobile sidebar reaches every section.
 - [x] Fit large diagrams in the default frame and retain a full-size detail view. The Finding sequence and partial ERD fit the frame width up to their native size, and tall diagrams scroll with the page. The detailed LikeC4 views on the platform atlas have a fitted overview and zoom controls.
-- [ ] Implement the planned spare-credit recurring job after the first verified doc-sync run (D6). Scheduling and enablement depend on collectors, validators, the usage journal and owner approval.
+- [x] Build the spare-credit evidence audit and rolling audit PR (D6). Ships disabled. Owner trial 2026-12-06 to 2026-12-27 with the development cap raised to USD 100; evaluated in [#147](https://github.com/hjung3113/knowledge-hub/issues/147).
 
 Exit gate — The verified vertical slice and five component pages are reviewable against pinned evidence, and one daily docs PR passes validation and human review.
 
@@ -51,6 +51,7 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 - [ ] Normalize DB schema and migration evidence and generate feature onboarding guides. OpenAPI normalization waits for a verified source.
 - [ ] Improve feature-to-source navigation, GitHub work links and search.
 - [ ] Link real ADRs, runbooks and domain terminology from onboarding paths.
+- [ ] Learning handbook ("배우기" section): pilot chapters 2, 4, 8–9 with the practice check, then the rest of Part 1, troubleshooting, the menu track and role pages, and the one-page capability summary. [Design](handbook.md) · [ADR-0005](decisions/0005-learning-handbook.md)
 - [ ] Expose model cost and quality, failures, evidence coverage and validation lag in CI reports or a dashboard. Verify quota enforcement.
 
 ## P3 — Expand when needed
@@ -63,6 +64,8 @@ Exit gate — The verified vertical slice and five component pages are reviewabl
 
 | Item | Reason | Reopen condition |
 | --- | --- | --- |
+| Deterministic drift and stale-doc reports | Later P2 work | After the first enabled audit run |
+| Catalog coverage gaps | Later P2 work | After the first enabled audit run |
 | Official AFFiNE read-only MCP `tools/list` test, connector and meeting/decision-to-ADR proposals | AFFiNE is optional and the core atlas uses Git evidence | An approved collaboration-only source is needed and a workspace-scoped read-only credential is available |
 | AFFiNE write experiment, unrestricted writes or two-way sync | Reviewed Git PRs govern publication and source ownership | A separately approved use case requires a scoped write, with verified version and permissions. Two-way sync and unrestricted writes would require a new ownership decision |
 | Platform-side trigger (`repository_dispatch` workflow or GitHub App) | Pull meets D2 without a platform change or a cross-repo credential ([ADR-0004](decisions/0004-daily-sync-trigger.md)) | The platform repository becomes private, docs must follow a merge within minutes, or measured schedule ticks prove unreliable |

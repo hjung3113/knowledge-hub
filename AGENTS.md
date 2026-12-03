@@ -15,6 +15,10 @@ Read `README.md`, `docs/architecture.md`, `docs/contracts.md`, and `docs/roadmap
 5. Validate frontmatter, locators, internal links, schema, tests and Next.js build before proposing publication.
 6. Write documentation updates through reviewable PRs; do not bypass human approval or publish unverified output.
 
+## Handbook pages
+
+The learning handbook (`apps/docs/content/docs/learn/`) and the one-page platform summary follow [docs/handbook-writing.md](docs/handbook-writing.md). Read it before writing or editing one; change it in the same PR when a page needs a new rule.
+
 ## Security gates
 
 - Do not send company internal code, equipment logs, credentials, personally identifiable information, or non-approved AFFiNE material to OpenAI/Anthropic.
@@ -30,5 +34,5 @@ Read `README.md`, `docs/architecture.md`, `docs/contracts.md`, and `docs/roadmap
 
 P0: Fumadocs scaffold, offline contracts and validation, diagram and static-export spike, and slice research. P1: one verified feature atlas, five verified Storybook components and a daily post-merge docs batch pulled by a scheduled workflow in this repository ([ADR-0004](docs/decisions/0004-daily-sync-trigger.md)).
 
-The daily batch and spare-credit job are planned and disabled in P0. The credit job follows the first verified doc-sync run. Not MVP: multi-tenant auth, autonomous AFFiNE writes, RAG, vector DB or complex queue/worker infrastructure. P0 makes no edits in source repos.
+The daily batch runs in P1. The spare-credit evidence audit is built and gated by `SPARE_CREDIT_ENABLED` (owner trial from 2026-12-06, #147). Not MVP: multi-tenant auth, autonomous AFFiNE writes, RAG, vector DB or complex queue/worker infrastructure. P0 makes no edits in source repos.
 

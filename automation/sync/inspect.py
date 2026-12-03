@@ -249,30 +249,29 @@ def prepare_tree(root, published, out, snapshots, relative_snapshots, specs, imp
     demotions = []
     glossary_bundle = None
     database = None
-    for path, spec, document in specs:
+    for relative, spec, document in specs:
         new_spec = dict(spec, revision=impact["head"], locators=[
             {key: value for key, value in source["new"].items() if key not in {"content_hash", "observed_revision"}}
             for source in document["sources"]
         ])
-        relative = path.relative_to(root)
         write_json(tree / relative, new_spec)
         bundle = export_bundle(
-            tree / relative, repo, snapshots, tree / ATLAS / "bundles" / path.name,
+            tree / relative, repo, snapshots, tree / ATLAS / "bundles" / relative.name,
             collected_at=impact["batch_date"] + "T00:00:00Z", policy_path=policy,
         )
         if bundle["bundle_id"] == "glossary":
             glossary_bundle = bundle
         if bundle["bundle_id"] == "database":
             database = bundle
-        catalog = ATLAS / "catalog" / path.name
+        catalog = ATLAS / "catalog" / relative.name
         if (root / catalog).is_file():
             prior = optional_json(published / catalog)
-            prior_bundle = optional_json(published / ATLAS / "bundles" / path.name)
+            prior_bundle = optional_json(published / ATLAS / "bundles" / relative.name)
             if prior and any(prior.get(key) != spec[key] for key in ("bundle_id", "repository", "revision")):
                 prior = None
             repin_catalog(root, catalog, tree / catalog, document, impact, prior, prior_bundle,
                           (before, base_blobs), (after, head_blobs), demotions)
-            checks = vc.validate_contracts(tree / ATLAS / "bundles" / path.name,
+            checks = vc.validate_contracts(tree / ATLAS / "bundles" / relative.name,
                                            catalog=tree / catalog, snapshots=snapshots)
             if checks.issues:
                 raise ValueError("re-pinned catalog failed validation: " + ", ".join(checks.issues))
@@ -385,7 +384,7 @@ def inspect(repo, repository, head, root, out, batch_date, *, directory_baseline
     return impact
 
 
-def inspect_batch(repo, repository, head, root, published, out, batch_date):
+def inspect_batch(repo, repository, head, root, published, out, batch_date, *, spec_root=None, on_inspected=None):
     if date.fromisoformat(batch_date).isoformat() != batch_date:
         raise ValueError("batch date must use YYYY-MM-DD")
     if out.exists() and (not out.is_dir() or out.is_symlink() or any(out.iterdir())):
@@ -422,6 +421,7 @@ def inspect_batch(repo, repository, head, root, published, out, batch_date):
             views["unresolved_view_changes"], base_blobs, repository, base,
         )
     components = component_spec(published, base_headers, repository, base, head, head_blobs, renames)
+    spec_root = root if spec_root is None else spec_root
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".sync-", dir=out.parent) as work:
         work = Path(work)
@@ -429,8 +429,8 @@ def inspect_batch(repo, repository, head, root, published, out, batch_date):
         head_headers, storybook = regenerate(repo, repository, head, base_dir, base_headers, snapshots, components)
         after = snapshot_set(snapshots, head_headers)
         specs, documents = [], []
-        for path in sorted((root / ATLAS / "specs").glob("*.json")):
-            relative = checked_relative(path.relative_to(root).as_posix())
+        for path in sorted((spec_root / ATLAS / "specs").glob("*.json")):
+            relative = checked_relative(path.relative_to(spec_root).as_posix())
             if components and relative == components[0]:
                 continue
             spec = vc.read_json(path)
@@ -445,7 +445,7 @@ def inspect_batch(repo, repository, head, root, published, out, batch_date):
             decision = "hold" if "missing" in states else "review" if "changed" in states else "unaffected"
             document = dict(doc_id=spec["target_doc_id"], decision=decision, sources=sources)
             documents.append(document)
-            specs.append((path, spec, document))
+            specs.append((relative, spec, document))
 
         impact = {
             "batch_date": batch_date, "repository": repository, "base": base, "head": head,
@@ -492,6 +492,8 @@ def inspect_batch(repo, repository, head, root, published, out, batch_date):
         write_json(result / "impact.json", impact)
         write_summary(result, impact, route_changes)
         result.rename(out)
+        if on_inspected is not None:
+            on_inspected(impact, specs, base_dir, before, base_blobs)
     return impact
 
 

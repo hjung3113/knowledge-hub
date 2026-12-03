@@ -13,7 +13,7 @@ ATLAS = Path("atlas")
 PLATFORM_MODEL = ATLAS / "models/platform/platform.c4"
 CONTENT = Path("apps/docs/content/docs")
 JOURNAL_RESULTS = Path("journal/results")
-JOURNAL_RESULT_NAME = re.compile(r"[0-9a-f]{64}-[0-9a-f]{64}\.(?:proposal|review)\.json")
+JOURNAL_RESULT_NAME = re.compile(r"(?:credit-)?[0-9a-f]{64}-[0-9a-f]{64}\.(?:proposal|review)\.json")
 
 
 def write_json(path, value):
@@ -48,6 +48,11 @@ def batch_decision(impact):
 
 def validate_impact(impact):
     validate_shape(impact, "sync_impact")
+    validate_impact_semantics(impact)
+
+
+def validate_impact_semantics(impact):
+    """Check relationships and the input hash after schema validation."""
     documents = impact["documents"]
     ids = [doc["doc_id"] for doc in documents]
     if len(set(ids)) != len(ids):

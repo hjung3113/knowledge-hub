@@ -178,6 +178,18 @@ class CheckWorkflowsTests(unittest.TestCase):
                     self.assertEqual([v.rule_id for v in violations], expected)
                     self.assertIn("cannot resolve", violations[0].message)
 
+    def test_step_only_contexts_are_rejected_in_workflow_and_job_env(self):
+        # GitHub refuses to parse the workflow when these contexts appear in workflow or job env.
+        for expr in ("runner.temp", "runner.os", "format('{0}/x', runner.temp)"):
+            for location in ("workflow-env", "job-env"):
+                with self.subTest(expr=expr, location=location):
+                    violations = self._check_expression(expr, location)
+                    self.assertEqual([v.rule_id for v in violations], ["WF-CONTEXT"])
+                    self.assertIn("not available", violations[0].message)
+        for location in ("step-env", "run"):
+            with self.subTest(location=location):
+                self.assertEqual(self._check_expression("runner.temp", location), [])
+
     def test_expression_paths_skip_string_literals_and_find_nested_references(self):
         self.assertEqual(self._check_expression("format('it''s secrets.KEY and github.event.title')", "run"), [])
         violations = self._check_expression("format('value: {0}', GitHub [ 'event' ].title)", "run")
