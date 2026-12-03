@@ -215,8 +215,6 @@ jobs:
       contents: write
       pull-requests: write
     env:
-      RUN_DIR: ${{ runner.temp }}/credit-audit
-      DRAFT_DIR: ${{ runner.temp }}/credit-audit-draft
       HUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       HUB_INSPECT_SHA: ${{ needs.select.outputs.hub_sha }}
       SYNC_INSPECT_DIGEST: ${{ needs.select.outputs.manifest_digest }}
@@ -243,6 +241,8 @@ jobs:
       - name: Persist usage before publication setup and gates
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_DIR: ${{ runner.temp }}/credit-audit
+          DRAFT_DIR: ${{ runner.temp }}/credit-audit-draft
         run: python -m automation.credit publish --run-dir "$RUN_DIR" --draft-dir "$DRAFT_DIR" --hub-root . --journal-only
       - uses: actions/setup-node@v4
         with:
@@ -254,4 +254,6 @@ jobs:
       - name: Validate and propose the rolling audit records
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_DIR: ${{ runner.temp }}/credit-audit
+          DRAFT_DIR: ${{ runner.temp }}/credit-audit-draft
         run: python -m automation.credit publish --run-dir "$RUN_DIR" --draft-dir "$DRAFT_DIR" --hub-root .
