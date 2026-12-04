@@ -2,12 +2,12 @@
 title: "2026-12-04 근거 변경 · server-data-server-connection"
 status: draft
 source_repository: hjung3113/analytics-platform
-source_revision: 0487bf4ecba9708570ec437cde24d6614434491c
+source_revision: 7ce6bf7800c6838018a1d4c1b9febf37838e6026
 ---
 
 ## 동기화 요약
 
-- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 0487bf4 (커밋 38개)
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 7ce6bf7 (커밋 51개)
 - **배치 결정** 발행 검토
 
 - **design&#45;system&#47;components** · 검토 필요
@@ -34,7 +34,7 @@ source_revision: 0487bf4ecba9708570ec437cde24d6614434491c
 - **learn** · 영향 없음
   - 기타 · 변경 0 / 이동 1 / 그대로 17
 - **guides&#47;menu&#45;composition** · 검토 필요
-  - 기타 · 변경 16 / 이동 59 / 그대로 123
+  - 기타 · 변경 16 / 이동 63 / 그대로 119
   - 백엔드 · 변경 0 / 이동 1 / 그대로 13
   - 테스트 · 변경 0 / 이동 0 / 그대로 3
   - 프런트엔드 · 변경 1 / 이동 0 / 그대로 15
@@ -152,15 +152,15 @@ source_revision: 0487bf4ecba9708570ec437cde24d6614434491c
 <summary>근거 상세와 검토 의견</summary>
 
 ## 변경된 근거와 관련 커밋
-- fix1&#45;use&#45;paged&#45;rows&#45;63&#45;73 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L64&#45;L78&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L64-L78" /> <EvidenceStatus status="inferred" />
-- fix1&#45;use&#45;paged&#45;rows&#45;104&#45;131 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L110&#45;L140&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L110-L140" /> <EvidenceStatus status="inferred" />
-- paged&#45;102&#45;118 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L142&#45;L156&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L142-L156" /> <EvidenceStatus status="inferred" />
-- kernel&#45;319&#45;337 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L385&#45;L403&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41; &#47; 8be4694 feat&#40;&#35;3549&#41;&#58; 보호된 커서 목록 훅 useProtectedCursorList &#40;&#64;&#8288;ap&#47;kernel&#41; &#8212; 결함 큐&#183;내 검증 대기가 사용 &#40;&#35;3564 대체&#41; &#40;&#35;3568&#41; &#40;PR &#35;3568&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="packages/sdk/kernel/src/query/query.ts" lines="L385-L403" /> <EvidenceStatus status="inferred" />
-- server&#45;query&#45;context&#45;projection 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L324&#45;L328&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41; &#47; 8be4694 feat&#40;&#35;3549&#41;&#58; 보호된 커서 목록 훅 useProtectedCursorList &#40;&#64;&#8288;ap&#47;kernel&#41; &#8212; 결함 큐&#183;내 검증 대기가 사용 &#40;&#35;3564 대체&#41; &#40;&#35;3568&#41; &#40;PR &#35;3568&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="packages/sdk/kernel/src/query/query.ts" lines="L324-L328" /> <EvidenceStatus status="inferred" />
+- fix1&#45;use&#45;paged&#45;rows&#45;63&#45;73 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L64&#45;L78&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L64-L78" /> <EvidenceStatus status="inferred" />
+- fix1&#45;use&#45;paged&#45;rows&#45;104&#45;131 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L110&#45;L140&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L110-L140" /> <EvidenceStatus status="inferred" />
+- paged&#45;102&#45;118 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;table&#47;usePagedRows&#46;ts&#35;L142&#45;L156&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="packages/sdk/components/src/table/usePagedRows.ts" lines="L142-L156" /> <EvidenceStatus status="inferred" />
+- kernel&#45;319&#45;337 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L385&#45;L403&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41; &#47; 8be4694 feat&#40;&#35;3549&#41;&#58; 보호된 커서 목록 훅 useProtectedCursorList &#40;&#64;&#8288;ap&#47;kernel&#41; &#8212; 결함 큐&#183;내 검증 대기가 사용 &#40;&#35;3564 대체&#41; &#40;&#35;3568&#41; &#40;PR &#35;3568&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="packages/sdk/kernel/src/query/query.ts" lines="L385-L403" /> <EvidenceStatus status="inferred" />
+- server&#45;query&#45;context&#45;projection 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;kernel&#47;src&#47;query&#47;query&#46;ts&#35;L324&#45;L328&#46; 관련 커밋&#58; 068541b fix&#40;&#35;3567&#41;&#58; PlatformDataTable 캐시 키를 refreshOn 합 대신 감시 revision으로 &#8212; useEndpointWatchRevision &#40;&#64;&#8288;ap&#47;kernel&#47;host&#41; &#40;&#35;3571&#41; &#40;PR &#35;3571&#41; &#47; 8be4694 feat&#40;&#35;3549&#41;&#58; 보호된 커서 목록 훅 useProtectedCursorList &#40;&#64;&#8288;ap&#47;kernel&#41; &#8212; 결함 큐&#183;내 검증 대기가 사용 &#40;&#35;3564 대체&#41; &#40;&#35;3568&#41; &#40;PR &#35;3568&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="packages/sdk/kernel/src/query/query.ts" lines="L324-L328" /> <EvidenceStatus status="inferred" />
 
 ## 미확인
 - 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
-- Storybook 배포 관측 5f443ae &#183; 배치 0487bf4에서 재검증하지 않음
+- Storybook 배포 관측 5f443ae &#183; 배치 7ce6bf7에서 재검증하지 않음
 
 ## 모델 초안
 - 작성 안 함 (배치별 문서 수 제한 초과)

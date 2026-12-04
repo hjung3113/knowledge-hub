@@ -1,15 +1,15 @@
 {
   "doc_id": "design-system/components",
   "bundle_id": "components-pages-p1",
-  "title": "스토리 예시 식별자 표기 변경 요약 (EQ-#### → EQ####)",
+  "title": "디자인 시스템 컴포넌트 스토리 변경 요약 (8753ba8 → 7ce6bf7)",
   "status": "draft",
-  "source_revision": "0487bf4ecba9708570ec437cde24d6614434491c",
+  "source_revision": "7ce6bf7800c6838018a1d4c1b9febf37838e6026",
   "sections": [
     {
       "heading": "DetailDrawer 스토리",
       "claims": [
         {
-          "text": "Missing 스토리에서 DetailDrawer에 전달하는 id 예시 값이 \"EQ-0999\"에서 \"EQ0999\"로 바뀌었습니다. missing, focusOnOpen={false}, onClose 전달 방식은 그대로입니다.",
+          "text": "Missing 스토리에서 DetailDrawer에 전달하는 id 예시 값이 'EQ-0999'에서 'EQ0999'로 바뀌었습니다(하이픈 제거). missing, focusOnOpen={false}, onClose 전달 방식은 그대로입니다.",
           "source_refs": [
             "git-detaildrawer-stories-l47-l48"
           ]
@@ -26,7 +26,7 @@
           ]
         },
         {
-          "text": "List 스토리의 선택 상태 초기값(useState)이 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. 행 렌더링 로직과 onClick 선택 처리는 동일합니다.",
+          "text": "List 스토리의 초기 활성 상태 값(useState 초기값)이 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. 행 렌더링 로직과 전달 props는 동일합니다.",
           "source_refs": [
             "git-objectrow-stories-l33-l41"
           ]
@@ -37,7 +37,7 @@
       "heading": "Callout 스토리",
       "claims": [
         {
-          "text": "meta 기본 args의 children 본문 텍스트 안의 설비 식별자가 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. tone, title, decorators, docs 파라미터는 그대로입니다.",
+          "text": "meta 기본 args의 children 본문 문구에서 설비 식별자 표기가 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. tone, title, decorators, docs 파라미터는 변경되지 않았습니다.",
           "source_refs": [
             "git-callout-stories-l9-l22"
           ]
@@ -45,10 +45,10 @@
       ]
     },
     {
-      "heading": "범위",
+      "heading": "변경 성격",
       "claims": [
         {
-          "text": "제공된 변경 발췌는 모두 Storybook 스토리 파일의 예시 데이터 문자열 변경이며, 컴포넌트 구현 파일의 변경은 발췌에 포함되어 있지 않습니다.",
+          "text": "변경된 발췌는 모두 Storybook 스토리 파일의 예시 식별자 표기(하이픈 제거)에 한정되며, 발췌 범위 안에서는 컴포넌트 props 계약이나 동작 변경이 보이지 않습니다.",
           "source_refs": [
             "git-detaildrawer-stories-l47-l48",
             "git-objectrow-stories-l14-l31",
@@ -60,9 +60,10 @@
     }
   ],
   "unknowns": [
-    "ObjectRow List 스토리의 EQUIPMENT 데이터 id가 새 표기(EQ0207)와 일치하는지 발췌로 확인할 수 없어, 초기 선택 행이 여전히 표시되는지 알 수 없습니다.",
-    "식별자 표기 변경의 이유(명명 규칙 변경 여부)와 다른 스토리·테스트·문서에 동일 변경이 필요한지는 발췌로 확인할 수 없습니다.",
-    "변경이 Storybook 빌드 결과나 index.json의 Story ID에 영향을 주는지는 확인할 수 없습니다(스토리 export 이름은 발췌상 변경 없음)."
+    "ObjectRow List 스토리의 초기값 'EQ0207'이 EQUIPMENT 픽스처의 id 형식과 일치하는지(초기 선택 행이 표시되는지)는 픽스처 소스가 제공되지 않아 확인할 수 없습니다.",
+    "식별자 표기 변경(EQ-0207 → EQ0207)의 의도(예: 전역 ID 형식 규칙 변경 여부)는 소스에 나타나지 않습니다.",
+    "Storybook index.json의 Story ID나 시각적 스냅샷에 영향이 있는지는 제공된 발췌로 판단할 수 없습니다.",
+    "변경되지 않은 locator(컴포넌트 구현, 테스트, 사용처)의 내용은 제공되지 않았으므로 관련 영향은 검토가 필요합니다."
   ],
   "review_required": true
 }

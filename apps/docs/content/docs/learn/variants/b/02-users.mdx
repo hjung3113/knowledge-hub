@@ -4,7 +4,7 @@ description: HW Time 장면을 따라가며 클릭마다 주소, 요청, 처리�
 status: draft
 feature_bundle: handbook
 source_repository: hjung3113/analytics-platform
-source_revision: 0487bf4ecba9708570ec437cde24d6614434491c
+source_revision: 7ce6bf7800c6838018a1d4c1b9febf37838e6026
 ---
 
 <Callout title="시험판">
@@ -44,7 +44,7 @@ HW Time 첫 단계. PHOTO0120이 59.99초로 가장 길다.
 
 조회 조건 막대(`@ap/shell`)가 분석 조건을 정해진 순서(v, scopeId, from, to, 그다음 목록 값)로 주소에 쓴다. 시각의 콜론은 `%3A`로 바뀐다. 화면은 주소에서 다시 읽으므로 새로고침, 뒤로 가기, 링크 공유가 같은 화면을 연다.
 
-화면은 Kernel 훅 하나로 데이터를 부른다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="menus/mars/hw-time/src/shared/data.ts" lines="L11-L11" />
+화면은 Kernel 훅 하나로 데이터를 부른다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="menus/mars/hw-time/src/shared/data.ts" lines="L11-L11" />
 
 ```ts
 // menus/mars/hw-time/src/shared/data.ts
@@ -81,7 +81,7 @@ HW Time LK 단계. PHOTO0120의 LK1, LK2에 HTM 상한 초과 표시가 붙어 �
 
 HTM은 Motion 한 번에 걸려야 하는 시간의 상한과 하한이다. 빨간 테두리는 응답 행의 `judgements` 값이다. 상한을 넘었는지는 서버가 판정하고 화면은 그리기만 한다.
 
-메뉴가 쓴 것은 단계 선언뿐이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="menus/mars/hw-time/src/shared/historySummary.ts" lines="L12-L22" />
+메뉴가 쓴 것은 단계 선언뿐이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="menus/mars/hw-time/src/shared/historySummary.ts" lines="L12-L22" />
 
 ```ts
 // menus/mars/hw-time/src/shared/historySummary.ts (줄임)
@@ -128,6 +128,6 @@ VOC 패널 위쪽. 화면, moduleType LK, 기간, 공정, Scope가 붙어 있다
 
 ## 더 읽을거리
 
-- 메뉴 조회 선언: ADR-0019 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="docs/adr/0019-menu-query-endpoint-declaration.md" />
-- 앞 결과 유지(keepPrevious): ADR-0114 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="docs/adr/0114-opt-in-keep-previous-for-page-input-params.md" />
-- 단계 선언: ADR-0063 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" />
+- 메뉴 조회 선언: ADR-0019 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="docs/adr/0019-menu-query-endpoint-declaration.md" />
+- 앞 결과 유지(keepPrevious): ADR-0114 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="docs/adr/0114-opt-in-keep-previous-for-page-input-params.md" />
+- 단계 선언: ADR-0063 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="docs/adr/0063-consumer-owned-chart-pieces-and-unbounded-drill.md" />

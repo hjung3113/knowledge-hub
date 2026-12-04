@@ -7,28 +7,11 @@
       "source_refs": [
         "portal-endpoints"
       ],
-      "note": "제공된 스키마의 변경 전후를 비교하면, 변경된 계약 항목은 모두 `menuId`가 `configuration`인 7개 엔드포인트입니다.",
+      "note": "제공된 base/head를 비교하면 menuId가 configuration인 7개 항목만 변경되었고, 나머지 엔드포인트 정의는 동일합니다.",
       "doc_id": "data-apis",
       "bundle_id": "data-apis-index",
-      "source_revision": "0487bf4ecba9708570ec437cde24d6614434491c",
-      "proposal_hash": "sha256:81bdc8a11cbb3603d222f4d4b66b6248cd3137c413c2cd503b3b01db8871a850",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 0,
-      "claim_index": 1,
-      "verdict": "verified",
-      "source_refs": [
-        "portal-endpoints"
-      ],
-      "note": "7개 항목의 `permission`, `requiresScope`, `kinds`, `mergeTimeDomain` 선언값과 `configuration.export`의 `limits.maxRows: 10000`은 변경 전후 동일합니다.",
-      "doc_id": "data-apis",
-      "bundle_id": "data-apis-index",
-      "source_revision": "0487bf4ecba9708570ec437cde24d6614434491c",
-      "proposal_hash": "sha256:81bdc8a11cbb3603d222f4d4b66b6248cd3137c413c2cd503b3b01db8871a850",
+      "source_revision": "7ce6bf7800c6838018a1d4c1b9febf37838e6026",
+      "proposal_hash": "sha256:0bc79ae3499be870f71537fa7e7e710fec0e462f8ca65ffdc144d3548394367b",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -41,11 +24,11 @@
       "source_refs": [
         "portal-endpoints"
       ],
-      "note": "명시된 5개 엔드포인트의 `paramKeys`에서 `eq`만 제거되었고, 각 엔드포인트의 나머지 키는 유지되었습니다.",
+      "note": "명시된 5개 엔드포인트의 paramKeys에서 eq만 제거되었으며, 나머지 키는 각 항목에서 그대로 유지됩니다.",
       "doc_id": "data-apis",
       "bundle_id": "data-apis-index",
-      "source_revision": "0487bf4ecba9708570ec437cde24d6614434491c",
-      "proposal_hash": "sha256:81bdc8a11cbb3603d222f4d4b66b6248cd3137c413c2cd503b3b01db8871a850",
+      "source_revision": "7ce6bf7800c6838018a1d4c1b9febf37838e6026",
+      "proposal_hash": "sha256:0bc79ae3499be870f71537fa7e7e710fec0e462f8ca65ffdc144d3548394367b",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -58,11 +41,11 @@
       "source_refs": [
         "portal-endpoints"
       ],
-      "note": "`configuration.lending`의 `paramKeys`에서 `equipment`가 제거되어 `itemId`만 남았습니다.",
+      "note": "configuration.lending의 paramKeys에서 equipment가 제거되어 itemId만 남았습니다.",
       "doc_id": "data-apis",
       "bundle_id": "data-apis-index",
-      "source_revision": "0487bf4ecba9708570ec437cde24d6614434491c",
-      "proposal_hash": "sha256:81bdc8a11cbb3603d222f4d4b66b6248cd3137c413c2cd503b3b01db8871a850",
+      "source_revision": "7ce6bf7800c6838018a1d4c1b9febf37838e6026",
+      "proposal_hash": "sha256:0bc79ae3499be870f71537fa7e7e710fec0e462f8ca65ffdc144d3548394367b",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -75,11 +58,11 @@
       "source_refs": [
         "portal-endpoints"
       ],
-      "note": "`configuration.history`의 `paramKeys`는 변경 전후 모두 `itemId`, `equipment`입니다.",
+      "note": "configuration.history의 paramKeys는 base와 head 모두 [\"itemId\", \"equipment\"]입니다.",
       "doc_id": "data-apis",
       "bundle_id": "data-apis-index",
-      "source_revision": "0487bf4ecba9708570ec437cde24d6614434491c",
-      "proposal_hash": "sha256:81bdc8a11cbb3603d222f4d4b66b6248cd3137c413c2cd503b3b01db8871a850",
+      "source_revision": "7ce6bf7800c6838018a1d4c1b9febf37838e6026",
+      "proposal_hash": "sha256:0bc79ae3499be870f71537fa7e7e710fec0e462f8ca65ffdc144d3548394367b",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -92,11 +75,11 @@
       "source_refs": [
         "portal-endpoints"
       ],
-      "note": "7개 항목 모두 `time: apply`를 유지하면서 `roomNames`, `line`, `prcGroup`, `condition`, `selection`에 `apply`를 추가했습니다.",
+      "note": "7개 항목 모두 context에서 time의 apply를 유지하고 roomNames, line, prcGroup, condition, selection을 apply로 추가했습니다.",
       "doc_id": "data-apis",
       "bundle_id": "data-apis-index",
-      "source_revision": "0487bf4ecba9708570ec437cde24d6614434491c",
-      "proposal_hash": "sha256:81bdc8a11cbb3603d222f4d4b66b6248cd3137c413c2cd503b3b01db8871a850",
+      "source_revision": "7ce6bf7800c6838018a1d4c1b9febf37838e6026",
+      "proposal_hash": "sha256:0bc79ae3499be870f71537fa7e7e710fec0e462f8ca65ffdc144d3548394367b",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -109,11 +92,28 @@
       "source_refs": [
         "portal-endpoints"
       ],
-      "note": "7개 항목 모두에 `requiredAnyContext`가 새로 추가되었으며, 다섯 키의 값과 순서는 기존 `hwTime.*` 목록과 동일합니다.",
+      "note": "7개 항목에 동일한 5개 키의 requiredAnyContext가 추가되었으며, 제공된 hwTime.* 항목의 목록과 순서까지 일치합니다.",
       "doc_id": "data-apis",
       "bundle_id": "data-apis-index",
-      "source_revision": "0487bf4ecba9708570ec437cde24d6614434491c",
-      "proposal_hash": "sha256:81bdc8a11cbb3603d222f4d4b66b6248cd3137c413c2cd503b3b01db8871a850",
+      "source_revision": "7ce6bf7800c6838018a1d4c1b9febf37838e6026",
+      "proposal_hash": "sha256:0bc79ae3499be870f71537fa7e7e710fec0e462f8ca65ffdc144d3548394367b",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "7개 항목의 permission, requiresScope, kinds, mergeTimeDomain과 export의 maxRows 10000이 계약상 유지됩니다. 실제 권한 집행은 이 파일로 확인할 수 없습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "7ce6bf7800c6838018a1d4c1b9febf37838e6026",
+      "proposal_hash": "sha256:0bc79ae3499be870f71537fa7e7e710fec0e462f8ca65ffdc144d3548394367b",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -121,10 +121,10 @@
     }
   ],
   "missing_evidence": [
-    "`requiredAnyContext` 누락 시 서버 응답과 클라이언트 측 요청 차단 여부를 확인할 수 있는 검증 코드 또는 테스트 결과",
-    "기존 클라이언트가 제거된 `eq` 또는 `configuration.lending`의 `equipment`를 계속 보낼 때 서버가 이를 무시하는지 거부하는지 보여 주는 호환성 테스트",
-    "새 컨텍스트가 제거된 장비 지정 파라미터를 대체하는지, 그리고 `configuration.history`만 `equipment`를 유지하는 이유를 설명하는 설계 기록",
-    "대상 리비전의 실제 배포 여부와 런타임 검증 결과를 확인할 수 있는 배포 기록 및 통합 테스트 결과",
-    "이번 변경과의 관련성을 판단하는 데 필요한 `apps/platform-api/docs/04-database-and-migrations.md` 본문"
+    "requiredAnyContext가 누락되었을 때 요청을 거부하는지, 빈 결과를 반환하는지 등을 확인할 서버 검증 코드와 테스트 결과.",
+    "기존 클라이언트가 제거된 eq 또는 configuration.lending의 equipment를 계속 전송할 때 무시되는지 오류가 나는지 확인할 요청 파서 코드와 호환성 테스트.",
+    "새 컨텍스트가 기존 eq의 장비 선택 역할을 대체하는지 확인할 서버의 장비 필터 매핑과 프런트엔드 요청 생성 코드.",
+    "대상 리비전에서 계약 변경과 함께 수정된 서버 구현, 프런트엔드 호출부, 관련 테스트의 변경 내역.",
+    "변경과의 관련성을 판단할 apps/platform-api/docs/04-database-and-migrations.md(portal-db-guide)의 본문. 위치 정보만 제공되었습니다."
   ]
 }

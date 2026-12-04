@@ -5,13 +5,13 @@ full: true
 status: verified
 feature_bundle: database
 source_repository: hjung3113/analytics-platform
-source_revision: 0487bf4ecba9708570ec437cde24d6614434491c
+source_revision: 7ce6bf7800c6838018a1d4c1b9febf37838e6026
 verified_at: 2026-11-25
 ---
 
-역할 설명은 고정 커밋 ` 0487bf4 `의 구현을 기준으로 합니다.
+역할 설명은 고정 커밋 ` 7ce6bf7 `의 구현을 기준으로 합니다.
 
-로그 검증 규칙, 적용 대상과 규칙 묶음의 개정판을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="apps/platform-api/src/db/schema/log-rules.ts" />
+로그 검증 규칙, 적용 대상과 규칙 묶음의 개정판을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="apps/platform-api/src/db/schema/log-rules.ts" />
 
 [테이블 목록으로 이동](#table-index)
 
@@ -48,9 +48,9 @@ erDiagram
 
 ## 규칙 목록 보고 [#catalog_report]
 
-` catalog_report ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L29-L76)
+` catalog_report ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L29-L76)
 
-검증기가 제출한 규칙 목록 보고의 출처, 검증기 버전, 보고 다이제스트와 결과를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="apps/platform-api/src/db/schema/log-rules.ts" lines="L29-L76" />
+검증기가 제출한 규칙 목록 보고의 출처, 검증기 버전, 보고 다이제스트와 결과를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="apps/platform-api/src/db/schema/log-rules.ts" lines="L29-L76" />
 
 ### 열
 
@@ -70,17 +70,17 @@ erDiagram
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L32-L32) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L32-L32) ` .primaryKey() `
 
-- 고유 제약 ` catalog_report_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L52-L52) ` unique('catalog_report_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` catalog_report_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L52-L52) ` unique('catalog_report_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 고유 제약 ` catalog_report_digest_uq ` · ` workspace_id `, ` report_digest ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L53-L53) ` unique('catalog_report_digest_uq').on(t.workspaceId, t.reportDigest) `
+- 고유 제약 ` catalog_report_digest_uq ` · ` workspace_id `, ` report_digest ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L53-L53) ` unique('catalog_report_digest_uq').on(t.workspaceId, t.reportDigest) `
 
-- 체크 제약 ` catalog_report_outcome_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L64-L64) `` check('catalog_report_outcome_check', sql`${t.outcome} in ${sql.raw(OUTCOMES)}`) ``
+- 체크 제약 ` catalog_report_outcome_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L64-L64) `` check('catalog_report_outcome_check', sql`${t.outcome} in ${sql.raw(OUTCOMES)}`) ``
 
-- 체크 제약 ` catalog_report_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L65-L65) `` check('catalog_report_digest_check', sql`${t.reportDigest} ~ '^[0-9a-f]{64}$'`) ``
+- 체크 제약 ` catalog_report_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L65-L65) `` check('catalog_report_digest_check', sql`${t.reportDigest} ~ '^[0-9a-f]{64}$'`) ``
 
-- 체크 제약 ` catalog_report_shape_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L66-L70)
+- 체크 제약 ` catalog_report_shape_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L66-L70)
 
 ```ts
 check(
@@ -91,7 +91,7 @@ check(
 ```
 
 
-- 체크 제약 ` catalog_report_superseded_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L71-L74)
+- 체크 제약 ` catalog_report_superseded_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L71-L74)
 
 ```ts
 check(
@@ -101,28 +101,28 @@ check(
 ```
 
 
-- 고유 인덱스 ` catalog_report_current_uq ` · ` workspace_id `, ` source_system ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L86-L86) ` CREATE UNIQUE INDEX "catalog_report_current_uq" ON "log_rules"."catalog_report" USING btree ("workspace_id","source_system") WHERE "log_rules"."catalog_report"."outcome" = 'accepted' and "log_rules"."catalog_report"."superseded_at" is null; `
+- 고유 인덱스 ` catalog_report_current_uq ` · ` workspace_id `, ` source_system ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L86-L86) ` CREATE UNIQUE INDEX "catalog_report_current_uq" ON "log_rules"."catalog_report" USING btree ("workspace_id","source_system") WHERE "log_rules"."catalog_report"."outcome" = 'accepted' and "log_rules"."catalog_report"."superseded_at" is null; `
 
-- 인덱스 ` catalog_report_reported_idx ` · ` workspace_id `, ` reported_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L87-L87) ` CREATE INDEX "catalog_report_reported_idx" ON "log_rules"."catalog_report" USING btree ("workspace_id","reported_at"); `
+- 인덱스 ` catalog_report_reported_idx ` · ` workspace_id `, ` reported_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L87-L87) ` CREATE INDEX "catalog_report_reported_idx" ON "log_rules"."catalog_report" USING btree ("workspace_id","reported_at"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L77-L77)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` reported_by_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L78-L78)
-- [` log_rules.catalog_report `](#catalog_report) (` workspace_id `, ` id `) ← ` workspace_id `, ` superseded_by_report_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L79-L79)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L77-L77)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` reported_by_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L78-L78)
+- [` log_rules.catalog_report `](#catalog_report) (` workspace_id `, ` id `) ← ` workspace_id `, ` superseded_by_report_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L79-L79)
 
 ### 참조하는 쪽 테이블
 
-- [` log_rules.catalog_report `](#catalog_report) (` workspace_id `, ` superseded_by_report_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L79-L79)
-- [` log_rules.rule_set_revision `](#rule_set_revision) (` workspace_id `, ` report_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L81-L81)
+- [` log_rules.catalog_report `](#catalog_report) (` workspace_id `, ` superseded_by_report_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L79-L79)
+- [` log_rules.rule_set_revision `](#rule_set_revision) (` workspace_id `, ` report_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L81-L81)
 
 ### 추출 못 함 [#catalog_report-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L17-L17) ` CONSTRAINT "catalog_report_outcome_check" CHECK ("log_rules"."catalog_report"."outcome" in ('accepted','rejected')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L17-L17) ` CONSTRAINT "catalog_report_outcome_check" CHECK ("log_rules"."catalog_report"."outcome" in ('accepted','rejected')) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L114-L114) ` CREATE TRIGGER catalog_report_no_delete BEFORE DELETE ON log_rules.catalog_report FOR EACH ROW EXECUTE FUNCTION log_rules.append_only(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L114-L114) ` CREATE TRIGGER catalog_report_no_delete BEFORE DELETE ON log_rules.catalog_report FOR EACH ROW EXECUTE FUNCTION log_rules.append_only(); `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L134-L134) ` CREATE TRIGGER catalog_report_guard BEFORE UPDATE ON log_rules.catalog_report FOR EACH ROW EXECUTE FUNCTION log_rules.report_guard(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L134-L134) ` CREATE TRIGGER catalog_report_guard BEFORE UPDATE ON log_rules.catalog_report FOR EACH ROW EXECUTE FUNCTION log_rules.report_guard(); `
 
 ### 사용처 [#catalog_report-api]
 
@@ -130,13 +130,13 @@ check(
 
 ### 관련 마이그레이션 [#catalog_report-migrations]
 
-- [` 0106_log_rules.sql `](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql)
+- [` 0106_log_rules.sql `](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql)
 
 ## 검증 규칙 [#rule]
 
-` rule ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L118-L150)
+` rule ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L118-L150)
 
-규칙 묶음 개정판에 속한 규칙의 키, 제목, 요약, 범위와 기본 필수 여부를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="apps/platform-api/src/db/schema/log-rules.ts" lines="L118-L150" />
+규칙 묶음 개정판에 속한 규칙의 키, 제목, 요약, 범위와 기본 필수 여부를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="apps/platform-api/src/db/schema/log-rules.ts" lines="L118-L150" />
 
 ### 열
 
@@ -155,38 +155,38 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L121-L121) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L121-L121) ` .primaryKey() `
 
-- 고유 제약 ` rule_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L136-L136) ` unique('rule_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` rule_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L136-L136) ` unique('rule_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 고유 제약 ` rule_key_uq ` · ` workspace_id `, ` rule_set_revision_id `, ` rule_key ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L137-L137) ` unique('rule_key_uq').on(t.workspaceId, t.ruleSetRevisionId, t.ruleKey) `
+- 고유 제약 ` rule_key_uq ` · ` workspace_id `, ` rule_set_revision_id `, ` rule_key ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L137-L137) ` unique('rule_key_uq').on(t.workspaceId, t.ruleSetRevisionId, t.ruleKey) `
 
-- 체크 제약 ` rule_support_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L144-L144) `` check('rule_support_check', sql`${t.support} in ${sql.raw(SUPPORTS)}`) ``
+- 체크 제약 ` rule_support_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L144-L144) `` check('rule_support_check', sql`${t.support} in ${sql.raw(SUPPORTS)}`) ``
 
-- 체크 제약 ` rule_title_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L145-L145) `` check('rule_title_check', sql`char_length(${t.title}) between 1 and 120`) ``
+- 체크 제약 ` rule_title_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L145-L145) `` check('rule_title_check', sql`char_length(${t.title}) between 1 and 120`) ``
 
-- 체크 제약 ` rule_summary_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L146-L146) `` check('rule_summary_check', sql`char_length(${t.summary}) between 1 and 300`) ``
+- 체크 제약 ` rule_summary_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L146-L146) `` check('rule_summary_check', sql`char_length(${t.summary}) between 1 and 300`) ``
 
-- 체크 제약 ` rule_scope_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L147-L147) `` check('rule_scope_check', sql`${t.scope} is null or jsonb_typeof(${t.scope}) = 'object'`) ``
+- 체크 제약 ` rule_scope_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L147-L147) `` check('rule_scope_check', sql`${t.scope} is null or jsonb_typeof(${t.scope}) = 'object'`) ``
 
-- 체크 제약 ` rule_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L148-L148) `` check('rule_digest_check', sql`${t.ruleDigest} ~ '^[0-9a-f]{64}$'`) ``
+- 체크 제약 ` rule_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L148-L148) `` check('rule_digest_check', sql`${t.ruleDigest} ~ '^[0-9a-f]{64}$'`) ``
 
-- 인덱스 ` rule_rule_key_idx ` · ` workspace_id `, ` rule_key ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L89-L89) ` CREATE INDEX "rule_rule_key_idx" ON "log_rules"."rule" USING btree ("workspace_id","rule_key"); `
+- 인덱스 ` rule_rule_key_idx ` · ` workspace_id `, ` rule_key ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L89-L89) ` CREATE INDEX "rule_rule_key_idx" ON "log_rules"."rule" USING btree ("workspace_id","rule_key"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L84-L84)
-- [` log_rules.rule_set_revision `](#rule_set_revision) (` workspace_id `, ` id `) ← ` workspace_id `, ` rule_set_revision_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L85-L85)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L84-L84)
+- [` log_rules.rule_set_revision `](#rule_set_revision) (` workspace_id `, ` id `) ← ` workspace_id `, ` rule_set_revision_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L85-L85)
 
 ### 참조하는 쪽 테이블
 
-- [` log_rules.rule_target `](#rule_target) (` workspace_id `, ` rule_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L83-L83)
+- [` log_rules.rule_target `](#rule_target) (` workspace_id `, ` rule_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L83-L83)
 
 ### 추출 못 함 [#rule-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L70-L70) ` CONSTRAINT "rule_support_check" CHECK ("log_rules"."rule"."support" in ('supported','partial','unsupported','unknown')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L70-L70) ` CONSTRAINT "rule_support_check" CHECK ("log_rules"."rule"."support" in ('supported','partial','unsupported','unknown')) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L110-L110) ` CREATE TRIGGER rule_append_only BEFORE UPDATE OR DELETE ON log_rules.rule FOR EACH ROW EXECUTE FUNCTION log_rules.append_only(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L110-L110) ` CREATE TRIGGER rule_append_only BEFORE UPDATE OR DELETE ON log_rules.rule FOR EACH ROW EXECUTE FUNCTION log_rules.append_only(); `
 
 ### 사용처 [#rule-api]
 
@@ -194,13 +194,13 @@ check(
 
 ### 관련 마이그레이션 [#rule-migrations]
 
-- [` 0106_log_rules.sql `](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql)
+- [` 0106_log_rules.sql `](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql)
 
 ## 규칙 묶음 개정판 [#rule_set_revision]
 
-` rule_set_revision ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L78-L116)
+` rule_set_revision ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L78-L116)
 
-보고에 연결된 규칙 묶음의 개정 번호, 결과 참조, 공개 시각과 상태를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="apps/platform-api/src/db/schema/log-rules.ts" lines="L78-L116" />
+보고에 연결된 규칙 묶음의 개정 번호, 결과 참조, 공개 시각과 상태를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="apps/platform-api/src/db/schema/log-rules.ts" lines="L78-L116" />
 
 ### 열
 
@@ -219,13 +219,13 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L81-L81) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L81-L81) ` .primaryKey() `
 
-- 고유 제약 ` rule_set_revision_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L98-L98) ` unique('rule_set_revision_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` rule_set_revision_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L98-L98) ` unique('rule_set_revision_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 고유 제약 ` rule_set_revision_key_uq ` · ` workspace_id `, ` report_id `, ` rule_set_key `, ` revision ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L99-L99) ` unique('rule_set_revision_key_uq').on(t.workspaceId, t.reportId, t.ruleSetKey, t.revision) `
+- 고유 제약 ` rule_set_revision_key_uq ` · ` workspace_id `, ` report_id `, ` rule_set_key `, ` revision ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L99-L99) ` unique('rule_set_revision_key_uq').on(t.workspaceId, t.reportId, t.ruleSetKey, t.revision) `
 
-- 고유 제약 ` rule_set_revision_result_ref_uq ` · ` workspace_id `, ` report_id `, ` rule_set_key `, ` result_ref ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L100-L105)
+- 고유 제약 ` rule_set_revision_result_ref_uq ` · ` workspace_id `, ` report_id `, ` rule_set_key `, ` result_ref ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L100-L105)
 
 ```ts
 unique('rule_set_revision_result_ref_uq').on(
@@ -237,26 +237,26 @@ unique('rule_set_revision_result_ref_uq').on(
 ```
 
 
-- 체크 제약 ` rule_set_revision_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L113-L113) `` check('rule_set_revision_status_check', sql`${t.status} in ${sql.raw(REVISION_STATUSES)}`) ``
+- 체크 제약 ` rule_set_revision_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L113-L113) `` check('rule_set_revision_status_check', sql`${t.status} in ${sql.raw(REVISION_STATUSES)}`) ``
 
-- 체크 제약 ` rule_set_revision_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L114-L114) `` check('rule_set_revision_digest_check', sql`${t.revisionDigest} ~ '^[0-9a-f]{64}$'`) ``
+- 체크 제약 ` rule_set_revision_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L114-L114) `` check('rule_set_revision_digest_check', sql`${t.revisionDigest} ~ '^[0-9a-f]{64}$'`) ``
 
-- 인덱스 ` rule_set_revision_result_ref_idx ` · ` workspace_id `, ` result_ref ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L88-L88) ` CREATE INDEX "rule_set_revision_result_ref_idx" ON "log_rules"."rule_set_revision" USING btree ("workspace_id","result_ref"); `
+- 인덱스 ` rule_set_revision_result_ref_idx ` · ` workspace_id `, ` result_ref ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L88-L88) ` CREATE INDEX "rule_set_revision_result_ref_idx" ON "log_rules"."rule_set_revision" USING btree ("workspace_id","result_ref"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L80-L80)
-- [` log_rules.catalog_report `](#catalog_report) (` workspace_id `, ` id `) ← ` workspace_id `, ` report_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L81-L81)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L80-L80)
+- [` log_rules.catalog_report `](#catalog_report) (` workspace_id `, ` id `) ← ` workspace_id `, ` report_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L81-L81)
 
 ### 참조하는 쪽 테이블
 
-- [` log_rules.rule `](#rule) (` workspace_id `, ` rule_set_revision_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L85-L85)
+- [` log_rules.rule `](#rule) (` workspace_id `, ` rule_set_revision_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L85-L85)
 
 ### 추출 못 함 [#rule_set_revision-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L38-L38) ` CONSTRAINT "rule_set_revision_status_check" CHECK ("log_rules"."rule_set_revision"."status" in ('active','retired')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L38-L38) ` CONSTRAINT "rule_set_revision_status_check" CHECK ("log_rules"."rule_set_revision"."status" in ('active','retired')) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L108-L108) ` CREATE TRIGGER rule_set_revision_append_only BEFORE UPDATE OR DELETE ON log_rules.rule_set_revision FOR EACH ROW EXECUTE FUNCTION log_rules.append_only(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L108-L108) ` CREATE TRIGGER rule_set_revision_append_only BEFORE UPDATE OR DELETE ON log_rules.rule_set_revision FOR EACH ROW EXECUTE FUNCTION log_rules.append_only(); `
 
 ### 사용처 [#rule_set_revision-api]
 
@@ -264,13 +264,13 @@ unique('rule_set_revision_result_ref_uq').on(
 
 ### 관련 마이그레이션 [#rule_set_revision-migrations]
 
-- [` 0106_log_rules.sql `](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql)
+- [` 0106_log_rules.sql `](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql)
 
 ## 규칙 적용 대상 [#rule_target]
 
-` rule_target ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L152-L183)
+` rule_target ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L152-L183)
 
-규칙 적용 대상의 순서, 형식, 대상 정보와 요구사항 ID를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="0487bf4ecba9708570ec437cde24d6614434491c" path="apps/platform-api/src/db/schema/log-rules.ts" lines="L152-L183" />
+규칙 적용 대상의 순서, 형식, 대상 정보와 요구사항 ID를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="7ce6bf7800c6838018a1d4c1b9febf37838e6026" path="apps/platform-api/src/db/schema/log-rules.ts" lines="L152-L183" />
 
 ### 열
 
@@ -286,17 +286,17 @@ unique('rule_set_revision_result_ref_uq').on(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L155-L155) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L155-L155) ` .primaryKey() `
 
-- 고유 제약 ` rule_target_position_uq ` · ` workspace_id `, ` rule_id `, ` position ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L169-L169) ` unique('rule_target_position_uq').on(t.workspaceId, t.ruleId, t.position) `
+- 고유 제약 ` rule_target_position_uq ` · ` workspace_id `, ` rule_id `, ` position ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L169-L169) ` unique('rule_target_position_uq').on(t.workspaceId, t.ruleId, t.position) `
 
-- 체크 제약 ` rule_target_position_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L175-L175) `` check('rule_target_position_check', sql`${t.position} >= 0`) ``
+- 체크 제약 ` rule_target_position_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L175-L175) `` check('rule_target_position_check', sql`${t.position} >= 0`) ``
 
-- 체크 제약 ` rule_target_format_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L176-L176) `` check('rule_target_format_check', sql`char_length(${t.format}) between 1 and 40`) ``
+- 체크 제약 ` rule_target_format_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L176-L176) `` check('rule_target_format_check', sql`char_length(${t.format}) between 1 and 40`) ``
 
-- 체크 제약 ` rule_target_target_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L177-L177) `` check('rule_target_target_check', sql`char_length(${t.target}) between 1 and 500`) ``
+- 체크 제약 ` rule_target_target_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L177-L177) `` check('rule_target_target_check', sql`char_length(${t.target}) between 1 and 500`) ``
 
-- 체크 제약 ` rule_target_requirement_ids_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/src/db/schema/log-rules.ts#L178-L181)
+- 체크 제약 ` rule_target_requirement_ids_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/src/db/schema/log-rules.ts#L178-L181)
 
 ```ts
 check(
@@ -308,8 +308,8 @@ check(
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L82-L82)
-- [` log_rules.rule `](#rule) (` workspace_id `, ` id `) ← ` workspace_id `, ` rule_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L83-L83)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L82-L82)
+- [` log_rules.rule `](#rule) (` workspace_id `, ` id `) ← ` workspace_id `, ` rule_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L83-L83)
 
 ### 참조하는 쪽 테이블
 
@@ -317,7 +317,7 @@ check(
 
 ### 추출 못 함 [#rule_target-unresolved]
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql#L112-L112) ` CREATE TRIGGER rule_target_append_only BEFORE UPDATE OR DELETE ON log_rules.rule_target FOR EACH ROW EXECUTE FUNCTION log_rules.append_only(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql#L112-L112) ` CREATE TRIGGER rule_target_append_only BEFORE UPDATE OR DELETE ON log_rules.rule_target FOR EACH ROW EXECUTE FUNCTION log_rules.append_only(); `
 
 ### 사용처 [#rule_target-api]
 
@@ -325,4 +325,4 @@ check(
 
 ### 관련 마이그레이션 [#rule_target-migrations]
 
-- [` 0106_log_rules.sql `](https://github.com/hjung3113/analytics-platform/blob/0487bf4ecba9708570ec437cde24d6614434491c/apps/platform-api/migrations/0106_log_rules.sql)
+- [` 0106_log_rules.sql `](https://github.com/hjung3113/analytics-platform/blob/7ce6bf7800c6838018a1d4c1b9febf37838e6026/apps/platform-api/migrations/0106_log_rules.sql)
