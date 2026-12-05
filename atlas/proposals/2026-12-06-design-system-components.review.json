@@ -1,0 +1,98 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-stories-l47-l48"
+      ],
+      "note": "전후 발췌에서 Missing 스토리의 id만 EQ-0999에서 EQ0999로 바뀌었고, 나머지 전달 props는 동일합니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:9e701cb3fcfa917678dc4cc1d8147f86b4c2230ea952de76caaf81ce69b75e56",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-objectrow-stories-l14-l31"
+      ],
+      "note": "meta의 기본 args에서 id만 EQ-0207에서 EQ0207로 바뀌었고, 나머지 args와 docs 설정은 동일합니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:9e701cb3fcfa917678dc4cc1d8147f86b4c2230ea952de76caaf81ce69b75e56",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-objectrow-stories-l33-l41"
+      ],
+      "note": "useState 초기값만 EQ-0207에서 EQ0207로 바뀌었습니다. 렌더링 코드와 전달하는 props 구성은 그대로지만, 초기 선택 행이 표시되는지는 EQUIPMENT의 id 값에 달려 있습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:9e701cb3fcfa917678dc4cc1d8147f86b4c2230ea952de76caaf81ce69b75e56",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-callout-stories-l9-l22"
+      ],
+      "note": "기본 children 문구의 설비 ID만 EQ-0207에서 EQ0207로 바뀌었고, tone, title, decorators, docs 설정은 동일합니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:9e701cb3fcfa917678dc4cc1d8147f86b4c2230ea952de76caaf81ce69b75e56",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "git-detaildrawer-stories-l47-l48",
+        "git-objectrow-stories-l14-l31",
+        "git-objectrow-stories-l33-l41",
+        "git-callout-stories-l9-l22"
+      ],
+      "note": "네 발췌에서 확인되는 변경은 스토리의 예시 문자열과 초기 상태 값입니다. 컴포넌트 계약이나 구현의 변경은 발췌에 나타나지 않지만, 실제 렌더링 동작이 동일하다고 단정할 수는 없습니다.",
+      "suggested_correction": "제공된 발췌의 변경은 Storybook 스토리의 예시 ID와 선택 상태 초기값에 한정됩니다. 컴포넌트 계약이나 구현 변경은 발췌에 나타나지 않으며, List 스토리의 초기 선택 결과는 EQUIPMENT 픽스처를 확인해야 합니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:9e701cb3fcfa917678dc4cc1d8147f86b4c2230ea952de76caaf81ce69b75e56",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "대상 리비전에서 ObjectRow List 스토리가 가져오는 EQUIPMENT 픽스처 원문과 첫 다섯 항목의 id 값",
+    "대상 리비전과 연결된 배포 Storybook index.json의 관련 스토리 항목 및 렌더링 결과",
+    "하이픈 제거의 목적을 설명하는 커밋 또는 PR 기록과 기존 ID를 참조하는 문서·테스트·스냅샷의 검색 결과"
+  ]
+}
