@@ -1,0 +1,163 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 전에는 후보 용어 절에 있었고, 변경 후에는 별도 ‘VF 검토 용어’ 절에서 ADR-0181을 Decided로 표기한다. ADR 본문은 제공되지 않았다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "정의 확정 시점을 설명하던 문구가 삭제됐고, 명칭에 대한 소유자 확인과 날짜는 남았다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "열거한 다섯 용어에서 모두 Candidate 표기가 빠졌으며 정의 본문은 변경 전과 같다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "열거한 세 항목은 변경 후에도 후보 용어 절에 남아 있고 각각 Candidate로 표기된다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "신설된 VF 항목은 VF를 Validator의 한 구현으로 정의하고, 요청을 가져가 실행한 뒤 병합 결과를 검토 스냅샷으로 제출한다고 설명한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "신설된 VF 항목에 사람의 항목 결정은 플랫폼이 보관한다고 명시하고 ADR-0181을 인용한다. 실제 저장 동작은 이 문구만으로 확인할 수 없다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "신설된 VF 항목의 Avoid 문구는 VF를 Validator 전체나 검증 요청 큐와 같은 이름으로 부르지 않도록 한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "EquipmentID 정의에 플랫폼 공통 형식이 영문·숫자 1–10자라는 문장이 추가됐다. 실제 검증 동작은 확인되지 않는다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "추가 문장의 괄호에 `@ap/contracts`의 `EQUIPMENT_ID_PATTERN`, 소유자 확인 날짜, #3448이 표기돼 있다. 상수 선언과 이슈 본문은 제공되지 않았다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "2a2906a2b524a21dc1d631f72dfc4d93dcae214a",
+      "proposal_hash": "sha256:7555564f71268fb2e7c9e52c18e3b494f1f92af4bcbbaac1128cc726a600a874",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "ADR-0181의 변경 전후 본문: Candidate에서 Decided로 바뀐 범위와 용어 정의 외 계약 변경을 확인하는 데 필요하다.",
+    "VF 검토 스냅샷 제출·항목 결정·후속 처리의 API 및 타입 계약과 플랫폼의 결정 저장 구현 또는 테스트.",
+    "해당 리비전에서 `@ap/contracts`가 공개하는 `EQUIPMENT_ID_PATTERN`의 선언과 경계값 테스트, 그리고 #3448의 소유자 결정 기록.",
+    "기존 설비 데이터와 mock 값의 형식 적합성 검사 결과, 그리고 형식 위반 시 각 입력 경로의 처리 동작을 보여 주는 검증 코드나 테스트."
+  ]
+}
