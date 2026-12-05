@@ -4,7 +4,7 @@ description: 화면 하나를 여섯 영역으로 나누어 누가 그리는지 
 status: draft
 feature_bundle: handbook
 source_repository: hjung3113/analytics-platform
-source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
+source_revision: 2a2906a2b524a21dc1d631f72dfc4d93dcae214a
 ---
 
 이 장에서는 플랫폼의 화면 하나를 여섯 개의 영역으로 나누어 살펴본다. 각 영역을 플랫폼이 그리는지 메뉴가 그리는지 구분하고, 메뉴가 자기 화면을 플랫폼에 알리는 방법인 메뉴 정의를 읽어 본다.
@@ -94,13 +94,13 @@ HW Time을 처음 열면 차트 대신 「Scope를 선택하세요」라는 안�
 }
 ```
 
-실제 파일에는 검색용 다른 이름, 조회 방식, 저장된 뷰, 내보내기 같은 기능 표시, 주소에 남길 값의 목록 등이 더 있다. 이 항목들은 뒤의 장에서 다룬다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/index.ts" lines="L27-L44" />
+실제 파일에는 검색용 다른 이름, 조회 방식, 저장된 뷰, 내보내기 같은 기능 표시, 주소에 남길 값의 목록 등이 더 있다. 이 항목들은 뒤의 장에서 다룬다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="menus/mars/hw-time/src/index.ts" lines="L27-L44" status="unknown" />
 
 ## 4.4 플랫폼과 메뉴가 일을 나누는 이유
 
 이 플랫폼에는 여러 업무 시스템의 메뉴 수십 개가 올라간다. 메뉴마다 바깥 틀, 조회 조건, 권한 확인, 상세 패널을 따로 만들면 화면마다 동작이 조금씩 달라지고, 고칠 곳도 메뉴 수만큼 늘어난다. 그래서 바깥 틀과 공통 동작은 플랫폼이 한 번만 만들고, 메뉴는 메뉴 정의와 본문만 맡는다.
 
-그 결과 메뉴를 만드는 개발자는 업무 내용에 집중할 수 있고, 사용자는 어느 메뉴에서든 같은 방법으로 화면을 다룰 수 있다. 이 결정은 ADR-0043에 기록되어 있다. ADR(Architecture Decision Record)은 설계 결정과 그 이유를 적은 문서다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/adr/0043-platform-sdk-is-the-app-contract-and-unified-framework.md" />
+그 결과 메뉴를 만드는 개발자는 업무 내용에 집중할 수 있고, 사용자는 어느 메뉴에서든 같은 방법으로 화면을 다룰 수 있다. 이 결정은 ADR-0043에 기록되어 있다. ADR(Architecture Decision Record)은 설계 결정과 그 이유를 적은 문서다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="docs/adr/0043-platform-sdk-is-the-app-contract-and-unified-framework.md" />
 
 ## 정리
 
@@ -128,9 +128,9 @@ HW Time을 처음 열면 차트 대신 「Scope를 선택하세요」라는 안�
 
 <Callout title="더 읽을거리">
 
-- 바깥 틀의 구조와 치수: 앱 바깥 틀 설계 문서(07 App Shell) <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/design/app-shell.md" />, 화면 배치 규약 7절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/contract/layout.md" lines="L8-L54" />
-- HW Time의 용어(Module, Motion, HTM)와 화면 배치: 용어집 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="GLOSSARY.md" lines="L256-L273" />, ADR-0078 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/adr/0078-hw-time-layout-recipes.md" />
-- 상세 패널을 화면 오른쪽에 붙이기로 한 결정: ADR-0013 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/adr/0013-detail-panel-shell-docked-slot.md" />
+- 바깥 틀의 구조와 치수: 앱 바깥 틀 설계 문서(07 App Shell) <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="docs/design/app-shell.md" />, 화면 배치 규약 7절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="docs/contract/layout.md" lines="L8-L54" />
+- HW Time의 용어(Module, Motion, HTM)와 화면 배치: 용어집 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" lines="L262-L279" />, ADR-0078 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="docs/adr/0078-hw-time-layout-recipes.md" />
+- 상세 패널을 화면 오른쪽에 붙이기로 한 결정: ADR-0013 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="docs/adr/0013-detail-panel-shell-docked-slot.md" />
 - 상세 패널 부품의 속성과 예시: [DetailDrawer](/docs/platform-foundation/design-system/components/detail-drawer/)
 
 </Callout>
