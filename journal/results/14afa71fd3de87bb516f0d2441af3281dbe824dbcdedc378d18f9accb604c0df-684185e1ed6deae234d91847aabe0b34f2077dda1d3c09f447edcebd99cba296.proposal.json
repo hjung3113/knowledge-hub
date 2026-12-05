@@ -1,0 +1,69 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "Storybook 예시 식별자 표기 변경 요약 (EQ-#### → EQ####)",
+  "status": "draft",
+  "source_revision": "d796ccee59f3567b0eaca436361ad1b11db4d8cb",
+  "sections": [
+    {
+      "heading": "DetailDrawer 스토리",
+      "claims": [
+        {
+          "text": "Missing 스토리에서 DetailDrawer에 전달하는 id 예시 값이 \"EQ-0999\"에서 \"EQ0999\"로 바뀌었습니다. missing, focusOnOpen={false}, onClose 전달 방식은 그대로입니다.",
+          "source_refs": [
+            "git-detaildrawer-stories-l47-l48"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "ObjectRow 스토리",
+      "claims": [
+        {
+          "text": "meta 기본 args의 id 값이 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. 나머지 args(title, meta, severity, selected, trailing)와 docs 파라미터는 그대로입니다.",
+          "source_refs": [
+            "git-objectrow-stories-l14-l31"
+          ]
+        },
+        {
+          "text": "List 스토리의 활성 행 초기 상태값이 useState('EQ-0207')에서 useState('EQ0207')로 바뀌었습니다. 렌더링 로직과 ObjectRow에 전달하는 props는 그대로입니다.",
+          "source_refs": [
+            "git-objectrow-stories-l33-l41"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Callout 스토리",
+      "claims": [
+        {
+          "text": "meta 기본 args의 children 문구에 들어 있는 설비 식별자가 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. tone, title, 데코레이터, docs 파라미터는 그대로입니다.",
+          "source_refs": [
+            "git-callout-stories-l9-l22"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "범위",
+      "claims": [
+        {
+          "text": "변경된 발췌는 모두 Storybook 스토리 파일의 예시 데이터 문자열에 한정됩니다. 컴포넌트 구현이나 props 계약 변경은 발췌에 포함되어 있지 않습니다.",
+          "source_refs": [
+            "git-detaildrawer-stories-l47-l48",
+            "git-objectrow-stories-l14-l31",
+            "git-objectrow-stories-l33-l41",
+            "git-callout-stories-l9-l22"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "List 스토리의 초기 활성값 'EQ0207'이 EQUIPMENT 데이터의 id 형식과 일치하는지는 발췌만으로 확인할 수 없습니다. 일치하지 않으면 초기 선택 행이 표시되지 않을 수 있습니다.",
+    "EQUIPMENT 데이터 소스의 id 표기도 함께 변경되었는지는 알 수 없습니다.",
+    "식별자 표기 변경(하이픈 제거)이 저장소 전반의 공식 형식 변경인지, 스토리 예시에만 적용된 것인지는 알 수 없습니다.",
+    "Storybook index.json의 Story ID나 시각적 스냅샷에 영향이 있는지는 확인할 수 없습니다."
+  ],
+  "review_required": true
+}

@@ -1,0 +1,97 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-stories-l47-l48"
+      ],
+      "note": "전후 발췌에서 Missing 스토리의 id만 EQ-0999에서 EQ0999로 바뀌었고, missing, focusOnOpen, onClose 전달은 그대로입니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "d796ccee59f3567b0eaca436361ad1b11db4d8cb",
+      "proposal_hash": "sha256:e00e7a19c6e7b39cca3c827413ad1178ea51cf446d340e65e74ab09f81c269b9",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-objectrow-stories-l14-l31"
+      ],
+      "note": "meta.args의 id만 EQ-0207에서 EQ0207로 바뀌었고, 나머지 args와 docs 파라미터는 그대로입니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "d796ccee59f3567b0eaca436361ad1b11db4d8cb",
+      "proposal_hash": "sha256:e00e7a19c6e7b39cca3c827413ad1178ea51cf446d340e65e74ab09f81c269b9",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-objectrow-stories-l33-l41"
+      ],
+      "note": "useState의 초기값만 EQ0207로 바뀌었습니다. 렌더링 코드와 prop 전달식은 그대로지만, 초기 선택 여부는 EQUIPMENT의 id와 일치하는지에 달려 있습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "d796ccee59f3567b0eaca436361ad1b11db4d8cb",
+      "proposal_hash": "sha256:e00e7a19c6e7b39cca3c827413ad1178ea51cf446d340e65e74ab09f81c269b9",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-callout-stories-l9-l22"
+      ],
+      "note": "children 문구의 설비 식별자만 EQ-0207에서 EQ0207로 바뀌었고, tone, title, 데코레이터, docs 파라미터는 그대로입니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "d796ccee59f3567b0eaca436361ad1b11db4d8cb",
+      "proposal_hash": "sha256:e00e7a19c6e7b39cca3c827413ad1178ea51cf446d340e65e74ab09f81c269b9",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-stories-l47-l48",
+        "git-objectrow-stories-l14-l31",
+        "git-objectrow-stories-l33-l41",
+        "git-callout-stories-l9-l22"
+      ],
+      "note": "제공된 네 발췌의 변경은 스토리 내 식별자 문자열에 한정됩니다. 이 발췌에는 컴포넌트 구현이나 props 계약 변경이 없습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "d796ccee59f3567b0eaca436361ad1b11db4d8cb",
+      "proposal_hash": "sha256:e00e7a19c6e7b39cca3c827413ad1178ea51cf446d340e65e74ab09f81c269b9",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "List 스토리가 사용하는 EQUIPMENT 정의의 전후 소스와 첫 다섯 항목의 id 값. 데이터도 변경됐는지, EQ0207이 초기 선택 행과 일치하는지 확인하는 데 필요합니다.",
+    "하이픈 없는 표기가 저장소의 공식 식별자 규칙인지 확인할 수 있는 식별자 명세와 해당 리비전의 전체 변경 목록.",
+    "두 리비전에서 빌드한 Storybook index.json의 관련 스토리 항목 및 시각적 스냅샷 비교 결과. Story ID나 렌더링 결과에 영향이 있었는지 확인하는 데 필요합니다."
+  ]
+}
