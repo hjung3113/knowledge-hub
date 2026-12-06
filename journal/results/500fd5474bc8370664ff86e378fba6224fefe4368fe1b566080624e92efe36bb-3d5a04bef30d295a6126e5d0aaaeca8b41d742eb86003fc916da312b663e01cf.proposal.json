@@ -1,0 +1,52 @@
+{
+  "doc_id": "features/finding",
+  "bundle_id": "finding-p1",
+  "title": "DetailDrawer: useDetailPanelSlot에 reveal 옵션 전달 변경 요약",
+  "status": "draft",
+  "source_revision": "1e012aed3e5979c882f56ef8396b011c286b949d",
+  "sections": [
+    {
+      "heading": "변경 내용",
+      "claims": [
+        {
+          "text": "DetailDrawer는 이제 useDetailPanelSlot에 항상 옵션 객체를 전달하며, 이 객체에는 `reveal: props.reveal`이 포함된다. 이전에는 paneId가 없고 closeOnSuperseded도 지정되지 않으면 `undefined`를 전달했다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        },
+        {
+          "text": "paneId가 있거나 closeOnSuperseded가 지정된 경우에는 기존 옵션(localExpansion, scope, onSuperseded)이 reveal과 함께 객체에 펼쳐져 전달된다. 그렇지 않으면 빈 객체가 펼쳐져 reveal만 전달된다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        },
+        {
+          "text": "onSuperseded 콜백의 인자에 `{ sameScope: boolean }` 타입 주석이 명시적으로 추가되었다. 콜백 동작은 그대로다. superseded를 설정하고, closeOnSuperseded이거나 다른 scope이면 닫으며, 그 외에는 handedOff로 표시한다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        },
+        {
+          "text": "handoff 복귀 처리, useCloseOnPaneChange, useSurfacePaused 기반 TransientOverlayScope, createPortal 렌더링 로직은 변경되지 않았다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        },
+        {
+          "text": "함수 위치가 L64-L88에서 L66-L90으로 이동했다. 이는 파일 앞부분에 2줄이 추가되었음을 시사한다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "DetailDrawerProps의 `reveal` prop 타입 정의와 의미는 제공된 발췌에 없다.",
+    "useDetailPanelSlot이 `reveal` 옵션을 어떻게 처리하는지 확인할 수 없다.",
+    "옵션이 `undefined` 대신 `{ reveal }` 객체로 전달될 때(paneId와 closeOnSuperseded가 모두 없는 경우) 슬롯 동작이 달라지는지 알 수 없다.",
+    "파일 앞부분에 추가된 2줄의 내용은 알 수 없다.",
+    "Finding 드로어(web-drawer, bridge-drawer 등)가 reveal을 전달하는지, 이 변경이 Finding 화면 동작에 어떤 영향을 주는지는 발췌로 확인할 수 없다."
+  ],
+  "review_required": true
+}

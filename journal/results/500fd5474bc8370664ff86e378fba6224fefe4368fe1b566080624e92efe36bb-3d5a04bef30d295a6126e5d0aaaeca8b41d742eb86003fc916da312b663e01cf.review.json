@@ -1,0 +1,97 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "변경 후에는 `reveal: props.reveal`이 포함된 객체를 항상 전달한다. 이전에는 `paneId`가 없고 `closeOnSuperseded`가 거짓으로 평가되면 `undefined`를 전달했다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "1e012aed3e5979c882f56ef8396b011c286b949d",
+      "proposal_hash": "sha256:03c680f26032af5f21ae0d32b1c0bdf20be00b013396a1e22911a9a14cbff94e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "`closeOnSuperseded`의 지정 여부가 아니라 값이 참으로 평가되는지를 검사한다. 명시적으로 `false`를 전달해도 `paneId`가 없으면 빈 객체가 펼쳐진다.",
+      "suggested_correction": "`paneId != null`이거나 `closeOnSuperseded`가 참으로 평가되면 `localExpansion`, `scope`, `onSuperseded`를 `reveal`과 함께 전달한다. 그 외에는 `reveal`만 전달한다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "1e012aed3e5979c882f56ef8396b011c286b949d",
+      "proposal_hash": "sha256:03c680f26032af5f21ae0d32b1c0bdf20be00b013396a1e22911a9a14cbff94e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "`{ sameScope: boolean }` 타입 주석이 추가됐으며, `superseded` 설정과 닫기 또는 `handedOff` 표시를 결정하는 콜백 본문은 동일하다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "1e012aed3e5979c882f56ef8396b011c286b949d",
+      "proposal_hash": "sha256:03c680f26032af5f21ae0d32b1c0bdf20be00b013396a1e22911a9a14cbff94e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "handoff 복귀 처리, `useCloseOnPaneChange` 호출, `useSurfacePaused`에 따른 오버레이 활성화, `createPortal` 호출 코드는 두 발췌에서 동일하다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "1e012aed3e5979c882f56ef8396b011c286b949d",
+      "proposal_hash": "sha256:03c680f26032af5f21ae0d32b1c0bdf20be00b013396a1e22911a9a14cbff94e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 4,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "로케이터의 시작과 끝 줄 번호가 각각 2씩 증가했지만, 함수 앞에서 어떤 줄이 추가·삭제됐는지는 발췌에 나오지 않는다.",
+      "suggested_correction": "제공된 로케이터에서 함수 범위는 L64–L88에서 L66–L90으로 바뀌었다. 줄 번호가 바뀐 원인은 이 발췌만으로 확인할 수 없다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "1e012aed3e5979c882f56ef8396b011c286b949d",
+      "proposal_hash": "sha256:03c680f26032af5f21ae0d32b1c0bdf20be00b013396a1e22911a9a14cbff94e",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`DetailDrawerProps`에서 `reveal`의 타입, 선택 여부, 기본값을 확인할 수 있는 선언 및 관련 주석",
+    "`useDetailPanelSlot`의 옵션 타입과 `reveal` 처리 구현, 그리고 `undefined`와 `{ reveal: undefined }`의 동작 차이를 확인할 수 있는 구현 또는 테스트",
+    "`DetailDrawer` 선언 앞부분을 포함한 변경 전후 파일 diff",
+    "`web-drawer`와 `bridge-drawer` 로케이터의 실제 호출부 코드 및 `reveal` 전달 여부와 Finding 화면 동작을 확인할 수 있는 통합 테스트"
+  ]
+}
