@@ -3,7 +3,7 @@
   "target_doc_id": "learn",
   "repository": "hjung3113/analytics-platform",
   "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
-  "collected_at": "2026-12-02T00:00:00Z",
+  "collected_at": "2026-12-06T00:00:00Z",
   "sources": [
     {
       "ref": "requirements-overview",
@@ -202,6 +202,110 @@
       "locator": "docs/integration/platform-packages.md",
       "content_hash": "sha256:82b8996e2c92b599d2849623fdcb4866ba52f6415f485af857544cee2f4540ef",
       "path": "docs/integration/platform-packages.md"
+    },
+    {
+      "ref": "agents-five-areas",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "AGENTS.md#L15-L21",
+      "content_hash": "sha256:869fb872291b8eae386418da175f31fe0f0d184ea2e9fb1bbcb398504bb99dd9",
+      "path": "AGENTS.md",
+      "start_line": 15,
+      "end_line": 21
+    },
+    {
+      "ref": "hw-time-imports",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "menus/mars/hw-time/src/index.ts#L1-L26",
+      "content_hash": "sha256:0ff4a4a3a818b847fcb8e767490c83d1e7b86c736736200a72f7612ef737eb0b",
+      "path": "menus/mars/hw-time/src/index.ts",
+      "start_line": 1,
+      "end_line": 26
+    },
+    {
+      "ref": "kernel-contract",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "docs/contract/kernel.md",
+      "content_hash": "sha256:61b576f11c090fff391b6ce0617cde9d25bdabf3eeea1760d4de88ae10f782ae",
+      "path": "docs/contract/kernel.md"
+    },
+    {
+      "ref": "real-server-checklist",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "docs/integration/real-server-checklist.md",
+      "content_hash": "sha256:a9b2c4145f63b95e9047eef7501acb44f47aa463d0773bd9c3a3df4d9a59674c",
+      "path": "docs/integration/real-server-checklist.md"
+    },
+    {
+      "ref": "use-menu-query",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "packages/sdk/kernel/src/query/query.ts#L440-L469",
+      "content_hash": "sha256:bcf22fce207f0e5f7773b949c2e8b5abbe83a3603d06468768627c8f677c330e",
+      "path": "packages/sdk/kernel/src/query/query.ts",
+      "start_line": 440,
+      "end_line": 469
+    },
+    {
+      "ref": "mock-adapter-menu-query",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "packages/host/mock-server/src/adapter.ts#L219-L219",
+      "content_hash": "sha256:00742aaf8549b4487e24141e2476a5a95c0f4eb20b842ebd16b1584ab735c312",
+      "path": "packages/host/mock-server/src/adapter.ts",
+      "start_line": 219,
+      "end_line": 219
+    },
+    {
+      "ref": "http-adapter-menu-query",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "packages/host/http-adapter/src/adapter.ts#L96-L96",
+      "content_hash": "sha256:a131031bfeb1cfa2d2142977f7f388223c4f791ab45f0a7b6185c831dbb0bf3d",
+      "path": "packages/host/http-adapter/src/adapter.ts",
+      "start_line": 96,
+      "end_line": 96
+    },
+    {
+      "ref": "mock-endpoint-input",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "packages/host/mock-server/src/query/endpoints.ts#L7-L16",
+      "content_hash": "sha256:06d93a50cb67cda3f30d342affb8a09110444d3a46f39a68b514dddeb350af8c",
+      "path": "packages/host/mock-server/src/query/endpoints.ts",
+      "start_line": 7,
+      "end_line": 16
+    },
+    {
+      "ref": "api-response",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+      "classification": "public",
+      "locator": "packages/sdk/contracts/src/adapter/response.ts#L43-L51",
+      "content_hash": "sha256:d3773901815bcc81c257e96dbc49ce53f4005d2e8f3a28d85d7ca97deca0d970",
+      "path": "packages/sdk/contracts/src/adapter/response.ts",
+      "start_line": 43,
+      "end_line": 51
     }
   ]
 }

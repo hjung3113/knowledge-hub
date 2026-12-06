@@ -113,7 +113,9 @@ A junior web developer who has built screens with React and TypeScript and used 
 
 ### Where to stop
 
-Write only what survives a refactor: concepts, reasons, flow, responsibility boundaries, folder-level locations. No function-by-function detail, type fields, line-level logic or settings.
+The body text says only what survives a refactor: concepts, reasons, flow, responsibility boundaries, folder-level locations. No function-by-function detail, type fields, line-level logic or settings in the body.
+
+Code goes in folded 「코드로 보기」 blocks under the section it illustrates: real excerpts pinned by `SourceRef`, short, with the plain-language point stated in the body first. A reader who never opens them still follows the chapter. Reason: in-house menu developers want to see the code that matches each step, and folding keeps the junior's path unchanged (owner decision, 2026-12-06).
 
 Practice chapters are the exception: they give exact commands and files, because a junior must be able to follow them literally. That is why practice is checked automatically ([§8](#8-staying-current)).
 
@@ -161,7 +163,7 @@ The gates are the practice check and the link check. The practice check is built
 - Human team contribution rules (issue → PR → review): **Deferred.** The platform's workflow source (`.agents/conductor/`) is written for agent lanes; no human-facing source exists, and the handbook would own a rule by writing one. Reopen when human developers start sending PRs to the platform; create the owning document there first, then explain it here.
 - Practice menu archetype: `management`, with the chart on the same screen (from the review of the generator, 2026-12-02). Topic: Open, chosen when chapter 8 is written.
 - Chapter 8 reference: this repository with `pnpm gen:menu`. Chapter 7 explains that real in-house menus are built in the in-house assembly repository with the start kit; a start-kit variant of the practice waits until an in-house developer reads the handbook.
-- Presentation trial: **Open.** The summary, chapter 2 and chapter 4 are shown to in-house developers in three styles: A (this design, the pages in `learn/`), B (code walk: packages, URL, request body, files) and C (menu developer's tasks: questions answered "I do" or "the platform does", checklists). B and C are draft pages under `learn/variants/` (owner decision, 2026-12-03). In-house developers read all three in the hub, which the company hosts in-house; the owner's private Artifact is not the reading surface. Delete the losing variant pages after the decision. B conflicts with §5 "Where to stop" on purpose, to test whether readers want code earlier. Questions asked: role and platform experience, which style to read first and to reopen, two task questions (which file adds a query condition; who shows the screen before a Scope is chosen), where the reader got stuck. Cut-off: one week after the pages reach the in-house hub, or five answers, whichever comes first. Default outcome to test, not presumed: A stays the chapter body, C becomes a closing block per Part 1 chapter, B's material moves to chapters 6 and 11 and the Part 2 menu track. Reopen §5 only if most answers pick B as the first read. Record the decision here.
+- Presentation trial: **Decided (owner, 2026-12-06): combine the three styles.** A (textbook: goals, terms, figure-led explanation, why) stays the body. From C, each chapter ends with a 「메뉴 개발자 체크리스트」: what the menu writes and what it does not build. From B, each section may carry a folded 「코드로 보기」 block (§5 Where to stop). The summary page gains two folded views (questions, code locations). The B and C draft pages were removed. In-house developers are asked about the combined pages once they read them in the hub.
 
 ## 10. Order of work
 

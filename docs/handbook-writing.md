@@ -27,13 +27,14 @@ Write as if you sat next to a junior developer who knows nothing about this plat
 2. 학습 목표: two to four lines ("~을 설명할 수 있다")
 3. 먼저 알아 둘 용어: three to five terms the chapter relies on, one sentence each
 4. A numbered figure or capture: the shape of the answer first
-5. Numbered sections that walk through the figure; a term new to the chapter is defined where it first appears
+5. Numbered sections that walk through the figure; a term new to the chapter is defined where it first appears. A section may end with a folded `<details>` block titled 「코드로 보기: …」 holding the real code for that step, pinned by `SourceRef` ([handbook.md §5](handbook.md#where-to-stop))
 6. Why: what breaks without it; the ADR link
 7. 정리: a numbered summary table
-8. 실습: numbered steps (practice rules: [handbook.md §3](handbook.md))
-9. 더 읽을거리: one or two lookup documents, atlas first
+8. 메뉴 개발자 체크리스트: a `Callout` with what the menu writes (`- [ ]` items) and what the platform does so the menu does not build it
+9. 실습: numbered steps (practice rules: [handbook.md §3](handbook.md))
+10. 더 읽을거리: one or two lookup documents, atlas first
 
-A chapter fits in three screens. Split it when longer.
+A chapter's unfolded text fits in three screens. Split it when longer.
 
 ## 5. Facts
 
