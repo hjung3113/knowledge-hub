@@ -59,6 +59,24 @@ HW Time 화면의 여섯 영역. <Mark kind="plat" /> 플랫폼이 그림 · <Ma
 
    표에서 행 끝의 보기 버튼을 누르면 화면 오른쪽에 열리는 영역이다. 패널의 위치와 너비, 닫기·링크·넓히기 버튼은 플랫폼이 제공하고, 패널 안의 내용(여기서는 그 설비의 합계 막대와 날짜별 추세)은 메뉴가 채운다. 패널이 열려도 본문은 가려지지 않고 너비만 줄어들기 때문에, 목록과 상세 내용을 함께 볼 수 있다.
 
+<details>
+<summary>코드로 보기: 영역마다 그리는 패키지</summary>
+
+플랫폼 코드는 여러 패키지(`@ap/…`)로 나뉜다. 패키지 구성은 5장에서 다룬다.
+
+| 영역 | 그리는 곳 | 메뉴가 넘기는 것 |
+| --- | --- | --- |
+| ① 시스템 전환 막대 | `@ap/shell` AppRail | 없음 |
+| ② 메뉴 목록 | `@ap/shell` AppSidebar | `label`, `icon`, `group` |
+| ③ 페이지 머리 | `@ap/components` PlatformPage (Scope 칩은 `@ap/shell`이 넣음) | `label`, `description`, `requiresScope` |
+| ④ 조회 조건 막대 | `@ap/shell` GlobalContextBar | `context`, `query` |
+| ⑤ 본문 | 메뉴의 `HwTimePage`와 `@ap/components`의 공통 부품 | `component`, `drill`, `panels` |
+| ⑥ 상세 패널 | 자리는 `@ap/ui` DetailPanelSlotProvider, 틀은 `@ap/components` DetailDrawer | 패널 안의 내용 |
+
+메뉴는 `@ap/shell`을 가져다 쓸(import) 수 없다. ①–④는 메뉴 정의의 값으로만 영향을 받는다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/integration/platform-packages.md" />
+
+</details>
+
 ## 4.2 조회 범위를 고르기 전의 화면
 
 <Shot src="/learn/ch4/hw-time-no-scope.jpg" width="1440" height="900" label="그림 4-2" alt="조회 범위를 고르기 전의 HW Time 화면. 조회 조건 막대가 펼쳐져 기간과 대상 입력이 보이고, 본문에는 Scope를 선택하세요 안내와 Scope 선택 버튼만 있다.">
@@ -96,6 +114,35 @@ HW Time을 처음 열면 차트 대신 「Scope를 선택하세요」라는 안�
 
 실제 파일에는 검색용 다른 이름, 조회 방식, 저장된 뷰, 내보내기 같은 기능 표시, 주소에 남길 값의 목록 등이 더 있다. 이 항목들은 뒤의 장에서 다룬다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/index.ts" lines="L27-L44" />
 
+<details>
+<summary>코드로 보기: 메뉴 정의 거의 전부</summary>
+
+예제 4-1에서 줄였던 항목을 대부분 보인다. 짧은 설명(paletteDescription)과 주소 값 세부 목록 두 개(repeatedPageKeys, hiddenPageKeys)만 뺐다.
+
+```ts title="menus/mars/hw-time/src/index.ts"
+{
+  id: 'hw-time', primary: true, group: GROUP,                 // ②
+  label: { ko: 'HW Time', en: 'HW Time' },                     // ② ③
+  searchAliases: ['동작시간', '동작 시간', 'operation time'],    // 메뉴 검색
+  description: { ko: '연결된 패널에서 설비 동작시간을 분석합니다.', … },  // ③
+  path: '/hw-time', icon: LayoutDashboard, permission: PERMISSION,
+  requiresScope: true,                                         // ③ 조회 범위 안내
+  context: contextCapabilities(HW_TIME_CONTEXT),               // ④
+  pageType: 'analysis',
+  query: { mode: 'apply', autoApplyDefault: true, … },         // ④ 적용 버튼 방식
+  savedViewSupport: SAVED_VIEW_SUPPORT,                        // 저장된 뷰
+  features: { ...NO_FEATURES, board: true, export: true },     // 분석 보드, 내보내기
+  pageKeys: [...PAGE_KEYS, …],                                 // 주소에 남길 값
+  contextResetKeys: ['date', 'moduleType', …],                 // 조건이 바뀌면 비울 값
+  drill: HW_TIME_DRILL,                                        // ⑤ 단계
+  panels: Object.values(panelDeclarations),                    // ⑤ 연결 패널
+  chartFields: HW_TIME_CHART_FIELDS,
+  component: lazy(() => import('./HwTimePage')),               // ⑤ ⑥
+}
+```
+
+</details>
+
 ## 4.4 플랫폼과 메뉴가 일을 나누는 이유
 
 이 플랫폼에는 여러 업무 시스템의 메뉴 수십 개가 올라간다. 메뉴마다 바깥 틀, 조회 조건, 권한 확인, 상세 패널을 따로 만들면 화면마다 동작이 조금씩 달라지고, 고칠 곳도 메뉴 수만큼 늘어난다. 그래서 바깥 틀과 공통 동작은 플랫폼이 한 번만 만들고, 메뉴는 메뉴 정의와 본문만 맡는다.
@@ -114,6 +161,23 @@ HW Time을 처음 열면 차트 대신 「Scope를 선택하세요」라는 안�
 | ④ 조회 조건 막대 | 플랫폼 | 사용하는 조회 조건을 메뉴 정의에 적음 |
 | ⑤ 본문 | 메뉴 | 공통 부품을 조합해 화면을 그림 |
 | ⑥ 상세 패널 | 자리는 플랫폼 | 패널 안의 내용을 채움 |
+
+<Callout title="메뉴 개발자 체크리스트">
+
+메뉴 코드에 쓸 것:
+
+- [ ] 메뉴 정의 `src/index.ts`: 이름, 아이콘, 설명, 권한, 조회 범위 필요 여부, 쓸 조회 조건, 화면 유형, 주소에 남길 값, 단계
+- [ ] 본문: 공통 부품(계층, 차트 틀, 공통 표, 데이터 신뢰 표시)을 조합한 화면
+- [ ] 상세 패널 안의 내용
+
+플랫폼이 하니 만들지 않을 것:
+
+- 시스템 전환 막대, 메뉴 목록, 페이지 머리
+- 조회 조건 막대
+- 조회 범위를 고르기 전의 안내 화면
+- 상세 패널의 자리, 너비, 닫기 버튼
+
+</Callout>
 
 <Callout title="실습 4-1">
 

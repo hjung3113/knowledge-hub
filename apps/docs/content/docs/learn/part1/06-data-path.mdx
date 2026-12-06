@@ -1,0 +1,273 @@
+---
+title: 6장. 화면이 데이터를 받는 길
+description: 조회 선언에서 서버 연결, 서버의 판정, 응답까지 조회 한 건을 순서대로 따라간다
+status: draft
+feature_bundle: handbook
+source_repository: hjung3113/analytics-platform
+source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
+---
+
+이 장에서는 화면이 데이터를 받는 길을 따라간다. 2장의 HW Time 첫 화면이 설비별 시간을 받아 오기까지 조회 한 건이 거치는 단계를 순서대로 보고, 각 단계에서 메뉴가 쓰는 것과 플랫폼이 하는 것을 나눈다.
+
+<Callout title="학습 목표">
+
+- 조회 한 건이 지나는 단계를 순서대로 말할 수 있다.
+- 조회 선언에 무엇을 적는지 설명할 수 있다.
+- 서버가 요청 내용이 아니라 자기가 가진 선언으로 판정하는 이유를 설명할 수 있다.
+- 응답의 결과 종류와 신뢰 정보가 화면에 어떻게 나타나는지 설명할 수 있다.
+
+</Callout>
+
+<Callout title="먼저 알아 둘 용어">
+
+- **조회 선언**: 메뉴가 조회 하나마다 적는 설정이다. 권한, 쓸 분석 조건, 한도, 받을 수 있는 값을 담는다. 코드에서는 엔드포인트 선언(EndpointSpec)이라고 부른다.
+- **조회 요청**: 화면에서 서버로 가는 요청 하나다. 어느 조회인지, 분석 조건, 추가 값을 담는다. 코드에서는 MenuQuery라고 부른다.
+- **서버 연결**: 5장에서 본 대로, 앱이 끼우는 시험용 서버 또는 실제 서버로 가는 연결이다(PlatformAdapter).
+- **응답 봉투**: 서버가 돌려주는 답의 모양이다. 결과 종류, 데이터, 신뢰 정보를 함께 담는다.
+
+</Callout>
+
+그림 6-1 조회 한 건이 지나는 길
+
+```mermaid
+sequenceDiagram
+  participant P as 메뉴 화면
+  participant K as Kernel
+  participant A as 서버 연결
+  participant S as 서버
+  P->>K: 1 조회 선언과 추가 값으로 부름
+  K->>K: 2 조회 범위와 기간 확인, 쓸 조건만 고름
+  K->>A: 3 조회 요청
+  A->>S: 4 시험용 서버 또는 POST /api/v1/menu-query
+  S->>S: 5 서버가 가진 선언으로 판정
+  S->>S: 6 메뉴의 서버 쪽 코드로 계산
+  S-->>A: 7 응답 봉투
+  A-->>K: 응답 봉투
+  K-->>P: 상태와 응답
+```
+
+## 6.1 조회 선언
+
+조회는 메뉴가 `src/endpoints.ts`에 적은 조회 선언에서 시작한다. HW Time의 첫 화면 차트는 `hwTime.levelRows`라는 조회를 쓴다. 선언에는 다음을 적는다.
+
+- 어느 메뉴의 조회인지, 필요한 권한
+- 조회 범위가 필요한지
+- 쓸 분석 조건. 5장의 `HW_TIME_CONTEXT`를 메뉴 정의와 함께 쓴다. 그래서 조회 조건 막대에 보이는 조건과 서버로 가는 조건이 어긋나지 않는다.
+- 응답에 실을 신뢰 정보의 항목(코드에서는 `kinds`). HW Time은 수집 상태, 처리 지연, 커버리지 세 가지를 적었다.
+- 받을 수 있는 추가 값의 이름(코드에서는 params). HW Time은 단계 값 `moduleType` 등을 받는다.
+
+<details>
+<summary>코드로 보기: HW Time의 조회 선언</summary>
+
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/endpoints.ts" lines="L116-L135" />
+
+```ts title="menus/mars/hw-time/src/endpoints.ts (줄임)"
+export const HW_TIME_CONTEXT = {
+  time: 'apply', roomNames: 'apply', line: 'apply', prcGroup: 'apply', condition: 'apply', selection: 'apply',
+} as const;
+const common = {
+  menuId: 'hw-time', permission: PERMISSION, requiresScope: true,
+  context: HW_TIME_CONTEXT,
+  requiredAnyContext: HW_TIME_TARGET_KEYS,
+  kinds: ['collection', 'processing_delay', 'coverage'],   // 신뢰 정보 항목
+  mergeTimeDomain: true,
+} as const;
+const tableFilterKeys = { moduleType: true, drillModule: true, drillMotion: true, [MOTION_EQUIPMENT_KEY]: true } as const;
+export const hwTime = {
+  levelRows: defineEndpoint<HwTimeTableFilter, HwTimeLevelData>({
+    ...common,
+    id: 'hwTime.levelRows',
+    paramKeys: tableFilterKeys,
+  }),
+  …
+};
+```
+
+</details>
+
+## 6.2 화면에서 부르기
+
+화면은 Kernel이 주는 조회 함수 `useMenuQuery`에 조회 선언과 추가 값을 넘긴다(그림 6-1의 1). 화면이 하는 일은 이것뿐이다.
+
+Kernel은 요청을 보내기 전에 기다릴 것을 기다린다(그림 6-1의 2). 조회 범위가 필요한 조회는 사용자가 고른 조회 범위를 서버가 확인할 때까지 기다린다. 기간을 쓰는 조회는 시작과 끝 시각이 정해질 때까지 기다린다. 그래서 4장 그림 4-2처럼 조회 범위를 고르기 전에는 요청이 나가지 않는다.
+
+Kernel은 받은 결과도 보관한다. 같은 조건의 같은 조회는 다시 보내지 않고 보관한 결과를 쓴다. 화면은 상태를 받는다. 처음 불러오는 중이면 `loading`, 같은 조건으로 다시 불러오는 중이면 앞 결과를 보여 주면서 `refreshing`, 끝났으면 `done`이다. HW Time은 단계를 바꿀 때 새 결과가 올 때까지 앞 결과를 남기는 선택 사항(`keepPrevious`)을 켰다.
+
+<details>
+<summary>코드로 보기: HW Time의 부르는 줄</summary>
+
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/shared/data.ts" lines="L11-L11" />
+
+```ts title="menus/mars/hw-time/src/shared/data.ts"
+const query = useMenuQuery(hwTime.levelRows, params, enabled && !filter?.invalid, { keepPrevious: true });
+```
+
+기다리기, 보관, 상태 규칙은 `useMenuQuery`의 설명 주석에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="packages/sdk/kernel/src/query/query.ts" lines="L440-L469" />
+
+</details>
+
+## 6.3 조회 요청의 모양
+
+Kernel이 만드는 조회 요청은 세 부분으로 되어 있다(그림 6-1의 3).
+
+1. 어느 조회인지: 선언의 이름(`hwTime.levelRows`)
+2. 분석 조건: 조회 범위와, 선언이 쓴다고 적은 조건만 싣는다. 사용자가 고르지 않은 조건은 빈 값(`null`)으로 간다.
+3. 추가 값: 선언이 받을 수 있다고 적은 이름의 값만 싣는다.
+
+요청에는 권한 이름이나 계산 방법이 없다. 그것은 서버가 정한다(6.5절).
+
+<details>
+<summary>코드로 보기: 서버로 가는 요청</summary>
+
+2장에서 MEM, PHOTO, 이틀을 고르고 적용했을 때의 요청이다.
+
+```ts
+{
+  endpoint: 'hwTime.levelRows',
+  context: {
+    scopeId: 'MEM', from: '2026-09-24T00:00:00', to: '2026-09-26T00:00:00',
+    roomNames: ['PHOTO'],
+    lineNames: null, prcGroups: null, condition: null, membershipBasis: null, selection: null
+  },
+  params: { moduleType: … }   // 계층에서 고른 Module 타입. 고르지 않으면 첫 번째 타입
+}
+```
+
+</details>
+
+## 6.4 서버 연결
+
+Kernel은 요청을 서버 연결에 넘긴다. 서버 연결은 앱이 하나를 끼운다(5장 그림 5-1의 ⑤).
+
+- 시험용 서버(`@ap/mock-server`): 네트워크로 나가지 않는다. 브라우저 안에서 시험용 판정 엔진이 메뉴의 `src/mock` 코드를 불러 답한다.
+- 실제 서버 연결(`@ap/http-adapter`): 같은 요청을 `POST /api/v1/menu-query`로 보낸다.
+
+어느 쪽이 끼워져도 화면 코드와 조회 선언은 같다. 개발할 때는 시험용 서버로 화면을 만들고, 운영에서는 실제 서버를 끼운다.
+
+<details>
+<summary>코드로 보기: 두 서버 연결의 조회 함수</summary>
+
+시험용 서버는 판정 엔진 `serveEndpoint`를 바로 부른다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="packages/host/mock-server/src/adapter.ts" lines="L219-L219" />
+
+```ts title="packages/host/mock-server/src/adapter.ts"
+menuQuery: (req, signal) => serveEndpoint(endpoints, req, signal),
+```
+
+실제 서버 연결은 HTTP 요청을 보낸다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="packages/host/http-adapter/src/adapter.ts" lines="L96-L96" />
+
+```ts title="packages/host/http-adapter/src/adapter.ts"
+menuQuery: (req, signal) => envelope({ method: 'POST', path: '/api/v1/menu-query', body: req }, signal),
+```
+
+</details>
+
+## 6.5 서버의 판정
+
+서버는 요청에 적힌 내용을 믿지 않는다. 서버도 같은 조회 선언을 가지고 있고, 요청이 오면 자기 선언으로 다음 순서대로 판정한다(그림 6-1의 5).
+
+1. 요청 모양: 선언에 없는 조건이나 추가 값이 있으면 거부한다.
+2. 권한: 요청한 사용자에게 선언의 권한이 없으면 거부한다.
+3. 조회 범위: 사용자에게 허락된 범위 밖이면 거부한다.
+4. 한도: 기간이 선언의 한도보다 길면 거부한다.
+
+통과하면 메뉴의 서버 쪽 코드가 계산한다(그림 6-1의 6). 이 코드는 이미 확인된 설비 목록과, 선언이 쓰는 조건만 남긴 분석 조건을 받는다. 그래서 계산 코드도 권한이나 조회 범위를 다시 검사하지 않는다. 판정 순서는 실제 서버와 시험용 서버가 같고, 그 순서 자체가 규칙이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/integration/real-server-checklist.md" />
+
+<details>
+<summary>코드로 보기: 메뉴의 서버 쪽 코드가 받는 것</summary>
+
+시험용 서버에서 메뉴가 쓰는 계산 함수의 입력이다. HW Time의 `hwTime.levelRows` 계산은 `src/mock/hwTime.ts`에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="packages/host/mock-server/src/query/endpoints.ts" lines="L7-L16" />
+
+```ts title="packages/host/mock-server/src/query/endpoints.ts (줄임)"
+export type MockEndpoint<P, T> = {
+  spec: EndpointSpec<P, T>;
+  /** 확인된 설비, 쓰지 않는 조건을 비운 분석 조건, 요청한 사용자만 받는다. */
+  handle: (input: { equipment: Equipment[]; context: GlobalContext; params: P; actor: RoleId }) => T;
+  …
+};
+```
+
+</details>
+
+## 6.6 응답
+
+서버는 응답 봉투로 답한다(그림 6-1의 7). 봉투에는 다음이 들어 있다.
+
+- 결과 종류: 정상(`ok`), 0건(`empty`), 오류(`error`), 권한 없음(`forbidden`), 범위가 너무 큼(`too_large`), 시간 초과(`timeout`) 가운데 하나다. 화면의 0건, 오류, 권한 없음 표시는 이 값을 보고 공통 부품이 그린다.
+- 데이터: 정상일 때의 결과다.
+- 평가 항목: 선언의 신뢰 정보 항목마다 하나씩 상태를 담는다. 4장 그림 4-1 표 위의 「일부 미확인 · 자세히」가 이것을 그린 데이터 신뢰 표시다.
+- 신뢰 정보: 데이터가 언제까지 들어왔는지, 얼마나 덮었는지 같은 값이다.
+
+Kernel은 응답이 선언과 맞는지도 본다. 선언한 항목이 빠진 응답은 계약 위반 오류로 바꾼다. 서버가 틀리면 화면에 그대로 드러나게 하려는 것이다.
+
+<details>
+<summary>코드로 보기: 응답 봉투의 모양</summary>
+
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="packages/sdk/contracts/src/adapter/response.ts" lines="L43-L51" />
+
+```ts title="packages/sdk/contracts/src/adapter/response.ts"
+export type ApiResponse<T> = {
+  outcome: Outcome;            // ok, empty, error, forbidden, too_large, timeout
+  data: T | null;
+  assessments: Assessment[];   // 평가 항목
+  trust: Trust | null;         // 신뢰 정보
+  correlationId: string;       // 추적 번호
+  message?: string;
+  recovery?: QueryRecovery;
+};
+```
+
+</details>
+
+## 6.7 이렇게 만든 이유
+
+이 구조 전에는 화면이 시험용 서버 함수를 직접 부르면서 권한, 평가 항목, 계산 방법을 화면 쪽 값으로 넘겼다. 그러면 권한과 계산이 브라우저에 남기 때문에 실제 서버로 바꿀 수 없고, 메뉴가 늘 때마다 서버 연결에 메뉴용 함수가 늘어난다.
+
+지금은 메뉴가 조회를 데이터로 선언하고, 요청 모양은 하나이며, 서버는 자기 선언으로 판정한다. 그래서 새 메뉴를 붙여도 서버 연결은 그대로이고, 시험용 서버를 실제 서버로 바꿔도 메뉴 코드는 바뀌지 않는다. 이 결정은 ADR-0019에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/adr/0019-menu-query-endpoint-declaration.md" />
+
+## 정리
+
+표 6-1 조회 한 건의 단계
+
+| 단계 | 하는 곳 | 메뉴가 쓰는 것 |
+| --- | --- | --- |
+| 조회 선언 | 메뉴 `src/endpoints.ts` | 권한, 조건, 신뢰 정보 항목, 추가 값 |
+| 부르기 | 화면 → `@ap/kernel` | `useMenuQuery(선언, 추가 값)` 한 줄 |
+| 기다리기, 조건 고르기, 보관 | `@ap/kernel` | 없음 |
+| 보내기 | 서버 연결 (시험용 또는 실제) | 없음 |
+| 판정 | 서버 | 없음. 서버가 같은 선언을 가진다 |
+| 계산 | 메뉴의 서버 쪽 코드 (`src/mock`) | 계산 코드 |
+| 응답 표시 | `@ap/components` 상태 표시, 데이터 신뢰 표시 | 데이터를 그리는 본문 |
+
+<Callout title="메뉴 개발자 체크리스트">
+
+메뉴 코드에 쓸 것:
+
+- [ ] 조회 선언 `src/endpoints.ts`: 권한, 조회 범위 필요 여부, 쓸 조건, 신뢰 정보 항목, 받을 추가 값
+- [ ] 화면에서 `useMenuQuery`로 부르는 줄
+- [ ] 개발용 계산 코드 `src/mock`
+
+만들지 않을 것:
+
+- 요청을 직접 보내는 코드(fetch)
+- 권한, 조회 범위, 기간 한도를 검사하는 코드
+- 불러오는 중, 0건, 오류, 권한 없음 화면
+- 결과를 보관하는 코드
+
+</Callout>
+
+<Callout title="실습 6-1">
+
+코드만 읽는 실습이다.
+
+1. `menus/mars/hw-time/src/endpoints.ts`에서 `levelRows` 선언을 찾고, 받을 수 있는 추가 값의 이름을 적는다.
+2. `menus/mars/hw-time/src/mock/hwTime.ts`에서 `defineMockEndpoint(hwTime.levelRows`를 찾는다. 계산 함수가 권한을 검사하지 않는 것을 확인한다.
+3. 6.3절의 요청에서 `lotIds` 같은 조건이 왜 없는지, 1의 파일에 있는 `HW_TIME_CONTEXT`를 보고 설명한다.
+
+</Callout>
+
+<Callout title="더 읽을거리">
+
+- 서버의 판정 순서 전체: 실서버 연결 체크리스트 3절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/integration/real-server-checklist.md" />
+- 조회 선언을 데이터로 두기로 한 결정: ADR-0019 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/adr/0019-menu-query-endpoint-declaration.md" />
+
+</Callout>

@@ -134,7 +134,7 @@ source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
 | 주소로 화면 공유 | 화면 상태를 주소에 담아 공유, 새로고침, 뒤로 가기가 되게 함 | 주소만으로 같은 화면이 열림 | 사용자 | 제공 |
 | <Mark kind="new" /> 분석 조건 유지 | 기간, 공정, 설비 같은 조회 조건을 화면 사이에서 이어 가는 것 | 다른 메뉴로 옮기거나 세부 화면에 들어갔다 와도 유지 | 사용자 | 제공 |
 | 다른 메뉴로 이동 | 관련된 다른 화면으로 바로 가는 링크 | 가려는 대상과 분석 조건을 따로 넘김 | 사용자 | 제공 |
-| 여러 화면 모아 보기 | 여러 화면을 한 곳에 모아 보는 대시보드 | 분석 보드: 기존 화면을 칸에 담음 | 사용자 | 제공 |
+| 여러 화면 모아 보기 | 여러 화면을 한 곳에 모아 보는 대시보드 | 분석 보드: 기존 화면 여러 개를 한 화면에 모아 보여 줌 | 사용자 | 제공 |
 | 저장과 공유 | 조건과 배치를 저장해 두고 다시 열거나 다른 사람과 나누는 기능 | 패널 구성 저장, 내 메뉴, 공유, 공식 메뉴로 승인 | 사용자 | 제공 |
 | 공지·의견 접수 | 공지를 알리고 사용자 의견(VOC)을 받는 기능 | 그 화면에서 바로 의견 접수, 내 의견 처리 상태, 공지 | 사용자 | 제공 |
 | 다국어 | 화면 글자를 여러 언어로 바꾸는 기능 | 한국어, 영어 | 사용자 | 제공 |
@@ -191,6 +191,54 @@ source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
 | <Mark kind="inhouse" /> 사내 서버 배포 | 배포 묶음을 실제 사내 서버에 올리는 것 | 사내 배포 환경에서 함 | 인프라 | 사내 몫 |
 | 하위 경로 배포 | 정해진 주소가 아닌 곳에도 배포하는 것 | 배포 경로가 바뀌어도 앱 안 주소 규칙은 그대로 | 인프라 | 제공 |
 | 망분리 대응 | 외부 인터넷 없이 동작하는 것 | 외부 CDN, 글꼴, 분석 스크립트를 부르지 않음. 인터넷 없이 띄우기는 자동 시험. 실제 사내망 확인은 사내에서 | 인프라 | 제공 |
+
+## 메뉴 개발자가 보는 법
+
+위 표를 메뉴 개발자 쪽에서 다시 본 두 가지 보기다.
+
+<details>
+<summary>질문으로 보기: 내가 할 일과 플랫폼이 할 일</summary>
+
+| 질문 | 메뉴 개발자가 할 일 | 플랫폼이 하는 일 |
+| --- | --- | --- |
+| 새 메뉴는 어떻게 시작하나 | `pnpm gen:menu`로 뼈대를 만들고 `src/index.ts`에 메뉴 정의를 쓴다 | 메뉴 정의를 읽어 메뉴 목록과 주소에 올린다 |
+| 화면 배치는 | 화면 유형(개요, 분석, 관리, 목록, 업무 절차) 하나를 고른다 | 그 유형의 틀을 준다 |
+| 누가 볼 수 있나 | 권한 이름 하나를 적는다 | 화면과 서버가 같은 규칙으로 판정한다 |
+| 기간, 공정 고르는 막대 | 어떤 조건을 쓰는지만 적는다 | 막대를 그리고 메뉴를 옮겨도 값을 지킨다 |
+| 데이터 가져오기 | `src/endpoints.ts`에 조회를 선언하고 화면에서 `useMenuQuery`로 부른다 | 권한, 조회 범위, 한도를 확인하고 결과를 보관한다 |
+| 서버 없이 개발 | `src/mock`에 개발용 응답을 쓴다 | 시험용 서버가 선언대로 판정하고 그 응답을 돌려준다 |
+| 표, 0건과 오류 화면 | 열과 행 불러오기를 넘긴다 | 공통 표와 상태 표시가 정렬, 내보내기, 0건, 오류를 맡는다 |
+| 주소 공유, 뒤로 가기 | 주소에 남길 값의 목록을 적는다 | 주소에 쓰고 읽는다 |
+| VOC, 감사, 사용 기록 | 없다 | 모든 화면에 같은 방법으로 붙인다 |
+
+</details>
+
+<details>
+<summary>코드 위치로 보기: 기능별 패키지와 규칙 문서</summary>
+
+| 기능 | 메뉴가 쓰는 것 | 동작하는 곳 | 규칙 문서 |
+| --- | --- | --- | --- |
+| 공통 바깥 틀 | 없음 | `@ap/shell` AppShell, AppRail, AppSidebar | layout.md §7 |
+| 메뉴 목록·검색 | 메뉴 정의의 label, icon, group, searchAliases | `@ap/shell` AppSidebar, CommandPalette | kernel.md §5 |
+| 조회 조건 막대 | 메뉴 정의의 `context`, `query` | `@ap/shell` GlobalContextBar, 값은 `@ap/kernel` | kernel.md §11 |
+| 조회 범위(Scope) | `requiresScope: true` | 고르기는 `@ap/shell` ScopeSelector, 고르기 전 안내는 `@ap/components` PlatformPage, 판정은 서버 | kernel.md |
+| 화면 유형 5종 | `pageType` | `@ap/components` archetypes | layout.md §12 |
+| 공통 표 | 열 정의, 행 불러오기 함수 | `@ap/components` PlatformDataTable | components.md §13 |
+| 상세 패널 | 패널 안의 내용 | 자리는 `@ap/ui` DetailPanelSlotProvider, 틀은 `@ap/components` DetailDrawer | ADR-0013 |
+| 데이터 신뢰 표시 | 조회 선언의 `kinds` | `@ap/components` DataTrustIndicator | components.md |
+| 차트와 조작 | 차트 필드, 패널 선언 | `@ap/components` AnalysisChartFrame | chart.md §16 |
+| 단계 이동 | 메뉴 정의의 `drill` | `@ap/kernel`, `@ap/components` DrillLayout | ADR-0063 |
+| 데이터 조회 | `defineEndpoint`, `useMenuQuery` | `@ap/kernel` → `PlatformAdapter.menuQuery` | ADR-0019 |
+| 권한 확인 | `menuPermission('analytics:view')` | 화면은 `@ap/shell` RouteOutlet, 데이터는 서버 | ADR-0019 |
+| 주소로 화면 공유 | 메뉴 정의의 `pageKeys` | `@ap/contracts`, `@ap/kernel` | kernel.md |
+| 다른 메뉴로 이동 | 링크 선언 | `@ap/kernel` | cross-menu-links.md §22 |
+| VOC 패널 | 없음 | `@ap/shell` | ADR-0070 |
+| 시험용 서버 | 메뉴 `src/mock` 핸들러 | `@ap/mock-server` | platform-packages.md |
+| 서버 적합성 검사 | 없음 | `@ap/server-conformance` | real-server-checklist.md |
+
+패키지끼리의 관계는 [5장](/docs/learn/part1/05-platform-and-menu/)에서 그림으로 본다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/integration/platform-packages.md" />
+
+</details>
 
 ## 하지 않는 것
 
