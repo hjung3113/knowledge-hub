@@ -1,0 +1,114 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "제공된 base와 head를 비교하면 열거된 configuration 엔드포인트 7개만 변경됐으며, 나머지 항목에는 차이가 확인되지 않습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "9ac4afd145c9fe98e266a749da41c002672524d9",
+      "proposal_hash": "sha256:38892959310a0410304bb7910ccdcf2f66ae48d4b8eea5032b3428113a7614a2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "7개 모두 기존 time: apply를 유지하고 roomNames, line, prcGroup, condition, selection을 apply로 추가했습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "9ac4afd145c9fe98e266a749da41c002672524d9",
+      "proposal_hash": "sha256:38892959310a0410304bb7910ccdcf2f66ae48d4b8eea5032b3428113a7614a2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "7개 모두 requiredAnyContext가 새로 추가됐으며, 항목과 순서가 기존 hwTime.*의 목록과 일치합니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "9ac4afd145c9fe98e266a749da41c002672524d9",
+      "proposal_hash": "sha256:38892959310a0410304bb7910ccdcf2f66ae48d4b8eea5032b3428113a7614a2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "열거된 5개 엔드포인트의 paramKeys에서 eq만 빠졌으며, 나머지 키는 엔드포인트별로 유지됐습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "9ac4afd145c9fe98e266a749da41c002672524d9",
+      "proposal_hash": "sha256:38892959310a0410304bb7910ccdcf2f66ae48d4b8eea5032b3428113a7614a2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "lending의 paramKeys에는 itemId만 남았고, history의 paramKeys는 itemId와 equipment를 그대로 유지합니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "9ac4afd145c9fe98e266a749da41c002672524d9",
+      "proposal_hash": "sha256:38892959310a0410304bb7910ccdcf2f66ae48d4b8eea5032b3428113a7614a2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "7개 엔드포인트의 명시된 계약 속성과 export의 maxRows 10000은 변경되지 않았습니다. 이 비교는 런타임 권한 집행을 확인한 것이 아닙니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "9ac4afd145c9fe98e266a749da41c002672524d9",
+      "proposal_hash": "sha256:38892959310a0410304bb7910ccdcf2f66ae48d4b8eea5032b3428113a7614a2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "requiredAnyContext를 충족하지 않은 요청의 거부 여부와 반환 오류를 확인할 서버 검증 코드 또는 통합 테스트 결과.",
+    "제거된 eq와 lending의 equipment를 새 컨텍스트 항목으로 대체할 수 있는지 확인할 요청 매핑 코드 또는 계약 테스트.",
+    "기존 eq 또는 equipment 사용 호출부 목록과 SDK·클라이언트 버전별 호환성 테스트 또는 마이그레이션 안내.",
+    "history에는 equipment를 유지하고 lending에서만 제거한 이유를 설명하는 설계 기록이나 변경 설명.",
+    "이번 변경과의 관련성을 확인할 apps/platform-api/docs/04-database-and-migrations.md(portal-db-guide) 본문. 현재는 경로만 제공됐습니다.",
+    "대상 리비전의 환경별 배포 기록과 런타임 검증 결과."
+  ]
+}

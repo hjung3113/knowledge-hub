@@ -1,0 +1,54 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "Storybook 예시 ID 표기 변경 요약 (EQ-#### → EQ####)",
+  "status": "draft",
+  "source_revision": "9ac4afd145c9fe98e266a749da41c002672524d9",
+  "sections": [
+    {
+      "heading": "DetailDrawer 스토리",
+      "claims": [
+        {
+          "text": "Missing 스토리에서 DetailDrawer에 전달하는 id 예시 값이 'EQ-0999'에서 'EQ0999'로 바뀌었습니다. missing, focusOnOpen={false}, onClose 전달 방식은 변경 전후 동일합니다.",
+          "source_refs": [
+            "git-detaildrawer-stories-l47-l48"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "ObjectRow 스토리",
+      "claims": [
+        {
+          "text": "meta 기본 args의 id 예시 값이 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. title, meta, severity, selected, trailing 등 나머지 args와 docs 파라미터는 변경 전후 동일합니다.",
+          "source_refs": [
+            "git-objectrow-stories-l14-l31"
+          ]
+        },
+        {
+          "text": "List 스토리에서 useState의 초기 활성 ID가 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. 행 렌더링과 선택 비교(e.id === active) 로직은 변경 전후 동일합니다.",
+          "source_refs": [
+            "git-objectrow-stories-l33-l41"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Callout 스토리",
+      "claims": [
+        {
+          "text": "Default 스토리 기본 args의 children 문구에 포함된 설비 ID가 'EQ-0207'에서 'EQ0207'로 바뀌었습니다. tone, title, decorators, docs 파라미터는 변경 전후 동일합니다.",
+          "source_refs": [
+            "git-callout-stories-l9-l22"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "EQUIPMENT 픽스처의 실제 id 형식은 제공된 발췌에 없으므로, List 스토리의 초기 선택 상태('EQ0207')가 렌더링되는 행 중 하나와 일치하는지 확인할 수 없습니다.",
+    "이번 ID 표기 변경이 다른 스토리, 테스트, 문서 또는 Storybook index.json에 함께 반영되었는지는 변경된 발췌만으로 알 수 없습니다.",
+    "ID 표기 변경의 의도(예: 표기 규칙 통일)는 소스에 명시되어 있지 않습니다."
+  ],
+  "review_required": true
+}
