@@ -2,12 +2,12 @@
 title: "2026-12-06 근거 변경 · data-apis"
 status: draft
 source_repository: hjung3113/analytics-platform
-source_revision: 2a2906a2b524a21dc1d631f72dfc4d93dcae214a
+source_revision: 9ac4afd145c9fe98e266a749da41c002672524d9
 ---
 
 ## 동기화 요약
 
-- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 2a2906a (커밋 82개)
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 9ac4afd (커밋 83개)
 - **배치 결정** 발행 검토
 
 - **design&#45;system&#47;components** · 검토 필요
@@ -86,6 +86,8 @@ source_revision: 2a2906a2b524a21dc1d631f72dfc4d93dcae214a
   - GLOSSARY&#46;md&#35;L145 &#8594; GLOSSARY&#46;md&#35;L148
   - GLOSSARY&#46;md&#35;L151
 - apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;map&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;platform&#95;containers
 - apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
   - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
   - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
@@ -175,47 +177,48 @@ source_revision: 2a2906a2b524a21dc1d631f72dfc4d93dcae214a
 <summary>근거 상세와 검토 의견</summary>
 
 ## 변경된 근거와 관련 커밋
-- portal&#45;endpoints 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;contract&#45;schemas&#47;endpoints&#46;json&#46; 관련 커밋&#58; 59fc18d feat&#40;&#35;3485&#41;&#58; Configuration 비교 대상을 공통 조회 조건에서 받기 &#8212; 합성 설비 키 EQ0k 제거 &#40;&#35;3513&#41; &#40;PR &#35;3513&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+- portal&#45;endpoints 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;contract&#45;schemas&#47;endpoints&#46;json&#46; 관련 커밋&#58; 59fc18d feat&#40;&#35;3485&#41;&#58; Configuration 비교 대상을 공통 조회 조건에서 받기 &#8212; 합성 설비 키 EQ0k 제거 &#40;&#35;3513&#41; &#40;PR &#35;3513&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
 
 ## 미확인
 - 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
-- Storybook 배포 관측 5f443ae &#183; 배치 2a2906a에서 재검증하지 않음
+- Storybook 배포 관측 5f443ae &#183; 배치 9ac4afd에서 재검증하지 않음
 
 ## 모델 초안
 - 작성 모델: claude&#45;opus&#45;5&#45;5
 - 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
 
-### configuration 엔드포인트 paramKeys 변경
-- configuration&#46;detail&#44; configuration&#46;export&#44; configuration&#46;pivot&#44; configuration&#46;tree&#44; configuration&#46;tree&#45;navigation의 paramKeys에서 &#34;eq&#34;가 제거되었습니다&#46; 나머지 키&#40;mode&#44; ref&#44; status&#44; q&#44; asOf&#44; coreOnly&#44; filters&#44; levels 등&#41;는 유지됩니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: base&#47;head 비교에서 명시된 5개 엔드포인트의 paramKeys에서 eq만 제거되었고&#44; 나머지 키는 그대로 유지됩니다&#46;
-- configuration&#46;lending의 paramKeys가 &#91;&#34;itemId&#34;&#44; &#34;equipment&#34;&#93;에서 &#91;&#34;itemId&#34;&#93;로 축소되어 &#34;equipment&#34;가 제거되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: configuration&#46;lending의 paramKeys에서 equipment가 제거되어 itemId만 남았습니다&#46;
-- configuration&#46;history의 paramKeys는 &#91;&#34;itemId&#34;&#44; &#34;equipment&#34;&#93;로 변경되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: configuration&#46;history의 paramKeys는 base와 head 모두 &#91;&#34;itemId&#34;&#44; &#34;equipment&#34;&#93;입니다&#46;
+### 변경 범위
+- packages&#47;sdk&#47;contract&#45;schemas&#47;endpoints&#46;json에서 menuId가 &#34;configuration&#34;인 7개 엔드포인트&#40;configuration&#46;detail&#44; configuration&#46;export&#44; configuration&#46;history&#44; configuration&#46;lending&#44; configuration&#46;pivot&#44; configuration&#46;tree&#44; configuration&#46;tree&#45;navigation&#41;의 계약이 변경되었습니다&#46; 제공된 발췌 기준으로 그 밖의 엔드포인트 항목에서는 차이가 확인되지 않습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 제공된 base와 head를 비교하면 열거된 configuration 엔드포인트 7개만 변경됐으며&#44; 나머지 항목에는 차이가 확인되지 않습니다&#46;
 
-### configuration 엔드포인트 context 확장 및 필수 컨텍스트 추가
-- configuration 메뉴의 7개 엔드포인트&#40;detail&#44; export&#44; history&#44; lending&#44; pivot&#44; tree&#44; tree&#45;navigation&#41;의 context가 time만 apply하던 것에서 time&#44; roomNames&#44; line&#44; prcGroup&#44; condition&#44; selection을 apply하도록 확장되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 7개 configuration 항목 모두 time&#58; apply를 유지하고 roomNames&#44; line&#44; prcGroup&#44; condition&#44; selection에 apply를 추가했습니다&#46;
-- 같은 7개 엔드포인트에 requiredAnyContext &#91;&#34;roomNames&#34;&#44; &#34;line&#34;&#44; &#34;prcGroup&#34;&#44; &#34;condition&#34;&#44; &#34;selection&#34;&#93;가 새로 추가되었습니다&#46; 이는 hwTime&#46;&#42; 엔드포인트에 이미 정의된 requiredAnyContext와 동일한 목록입니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 7개 항목에 hwTime&#46;&#42;과 순서까지 같은 requiredAnyContext 목록이 추가되었습니다&#46; 이 스키마는 런타임 검증 동작까지 보여 주지는 않습니다&#46;
-- permission&#40;analytics&#58;view&#41;&#44; requiresScope&#40;true&#41;&#44; kinds&#40;&#91;collection&#44; coverage&#93;&#41;&#44; mergeTimeDomain&#40;false&#41;&#44; configuration&#46;export의 limits&#46;maxRows&#40;10000&#41;는 변경되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 7개 항목의 permission&#44; requiresScope&#44; kinds&#44; mergeTimeDomain 값과 configuration&#46;export의 maxRows 10000이 스키마상 유지됩니다&#46; 실제 권한 집행은 이 자료로 확인할 수 없습니다&#46;
+### context 적용 범위 확장
+- 7개 configuration 엔드포인트의 context가 기존 &#123;&#34;time&#34;&#58; &#34;apply&#34;&#125;에서 time&#44; roomNames&#44; line&#44; prcGroup&#44; condition&#44; selection 모두 &#34;apply&#34;로 확장되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 7개 모두 기존 time&#58; apply를 유지하고 roomNames&#44; line&#44; prcGroup&#44; condition&#44; selection을 apply로 추가했습니다&#46;
+- 7개 configuration 엔드포인트에 requiredAnyContext &#91;&#34;roomNames&#34;&#44; &#34;line&#34;&#44; &#34;prcGroup&#34;&#44; &#34;condition&#34;&#44; &#34;selection&#34;&#93;가 새로 추가되었습니다&#46; 이는 hwTime&#46;&#42; 엔드포인트에 이미 정의된 requiredAnyContext 목록과 동일합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 7개 모두 requiredAnyContext가 새로 추가됐으며&#44; 항목과 순서가 기존 hwTime&#46;&#42;의 목록과 일치합니다&#46;
 
-### 기타 엔드포인트
-- 제공된 base&#47;head 비교 범위에서 configuration 메뉴 외 엔드포인트 항목에는 차이가 확인되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 제공된 endpoints&#46;json의 base&#47;head 비교 범위에서 configuration 메뉴 외 항목에는 차이가 확인되지 않습니다&#46;
+### paramKeys 변경
+- configuration&#46;detail&#44; configuration&#46;export&#44; configuration&#46;pivot&#44; configuration&#46;tree&#44; configuration&#46;tree&#45;navigation의 paramKeys에서 &#34;eq&#34;가 제거되었습니다&#46; 나머지 키&#40;mode&#44; ref&#44; status&#44; q&#44; asOf&#44; coreOnly&#44; filters&#44; levels 및 엔드포인트별 expanded&#44; offset&#44; limit&#44; focus&#44; direction&#41;는 유지됩니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 열거된 5개 엔드포인트의 paramKeys에서 eq만 빠졌으며&#44; 나머지 키는 엔드포인트별로 유지됐습니다&#46;
+- configuration&#46;lending의 paramKeys가 &#91;&#34;itemId&#34;&#44; &#34;equipment&#34;&#93;에서 &#91;&#34;itemId&#34;&#93;로 변경되어 &#34;equipment&#34;가 제거되었습니다&#46; configuration&#46;history의 paramKeys &#91;&#34;itemId&#34;&#44; &#34;equipment&#34;&#93;는 변경되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: lending의 paramKeys에는 itemId만 남았고&#44; history의 paramKeys는 itemId와 equipment를 그대로 유지합니다&#46;
+
+### 변경되지 않은 속성
+- configuration 엔드포인트의 permission&#40;&#34;analytics&#58;view&#34;&#41;&#44; requiresScope&#40;true&#41;&#44; kinds&#40;&#91;&#34;collection&#34;&#44; &#34;coverage&#34;&#93;&#41;&#44; mergeTimeDomain&#40;false&#41;은 그대로이며&#44; configuration&#46;export의 limits&#46;maxRows 10000도 유지됩니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="packages/sdk/contract-schemas/endpoints.json" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 7개 엔드포인트의 명시된 계약 속성과 export의 maxRows 10000은 변경되지 않았습니다&#46; 이 비교는 런타임 권한 집행을 확인한 것이 아닙니다&#46;
 
 ### 미확인
-- requiredAnyContext가 런타임&#40;서버 또는 SDK 클라이언트&#41;에서 어떻게 검증&#183;강제되는지&#44; 누락 시 어떤 오류가 반환되는지는 소스에서 확인할 수 없습니다&#46;
-- 제거된 &#34;eq&#34; 및 &#34;equipment&#34; 파라미터를 보내던 기존 호출자의 동작&#40;무시&#44; 거부 등&#41;은 확인할 수 없습니다&#46;
-- 설비 지정이 새 컨텍스트&#40;selection 등&#41;로 대체되는 것인지 여부는 소스만으로 단정할 수 없습니다&#46;
-- configuration&#46;history에서 &#34;equipment&#34; 파라미터가 유지된 이유와 lending과의 차이 의도는 확인할 수 없습니다&#46;
-- portal&#45;db&#45;guide&#40;apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#41;는 변경되지 않은 locator로만 제공되어 내용 및 이번 변경과의 관련성을 알 수 없습니다&#46;
-- 서버 또는 SDK가 requiredAnyContext를 어디에서 검증하고&#44; 컨텍스트가 누락되면 어떤 오류를 반환하는지 보여 주는 구현이나 테스트&#46;
-- 제거된 eq 또는 configuration&#46;lending의 equipment를 기존 호출자가 계속 전송할 때 무시되는지&#44; 거부되는지&#44; 변환되는지 보여 주는 호환성 테스트나 마이그레이션 안내&#46;
-- 기존 설비 지정을 selection 등 새 컨텍스트로 대체하는지 보여 주는 호출부 변경이나 전환 예제&#46;
-- configuration&#46;history에는 equipment를 유지하고 configuration&#46;lending에서는 제거한 이유를 설명하는 설계 기록&#46;
-- 실제 analytics&#58;view 권한과 스코프 집행 방식을 확인할 수 있는 서버 인가 구현이나 테스트&#46;
-- 이번 변경과의 관련성을 판단할 수 있는 portal&#45;db&#45;guide&#40;apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#41;의 해당 리비전 본문&#46;
+- requiredAnyContext 조건을 충족하지 않는 요청을 런타임에서 거부하는지&#44; 어떤 오류를 반환하는지는 이 JSON 계약만으로 확인할 수 없습니다&#46;
+- 제거된 &#34;eq&#34; 및 configuration&#46;lending의 &#34;equipment&#34; 파라미터가 새 context 항목&#40;예&#58; selection&#44; condition&#41;으로 대체되는 것인지는 소스에 명시되어 있지 않습니다&#46;
+- 기존에 &#34;eq&#34; 또는 &#34;equipment&#34;를 전달하던 클라이언트&#183;SDK 호출부의 호환성 영향과 마이그레이션 필요 여부는 확인되지 않았습니다&#46;
+- configuration&#46;history는 &#34;equipment&#34; 파라미터를 유지한 반면 configuration&#46;lending에서만 제거된 이유는 소스에서 확인할 수 없습니다&#46;
+- apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#40;portal&#45;db&#45;guide&#41;는 위치 정보만 제공되어 이번 변경과의 관련성을 판단할 수 없습니다&#46;
+- 이 변경의 배포 여부나 런타임 테스트 검증 여부는 소스만으로 알 수 없습니다&#46;
+- requiredAnyContext를 충족하지 않은 요청의 거부 여부와 반환 오류를 확인할 서버 검증 코드 또는 통합 테스트 결과&#46;
+- 제거된 eq와 lending의 equipment를 새 컨텍스트 항목으로 대체할 수 있는지 확인할 요청 매핑 코드 또는 계약 테스트&#46;
+- 기존 eq 또는 equipment 사용 호출부 목록과 SDK&#183;클라이언트 버전별 호환성 테스트 또는 마이그레이션 안내&#46;
+- history에는 equipment를 유지하고 lending에서만 제거한 이유를 설명하는 설계 기록이나 변경 설명&#46;
+- 이번 변경과의 관련성을 확인할 apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#40;portal&#45;db&#45;guide&#41; 본문&#46; 현재는 경로만 제공됐습니다&#46;
+- 대상 리비전의 환경별 배포 기록과 런타임 검증 결과&#46;
 
 </details>

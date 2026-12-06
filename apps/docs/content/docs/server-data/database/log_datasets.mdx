@@ -5,13 +5,13 @@ full: true
 status: verified
 feature_bundle: database
 source_repository: hjung3113/analytics-platform
-source_revision: 2a2906a2b524a21dc1d631f72dfc4d93dcae214a
+source_revision: 9ac4afd145c9fe98e266a749da41c002672524d9
 verified_at: 2026-11-25
 ---
 
-역할 설명은 고정 커밋 ` 2a2906a `의 구현을 기준으로 합니다.
+역할 설명은 고정 커밋 ` 9ac4afd `의 구현을 기준으로 합니다.
 
-검증에 쓰는 로그 데이터셋과 기준 결과, 회귀 검증 묶음과 고정된 실행 입력, 실행 요청 ID를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" />
+검증에 쓰는 로그 데이터셋과 기준 결과, 회귀 검증 묶음과 고정된 실행 입력, 실행 요청 ID를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" />
 
 [테이블 목록으로 이동](#table-index)
 
@@ -76,9 +76,9 @@ erDiagram
 
 ## 기준 결과 이력 [#baseline_event]
 
-` baseline_event ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L239-L272)
+` baseline_event ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L239-L272)
 
-기준 결과에 관한 이벤트의 종류, 변경 전후 내용, 사유와 작업자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L239-L272" />
+기준 결과에 관한 이벤트의 종류, 변경 전후 내용, 사유와 작업자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L239-L272" />
 
 ### 열
 
@@ -97,15 +97,15 @@ erDiagram
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L242-L242) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L242-L242) ` .primaryKey() `
 
-- 체크 제약 ` baseline_event_kind_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L264-L264) `` check('baseline_event_kind_check', sql`${t.kind} in ('created','updated','approved','superseded')`) ``
+- 체크 제약 ` baseline_event_kind_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L264-L264) `` check('baseline_event_kind_check', sql`${t.kind} in ('created','updated','approved','superseded')`) ``
 
-- 체크 제약 ` baseline_event_before_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L265-L265) `` check('baseline_event_before_check', sql`${t.before} is null or jsonb_typeof(${t.before}) = 'object'`) ``
+- 체크 제약 ` baseline_event_before_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L265-L265) `` check('baseline_event_before_check', sql`${t.before} is null or jsonb_typeof(${t.before}) = 'object'`) ``
 
-- 체크 제약 ` baseline_event_after_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L266-L266) `` check('baseline_event_after_check', sql`jsonb_typeof(${t.after}) = 'object'`) ``
+- 체크 제약 ` baseline_event_after_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L266-L266) `` check('baseline_event_after_check', sql`jsonb_typeof(${t.after}) = 'object'`) ``
 
-- 체크 제약 ` baseline_event_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L267-L270)
+- 체크 제약 ` baseline_event_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L267-L270)
 
 ```ts
 check(
@@ -115,13 +115,13 @@ check(
 ```
 
 
-- 인덱스 ` baseline_event_baseline_idx ` · ` workspace_id `, ` baseline_id `, ` at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L55-L55) ` CREATE INDEX "baseline_event_baseline_idx" ON "log_datasets"."baseline_event" USING btree ("workspace_id","baseline_id","at"); `
+- 인덱스 ` baseline_event_baseline_idx ` · ` workspace_id `, ` baseline_id `, ` at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L55-L55) ` CREATE INDEX "baseline_event_baseline_idx" ON "log_datasets"."baseline_event" USING btree ("workspace_id","baseline_id","at"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L48-L48)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L49-L49)
-- [` log_datasets.expected_baseline `](#expected_baseline) (` workspace_id `, ` id `) ← ` workspace_id `, ` baseline_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L50-L50)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L48-L48)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L49-L49)
+- [` log_datasets.expected_baseline `](#expected_baseline) (` workspace_id `, ` id `) ← ` workspace_id `, ` baseline_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L50-L50)
 
 ### 참조하는 쪽 테이블
 
@@ -129,9 +129,9 @@ check(
 
 ### 추출 못 함 [#baseline_event-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L15-L15) ` CONSTRAINT "baseline_event_reason_check" CHECK (coalesce(char_length("log_datasets"."baseline_event"."reason"), 0) <= 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L15-L15) ` CONSTRAINT "baseline_event_reason_check" CHECK (coalesce(char_length("log_datasets"."baseline_event"."reason"), 0) <= 2000) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L110-L110) ` CREATE TRIGGER baseline_event_append_only BEFORE UPDATE OR DELETE ON log_datasets.baseline_event FOR EACH ROW EXECUTE FUNCTION log_datasets.baseline_event_append_only(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L110-L110) ` CREATE TRIGGER baseline_event_append_only BEFORE UPDATE OR DELETE ON log_datasets.baseline_event FOR EACH ROW EXECUTE FUNCTION log_datasets.baseline_event_append_only(); `
 
 ### 사용처 [#baseline_event-api]
 
@@ -139,13 +139,13 @@ check(
 
 ### 관련 마이그레이션 [#baseline_event-migrations]
 
-- [` 0112_log_datasets_baseline.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql)
+- [` 0112_log_datasets_baseline.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql)
 
 ## 로그 데이터셋 [#dataset]
 
-` dataset ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L34-L77)
+` dataset ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L34-L77)
 
-로그 데이터셋의 이름, 목적, 소유자, 공유 범위와 대상 모델을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L34-L77" />
+로그 데이터셋의 이름, 목적, 소유자, 공유 범위와 대상 모델을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L34-L77" />
 
 ### 열
 
@@ -169,19 +169,19 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L37-L37) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L37-L37) ` .primaryKey() `
 
-- 고유 제약 ` dataset_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L65-L65) ` unique('dataset_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` dataset_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L65-L65) ` unique('dataset_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 체크 제약 ` dataset_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L67-L67) `` check('dataset_name_check', sql`char_length(${t.name}) between 1 and ${sql.raw(String(NAME_MAX))}`) ``
+- 체크 제약 ` dataset_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L67-L67) `` check('dataset_name_check', sql`char_length(${t.name}) between 1 and ${sql.raw(String(NAME_MAX))}`) ``
 
-- 체크 제약 ` dataset_purpose_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L68-L68) `` check('dataset_purpose_check', sql`char_length(${t.purpose}) <= ${sql.raw(String(PURPOSE_MAX))}`) ``
+- 체크 제약 ` dataset_purpose_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L68-L68) `` check('dataset_purpose_check', sql`char_length(${t.purpose}) <= ${sql.raw(String(PURPOSE_MAX))}`) ``
 
-- 체크 제약 ` dataset_share_scope_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L69-L69) `` check('dataset_share_scope_check', sql`${t.shareScope} in ${sql.raw(SHARE_SCOPES)}`) ``
+- 체크 제약 ` dataset_share_scope_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L69-L69) `` check('dataset_share_scope_check', sql`${t.shareScope} in ${sql.raw(SHARE_SCOPES)}`) ``
 
-- 체크 제약 ` dataset_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L70-L70) `` check('dataset_status_check', sql`${t.status} in ${sql.raw(DATASET_STATUSES)}`) ``
+- 체크 제약 ` dataset_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L70-L70) `` check('dataset_status_check', sql`${t.status} in ${sql.raw(DATASET_STATUSES)}`) ``
 
-- 체크 제약 ` dataset_scenario_tags_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L71-L74)
+- 체크 제약 ` dataset_scenario_tags_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L71-L74)
 
 ```ts
 check(
@@ -191,36 +191,36 @@ check(
 ```
 
 
-- 체크 제약 ` dataset_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L75-L75) `` check('dataset_row_version_check', sql`${t.rowVersion} >= 1`) ``
+- 체크 제약 ` dataset_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L75-L75) `` check('dataset_row_version_check', sql`${t.rowVersion} >= 1`) ``
 
-- 인덱스 ` dataset_workspace_status_idx ` · ` workspace_id `, ` status `, ` updated_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L85-L85) ` CREATE INDEX "dataset_workspace_status_idx" ON "log_datasets"."dataset" USING btree ("workspace_id","status","updated_at"); `
+- 인덱스 ` dataset_workspace_status_idx ` · ` workspace_id `, ` status `, ` updated_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L85-L85) ` CREATE INDEX "dataset_workspace_status_idx" ON "log_datasets"."dataset" USING btree ("workspace_id","status","updated_at"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L79-L79)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` owner_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L80-L80)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L81-L81)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L82-L82)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L79-L79)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` owner_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L80-L80)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L81-L81)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L82-L82)
 
 ### 참조하는 쪽 테이블
 
-- [` log_datasets.dataset_candidate `](#dataset_candidate) (` workspace_id `, ` dataset_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L75-L75)
-- [` log_datasets.dataset_revision `](#dataset_revision) (` workspace_id `, ` dataset_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L78-L78)
-- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` dataset_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L68-L68)
+- [` log_datasets.dataset_candidate `](#dataset_candidate) (` workspace_id `, ` dataset_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L75-L75)
+- [` log_datasets.dataset_revision `](#dataset_revision) (` workspace_id `, ` dataset_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L78-L78)
+- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` dataset_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L68-L68)
 
 ### 추출 못 함 [#dataset-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L64-L64) ` CONSTRAINT "dataset_name_check" CHECK (char_length("log_datasets"."dataset"."name") between 1 and 200) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L64-L64) ` CONSTRAINT "dataset_name_check" CHECK (char_length("log_datasets"."dataset"."name") between 1 and 200) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L65-L65) ` CONSTRAINT "dataset_purpose_check" CHECK (char_length("log_datasets"."dataset"."purpose") <= 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L65-L65) ` CONSTRAINT "dataset_purpose_check" CHECK (char_length("log_datasets"."dataset"."purpose") <= 2000) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L66-L66) ` CONSTRAINT "dataset_share_scope_check" CHECK ("log_datasets"."dataset"."share_scope" in ('private','workspace')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L66-L66) ` CONSTRAINT "dataset_share_scope_check" CHECK ("log_datasets"."dataset"."share_scope" in ('private','workspace')) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L67-L67) ` CONSTRAINT "dataset_status_check" CHECK ("log_datasets"."dataset"."status" in ('active','archived')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L67-L67) ` CONSTRAINT "dataset_status_check" CHECK ("log_datasets"."dataset"."status" in ('active','archived')) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L68-L68) ` CONSTRAINT "dataset_scenario_tags_check" CHECK ("log_datasets"."dataset"."scenario_tags" <@ array['normal','exception','boundary','regression','file_boundary','carryover','partial_support']::text[]) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L68-L68) ` CONSTRAINT "dataset_scenario_tags_check" CHECK ("log_datasets"."dataset"."scenario_tags" <@ array['normal','exception','boundary','regression','file_boundary','carryover','partial_support']::text[]) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L118-L118) ` CREATE TRIGGER dataset_guard BEFORE UPDATE ON log_datasets.dataset FOR EACH ROW EXECUTE FUNCTION log_datasets.dataset_guard(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L118-L118) ` CREATE TRIGGER dataset_guard BEFORE UPDATE ON log_datasets.dataset FOR EACH ROW EXECUTE FUNCTION log_datasets.dataset_guard(); `
 
 ### 사용처 [#dataset-api]
 
@@ -228,14 +228,14 @@ check(
 
 ### 관련 마이그레이션 [#dataset-migrations]
 
-- [` 0110_log_datasets.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql)
-- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql)
+- [` 0110_log_datasets.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql)
+- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql)
 
 ## 데이터셋 후보 [#dataset_candidate]
 
-` dataset_candidate ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L121-L167)
+` dataset_candidate ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L121-L167)
 
-데이터셋 제안의 출처, 내용, 상태, 검토자와 연결된 데이터셋을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L121-L167" />
+데이터셋 제안의 출처, 내용, 상태, 검토자와 연결된 데이터셋을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L121-L167" />
 
 ### 열
 
@@ -257,19 +257,19 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L124-L124) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L124-L124) ` .primaryKey() `
 
-- 고유 제약 ` dataset_candidate_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L146-L146) ` unique('dataset_candidate_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` dataset_candidate_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L146-L146) ` unique('dataset_candidate_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 체크 제약 ` dataset_candidate_origin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L153-L153) `` check('dataset_candidate_origin_check', sql`${t.origin} in ${sql.raw(CANDIDATE_ORIGINS)}`) ``
+- 체크 제약 ` dataset_candidate_origin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L153-L153) `` check('dataset_candidate_origin_check', sql`${t.origin} in ${sql.raw(CANDIDATE_ORIGINS)}`) ``
 
-- 체크 제약 ` dataset_candidate_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L154-L154) `` check('dataset_candidate_status_check', sql`${t.status} in ${sql.raw(CANDIDATE_STATUSES)}`) ``
+- 체크 제약 ` dataset_candidate_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L154-L154) `` check('dataset_candidate_status_check', sql`${t.status} in ${sql.raw(CANDIDATE_STATUSES)}`) ``
 
-- 체크 제약 ` dataset_candidate_source_ref_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L155-L155) `` check('dataset_candidate_source_ref_check', sql`jsonb_typeof(${t.sourceRef}) = 'object'`) ``
+- 체크 제약 ` dataset_candidate_source_ref_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L155-L155) `` check('dataset_candidate_source_ref_check', sql`jsonb_typeof(${t.sourceRef}) = 'object'`) ``
 
-- 체크 제약 ` dataset_candidate_proposal_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L156-L156) `` check('dataset_candidate_proposal_check', sql`jsonb_typeof(${t.proposal}) = 'object'`) ``
+- 체크 제약 ` dataset_candidate_proposal_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L156-L156) `` check('dataset_candidate_proposal_check', sql`jsonb_typeof(${t.proposal}) = 'object'`) ``
 
-- 체크 제약 ` dataset_candidate_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L157-L160)
+- 체크 제약 ` dataset_candidate_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L157-L160)
 
 ```ts
 check(
@@ -279,9 +279,9 @@ check(
 ```
 
 
-- 체크 제약 ` dataset_candidate_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L161-L161) `` check('dataset_candidate_row_version_check', sql`${t.rowVersion} >= 1`) ``
+- 체크 제약 ` dataset_candidate_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L161-L161) `` check('dataset_candidate_row_version_check', sql`${t.rowVersion} >= 1`) ``
 
-- 체크 제약 ` dataset_candidate_decided_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L162-L165)
+- 체크 제약 ` dataset_candidate_decided_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L162-L165)
 
 ```ts
 check(
@@ -291,14 +291,14 @@ check(
 ```
 
 
-- 인덱스 ` dataset_candidate_status_idx ` · ` workspace_id `, ` status `, ` created_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L83-L83) ` CREATE INDEX "dataset_candidate_status_idx" ON "log_datasets"."dataset_candidate" USING btree ("workspace_id","status","created_at"); `
+- 인덱스 ` dataset_candidate_status_idx ` · ` workspace_id `, ` status `, ` created_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L83-L83) ` CREATE INDEX "dataset_candidate_status_idx" ON "log_datasets"."dataset_candidate" USING btree ("workspace_id","status","created_at"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L72-L72)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` proposed_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L73-L73)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` reviewer_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L74-L74)
-- [` log_datasets.dataset `](#dataset) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L75-L75)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L72-L72)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` proposed_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L73-L73)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` reviewer_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L74-L74)
+- [` log_datasets.dataset `](#dataset) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L75-L75)
 
 ### 참조하는 쪽 테이블
 
@@ -306,13 +306,13 @@ check(
 
 ### 추출 못 함 [#dataset_candidate-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L18-L18) ` CONSTRAINT "dataset_candidate_origin_check" CHECK ("log_datasets"."dataset_candidate"."origin" in ('manual','round_evidence')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L18-L18) ` CONSTRAINT "dataset_candidate_origin_check" CHECK ("log_datasets"."dataset_candidate"."origin" in ('manual','round_evidence')) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L19-L19) ` CONSTRAINT "dataset_candidate_status_check" CHECK ("log_datasets"."dataset_candidate"."status" in ('draft','approved','rejected')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L19-L19) ` CONSTRAINT "dataset_candidate_status_check" CHECK ("log_datasets"."dataset_candidate"."status" in ('draft','approved','rejected')) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L22-L22) ` CONSTRAINT "dataset_candidate_reason_check" CHECK (coalesce(char_length("log_datasets"."dataset_candidate"."reason"), 0) <= 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L22-L22) ` CONSTRAINT "dataset_candidate_reason_check" CHECK (coalesce(char_length("log_datasets"."dataset_candidate"."reason"), 0) <= 2000) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L148-L148) ` CREATE TRIGGER dataset_candidate_guard BEFORE UPDATE ON log_datasets.dataset_candidate FOR EACH ROW EXECUTE FUNCTION log_datasets.candidate_guard(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L148-L148) ` CREATE TRIGGER dataset_candidate_guard BEFORE UPDATE ON log_datasets.dataset_candidate FOR EACH ROW EXECUTE FUNCTION log_datasets.candidate_guard(); `
 
 ### 사용처 [#dataset_candidate-api]
 
@@ -320,13 +320,13 @@ check(
 
 ### 관련 마이그레이션 [#dataset_candidate-migrations]
 
-- [` 0110_log_datasets.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql)
+- [` 0110_log_datasets.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql)
 
 ## 데이터셋 개정판 [#dataset_revision]
 
-` dataset_revision ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L79-L119)
+` dataset_revision ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L79-L119)
 
-데이터셋 개정판의 샘플 집합, 목록 다이제스트와 입력 메타데이터를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L79-L119" />
+데이터셋 개정판의 샘플 집합, 목록 다이제스트와 입력 메타데이터를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L79-L119" />
 
 ### 열
 
@@ -345,21 +345,21 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L82-L82) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L82-L82) ` .primaryKey() `
 
-- 고유 제약 ` dataset_revision_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L101-L101) ` unique('dataset_revision_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` dataset_revision_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L101-L101) ` unique('dataset_revision_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 고유 제약 ` dataset_revision_dataset_seq_uq ` · ` workspace_id `, ` dataset_id `, ` seq ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L107-L107) ` unique('dataset_revision_dataset_seq_uq').on(t.workspaceId, t.datasetId, t.seq) `
+- 고유 제약 ` dataset_revision_dataset_seq_uq ` · ` workspace_id `, ` dataset_id `, ` seq ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L107-L107) ` unique('dataset_revision_dataset_seq_uq').on(t.workspaceId, t.datasetId, t.seq) `
 
-- 체크 제약 ` dataset_revision_seq_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L110-L110) `` check('dataset_revision_seq_check', sql`${t.seq} >= 1`) ``
+- 체크 제약 ` dataset_revision_seq_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L110-L110) `` check('dataset_revision_seq_check', sql`${t.seq} >= 1`) ``
 
-- 체크 제약 ` dataset_revision_sample_set_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L111-L111) `` check('dataset_revision_sample_set_check', sql`jsonb_typeof(${t.sampleSet}) = 'object'`) ``
+- 체크 제약 ` dataset_revision_sample_set_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L111-L111) `` check('dataset_revision_sample_set_check', sql`jsonb_typeof(${t.sampleSet}) = 'object'`) ``
 
-- 체크 제약 ` dataset_revision_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L112-L112) `` check('dataset_revision_digest_check', sql`${t.sampleManifestDigest} ~ '^[0-9a-f]{64}$'`) ``
+- 체크 제약 ` dataset_revision_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L112-L112) `` check('dataset_revision_digest_check', sql`${t.sampleManifestDigest} ~ '^[0-9a-f]{64}$'`) ``
 
-- 체크 제약 ` dataset_revision_input_meta_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L113-L113) `` check('dataset_revision_input_meta_check', sql`jsonb_typeof(${t.inputMeta}) = 'object'`) ``
+- 체크 제약 ` dataset_revision_input_meta_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L113-L113) `` check('dataset_revision_input_meta_check', sql`jsonb_typeof(${t.inputMeta}) = 'object'`) ``
 
-- 체크 제약 ` dataset_revision_note_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L114-L117)
+- 체크 제약 ` dataset_revision_note_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L114-L117)
 
 ```ts
 check(
@@ -369,25 +369,25 @@ check(
 ```
 
 
-- 고유 인덱스 ` dataset_revision_dataset_digest_uq ` · ` workspace_id `, ` dataset_id `, ` sample_manifest_digest ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L84-L84) ` CREATE UNIQUE INDEX "dataset_revision_dataset_digest_uq" ON "log_datasets"."dataset_revision" USING btree ("workspace_id","dataset_id","sample_manifest_digest"); `
+- 고유 인덱스 ` dataset_revision_dataset_digest_uq ` · ` workspace_id `, ` dataset_id `, ` sample_manifest_digest ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L84-L84) ` CREATE UNIQUE INDEX "dataset_revision_dataset_digest_uq" ON "log_datasets"."dataset_revision" USING btree ("workspace_id","dataset_id","sample_manifest_digest"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L76-L76)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L77-L77)
-- [` log_datasets.dataset `](#dataset) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L78-L78)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L76-L76)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L77-L77)
+- [` log_datasets.dataset `](#dataset) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L78-L78)
 
 ### 참조하는 쪽 테이블
 
-- [` log_datasets.expected_baseline `](#expected_baseline) (` workspace_id `, ` dataset_revision_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L54-L54)
-- [` log_datasets.suite_review_label `](#suite_review_label) (` workspace_id `, ` dataset_revision_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql#L19-L19)
-- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` dataset_revision_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L69-L69)
+- [` log_datasets.expected_baseline `](#expected_baseline) (` workspace_id `, ` dataset_revision_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L54-L54)
+- [` log_datasets.suite_review_label `](#suite_review_label) (` workspace_id `, ` dataset_revision_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql#L19-L19)
+- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` dataset_revision_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L69-L69)
 
 ### 추출 못 함 [#dataset_revision-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L44-L44) ` CONSTRAINT "dataset_revision_note_check" CHECK (coalesce(char_length("log_datasets"."dataset_revision"."note"), 0) <= 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L44-L44) ` CONSTRAINT "dataset_revision_note_check" CHECK (coalesce(char_length("log_datasets"."dataset_revision"."note"), 0) <= 2000) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql#L127-L127) ` CREATE TRIGGER dataset_revision_immutable BEFORE UPDATE OR DELETE ON log_datasets.dataset_revision FOR EACH ROW EXECUTE FUNCTION log_datasets.revision_immutable(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql#L127-L127) ` CREATE TRIGGER dataset_revision_immutable BEFORE UPDATE OR DELETE ON log_datasets.dataset_revision FOR EACH ROW EXECUTE FUNCTION log_datasets.revision_immutable(); `
 
 ### 사용처 [#dataset_revision-api]
 
@@ -395,16 +395,16 @@ check(
 
 ### 관련 마이그레이션 [#dataset_revision-migrations]
 
-- [` 0110_log_datasets.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0110_log_datasets.sql)
-- [` 0112_log_datasets_baseline.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql)
-- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql)
-- [` 0115_log_review_labels.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql)
+- [` 0110_log_datasets.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0110_log_datasets.sql)
+- [` 0112_log_datasets_baseline.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql)
+- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql)
+- [` 0115_log_review_labels.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql)
 
 ## 검증 기준 결과 [#expected_baseline]
 
-` expected_baseline ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L176-L234)
+` expected_baseline ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L176-L234)
 
-데이터셋 개정판의 기대 결과와 적용 범위, 프로필 고정값과 승인 정보를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L176-L234" />
+데이터셋 개정판의 기대 결과와 적용 범위, 프로필 고정값과 승인 정보를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L176-L234" />
 
 ### 열
 
@@ -429,23 +429,23 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L179-L179) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L179-L179) ` .primaryKey() `
 
-- 고유 제약 ` expected_baseline_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L205-L205) ` unique('expected_baseline_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` expected_baseline_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L205-L205) ` unique('expected_baseline_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 고유 제약 ` expected_baseline_revision_seq_uq ` · ` workspace_id `, ` dataset_revision_id `, ` seq ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L211-L211) ` unique('expected_baseline_revision_seq_uq').on(t.workspaceId, t.datasetRevisionId, t.seq) `
+- 고유 제약 ` expected_baseline_revision_seq_uq ` · ` workspace_id `, ` dataset_revision_id `, ` seq ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L211-L211) ` unique('expected_baseline_revision_seq_uq').on(t.workspaceId, t.datasetRevisionId, t.seq) `
 
-- 체크 제약 ` expected_baseline_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L215-L215) `` check('expected_baseline_status_check', sql`${t.status} in ${sql.raw(BASELINE_STATUSES)}`) ``
+- 체크 제약 ` expected_baseline_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L215-L215) `` check('expected_baseline_status_check', sql`${t.status} in ${sql.raw(BASELINE_STATUSES)}`) ``
 
-- 체크 제약 ` expected_baseline_seq_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L216-L216) `` check('expected_baseline_seq_check', sql`${t.seq} >= 1`) ``
+- 체크 제약 ` expected_baseline_seq_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L216-L216) `` check('expected_baseline_seq_check', sql`${t.seq} >= 1`) ``
 
-- 체크 제약 ` expected_baseline_profile_pin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L217-L217) `` check('expected_baseline_profile_pin_check', sql`jsonb_typeof(${t.profilePin}) = 'object'`) ``
+- 체크 제약 ` expected_baseline_profile_pin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L217-L217) `` check('expected_baseline_profile_pin_check', sql`jsonb_typeof(${t.profilePin}) = 'object'`) ``
 
-- 체크 제약 ` expected_baseline_scope_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L218-L218) `` check('expected_baseline_scope_check', sql`jsonb_typeof(${t.expectedScope}) = 'array'`) ``
+- 체크 제약 ` expected_baseline_scope_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L218-L218) `` check('expected_baseline_scope_check', sql`jsonb_typeof(${t.expectedScope}) = 'array'`) ``
 
-- 체크 제약 ` expected_baseline_expectations_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L219-L219) `` check('expected_baseline_expectations_check', sql`jsonb_typeof(${t.expectations}) = 'array'`) ``
+- 체크 제약 ` expected_baseline_expectations_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L219-L219) `` check('expected_baseline_expectations_check', sql`jsonb_typeof(${t.expectations}) = 'array'`) ``
 
-- 체크 제약 ` expected_baseline_golden_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L220-L223)
+- 체크 제약 ` expected_baseline_golden_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L220-L223)
 
 ```ts
 check(
@@ -455,9 +455,9 @@ check(
 ```
 
 
-- 체크 제약 ` expected_baseline_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L224-L224) `` check('expected_baseline_row_version_check', sql`${t.rowVersion} >= 1`) ``
+- 체크 제약 ` expected_baseline_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L224-L224) `` check('expected_baseline_row_version_check', sql`${t.rowVersion} >= 1`) ``
 
-- 체크 제약 ` expected_baseline_approved_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L225-L228)
+- 체크 제약 ` expected_baseline_approved_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L225-L228)
 
 ```ts
 check(
@@ -467,7 +467,7 @@ check(
 ```
 
 
-- 체크 제약 ` expected_baseline_superseded_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L229-L232)
+- 체크 제약 ` expected_baseline_superseded_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L229-L232)
 
 ```ts
 check(
@@ -477,25 +477,25 @@ check(
 ```
 
 
-- 고유 인덱스 ` expected_baseline_one_approved_uq ` · ` workspace_id `, ` dataset_revision_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L56-L56) ` CREATE UNIQUE INDEX "expected_baseline_one_approved_uq" ON "log_datasets"."expected_baseline" USING btree ("workspace_id","dataset_revision_id") WHERE "log_datasets"."expected_baseline"."status" = 'approved'; `
+- 고유 인덱스 ` expected_baseline_one_approved_uq ` · ` workspace_id `, ` dataset_revision_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L56-L56) ` CREATE UNIQUE INDEX "expected_baseline_one_approved_uq" ON "log_datasets"."expected_baseline" USING btree ("workspace_id","dataset_revision_id") WHERE "log_datasets"."expected_baseline"."status" = 'approved'; `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L51-L51)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` author_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L52-L52)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` approved_by_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L53-L53)
-- [` log_datasets.dataset_revision `](#dataset_revision) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_revision_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L54-L54)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L51-L51)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` author_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L52-L52)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` approved_by_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L53-L53)
+- [` log_datasets.dataset_revision `](#dataset_revision) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_revision_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L54-L54)
 
 ### 참조하는 쪽 테이블
 
-- [` log_datasets.baseline_event `](#baseline_event) (` workspace_id `, ` baseline_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L50-L50)
-- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` baseline_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L70-L70)
+- [` log_datasets.baseline_event `](#baseline_event) (` workspace_id `, ` baseline_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L50-L50)
+- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` baseline_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L70-L70)
 
 ### 추출 못 함 [#expected_baseline-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L37-L37) ` CONSTRAINT "expected_baseline_status_check" CHECK ("log_datasets"."expected_baseline"."status" in ('draft','approved','superseded')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L37-L37) ` CONSTRAINT "expected_baseline_status_check" CHECK ("log_datasets"."expected_baseline"."status" in ('draft','approved','superseded')) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L101-L101) ` CREATE TRIGGER expected_baseline_guard BEFORE UPDATE ON log_datasets.expected_baseline FOR EACH ROW EXECUTE FUNCTION log_datasets.expected_baseline_guard(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql#L101-L101) ` CREATE TRIGGER expected_baseline_guard BEFORE UPDATE ON log_datasets.expected_baseline FOR EACH ROW EXECUTE FUNCTION log_datasets.expected_baseline_guard(); `
 
 ### 사용처 [#expected_baseline-api]
 
@@ -503,14 +503,14 @@ check(
 
 ### 관련 마이그레이션 [#expected_baseline-migrations]
 
-- [` 0112_log_datasets_baseline.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0112_log_datasets_baseline.sql)
-- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql)
+- [` 0112_log_datasets_baseline.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0112_log_datasets_baseline.sql)
+- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql)
 
 ## 회귀 검증 묶음 [#regression_suite]
 
-` regression_suite ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L280-L315)
+` regression_suite ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L280-L315)
 
-회귀 검증 묶음의 이름, 항목과 실행 프로필 참조를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L280-L315" />
+회귀 검증 묶음의 이름, 항목과 실행 프로필 참조를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L280-L315" />
 
 ### 열
 
@@ -530,13 +530,13 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L283-L283) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L283-L283) ` .primaryKey() `
 
-- 고유 제약 ` regression_suite_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L304-L304) ` unique('regression_suite_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` regression_suite_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L304-L304) ` unique('regression_suite_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 체크 제약 ` regression_suite_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L306-L306) `` check('regression_suite_name_check', sql`char_length(${t.name}) between 1 and ${sql.raw(String(NAME_MAX))}`) ``
+- 체크 제약 ` regression_suite_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L306-L306) `` check('regression_suite_name_check', sql`char_length(${t.name}) between 1 and ${sql.raw(String(NAME_MAX))}`) ``
 
-- 체크 제약 ` regression_suite_items_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L307-L310)
+- 체크 제약 ` regression_suite_items_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L307-L310)
 
 ```ts
 check(
@@ -546,31 +546,31 @@ check(
 ```
 
 
-- 체크 제약 ` regression_suite_profile_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L311-L311) `` check('regression_suite_profile_check', sql`coalesce(char_length(${t.engineProfileRef}), 0) <= 200`) ``
+- 체크 제약 ` regression_suite_profile_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L311-L311) `` check('regression_suite_profile_check', sql`coalesce(char_length(${t.engineProfileRef}), 0) <= 200`) ``
 
-- 체크 제약 ` regression_suite_required_pin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L312-L312) `` check('regression_suite_required_pin_check', sql`jsonb_typeof(${t.requiredPin}) = 'object'`) ``
+- 체크 제약 ` regression_suite_required_pin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L312-L312) `` check('regression_suite_required_pin_check', sql`jsonb_typeof(${t.requiredPin}) = 'object'`) ``
 
-- 체크 제약 ` regression_suite_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L313-L313) `` check('regression_suite_row_version_check', sql`${t.rowVersion} >= 1`) ``
+- 체크 제약 ` regression_suite_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L313-L313) `` check('regression_suite_row_version_check', sql`${t.rowVersion} >= 1`) ``
 
-- 인덱스 ` regression_suite_name_idx ` · ` workspace_id `, ` name ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L74-L74) ` CREATE INDEX "regression_suite_name_idx" ON "log_datasets"."regression_suite" USING btree ("workspace_id","name"); `
+- 인덱스 ` regression_suite_name_idx ` · ` workspace_id `, ` name ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L74-L74) ` CREATE INDEX "regression_suite_name_idx" ON "log_datasets"."regression_suite" USING btree ("workspace_id","name"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L63-L63)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L64-L64)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L65-L65)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L63-L63)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L64-L64)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L65-L65)
 
 ### 참조하는 쪽 테이블
 
-- [` log_datasets.suite_run `](#suite_run) (` workspace_id `, ` suite_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L73-L73)
+- [` log_datasets.suite_run `](#suite_run) (` workspace_id `, ` suite_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L73-L73)
 
 ### 추출 못 함 [#regression_suite-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L14-L14) ` CONSTRAINT "regression_suite_name_check" CHECK (char_length("log_datasets"."regression_suite"."name") between 1 and 200) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L14-L14) ` CONSTRAINT "regression_suite_name_check" CHECK (char_length("log_datasets"."regression_suite"."name") between 1 and 200) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L15-L15) ` CONSTRAINT "regression_suite_items_check" CHECK (jsonb_typeof("log_datasets"."regression_suite"."items") = 'array' and jsonb_array_length("log_datasets"."regression_suite"."items") between 1 and 20) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L15-L15) ` CONSTRAINT "regression_suite_items_check" CHECK (jsonb_typeof("log_datasets"."regression_suite"."items") = 'array' and jsonb_array_length("log_datasets"."regression_suite"."items") between 1 and 20) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L177-L177) ` CREATE TRIGGER regression_suite_guard BEFORE UPDATE ON log_datasets.regression_suite FOR EACH ROW EXECUTE FUNCTION log_datasets.regression_suite_guard(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L177-L177) ` CREATE TRIGGER regression_suite_guard BEFORE UPDATE ON log_datasets.regression_suite FOR EACH ROW EXECUTE FUNCTION log_datasets.regression_suite_guard(); `
 
 ### 사용처 [#regression_suite-api]
 
@@ -578,13 +578,13 @@ check(
 
 ### 관련 마이그레이션 [#regression_suite-migrations]
 
-- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql)
+- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql)
 
 ## 실행 검토 표시 [#suite_review_label]
 
-` suite_review_label ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L408-L448)
+` suite_review_label ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L408-L448)
 
-묶음 실행에서 규칙과 데이터셋 개정판을 지정해 검토 표시, 사유와 작업자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L408-L448" />
+묶음 실행에서 규칙과 데이터셋 개정판을 지정해 검토 표시, 사유와 작업자를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L408-L448" />
 
 ### 열
 
@@ -603,25 +603,25 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L411-L411) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L411-L411) ` .primaryKey() `
 
-- 체크 제약 ` suite_review_label_label_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L444-L444) `` check('suite_review_label_label_check', sql`${t.label} in ('false_positive','false_negative','accepted_change','needs_review')`) ``
+- 체크 제약 ` suite_review_label_label_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L444-L444) `` check('suite_review_label_label_check', sql`${t.label} in ('false_positive','false_negative','accepted_change','needs_review')`) ``
 
-- 체크 제약 ` suite_review_label_rule_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L445-L445) `` check('suite_review_label_rule_check', sql`char_length(${t.ruleId}) between 1 and 200`) ``
+- 체크 제약 ` suite_review_label_rule_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L445-L445) `` check('suite_review_label_rule_check', sql`char_length(${t.ruleId}) between 1 and 200`) ``
 
-- 체크 제약 ` suite_review_label_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L446-L446) `` check('suite_review_label_reason_check', sql`char_length(${t.reason}) between 1 and ${sql.raw(String(REASON_MAX))}`) ``
+- 체크 제약 ` suite_review_label_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L446-L446) `` check('suite_review_label_reason_check', sql`char_length(${t.reason}) between 1 and ${sql.raw(String(REASON_MAX))}`) ``
 
-- 인덱스 ` suite_review_label_rule_idx ` · ` workspace_id `, ` suite_run_id `, ` ordinal `, ` rule_id `, ` at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L4-L4) ` CREATE INDEX "suite_review_label_rule_idx" ON "log_datasets"."suite_review_label" USING btree ("workspace_id","suite_run_id","ordinal","rule_id","at"); `
+- 인덱스 ` suite_review_label_rule_idx ` · ` workspace_id `, ` suite_run_id `, ` ordinal `, ` rule_id `, ` at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L4-L4) ` CREATE INDEX "suite_review_label_rule_idx" ON "log_datasets"."suite_review_label" USING btree ("workspace_id","suite_run_id","ordinal","rule_id","at"); `
 
-- 체크 제약 ` suite_review_label_ordinal_check ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L5-L5) ` ALTER TABLE "log_datasets"."suite_review_label" ADD CONSTRAINT "suite_review_label_ordinal_check" CHECK ("log_datasets"."suite_review_label"."ordinal" is null or "log_datasets"."suite_review_label"."ordinal" >= 1); `
+- 체크 제약 ` suite_review_label_ordinal_check ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L5-L5) ` ALTER TABLE "log_datasets"."suite_review_label" ADD CONSTRAINT "suite_review_label_ordinal_check" CHECK ("log_datasets"."suite_review_label"."ordinal" is null or "log_datasets"."suite_review_label"."ordinal" >= 1); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql#L16-L16)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql#L17-L17)
-- [` log_datasets.suite_run `](#suite_run) (` workspace_id `, ` id `) ← ` workspace_id `, ` suite_run_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql#L18-L18)
-- [` log_datasets.dataset_revision `](#dataset_revision) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_revision_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql#L19-L19)
-- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` suite_run_id `, ` ordinal `) ← ` workspace_id `, ` suite_run_id `, ` ordinal ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L3-L3)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql#L16-L16)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql#L17-L17)
+- [` log_datasets.suite_run `](#suite_run) (` workspace_id `, ` id `) ← ` workspace_id `, ` suite_run_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql#L18-L18)
+- [` log_datasets.dataset_revision `](#dataset_revision) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_revision_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql#L19-L19)
+- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` suite_run_id `, ` ordinal `) ← ` workspace_id `, ` suite_run_id `, ` ordinal ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L3-L3)
 
 ### 참조하는 쪽 테이블
 
@@ -629,11 +629,11 @@ check(
 
 ### 추출 못 함 [#suite_review_label-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql#L13-L13) ` CONSTRAINT "suite_review_label_reason_check" CHECK (char_length("log_datasets"."suite_review_label"."reason") between 1 and 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql#L13-L13) ` CONSTRAINT "suite_review_label_reason_check" CHECK (char_length("log_datasets"."suite_review_label"."reason") between 1 and 2000) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql#L35-L35) ` CREATE TRIGGER suite_review_label_append_only BEFORE UPDATE OR DELETE ON log_datasets.suite_review_label FOR EACH ROW EXECUTE FUNCTION log_datasets.suite_review_label_append_only(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql#L35-L35) ` CREATE TRIGGER suite_review_label_append_only BEFORE UPDATE OR DELETE ON log_datasets.suite_review_label FOR EACH ROW EXECUTE FUNCTION log_datasets.suite_review_label_append_only(); `
 
-- SQL에서 객체에 붙인 설명은 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L8-L8) ` COMMENT ON COLUMN log_datasets.suite_review_label.ordinal IS 'Run item ordinal; NULL means a legacy label written before #2107, with no guessed item ownership.'; `
+- SQL에서 객체에 붙인 설명은 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L8-L8) ` COMMENT ON COLUMN log_datasets.suite_review_label.ordinal IS 'Run item ordinal; NULL means a legacy label written before #2107, with no guessed item ownership.'; `
 
 ### 사용처 [#suite_review_label-api]
 
@@ -641,14 +641,14 @@ check(
 
 ### 관련 마이그레이션 [#suite_review_label-migrations]
 
-- [` 0115_log_review_labels.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql)
-- [` 0132_perfect_franklin_richards.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0132_perfect_franklin_richards.sql)
+- [` 0115_log_review_labels.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql)
+- [` 0132_perfect_franklin_richards.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0132_perfect_franklin_richards.sql)
 
 ## 검증 묶음 실행 [#suite_run]
 
-` suite_run ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L317-L347)
+` suite_run ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L317-L347)
 
-어떤 회귀 검증 묶음을 누가 실행 요청했는지와 실행 프로필 참조를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L317-L347" />
+어떤 회귀 검증 묶음을 누가 실행 요청했는지와 실행 프로필 참조를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L317-L347" />
 
 ### 열
 
@@ -665,34 +665,34 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L320-L320) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L320-L320) ` .primaryKey() `
 
-- 고유 제약 ` suite_run_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L335-L335) ` unique('suite_run_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` suite_run_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L335-L335) ` unique('suite_run_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 고유 제약 ` suite_run_idempotency_uq ` · ` workspace_id `, ` suite_id `, ` requested_by_actor_id `, ` idempotency_key ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L341-L341) ` unique('suite_run_idempotency_uq').on(t.workspaceId, t.suiteId, t.requestedByActorId, t.idempotencyKey) `
+- 고유 제약 ` suite_run_idempotency_uq ` · ` workspace_id `, ` suite_id `, ` requested_by_actor_id `, ` idempotency_key ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L341-L341) ` unique('suite_run_idempotency_uq').on(t.workspaceId, t.suiteId, t.requestedByActorId, t.idempotencyKey) `
 
-- 체크 제약 ` suite_run_idempotency_key_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L343-L343) `` check('suite_run_idempotency_key_check', sql`char_length(${t.idempotencyKey}) between 1 and 200`) ``
+- 체크 제약 ` suite_run_idempotency_key_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L343-L343) `` check('suite_run_idempotency_key_check', sql`char_length(${t.idempotencyKey}) between 1 and 200`) ``
 
-- 체크 제약 ` suite_run_profile_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L344-L344) `` check('suite_run_profile_check', sql`coalesce(char_length(${t.engineProfileRef}), 0) <= 200`) ``
+- 체크 제약 ` suite_run_profile_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L344-L344) `` check('suite_run_profile_check', sql`coalesce(char_length(${t.engineProfileRef}), 0) <= 200`) ``
 
-- 체크 제약 ` suite_run_required_pin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L345-L345) `` check('suite_run_required_pin_check', sql`jsonb_typeof(${t.requiredPin}) = 'object'`) ``
+- 체크 제약 ` suite_run_required_pin_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L345-L345) `` check('suite_run_required_pin_check', sql`jsonb_typeof(${t.requiredPin}) = 'object'`) ``
 
-- 인덱스 ` suite_run_suite_idx ` · ` workspace_id `, ` suite_id `, ` created_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L76-L76) ` CREATE INDEX "suite_run_suite_idx" ON "log_datasets"."suite_run" USING btree ("workspace_id","suite_id","created_at"); `
+- 인덱스 ` suite_run_suite_idx ` · ` workspace_id `, ` suite_id `, ` created_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L76-L76) ` CREATE INDEX "suite_run_suite_idx" ON "log_datasets"."suite_run" USING btree ("workspace_id","suite_id","created_at"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L71-L71)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` requested_by_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L72-L72)
-- [` log_datasets.regression_suite `](#regression_suite) (` workspace_id `, ` id `) ← ` workspace_id `, ` suite_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L73-L73)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L71-L71)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` requested_by_actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L72-L72)
+- [` log_datasets.regression_suite `](#regression_suite) (` workspace_id `, ` id `) ← ` workspace_id `, ` suite_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L73-L73)
 
 ### 참조하는 쪽 테이블
 
-- [` log_datasets.suite_review_label `](#suite_review_label) (` workspace_id `, ` suite_run_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql#L18-L18)
-- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` suite_run_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L67-L67)
+- [` log_datasets.suite_review_label `](#suite_review_label) (` workspace_id `, ` suite_run_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql#L18-L18)
+- [` log_datasets.suite_run_item `](#suite_run_item) (` workspace_id `, ` suite_run_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L67-L67)
 
 ### 추출 못 함 [#suite_run-unresolved]
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L187-L187) ` CREATE TRIGGER suite_run_immutable BEFORE UPDATE OR DELETE ON log_datasets.suite_run FOR EACH ROW EXECUTE FUNCTION log_datasets.suite_run_immutable(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L187-L187) ` CREATE TRIGGER suite_run_immutable BEFORE UPDATE OR DELETE ON log_datasets.suite_run FOR EACH ROW EXECUTE FUNCTION log_datasets.suite_run_immutable(); `
 
 ### 사용처 [#suite_run-api]
 
@@ -700,14 +700,14 @@ check(
 
 ### 관련 마이그레이션 [#suite_run-migrations]
 
-- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql)
-- [` 0115_log_review_labels.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0115_log_review_labels.sql)
+- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql)
+- [` 0115_log_review_labels.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0115_log_review_labels.sql)
 
 ## 묶음 실행 항목 [#suite_run_item]
 
-` suite_run_item ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L349-L402)
+` suite_run_item ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L349-L402)
 
-묶음 실행 항목별 데이터셋 개정판, 기준 결과, 다이제스트와 실행 요청 ID를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L349-L402" />
+묶음 실행 항목별 데이터셋 개정판, 기준 결과, 다이제스트와 실행 요청 ID를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="apps/platform-api/src/db/schema/log-datasets.ts" lines="L349-L402" />
 
 ### 열
 
@@ -728,17 +728,17 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L352-L352) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L352-L352) ` .primaryKey() `
 
-- 고유 제약 ` suite_run_item_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L371-L371) ` unique('suite_run_item_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` suite_run_item_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L371-L371) ` unique('suite_run_item_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 고유 제약 ` suite_run_item_run_ordinal_uq ` · ` workspace_id `, ` suite_run_id `, ` ordinal ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L392-L392) ` unique('suite_run_item_run_ordinal_uq').on(t.workspaceId, t.suiteRunId, t.ordinal) `
+- 고유 제약 ` suite_run_item_run_ordinal_uq ` · ` workspace_id `, ` suite_run_id `, ` ordinal ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L392-L392) ` unique('suite_run_item_run_ordinal_uq').on(t.workspaceId, t.suiteRunId, t.ordinal) `
 
-- 고유 제약 ` suite_run_item_request_uq ` · ` workspace_id `, ` request_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L393-L393) ` unique('suite_run_item_request_uq').on(t.workspaceId, t.requestId) `
+- 고유 제약 ` suite_run_item_request_uq ` · ` workspace_id `, ` request_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L393-L393) ` unique('suite_run_item_request_uq').on(t.workspaceId, t.requestId) `
 
-- 체크 제약 ` suite_run_item_ordinal_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L395-L395) `` check('suite_run_item_ordinal_check', sql`${t.ordinal} >= 1`) ``
+- 체크 제약 ` suite_run_item_ordinal_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L395-L395) `` check('suite_run_item_ordinal_check', sql`${t.ordinal} >= 1`) ``
 
-- 체크 제약 ` suite_run_item_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L396-L399)
+- 체크 제약 ` suite_run_item_digest_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L396-L399)
 
 ```ts
 check(
@@ -748,25 +748,25 @@ check(
 ```
 
 
-- 체크 제약 ` suite_run_item_stale_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/src/db/schema/log-datasets.ts#L400-L400) `` check('suite_run_item_stale_check', sql`jsonb_typeof(${t.baselineStale}) = 'object'`) ``
+- 체크 제약 ` suite_run_item_stale_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/src/db/schema/log-datasets.ts#L400-L400) `` check('suite_run_item_stale_check', sql`jsonb_typeof(${t.baselineStale}) = 'object'`) ``
 
-- 인덱스 ` suite_run_item_dataset_idx ` · ` workspace_id `, ` dataset_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L75-L75) ` CREATE INDEX "suite_run_item_dataset_idx" ON "log_datasets"."suite_run_item" USING btree ("workspace_id","dataset_id"); `
+- 인덱스 ` suite_run_item_dataset_idx ` · ` workspace_id `, ` dataset_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L75-L75) ` CREATE INDEX "suite_run_item_dataset_idx" ON "log_datasets"."suite_run_item" USING btree ("workspace_id","dataset_id"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L66-L66)
-- [` log_datasets.suite_run `](#suite_run) (` workspace_id `, ` id `) ← ` workspace_id `, ` suite_run_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L67-L67)
-- [` log_datasets.dataset `](#dataset) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L68-L68)
-- [` log_datasets.dataset_revision `](#dataset_revision) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_revision_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L69-L69)
-- [` log_datasets.expected_baseline `](#expected_baseline) (` workspace_id `, ` id `) ← ` workspace_id `, ` baseline_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L70-L70)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L66-L66)
+- [` log_datasets.suite_run `](#suite_run) (` workspace_id `, ` id `) ← ` workspace_id `, ` suite_run_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L67-L67)
+- [` log_datasets.dataset `](#dataset) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L68-L68)
+- [` log_datasets.dataset_revision `](#dataset_revision) (` workspace_id `, ` id `) ← ` workspace_id `, ` dataset_revision_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L69-L69)
+- [` log_datasets.expected_baseline `](#expected_baseline) (` workspace_id `, ` id `) ← ` workspace_id `, ` baseline_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L70-L70)
 
 ### 참조하는 쪽 테이블
 
-- [` log_datasets.suite_review_label `](#suite_review_label) (` workspace_id `, ` suite_run_id `, ` ordinal `) → ` workspace_id `, ` suite_run_id `, ` ordinal ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L3-L3)
+- [` log_datasets.suite_review_label `](#suite_review_label) (` workspace_id `, ` suite_run_id `, ` ordinal `) → ` workspace_id `, ` suite_run_id `, ` ordinal ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0132_perfect_franklin_richards.sql#L3-L3)
 
 ### 추출 못 함 [#suite_run_item-unresolved]
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql#L189-L189) ` CREATE TRIGGER suite_run_item_immutable BEFORE UPDATE OR DELETE ON log_datasets.suite_run_item FOR EACH ROW EXECUTE FUNCTION log_datasets.suite_run_immutable(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql#L189-L189) ` CREATE TRIGGER suite_run_item_immutable BEFORE UPDATE OR DELETE ON log_datasets.suite_run_item FOR EACH ROW EXECUTE FUNCTION log_datasets.suite_run_immutable(); `
 
 ### 사용처 [#suite_run_item-api]
 
@@ -774,5 +774,5 @@ check(
 
 ### 관련 마이그레이션 [#suite_run_item-migrations]
 
-- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0114_log_suite_runs.sql)
-- [` 0132_perfect_franklin_richards.sql `](https://github.com/hjung3113/analytics-platform/blob/2a2906a2b524a21dc1d631f72dfc4d93dcae214a/apps/platform-api/migrations/0132_perfect_franklin_richards.sql)
+- [` 0114_log_suite_runs.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0114_log_suite_runs.sql)
+- [` 0132_perfect_franklin_richards.sql `](https://github.com/hjung3113/analytics-platform/blob/9ac4afd145c9fe98e266a749da41c002672524d9/apps/platform-api/migrations/0132_perfect_franklin_richards.sql)

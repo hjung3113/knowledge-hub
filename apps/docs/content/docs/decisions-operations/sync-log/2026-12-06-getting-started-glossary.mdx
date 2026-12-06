@@ -2,12 +2,12 @@
 title: "2026-12-06 근거 변경 · getting-started-glossary"
 status: draft
 source_repository: hjung3113/analytics-platform
-source_revision: 2a2906a2b524a21dc1d631f72dfc4d93dcae214a
+source_revision: 9ac4afd145c9fe98e266a749da41c002672524d9
 ---
 
 ## 동기화 요약
 
-- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 2a2906a (커밋 82개)
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 8753ba8 → 9ac4afd (커밋 83개)
 - **배치 결정** 발행 검토
 
 - **design&#45;system&#47;components** · 검토 필요
@@ -86,6 +86,8 @@ source_revision: 2a2906a2b524a21dc1d631f72dfc4d93dcae214a
   - GLOSSARY&#46;md&#35;L145 &#8594; GLOSSARY&#46;md&#35;L148
   - GLOSSARY&#46;md&#35;L151
 - apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;map&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;platform&#95;containers
 - apps&#47;docs&#47;content&#47;docs&#47;guides&#47;done&#45;checklist&#46;mdx · cited evidence changed
   - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L32&#45;L52 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L36&#45;L67
   - &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L64&#45;L90 &#8594; &#46;github&#47;scripts&#47;select&#45;e2e&#46;mjs&#35;L80&#45;L111
@@ -175,48 +177,39 @@ source_revision: 2a2906a2b524a21dc1d631f72dfc4d93dcae214a
 <summary>근거 상세와 검토 의견</summary>
 
 ## 변경된 근거와 관련 커밋
-- glossary&#45;md 근거가 변경되었습니다&#46; 새 위치&#58; GLOSSARY&#46;md&#46; 관련 커밋&#58; ebc5128 docs&#40;release&#41;&#58; v0&#46;56&#46;0 &#183; sdk&#45;v0&#46;56&#46;0 &#40;&#35;3552&#41; &#40;PR &#35;3552&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
+- glossary&#45;md 근거가 변경되었습니다&#46; 새 위치&#58; GLOSSARY&#46;md&#46; 관련 커밋&#58; ebc5128 docs&#40;release&#41;&#58; v0&#46;56&#46;0 &#183; sdk&#45;v0&#46;56&#46;0 &#40;&#35;3552&#41; &#40;PR &#35;3552&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
 
 ## 미확인
 - 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
-- Storybook 배포 관측 5f443ae &#183; 배치 2a2906a에서 재검증하지 않음
+- Storybook 배포 관측 5f443ae &#183; 배치 9ac4afd에서 재검증하지 않음
 
 ## 모델 초안
 - 작성 모델: claude&#45;opus&#45;5&#45;5
 - 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
 
-### VF 검토 용어의 상태 변경
-- 이전에는 VF 검토 용어가 &#39;검증 설계의 후보 용어 &#40;Candidate&#41;&#39; 절 아래에 있었고 ADR&#45;0181&#40;Candidate&#41;의 개념으로 표기됐습니다&#46; 이제는 별도 절 &#39;&#35;&#35;&#35;&#35; VF 검토 용어&#39;로 분리됐고 ADR&#45;0181&#40;Decided&#41;의 개념으로 표기됩니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 변경 전에는 후보 용어 절에 있었고&#44; 변경 후에는 별도 &#8216;VF 검토 용어&#8217; 절에서 ADR&#45;0181을 Decided로 표기한다&#46; ADR 본문은 제공되지 않았다&#46;
-- 이전 문장 &#39;정의는 ADR이 Decided가 될 때 확정한다&#39;는 삭제됐습니다&#46; 이제는 &#39;이름은 소유자가 확인했다&#40;2026&#45;12&#45;01&#41;&#39;만 남아 있습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 정의 확정 시점을 설명하던 문구가 삭제됐고&#44; 명칭에 대한 소유자 확인과 날짜는 남았다&#46;
-- 다음 용어에서 &#40;Candidate&#41; 표기가 제거됐습니다&#58; VF 검토 스냅샷&#44; VF 검토 항목&#44; VF 검토 항목 결정&#44; VF 후속 처리 요청&#44; 검토 묶음 적용&#46; 각 용어의 정의 문장은 이전과 같습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 열거한 다섯 용어에서 모두 Candidate 표기가 빠졌으며 정의 본문은 변경 전과 같다&#46;
-- ValidationIssue&#44; IssueOccurrence&#183;LinkedEvidence&#44; Round discussion&#183;Issue thread는 여전히 Candidate 절에 남아 있습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 열거한 세 항목은 변경 후에도 후보 용어 절에 남아 있고 각각 Candidate로 표기된다&#46;
+### VF 검토 용어
+- VF 검토 용어가 &#39;검증 설계의 후보 용어 &#40;Candidate&#41;&#39; 절에서 분리되어 별도 소절 &#39;VF 검토 용어&#39;로 옮겨졌다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 후 VF 검토 용어는 후보 용어 절에서 분리되어 별도 소절 &#12300;VF 검토 용어&#12301;에 놓인다&#46;
+- ADR&#45;0181의 상태 표기가 Candidate에서 Decided로 바뀌었고&#44; &#39;정의는 ADR이 Decided가 될 때 확정한다&#39;는 문구가 빠졌다&#46; 이름은 소유자 확인&#40;2026&#45;12&#45;01&#41;으로 유지된다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 용어집에서 ADR&#45;0181의 표기가 Candidate에서 Decided로 바뀌고 정의 확정 유보 문구가 삭제됐다&#46; 이름의 소유자 확인일은 2026&#45;12&#45;01로 유지됐다&#46; ADR 원문 상태는 확인되지 않았다&#46;
+- VF 검토 스냅샷&#44; VF 검토 항목&#44; VF 검토 항목 결정&#44; VF 후속 처리 요청&#44; 검토 묶음 적용 항목에서 &#39;&#40;Candidate&#41;&#39; 표기가 제거되었다&#46; 각 정의 본문은 그대로다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 열거한 다섯 항목의 제목에서만 &#96;&#40;Candidate&#41;&#96; 표기가 제거됐으며&#44; 각 정의 본문은 변경되지 않았다&#46;
+- 새 용어 &#39;VF &#40;검증 프레임워크&#41;&#39;가 추가되었다&#46; 사내 검증 엔진&#40;Validator&#41;의 한 구현으로&#44; 검증 작업자로서 검증 요청을 가져가 실행하고 병합한 결과를 VF 검토 스냅샷으로 제출하며&#44; 사람의 항목 결정은 플랫폼이 보관한다고 정의한다&#46; VF를 Validator 전체나 검증 요청 큐와 같은 이름으로 부르지 말라는 &#95;Avoid&#95; 항목이 있다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 신설된 VF 항목은 Validator의 한 구현&#44; 검증 요청 실행과 병합 결과 제출&#44; 플랫폼의 사람 결정 보관을 명시한다&#46; Validator 전체나 요청 큐와 혼용하지 말라는 항목도 있다&#46;
 
-### 신규 용어&#58; VF &#40;검증 프레임워크&#41;
-- 새 용어 &#39;VF&#39;&#40;검증 프레임워크&#41;가 추가됐습니다&#46; VF는 사내 검증 엔진&#40;Validator&#41;의 한 구현입니다&#46; 검증 작업자로서 검증 요청을 가져가 실행하고&#44; 병합한 결과를 VF 검토 스냅샷으로 제출합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 신설된 VF 항목은 VF를 Validator의 한 구현으로 정의하고&#44; 요청을 가져가 실행한 뒤 병합 결과를 검토 스냅샷으로 제출한다고 설명한다&#46;
-- 사람의 항목 결정은 플랫폼이 보관한다고 명시됩니다&#40;ADR&#45;0181&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 신설된 VF 항목에 사람의 항목 결정은 플랫폼이 보관한다고 명시하고 ADR&#45;0181을 인용한다&#46; 실제 저장 동작은 이 문구만으로 확인할 수 없다&#46;
-- Avoid 항목으로 &#39;VF를 Validator 전체나 검증 요청 큐와 같은 이름으로 부르는 것&#39;이 추가됐습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 신설된 VF 항목의 Avoid 문구는 VF를 Validator 전체나 검증 요청 큐와 같은 이름으로 부르지 않도록 한다&#46;
-
-### EquipmentID 형식 규정 추가
-- EquipmentID 정의에 형식 규정이 추가됐습니다&#46; 형식은 플랫폼 전체에서 영문&#183;숫자 1&#8211;10자 하나입니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: EquipmentID 정의에 플랫폼 공통 형식이 영문&#183;숫자 1&#8211;10자라는 문장이 추가됐다&#46; 실제 검증 동작은 확인되지 않는다&#46;
-- 이 형식의 근거로 &#96;&#64;&#8288;ap&#47;contracts&#96;의 &#96;EQUIPMENT&#95;ID&#95;PATTERN&#96;이 표기돼 있습니다&#40;소유자 2026&#45;12&#45;01&#44; &#35;3448&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="2a2906a2b524a21dc1d631f72dfc4d93dcae214a" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 추가 문장의 괄호에 &#96;&#64;&#8288;ap&#47;contracts&#96;의 &#96;EQUIPMENT&#95;ID&#95;PATTERN&#96;&#44; 소유자 확인 날짜&#44; &#35;3448이 표기돼 있다&#46; 상수 선언과 이슈 본문은 제공되지 않았다&#46;
+### EquipmentID 형식
+- EquipmentID 정의에 형식 규칙이 추가되었다&#58; 플랫폼 전체에서 영문&#183;숫자 1&#8211;10자 하나이며&#44; 근거로 &#96;&#64;&#8288;ap&#47;contracts&#96;의 &#96;EQUIPMENT&#95;ID&#95;PATTERN&#96;&#44; 소유자 결정 2026&#45;12&#45;01&#44; &#35;3448을 든다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9ac4afd145c9fe98e266a749da41c002672524d9" path="GLOSSARY.md" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: EquipmentID 정의에 플랫폼 공통 형식으로 영문&#183;숫자 1&#8211;10자가 추가됐고&#44; &#96;EQUIPMENT&#95;ID&#95;PATTERN&#96;&#44; 소유자 확인일&#44; &#35;3448이 인용됐다&#46; 실제 검증 동작은 이 문서만으로 확인되지 않는다&#46;
 
 ### 미확인
-- &#96;EQUIPMENT&#95;ID&#95;PATTERN&#96;의 실제 정규식은 제공된 소스에 없습니다&#46; 따라서 대소문자 구분이나 허용 문자의 세부 범위는 확인할 수 없습니다&#46;
-- 새 EquipmentID 형식을 기존 데이터나 mock 값이 모두 만족하는지&#44; 위반 시 어떻게 처리하는지&#40;거부&#44; 경고 등&#41;는 소스에서 확인할 수 없습니다&#46;
-- ADR&#45;0181 본문은 제공되지 않았습니다&#46; Decided로 바뀌면서 정의 외에 계약이 달라졌는지는 알 수 없습니다&#46;
-- VF 관련 타입&#44; API 경로&#44; 이벤트 이름은 용어집에 나오지 않습니다&#46; &#96;verdict&#95;revision&#96; 외의 필드 계약도 확인할 수 없습니다&#46;
-- ADR&#45;0181의 변경 전후 본문&#58; Candidate에서 Decided로 바뀐 범위와 용어 정의 외 계약 변경을 확인하는 데 필요하다&#46;
-- VF 검토 스냅샷 제출&#183;항목 결정&#183;후속 처리의 API 및 타입 계약과 플랫폼의 결정 저장 구현 또는 테스트&#46;
-- 해당 리비전에서 &#96;&#64;&#8288;ap&#47;contracts&#96;가 공개하는 &#96;EQUIPMENT&#95;ID&#95;PATTERN&#96;의 선언과 경계값 테스트&#44; 그리고 &#35;3448의 소유자 결정 기록&#46;
-- 기존 설비 데이터와 mock 값의 형식 적합성 검사 결과&#44; 그리고 형식 위반 시 각 입력 경로의 처리 동작을 보여 주는 검증 코드나 테스트&#46;
+- &#96;&#64;&#8288;ap&#47;contracts&#96;의 &#96;EQUIPMENT&#95;ID&#95;PATTERN&#96; 실제 정의&#40;대소문자 구분&#44; 정규식 형태 등&#41;와 서버&#183;클라이언트 검증에 적용되는지는 제공된 소스로 확인할 수 없다&#46;
+- 기존 데이터나 mock의 EquipmentID 중 새 형식&#40;영문&#183;숫자 1&#8211;10자&#41;에 맞지 않는 값이 있는지&#44; 마이그레이션이 필요한지는 알 수 없다&#46;
+- ADR&#45;0181 문서 자체가 Decided로 갱신되었는지와 그 결정 내용은 제공된 소스에 없다&#46;
+- VF 용어 확정이 API&#183;코드 식별자&#40;예&#58; &#96;verdict&#95;revision&#96;&#41; 변경을 동반하는지는 알 수 없다&#46;
+- 대상 리비전의 ADR&#45;0181 원문&#58; 실제 Decided 상태와 VF 검토 결정 내용&#46;
+- EquipmentID 형식에 관한 &#35;3448의 소유자 결정 원문&#46;
+- &#96;&#64;&#8288;ap&#47;contracts&#96;의 &#96;EQUIPMENT&#95;ID&#95;PATTERN&#96; 선언과 서버&#183;클라이언트 검증 코드 또는 테스트&#58; 허용 문자&#44; 대소문자 처리&#44; 적용 범위&#46;
+- 기존 데이터와 mock의 EquipmentID 형식 점검 결과 및 불일치 값이 있을 경우의 마이그레이션 계획&#46;
+- VF 관련 API 스키마와 코드 변경 내역&#58; &#96;verdict&#95;revision&#96; 등 식별자의 변경 여부&#46;
 
 </details>
