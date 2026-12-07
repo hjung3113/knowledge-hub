@@ -1,0 +1,114 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "제공된 endpoints.json의 base와 head를 비교하면, 명시된 configuration 엔드포인트 7개만 달라졌으며 나머지 정의는 동일합니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:30184beb1737d37f8a2061f6ef912ba421a110182c53edd1973069ed2c75e9bd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "7개 항목의 permission, requiresScope, kinds, mergeTimeDomain 선언과 export의 limits.maxRows 값은 그대로입니다. 이는 계약 선언에 대한 확인이며, 런타임 권한 집행을 검증한 것은 아닙니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:30184beb1737d37f8a2061f6ef912ba421a110182c53edd1973069ed2c75e9bd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "7개 모두 기존 time: apply를 유지하며 roomNames, line, prcGroup, condition, selection을 각각 apply로 추가했습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:30184beb1737d37f8a2061f6ef912ba421a110182c53edd1973069ed2c75e9bd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "base에서는 7개 configuration 항목에 requiredAnyContext가 없었고, head에서는 기존 hwTime.* 항목과 동일한 5개 키의 목록이 추가되었습니다. 런타임 검증 방식은 이 선언만으로 확인할 수 없습니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:30184beb1737d37f8a2061f6ef912ba421a110182c53edd1973069ed2c75e9bd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "명시된 5개 항목의 paramKeys에서 eq만 삭제되었으며, 나머지 키와 상대 순서는 그대로입니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:30184beb1737d37f8a2061f6ef912ba421a110182c53edd1973069ed2c75e9bd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "portal-endpoints"
+      ],
+      "note": "lending의 paramKeys는 [itemId]로 줄었고, history의 [itemId, equipment]는 그대로입니다.",
+      "doc_id": "data-apis",
+      "bundle_id": "data-apis-index",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:30184beb1737d37f8a2061f6ef912ba421a110182c53edd1973069ed2c75e9bd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "configuration 요청의 requiredAnyContext 검증 위치와 누락 시 응답 상태 코드·본문을 확인할 수 있는 서버 코드 또는 통합 테스트.",
+    "기존 호출자가 제거된 eq 또는 lending의 equipment를 계속 보낼 때 서버가 이를 무시하는지, 거부하는지, 호환 처리하는지 확인할 수 있는 요청 파서 또는 테스트.",
+    "기존 장비 지정이 selection 등 새 컨텍스트로 대체되는지 보여 주는 마이그레이션 안내 또는 클라이언트 호출 코드의 전후 비교.",
+    "history에서는 equipment를 유지하고 lending에서는 제거한 이유를 설명하는 설계 문서 또는 변경 기록.",
+    "계약 변경에 대응하는 서버 핸들러와 SDK·클라이언트 구현의 변경 여부를 확인할 수 있는 소스 전후 비교.",
+    "이번 변경과의 관련성을 판단할 수 있는 apps/platform-api/docs/04-database-and-migrations.md의 대상 리비전 본문. 제공된 것은 위치 정보뿐입니다."
+  ]
+}

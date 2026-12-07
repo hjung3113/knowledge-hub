@@ -1,0 +1,188 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l32-l62",
+        "detail-drawer-props"
+      ],
+      "note": "변경 전후 타입 선언을 비교하면 `returnFocus`와 `isInList` 사이에 선택적 `reveal?: unknown`이 추가됐다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l32-l62",
+        "detail-drawer-props"
+      ],
+      "note": "두 발췌문의 JSDoc이 슬롯을 다시 앞에 표시하는 조건과 이미 앞에 있을 때 동작하지 않는다는 설명을 뒷받침한다. 실제 슬롯 동작을 검증한 것은 아니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l61-l77",
+        "detail-drawer-slot-handoff",
+        "git-detaildrawer-l62-l98"
+      ],
+      "note": "기존에는 `paneId == null`이고 `closeOnSuperseded`가 거짓일 때 `undefined`를 넘겼다. 변경 후에는 같은 조건에서도 `reveal`만 담긴 객체를 넘긴다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l61-l77",
+        "detail-drawer-slot-handoff"
+      ],
+      "note": "해당 분기의 `localExpansion`과 `scope` 값 및 `onSuperseded` 본문은 그대로이며, 콜백 인자에 `{ sameScope: boolean }` 타입 주석이 추가됐다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-l62-l98",
+        "detail-drawer-slot-handoff"
+      ],
+      "note": "복귀 시 두 플래그를 초기화하는 코드, `useCloseOnPaneChange` 호출과 함수 본문, `useSurfacePaused` 호출 및 포털 렌더링 표현식이 변경 전후 동일하다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "prop-detaildrawer-isinlist",
+        "prop-detaildrawer-listfocusref",
+        "prop-detaildrawer-onlistleave",
+        "prop-detaildrawer-identity",
+        "prop-detaildrawer-copypage",
+        "prop-detaildrawer-fullpagehref",
+        "prop-detaildrawer-titlelines",
+        "prop-detaildrawer-subtitle",
+        "prop-detaildrawer-headeractions",
+        "prop-detaildrawer-context",
+        "prop-detaildrawer-footer",
+        "prop-detaildrawer-onclose",
+        "prop-detaildrawer-tab",
+        "prop-detaildrawer-ontabchange",
+        "prop-detaildrawer-ontabrecover",
+        "prop-detaildrawer-id",
+        "prop-detaildrawer-missing",
+        "prop-detaildrawer-title",
+        "prop-detaildrawer-tabs"
+      ],
+      "note": "열거된 19개 항목의 선언 위치와 해당 분기의 줄 번호가 각각 2줄씩 밀렸다. 타입, 선택 여부, 제공된 JSDoc, 분기별 상태는 그대로다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "git-detaildrawer-stories-l47-l48"
+      ],
+      "note": "`Missing`이 렌더링하는 `DetailDrawer`의 `id` 값이 `EQ-0999`에서 `EQ0999`로 바뀌었다. Storybook의 스토리 식별자 변경을 뜻하지는 않는다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "git-objectrow-stories-l14-l31",
+        "git-objectrow-stories-l33-l41"
+      ],
+      "note": "기본 `args.id`와 `List`의 `useState` 초기값이 모두 `EQ-0207`에서 `EQ0207`로 바뀌었다. `EQUIPMENT` 데이터와의 일치 여부는 확인할 수 없다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "git-callout-stories-l9-l22"
+      ],
+      "note": "`Default` 스토리가 사용하는 기본 `children` 문구에서 설비 ID가 `EQ-0207`에서 `EQ0207`로 바뀌었다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:acd87229ef262dc8c6329ac5c5d6a0799992a9e0c637f5f20c0b28a99f93dca5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`reveal` 값의 비교 방식과 슬롯 재표시 동작, `undefined`와 `{ reveal: undefined }`의 등록 동작 차이를 확인할 수 있는 `useDetailPanelSlot` 구현 및 테스트.",
+    "`reveal`의 별도 prop 메타데이터, 실제 사용 예시 스토리, 그리고 `FeatureDetailDrawer`나 `FindingDrawer` 등에서 이 값을 전달하는지 확인할 수 있는 호출부 소스.",
+    "`ObjectRow`의 `List`가 읽는 `EQUIPMENT`의 실제 `id` 값과 하이픈 제거가 공통 ID 규약 변경인지 확인할 수 있는 규약 문서 또는 변경 기록.",
+    "예시 데이터 ID 변경과 별개로 Storybook 스토리 식별자 변경 여부를 비교할 수 있는 두 리비전의 빌드 산출물 `index.json` 본문."
+  ]
+}

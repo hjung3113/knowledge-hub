@@ -1,0 +1,69 @@
+{
+  "doc_id": "data-apis",
+  "bundle_id": "data-apis-index",
+  "title": "데이터 API 엔드포인트 계약 변경 요약: configuration 엔드포인트 컨텍스트 확장 및 파라미터 정리",
+  "status": "draft",
+  "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+  "sections": [
+    {
+      "heading": "변경 범위",
+      "claims": [
+        {
+          "text": "이번 변경은 packages/sdk/contract-schemas/endpoints.json에서 menuId가 \"configuration\"인 엔드포인트 7개(configuration.detail, configuration.export, configuration.history, configuration.lending, configuration.pivot, configuration.tree, configuration.tree-navigation)에 한정됩니다. 발췌에서 확인한 다른 엔드포인트 정의는 base와 head가 동일합니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "7개 configuration 엔드포인트의 permission(analytics:view), requiresScope(true), kinds([collection, coverage]), mergeTimeDomain(false) 값은 변경되지 않았습니다. configuration.export의 limits.maxRows(10000)도 그대로입니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "context 확장",
+      "claims": [
+        {
+          "text": "7개 configuration 엔드포인트의 context가 base의 {time: apply}에서 head의 {time, roomNames, line, prcGroup, condition, selection: 모두 apply}로 확장되었습니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "7개 configuration 엔드포인트에 requiredAnyContext [roomNames, line, prcGroup, condition, selection]가 새로 추가되었습니다. base에는 이 필드가 없었습니다. 같은 구성은 hwTime.* 엔드포인트에서 이미 사용 중입니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "paramKeys 변경",
+      "claims": [
+        {
+          "text": "configuration.detail, configuration.export, configuration.pivot, configuration.tree, configuration.tree-navigation의 paramKeys에서 \"eq\"가 제거되었습니다. 나머지 키와 순서는 유지됩니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        },
+        {
+          "text": "configuration.lending의 paramKeys가 [itemId, equipment]에서 [itemId]로 줄어 \"equipment\"가 제거되었습니다. configuration.history는 [itemId, equipment]를 그대로 유지합니다.",
+          "source_refs": [
+            "portal-endpoints"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "requiredAnyContext가 런타임에서 어떻게 강제되는지(검증 위치, 실패 시 응답 형태)는 제공된 발췌만으로는 알 수 없습니다.",
+    "제거된 \"eq\"·\"equipment\" 파라미터를 기존 호출자가 계속 보낼 때 무시되는지, 거부되는지는 확인되지 않습니다.",
+    "장비 지정이 새 context(selection 등)로 대체되었는지는 발췌에 명시되어 있지 않습니다.",
+    "configuration.history는 \"equipment\"를 유지하고 configuration.lending에서는 제거된 이유를 소스에서 확인할 수 없습니다.",
+    "이 변경에 대응하는 서버 핸들러나 클라이언트 코드 수정 여부는 제공된 소스에 포함되어 있지 않습니다.",
+    "portal-db-guide(apps/platform-api/docs/04-database-and-migrations.md)는 위치 정보만 제공되어 내용과 이번 변경의 관련성을 판단할 수 없습니다."
+  ],
+  "review_required": true
+}

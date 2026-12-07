@@ -1,0 +1,96 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "database-inventory-migrations"
+      ],
+      "note": "저널 전후 본문에서 기존 0000~0149 항목은 그대로이며, idx 150에 `0150_vf_review_item_waiting_since`가 version \"7\", breakpoints true로 추가됐습니다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:b0bb1e165dfdd71c828d899afcbe4d9bb8601ea206b8bacc209e7b1e66b7e0b4",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "database-10"
+      ],
+      "note": "Drizzle 스키마에 `waitingSince: timestamp('waiting_since', { withTimezone: true })`가 추가됐으며, 기본값이나 NOT NULL은 선언되지 않았습니다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:b0bb1e165dfdd71c828d899afcbe4d9bb8601ea206b8bacc209e7b1e66b7e0b4",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "database-10"
+      ],
+      "note": "주석은 Drizzle ORM 0.38의 INCLUDE 미지원으로 해당 인덱스를 0150 SQL에 둔다고 설명합니다. Drizzle 인덱스 선언은 없으며, 실제 SQL 정의와 버전 지원 범위는 이 출처만으로 독립 확인되지 않습니다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:b0bb1e165dfdd71c828d899afcbe4d9bb8601ea206b8bacc209e7b1e66b7e0b4",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "database-10"
+      ],
+      "note": "전후 스키마에서 기본 키, 스냅샷 외래 키, ordinal 유니크 제약, bounds/kinds/digests CHECK 선언은 동일합니다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:b0bb1e165dfdd71c828d899afcbe4d9bb8601ea206b8bacc209e7b1e66b7e0b4",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "database-10"
+      ],
+      "note": "`self_approved` 설명의 ‘검증 요청’이 ‘검증 실행 요청’으로 바뀌었으며, `gate_decision` 테이블 선언과 제약은 동일합니다.",
+      "doc_id": "server-data/database",
+      "bundle_id": "database",
+      "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+      "proposal_hash": "sha256:b0bb1e165dfdd71c828d899afcbe4d9bb8601ea206b8bacc209e7b1e66b7e0b4",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "0150 마이그레이션 SQL 원문: `waiting_since`의 실제 DDL과 `vf_review_item_waiting_idx`의 키, INCLUDE 컬럼, 부분 인덱스 조건 확인에 필요합니다.",
+    "Drizzle ORM 설치 버전을 확인할 잠금 파일과 해당 버전의 인덱스 API 원문: INCLUDE 미지원 설명을 독립 검증하는 데 필요합니다.",
+    "기존 행 백필 SQL 또는 작업 코드와 `waiting_since`를 설정·갱신하는 쓰기 경로 및 호출 주체를 보여 주는 코드가 필요합니다.",
+    "`waiting_since` 조회 코드와 API 응답 스키마, 런타임 DB 역할의 GRANT·REVOKE 변경 내역이 필요합니다.",
+    "대상 환경의 마이그레이션 적용 기록과 0150 관련 테스트 실행 결과가 필요합니다."
+  ]
+}

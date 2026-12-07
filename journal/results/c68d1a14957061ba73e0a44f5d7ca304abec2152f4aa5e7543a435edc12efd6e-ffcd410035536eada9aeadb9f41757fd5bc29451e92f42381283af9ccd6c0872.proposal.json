@@ -1,0 +1,61 @@
+{
+  "doc_id": "server-data/database",
+  "bundle_id": "database",
+  "title": "데이터베이스 변경 요약: vf_review_item waiting_since 추가",
+  "status": "draft",
+  "source_revision": "51b817080f74938004287f19e8ae42759f77e10f",
+  "sections": [
+    {
+      "heading": "마이그레이션 저널",
+      "claims": [
+        {
+          "text": "마이그레이션 저널에 idx 150, 태그 `0150_vf_review_item_waiting_since` 항목이 추가되었습니다(version \"7\", breakpoints true). 기존 0000~0149 항목은 그대로 유지됩니다.",
+          "source_refs": [
+            "database-inventory-migrations"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "log_lifecycle.vf_review_item 스키마 변경",
+      "claims": [
+        {
+          "text": "`vf_review_item` 테이블에 nullable 컬럼 `waiting_since`(timestamp with time zone, Drizzle 필드명 `waitingSince`)가 추가되었습니다. 기본값이나 NOT NULL 제약은 선언되지 않았습니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "스키마 주석에 따르면 INCLUDE 컬럼을 가진 커버링 인덱스 `vf_review_item_waiting_idx`는 drizzle-orm 0.38이 지원하지 않아 SQL 전용으로 마이그레이션 0150에 정의됩니다. 따라서 Drizzle 스키마 파일에는 해당 인덱스 정의가 없습니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        },
+        {
+          "text": "기존 `vf_review_item`의 기본 키, snapshot FK, ordinal 유니크 제약, bounds/kinds/digests CHECK 제약은 변경되지 않았습니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "주석 변경",
+      "claims": [
+        {
+          "text": "gate_decision 정의 위 주석에서 self_approved 판정 기준 문구가 '검증 요청'에서 '검증 실행 요청'으로 바뀌었습니다. 테이블 정의와 제약 조건 자체는 변경되지 않았습니다.",
+          "source_refs": [
+            "database-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "마이그레이션 0150 SQL 파일 본문이 제공되지 않아 `vf_review_item_waiting_idx`의 키 컬럼, INCLUDE 컬럼, 부분 인덱스 조건 여부를 확인할 수 없습니다.",
+    "기존 행에 대한 `waiting_since` 백필 여부와 값 설정 규칙(어떤 시점에 누가 기록하는지)은 제공된 소스로 확인할 수 없습니다.",
+    "`waiting_since`를 읽거나 쓰는 애플리케이션 코드, API 응답 필드, 런타임 역할 권한(GRANT) 변경 여부는 알 수 없습니다.",
+    "해당 마이그레이션이 실제 환경에 적용되었는지, 테스트로 검증되었는지는 소스만으로 판단할 수 없습니다."
+  ],
+  "review_required": true
+}
