@@ -1,0 +1,114 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "변경 후 호출은 항상 옵션 객체를 넘기며, `props.reveal`이 `undefined`여도 객체에 `reveal` 필드가 포함됩니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "5bd82a444d43c8cb7efaeec39b04ef0caacf4630",
+      "proposal_hash": "sha256:16a2e5287f2ae623ff8dc60b5bf96fb0093d5a8e3d718dbc6cfc0ed7227c4f1f",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "`paneId`가 없고 `closeOnSuperseded`가 설정되지 않으면 이전에는 `undefined`를, 변경 후에는 `{ reveal: props.reveal }`을 넘깁니다. 두 입력의 동작이 같은지는 이 코드만으로 확인할 수 없습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "5bd82a444d43c8cb7efaeec39b04ef0caacf4630",
+      "proposal_hash": "sha256:16a2e5287f2ae623ff8dc60b5bf96fb0093d5a8e3d718dbc6cfc0ed7227c4f1f",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "세 옵션을 추가하는 조건은 이전과 같지만, `closeOnSuperseded`를 `false`로 명시한 것은 조건을 충족하지 않습니다.",
+      "suggested_correction": "`paneId != null`이거나 `props.closeOnSuperseded`가 참으로 평가되면, 이전과 같은 `localExpansion`, `scope`, `onSuperseded` 옵션을 `reveal`과 함께 전달합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "5bd82a444d43c8cb7efaeec39b04ef0caacf4630",
+      "proposal_hash": "sha256:16a2e5287f2ae623ff8dc60b5bf96fb0093d5a8e3d718dbc6cfc0ed7227c4f1f",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "콜백 인자에 `{ sameScope: boolean }` 타입 주석이 추가됐으며, 플래그 대입과 `closeLatest.current()` 호출 분기는 그대로입니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "5bd82a444d43c8cb7efaeec39b04ef0caacf4630",
+      "proposal_hash": "sha256:16a2e5287f2ae623ff8dc60b5bf96fb0093d5a8e3d718dbc6cfc0ed7227c4f1f",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "플래그 초기화 효과, `useCloseOnPaneChange` 호출, `useSurfacePaused` 및 포털 렌더링 코드는 두 발췌문에서 동일합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "5bd82a444d43c8cb7efaeec39b04ef0caacf4630",
+      "proposal_hash": "sha256:16a2e5287f2ae623ff8dc60b5bf96fb0093d5a8e3d718dbc6cfc0ed7227c4f1f",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 5,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "변경 전후 로케이터는 각각 L64–L88과 L68–L92로, 함수 범위의 시작과 끝이 모두 4줄 뒤로 이동했습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "5bd82a444d43c8cb7efaeec39b04ef0caacf4630",
+      "proposal_hash": "sha256:16a2e5287f2ae623ff8dc60b5bf96fb0093d5a8e3d718dbc6cfc0ed7227c4f1f",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`DetailDrawerProps`의 `reveal` 선언과 타입, 기본값 및 의미를 확인할 수 있는 정의나 문서.",
+    "`useDetailPanelSlot`의 `reveal` 처리와 `undefined` 대신 `scope` 없는 옵션 객체를 받았을 때의 동작을 확인할 수 있는 구현 또는 테스트.",
+    "`FindingDrawer`와 `FeatureDetailDrawer`에서 `reveal`을 전달하는지 확인할 호출부 원문과, 변경이 Finding 화면에 미치는 영향을 확인할 테스트 또는 실행 결과.",
+    "함수 시작 줄 번호가 4줄 뒤로 이동한 이유를 확인할 수 있는 파일 앞부분의 변경 전후 diff.",
+    "이번 변경과 관련된 테스트 및 Storybook 스토리의 갱신 여부를 확인할 수 있는 전체 변경 파일 목록과 해당 diff."
+  ]
+}
