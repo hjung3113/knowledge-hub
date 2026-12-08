@@ -1,0 +1,145 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "DetailDrawer 슬롯 인계·포커스 복귀 변경 및 스토리 예시 ID 정리",
+  "status": "draft",
+  "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+  "sections": [
+    {
+      "heading": "DetailDrawer props 계약",
+      "claims": [
+        {
+          "text": "선택 prop `reveal?: unknown`이 추가되었다. JSDoc에 따르면 다른 drawer가 슬롯을 점유하고 있을 때 값이 바뀌면 이 detail을 다시 앞으로 가져오고, 이미 앞에 있으면 아무 일도 하지 않는다(#3662).",
+          "source_refs": [
+            "detail-drawer-props",
+            "git-detaildrawer-l32-l62"
+          ]
+        },
+        {
+          "text": "`returnFocusRef`에 JSDoc이 추가되었다. opener를 사용할 수 없게 되면 drawer가 닫힐 때 ref를 다시 확인한다고 명시한다.",
+          "source_refs": [
+            "prop-detaildrawer-returnfocusref",
+            "detail-drawer-props"
+          ]
+        },
+        {
+          "text": "기존 prop의 이름, 타입, optional 여부는 바뀌지 않았다. 선언 위치만 아래로 이동했다(예: `closeOnSuperseded` L36→L37, `tabs`/`title`/`id`/`missing` L59→L63).",
+          "source_refs": [
+            "prop-detaildrawer-closeonsuperseded",
+            "prop-detaildrawer-tabs",
+            "prop-detaildrawer-title",
+            "prop-detaildrawer-id",
+            "prop-detaildrawer-missing",
+            "prop-detaildrawer-onclose"
+          ]
+        },
+        {
+          "text": "닫기 버튼 초기 포커스 로직이 `focusInitialClose` 헬퍼로 분리되었다. 이 헬퍼는 `data-detail-initial-focus` 속성을 잠시 붙여 둔 채 포커스를 준 뒤 속성을 제거한다.",
+          "source_refs": [
+            "detail-drawer-props",
+            "git-detaildrawer-l140-l150"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "슬롯 등록과 superseded 처리",
+      "claims": [
+        {
+          "text": "이전에는 `paneId`가 없고 `closeOnSuperseded`도 없으면 `useDetailPanelSlot`에 `undefined`를 넘겼다. 이제는 항상 옵션 객체(`reveal`, `localExpansion`, `scope`, `onSuperseded`)를 넘긴다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "detail-drawer-slot-handoff"
+          ]
+        },
+        {
+          "text": "superseded 시 자동으로 닫는 조건이 `closeOnSuperseded || !sameScope`에서 `closeOnSuperseded || (paneId != null && !sameScope)`로 바뀌었다. pane에 속하지 않은 drawer는 opt-in하지 않는 한 닫히지 않고 handoff 상태로 처리된다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "detail-drawer-slot-handoff"
+          ]
+        },
+        {
+          "text": "`DetailContent`가 portal host 요소를 `host` prop으로 전달받도록 내부 시그니처가 확장되었다.",
+          "source_refs": [
+            "detail-drawer-content-defaults",
+            "git-detaildrawer-l62-l98"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "포커스 복귀 라이프사이클",
+      "claims": [
+        {
+          "text": "요소 사용 가능 여부 판정에 `:disabled` 조상 제외 조건이 추가되었다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "`restoreFocus`의 복귀 순서가 바뀌었다. `returnFocus()`가 실패하면 opener, `returnFocusRef.current`, 인계받은 destination 닫기 버튼, `pageFallbackTarget` 기반 fallback, `detailFocusFallback(null, …)` 순으로 시도한다. 이전에는 `detailFocusFallback(opener, …)` 하나만 사용했다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "마운트 시 host에 취소 가능한 `platform:detail-claim-focus-return` 이벤트를 dispatch한다. 인계를 받은 경우(`received`)에는 닫기 버튼으로 포커스를 가져가지 않는다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "정리(cleanup) 시 명시적 복귀 대상이 있고 `removed.current`가 참이면 host에 `platform:detail-offer-focus-return` 이벤트를 destination과 함께 dispatch한다.",
+          "source_refs": [
+            "detail-drawer-focus-restoration",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "지연 복귀 `setTimeout`을 `pendingRestoreTimer`에 보관하고 effect가 다시 실행될 때 해제한다. overlay/확장 지연과 명시적 복귀가 같은 타이머 경로를 사용한다. effect 의존성에 `host`가 추가되었다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "탭 렌더링",
+      "claims": [
+        {
+          "text": "잘못된 탭 판정은 `invalidTab`, 단일 탭 분기는 `onlyTab`, 첫 탭 접근은 `itemAt(tabs, 0)`을 사용하도록 바뀌었다. 렌더링되는 마크업 구조와 클래스는 동일하다.",
+          "source_refs": [
+            "git-detaildrawer-l233-l247"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Storybook 예시 데이터",
+      "claims": [
+        {
+          "text": "스토리 예시 ID 표기가 하이픈 없는 형식으로 바뀌었다: DetailDrawer Missing `EQ-0999`→`EQ0999`, ObjectRow args·List 초기값 `EQ-0207`→`EQ0207`, Callout 본문 `EQ-0207`→`EQ0207`.",
+          "source_refs": [
+            "git-detaildrawer-stories-l47-l48",
+            "git-objectrow-stories-l14-l31",
+            "git-objectrow-stories-l33-l41",
+            "git-callout-stories-l9-l22"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`invalidTab`, `onlyTab`, `itemAt`의 정의가 제공된 발췌에 없어 탭 판정 동작이 이전과 완전히 동일한지 확인할 수 없음",
+    "`pageFallbackTarget`, `receivedHandover`, `removed`, `pendingRestoreTimer`의 정의와 초기값이 발췌에 없음",
+    "`useDetailPanelSlot`이 `reveal` 옵션과, 항상 전달되는 옵션 객체(특히 paneId 없는 drawer)를 어떻게 처리하는지 발췌만으로 알 수 없음",
+    "`platform:detail-claim-focus-return` / `platform:detail-offer-focus-return` 이벤트를 슬롯 측에서 처리하는 로직이 발췌에 없음",
+    "pane 밖 drawer의 superseded 처리 변경이 기존 소비자(FeatureDetailDrawer, FindingDrawer 등)에 미치는 영향은 확인되지 않음",
+    "예시 ID 변경이 Storybook story ID나 index.json 항목에 영향을 주는지 알 수 없음",
+    "관련 테스트 파일의 내용은 변경 발췌에 포함되지 않아 테스트 커버리지 변화를 판단할 수 없음"
+  ],
+  "review_required": true
+}

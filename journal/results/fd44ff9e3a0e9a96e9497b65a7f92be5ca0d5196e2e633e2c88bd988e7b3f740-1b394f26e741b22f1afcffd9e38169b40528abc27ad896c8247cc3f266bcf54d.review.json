@@ -1,0 +1,233 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 전후 용어집에서 «검증 요청»이 «검증 실행 요청»으로 바뀌고, 두 코드 식별자는 그대로다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경본은 «검증 요청»을 옛 이름으로 분류하고 메뉴·화면 표기로 «검증 실행 요청»을 지정한다. 실제 화면 반영을 보여 주는 근거는 아니다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "Round, 검증 작업자, 회귀 실행, VF 검토 용어 및 Relationships 절의 관련 문장에서 새 명칭을 확인했다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경본은 한국어·영어·코드 표기를 모두 싣고, 2026-12-07 소유자 결정은 한국어 이름에만 적용된다고 기록한다. 항목은 Candidate로 남아 있다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "공식 결함 확정 시점은 계속 Open이며, 기존 구분 대상에 로그 검증 항목(VF 검토 항목)이 추가됐다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "후보 용어 절 서두는 사람 등록 항목의 한국어 이름만 예외로 두고 다른 후보와 남은 설계 질문은 후보 상태로 유지한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "별도 소절 신설, 용어집에 인용된 ADR-0181의 Decided 표기, 다섯 항목의 Candidate 표시 제거를 확인했다. ADR 원문은 제공되지 않았다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 VF 정의는 Validator의 한 구현으로서 요청을 실행하고 병합 결과를 제출한다고 설명하며, 사람의 항목 결정은 플랫폼이 보관한다고 명시한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "두 화면명, Round 상세의 항목 표기, 두 권한의 표시 이름과 내부 식별자 유지 방침이 용어집에 명시돼 있다. 실제 화면 등록이나 권한 부여·집행은 확인할 수 없다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경본은 플랫폼 공통 형식을 영문·숫자 1–10자로 명시하고 `EQUIPMENT_ID_PATTERN`, 소유자 결정일 및 #3448을 인용한다. 정규식과 실제 적용 범위는 확인할 수 없다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 항목에 두 속성명, 한 줄 배치, 이동할 페이지가 없을 때의 숨김, 기본값 `false`, 다른 세 가지 용례와의 구분이 명시돼 있다. 공개 타입과 구현은 제공되지 않았다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 항목은 표면 전환 중 입력과 열린 대화상자를 보존하는 임시 인라인 상태를 설명하고, 명시적으로 고정한 편집기 및 자동 고정과 구분한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경본은 `minimize.summary`가 표시되는 곳과 위로 접은 패널이 남는 곳을 모두 «위쪽 칩 줄»로 바꿔 설명한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:8aa7869c46e6bd5e5abf6d31d56c2f5213a2e913a1686e6b8269230a80b299de",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "ADR-0181의 상태 변경 이력과 결정 본문, 그리고 2026-12-07 소유자가 «사람 등록 항목»의 한국어 이름과 로그 검증 화면 명칭을 확정한 원문 기록.",
+    "대상 리비전의 메뉴 등록·번역 리소스·Round 상세 화면 소스 및 저장소 전체의 옛 명칭 검색 결과. 새 화면 문구 적용과 «검증 요청» 잔존 여부를 확인하는 데 필요하다.",
+    "VF 권한 두 개의 표시 이름과 ID를 담은 권한 등록부, 실제 권한 검사 코드, API·DB·코드 식별자의 변경 전후 자료.",
+    "`@ap/contracts`의 `EQUIPMENT_ID_PATTERN` 실제 정의, #3448 결정 원문, 검증 적용 지점 및 기존 EquipmentID 데이터 호환성 검사 결과.",
+    "Components §15와 `PlatformDataTable` 공개 타입·렌더링 테스트. `compact`·`compactDescription` 제공 버전, 기본값, 페이지 이동 줄 숨김을 확인하는 데 필요하다.",
+    "06 §12.2와 편집기·패널 구현 및 회귀 테스트. 표면 전환 시 입력·대화상자 보존, 자동 고정 방지, 접힌 패널의 위쪽 칩 줄 표시를 확인하는 데 필요하다."
+  ]
+}

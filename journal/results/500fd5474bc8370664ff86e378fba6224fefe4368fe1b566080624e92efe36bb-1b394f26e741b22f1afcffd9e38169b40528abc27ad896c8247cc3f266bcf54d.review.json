@@ -1,0 +1,150 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "이전 호출은 조건에 따라 옵션 객체 또는 undefined를 넘겼고, 변경 후 호출은 항상 객체를 넘깁니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:16fa46d3167f76b5b06376367f04263742e4b2e751a9f32de72b269982db60dd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "옵션에 reveal: props.reveal이 추가됐고, localExpansion과 scope의 값 표현식은 그대로입니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:16fa46d3167f76b5b06376367f04263742e4b2e751a9f32de72b269982db60dd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "변경 후 콜백의 구조 분해 인자에 { sameScope: boolean } 타입 주석이 명시돼 있습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:16fa46d3167f76b5b06376367f04263742e4b2e751a9f32de72b269982db60dd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "콜백 내부의 닫힘 조건에서 !sameScope에 paneId != null 조건이 추가됐습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:16fa46d3167f76b5b06376367f04263742e4b2e751a9f32de72b269982db60dd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "콜백이 호출됐을 때의 분기는 확인되지만, paneId가 없는 드로어가 다른 scope에 대체될 때 훅이 실제로 콜백을 호출하는지는 확인되지 않습니다.",
+      "suggested_correction": "변경 후 paneId가 없고 closeOnSuperseded가 참이 아닌 상태에서 onSuperseded가 호출되면, 콜백은 onClose를 호출하지 않고 handedOff.current를 true로 설정합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:16fa46d3167f76b5b06376367f04263742e4b2e751a9f32de72b269982db60dd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "콜백의 superseded.current 설정과, host가 있고 handedOff가 참일 때 두 플래그를 초기화하는 효과가 유지됩니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:16fa46d3167f76b5b06376367f04263742e4b2e751a9f32de72b269982db60dd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "DetailContent 호출에 host={host}가 추가됐고 superseded와 opener 전달은 유지됩니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:16fa46d3167f76b5b06376367f04263742e4b2e751a9f32de72b269982db60dd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "두 발췌의 줄 범위는 확인되지만, 함수 앞쪽에서 코드가 바뀌었는지 아니면 주석이나 공백만 바뀌었는지는 확인되지 않습니다.",
+      "suggested_correction": "함수의 발췌 범위는 기준 리비전의 L64–L88에서 변경 리비전의 L75–L104로 달라졌습니다. 함수 앞부분의 변경 내역은 제공되지 않았습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "0a6051e077eefd761f72fbc06b48ad62584e07fa",
+      "proposal_hash": "sha256:16fa46d3167f76b5b06376367f04263742e4b2e751a9f32de72b269982db60dd",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "reveal의 타입과 기본값을 확인할 수 있는 DetailDrawerProps 선언 및 관련 문서.",
+    "reveal 처리, undefined와 옵션 객체의 차이, paneId가 없는 경우의 onSuperseded 호출 조건을 보여 주는 useDetailPanelSlot 구현 또는 테스트.",
+    "새 host prop의 타입과 사용처를 확인할 수 있는 DetailContent 선언 및 구현.",
+    "함수 시작 줄이 달라진 이유를 확인할 수 있는 두 리비전의 함수 시작 전 구간 또는 해당 diff.",
+    "FindingDrawer와 FeatureDetailDrawer에서 DetailDrawer까지의 호출 경로 및 paneId를 제공하는 호스트 구성.",
+    "대상 리비전의 Storybook 인덱스와 슬롯 대체·복귀 동작을 검증하는 테스트 본문 및 실행 결과."
+  ]
+}
