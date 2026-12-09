@@ -1,9 +1,12 @@
 """Validate the deterministic docs overlay before any paid calls."""
 
 import argparse
+import io
 import os
 import subprocess
 import sys
+import tarfile
+import tempfile
 from pathlib import Path
 
 from automation.render import one_line
@@ -11,8 +14,12 @@ from automation.sync.artifacts import check_location
 from automation.sync.hub_git import hub_git
 from automation.sync.publish import TREE_GATES, Runner, artifact_files, write_projected_file
 
+# Untracked installs the validators need (the MDX parser in apps/docs).
+NODE_DEPENDENCIES = (Path("apps/docs/node_modules"),)
+
 
 def pregate(run_dir, root):
+    """Apply the proposed tree to a disposable projection of the Hub HEAD and run the tree gates there."""
     impact, files, removals = artifact_files(run_dir.absolute())
     if impact["decision"] != "publish":
         return 0
@@ -22,49 +29,43 @@ def pregate(run_dir, root):
         raise ValueError("Hub root must be a git checkout root")
     if hub_git(root, "status", "--porcelain", "--untracked-files=all").stdout:
         raise ValueError("pregate requires a clean git checkout")
-    for relative in sorted(files.keys() | removals):
-        check_location(root / relative, allow_missing=True)
-    # Refuse before changing anything, so a refused run leaves every path as it was.
     refuse_ignored(root, sorted(files))
-    # Mirror publish.stage_tree: remove only tracked paths; the publisher's `git add` refuses an ignored target.
-    for relative in sorted(removals):
-        if hub_git(root, "ls-files", "--", relative.as_posix()).stdout:
-            (root / relative).unlink()
-    for relative, data in sorted(files.items()):
-        write_projected_file(root / relative, data)
-    env = Runner.gate_env()
-    for _, command, directory in TREE_GATES:
-        result = subprocess.run(command, cwd=root / directory, env=env, check=False)
-        if result.returncode:
-            return result.returncode
+    with tempfile.TemporaryDirectory(prefix="hub-pregate-") as temporary:
+        # The projection holds only tracked files, so the overlay can never replace local or ignored bytes.
+        project = Path(temporary).resolve() / "hub"
+        archive = subprocess.run(["git", "archive", "--format=tar", "HEAD"], cwd=root, check=True,
+                                 capture_output=True).stdout
+        with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+            tar.extractall(project, filter="data")
+        for relative in sorted(files.keys() | removals):
+            check_location(project / relative, allow_missing=True)
+        # Mirror publish.stage_tree: tracked removals, then the projected files.
+        for relative in sorted(removals):
+            (project / relative).unlink(missing_ok=True)
+        for relative, data in sorted(files.items()):
+            write_projected_file(project / relative, data)
+        for relative in NODE_DEPENDENCIES:
+            if (root / relative).is_dir():
+                (project / relative).symlink_to(root / relative, target_is_directory=True)
+        env = Runner.gate_env()
+        for _, command, directory in TREE_GATES:
+            result = subprocess.run(command, cwd=project / directory, env=env, check=False)
+            if result.returncode:
+                return result.returncode
     return 0
 
 
 def refuse_ignored(root, targets):
-    """Refuse an overlay target that would replace an untracked file or that Git would not add."""
-    paths = [relative.as_posix() for relative in targets]
-    parents = sorted({relative.parent.as_posix() for relative in targets})
-    tracked = set(hub_git(root, "ls-files", "-z", "--", *parents).stdout.split("\0"))
-    refused = set()
-    for relative in targets:
-        target = root / relative
-        if not (target.exists() or target.is_symlink()):
-            continue
-        # The filesystem may resolve this spelling to an entry of another case or Unicode form; judge that entry.
-        entry = next((item for item in target.parent.iterdir() if item.name == target.name), None)
-        if entry is None:
-            entry = next((item for item in target.parent.iterdir() if item.samefile(target)), None)
-        if entry is None or entry.relative_to(root).as_posix() not in tracked:
-            refused.add(relative.as_posix())
+    """Refuse an overlay target Git would not add, as the publisher's `git add` would."""
     # check-ignore takes paths on stdin, not pathspecs, and refuses literal pathspec mode.
     env = {key: value for key, value in os.environ.items() if key != "GIT_LITERAL_PATHSPECS"}
     result = subprocess.run(["git", "check-ignore", "--stdin", "-z"], cwd=root, env=env, check=False,
-                            input="\0".join(paths) + "\0", capture_output=True, text=True)
+                            input="\0".join(relative.as_posix() for relative in targets) + "\0",
+                            capture_output=True, text=True)
     if result.returncode not in {0, 1}:
         raise ValueError("could not check overlay paths against Git ignore rules")
-    refused.update(path for path in result.stdout.split("\0") if path)
-    if refused:
-        raise ValueError("proposed path is ignored by Git: " + ", ".join(sorted(refused)))
+    if ignored := sorted(path for path in result.stdout.split("\0") if path):
+        raise ValueError("proposed path is ignored by Git: " + ", ".join(ignored))
 
 
 def main():

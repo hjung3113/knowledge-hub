@@ -1594,7 +1594,9 @@ export function register(app) {
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         self.assertIn("contracts gate ran", result.stdout)
         self.assertIn("docs gate ran", result.stdout)
-        self.assertIn("status: draft", (self.hub / page).read_text())
+        # The gates ran on a disposable projection; the Hub checkout is untouched.
+        self.assertIn("status: verified", (self.hub / page).read_text())
+        self.assertEqual(git(self.hub, "status", "--porcelain", "--untracked-files=all", "--ignored"), "")
 
     def test_pregate_rejects_unbound_props_table_row(self):
         out, _, _, _ = self.pregate_fixture()
@@ -1655,13 +1657,14 @@ export function register(app) {
                 if existing:
                     write(self.hub, SNAPSHOTS / existing, "local ignored bytes")
                 write_json(out / "tree" / SNAPSHOTS / target, {"proposed": True})
-                if label == "unicode" and not (self.hub / SNAPSHOTS / target).exists():
-                    (out / "tree" / SNAPSHOTS / target).unlink()
-                    (self.hub / SNAPSHOTS / existing).unlink()
-                    continue  # This volume keeps the two spellings apart.
                 result = self.run_pregate(out, env={"GIT_LITERAL_PATHSPECS": "1"})
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn(f"proposed path is ignored by Git: {(SNAPSHOTS / target).as_posix()}", result.stderr)
+                if label == "unicode":
+                    # Git's ignore rules miss the alias, so the gates run, but only on the projection.
+                    self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(f"proposed path is ignored by Git: {(SNAPSHOTS / target).as_posix()}",
+                                  result.stderr)
                 if existing:
                     self.assertEqual((self.hub / SNAPSHOTS / existing).read_text(), "local ignored bytes")
                     (self.hub / SNAPSHOTS / existing).unlink()
