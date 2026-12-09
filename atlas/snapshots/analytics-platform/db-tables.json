@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "db_schema",
     "repository": "hjung3113/analytics-platform",
-    "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+    "revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
     "locator": "apps/platform-api/src/db/schema",
     "extraction": "regex over drizzle pgSchema(...).table('name', ...) declarations; views, enums and migration-only objects are not included",
-    "entry_count": 166
+    "entry_count": 174
   },
   "tables": [
     {
@@ -111,52 +111,52 @@
     {
       "schema": "eqv",
       "table": "alias_rules",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L120"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L123"
     },
     {
       "schema": "eqv",
       "table": "baseline_inventory",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L265"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L268"
     },
     {
       "schema": "eqv",
       "table": "binding",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L297"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L300"
     },
     {
       "schema": "eqv",
       "table": "equipment",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L99"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L101"
     },
     {
       "schema": "eqv",
       "table": "layout_draft",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L27"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L29"
     },
     {
       "schema": "eqv",
       "table": "layout_revision",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L49"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L51"
     },
     {
       "schema": "eqv",
       "table": "mapping_version",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L231"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L234"
     },
     {
       "schema": "eqv",
       "table": "sample_window",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L190"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L193"
     },
     {
       "schema": "eqv",
       "table": "template",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L70"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L72"
     },
     {
       "schema": "eqv",
       "table": "type_dictionary",
-      "locator": "apps/platform-api/src/db/schema/eqv.ts#L158"
+      "locator": "apps/platform-api/src/db/schema/eqv.ts#L161"
     },
     {
       "schema": "finding",
@@ -196,167 +196,182 @@
     {
       "schema": "knowledge",
       "table": "catalog_import_job",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L561"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L665"
     },
     {
       "schema": "knowledge",
       "table": "catalog_import_resolution",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L653"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L757"
     },
     {
       "schema": "knowledge",
       "table": "catalog_import_row",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L609"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L713"
     },
     {
       "schema": "knowledge",
       "table": "common_concept",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L979"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1083"
     },
     {
       "schema": "knowledge",
       "table": "draft",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1175"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1279"
     },
     {
       "schema": "knowledge",
       "table": "draft_review",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1291"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1395"
     },
     {
       "schema": "knowledge",
       "table": "draft_revision",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1255"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1359"
     },
     {
       "schema": "knowledge",
       "table": "equipment_model",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L102"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L104"
     },
     {
       "schema": "knowledge",
       "table": "external_identity_map",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L241"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L243"
     },
     {
       "schema": "knowledge",
       "table": "item_assessment_event",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L455"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L457"
+    },
+    {
+      "schema": "knowledge",
+      "table": "item_attachment_event",
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L575"
+    },
+    {
+      "schema": "knowledge",
+      "table": "item_comment",
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L503"
+    },
+    {
+      "schema": "knowledge",
+      "table": "item_comment_reference",
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L543"
     },
     {
       "schema": "knowledge",
       "table": "item_counter",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L296"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L298"
     },
     {
       "schema": "knowledge",
       "table": "item_event_relation_record",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1127"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1231"
     },
     {
       "schema": "knowledge",
       "table": "item_link",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L501"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L605"
     },
     {
       "schema": "knowledge",
       "table": "item_revision_evidence",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L411"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L413"
     },
     {
       "schema": "knowledge",
       "table": "item_revision_subject",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1084"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1188"
     },
     {
       "schema": "knowledge",
       "table": "knowledge_item",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L303"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L305"
     },
     {
       "schema": "knowledge",
       "table": "knowledge_item_revision",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L364"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L366"
     },
     {
       "schema": "knowledge",
       "table": "model_process",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L152"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L154"
     },
     {
       "schema": "knowledge",
       "table": "model_spec_revision",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L689"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L793"
     },
     {
       "schema": "knowledge",
       "table": "model_topview_link",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1514"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1619"
     },
     {
       "schema": "knowledge",
       "table": "object_access_rule",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1357"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1461"
     },
     {
       "schema": "knowledge",
       "table": "process_category",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L66"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L68"
     },
     {
       "schema": "knowledge",
       "table": "search_backfill_progress",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1489"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1594"
     },
     {
       "schema": "knowledge",
       "table": "search_document",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1403"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1507"
     },
     {
       "schema": "knowledge",
       "table": "search_index_pointer",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1465"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1570"
     },
     {
       "schema": "knowledge",
       "table": "search_outbox",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1432"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1536"
     },
     {
       "schema": "knowledge",
       "table": "software_version",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L184"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L186"
     },
     {
       "schema": "knowledge",
       "table": "spec_concept_mapping",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1012"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L1116"
     },
     {
       "schema": "knowledge",
       "table": "spec_event",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L790"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L894"
     },
     {
       "schema": "knowledge",
       "table": "spec_event_relation",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L835"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L939"
     },
     {
       "schema": "knowledge",
       "table": "spec_module",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L754"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L858"
     },
     {
       "schema": "knowledge",
       "table": "spec_sw_change",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L886"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L990"
     },
     {
       "schema": "knowledge",
       "table": "vendor",
-      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L30"
+      "locator": "apps/platform-api/src/db/schema/knowledge.ts#L32"
     },
     {
       "schema": "log_datasets",
@@ -411,137 +426,162 @@
     {
       "schema": "log_lifecycle",
       "table": "attempt_diagnostic",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L796"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L857"
     },
     {
       "schema": "log_lifecycle",
       "table": "attempt_diagnostic_item",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L816"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L877"
     },
     {
       "schema": "log_lifecycle",
       "table": "attempt_opinion",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L471"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L473"
     },
     {
       "schema": "log_lifecycle",
       "table": "development_event",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L80"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L82"
     },
     {
       "schema": "log_lifecycle",
       "table": "development_project",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L39"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L41"
     },
     {
       "schema": "log_lifecycle",
       "table": "excerpt_reader",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L520"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L522"
     },
     {
       "schema": "log_lifecycle",
       "table": "execution_attempt",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L280"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L282"
     },
     {
       "schema": "log_lifecycle",
       "table": "execution_request",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L195"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L197"
     },
     {
       "schema": "log_lifecycle",
       "table": "gate_decision",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L549"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L551"
     },
     {
       "schema": "log_lifecycle",
       "table": "queue_settings",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L437"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L439"
     },
     {
       "schema": "log_lifecycle",
       "table": "round_comment",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L722"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L742"
     },
     {
       "schema": "log_lifecycle",
       "table": "round_evidence_ref",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L599"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L601"
     },
     {
       "schema": "log_lifecycle",
       "table": "rule_result",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L335"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L337"
     },
     {
       "schema": "log_lifecycle",
       "table": "rule_result_evidence",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L376"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L378"
     },
     {
       "schema": "log_lifecycle",
       "table": "rule_result_excerpt",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L402"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L404"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L639"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L641"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "validation_issue_attachment_event",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L782"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_comment",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L705"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L724"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "validation_issue_comment_reference",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L802"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "validation_issue_counter",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L664"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_event",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L739"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L759"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_evidence_ref",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L688"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L707"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "validation_issue_number",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L670"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_occurrence",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L661"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L680"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_issue_transition",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L765"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L826"
     },
     {
       "schema": "log_lifecycle",
       "table": "validation_round",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L117"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L119"
     },
     {
       "schema": "log_lifecycle",
       "table": "vf_followup_request",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L843"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L904"
     },
     {
       "schema": "log_lifecycle",
       "table": "vf_item_decision",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L993"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L1056"
     },
     {
       "schema": "log_lifecycle",
       "table": "vf_item_decision_current",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L1036"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L1099"
+    },
+    {
+      "schema": "log_lifecycle",
+      "table": "vf_item_issue_link",
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L1120"
     },
     {
       "schema": "log_lifecycle",
       "table": "vf_review_item",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L948"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L1009"
     },
     {
       "schema": "log_lifecycle",
       "table": "vf_review_snapshot",
-      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L911"
+      "locator": "apps/platform-api/src/db/schema/log-lifecycle.ts#L972"
     },
     {
       "schema": "log_rules",
@@ -741,7 +781,7 @@
     {
       "schema": "voc",
       "table": "no_follow_up_decisions",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L763"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L790"
     },
     {
       "schema": "voc",
@@ -751,7 +791,7 @@
     {
       "schema": "voc",
       "table": "reporter_facing_status_transitions",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L524"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L551"
     },
     {
       "schema": "voc",
@@ -766,22 +806,22 @@
     {
       "schema": "voc",
       "table": "voc_cluster_suggestion_admissions",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L637"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L664"
     },
     {
       "schema": "voc",
       "table": "voc_cluster_suggestion_counters",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L620"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L647"
     },
     {
       "schema": "voc",
       "table": "voc_cluster_suggestion_cursors",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L662"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L689"
     },
     {
       "schema": "voc",
       "table": "voc_cluster_suggestions",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L555"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L582"
     },
     {
       "schema": "voc",
@@ -796,7 +836,7 @@
     {
       "schema": "voc",
       "table": "voc_permission_decisions_seed_fixture",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L507"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L534"
     },
     {
       "schema": "voc",
@@ -816,12 +856,12 @@
     {
       "schema": "voc",
       "table": "voc_similarity_preview_budgets",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L735"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L762"
     },
     {
       "schema": "voc",
       "table": "voc_similarity_preview_requests",
-      "locator": "apps/platform-api/src/db/schema/voc.ts#L688"
+      "locator": "apps/platform-api/src/db/schema/voc.ts#L715"
     },
     {
       "schema": "voc",

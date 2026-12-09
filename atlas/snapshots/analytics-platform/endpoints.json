@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "endpoint_catalog",
     "repository": "hjung3113/analytics-platform",
-    "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+    "revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
     "locator": "packages/sdk/contract-schemas/endpoints.json",
-    "content_hash": "sha256:175fe1befbb9acd3f32b712b550e2d7c77624a0c237dbbd8c3b7ac7ea8f8fd74",
-    "entry_count": 140
+    "content_hash": "sha256:31df18ec62006ce900f044bc06c1c972787e6bd60ac767aeadc2edefb9126abf",
+    "entry_count": 144
   },
   "endpoints": [
     {
@@ -424,6 +424,16 @@
       "permission": "platform:view"
     },
     {
+      "id": "logKnowledge.itemActivity",
+      "menuId": "log-knowledge-items",
+      "permission": "platform:view"
+    },
+    {
+      "id": "logKnowledge.itemAttachmentPreview",
+      "menuId": "log-knowledge-items",
+      "permission": "platform:view"
+    },
+    {
       "id": "logKnowledge.itemDetail",
       "menuId": "log-knowledge-items",
       "permission": "platform:view"
@@ -534,6 +544,11 @@
       "permission": "platform:view"
     },
     {
+      "id": "logLifecycle.issueAttachmentPreview",
+      "menuId": "log-models",
+      "permission": "platform:view"
+    },
+    {
       "id": "logLifecycle.models",
       "menuId": "log-models",
       "permission": "platform:view"
@@ -599,17 +614,12 @@
       "permission": "platform:view"
     },
     {
+      "id": "logLifecycle.validationIssueActivity",
+      "menuId": "log-models",
+      "permission": "platform:view"
+    },
+    {
       "id": "logLifecycle.validationIssueDetail",
-      "menuId": "log-models",
-      "permission": "platform:view"
-    },
-    {
-      "id": "logLifecycle.validationIssueHistory",
-      "menuId": "log-models",
-      "permission": "platform:view"
-    },
-    {
-      "id": "logLifecycle.validationIssueThread",
       "menuId": "log-models",
       "permission": "platform:view"
     },
@@ -707,6 +717,16 @@
       "id": "metrics.usage",
       "menuId": "metric-detail",
       "permission": "metrics:view"
+    },
+    {
+      "id": "waferRuns.equipment",
+      "menuId": "wafer-run-count",
+      "permission": "analytics:view"
+    },
+    {
+      "id": "waferRuns.modules",
+      "menuId": "wafer-run-count",
+      "permission": "analytics:view"
     }
   ]
 }

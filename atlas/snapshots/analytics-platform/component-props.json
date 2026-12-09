@@ -2,11 +2,11 @@
   "snapshot": {
     "kind": "component_props",
     "repository": "hjung3113/analytics-platform",
-    "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+    "revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
     "locator": "atlas/specs/components.json",
     "extraction": "TypeScript parser (ts.createSourceFile, parse only) via Node over git show <revision>:<source_path>",
     "component_count": 5,
-    "entry_count": 70
+    "entry_count": 72
   },
   "components": [
     {
@@ -22,18 +22,18 @@
       "name": "DetailDrawer",
       "package": "@ap/components",
       "source_path": "packages/sdk/components/src/drawer/DetailDrawer.tsx",
-      "blob_id": "6addcf78a1b10f7d17d0482902d8982252234a29",
+      "blob_id": "838b416a28f3a484ace87ec5ebd04c07ccb6987a",
       "props_type": "DetailDrawerProps",
-      "export_line": 64,
+      "export_line": 66,
       "inherited": [],
       "variants": [
         {
           "label": "missing?: false",
-          "line": 59
+          "line": 54
         },
         {
           "label": "missing: true",
-          "line": 60
+          "line": 55
         }
       ]
     },
@@ -59,9 +59,9 @@
       "name": "PermissionBlockedPanel",
       "package": "@ap/ui",
       "source_path": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx",
-      "blob_id": "d5754146a88c9f137f74d952cfe24fa3c2ff4a57",
+      "blob_id": "7cd209dc3ac6b5583a2465f7f5234eeff448b7d2",
       "props_type": "PermissionBlockedPanelProps",
-      "export_line": 82,
+      "export_line": 84,
       "inherited": []
     }
   ],
@@ -129,8 +129,8 @@
       "prop": "closeOnSuperseded",
       "optional": true,
       "type": "boolean",
-      "line": 36,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L36",
+      "line": 28,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L28",
       "jsdoc": "Close this drawer when another registrant takes the detail slot."
     },
     {
@@ -138,16 +138,16 @@
       "prop": "context",
       "optional": true,
       "type": "ReactNode",
-      "line": 56,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L56"
+      "line": 51,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L51"
     },
     {
       "component": "DetailDrawer",
       "prop": "copyPage",
       "optional": true,
       "type": "Readonly<Record<string, string | null>> | null | undefined",
-      "line": 53,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L53",
+      "line": 48,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L48",
       "jsdoc": "Copy the applied page with these registered page keys replaced. An empty patch opts in without focus=; null hides copy."
     },
     {
@@ -155,8 +155,8 @@
       "prop": "focusOnOpen",
       "optional": true,
       "type": "boolean",
-      "line": 34,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L34",
+      "line": 26,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L26",
       "jsdoc": "For consumers with a detail identity other than focus=: false preserves arrival focus; true claims a user-opened detail. Default follows Kernel navigation."
     },
     {
@@ -164,42 +164,42 @@
       "prop": "footer",
       "optional": true,
       "type": "ReactNode",
-      "line": 56,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L56"
+      "line": 51,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L51"
     },
     {
       "component": "DetailDrawer",
       "prop": "fullPageHref",
       "optional": true,
       "type": "string",
-      "line": 54,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54"
+      "line": 49,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L49"
     },
     {
       "component": "DetailDrawer",
       "prop": "headerActions",
       "optional": true,
       "type": "ReactNode",
-      "line": 56,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L56"
+      "line": 51,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L51"
     },
     {
       "component": "DetailDrawer",
       "prop": "id",
       "optional": true,
       "type": "string",
-      "line": 59,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L59",
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54",
       "variants": [
         {
           "label": "missing?: false",
           "status": "optional",
-          "line": 59
+          "line": 54
         },
         {
           "label": "missing: true",
           "status": "required",
-          "line": 60
+          "line": 55
         }
       ]
     },
@@ -208,8 +208,8 @@
       "prop": "identity",
       "optional": true,
       "type": "string | number",
-      "line": 51,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L51",
+      "line": 46,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L46",
       "jsdoc": "Which target the drawer shows (a row id, a record key). When it changes while the drawer stays open, the tab content restarts: scroll returns to the top, an uncontrolled tab returns to the first one and the tab content mounts afresh. The drawer itself (header, expansion, focus claim, footer) is not remounted. Omit it and a changed target keeps scroll and tab as before."
     },
     {
@@ -217,8 +217,8 @@
       "prop": "isInList",
       "optional": true,
       "type": "boolean",
-      "line": 41,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L41",
+      "line": 36,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L36",
       "jsdoc": "Settled membership in the applied list. While unknown, omit it. False closes the drawer."
     },
     {
@@ -226,8 +226,8 @@
       "prop": "listFocusRef",
       "optional": true,
       "type": "RefObject<HTMLElement | null>",
-      "line": 43,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L43",
+      "line": 38,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L38",
       "jsdoc": "The focusable list destination for automatic closure, separate from the manual opener."
     },
     {
@@ -235,18 +235,18 @@
       "prop": "missing",
       "optional": true,
       "type": "false | true",
-      "line": 59,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L59",
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54",
       "variants": [
         {
           "label": "missing?: false",
           "status": "optional",
-          "line": 59
+          "line": 54
         },
         {
           "label": "missing: true",
           "status": "required",
-          "line": 60
+          "line": 55
         }
       ]
     },
@@ -255,16 +255,16 @@
       "prop": "onClose",
       "optional": false,
       "type": "() => void",
-      "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+      "line": 52,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L52"
     },
     {
       "component": "DetailDrawer",
       "prop": "onListLeave",
       "optional": true,
       "type": "() => void",
-      "line": 45,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L45",
+      "line": 40,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L40",
       "jsdoc": "Optional list-driven close action. Manual close and Escape still use onClose."
     },
     {
@@ -272,24 +272,24 @@
       "prop": "onTabChange",
       "optional": true,
       "type": "(tab: string) => void",
-      "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+      "line": 52,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L52"
     },
     {
       "component": "DetailDrawer",
       "prop": "onTabRecover",
       "optional": true,
       "type": "() => void",
-      "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+      "line": 52,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L52"
     },
     {
       "component": "DetailDrawer",
       "prop": "returnFocus",
       "optional": true,
       "type": "() => boolean",
-      "line": 39,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L39",
+      "line": 32,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L32",
       "jsdoc": "Restore a trigger that can move or remount. Return false to use the normal drawer fallback."
     },
     {
@@ -297,42 +297,52 @@
       "prop": "returnFocusRef",
       "optional": true,
       "type": "RefObject<HTMLElement | null>",
-      "line": 37,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L37"
+      "line": 30,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L30",
+      "jsdoc": "Focus return target. If the opener becomes unavailable, the drawer checks the ref again when it closes."
+    },
+    {
+      "component": "DetailDrawer",
+      "prop": "reveal",
+      "optional": true,
+      "type": "unknown",
+      "line": 34,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L34",
+      "jsdoc": "A changed value brings this detail in front again while another drawer holds the slot (the user opened the same detail again); nothing while it is in front (#3662)."
     },
     {
       "component": "DetailDrawer",
       "prop": "subtitle",
       "optional": true,
       "type": "ReactNode",
-      "line": 56,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L56"
+      "line": 51,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L51"
     },
     {
       "component": "DetailDrawer",
       "prop": "tab",
       "optional": true,
       "type": "string",
-      "line": 57,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L57"
+      "line": 52,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L52"
     },
     {
       "component": "DetailDrawer",
       "prop": "tabs",
       "optional": true,
       "type": "DetailDrawerTab[]",
-      "line": 59,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L59",
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54",
       "variants": [
         {
           "label": "missing?: false",
           "status": "required",
-          "line": 59
+          "line": 54
         },
         {
           "label": "missing: true",
           "status": "forbidden",
-          "line": 60
+          "line": 55
         }
       ]
     },
@@ -341,18 +351,18 @@
       "prop": "title",
       "optional": true,
       "type": "ReactNode",
-      "line": 59,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L59",
+      "line": 54,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L54",
       "variants": [
         {
           "label": "missing?: false",
           "status": "optional",
-          "line": 59
+          "line": 54
         },
         {
           "label": "missing: true",
           "status": "forbidden",
-          "line": 60
+          "line": 55
         }
       ]
     },
@@ -361,8 +371,8 @@
       "prop": "titleLines",
       "optional": true,
       "type": "DetailPanelHeaderProps['titleLines']",
-      "line": 55,
-      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L55"
+      "line": 50,
+      "locator": "packages/sdk/components/src/drawer/DetailDrawer.tsx#L50"
     },
     {
       "component": "DetailPanelSectionNav",
@@ -564,8 +574,8 @@
       "prop": "className",
       "optional": true,
       "type": "string",
-      "line": 49,
-      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L49"
+      "line": 51,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L51"
     },
     {
       "component": "PermissionBlockedPanel",
@@ -599,8 +609,8 @@
       "prop": "exitAction",
       "optional": true,
       "type": "React.ReactNode",
-      "line": 47,
-      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L47",
+      "line": 49,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L49",
       "jsdoc": "The card's optional exit button, shown after the request action."
     },
     {
@@ -617,8 +627,8 @@
       "prop": "lang",
       "optional": true,
       "type": "'ko' | 'en'",
-      "line": 48,
-      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L48",
+      "line": 50,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L50",
       "default": "\"ko\""
     },
     {
@@ -672,8 +682,8 @@
       "prop": "requestAction",
       "optional": true,
       "type": "React.ReactNode",
-      "line": 45,
-      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L45",
+      "line": 47,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L47",
       "jsdoc": "The card's request or status button, shown first in the action row."
     },
     {
@@ -681,8 +691,17 @@
       "prop": "requestStatus",
       "optional": true,
       "type": "'none' | 'pending' | 'approved-partial' | 'not-requestable'",
-      "line": 43,
-      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L43"
+      "line": 45,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L45"
+    },
+    {
+      "component": "PermissionBlockedPanel",
+      "prop": "requiredRole",
+      "optional": true,
+      "type": "string",
+      "line": 44,
+      "locator": "packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx#L44",
+      "jsdoc": "The role the reader needs, shown as «필요한 역할» in place of the missing block. Omit to keep the standard permission display."
     },
     {
       "component": "PermissionBlockedPanel",
