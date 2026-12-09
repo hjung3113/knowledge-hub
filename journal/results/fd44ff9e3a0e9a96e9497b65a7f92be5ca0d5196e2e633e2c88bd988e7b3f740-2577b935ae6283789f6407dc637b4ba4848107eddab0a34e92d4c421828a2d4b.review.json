@@ -1,0 +1,337 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "변경 전후 본문에서 새 명칭과 옛 명칭의 Avoid 지정, 메뉴·화면 표기 규칙, 관련 절의 문구 변경을 확인했다. 실제 화면 반영 여부는 확인되지 않는다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "Round 항목에 화면 표기 «N차»와 예시 «1차 로그»·«다음 차수»가 추가되었다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 항목은 `log-archive`, 압축 상태 보관, Round 읽기 권한, 열람별 기록을 명시하며 #3933 설계의 구현 전 사항으로 표시한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "`.gz`는 업로드 파일 단위, `.zip`은 내부 항목 단위다. 압축을 푼 본문의 해시·줄 수와 파일·줄 참조를 정의하며, 목록은 Round를 열 때 고정된다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "샘플 목록 항목은 두 참조의 형식이 같다고 명시하고, Source 항목은 받은 로그의 `sourceOwner`를 `platform-attachment`로 정의한다. 후자는 구현 전이다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "작업자의 받은 로그 열람을 자신이 lease를 보유한 요청의 Round로 제한하는 설계가 명시되어 있다. 서버의 실제 집행은 확인되지 않는다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "근거 위치 항목에 TSV `.txt`와 탭 기준 미리보기 설명이 추가되었다. 수동 검증 첨부는 검증 기록이고, 받은 로그는 검증 입력으로 구별된다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집에 «작업 시작판» 항목과 세 가지 목적별 주 버튼 정의가 추가되었다. 실제 화면이 추가되었는지는 확인되지 않는다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 항목은 claim 시의 `kind`·`name`을 화면 표시용으로 정의하고, verdict·Gate·의견·VF 검토 스냅샷 접수에는 사용하지 않는다고 명시한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집은 한국어 이름 «사람 등록 항목»만 소유자가 확정했다고 기록한다. 공식 결함 확정 시점과 다른 후보 개념은 미확정이다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집의 ADR-0181 표기가 Candidate에서 Decided로 바뀌었으며, 새 VF 항목은 «로그 검증» 화면 문구와 기존 권한 ID·API·DB·코드 이름을 구분한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "정의에 네 가지 분류와 세 가지 결정 출처가 명시되었다. 확인·거절·미확인 종료는 삭제된 것이 아니라 분류에서 유도되는 VF 계약 값이다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "열거된 VF 용어와 코드 표기가 추가되었다. 안정 키는 `검사 ID|대상`이며, 일치율 백분율은 5건부터 표시한다고 명시한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 4,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "연속 5회와 기본 표본 비율 10%는 맞지만, 연속 결정이 모두 같은 분류여야 하고 새 항목의 추천도 그 분류와 같아야 한다는 조건이 빠졌다.",
+      "suggested_correction": "같은 모델·안정 키에서 서로 다른 항목의 최신 사람 결정이 연속 5회 이상 각 항목의 추천과 일치하고 모두 같은 분류이며, 새 항목도 그 분류를 추천할 때만 시스템이 관행 또는 오탐 결정을 자동으로 기록한다. 표본 확인에 뽑힌 항목은 자동 결정을 기록하지 않고 «결정 필요»에 남는다. 표본 비율 기본값은 10%이며 연속 횟수의 코드 이름은 `streak`다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "EquipmentID 항목에 플랫폼 공통 형식으로 영문·숫자 1–10자와 `EQUIPMENT_ID_PATTERN`이 명시되었다. 실제 검증 코드와 적용 범위는 확인되지 않는다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "CLAS 합성 흐름의 LL·TM·CH와 두 지표 용어가 추가되었다. 비Process 체류는 생산성 개요에서 체류 시간 합을 완료 Job 수로 나눠 표시한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 5,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "용어집에 `compact` 표 틀의 기본값 `false`, 한 띠에 모이는 요소, 이동할 페이지가 없을 때의 페이지 이동 줄 숨김이 명시되었다. SDK 버전별 제공 여부는 확인되지 않는다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 5,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "새 항목은 표면 전환 후 닫을 때까지 남는 `retained-inline` 상태와 사용자가 직접 고정한 `pinned` 상태를 구분하며, 자동 고정하지 않는다고 명시한다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 5,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "glossary-md"
+      ],
+      "note": "최소화 요약과 위로 접은 패널의 표시 위치가 위쪽 칩 줄로 바뀌었다. 왼쪽 아이콘 레일은 접기 위치로 남아 있다.",
+      "doc_id": "getting-started/glossary",
+      "bundle_id": "glossary",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:b254a8346c9001b22eb709ce24a0e62c90bb7d92f64e3e9832d5856e3394c060",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "ADR-0065 개정, ADR-0117 개정 4, ADR-0181 및 ADR-0184~0186의 해당 리비전 본문과 2026-12-07 소유자 용어 결정 원문.",
+    "받은 로그의 압축 보관, 차수 로그 파일 생성, `platform-attachment` 설정을 확인할 서버 코드와 Round 권한·작업자 lease 제한·열람 감사 기록의 검증 테스트.",
+    "작업 시작판의 세 주 버튼, «검증 실행 요청»·«N차»·«로그 검증» 표기가 실제로 반영되었는지 확인할 메뉴 등록 코드와 한국어·영어 문구 리소스.",
+    "검증 작업자 종류의 claim 입력·시도 저장 코드와, VF 결정 출처·판단 규칙·자동 분류·표본 확인의 구현 및 테스트.",
+    "두 «안정 키» 항목의 실제 앵커와 검색 결과를 확인할 대상 문서 사이트의 빌드 산출물.",
+    "`EQUIPMENT_ID_PATTERN`의 공개 선언과 검증 호출부, 기존 데이터와 mock 값의 형식 호환성을 확인한 검사 결과.",
+    "대상 SDK 버전의 `PlatformDataTable` 공개 타입과 컴포넌트 계약, 그리고 임시 편집기 유지·자동 고정 방지 및 패널 칩 줄 표시를 확인할 UI 테스트."
+  ]
+}

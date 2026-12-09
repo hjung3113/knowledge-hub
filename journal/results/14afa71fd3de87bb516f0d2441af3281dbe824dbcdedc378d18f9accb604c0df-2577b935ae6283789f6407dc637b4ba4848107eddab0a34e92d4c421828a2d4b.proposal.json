@@ -1,0 +1,204 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "디자인 시스템 컴포넌트 변경 요약 (DetailDrawer · PermissionBlockedPanel 외)",
+  "status": "draft",
+  "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+  "sections": [
+    {
+      "heading": "DetailDrawer: 새 prop `reveal`",
+      "claims": [
+        {
+          "text": "DetailDrawerProps에 선택 prop `reveal?: unknown`이 추가되었습니다. JSDoc에 따르면 다른 드로어가 슬롯을 차지한 동안 값이 바뀌면 이 상세를 다시 앞으로 가져오고(같은 상세를 다시 연 경우), 이미 앞에 있을 때는 아무 동작도 하지 않습니다(#3662).",
+          "source_refs": [
+            "prop-detaildrawer-reveal",
+            "detail-drawer-props"
+          ]
+        },
+        {
+          "text": "`reveal` 값은 `useDetailPanelSlot` 옵션의 `reveal` 필드로 그대로 전달됩니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "detail-drawer-slot-handoff"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 슬롯 등록과 대체(superseded) 처리",
+      "claims": [
+        {
+          "text": "이전에는 `paneId`가 있거나 `closeOnSuperseded`가 설정된 경우에만 `useDetailPanelSlot`에 옵션 객체를 넘기고 그 외에는 `undefined`를 넘겼으나, 이제는 항상 `reveal`, `localExpansion`, `scope`, `onSuperseded`를 담은 옵션 객체를 넘깁니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "detail-drawer-slot-handoff"
+          ]
+        },
+        {
+          "text": "`onSuperseded`의 닫힘 조건이 `closeOnSuperseded || !sameScope`에서 `closeOnSuperseded || (paneId != null && !sameScope)`로 바뀌었습니다. pane이 없는 드로어는 `closeOnSuperseded`가 없으면 닫히지 않고 handoff 상태(`handedOff`)로 표시됩니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "detail-drawer-slot-handoff"
+          ]
+        },
+        {
+          "text": "포털 콘텐츠가 `DetailPartsContext.Provider value={null}`로 감싸져, 바깥 상세의 loading-part 레지스트리가 이 드로어 안으로 전달되지 않습니다. 또한 `DetailContent`가 `host` 요소를 prop으로 받습니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "detail-drawer-content-defaults",
+            "git-detaildrawer-l62-l98"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 포커스 획득·복원 로직",
+      "claims": [
+        {
+          "text": "`returnFocusRef`에 JSDoc이 추가되었습니다: opener를 사용할 수 없게 되면 드로어가 닫힐 때 ref를 다시 확인합니다.",
+          "source_refs": [
+            "prop-detaildrawer-returnfocusref",
+            "detail-drawer-props"
+          ]
+        },
+        {
+          "text": "닫기 버튼 자동 포커스 코드가 `focusInitialClose` 헬퍼로 추출되었습니다(`data-detail-initial-focus` 속성으로 툴팁이 첫 Escape를 가로채지 않도록 하는 동작 유지).",
+          "source_refs": [
+            "detail-drawer-props",
+            "git-detaildrawer-l32-l62",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "포커스 복원 순서가 바뀌었습니다: `returnFocus` 콜백 → opener → 현재 `returnFocusRef.current` → 넘겨받은 닫기 버튼(`destination.close`) → `pageFallbackTarget(opener)` 또는 `detailFocusFallback` 순으로 시도하며, 각 단계에서 실제로 포커스가 이동했는지 확인합니다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "포커스 가능 여부 판정(`available`)에 `:disabled` 조상/자신 제외 조건이 추가되었습니다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "마운트 시 host에 취소 가능한 `platform:detail-claim-focus-return` 이벤트를 보내고, 이벤트가 취소되면(handover를 받은 경우) 닫기 버튼으로 포커스를 가져오지 않습니다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "정리(cleanup) 시 명시적 복원 대상이 있고 `removed.current`가 참이면 host에 `platform:detail-offer-focus-return` 이벤트를 보냅니다.",
+          "source_refs": [
+            "detail-drawer-focus-restoration",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "지연 복원 타이머가 `pendingRestoreTimer`에 저장되고 다음 layout effect 실행 시 취소됩니다. overlay/확장 지연과 명시적 복원의 지연 경로가 하나로 합쳐졌고, effect 의존성에 `host`가 추가되었습니다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 렌더링 세부",
+      "claims": [
+        {
+          "text": "dialog 요소에 `aria-description={fullId}`가 추가되었습니다. `shortId(recordId)` 결과가 원래 id와 다를 때만 전체 id가 설명으로 노출됩니다.",
+          "source_refs": [
+            "git-detaildrawer-l215"
+          ]
+        },
+        {
+          "text": "탭 렌더링이 사전 계산된 `invalidTab`/`onlyTab` 값을 사용하도록 정리되었고, `tabs[0]` 대신 `itemAt(tabs, 0)`을, `DeclaredRegions` 대신 `DrawerRegions`를 사용합니다.",
+          "source_refs": [
+            "git-detaildrawer-l233-l247",
+            "git-detaildrawer-l215"
+          ]
+        },
+        {
+          "text": "prop 선언 위치(라인 번호)가 이동했으며, 기존 prop의 타입과 필수 여부는 변경되지 않았습니다.",
+          "source_refs": [
+            "prop-detaildrawer-closeonsuperseded",
+            "prop-detaildrawer-focusonopen",
+            "prop-detaildrawer-identity",
+            "prop-detaildrawer-id",
+            "prop-detaildrawer-tabs",
+            "prop-detaildrawer-onclose"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PermissionBlockedPanel: 새 prop `requiredRole`",
+      "claims": [
+        {
+          "text": "선택 prop `requiredRole?: string`이 추가되었습니다. 카드 레이아웃에서 값이 있으면 `missing` 블록 대신 «필요한 역할»(en: 'Required role') 라벨과 역할 문자열을 표시합니다.",
+          "source_refs": [
+            "prop-permissionblockedpanel-requiredrole",
+            "git-permissionblockedpanel-l14-l102",
+            "git-permissionblockedpanel-l142-l194"
+          ]
+        },
+        {
+          "text": "카드 블록 표시 조건이 `card && missing`에서 `card && (requiredRole !== undefined || missing)`으로 바뀌어, `missing` 없이 `requiredRole`만 있어도 블록이 렌더링됩니다. `requiredRole`이 없으면 기존 '필요한 권한' 표시를 유지합니다.",
+          "source_refs": [
+            "git-permissionblockedpanel-l142-l194"
+          ]
+        },
+        {
+          "text": "ko/en 각각에서 역할 라벨이 표시되고 '필요한 권한'/'Required access' 라벨은 표시되지 않는지 확인하는 테스트 케이스가 추가되었습니다.",
+          "source_refs": [
+            "git-permissionblockedpanel-test-l218-l291"
+          ]
+        },
+        {
+          "text": "`requestStatus`, `requestAction`, `exitAction`, `lang`, `className` prop의 선언 라인이 이동했으며 타입은 동일합니다.",
+          "source_refs": [
+            "prop-permissionblockedpanel-requeststatus",
+            "prop-permissionblockedpanel-requestaction",
+            "prop-permissionblockedpanel-exitaction",
+            "prop-permissionblockedpanel-lang",
+            "prop-permissionblockedpanel-classname"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "사용처 및 스토리",
+      "claims": [
+        {
+          "text": "FindingsScreen의 ObjectRow meta에서 생성일 표시가 `formatShortDate(finding.created_at)`에서 `<FeatureTimestamp at={finding.created_at} notation=\"list\" />`로 바뀌었습니다.",
+          "source_refs": [
+            "git-findingsscreen-l621-l655"
+          ]
+        },
+        {
+          "text": "스토리 예시 id가 하이픈 없는 형식으로 변경되었습니다: DetailDrawer Missing 스토리 'EQ-0999'→'EQ0999', ObjectRow 스토리 'EQ-0207'→'EQ0207', Callout 기본 본문의 'EQ-0207'→'EQ0207'.",
+          "source_refs": [
+            "git-detaildrawer-stories-l47-l48",
+            "git-objectrow-stories-l14-l31",
+            "git-objectrow-stories-l33-l41",
+            "git-callout-stories-l9-l22"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`useDetailPanelSlot`이 `reveal` 값 변화를 실제로 어떻게 처리하는지(비교 방식, 포커스 이동 여부)는 제공된 소스에 없습니다.",
+    "pane이 없고 `closeOnSuperseded`도 없는 드로어가 이제 항상 옵션 객체로 등록되면서 슬롯 대체 시 handoff/재개 동작이 기존과 어떻게 달라지는지 런타임 영향은 확인되지 않았습니다.",
+    "`platform:detail-claim-focus-return` / `platform:detail-offer-focus-return` 이벤트를 수신·취소하는 슬롯 측 구현과 `removed.current` 설정 시점은 소스에 없습니다.",
+    "`shortId`의 축약 규칙과 `aria-description`이 노출되는 정확한 조건은 확인되지 않았습니다.",
+    "`DrawerRegions`와 기존 `DeclaredRegions`의 동작 차이, `itemAt`/`pageFallbackTarget`의 구현은 제공되지 않았습니다.",
+    "`FeatureTimestamp notation=\"list\"`의 출력 형식이 기존 `formatShortDate`와 같은지 알 수 없습니다.",
+    "스토리 예시 id 변경이 Storybook Story ID나 문서 페이지에 영향을 주는지는 index.json 내용이 제공되지 않아 알 수 없습니다.",
+    "`requiredRole`이 panel(기본) 레이아웃에서 표시되는지 여부는 소스상 카드 조건만 확인됩니다."
+  ],
+  "review_required": true
+}

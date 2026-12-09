@@ -1,0 +1,185 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "변경 전에는 조건부로 옵션 객체 또는 undefined를 전달했고, 변경 후에는 네 필드를 담은 객체를 항상 전달합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "변경 후 호출에 reveal: props.reveal이 추가됐습니다. 훅이 이 값을 어떻게 처리하는지는 발췌에 없습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "onSuperseded 콜백이 실행되면, paneId가 없고 closeOnSuperseded가 참이 아닐 때 닫기 호출 대신 handedOff.current를 true로 설정합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "포털 내용에 value={null}인 Provider가 추가됐으며, 주석은 바깥 상세의 loading-part 레지스트리 전파를 차단하려는 목적을 명시합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "DetailContent 호출에 host={host}가 추가됐습니다. 전달받은 host의 사용처는 발췌에 없습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "web-full-detail",
+        "web-owner-field"
+      ],
+      "note": "컨트롤러 반환값에서 actorsError를 구조 분해하고, FindingOwnerField 호출에 같은 이름의 prop으로 전달합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "web-owner-field"
+      ],
+      "note": "생성자 이름 조회값이 null 또는 undefined이면 고정값 대신 readErrorMessage 호출의 반환값을 사용합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "overview-owner-current-team"
+      ],
+      "note": "사용자 담당자 ID가 있고 이름 조회값이 null 또는 undefined이면 readErrorMessage를 사용해 라벨을 계산합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "overview-owner-picker-options",
+        "overview-owner-current-team"
+      ],
+      "note": "actorsById에 없는 현재 사용자 담당자 항목의 텍스트가 고정값에서 이름 조회 결과와 오류를 반영하는 label로 바뀌었습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "web-list-shell"
+      ],
+      "note": "읽기 거부 상태가 아닐 때 구성되는 툴바의 title 값이 'Findings'에서 GLOSSARY.finding으로 바뀌었습니다. 실제 표시 문자열은 발췌에 없습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+      "proposal_hash": "sha256:5b4aa94d81346f4052d484ba819fe743833b9e8da0863e55a919fe8aea5252bc",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "readErrorMessage 구현과 오류 유무에 따른 반환값을 보여 주는 테스트",
+    "검토 대상 리비전의 GLOSSARY.finding 정의와 실제 문자열 값",
+    "useFindingDetailController에서 actorsError를 만드는 코드와 FindingOwnerField의 actorsError prop 타입 선언",
+    "DetailDrawerProps의 reveal 선언 및 useDetailPanelSlot에서 reveal과 paneId 없는 슬롯 교체를 처리하는 구현",
+    "DetailContent가 전달받은 host를 사용하는 코드",
+    "Finding 화면에서 SDK DetailDrawer까지 이어지는 호출 코드와 포털 경계 변경 전후의 로딩 표시를 확인하는 테스트",
+    "검토 대상 리비전의 관련 런타임 테스트 실행 결과와 배포 기록"
+  ]
+}
