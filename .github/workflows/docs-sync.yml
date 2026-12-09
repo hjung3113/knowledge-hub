@@ -101,6 +101,11 @@ jobs:
           name: docs-sync-platform-commits
           path: ${{ runner.temp }}/platform-commits.pack
           if-no-files-found: error
+      - name: Validate proposed docs before spending
+        if: steps.inspect.outputs.decision == 'publish'
+        env:
+          RUN_DIR: ${{ runner.temp }}/docs-sync
+        run: python -m automation.sync.pregate --run-dir "$RUN_DIR" --hub-root .
 
   key-check:
     if: needs.inspect.outputs.decision == 'publish' && !inputs.dry_run && github.ref_name == github.event.repository.default_branch

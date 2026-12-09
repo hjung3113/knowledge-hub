@@ -240,11 +240,17 @@ def summary_proposal(impact, document, bundle, *, historical=False):
         text = f"{source['ref']} 근거가 변경되었습니다. 새 위치: {source['new']['locator']}."
         text += f" 관련 커밋: {commits}." if commits else " 관련 경로를 수정한 커밋을 확인하지 못했습니다."
         claims.append(dict(text=text, source_refs=[source["ref"]]))
+    sections = [{"heading": "변경된 근거와 관련 커밋", "claims": claims}] if claims else []
+    if additions := document.get("added_sources"):
+        sections.append({"heading": "추가된 근거", "claims": [
+            dict(text=f"{source['component']}.{source['prop']} 속성 근거가 추가되었습니다.",
+                 source_refs=[source["ref"]]) for source in additions
+        ]})
     proposal = {
         "doc_id": relative.with_suffix("").as_posix(),
         "bundle_id": bundle["bundle_id"], "title": f"{batch} 근거 변경 · {doc_slug[:120]}",
         "status": "draft", "source_revision": impact["head"],
-        "sections": [{"heading": "변경된 근거와 관련 커밋", "claims": claims}],
+        "sections": sections,
         "unknowns": ["큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다."],
         "review_required": True,
     }
@@ -290,6 +296,10 @@ def sync_overview(impact):
             totals = " / ".join(f"{name} {tally[state]}" for state, name in EVIDENCE_STATES.items()
                                 if state != "missing" or tally[state])
             lines.append(f"  - {layer} · {totals}")
+        if additions := document.get("added_sources"):
+            lines.append("  - 추가된 근거")
+            lines.extend(f"    - {escape_text(source['ref'])} · {escape_text(source['locator'])}"
+                         for source in additions)
     if demotions := impact.get("page_demotions"):
         lines.extend(["", "### 재검토할 페이지", "", *demotion_lines(demotions)])
     lines.extend(["", f"**담당자가 할 일** {NEXT_STEPS[decision]}", ""])

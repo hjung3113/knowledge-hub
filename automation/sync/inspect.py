@@ -23,10 +23,11 @@ from automation.collectors.snapshot import collect_snapshots, dump_json
 from automation.published import published_tree
 from automation.render import escape_text, one_line, validate_shape
 from automation.sync.artifacts import (
-    ATLAS, batch_decision, checked_relative, database_input_changes, input_hash, validate_impact, write_json,
+    ATLAS, batch_decision, checked_relative, database_input_changes, document_decision, input_hash, prop_ref,
+    validate_impact, write_json,
 )
 from automation.sync.evidence import manifest_digest, snapshot_directory, write_excerpts
-from automation.sync.inputs import analyze_source, changed_paths, git, range_commits, with_legacy_view_hashes
+from automation.sync.inputs import analyze_source, changed_paths, git, range_commits, source_locator, with_legacy_view_hashes
 from automation.sync.likec4 import repin_platform_model, repin_url
 from automation.sync.page_evidence import PageSource, catalog_evidence
 from automation.sync.pages import (
@@ -54,6 +55,28 @@ def snapshot_set(directory, headers):
                                    unresolved_view_changes=snapshot.unresolved_view_changes,
                                    observed_revision=snapshot.observed_revision)
     return snapshots
+
+
+def added_prop_sources(locators, snapshots, doc_id):
+    cited = {(loc["component"], loc["prop"]) for loc in locators if loc["kind"] == "component_prop"}
+    if not cited:
+        return []
+    components = {component for component, _ in cited}
+    refs = {loc["ref"] for loc in locators}
+    entries = snapshots.get("component_prop", {}).get("entries", {})
+    additions = []
+    for component, prop in sorted(entries.keys() - cited):
+        if component not in components:
+            continue
+        ref = prop_ref(component, prop)
+        if ref in refs:
+            raise ValueError(f"{doc_id}: generated component prop ref collides: {ref}")
+        refs.add(ref)
+        entry = entries[component, prop]
+        locator = dict(ref=ref, kind="component_prop", component=component, prop=prop)
+        additions.append(dict(locator, locator=source_locator(locator, snapshots, entry),
+                              content_hash=vc.canonical_json_hash(entry)))
+    return additions
 
 
 def component_spec(root, base_headers, repository, base, head, head_blobs, renames):
@@ -254,6 +277,11 @@ def prepare_tree(root, published, out, snapshots, relative_snapshots, specs, imp
             {key: value for key, value in source["new"].items() if key not in {"content_hash", "observed_revision"}}
             for source in document["sources"]
         ])
+        new_spec["locators"].extend(
+            dict({key: value for key, value in source.items() if key != "content_hash"},
+                 repository=impact["repository"], revision=impact["head"])
+            for source in document.get("added_sources", ())
+        )
         write_json(tree / relative, new_spec)
         bundle = export_bundle(
             tree / relative, repo, snapshots, tree / ATLAS / "bundles" / relative.name,
@@ -343,6 +371,9 @@ def write_summary(out, impact, route_changes=()):
             lines.append(f"  - {source['ref']}: {source['classification']} · {escape_text(current['locator'])}")
             if reason := source.get("hold_reason"):
                 lines.append(f"    - {escape_text(reason)}")
+        if additions := document.get("added_sources"):
+            lines.append("  - 추가된 근거")
+            lines.extend(f"    - {source['ref']} · {escape_text(source['locator'])}" for source in additions)
         if document["decision"] == "hold":
             lines.append("  - A maintainer must re-pin this document by hand.")
     if inputs := database_input_changes(impact):
@@ -375,7 +406,7 @@ def write_summary(out, impact, route_changes=()):
 
 def inspect(repo, repository, head, root, out, batch_date, *, directory_baseline=False, github_output=None):
     with published_tree(root, allow_directory=directory_baseline) as (published, hub_sha):
-        impact = inspect_batch(repo, repository, head, root, published, out, batch_date)
+        impact = inspect_batch(repo, repository, head, root, published, out, batch_date, bind_new_props=True)
     if github_output:
         with github_output.open("a", encoding="utf-8") as output:
             print(f"manifest_digest={manifest_digest(impact)}", file=output)
@@ -384,7 +415,8 @@ def inspect(repo, repository, head, root, out, batch_date, *, directory_baseline
     return impact
 
 
-def inspect_batch(repo, repository, head, root, published, out, batch_date, *, spec_root=None, on_inspected=None):
+def inspect_batch(repo, repository, head, root, published, out, batch_date, *,
+                  spec_root=None, on_inspected=None, bind_new_props=False):
     if date.fromisoformat(batch_date).isoformat() != batch_date:
         raise ValueError("batch date must use YYYY-MM-DD")
     if out.exists() and (not out.is_dir() or out.is_symlink() or any(out.iterdir())):
@@ -441,9 +473,11 @@ def inspect_batch(repo, repository, head, root, published, out, batch_date, *, s
                 raise ValueError(f"spec {path.name} revision does not match the snapshot base")
             sources = [analyze_source(repo, loc, repository, base, head, base_blobs, head_blobs,
                                       renames, before, after) for loc in spec["locators"]]
-            states = {source["classification"] for source in sources}
-            decision = "hold" if "missing" in states else "review" if "changed" in states else "unaffected"
-            document = dict(doc_id=spec["target_doc_id"], decision=decision, sources=sources)
+            doc_id = spec["target_doc_id"]
+            additions = added_prop_sources(spec["locators"], after, doc_id) if bind_new_props else []
+            document = dict(doc_id=doc_id, decision=document_decision(sources, additions), sources=sources)
+            if additions:
+                document["added_sources"] = additions
             documents.append(document)
             specs.append((relative, spec, document))
 

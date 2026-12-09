@@ -27,8 +27,9 @@ flowchart TD
     MAIN["Platform main and committed snapshots"] --> INSPECT["Inspect cited evidence at the merged head"]
     INSPECT -->|All cited bytes or entries unchanged| SKIP["Skip and report"]
     INSPECT -->|Missing citation| HOLD["Hold and report citations for manual re-pin"]
-    INSPECT -->|Changed citation| REPIN["Re-pin evidence and render a Korean change summary"]
-    REPIN --> RESERVE["Check eligibility and reserve usage on sync-journal"]
+    INSPECT -->|Changed or added citation| REPIN["Re-pin evidence and render a Korean change summary"]
+    REPIN --> PREGATE["Upload artifact and validate proposed contracts and docs"]
+    PREGATE -->|Pass| RESERVE["Check eligibility and reserve usage on sync-journal"]
     RESERVE --> DRAFT["Confirm inspected evidence and remote reservations, then draft and review"]
     DRAFT --> JOURNAL["Validate the handoff and append usage settlements"]
     JOURNAL --> GATES["Render model JSON and validate contracts, docs, workflows, tests and static build"]
@@ -40,6 +41,8 @@ flowchart TD
 ~~~
 
 On publish, inspection regenerates the Git-derived snapshots, exports bundles at head, and re-pins catalog items and MDX SourceRefs. Changed citations mark catalog evidence unknown and move affected pages to draft. The sync log records what changed and which commits touched the cited paths. A maintainer reviews the curated prose against the new evidence.
+
+The uploaded tree must pass the contract and docs validators before key checks or usage reservations can start.
 
 The publication job uses source SHAs to reconcile open PRs from this repository's daily sync branches to the default branch. It validates any proposed tree and applies it to the day's branch. A matching branch tip needs no new commit. A skip, a hold, or a projected tree equal to Hub default closes proposals at the same platform SHA or an ancestor and keeps their branches. The publisher compares the live Hub default-branch head with the inspected Hub SHA before closing a proposal. The workflow still needs a live schedule and manual run after merging to the default branch.
 
