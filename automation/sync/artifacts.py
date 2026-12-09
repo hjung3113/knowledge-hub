@@ -35,8 +35,16 @@ def input_hash(impact):
     return vc.canonical_json_hash(dict(base=impact["base"], head=impact["head"], sources=sorted(hashes)))
 
 
+REF_SEPARATORS = re.compile(r"[^a-z0-9]+")
+
+
 def prop_ref(component, prop):
-    return f"prop-{component.lower()}-{prop.lower()}"
+    """Derive the schema-safe ref (`[a-z0-9]` words joined by `-`) for any TypeScript prop identifier."""
+    parts = [REF_SEPARATORS.sub("-", name.lower()).strip("-") for name in (component, prop)]
+    ref = "-".join(["prop", *parts])
+    if not all(parts) or len(ref) > 200:
+        raise ValueError(f"cannot derive a source ref for component prop {component}.{prop}")
+    return ref
 
 
 def document_decision(sources, additions):

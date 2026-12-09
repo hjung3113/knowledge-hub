@@ -1524,6 +1524,18 @@ export function register(app) {
         with self.assertRaisesRegex(ValueError, "prop-card-label"):
             inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "collision", BATCH)
 
+    def test_identifier_prop_names_get_schema_safe_refs(self):
+        self.new_prop_fixture(card="  _internal?: boolean;\n  $active?: boolean;\n  aria_Label2?: string;\n")
+        impact = inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "identifiers", BATCH)
+        doc, = impact["documents"]
+        self.assertEqual({(source["prop"], source["ref"]) for source in doc["added_sources"]}, {
+            ("_internal", "prop-card-internal"), ("$active", "prop-card-active"),
+            ("aria_Label2", "prop-card-aria-label2"),
+        })
+        validate_impact(impact)
+        bundle = vc.read_json(self.path / "identifiers/tree/atlas/bundles/card.json")
+        self.assertIn("prop-card-active", {source["ref"] for source in bundle["sources"]})
+
     def test_no_new_cited_prop_preserves_legacy_input_hash(self):
         self.new_prop_fixture(badge="  hidden?: boolean;\n")
         impact = inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "unchanged-props", BATCH)
@@ -1596,6 +1608,27 @@ export function register(app) {
         result = self.run_pregate(out)
         self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
         self.assertEqual((self.hub / page).read_bytes(), before)
+
+    def test_pregate_keeps_ignored_files_and_refuses_ignored_targets(self):
+        out, page, _, _ = self.pregate_fixture()
+        local = SNAPSHOTS / "local.json"
+        write(self.hub, ".gitignore", f"{local.as_posix()}\n/{page.as_posix()}\n")
+        commit(self.hub, "ignore a local snapshot")
+        write_json(self.hub / local, {"local": True})
+        impact = vc.read_json(out / "impact.json")
+        impact["remove_paths"].append(local.as_posix())
+        write_json(out / "impact.json", impact)
+        result = self.run_pregate(out)
+        self.assertTrue((self.hub / local).exists(), "pregate deleted an untracked ignored file")
+        # The page is tracked, so an ignore rule on it does not stop `git add`; the gate still runs.
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        git(self.hub, "reset", "--hard", "-q")
+        git(self.hub, "rm", "-q", "--cached", "--", page.as_posix())
+        commit(self.hub, "untrack the page")
+        (self.hub / page).unlink()
+        result = self.run_pregate(out)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(f"proposed path is ignored by Git: {page.as_posix()}", result.stderr)
 
     def test_pregate_refuses_dirty_or_nested_checkout(self):
         out, page, _, _ = self.pregate_fixture()
