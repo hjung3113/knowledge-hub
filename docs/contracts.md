@@ -101,7 +101,7 @@ Docs sync binds newly listed head props for components the spec already cites. T
 
 `skip` and `hold` produce only `impact.json` and `summary.md`. `publish` also produces proposal/bundle pairs and a `tree/` overlay. The publisher accepts regular JSON files under `atlas/snapshots/`, `atlas/specs/`, `atlas/bundles/` and `atlas/catalog/`, plus MDX and `meta.json` files under `apps/docs/content/docs/`. Symlinks and path escapes are rejected. The impact report can request removal of a prior snapshot that is absent from the regenerated set. All publication gates run before a docs-branch push.
 
-After artifact upload, inspection applies the publish overlay and removals to its clean disposable checkout and runs the same contract and docs validators used by publication. Failure stops the workflow before key checks or usage reservations.
+After artifact upload, inspection extracts the clean Hub HEAD into a temporary directory, applies the publish overlay and removals there, and runs the same contract and docs validators used by publication. The checkout is never changed, and an overlay path Git ignores is refused. Failure stops the workflow before key checks or usage reservations.
 
 Generated database pages start as drafts. The collector carries a verification date forward when the prior published page has verified metadata at the prior database bundle pin and the new page makes the same claims with byte-equivalent evidence. To verify new prose or intentionally re-anchor a claim to changed evidence, review the generated page against the pinned sources and record `status: verified` and the review date in `verified_at` in the Hub PR.
 
