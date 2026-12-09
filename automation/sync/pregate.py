@@ -1,6 +1,7 @@
 """Validate the deterministic docs overlay before any paid calls."""
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -40,16 +41,30 @@ def pregate(run_dir, root):
 
 
 def refuse_ignored(root, targets):
-    """Refuse an overlay target Git ignores, whether or not it exists yet."""
+    """Refuse an overlay target that would replace an untracked file or that Git would not add."""
     paths = [relative.as_posix() for relative in targets]
-    # check-ignore rejects the --literal-pathspecs that hub_git always adds; --stdin passes paths, not pathspecs.
-    result = subprocess.run(["git", "check-ignore", "--stdin", "-z"], cwd=root, check=False,
+    parents = sorted({relative.parent.as_posix() for relative in targets})
+    tracked = set(hub_git(root, "ls-files", "-z", "--", *parents).stdout.split("\0"))
+    refused = set()
+    for relative in targets:
+        target = root / relative
+        if not (target.exists() or target.is_symlink()):
+            continue
+        # The filesystem may resolve this spelling to an entry of another case or Unicode form; judge that entry.
+        entry = next((item for item in target.parent.iterdir() if item.name == target.name), None)
+        if entry is None:
+            entry = next((item for item in target.parent.iterdir() if item.samefile(target)), None)
+        if entry is None or entry.relative_to(root).as_posix() not in tracked:
+            refused.add(relative.as_posix())
+    # check-ignore takes paths on stdin, not pathspecs, and refuses literal pathspec mode.
+    env = {key: value for key, value in os.environ.items() if key != "GIT_LITERAL_PATHSPECS"}
+    result = subprocess.run(["git", "check-ignore", "--stdin", "-z"], cwd=root, env=env, check=False,
                             input="\0".join(paths) + "\0", capture_output=True, text=True)
     if result.returncode not in {0, 1}:
         raise ValueError("could not check overlay paths against Git ignore rules")
-    # On a case-insensitive volume Git sets core.ignorecase, so `local.json` matches a rule for `Local.json`.
-    if ignored := sorted(path for path in result.stdout.split("\0") if path):
-        raise ValueError("proposed path is ignored by Git: " + ", ".join(ignored))
+    refused.update(path for path in result.stdout.split("\0") if path)
+    if refused:
+        raise ValueError("proposed path is ignored by Git: " + ", ".join(sorted(refused)))
 
 
 def main():

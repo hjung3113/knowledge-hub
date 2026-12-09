@@ -1581,11 +1581,11 @@ export function register(app) {
         commit(self.hub, "prepare clean gate checkout")
         return out, page, contracts, docs
 
-    def run_pregate(self, out, root=None):
+    def run_pregate(self, out, root=None, env=None):
         return subprocess.run(
             [sys.executable, "-m", "automation.sync.pregate", "--run-dir", str(out),
              "--hub-root", str(self.hub if root is None else root)],
-            cwd=ROOT, capture_output=True, text=True,
+            cwd=ROOT, capture_output=True, text=True, env={**os.environ, **(env or {})},
         )
 
     def test_pregate_accepts_clean_checkout_and_applies_removals(self):
@@ -1625,7 +1625,7 @@ export function register(app) {
         impact = vc.read_json(out / "impact.json")
         impact["remove_paths"].append(local.as_posix())
         write_json(out / "impact.json", impact)
-        result = self.run_pregate(out)
+        result = self.run_pregate(out, env={"GIT_LITERAL_PATHSPECS": "1"})
         self.assertTrue((self.hub / local).exists(), "pregate deleted an untracked ignored file")
         # The page is tracked, so an ignore rule on it does not stop `git add`; the gate still runs.
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
@@ -1642,7 +1642,10 @@ export function register(app) {
         }
         ignorecase = subprocess.run(["git", "-C", str(self.hub), "config", "--bool", "core.ignorecase"],
                                     capture_output=True, text=True).stdout.strip()
-        if ignorecase != "true":
+        if ignorecase == "true":
+            # U+212A KELVIN SIGN folds onto `k` on a case-insensitive volume, but not in Git's ignore matching.
+            cases["unicode"] = ("\u212aelvin.json", "kelvin.json")
+        else:
             del cases["case"]  # A case-sensitive volume keeps both names as separate files.
         for label, (target, existing) in cases.items():
             with self.subTest(label):
@@ -1652,7 +1655,11 @@ export function register(app) {
                 if existing:
                     write(self.hub, SNAPSHOTS / existing, "local ignored bytes")
                 write_json(out / "tree" / SNAPSHOTS / target, {"proposed": True})
-                result = self.run_pregate(out)
+                if label == "unicode" and not (self.hub / SNAPSHOTS / target).exists():
+                    (out / "tree" / SNAPSHOTS / target).unlink()
+                    (self.hub / SNAPSHOTS / existing).unlink()
+                    continue  # This volume keeps the two spellings apart.
+                result = self.run_pregate(out, env={"GIT_LITERAL_PATHSPECS": "1"})
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(f"proposed path is ignored by Git: {(SNAPSHOTS / target).as_posix()}", result.stderr)
                 if existing:
