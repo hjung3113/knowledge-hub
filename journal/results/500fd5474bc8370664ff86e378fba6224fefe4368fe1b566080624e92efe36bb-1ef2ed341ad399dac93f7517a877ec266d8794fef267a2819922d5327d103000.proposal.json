@@ -1,0 +1,96 @@
+{
+  "doc_id": "features/finding",
+  "bundle_id": "finding-p1",
+  "title": "Finding 상세·목록 및 DetailDrawer 변경 요약",
+  "status": "draft",
+  "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
+  "sections": [
+    {
+      "heading": "DetailDrawer 슬롯 및 교체(supersede) 동작",
+      "claims": [
+        {
+          "text": "이전에는 paneId가 있거나 closeOnSuperseded가 설정된 경우에만 useDetailPanelSlot에 옵션을 넘기고, 그 외에는 undefined를 넘겼습니다. 변경 후에는 항상 옵션 객체(reveal, localExpansion, scope, onSuperseded)를 넘깁니다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        },
+        {
+          "text": "useDetailPanelSlot 옵션에 새로 reveal: props.reveal이 추가되었습니다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        },
+        {
+          "text": "교체 시 닫힘 조건이 `closeOnSuperseded || !sameScope`에서 `closeOnSuperseded || (paneId != null && !sameScope)`로 바뀌었습니다. 따라서 paneId가 없으면 다른 scope의 교체에서도 닫히지 않고, 핸드오프 상태(handedOff)로 처리됩니다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        },
+        {
+          "text": "포털 콘텐츠를 DetailPartsContext.Provider(value=null)로 감쌉니다. 주석에 따르면 바깥 상세의 loading-part 레지스트리가 이 지점에서 끊기도록 하기 위한 변경입니다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        },
+        {
+          "text": "DetailContent에 host prop이 추가로 전달됩니다.",
+          "source_refs": [
+            "sdk-detail-drawer-64-88"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Finding 상세: 액터 조회 오류 표시",
+      "claims": [
+        {
+          "text": "FullFindingDetail이 useFindingDetailController의 반환값에서 actorsError를 추가로 받습니다. 이 값은 FindingOwnerField에 actorsError prop으로 전달됩니다.",
+          "source_refs": [
+            "web-full-detail",
+            "web-owner-field"
+          ]
+        },
+        {
+          "text": "생성자 UserChip의 표시 이름 대체값이 GLOSSARY.unknownUser에서 readErrorMessage(actorsError, GLOSSARY.unknownUser)로 바뀌었습니다.",
+          "source_refs": [
+            "web-owner-field"
+          ]
+        },
+        {
+          "text": "FindingOwnerField에서 owner_actor_id가 actorsById에 없을 때의 라벨도 readErrorMessage(actorsError, GLOSSARY.unknownUser)로 바뀌었습니다.",
+          "source_refs": [
+            "overview-owner-current-team"
+          ]
+        },
+        {
+          "text": "담당자 Select에서 actorsById에 없는 현재 담당자 항목의 텍스트가 GLOSSARY.unknownUser에서 계산된 label로 바뀌었습니다.",
+          "source_refs": [
+            "overview-owner-picker-options"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Findings 목록 화면",
+      "claims": [
+        {
+          "text": "ListShell 툴바 제목이 하드코딩된 문자열 'Findings'에서 GLOSSARY.finding으로 바뀌었습니다.",
+          "source_refs": [
+            "web-list-shell"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "readErrorMessage의 구체적인 동작과 반환 문구는 제공된 발췌에 없습니다.",
+    "GLOSSARY.finding의 실제 값(표시 문자열)은 확인되지 않았습니다.",
+    "reveal prop의 타입과 의미, useDetailPanelSlot이 reveal을 처리하는 방식은 확인되지 않았습니다.",
+    "paneId가 없는 드로어가 이제 항상 옵션을 넘기게 되면서 useDetailPanelSlot의 슬롯 동작(localExpansion=false, scope=undefined)이 어떻게 달라지는지는 확인되지 않았습니다.",
+    "useFindingDetailController에서 actorsError를 어떻게 생성하는지는 변경 발췌에 포함되지 않았습니다.",
+    "FindingOwnerField 내부의 actorsError prop 선언과 타입은 발췌에 없습니다.",
+    "DetailContent가 host prop을 어떻게 사용하는지는 확인되지 않았습니다.",
+    "이번 변경에 대응하는 테스트나 Storybook Story ID의 갱신 여부는 확인되지 않았습니다."
+  ],
+  "review_required": true
+}

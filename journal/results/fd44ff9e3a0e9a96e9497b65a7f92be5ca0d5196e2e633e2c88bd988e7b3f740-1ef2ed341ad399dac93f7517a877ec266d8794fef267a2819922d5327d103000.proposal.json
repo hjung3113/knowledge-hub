@@ -1,0 +1,179 @@
+{
+  "doc_id": "getting-started/glossary",
+  "bundle_id": "glossary",
+  "title": "용어집 변경 요약 (8753ba8 → 17d7f3b)",
+  "status": "draft",
+  "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
+  "sections": [
+    {
+      "heading": "표준 로그 개발: 이름 변경과 Round 표기",
+      "claims": [
+        {
+          "text": "'검증 요청'(`execution_request`)의 이름이 '검증 실행 요청'으로 바뀌었다. 옛 이름 «검증 요청»은 _Avoid_에 들어갔다. Round, 검증 작업자, 회귀 실행, VF 용어, Relationships의 문장도 새 이름으로 고쳐졌다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "Round의 화면 표기가 «N차»(«1차 로그»·«다음 차수»)로 정의되었다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "샘플 목록 정의에 문장이 추가되었다. Source 원본을 가리키는 참조와 받은 로그의 차수 로그 파일을 가리키는 참조는 같은 모양이다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "받은 로그 관련 신규 용어 (#3933 설계, 구현 전 표기)",
+      "claims": [
+        {
+          "text": "'받은 로그'(첨부 올리기 프로필 `log-archive`)가 추가되었다. 개발 담당자가 `.gz`·`.zip` 로그를 Round의 검증 입력으로 올린 것이다. 압축 그대로 첨부로 보관하고, 읽기 권한은 Round를 따르며, 열람할 때마다 기록한다(ADR-0184). 원문에 '구현 전'으로 표기되어 있다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "'차수 로그 파일'(`round_log_file`)이 추가되었다. `.gz`는 올린 파일 하나, `.zip`은 그 안의 항목 하나를 가리킨다. 풀어낸 본문의 해시·줄 수를 가지며, Round를 열 때 목록이 고정된다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "Source 항목에 문장이 추가되었다. 받은 로그는 Source에 있지 않으며 그 `sourceOwner`는 고정값 `platform-attachment`다(구현 전).",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "검증 작업자 항목에 문장이 추가되었다. 작업자가 받은 로그를 읽는다면 자기가 lease를 쥔 요청의 Round 것만 읽는다(구현 전).",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "'작업 시작판'이 추가되었다. 표준 로그 개발 공간의 첫 화면이며, 사람이 하려는 일마다 주 버튼을 하나씩 둔다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "근거 위치 항목이 바뀌었다. 원본 로그는 TSV 형식의 `.txt`이며 미리보기에서 탭으로 열을 나눈다는 설명이 추가되었다. `수동 검증 첨부`는 'Round에 사람이 올린 검증 기록 파일'로 좁혀졌고, 받은 로그와 구분된다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "검증 작업자 종류",
+      "claims": [
+        {
+          "text": "'검증 작업자 종류'(`execution_attempt.worker_kind`)가 추가되었다. 작업자가 claim 때 밝히는 `kind`·`name`으로, 화면 표시용이다. verdict·Gate·의견·VF 검토 스냅샷 접수는 이 값을 읽지 않는다(ADR-0117 개정 4).",
+          "source_refs": [
+            "glossary-md"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "VF·사람 등록 항목 용어 확정과 확장",
+      "claims": [
+        {
+          "text": "Candidate였던 ValidationIssue의 한국어 이름이 '사람 등록 항목'으로 정해졌다(소유자 2026-12-07). 남은 설계 질문은 여전히 Candidate다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "VF 검토 용어의 근거인 ADR-0181의 상태가 Candidate에서 Decided로 바뀌었다. 'VF'(검증 프레임워크) 항목이 새로 생겼다. 화면 이름은 «로그 검증»을 쓰고, 권한 ID·API·DB·코드는 VF를 그대로 쓴다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "VF 검토 항목 결정의 정의가 확인·거절·미확인 종료에서 분류(결함·관행·오탐·미확인 종료)와 사유의 기록으로 바뀌었다. 결정의 출처는 사람, 판단 규칙, 자동 분류다(ADR-0185·ADR-0186).",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "새 용어가 추가되었다: 분류 코드(`defect`·`practice`·`false_positive`·`close_unverified`), 설비사 확인 대기(`vendor_wait`), 추천(`recommendation`), 일치율(`vfCheckAgreement`), 안정 키(`stable_key`), 차수 상태(`roundState`), 재발, 판단 규칙(`vf_decision_rule`), 자동 분류(`source: auto`), 연속 횟수(`streak`), 표본 확인(`vf_item_auto_class.sampled`).",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "자동 분류는 같은 모델·안정 키에서 추천과 같은 사람 결정이 연속 5번일 때 관행·오탐만 쓴다. 결함·미확인 종료는 자동으로 쓰지 않는다. 표본 확인의 기본 비율은 10%다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "설비·생산 지표 용어",
+      "claims": [
+        {
+          "text": "EquipmentID 형식이 정해졌다. 플랫폼 전체에서 영문·숫자 1–10자다(`@ap/contracts` `EQUIPMENT_ID_PATTERN`, #3448).",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "Module 이름 약어 'LL · TM · CH'가 추가되었다. 각각 Load Lock, Transfer Module, Chamber다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "'비Process 체류'와 'P50 · P95'가 추가되었다. P50·P95는 완료 Job 사이클타임의 백분위수다(#3764).",
+          "source_refs": [
+            "glossary-md"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "UI 구성 요소 용어",
+      "claims": [
+        {
+          "text": "'`compact` 표 틀'(`PlatformDataTable.compact`)이 추가되었다. 기본값은 `false`다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "'임시 편집기'(`retained-inline`)가 추가되었다. 표면 전환 중에도 편집기를 조건 줄 아래에 남기며, 고정 편집기(`pinned`)와는 다르다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "패널 최소화와 패널 접기 설명에서 접힌 패널이 남는 위치가 '위 탭'에서 '위쪽 칩 줄'로 바뀌었다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        },
+        {
+          "text": "'쓰기 시도'(write attempt)가 추가되었다. Provider가 보관하는 쓰기 진행·실패 기록이며, 재시도할 때 같은 멱등 키를 쓴다.",
+          "source_refs": [
+            "glossary-md"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "받은 로그, sourceOwner 고정값, 작업자의 받은 로그 읽기 범위는 원문에 '구현 전'으로 표기되어 있다. 실제 구현·동작 여부는 이 소스로 확인할 수 없다.",
+    "ADR-0184, ADR-0185, ADR-0186, ADR-0117 개정 4의 본문은 제공되지 않았다. 세부 계약은 확인할 수 없다.",
+    "새 VF '안정 키'(`stable_key`)는 기존 로그 지식 허브의 '안정 키'와 이름이 같다. 용어집 내 표제 중복이 정리되는지는 알 수 없다.",
+    "작업자 쪽 코드나 런타임에서 `worker_kind`, 자동 분류 조건(연속 5회, 표본 10%) 등이 실제로 적용되는지는 검증되지 않았다.",
+    "EQUIPMENT_ID_PATTERN의 실제 정규식은 제공되지 않았다."
+  ],
+  "review_required": true
+}
