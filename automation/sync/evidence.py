@@ -146,16 +146,20 @@ class Evidence:
         if not classifications <= ALLOWED or not vc.may_send_to_external_provider(bundle):
             raise SourceDenied("source_denied")
         sensitivity = "externally_approved" if "externally_approved" in classifications else "public"
-        if [item["ref"] for item in bundle["sources"]] != [item["ref"] for item in doc["sources"]]:
+        changes = [(source["old"], source["new"]) for source in doc["sources"]]
+        changes.extend((None, dict(source, repository=bundle["repository"], revision=bundle["revision"]))
+                       for source in doc.get("added_sources", ()))
+        if [item["ref"] for item in bundle["sources"]] != [new["ref"] for _, new in changes]:
             raise ValueError("bundle refs do not match impact")
-        for source, change in zip(bundle["sources"], doc["sources"], strict=True):
+        for source, (old, new) in zip(bundle["sources"], changes, strict=True):
             classification = self.policy.get(vc.repository_key(source["repository"]))
             if source["classification"] != classification:
                 raise SourceDenied("source_denied")
-            if {key: value for key, value in source.items() if key != "classification"} != change["new"]:
+            if {key: value for key, value in source.items() if key != "classification"} != new:
                 raise ValueError("bundle source does not match impact")
-            self.snapshot_entry(change["old"], "old")
-            self.snapshot_entry(change["new"], "new")
+            if old is not None:
+                self.snapshot_entry(old, "old")
+            self.snapshot_entry(new, "new")
             if source["kind"] == "db_view" and unresolved_view_change(
                 source, self.snapshots["new", "db_view"].unresolved_view_changes,
                 self.snapshots["old", "db_view"].unresolved_view_changes,
@@ -185,7 +189,7 @@ class Evidence:
                     raise ValueError("excerpt bytes do not match inspected hash")
                 cited[coordinate] = {"locator": locator["locator"], "text": text}
             sources.append(cited)
-        return {
+        payload = {
             "doc_id": doc["doc_id"], "bundle_id": bundle["bundle_id"], "source_revision": bundle["revision"],
             "source_repository": bundle["repository"], "base_revision": self.impact["base"],
             "untrusted_changed_sources": sources,
@@ -194,3 +198,10 @@ class Evidence:
                 for item in doc["sources"] if item["classification"] != "changed"
             ],
         }
+        if added_refs := {source["ref"] for source in doc.get("added_sources", ())}:
+            payload["untrusted_added_sources"] = [
+                {"ref": source["ref"], "head": {"locator": source["locator"],
+                                                "text": canonical_json(self.snapshot_entry(source, "new"))}}
+                for source in bundle["sources"] if source["ref"] in added_refs
+            ]
+        return payload

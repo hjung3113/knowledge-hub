@@ -23,7 +23,8 @@ from automation.collectors.db_schema_docs import DOC_DIR as DATABASE_DOCS, mark_
 from automation.collectors.glossary import main as glossary_main, parse_glossary, render_glossary_files
 from automation.collectors.snapshot import collect_snapshots
 from automation.render import escape_text, one_line, render_proposal
-from automation.sync.artifacts import input_hash, write_json
+from automation.sync.artifacts import input_hash, validate_impact, write_json
+from automation.sync.evidence import Evidence, bundles_in
 from automation.sync.inspect import inspect as inspect_from_baseline
 from automation.sync.pages import DOCS, index_refs
 from automation.sync.publish import Runner, artifact_files, pr_body, publish
@@ -1437,6 +1438,275 @@ export function register(app) {
         self.assertIn("§ tone", html.unescape((out / "summary.md").read_text()))
         log, = (out / "tree" / DOCS / "decisions-operations/sync-log").glob("*.mdx")
         self.assertIn("§ tone", html.unescape(log.read_text()))
+
+    def new_prop_fixture(self, *, card="", badge="", collision=False, remove=False):
+        for name in ("storybook-index.json", "storybook-index.raw.json"):
+            (self.hub / SNAPSHOTS / name).unlink()
+        for name, prop in (("Card", "tone"), ("Badge", "color")):
+            write(self.repo, f"{name}.tsx", f"export interface {name}Props {{\n  {prop}: string;\n}}\n"
+                       f"export function {name}(props: {name}Props) {{}}\n")
+        self.base = commit(self.repo, "component baseline")
+        extraction = self.hub / "atlas/specs/components.json"
+        write_json(extraction, dict(repository=REPOSITORY, revision=self.base, components=[
+            dict(name=name, package="@example/ui", source_path=f"{name}.tsx", props_type=f"{name}Props")
+            for name in ("Card", "Badge")
+        ]))
+        collect_snapshots(self.repo, REPOSITORY, self.base, self.hub / SNAPSHOTS, components_spec=extraction)
+        snapshot_path = self.hub / SNAPSHOTS / "component-props.json"
+        snapshot = vc.read_json(snapshot_path)
+        snapshot["snapshot"]["locator"] = extraction.relative_to(self.hub).as_posix()
+        write_json(snapshot_path, snapshot)
+        self.spec("card", [dict(ref="tone", kind="component_prop", component="Card", prop="tone"),
+                           locator("export", "Card.tsx", 4),
+                           locator("prop-card-label" if collision else "trigger", "edited.ts", 2)])
+        self.published_bundle("card")
+        page = DOCS / "features/card.mdx"
+        write(self.hub, page,
+              f"---\ntitle: Card\nstatus: verified\nfeature_bundle: card\n"
+              f"source_repository: {REPOSITORY}\nsource_revision: {self.base}\nverified_at: '2026-11-24'\n---\n\n"
+              '<PropsTable component="Card" />\n')
+        write(self.repo, "Card.tsx", "export interface CardProps {\n" +
+              ("" if remove else "  tone: string;\n") + card + "}\nexport function Card(props: CardProps) {}\n")
+        write(self.repo, "Badge.tsx", "export interface BadgeProps {\n  color: string;\n" + badge + "}\nexport function Badge(props: BadgeProps) {}\n")
+        write(self.repo, "edited.ts", "prefix\ntrigger a publish\nstay\nend\n")
+        self.head = commit(self.repo, "add or remove component evidence")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
+        return page
+
+    def test_head_props_are_bound_auditable_and_demote_rendering_page(self):
+        page = self.new_prop_fixture(card="  size?: number;\n  label?: string;\n",
+                                     badge="  hidden?: boolean;\n")
+        # A prop-only change must trigger publication on its own.
+        write(self.repo, "edited.ts", "prefix\nnew version\nstay\nend\n")
+        self.head = commit(self.repo, "isolate the prop-only change")
+        git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
+        out = self.path / "added"
+        impact = inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "publish")
+        tree = out / "tree"
+        policy(tree)
+        self.assertEqual(validate(tree / DOCS, evidence_root=tree), [])
+        document, = vc.read_json(out / "impact.json")["documents"]
+        added = document["added_sources"]
+        self.assertEqual([(source["ref"], source["component"], source["prop"]) for source in added],
+                         [("prop-card-label", "Card", "label"), ("prop-card-size", "Card", "size")])
+        bundle = bundles_in(out, impact)["features/card"]
+        for new, source in zip(added, bundle["sources"][-2:], strict=True):
+            self.assertEqual(source, dict(new, repository=REPOSITORY, revision=self.head, classification="public"))
+        self.assertNotEqual(input_hash(impact), input_hash(dict(impact, documents=[
+            {key: value for key, value in document.items() if key != "added_sources"}
+        ])))
+        evidence = Evidence(out, self.hub, impact)
+        self.assertEqual(evidence.validate_bundle(document, bundle), "public")
+        payload = evidence.payload(document, bundle)
+        self.assertEqual(payload["untrusted_changed_sources"], [])
+        self.assertEqual([source["ref"] for source in payload["untrusted_added_sources"]],
+                         ["prop-card-label", "prop-card-size"])
+        self.assertIn("status: draft", (tree / page).read_text())
+        self.assertIn({"page": page.as_posix(), "reason": "cited evidence changed",
+                       "citations": ["Card.label", "Card.size"]}, impact["page_demotions"])
+        log, = (tree / DOCS / "decisions-operations/sync-log").glob("*.mdx")
+        for path in (out / "summary.md", log):
+            report = html.unescape(path.read_text())
+            self.assertIn("추가된 근거", report)
+            self.assertIn("prop-card-label", report)
+
+    def test_removed_prop_still_holds(self):
+        self.new_prop_fixture(remove=True, card="  label?: string;\n")
+        out = self.path / "removed"
+        impact = inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], "hold")
+        self.assertEqual(impact["documents"][0]["sources"][0]["classification"], "missing")
+        self.assertFalse((out / "tree").exists())
+
+    def test_generated_prop_ref_collision_errors(self):
+        self.new_prop_fixture(card="  label?: string;\n", collision=True)
+        with self.assertRaisesRegex(ValueError, "prop-card-label"):
+            inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "collision", BATCH)
+
+    def test_identifier_prop_names_get_schema_safe_refs(self):
+        long_name = "a" * 191
+        self.new_prop_fixture(card="  _internal?: boolean;\n  $active?: boolean;\n  aria_Label2?: string;\n"
+                                   f"  $?: boolean;\n  __?: boolean;\n  이름?: string;\n  {long_name}?: string;\n")
+        impact = inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "identifiers", BATCH)
+        doc, = impact["documents"]
+        refs = {source["prop"]: source["ref"] for source in doc["added_sources"]}
+        self.assertEqual({key: refs[key] for key in ("_internal", "$active", "aria_Label2")}, {
+            "_internal": "prop-card-internal", "$active": "prop-card-active", "aria_Label2": "prop-card-aria-label2",
+        })
+        fallback = {key: refs[key] for key in ("$", "__", "이름", long_name)}
+        for prop, ref in fallback.items():
+            digest = hashlib.sha256(f"Card.{prop}".encode()).hexdigest()[:16]
+            self.assertEqual(ref, f"prop-card-x{digest}")
+        self.assertEqual(len(set(refs.values())), len(refs))
+        validate_impact(impact)
+        bundle = vc.read_json(self.path / "identifiers/tree/atlas/bundles/card.json")
+        self.assertIn("prop-card-active", {source["ref"] for source in bundle["sources"]})
+
+    def test_no_new_cited_prop_preserves_legacy_input_hash(self):
+        self.new_prop_fixture(badge="  hidden?: boolean;\n")
+        impact = inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "unchanged-props", BATCH)
+        doc, = impact["documents"]
+        self.assertNotIn("added_sources", doc)
+        self.assertEqual(list(doc), ["doc_id", "decision", "sources"])
+        legacy = vc.canonical_json_hash(dict(base=self.base, head=self.head, sources=sorted(
+            (doc["doc_id"], source["ref"], source["new"]["content_hash"]) for source in doc["sources"]
+        )))
+        self.assertEqual(impact["input_hash"], legacy)
+        validate_impact(impact)
+
+    def pregate_fixture(self, *, remove_prop=False, decision="publish"):
+        page = self.new_prop_fixture(remove=remove_prop, card="  label?: string;\n")
+        out = self.path / "gate"
+        impact = inspect(self.repo, REPOSITORY, self.head, self.hub, out, BATCH)
+        self.assertEqual(impact["decision"], decision)
+        obsolete = SNAPSHOTS / "obsolete.json"
+        if decision == "publish":
+            write_json(self.hub / obsolete, {})
+            impact["remove_paths"] = [obsolete.as_posix()]
+            write_json(out / "impact.json", impact)
+        contracts = write(self.hub, "scripts/validate_contracts.py",
+                          "from pathlib import Path\n"
+                          f"assert not Path({obsolete.as_posix()!r}).exists(), 'obsolete snapshot survived'\n"
+                          "print('contracts gate ran')\n")
+        docs = write(self.hub, "scripts/validate_docs.py",
+                     "import sys\nfrom pathlib import Path\n"
+                     f"sys.path.insert(0, {str(ROOT)!r})\n"
+                     f"sys.path.insert(0, {str(ROOT / 'scripts')!r})\n"
+                     "from scripts.validate_docs import validate\n"
+                     f"issues = validate(Path({str(DOCS)!r}), evidence_root=Path.cwd())\n"
+                     "if issues:\n    print(*issues, sep='\\n')\n    sys.exit(1)\n"
+                     "print('docs gate ran')\n")
+        git(self.hub, "init", "-b", "main")
+        commit(self.hub, "prepare clean gate checkout")
+        return out, page, contracts, docs
+
+    def run_pregate(self, out, root=None, env=None):
+        return subprocess.run(
+            [sys.executable, "-m", "automation.sync.pregate", "--run-dir", str(out),
+             "--hub-root", str(self.hub if root is None else root)],
+            cwd=ROOT, capture_output=True, text=True, env={**os.environ, **(env or {})},
+        )
+
+    def test_pregate_accepts_clean_checkout_and_applies_removals(self):
+        out, page, _, _ = self.pregate_fixture()
+        result = self.run_pregate(out)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        self.assertIn("contracts gate ran", result.stdout)
+        self.assertIn("docs gate ran", result.stdout)
+        # The gates ran on a disposable projection; the Hub checkout is untouched.
+        self.assertIn("status: verified", (self.hub / page).read_text())
+        self.assertEqual(git(self.hub, "status", "--porcelain", "--untracked-files=all", "--ignored"), "")
+
+    def test_pregate_removes_only_exact_tracked_paths_like_publication(self):
+        out, _, _, _ = self.pregate_fixture()
+        impact = vc.read_json(out / "impact.json")
+        # The publisher's literal `ls-files` misses a case alias, so the snapshot survives publication.
+        impact["remove_paths"] = [(SNAPSHOTS / "OBSOLETE.json").as_posix()]
+        write_json(out / "impact.json", impact)
+        result = self.run_pregate(out)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("obsolete snapshot survived", result.stderr)
+
+    def test_pregate_rejects_unbound_props_table_row(self):
+        out, _, _, _ = self.pregate_fixture()
+        bundle_path = out / "tree/atlas/bundles/card.json"
+        bundle = vc.read_json(bundle_path)
+        bundle["sources"] = [source for source in bundle["sources"] if source["ref"] != "prop-card-label"]
+        write_json(bundle_path, bundle)
+        result = self.run_pregate(out)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("prop is missing from the feature bundle: Card.label", result.stdout)
+        self.assertEqual(result.stderr, "")
+
+    def test_pregate_skips_hold_without_running_validators(self):
+        out, page, contracts, docs = self.pregate_fixture(remove_prop=True, decision="hold")
+        before = (self.hub / page).read_bytes()
+        for script in (contracts, docs):
+            script.write_text("raise SystemExit('validator should not run')\n")
+        result = self.run_pregate(out)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+        self.assertEqual((self.hub / page).read_bytes(), before)
+
+    def test_pregate_keeps_ignored_files_and_refuses_ignored_targets(self):
+        out, page, _, _ = self.pregate_fixture()
+        local = SNAPSHOTS / "local.json"
+        write(self.hub, ".gitignore", f"{local.as_posix()}\n/{page.as_posix()}\n")
+        commit(self.hub, "ignore a local snapshot")
+        write_json(self.hub / local, {"local": True})
+        impact = vc.read_json(out / "impact.json")
+        impact["remove_paths"].append(local.as_posix())
+        write_json(out / "impact.json", impact)
+        result = self.run_pregate(out, env={"GIT_LITERAL_PATHSPECS": "1"})
+        self.assertTrue((self.hub / local).exists(), "pregate deleted an untracked ignored file")
+        # The page is tracked, so an ignore rule on it does not stop `git add`; the gate still runs.
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        git(self.hub, "reset", "--hard", "-q")
+        obsolete = self.hub / SNAPSHOTS / "obsolete.json"
+        self.assertTrue(obsolete.exists())
+        cases = {
+            # An untracked ignored file at the target keeps its bytes.
+            "present": ("present.json", "present.json"),
+            # A case-insensitive volume resolves the target to an ignored file of another case.
+            "case": ("folded.json", "FOLDED.json"),
+            # An absent target that Git would ignore is refused before anything changes.
+            "absent": ("absent.json", None),
+        }
+        ignorecase = subprocess.run(["git", "-C", str(self.hub), "config", "--bool", "core.ignorecase"],
+                                    capture_output=True, text=True).stdout.strip()
+        if ignorecase == "true":
+            # U+212A KELVIN SIGN folds onto `k` on a case-insensitive volume, but not in Git's ignore matching.
+            cases["unicode"] = ("\u212aelvin.json", "kelvin.json")
+        else:
+            del cases["case"]  # A case-sensitive volume keeps both names as separate files.
+        for label, (target, existing) in cases.items():
+            with self.subTest(label):
+                rule = SNAPSHOTS / (existing or target)
+                write(self.hub, ".gitignore", f"{local.as_posix()}\n{rule.as_posix()}\n")
+                commit(self.hub, f"ignore {label}")
+                if existing:
+                    write(self.hub, SNAPSHOTS / existing, "local ignored bytes")
+                write_json(out / "tree" / SNAPSHOTS / target, {"proposed": True})
+                result = self.run_pregate(out, env={"GIT_LITERAL_PATHSPECS": "1"})
+                if label == "unicode":
+                    # Git's ignore rules miss the alias, so the gates run, but only on the projection.
+                    self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(f"proposed path is ignored by Git: {(SNAPSHOTS / target).as_posix()}",
+                                  result.stderr)
+                if existing:
+                    self.assertEqual((self.hub / SNAPSHOTS / existing).read_text(), "local ignored bytes")
+                    (self.hub / SNAPSHOTS / existing).unlink()
+                self.assertTrue(obsolete.exists(), "a refused run removed a tracked path")
+                self.assertEqual(git(self.hub, "status", "--porcelain", "--untracked-files=all"), "")
+                (out / "tree" / SNAPSHOTS / target).unlink()
+
+    def test_pregate_refuses_dirty_or_nested_checkout(self):
+        out, page, _, _ = self.pregate_fixture()
+        original = (self.hub / page).read_bytes()
+        nested = self.hub / "atlas"
+        result = self.run_pregate(out, nested)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("checkout root", result.stderr)
+        write(self.hub, "untracked.txt", "unsaved work")
+        result = self.run_pregate(out)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("clean git checkout", result.stderr)
+        self.assertEqual((self.hub / page).read_bytes(), original)
+
+    def test_workflow_gates_uploaded_tree_before_reserve(self):
+        jobs = yaml.safe_load((ROOT / ".github/workflows/docs-sync.yml").read_text())["jobs"]
+        steps = jobs["inspect"]["steps"]
+        analyze, = (i for i, step in enumerate(steps) if step.get("id") == "inspect")
+        upload, = (i for i, step in enumerate(steps) if step.get("with", {}).get("name") == "docs-sync")
+        gate, = (i for i, step in enumerate(steps) if "automation.sync.pregate" in step.get("run", ""))
+        self.assertLess(analyze, upload)
+        self.assertLess(upload, gate)
+        self.assertEqual(steps[gate]["if"], "steps.inspect.outputs.decision == 'publish'")
+        # The loader must not leave bytecode in the checkout the gate promises not to change.
+        self.assertEqual(steps[gate]["env"].get("PYTHONDONTWRITEBYTECODE"), "1")
+        self.assertIn("inspect", jobs["reserve"]["needs"])
 
     def test_carried_storybook_tags_keep_observed_verification_and_validate(self):
         self.spec("review", [locator("edit", "edited.ts", 2), locator("stable", "unchanged.ts", 1),

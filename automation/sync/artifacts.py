@@ -1,5 +1,6 @@
 """Shared impact schema validation and artifact path policy."""
 
+import hashlib
 import re
 import stat
 from pathlib import Path
@@ -22,12 +23,38 @@ def write_json(path, value):
 
 
 def input_hash(impact):
-    hashes = sorted(
+    hashes = [
         (doc["doc_id"], source["ref"], source["new"]["content_hash"] if source["new"] else None)
         for doc in impact["documents"]
         for source in doc["sources"]
+    ]
+    hashes.extend(
+        (doc["doc_id"], source["ref"], source["content_hash"])
+        for doc in impact["documents"]
+        for source in doc.get("added_sources", ())
     )
-    return vc.canonical_json_hash(dict(base=impact["base"], head=impact["head"], sources=hashes))
+    return vc.canonical_json_hash(dict(base=impact["base"], head=impact["head"], sources=sorted(hashes)))
+
+
+REF_SEPARATORS = re.compile(r"[^a-z0-9]+")
+
+
+def prop_ref(component, prop):
+    """Derive a schema-safe, bounded ref (`[a-z0-9]` words joined by `-`) for any TypeScript prop identifier."""
+    parts = [REF_SEPARATORS.sub("-", name.lower()).strip("-") for name in (component, prop)]
+    ref = "-".join(["prop", *parts])
+    if all(parts) and len(ref) <= 200:
+        return ref
+    # No ASCII word survives (`$`, `__`, `이름`) or the ref is too long: use a bounded digest of the identity.
+    digest = hashlib.sha256(f"{component}.{prop}".encode()).hexdigest()[:16]
+    return f"prop-{parts[0][:100].strip('-') or 'component'}-x{digest}"
+
+
+def document_decision(sources, additions):
+    states = {source["classification"] for source in sources}
+    if "missing" in states:
+        return "hold"
+    return "review" if "changed" in states or additions else "unaffected"
 
 
 def database_input_changes(impact):
@@ -58,13 +85,22 @@ def validate_impact_semantics(impact):
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate impact document")
     for doc in documents:
-        refs = [source["ref"] for source in doc["sources"]]
+        additions = doc.get("added_sources", [])
+        refs = [source["ref"] for source in (*doc["sources"], *additions)]
         if len(set(refs)) != len(refs):
             raise ValueError("duplicate impact source")
-        states = {source["classification"] for source in doc["sources"]}
-        decision = "hold" if "missing" in states else "review" if "changed" in states else "unaffected"
-        if decision != doc["decision"]:
+        if document_decision(doc["sources"], additions) != doc["decision"]:
             raise ValueError("impact document decision disagrees with sources")
+        if additions:
+            cited = {(source["old"]["component"], source["old"]["prop"])
+                     for source in doc["sources"] if source["kind"] == "component_prop"}
+            components = {component for component, _ in cited}
+            keys = [(source["component"], source["prop"]) for source in additions]
+            if keys != sorted(set(keys)) or any(component not in components or (component, prop) in cited
+                                                for component, prop in keys):
+                raise ValueError("invalid added component prop identities")
+            if any(source["ref"] != prop_ref(source["component"], source["prop"]) for source in additions):
+                raise ValueError("invalid added component prop ref")
         for source in doc["sources"]:
             if "hold_reason" in source and (source["kind"], source["classification"]) != ("db_view", "missing"):
                 raise ValueError("impact view hold reason requires missing view evidence")

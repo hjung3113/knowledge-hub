@@ -35,9 +35,12 @@ PLATFORM_MAIN = "refs/remotes/origin/main"
 GATE_RUN_PREFIXES = ("SYNC_", "HUB_", "DOCS_SYNC_")
 GATE_RUN_KEYS = {"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GITHUB_STEP_SUMMARY", "KH_PROVIDER_RECORD_DIR",
                  "RUN_DIR", "DRAFT_DIR", "PLATFORM_DIR"}
-GATES = (
+TREE_GATES = (
     ("Contracts", (sys.executable, "scripts/validate_contracts.py"), "."),
     ("Docs", (sys.executable, "scripts/validate_docs.py"), "."),
+)
+GATES = (
+    *TREE_GATES,
     ("Workflow policy", (sys.executable, "scripts/check_workflows.py"), "."),
     ("Unit tests", (sys.executable, "-m", "unittest", "discover", "-s", "tests"), "."),
     ("MDX", ("npm", "run", "check:mdx"), "apps/docs"),
@@ -188,18 +191,22 @@ def stage_tree(runner, root, main_ref, prior, files, removals):
         if runner.git("ls-files", "--", relative.as_posix()).stdout:
             runner.git("rm", "--", relative.as_posix())
     for relative, data in sorted(files.items()):
-        target = root / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        # Replacing the directory entry also avoids writing through a hard link.
-        with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".sync-", delete=False) as file:
-            file.write(data)
+        write_projected_file(root / relative, data)
+        runner.git("add", "--", relative.as_posix())
+
+
+def write_projected_file(target, data):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Replacing the directory entry also avoids writing through a hard link.
+    with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".sync-", delete=False) as file:
         temporary = Path(file.name)
         try:
+            file.write(data)
+            file.close()
             temporary.chmod(0o644)
             temporary.replace(target)
         finally:
             temporary.unlink(missing_ok=True)
-        runner.git("add", "--", relative.as_posix())
 
 
 def bounded_lines(entries, total, limit, label, artifact="impact.json"):
