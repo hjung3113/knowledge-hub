@@ -1,5 +1,6 @@
 """Shared impact schema validation and artifact path policy."""
 
+import hashlib
 import re
 import stat
 from pathlib import Path
@@ -39,12 +40,14 @@ REF_SEPARATORS = re.compile(r"[^a-z0-9]+")
 
 
 def prop_ref(component, prop):
-    """Derive the schema-safe ref (`[a-z0-9]` words joined by `-`) for any TypeScript prop identifier."""
+    """Derive a schema-safe, bounded ref (`[a-z0-9]` words joined by `-`) for any TypeScript prop identifier."""
     parts = [REF_SEPARATORS.sub("-", name.lower()).strip("-") for name in (component, prop)]
     ref = "-".join(["prop", *parts])
-    if not all(parts) or len(ref) > 200:
-        raise ValueError(f"cannot derive a source ref for component prop {component}.{prop}")
-    return ref
+    if all(parts) and len(ref) <= 200:
+        return ref
+    # No ASCII word survives (`$`, `__`, `이름`) or the ref is too long: use a bounded digest of the identity.
+    digest = hashlib.sha256(f"{component}.{prop}".encode()).hexdigest()[:16]
+    return f"prop-{parts[0][:100].strip('-') or 'component'}-x{digest}"
 
 
 def document_decision(sources, additions):

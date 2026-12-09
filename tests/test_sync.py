@@ -1525,13 +1525,20 @@ export function register(app) {
             inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "collision", BATCH)
 
     def test_identifier_prop_names_get_schema_safe_refs(self):
-        self.new_prop_fixture(card="  _internal?: boolean;\n  $active?: boolean;\n  aria_Label2?: string;\n")
+        long_name = "a" * 191
+        self.new_prop_fixture(card="  _internal?: boolean;\n  $active?: boolean;\n  aria_Label2?: string;\n"
+                                   f"  $?: boolean;\n  __?: boolean;\n  이름?: string;\n  {long_name}?: string;\n")
         impact = inspect(self.repo, REPOSITORY, self.head, self.hub, self.path / "identifiers", BATCH)
         doc, = impact["documents"]
-        self.assertEqual({(source["prop"], source["ref"]) for source in doc["added_sources"]}, {
-            ("_internal", "prop-card-internal"), ("$active", "prop-card-active"),
-            ("aria_Label2", "prop-card-aria-label2"),
+        refs = {source["prop"]: source["ref"] for source in doc["added_sources"]}
+        self.assertEqual({key: refs[key] for key in ("_internal", "$active", "aria_Label2")}, {
+            "_internal": "prop-card-internal", "$active": "prop-card-active", "aria_Label2": "prop-card-aria-label2",
         })
+        fallback = {key: refs[key] for key in ("$", "__", "이름", long_name)}
+        for prop, ref in fallback.items():
+            digest = hashlib.sha256(f"Card.{prop}".encode()).hexdigest()[:16]
+            self.assertEqual(ref, f"prop-card-x{digest}")
+        self.assertEqual(len(set(refs.values())), len(refs))
         validate_impact(impact)
         bundle = vc.read_json(self.path / "identifiers/tree/atlas/bundles/card.json")
         self.assertIn("prop-card-active", {source["ref"] for source in bundle["sources"]})
@@ -1625,6 +1632,12 @@ export function register(app) {
         git(self.hub, "reset", "--hard", "-q")
         git(self.hub, "rm", "-q", "--cached", "--", page.as_posix())
         commit(self.hub, "untrack the page")
+        (self.hub / page).write_text("local ignored bytes")
+        result = self.run_pregate(out)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(f"proposed path is ignored by Git: {page.as_posix()}", result.stderr)
+        self.assertEqual((self.hub / page).read_text(), "local ignored bytes")
+        self.assertEqual(git(self.hub, "status", "--porcelain", "--untracked-files=all"), "")
         (self.hub / page).unlink()
         result = self.run_pregate(out)
         self.assertNotEqual(result.returncode, 0)

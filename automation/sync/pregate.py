@@ -23,22 +23,29 @@ def pregate(run_dir, root):
         raise ValueError("pregate requires a clean git checkout")
     for relative in sorted(files.keys() | removals):
         check_location(root / relative, allow_missing=True)
+    # Refuse before changing anything, so an existing ignored file keeps its bytes; check again for new targets.
+    paths = [relative.as_posix() for relative in sorted(files)]
+    refuse_ignored(root, paths)
     # Mirror publish.stage_tree: remove only tracked paths, and refuse a target Git ignores (its `git add` fails).
     for relative in sorted(removals):
         if hub_git(root, "ls-files", "--", relative.as_posix()).stdout:
             (root / relative).unlink()
     for relative, data in sorted(files.items()):
         write_projected_file(root / relative, data)
-    paths = [relative.as_posix() for relative in sorted(files)]
-    listed = hub_git(root, "ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--", *paths).stdout
-    if ignored := sorted(path for path in listed.split("\0") if path):
-        raise ValueError("proposed path is ignored by Git: " + ", ".join(ignored))
+    refuse_ignored(root, paths)
     env = Runner.gate_env()
     for _, command, directory in TREE_GATES:
         result = subprocess.run(command, cwd=root / directory, env=env, check=False)
         if result.returncode:
             return result.returncode
     return 0
+
+
+def refuse_ignored(root, paths):
+    # check-ignore rejects the --literal-pathspecs that hub_git always passes; ls-files accepts it.
+    listed = hub_git(root, "ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--", *paths).stdout
+    if ignored := sorted(path for path in listed.split("\0") if path):
+        raise ValueError("proposed path is ignored by Git: " + ", ".join(ignored))
 
 
 def main():
