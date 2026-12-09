@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "api_routes",
     "repository": "hjung3113/analytics-platform",
-    "revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+    "revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
     "locator": "apps/platform-api/src/modules",
     "extraction": "Fastify route registrations (app.route and method shorthand) across apps/platform-api/src/modules/**",
-    "entry_count": 232,
+    "entry_count": 233,
     "parsed_registrations": 214,
     "unparsed_registrations": 1
   },
@@ -1110,17 +1110,25 @@
       "method": "POST",
       "path": "/api/v1/platform/notices/delete",
       "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
-      "start_line": 62,
-      "end_line": 74,
-      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L62-L74"
+      "start_line": 63,
+      "end_line": 75,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L63-L75"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/notices/restore",
+      "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
+      "start_line": 63,
+      "end_line": 75,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L63-L75"
     },
     {
       "method": "POST",
       "path": "/api/v1/platform/notices/save",
       "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
-      "start_line": 62,
-      "end_line": 74,
-      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L62-L74"
+      "start_line": 63,
+      "end_line": 75,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L63-L75"
     },
     {
       "method": "POST",

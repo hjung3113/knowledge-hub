@@ -1,6 +1,6 @@
 {
   "repository": "hjung3113/analytics-platform",
-  "revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+  "revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
   "schemas": [
     "core",
     "dashboard",
@@ -2385,6 +2385,38 @@
           "source_table": "platform.client_errors"
         },
         {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 39,
+          "end_line": 39,
+          "raw": "ALTER TABLE \"platform\".\"notice_deletions\" ADD CONSTRAINT \"notice_deletions_author_actor_id_actors_id_fk\" FOREIGN KEY (\"author_actor_id\") REFERENCES \"core\".\"actors\"(\"id\") ON DELETE no action ON UPDATE no action;",
+          "name": "notice_deletions_author_actor_id_actors_id_fk",
+          "columns": [
+            "author_actor_id"
+          ],
+          "target_table": "core.actors",
+          "target_columns": [
+            "id"
+          ],
+          "on_delete": "no action",
+          "source_table": "platform.notice_deletions"
+        },
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 40,
+          "end_line": 40,
+          "raw": "ALTER TABLE \"platform\".\"notice_deletions\" ADD CONSTRAINT \"notice_deletions_deleted_by_actors_id_fk\" FOREIGN KEY (\"deleted_by\") REFERENCES \"core\".\"actors\"(\"id\") ON DELETE no action ON UPDATE no action;",
+          "name": "notice_deletions_deleted_by_actors_id_fk",
+          "columns": [
+            "deleted_by"
+          ],
+          "target_table": "core.actors",
+          "target_columns": [
+            "id"
+          ],
+          "on_delete": "no action",
+          "source_table": "platform.notice_deletions"
+        },
+        {
           "path": "apps/platform-api/migrations/0079_platform_notices.sql",
           "line": 22,
           "end_line": 22,
@@ -3141,7 +3173,8 @@
         "apps/platform-api/migrations/0155_knowledge_item_comment.sql",
         "apps/platform-api/migrations/0156_validation_issue_attachment_event.sql",
         "apps/platform-api/migrations/0157_vf_item_issue_link.sql",
-        "apps/platform-api/migrations/0159_knowledge_item_attachments.sql"
+        "apps/platform-api/migrations/0159_knowledge_item_attachments.sql",
+        "apps/platform-api/migrations/0165_notice_deletions.sql"
       ],
       "unparsed": [
         {
@@ -40578,6 +40611,22 @@
           "source_table": "platform.client_errors"
         },
         {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 38,
+          "end_line": 38,
+          "raw": "ALTER TABLE \"platform\".\"notice_deletions\" ADD CONSTRAINT \"notice_deletions_workspace_id_workspaces_id_fk\" FOREIGN KEY (\"workspace_id\") REFERENCES \"core\".\"workspaces\"(\"id\") ON DELETE no action ON UPDATE no action;",
+          "name": "notice_deletions_workspace_id_workspaces_id_fk",
+          "columns": [
+            "workspace_id"
+          ],
+          "target_table": "core.workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "on_delete": "no action",
+          "source_table": "platform.notice_deletions"
+        },
+        {
           "path": "apps/platform-api/migrations/0079_platform_notices.sql",
           "line": 21,
           "end_line": 21,
@@ -41184,7 +41233,8 @@
         "apps/platform-api/migrations/0157_vf_item_issue_link.sql",
         "apps/platform-api/migrations/0159_knowledge_item_attachments.sql",
         "apps/platform-api/migrations/0160_validation_issue_comment_reference.sql",
-        "apps/platform-api/migrations/0162_knowledge_item_comment_reference.sql"
+        "apps/platform-api/migrations/0162_knowledge_item_comment_reference.sql",
+        "apps/platform-api/migrations/0165_notice_deletions.sql"
       ],
       "unparsed": [],
       "apis": []
@@ -76330,14 +76380,14 @@
             },
             {
               "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-              "line": 29,
-              "end_line": 35
+              "line": 30,
+              "end_line": 36
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-            "line": 31,
-            "end_line": 31
+            "line": 32,
+            "end_line": 32
           }
         },
         {
@@ -76528,14 +76578,14 @@
             },
             {
               "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-              "line": 29,
-              "end_line": 35
+              "line": 30,
+              "end_line": 36
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-            "line": 31,
-            "end_line": 31
+            "line": 32,
+            "end_line": 32
           }
         },
         {
@@ -83386,14 +83436,14 @@
             },
             {
               "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-              "line": 29,
-              "end_line": 35
+              "line": 30,
+              "end_line": 36
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-            "line": 32,
-            "end_line": 32
+            "line": 33,
+            "end_line": 33
           }
         },
         {
@@ -83584,14 +83634,14 @@
             },
             {
               "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-              "line": 29,
-              "end_line": 35
+              "line": 30,
+              "end_line": 36
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-            "line": 32,
-            "end_line": 32
+            "line": 33,
+            "end_line": 33
           }
         },
         {
@@ -84311,14 +84361,14 @@
             },
             {
               "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-              "line": 29,
-              "end_line": 35
+              "line": 30,
+              "end_line": 36
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-            "line": 30,
-            "end_line": 30
+            "line": 31,
+            "end_line": 31
           }
         },
         {
@@ -84438,14 +84488,14 @@
             },
             {
               "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-              "line": 77,
-              "end_line": 87
+              "line": 84,
+              "end_line": 94
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-            "line": 80,
-            "end_line": 80
+            "line": 87,
+            "end_line": 87
           }
         },
         {
@@ -84504,14 +84554,14 @@
             },
             {
               "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-              "line": 29,
-              "end_line": 35
+              "line": 30,
+              "end_line": 36
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-            "line": 30,
-            "end_line": 30
+            "line": 31,
+            "end_line": 31
           }
         },
         {
@@ -84636,14 +84686,14 @@
             },
             {
               "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-              "line": 18,
-              "end_line": 21
+              "line": 19,
+              "end_line": 22
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/log-lifecycle/repositories/vf-followup-worker.ts",
-            "line": 19,
-            "end_line": 19
+            "line": 20,
+            "end_line": 20
           }
         }
       ]
@@ -88570,13 +88620,13 @@
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
+              "line": 75,
+              "end_line": 261
             },
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 91,
-              "end_line": 99
+              "line": 93,
+              "end_line": 101
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
@@ -93107,19 +93157,85 @@
           "route": "/api/v1/platform/notices/delete",
           "handler": {
             "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
-            "line": 62,
-            "end_line": 74
+            "line": 63,
+            "end_line": 75
           },
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
+              "line": 75,
+              "end_line": 261
             },
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 115,
-              "end_line": 227
+              "line": 117,
+              "end_line": 258
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 277,
+              "end_line": 289
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 160,
+              "end_line": 185
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 219,
+              "end_line": 235
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 224,
+              "end_line": 228
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 213,
+              "end_line": 343
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 221,
+              "end_line": 244
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 217,
+              "end_line": 219
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 411,
+              "end_line": 445
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+            "line": 421,
+            "end_line": 421
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/notices/restore",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
+            "line": 63,
+            "end_line": 75
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
+              "line": 75,
+              "end_line": 261
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
+              "line": 117,
+              "end_line": 258
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
@@ -93173,19 +93289,19 @@
           "route": "/api/v1/platform/notices/save",
           "handler": {
             "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
-            "line": 62,
-            "end_line": 74
+            "line": 63,
+            "end_line": 75
           },
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
+              "line": 75,
+              "end_line": 261
             },
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 115,
-              "end_line": 227
+              "line": 117,
+              "end_line": 258
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
@@ -98735,13 +98851,13 @@
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
+              "line": 75,
+              "end_line": 261
             },
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 91,
-              "end_line": 99
+              "line": 93,
+              "end_line": 101
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
@@ -103436,19 +103552,85 @@
           "route": "/api/v1/platform/notices/delete",
           "handler": {
             "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
-            "line": 62,
-            "end_line": 74
+            "line": 63,
+            "end_line": 75
           },
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
+              "line": 75,
+              "end_line": 261
             },
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 115,
-              "end_line": 227
+              "line": 117,
+              "end_line": 258
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 277,
+              "end_line": 289
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 160,
+              "end_line": 185
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 219,
+              "end_line": 235
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
+              "line": 224,
+              "end_line": 228
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 213,
+              "end_line": 343
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 221,
+              "end_line": 244
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 217,
+              "end_line": 219
+            },
+            {
+              "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+              "line": 411,
+              "end_line": 445
+            }
+          ],
+          "operation": {
+            "path": "apps/platform-api/src/modules/permissions/check-service.ts",
+            "line": 432,
+            "end_line": 432
+          }
+        },
+        {
+          "method": "POST",
+          "route": "/api/v1/platform/notices/restore",
+          "handler": {
+            "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
+            "line": 63,
+            "end_line": 75
+          },
+          "chain": [
+            {
+              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
+              "line": 75,
+              "end_line": 261
+            },
+            {
+              "path": "apps/platform-api/src/modules/platform-notices/service.ts",
+              "line": 117,
+              "end_line": 258
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
@@ -103502,19 +103684,19 @@
           "route": "/api/v1/platform/notices/save",
           "handler": {
             "path": "apps/platform-api/src/modules/platform-notices/routes.ts",
-            "line": 62,
-            "end_line": 74
+            "line": 63,
+            "end_line": 75
           },
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
+              "line": 75,
+              "end_line": 261
             },
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 115,
-              "end_line": 227
+              "line": 117,
+              "end_line": 258
             },
             {
               "path": "apps/platform-api/src/modules/platform-port/permissions.ts",
@@ -112783,6 +112965,340 @@
         }
       ]
     },
+    "platform.notice_deletions": {
+      "schema": "platform",
+      "name": "notice_deletions",
+      "symbol": "noticeDeletions",
+      "path": "apps/platform-api/src/db/schema/platform.ts",
+      "line": 140,
+      "end_line": 172,
+      "columns": [
+        {
+          "symbol": "id",
+          "name": "id",
+          "type": "uuid",
+          "type_declaration": "uuid('id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 143,
+          "end_line": 143
+        },
+        {
+          "symbol": "workspaceId",
+          "name": "workspace_id",
+          "type": "uuid",
+          "type_declaration": "uuid('workspace_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 144,
+          "end_line": 146
+        },
+        {
+          "symbol": "authorActorId",
+          "name": "author_actor_id",
+          "type": "uuid",
+          "type_declaration": "uuid('author_actor_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 147,
+          "end_line": 149
+        },
+        {
+          "symbol": "titleKo",
+          "name": "title_ko",
+          "type": "text",
+          "type_declaration": "text('title_ko')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 150,
+          "end_line": 150
+        },
+        {
+          "symbol": "titleEn",
+          "name": "title_en",
+          "type": "text",
+          "type_declaration": "text('title_en')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 151,
+          "end_line": 151
+        },
+        {
+          "symbol": "contentKo",
+          "name": "content_ko",
+          "type": "text",
+          "type_declaration": "text('content_ko')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 152,
+          "end_line": 152
+        },
+        {
+          "symbol": "contentEn",
+          "name": "content_en",
+          "type": "text",
+          "type_declaration": "text('content_en')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 153,
+          "end_line": 153
+        },
+        {
+          "symbol": "scopeId",
+          "name": "scope_id",
+          "type": "text",
+          "type_declaration": "text('scope_id')",
+          "not_null": false,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 154,
+          "end_line": 154
+        },
+        {
+          "symbol": "until",
+          "name": "until",
+          "type": "timestamp",
+          "type_declaration": "timestamp('until', { mode: 'string' })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 155,
+          "end_line": 155
+        },
+        {
+          "symbol": "revision",
+          "name": "revision",
+          "type": "integer",
+          "type_declaration": "integer('revision')",
+          "not_null": true,
+          "default": {
+            "kind": "literal",
+            "raw": "1"
+          },
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 156,
+          "end_line": 156
+        },
+        {
+          "symbol": "createdAt",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "type_declaration": "timestamp('created_at', { withTimezone: true })",
+          "not_null": true,
+          "default": {
+            "kind": "builder",
+            "raw": ".defaultNow()"
+          },
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 157,
+          "end_line": 157
+        },
+        {
+          "symbol": "updatedAt",
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "type_declaration": "timestamp('updated_at', { withTimezone: true })",
+          "not_null": true,
+          "default": {
+            "kind": "builder",
+            "raw": ".defaultNow()"
+          },
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 158,
+          "end_line": 158
+        },
+        {
+          "symbol": "deletedAt",
+          "name": "deleted_at",
+          "type": "timestamp with time zone",
+          "type_declaration": "timestamp('deleted_at', { withTimezone: true })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 159,
+          "end_line": 159
+        },
+        {
+          "symbol": "deletedBy",
+          "name": "deleted_by",
+          "type": "uuid",
+          "type_declaration": "uuid('deleted_by')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 161,
+          "end_line": 163
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "primary_key",
+          "columns": [
+            "id"
+          ],
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 143,
+          "end_line": 143,
+          "raw": ".primaryKey()"
+        },
+        {
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 166,
+          "end_line": 166,
+          "raw": "check('notice_deletions_revision_check', sql`${t.revision} >= 1`)",
+          "kind": "check",
+          "name": "notice_deletions_revision_check",
+          "expression": "sql`${t.revision} >= 1`",
+          "parameter": "t"
+        },
+        {
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 167,
+          "end_line": 167,
+          "raw": "check('notice_deletions_title_ko_check', sql`char_length(${t.titleKo}) <= 200`)",
+          "kind": "check",
+          "name": "notice_deletions_title_ko_check",
+          "expression": "sql`char_length(${t.titleKo}) <= 200`",
+          "parameter": "t"
+        },
+        {
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 168,
+          "end_line": 168,
+          "raw": "check('notice_deletions_title_en_check', sql`char_length(${t.titleEn}) <= 200`)",
+          "kind": "check",
+          "name": "notice_deletions_title_en_check",
+          "expression": "sql`char_length(${t.titleEn}) <= 200`",
+          "parameter": "t"
+        },
+        {
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 169,
+          "end_line": 169,
+          "raw": "check('notice_deletions_content_ko_check', sql`char_length(${t.contentKo}) <= 10000`)",
+          "kind": "check",
+          "name": "notice_deletions_content_ko_check",
+          "expression": "sql`char_length(${t.contentKo}) <= 10000`",
+          "parameter": "t"
+        },
+        {
+          "path": "apps/platform-api/src/db/schema/platform.ts",
+          "line": 170,
+          "end_line": 170,
+          "raw": "check('notice_deletions_content_en_check', sql`char_length(${t.contentEn}) <= 10000`)",
+          "kind": "check",
+          "name": "notice_deletions_content_en_check",
+          "expression": "sql`char_length(${t.contentEn}) <= 10000`",
+          "parameter": "t"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 38,
+          "end_line": 38,
+          "raw": "ALTER TABLE \"platform\".\"notice_deletions\" ADD CONSTRAINT \"notice_deletions_workspace_id_workspaces_id_fk\" FOREIGN KEY (\"workspace_id\") REFERENCES \"core\".\"workspaces\"(\"id\") ON DELETE no action ON UPDATE no action;",
+          "name": "notice_deletions_workspace_id_workspaces_id_fk",
+          "columns": [
+            "workspace_id"
+          ],
+          "target_table": "core.workspaces",
+          "target_columns": [
+            "id"
+          ],
+          "on_delete": "no action"
+        },
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 39,
+          "end_line": 39,
+          "raw": "ALTER TABLE \"platform\".\"notice_deletions\" ADD CONSTRAINT \"notice_deletions_author_actor_id_actors_id_fk\" FOREIGN KEY (\"author_actor_id\") REFERENCES \"core\".\"actors\"(\"id\") ON DELETE no action ON UPDATE no action;",
+          "name": "notice_deletions_author_actor_id_actors_id_fk",
+          "columns": [
+            "author_actor_id"
+          ],
+          "target_table": "core.actors",
+          "target_columns": [
+            "id"
+          ],
+          "on_delete": "no action"
+        },
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 40,
+          "end_line": 40,
+          "raw": "ALTER TABLE \"platform\".\"notice_deletions\" ADD CONSTRAINT \"notice_deletions_deleted_by_actors_id_fk\" FOREIGN KEY (\"deleted_by\") REFERENCES \"core\".\"actors\"(\"id\") ON DELETE no action ON UPDATE no action;",
+          "name": "notice_deletions_deleted_by_actors_id_fk",
+          "columns": [
+            "deleted_by"
+          ],
+          "target_table": "core.actors",
+          "target_columns": [
+            "id"
+          ],
+          "on_delete": "no action"
+        }
+      ],
+      "referenced_by": [],
+      "migrations": [
+        "apps/platform-api/migrations/0165_notice_deletions.sql"
+      ],
+      "unparsed": [
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 31,
+          "end_line": 31,
+          "raw": "CONSTRAINT \"notice_deletions_revision_check\" CHECK (\"platform\".\"notice_deletions\".\"revision\" >= 1)",
+          "kind": "migration_ddl",
+          "status": "documented",
+          "reason": "현재 테이블 정의에 같은 내용이 있습니다."
+        },
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 32,
+          "end_line": 32,
+          "raw": "CONSTRAINT \"notice_deletions_title_ko_check\" CHECK (char_length(\"platform\".\"notice_deletions\".\"title_ko\") <= 200)",
+          "kind": "migration_ddl",
+          "status": "documented",
+          "reason": "현재 테이블 정의에 같은 내용이 있습니다."
+        },
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 33,
+          "end_line": 33,
+          "raw": "CONSTRAINT \"notice_deletions_title_en_check\" CHECK (char_length(\"platform\".\"notice_deletions\".\"title_en\") <= 200)",
+          "kind": "migration_ddl",
+          "status": "documented",
+          "reason": "현재 테이블 정의에 같은 내용이 있습니다."
+        },
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 34,
+          "end_line": 34,
+          "raw": "CONSTRAINT \"notice_deletions_content_ko_check\" CHECK (char_length(\"platform\".\"notice_deletions\".\"content_ko\") <= 10000)",
+          "kind": "migration_ddl",
+          "status": "documented",
+          "reason": "현재 테이블 정의에 같은 내용이 있습니다."
+        },
+        {
+          "path": "apps/platform-api/migrations/0165_notice_deletions.sql",
+          "line": 35,
+          "end_line": 35,
+          "raw": "CONSTRAINT \"notice_deletions_content_en_check\" CHECK (char_length(\"platform\".\"notice_deletions\".\"content_en\") <= 10000)",
+          "kind": "migration_ddl",
+          "status": "documented",
+          "reason": "현재 테이블 정의에 같은 내용이 있습니다."
+        }
+      ],
+      "apis": []
+    },
     "platform.notices": {
       "schema": "platform",
       "name": "notices",
@@ -113109,24 +113625,24 @@
           "chain": [
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 73,
-              "end_line": 230
+              "line": 75,
+              "end_line": 261
             },
             {
               "path": "apps/platform-api/src/modules/platform-notices/service.ts",
-              "line": 91,
-              "end_line": 99
+              "line": 93,
+              "end_line": 101
             },
             {
               "path": "apps/platform-api/src/modules/platform-notices/notice-store.ts",
-              "line": 87,
-              "end_line": 94
+              "line": 162,
+              "end_line": 169
             }
           ],
           "operation": {
             "path": "apps/platform-api/src/modules/platform-notices/notice-store.ts",
-            "line": 90,
-            "end_line": 90
+            "line": 165,
+            "end_line": 165
           }
         }
       ]
@@ -113418,6 +113934,418 @@
       "referenced_by": [],
       "migrations": [
         "apps/platform-api/migrations/0078_platform_saved_views.sql"
+      ],
+      "unparsed": [],
+      "apis": []
+    },
+    "platform.saved_view_deletion_defaults": {
+      "schema": "platform",
+      "name": "saved_view_deletion_defaults",
+      "symbol": "savedViewDeletionDefaults",
+      "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+      "line": 185,
+      "end_line": 195,
+      "columns": [
+        {
+          "symbol": "viewId",
+          "name": "view_id",
+          "type": "uuid",
+          "type_declaration": "uuid('view_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 188,
+          "end_line": 188
+        },
+        {
+          "symbol": "workspaceId",
+          "name": "workspace_id",
+          "type": "uuid",
+          "type_declaration": "uuid('workspace_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 189,
+          "end_line": 189
+        },
+        {
+          "symbol": "actorId",
+          "name": "actor_id",
+          "type": "uuid",
+          "type_declaration": "uuid('actor_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 190,
+          "end_line": 190
+        },
+        {
+          "symbol": "menuKey",
+          "name": "menu_key",
+          "type": "text",
+          "type_declaration": "text('menu_key')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 191,
+          "end_line": 191
+        }
+      ],
+      "constraints": [
+        {
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 194,
+          "end_line": 194,
+          "raw": "primaryKey({ name: 'saved_view_deletion_defaults_pkey', columns: [t.viewId, t.workspaceId, t.actorId, t.menuKey] })",
+          "kind": "primary_key",
+          "columns": [
+            "view_id",
+            "workspace_id",
+            "actor_id",
+            "menu_key"
+          ],
+          "name": "saved_view_deletion_defaults_pkey"
+        }
+      ],
+      "foreign_keys": [],
+      "referenced_by": [],
+      "migrations": [
+        "apps/platform-api/migrations/0167_saved_view_deletions.sql"
+      ],
+      "unparsed": [],
+      "apis": []
+    },
+    "platform.saved_view_deletion_group_shares": {
+      "schema": "platform",
+      "name": "saved_view_deletion_group_shares",
+      "symbol": "savedViewDeletionGroupShares",
+      "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+      "line": 176,
+      "end_line": 183,
+      "columns": [
+        {
+          "symbol": "viewId",
+          "name": "view_id",
+          "type": "uuid",
+          "type_declaration": "uuid('view_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 179,
+          "end_line": 179
+        },
+        {
+          "symbol": "groupId",
+          "name": "group_id",
+          "type": "uuid",
+          "type_declaration": "uuid('group_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 180,
+          "end_line": 180
+        }
+      ],
+      "constraints": [
+        {
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 182,
+          "end_line": 182,
+          "raw": "primaryKey({ columns: [t.viewId, t.groupId] })",
+          "kind": "primary_key",
+          "columns": [
+            "view_id",
+            "group_id"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "referenced_by": [],
+      "migrations": [
+        "apps/platform-api/migrations/0167_saved_view_deletions.sql"
+      ],
+      "unparsed": [],
+      "apis": []
+    },
+    "platform.saved_view_deletion_people": {
+      "schema": "platform",
+      "name": "saved_view_deletion_people",
+      "symbol": "savedViewDeletionPeople",
+      "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+      "line": 167,
+      "end_line": 174,
+      "columns": [
+        {
+          "symbol": "viewId",
+          "name": "view_id",
+          "type": "uuid",
+          "type_declaration": "uuid('view_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 170,
+          "end_line": 170
+        },
+        {
+          "symbol": "actorId",
+          "name": "actor_id",
+          "type": "uuid",
+          "type_declaration": "uuid('actor_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 171,
+          "end_line": 171
+        }
+      ],
+      "constraints": [
+        {
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 173,
+          "end_line": 173,
+          "raw": "primaryKey({ columns: [t.viewId, t.actorId] })",
+          "kind": "primary_key",
+          "columns": [
+            "view_id",
+            "actor_id"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "referenced_by": [],
+      "migrations": [
+        "apps/platform-api/migrations/0167_saved_view_deletions.sql"
+      ],
+      "unparsed": [],
+      "apis": []
+    },
+    "platform.saved_view_deletions": {
+      "schema": "platform",
+      "name": "saved_view_deletions",
+      "symbol": "savedViewDeletions",
+      "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+      "line": 147,
+      "end_line": 165,
+      "columns": [
+        {
+          "symbol": "id",
+          "name": "id",
+          "type": "uuid",
+          "type_declaration": "uuid('id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 148,
+          "end_line": 148
+        },
+        {
+          "symbol": "workspaceId",
+          "name": "workspace_id",
+          "type": "uuid",
+          "type_declaration": "uuid('workspace_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 149,
+          "end_line": 149
+        },
+        {
+          "symbol": "ownerId",
+          "name": "owner_id",
+          "type": "uuid",
+          "type_declaration": "uuid('owner_id')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 150,
+          "end_line": 150
+        },
+        {
+          "symbol": "kind",
+          "name": "kind",
+          "type": "text",
+          "type_declaration": "text('kind')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 151,
+          "end_line": 151
+        },
+        {
+          "symbol": "menuId",
+          "name": "menu_id",
+          "type": "text",
+          "type_declaration": "text('menu_id')",
+          "not_null": false,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 152,
+          "end_line": 152
+        },
+        {
+          "symbol": "myMenu",
+          "name": "my_menu",
+          "type": "boolean",
+          "type_declaration": "boolean('my_menu')",
+          "not_null": true,
+          "default": {
+            "kind": "literal",
+            "raw": "false"
+          },
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 153,
+          "end_line": 153
+        },
+        {
+          "symbol": "name",
+          "name": "name",
+          "type": "text",
+          "type_declaration": "text('name')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 154,
+          "end_line": 154
+        },
+        {
+          "symbol": "content",
+          "name": "content",
+          "type": "jsonb",
+          "type_declaration": "jsonb('content')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 155,
+          "end_line": 155
+        },
+        {
+          "symbol": "version",
+          "name": "version",
+          "type": "integer",
+          "type_declaration": "integer('version')",
+          "not_null": true,
+          "default": {
+            "kind": "literal",
+            "raw": "1"
+          },
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 156,
+          "end_line": 156
+        },
+        {
+          "symbol": "updatedAtMs",
+          "name": "updated_at_ms",
+          "type": "bigint",
+          "type_declaration": "bigint('updated_at_ms', { mode: 'number' })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 157,
+          "end_line": 157
+        },
+        {
+          "symbol": "visibilityKind",
+          "name": "visibility_kind",
+          "type": "text",
+          "type_declaration": "text('visibility_kind')",
+          "not_null": true,
+          "default": {
+            "kind": "literal",
+            "raw": "'private'"
+          },
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 158,
+          "end_line": 158
+        },
+        {
+          "symbol": "approval",
+          "name": "approval",
+          "type": "text",
+          "type_declaration": "text('approval')",
+          "not_null": true,
+          "default": {
+            "kind": "literal",
+            "raw": "'none'"
+          },
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 159,
+          "end_line": 159
+        },
+        {
+          "symbol": "approvalNote",
+          "name": "approval_note",
+          "type": "text",
+          "type_declaration": "text('approval_note')",
+          "not_null": false,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 160,
+          "end_line": 160
+        },
+        {
+          "symbol": "pending",
+          "name": "pending",
+          "type": "jsonb",
+          "type_declaration": "jsonb('pending')",
+          "not_null": false,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 161,
+          "end_line": 161
+        },
+        {
+          "symbol": "createdAt",
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "type_declaration": "timestamp('created_at', { withTimezone: true })",
+          "not_null": true,
+          "default": {
+            "kind": "builder",
+            "raw": ".defaultNow()"
+          },
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 162,
+          "end_line": 162
+        },
+        {
+          "symbol": "deletedAt",
+          "name": "deleted_at",
+          "type": "timestamp with time zone",
+          "type_declaration": "timestamp('deleted_at', { withTimezone: true })",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 163,
+          "end_line": 163
+        },
+        {
+          "symbol": "deletedBy",
+          "name": "deleted_by",
+          "type": "uuid",
+          "type_declaration": "uuid('deleted_by')",
+          "not_null": true,
+          "default": null,
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 164,
+          "end_line": 164
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "primary_key",
+          "columns": [
+            "id"
+          ],
+          "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
+          "line": 148,
+          "end_line": 148,
+          "raw": ".primaryKey()"
+        }
+      ],
+      "foreign_keys": [],
+      "referenced_by": [],
+      "migrations": [
+        "apps/platform-api/migrations/0167_saved_view_deletions.sql"
       ],
       "unparsed": [],
       "apis": []
@@ -113823,8 +114751,8 @@
       "name": "saved_view_imports",
       "symbol": "savedViewImports",
       "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-      "line": 148,
-      "end_line": 167,
+      "line": 199,
+      "end_line": 218,
       "columns": [
         {
           "symbol": "workspaceId",
@@ -113834,8 +114762,8 @@
           "not_null": true,
           "default": null,
           "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-          "line": 151,
-          "end_line": 153
+          "line": 202,
+          "end_line": 204
         },
         {
           "symbol": "actorId",
@@ -113845,8 +114773,8 @@
           "not_null": true,
           "default": null,
           "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-          "line": 154,
-          "end_line": 156
+          "line": 205,
+          "end_line": 207
         },
         {
           "symbol": "importToken",
@@ -113856,8 +114784,8 @@
           "not_null": true,
           "default": null,
           "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-          "line": 157,
-          "end_line": 157
+          "line": 208,
+          "end_line": 208
         },
         {
           "symbol": "legacyKey",
@@ -113867,8 +114795,8 @@
           "not_null": true,
           "default": null,
           "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-          "line": 158,
-          "end_line": 158
+          "line": 209,
+          "end_line": 209
         },
         {
           "symbol": "contentHash",
@@ -113878,8 +114806,8 @@
           "not_null": true,
           "default": null,
           "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-          "line": 159,
-          "end_line": 159
+          "line": 210,
+          "end_line": 210
         },
         {
           "symbol": "viewId",
@@ -113889,8 +114817,8 @@
           "not_null": true,
           "default": null,
           "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-          "line": 160,
-          "end_line": 160
+          "line": 211,
+          "end_line": 211
         },
         {
           "symbol": "createdAt",
@@ -113903,15 +114831,15 @@
             "raw": ".defaultNow()"
           },
           "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-          "line": 161,
-          "end_line": 161
+          "line": 212,
+          "end_line": 212
         }
       ],
       "constraints": [
         {
           "path": "apps/platform-api/src/db/schema/platform-saved-views.ts",
-          "line": 164,
-          "end_line": 164,
+          "line": 215,
+          "end_line": 215,
           "raw": "primaryKey({ columns: [t.workspaceId, t.actorId, t.importToken, t.legacyKey] })",
           "kind": "primary_key",
           "columns": [
@@ -146569,7 +147497,10 @@
     "apps/platform-api/migrations/0161_attachment_erase.sql",
     "apps/platform-api/migrations/0162_knowledge_item_comment_reference.sql",
     "apps/platform-api/migrations/0163_knowledge_item_attachment_delete.sql",
-    "apps/platform-api/migrations/0164_permission_request_decision_read.sql"
+    "apps/platform-api/migrations/0164_permission_request_decision_read.sql",
+    "apps/platform-api/migrations/0165_notice_deletions.sql",
+    "apps/platform-api/migrations/0166_row_move_assert.sql",
+    "apps/platform-api/migrations/0167_saved_view_deletions.sql"
   ],
   "views": {
     "core.entity_links_app": {
@@ -146579,8 +147510,8 @@
     }
   },
   "route_trace": {
-    "total": 232,
-    "traced": 193,
+    "total": 233,
+    "traced": 194,
     "skipped": {
       "unresolved_registration": 6,
       "unresolved_call_or_branch": 30,
@@ -146588,10 +147519,10 @@
       "menu_dispatch": 2
     },
     "partial": {
-      "dynamic_loop": 185,
-      "unresolved_branch": 169,
-      "unresolved_call": 193,
-      "unsupported_effect": 144,
+      "dynamic_loop": 186,
+      "unresolved_branch": 170,
+      "unresolved_call": 194,
+      "unsupported_effect": 145,
       "exception_handler": 56,
       "unsupported_statement": 7,
       "recursive_call": 1

@@ -2,10 +2,10 @@
   "snapshot": {
     "kind": "db_schema",
     "repository": "hjung3113/analytics-platform",
-    "revision": "bc2e8e571cf7cbf3b62ace4038d3c0b131cf219c",
+    "revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
     "locator": "apps/platform-api/src/db/schema",
     "extraction": "regex over drizzle pgSchema(...).table('name', ...) declarations; views, enums and migration-only objects are not included",
-    "entry_count": 174
+    "entry_count": 179
   },
   "tables": [
     {
@@ -650,6 +650,11 @@
     },
     {
       "schema": "platform",
+      "table": "notice_deletions",
+      "locator": "apps/platform-api/src/db/schema/platform.ts#L140"
+    },
+    {
+      "schema": "platform",
       "table": "notices",
       "locator": "apps/platform-api/src/db/schema/platform.ts#L104"
     },
@@ -662,6 +667,26 @@
       "schema": "platform",
       "table": "saved_view_defaults",
       "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L129"
+    },
+    {
+      "schema": "platform",
+      "table": "saved_view_deletion_defaults",
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L185"
+    },
+    {
+      "schema": "platform",
+      "table": "saved_view_deletion_group_shares",
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L176"
+    },
+    {
+      "schema": "platform",
+      "table": "saved_view_deletion_people",
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L167"
+    },
+    {
+      "schema": "platform",
+      "table": "saved_view_deletions",
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L147"
     },
     {
       "schema": "platform",
@@ -681,7 +706,7 @@
     {
       "schema": "platform",
       "table": "saved_view_imports",
-      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L148"
+      "locator": "apps/platform-api/src/db/schema/platform-saved-views.ts#L199"
     },
     {
       "schema": "platform",
