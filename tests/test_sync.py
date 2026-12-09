@@ -1630,18 +1630,37 @@ export function register(app) {
         # The page is tracked, so an ignore rule on it does not stop `git add`; the gate still runs.
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         git(self.hub, "reset", "--hard", "-q")
-        git(self.hub, "rm", "-q", "--cached", "--", page.as_posix())
-        commit(self.hub, "untrack the page")
-        (self.hub / page).write_text("local ignored bytes")
-        result = self.run_pregate(out)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn(f"proposed path is ignored by Git: {page.as_posix()}", result.stderr)
-        self.assertEqual((self.hub / page).read_text(), "local ignored bytes")
-        self.assertEqual(git(self.hub, "status", "--porcelain", "--untracked-files=all"), "")
-        (self.hub / page).unlink()
-        result = self.run_pregate(out)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn(f"proposed path is ignored by Git: {page.as_posix()}", result.stderr)
+        obsolete = self.hub / SNAPSHOTS / "obsolete.json"
+        self.assertTrue(obsolete.exists())
+        cases = {
+            # An untracked ignored file at the target keeps its bytes.
+            "present": ("present.json", "present.json"),
+            # A case-insensitive volume resolves the target to an ignored file of another case.
+            "case": ("folded.json", "FOLDED.json"),
+            # An absent target that Git would ignore is refused before anything changes.
+            "absent": ("absent.json", None),
+        }
+        ignorecase = subprocess.run(["git", "-C", str(self.hub), "config", "--bool", "core.ignorecase"],
+                                    capture_output=True, text=True).stdout.strip()
+        if ignorecase != "true":
+            del cases["case"]  # A case-sensitive volume keeps both names as separate files.
+        for label, (target, existing) in cases.items():
+            with self.subTest(label):
+                rule = SNAPSHOTS / (existing or target)
+                write(self.hub, ".gitignore", f"{local.as_posix()}\n{rule.as_posix()}\n")
+                commit(self.hub, f"ignore {label}")
+                if existing:
+                    write(self.hub, SNAPSHOTS / existing, "local ignored bytes")
+                write_json(out / "tree" / SNAPSHOTS / target, {"proposed": True})
+                result = self.run_pregate(out)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"proposed path is ignored by Git: {(SNAPSHOTS / target).as_posix()}", result.stderr)
+                if existing:
+                    self.assertEqual((self.hub / SNAPSHOTS / existing).read_text(), "local ignored bytes")
+                    (self.hub / SNAPSHOTS / existing).unlink()
+                self.assertTrue(obsolete.exists(), "a refused run removed a tracked path")
+                self.assertEqual(git(self.hub, "status", "--porcelain", "--untracked-files=all"), "")
+                (out / "tree" / SNAPSHOTS / target).unlink()
 
     def test_pregate_refuses_dirty_or_nested_checkout(self):
         out, page, _, _ = self.pregate_fixture()

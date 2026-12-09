@@ -23,16 +23,14 @@ def pregate(run_dir, root):
         raise ValueError("pregate requires a clean git checkout")
     for relative in sorted(files.keys() | removals):
         check_location(root / relative, allow_missing=True)
-    # Refuse before changing anything, so an existing ignored file keeps its bytes; check again for new targets.
-    paths = [relative.as_posix() for relative in sorted(files)]
-    refuse_ignored(root, paths)
-    # Mirror publish.stage_tree: remove only tracked paths, and refuse a target Git ignores (its `git add` fails).
+    # Refuse before changing anything, so a refused run leaves every path as it was.
+    refuse_ignored(root, sorted(files))
+    # Mirror publish.stage_tree: remove only tracked paths; the publisher's `git add` refuses an ignored target.
     for relative in sorted(removals):
         if hub_git(root, "ls-files", "--", relative.as_posix()).stdout:
             (root / relative).unlink()
     for relative, data in sorted(files.items()):
         write_projected_file(root / relative, data)
-    refuse_ignored(root, paths)
     env = Runner.gate_env()
     for _, command, directory in TREE_GATES:
         result = subprocess.run(command, cwd=root / directory, env=env, check=False)
@@ -41,10 +39,16 @@ def pregate(run_dir, root):
     return 0
 
 
-def refuse_ignored(root, paths):
-    # check-ignore rejects the --literal-pathspecs that hub_git always passes; ls-files accepts it.
-    listed = hub_git(root, "ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--", *paths).stdout
-    if ignored := sorted(path for path in listed.split("\0") if path):
+def refuse_ignored(root, targets):
+    """Refuse an overlay target Git ignores, whether or not it exists yet."""
+    paths = [relative.as_posix() for relative in targets]
+    # check-ignore rejects the --literal-pathspecs that hub_git always adds; --stdin passes paths, not pathspecs.
+    result = subprocess.run(["git", "check-ignore", "--stdin", "-z"], cwd=root, check=False,
+                            input="\0".join(paths) + "\0", capture_output=True, text=True)
+    if result.returncode not in {0, 1}:
+        raise ValueError("could not check overlay paths against Git ignore rules")
+    # On a case-insensitive volume Git sets core.ignorecase, so `local.json` matches a rule for `Local.json`.
+    if ignored := sorted(path for path in result.stdout.split("\0") if path):
         raise ValueError("proposed path is ignored by Git: " + ", ".join(ignored))
 
 
