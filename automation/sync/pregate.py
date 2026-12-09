@@ -41,7 +41,8 @@ def pregate(run_dir, root):
             check_location(project / relative, allow_missing=True)
         # Mirror publish.stage_tree: tracked removals, then the projected files.
         for relative in sorted(removals):
-            (project / relative).unlink(missing_ok=True)
+            if hub_git(root, "ls-files", "--", relative.as_posix()).stdout:
+                (project / relative).unlink()
         for relative, data in sorted(files.items()):
             write_projected_file(project / relative, data)
         for relative in NODE_DEPENDENCIES:

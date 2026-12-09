@@ -1598,6 +1598,16 @@ export function register(app) {
         self.assertIn("status: verified", (self.hub / page).read_text())
         self.assertEqual(git(self.hub, "status", "--porcelain", "--untracked-files=all", "--ignored"), "")
 
+    def test_pregate_removes_only_exact_tracked_paths_like_publication(self):
+        out, _, _, _ = self.pregate_fixture()
+        impact = vc.read_json(out / "impact.json")
+        # The publisher's literal `ls-files` misses a case alias, so the snapshot survives publication.
+        impact["remove_paths"] = [(SNAPSHOTS / "OBSOLETE.json").as_posix()]
+        write_json(out / "impact.json", impact)
+        result = self.run_pregate(out)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("obsolete snapshot survived", result.stderr)
+
     def test_pregate_rejects_unbound_props_table_row(self):
         out, _, _, _ = self.pregate_fixture()
         bundle_path = out / "tree/atlas/bundles/card.json"
@@ -1694,6 +1704,8 @@ export function register(app) {
         self.assertLess(analyze, upload)
         self.assertLess(upload, gate)
         self.assertEqual(steps[gate]["if"], "steps.inspect.outputs.decision == 'publish'")
+        # The loader must not leave bytecode in the checkout the gate promises not to change.
+        self.assertEqual(steps[gate]["env"].get("PYTHONDONTWRITEBYTECODE"), "1")
         self.assertIn("inspect", jobs["reserve"]["needs"])
 
     def test_carried_storybook_tags_keep_observed_verification_and_validate(self):
