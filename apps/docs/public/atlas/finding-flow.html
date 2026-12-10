@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Finding 흐름 다이어그램 — 시범 적용</title>
+<!--
+  Pilot diagram for hjung3113/knowledge-hub, Finding flow.
+  Source of truth: apps/docs/content/docs/features/finding/flow.mdx
+  (status: verified, verified_at: 2026-11-26)
+  source_repository: hjung3113/analytics-platform
+  source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
+  Every step below traces to that flow.mdx; no step was invented.
+  Design tokens: analytics-platform Pack 17, packages/sdk/ui/src/styles/tokens.css
+  (canvas #eceff3, card #ffffff, text #101828 / #374151 / muted #5b6678,
+   accent Samsung blue #1428a0, hover #102080, soft #e4e8f6,
+   success #18a86b, info #00a9e0, warn #a56300, danger #d92d3a,
+   Finding entity #e4f222 / fg #08090a, radius card 10px, shadow-sm/md,
+   Inter Variable / Pretendard Variable, JetBrains Mono, body 13px, leading 1.4).
+  Platform is light-first; the dark scheme here is a best-effort fallback,
+  not a platform token set (tokens.css / themes.css define light + violet accent only).
+  Standalone offline file: no external fonts, scripts, or images.
+-->
+<style>
+  :root{
+    --surface-canvas:#eceff3; --surface-card:#ffffff; --surface-sunken:#f8fafc;
+    --surface-row-hover:#f6f8fa; --surface-row-selected:#d8e7fb;
+    --text-primary:#101828; --text-secondary:#374151; --text-muted:#5b6678; --text-disabled:#98a2b3;
+    --accent-primary:#1428a0; --accent-primary-hover:#102080; --accent-primary-soft:#e4e8f6;
+    --accent-success:#18a86b; --text-success-label:#10734a;
+    --accent-info:#00a9e0; --text-info-label:#006f94;
+    --accent-warn:#a56300; --text-warning-label:#8e5500;
+    --accent-danger:#d92d3a; --text-danger-label:#b2202b;
+    --entity-finding:#e4f222; --entity-finding-fg:#08090a;
+    --chart-blue:#2e6bd9; --chart-teal:#0b7f75; --chart-amber:#c8690a; --chart-purple:#a23e8c; --chart-green:#57822b;
+    --border-card:#dce1e7; --border-subtle:#e5eaf0; --border-strong:#dce1e7; --border-selected:#1428a0;
+    --radius-sm:2px; --radius-md:6px; --radius-lg:8px; --radius-xl:12px; --radius-card:10px; --radius-pill:9999px;
+    --shadow-sm:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);
+    --shadow-md:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08);
+    --shadow-focus:0 0 0 2px #ffffff,0 0 0 4px #1428a0;
+    --motion-fast:150ms; --motion-base:200ms; --motion-slow:300ms;
+    --motion-ease:cubic-bezier(.4,0,.2,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --surface-canvas:#111827; --surface-card:#1a2230; --surface-sunken:#16202e;
+      --surface-row-hover:#1e2939; --surface-row-selected:#1e2f5a;
+      --text-primary:#e6edf3; --text-secondary:#c3ccd8; --text-muted:#8b9bab; --text-disabled:#667085;
+      --accent-primary:#7aa7ff; --accent-primary-hover:#9db9ff; --accent-primary-soft:#1e2f5a;
+      --accent-success:#2dd4a7; --text-success-label:#5ee0b0;
+      --accent-info:#38bdf8; --text-info-label:#7dd3fc;
+      --accent-warn:#fdb022; --text-warning-label:#fbbf24;
+      --accent-danger:#f97066; --text-danger-label:#fda29b;
+      --border-card:#263140; --border-subtle:#263140; --border-strong:#334155; --border-selected:#7aa7ff;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.35); --shadow-md:0 12px 32px rgba(0,0,0,.35);
+      --shadow-focus:0 0 0 2px #111827,0 0 0 4px #7aa7ff; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface-canvas);color:var(--text-primary);
+    font-family:'Inter Variable','Inter','Pretendard Variable','Pretendard',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:13px;line-height:1.4;letter-spacing:-.13px}
+  a{color:var(--accent-primary)}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 32px}
+  .top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;padding:12px 0 16px;border-bottom:1px solid var(--border-card)}
+  .label{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-primary);font-weight:600}
+  h1{font-size:24px;line-height:1.2;margin:8px 0;letter-spacing:-.22px;font-weight:700}
+  h1 .finding-mark{display:inline-block;background:var(--entity-finding);color:var(--entity-finding-fg);border-radius:var(--radius-md);padding:0 8px}
+  .lead{color:var(--text-secondary);max-width:640px;margin:0;font-size:13px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:600;border:1px solid var(--border-card);background:var(--surface-card);border-radius:var(--radius-pill);padding:7px 10px}
+  .chip b{color:var(--accent-primary)}
+  .controls{position:sticky;top:0;z-index:20;background:var(--surface-canvas);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--surface-card);border:1px solid var(--border-card);padding:4px;border-radius:var(--radius-pill)}
+  .tab{border:0;background:transparent;padding:8px 12px;border-radius:var(--radius-pill);font-weight:600;font-size:13px;cursor:pointer;color:var(--text-muted);font-family:inherit}
+  .tab[aria-selected="true"]{background:var(--accent-primary);color:#fff}
+  .tab:focus-visible,.btn:focus-visible,.step-item:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+  .playbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{border:1px solid var(--border-card);background:var(--surface-card);color:var(--text-primary);border-radius:var(--radius-md);padding:8px 12px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;transition:background var(--motion-fast) var(--motion-ease)}
+  .btn.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+  .btn.primary:hover{background:var(--accent-primary-hover)}
+  .counter{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:12px;color:var(--text-muted);min-width:64px;text-align:center}
+  .progress{height:4px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-pill);overflow:hidden;margin:2px 0 16px}
+  .progress i{display:block;height:100%;background:var(--accent-primary);width:9%;transition:width var(--motion-base) var(--motion-ease)}
+  .grid{display:grid;grid-template-columns:1.85fr .95fr;gap:16px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:var(--radius-card);box-shadow:var(--shadow-sm);overflow:hidden}
+  .card-head{padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  .card-head h2{font-size:15px;margin:0}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--text-muted)}
+  .legend span{display:inline-flex;gap:6px;align-items:center}
+  .l-solid,.l-dash,.l-tx{width:22px;height:0;border-top:2px solid var(--text-primary);display:inline-block}
+  .l-dash{border-top-style:dashed;border-color:var(--text-muted)}
+  .l-tx{height:10px;border:1.5px solid var(--accent-warn);border-radius:3px;background:var(--accent-warn)}
+  .diagram-scroll{overflow-x:auto;background:var(--surface-sunken)}
+  svg text{font-family:'Inter Variable','Inter','Pretendard Variable','Pretendard',sans-serif}
+  .participant{cursor:pointer}
+  .participant rect{fill:var(--surface-card);stroke:var(--border-card);stroke-width:1.2}
+  .participant.active rect{stroke:var(--border-selected);stroke-width:2}
+  .lifeline{stroke:var(--border-card);stroke-width:1.2;stroke-dasharray:5 6}
+  .step{cursor:pointer;opacity:.92}
+  .step .line{stroke:var(--text-disabled);stroke-width:1.6}
+  .step .line.resp{stroke-dasharray:6 4}
+  .step .label-bg{fill:var(--surface-card);stroke:var(--border-card)}
+  .step .num{fill:#fff;font-weight:700;font-size:10px}
+  .step .num-bg{fill:var(--text-disabled)}
+  .step.dim{opacity:.22}
+  .step.active{opacity:1}
+  .step.active .line{stroke:var(--accent-primary);stroke-width:2.6}
+  .step.active .label-bg{stroke:var(--accent-primary);stroke-width:1.4}
+  .step.active .num-bg{fill:var(--accent-primary)}
+  .tx-box{fill:rgba(165,99,0,.08);stroke:var(--accent-warn);stroke-dasharray:6 4;stroke-width:1.2}
+  .detail{padding:16px;max-width:440px}
+  .detail .phase{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  .p-read{color:var(--text-info-label)} .p-write{color:var(--accent-primary)} .p-replay{color:var(--chart-purple)}
+  .detail h3{font-size:17px;line-height:1.2;margin:8px 0;letter-spacing:-.22px}
+  .detail p{color:var(--text-secondary);font-size:13px;margin:0 0 12px}
+  .code{background:#101828;color:#dbeafe;border-radius:var(--radius-md);padding:12px;font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:13px;margin:12px 0}
+  .kv dt{color:var(--text-muted)} .kv dd{margin:0;font-weight:600}
+  .refs{border-top:1px dashed var(--border-card);padding-top:12px;font-size:12px;color:var(--text-muted)}
+  .refs code{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:11px}
+  .steps{margin-top:16px}
+  .steps h2{font-size:15px;margin:0 0 8px}
+  .step-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:700px){.step-list{grid-template-columns:1fr}}
+  .step-item{text-align:left;width:100%;background:var(--surface-card);border:1px solid var(--border-card);border-radius:var(--radius-md);padding:12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-family:inherit}
+  .step-item.active{border-color:var(--border-selected);box-shadow:var(--shadow-focus)}
+  .step-item .n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--surface-sunken);display:grid;place-items:center;font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700}
+  .step-item.active .n{background:var(--accent-primary);color:#fff}
+  .step-item b{font-size:13px;display:block;line-height:1.4}
+  .step-item span{font-size:12px;color:var(--text-muted);display:block;margin-top:2px;line-height:1.4}
+  .bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+  @media(max-width:900px){.bottom{grid-template-columns:1fr}}
+  .panel{padding:16px}
+  .panel h2{font-size:15px;margin:0 0 12px}
+  .guarantee{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border-subtle)}
+  .guarantee:first-of-type{border-top:0;padding-top:2px}
+  .guarantee .ic{flex:0 0 32px;width:32px;height:32px;border-radius:var(--radius-md);display:grid;place-items:center;font-size:15px}
+  .guarantee b{font-size:13px} .guarantee p{margin:2px 0 0;color:var(--text-secondary);font-size:13px}
+  ul.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  ul.check li{display:flex;gap:8px;font-size:13px;line-height:1.4}
+  ul.check li::before{content:"✓";flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--accent-primary-soft);color:var(--accent-primary);display:grid;place-items:center;font-weight:700;font-size:11px;margin-top:1px}
+  .foot{margin-top:16px;color:var(--text-muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .srcnote{font-size:12px;color:var(--text-muted);margin-top:8px}
+  .srcnote code{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:11px}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="label">Knowledge Hub · Atlas — Pilot</div>
+      <h1><span class="finding-mark">Finding</span> 상태 변경 흐름</h1>
+      <p class="lead">목록 조회부터 상태 변경 트랜잭션까지 — platform-web, Fastify, Finding 서비스, PostgreSQL이 어떻게 맞물리는지 따라가는 시퀀스 다이어그램이에요. 단계를 누르거나 재생하면 흐름이 순서대로 표시됩니다.</p>
+      <p class="srcnote">원본: 지식허브 <code>flow.mdx</code> (status: verified, 2026-11-26) · <code>hjung3113/analytics-platform@8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184</code></p>
+    </div>
+    <div class="meta">
+      <span class="chip">원본 <b>MDX</b></span>
+      <span class="chip">형식 <b>Sequence</b></span>
+      <span class="chip">단계 <b>11</b></span>
+    </div>
+  </header>
+  <div class="controls" role="region" aria-label="다이어그램 제어">
+    <div class="tabs" role="tablist" aria-label="구간">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">전체 흐름</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="read">① 조회</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="write">② 상태 변경</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="replay">③ 멱등성 재시도</button>
+    </div>
+    <div class="playbar">
+      <button class="btn" id="prevBtn" aria-label="이전 단계">← 이전</button>
+      <button class="btn primary" id="playBtn">▶ 재생</button>
+      <button class="btn" id="nextBtn" aria-label="다음 단계">다음 →</button>
+      <span class="counter" id="counter">1 / 11</span>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div class="grid">
+    <section class="card" aria-label="시퀀스 다이어그램">
+      <div class="card-head">
+        <h2>Sequence — platform-web → Fastify → Finding 서비스 → PostgreSQL</h2>
+        <div class="legend"><span><i class="l-solid"></i> 요청</span><span><i class="l-dash"></i> 응답</span><span><i class="l-tx"></i> 트랜잭션</span></div>
+      </div>
+      <div class="diagram-scroll">
+      <svg id="diagram" viewBox="0 0 920 720" width="920" height="720" role="img" aria-label="Finding 상태 변경 시퀀스 다이어그램" style="display:block;min-width:720px;width:100%;height:auto">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#667083"/></marker></defs>
+        <g id="lifelines"></g><g id="txbox"></g><g id="stepsG"></g><g id="participants"></g>
+      </svg>
+      </div>
+      <div style="padding:10px 16px 12px;border-top:1px solid var(--border-card);font-size:12px;color:var(--text-muted)">참여자 박스를 누르면 역할 설명이 오른쪽에 바뀌어요. 화살표나 아래 단계 목록을 눌러도 같은 단계로 이동합니다. 휴대폰에서는 다이어그램을 옆으로 밀어 볼 수 있고, 아래 단계 목록은 세로로 모두 볼 수 있어요.</div>
+    </section>
+    <aside class="card detail" aria-live="polite">
+      <div class="phase p-read" id="dPhase">PHASE 01 · 조회</div>
+      <h3 id="dTitle">목록 조회를 요청한다</h3>
+      <p id="dDesc"></p>
+      <div class="code" id="dCode"></div>
+      <dl class="kv"><dt>보내는 쪽</dt><dd id="dFrom"></dd><dt>받는 쪽</dt><dd id="dTo"></dd><dt>핵심 보장</dt><dd id="dGuarantee"></dd></dl>
+      <div class="refs" id="dRefs"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="goPhase('read')">조회만 보기</button>
+        <button class="btn" onclick="goPhase('write')">변경 구간으로</button>
+        <button class="btn" onclick="goPhase('replay')">재시도 구간으로</button>
+      </div>
+    </aside>
+  </div>
+  <section class="steps">
+    <h2>단계 목록 — 눌러서 이동</h2>
+    <div class="step-list" id="stepList"></div>
+  </section>
+  <div class="bottom">
+    <section class="card panel">
+      <h2>이 흐름이 보장하는 것</h2>
+      <div class="guarantee"><div class="ic" style="background:var(--accent-primary-soft)">⬢</div><div><b>원자성 — 상태와 기록은 함께 남는다</b><p>Finding 상태 갱신, <code>status_change</code> 댓글, <code>finding_status_changed</code> 감사가 같은 트랜잭션에 기록돼요. 중간에 실패하면 전부 롤백됩니다.</p></div></div>
+      <div class="guarantee"><div class="ic" style="background:var(--accent-primary-soft)">↻</div><div><b>멱등성 — 같은 요청을 두 번 보내도 결과는 하나</b><p>멱등 키로 이미 처리된 요청을 구분해요. 같은 키·같은 해시의 재전송은 저장된 응답을 돌려주고, 같은 키·다른 해시는 409 충돌(<code>conflict.idempotency_key_reuse</code>)입니다.</p></div></div>
+      <div class="guarantee"><div class="ic" style="background:var(--accent-primary-soft)">◈</div><div><b>권한은 매번 다시 확인한다</b><p>조회와 변경 모두 <code>finding.read</code> / <code>finding.manage</code>를 확인해요. 재전송에서도 현재 행과 권한을 다시 확인한 뒤 404, 저장 응답, 403, 축약 응답 중 하나로 답합니다.</p></div></div>
+    </section>
+    <section class="card panel">
+      <h2>지식허브에 붙일 때 확인할 것</h2>
+      <ul class="check">
+        <li>이 페이지는 시범 적용본이에요. 원본은 지식허브의 MDX 문서이며, 다이어그램은 그 위에 얹는 시각화 한 겹입니다.</li>
+        <li>같은 상태로 요청하면 상태 변경 쓰기 전에 응답합니다. 이 다이어그램은 그 분기를 별도 단계로 세지 않고, 원본 흐름의 11단계만 따릅니다.</li>
+        <li>이 파일은 독립 HTML입니다. Fumadocs에 바로 녹지 않으므로, <code>apps/docs/public/atlas/finding-flow.html</code>에 두고 <code>flow.mdx</code>에서 링크로 연결합니다.</li>
+        <li>디자인은 analytics-platform Pack 17 토큰을 따릅니다. 어두운 화면은 플랫폼 토큰이 없는 best-effort 대체입니다.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="foot"><span>Finding 흐름 다이어그램 · 시범 적용</span><span>출처: flow.mdx · analytics-platform@8753ba8e</span></div>
+</div>
+<script>
+var REV='8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184';
+var participants=[
+ {id:'web',x:115,label:'platform-web',sub:'W',desc:'Finding 목록·상세 화면. useFindingsPages / useFindingDetail이 API를 호출하고, 상태 변경에는 멱등 키를 함께 보냅니다.',color:'#1428a0'},
+ {id:'api',x:345,label:'Fastify',sub:'A',desc:'핸들러. 세션·워크스페이스·UUID·본문·멱등 키를 검증한 뒤 Finding 서비스(listFindings / getFinding / patchFinding)를 호출합니다.',color:'#2e6bd9'},
+ {id:'svc',x:575,label:'Finding 서비스',sub:'S',desc:'조회 범위·권한(finding.read / finding.manage) 확인과 상태 변경 트랜잭션을 담당합니다. 재전송 여부도 여기서 가립니다.',color:'#0b7f75'},
+ {id:'db',x:805,label:'PostgreSQL',sub:'D',desc:'finding.findings, core.entity_links_app, core.idempotency_keys, core.audit_log를 보관합니다. 상태 변경은 하나의 트랜잭션으로 커밋됩니다.',color:'#a23e8c'}
+];
+var steps=[
+ {phase:'read',from:0,to:1,title:'목록 조회를 요청한다',short:'GET /findings',desc:'목록을 여는 useFindingsPages가 GET /findings를 요청하고, 핸들러는 listFindings를 호출합니다.',code:'GET /findings\nlistFindings()',fromLabel:'platform-web',toLabel:'Fastify → Finding 서비스',guarantee:'읽기 전용',refs:'useFindingsList.ts L68-L82 · routes.ts L88-L129'},
+ {phase:'read',from:2,to:3,title:'범위 내 목록과 첫 페이지 집계를 반환한다',short:'목록 + 집계',desc:'서비스는 역할과 읽기 범위를 확인하고 해당 범위의 페이지와 첫 페이지의 전체 수를 반환합니다.',code:'listFindingsByWorkspace()\ncountListRows()  // 첫 페이지 집계',fromLabel:'Finding 서비스',toLabel:'PostgreSQL → 목록 응답',guarantee:'읽기 범위 적용',refs:'record.ts L101-L127 · L128-L166 · repo-read.ts L158-L186'},
+ {phase:'read',from:0,to:1,title:'선택한 Finding의 상세를 요청한다',short:'GET /findings/:id',desc:'상세에서 useFindingDetail이 GET /findings/:id를 요청하면 핸들러가 getFinding을 호출합니다.',code:'GET /findings/:id\ngetFinding()',fromLabel:'platform-web',toLabel:'Fastify → Finding 서비스',guarantee:'읽기 전용',refs:'FindingDetailParts.tsx L92-L101 · useFindingDetail.ts L8-L20 · routes.ts L131-L155'},
+ {phase:'read',from:2,to:3,title:'읽기 권한을 검증하고 상세와 생성 출처를 반환한다',short:'finding.read 확인',desc:'findFindingById로 행을 찾고 finding.read를 확인한 뒤, 활성 생성 출처 링크와 상세 DTO를 반환합니다.',code:'findFindingById()\nfinding.read 확인\nfindCreatedFindingSourceLink()',fromLabel:'Finding 서비스',toLabel:'PostgreSQL → 상세 DTO',guarantee:'finding.read 필요',refs:'record.ts L66-L82 · repo-read.ts L66-L82 · L207-L231'},
+ {phase:'write',from:0,to:1,title:'상태와 멱등 키를 전달하고 변경 요청을 검증한다',short:'PATCH /findings/:id',desc:'useFindingStatusMutation이 상태와 멱등 키를 보냅니다. 핸들러는 UUID와 본문을 검사하고 요청 해시와 함께 patchFinding을 호출합니다.',code:'PATCH /findings/:id\nIdempotency-Key + 요청 해시\npatchFinding()',fromLabel:'platform-web',toLabel:'Fastify → Finding 서비스',guarantee:'UUID·본문 검증',refs:'useFindingDetailController.ts L137-L153 · useFindingStatusMutation.ts L23-L31 · routes.ts L229-L265'},
+ {phase:'write',from:2,to:3,title:'복구 작업과 멱등 키를 잠그고 저장된 응답을 조회한다',short:'트랜잭션 시작 · 잠금',desc:'트랜잭션을 시작합니다. 워크스페이스 복구 작업 잠금, Actor·멱등 키 잠금 순서로 획득하고 core.idempotency_keys를 조회합니다.',code:'BEGIN\n워크스페이스 복구 잠금\nActor · 멱등 키 잠금\nSELECT FROM core.idempotency_keys',fromLabel:'Finding 서비스',toLabel:'PostgreSQL',guarantee:'잠금 순서 고정',refs:'record.ts L180-L202 · recovery-command-lock.ts L4-L9 · idempotency-service.ts L144-L175 · L87-L107'},
+ {phase:'replay',from:2,to:3,title:'동일 요청의 재전송은 현재 행과 권한을 다시 확인해 응답한다',short:'재전송 분기',desc:'요청 해시가 같으면 beforeReplay가 현재 행과 권한을 다시 확인합니다. 없음 → 404, finding.read 있음 → 저장 응답, 둘 다 없음 → 403, manage만 있음 → { id, updated_at } 축약 응답. 키가 같고 해시가 다르면 409 충돌(conflict.idempotency_key_reuse)입니다.',code:'같은 키 · 같은 해시:\n  없음 → 404 not_found.record\n  read 있음 → 저장 응답\n  둘 다 없음 → 403 permission.denied\n  manage만 → { id, updated_at }\n같은 키 · 다른 해시 → 409',fromLabel:'Finding 서비스',toLabel:'PostgreSQL → 응답 선택',guarantee:'재전송도 권한 재확인',refs:'idempotency-service.ts L144-L175 · record.ts L373-L381 · errors.ts L10-L15'},
+ {phase:'write',from:2,to:3,title:'새 요청은 Finding 행을 잠그고 관리·읽기 권한을 확인한다',short:'캐시 미스 · 행 잠금',desc:'캐시에 없으면 Finding 행을 잠그고 복구 상태를 수집합니다. finding.manage가 필요한 변경을 수행하며, finding.read에 따라 응답 필드를 선택합니다.',code:'Finding 행 잠금\n복구 상태 수집\nfinding.manage 확인\nfinding.read에 따른 응답 선택',fromLabel:'Finding 서비스',toLabel:'PostgreSQL',guarantee:'finding.manage 필요',refs:'record.ts L180-L202 · repo.ts L123-L139 · record.ts L211-L224'},
+ {phase:'write',from:2,to:3,title:'유효한 전이는 상태·댓글·감사를 같은 트랜잭션에 기록한다',short:'상태 전이 적용',desc:'지원하는 목표 상태와 생성 출처 링크를 확인합니다. 적용할 전이는 상태 갱신, status_change 댓글, finding_status_changed 감사를 같은 트랜잭션에서 기록합니다.',code:'상태 전이 검사\nFinding 상태 갱신\nstatus_change 댓글 삽입\nfinding_status_changed 감사 기록',fromLabel:'Finding 서비스',toLabel:'PostgreSQL',guarantee:'같은 트랜잭션',refs:'record.ts L286-L325 · L312-L341 · repo.ts L194-L245 · record.ts L343-L359 · audit-service.ts L43-L61'},
+ {phase:'write',from:2,to:3,title:'복구 기록을 처리하고 멱등 응답을 저장한다',short:'복구 · 응답 저장',desc:'적용 대상 복구 기록을 처리하고 새 요청의 결과를 core.idempotency_keys에 저장합니다.',code:'복구 기록 처리\nINSERT INTO core.idempotency_keys\n (key, response)',fromLabel:'Finding 서비스',toLabel:'PostgreSQL',guarantee:'재전송 대비 저장',refs:'record.ts L361-L385 · idempotency-service.ts L128-L141 · L144-L175'},
+ {phase:'write',from:2,to:0,title:'트랜잭션이 완료되면 상태 코드와 응답을 전송한다',short:'정상 완료',desc:'서비스의 트랜잭션 결과를 받아 핸들러가 상태 코드와 본문을 전송합니다.',code:'트랜잭션 결과 반환\n상태 코드 + 응답 본문 전송',fromLabel:'Finding 서비스 → Fastify',toLabel:'platform-web',guarantee:'정상 완료',refs:'record.ts L180-L202 · L361-L385 · routes.ts L229-L265'}
+];
+var current=0, filter='all', timer=null;
+var svgNS='http://www.w3.org/2000/svg';
+function el(tag,attrs){var e=document.createElementNS(svgNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+var pG=document.getElementById('participants'), lG=document.getElementById('lifelines');
+participants.forEach(function(p,i){
+  lG.appendChild(el('line',{x1:p.x,y1:74,x2:p.x,y2:640,class:'lifeline'}));
+  var g=el('g',{class:'participant','data-i':i});
+  var r=el('rect',{x:p.x-100,y:14,width:200,height:60,rx:10});
+  var t1=el('text',{x:p.x,y:40,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'var(--text-primary)'}); t1.textContent=p.label;
+  var t2=el('text',{x:p.x,y:60,'text-anchor':'middle','font-size':11,fill:'var(--text-muted)'}); t2.textContent=p.sub;
+  g.appendChild(r);g.appendChild(t1);g.appendChild(t2);
+  g.addEventListener('click',function(){showParticipant(i);});
+  pG.appendChild(g);
+});
+var txY1=112+5*52-22, txY2=112+9*52+22;
+var txG=document.getElementById('txbox');
+txG.appendChild(el('rect',{x:520,y:txY1,width:340,height:(txY2-txY1),rx:10,class:'tx-box'}));
+var txLabel=el('text',{x:520,y:txY1-8,'font-size':11,'font-weight':700,fill:'var(--accent-warn)'}); txLabel.textContent='TRANSACTION'; txG.appendChild(txLabel);
+var sG=document.getElementById('stepsG');
+steps.forEach(function(s,i){
+  var y=112+i*52;
+  var x1=participants[s.from].x, x2=participants[s.to].x;
+  var g=el('g',{class:'step','data-i':i});
+  var isResp=(i===1||i===3||i===10);
+  var line=el('line',{x1:x1,y1:y,x2:x2,y2:y,class:'line'+(isResp?' resp':''),'marker-end':'url(#arr)'});
+  var mid=(x1+x2)/2;
+  var w=Math.max(130, s.short.length*8+36);
+  var bg=el('rect',{x:mid-w/2,y:y-13,width:w,height:26,rx:13,class:'label-bg'});
+  var nb=el('circle',{cx:mid-w/2+14,cy:y,r:9,class:'num-bg'});
+  var nt=el('text',{x:mid-w/2+14,y:y+3.5,'text-anchor':'middle',class:'num'}); nt.textContent=(i+1);
+  var lt=el('text',{x:mid+10,y:y+4,'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:'var(--text-primary)'}); lt.textContent=s.short;
+  g.appendChild(line);g.appendChild(bg);g.appendChild(nb);g.appendChild(nt);g.appendChild(lt);
+  g.addEventListener('click',function(){setStep(i,true);});
+  sG.appendChild(g);
+});
+function phaseMeta(ph){return ph==='read'?['PHASE 01 · 조회','p-read']:ph==='write'?['PHASE 02 · 상태 변경','p-write']:['PHASE 03 · 멱등성 재시도','p-replay'];}
+function renderList(){
+  var list=document.getElementById('stepList'); list.innerHTML='';
+  steps.forEach(function(s,i){
+    if(filter!=='all'&&s.phase!==filter) return;
+    var b=document.createElement('button'); b.className='step-item'+(i===current?' active':'');
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span><b></b><span></span></span>';
+    b.querySelector('b').textContent=s.title; b.querySelectorAll('span')[2].textContent=s.short+' · '+s.fromLabel+' → '+s.toLabel;
+    b.addEventListener('click',function(){setStep(i,true);});
+    list.appendChild(b);
+  });
+}
+function setStep(i,stopPlay){
+  if(stopPlay) stop();
+  current=Math.max(0,Math.min(steps.length-1,i));
+  var s=steps[current];
+  document.querySelectorAll('.step').forEach(function(g,gi){
+    g.classList.toggle('active',gi===current);
+    g.classList.toggle('dim',filter!=='all'&&steps[gi].phase!==filter);
+  });
+  document.querySelectorAll('.participant').forEach(function(g,gi){ g.classList.toggle('active',gi===s.from||gi===s.to); });
+  var pm=phaseMeta(s.phase);
+  var ph=document.getElementById('dPhase'); ph.textContent=pm[0]; ph.className='phase '+pm[1];
+  document.getElementById('dTitle').textContent=s.title;
+  document.getElementById('dDesc').textContent=s.desc;
+  document.getElementById('dCode').textContent=s.code;
+  document.getElementById('dFrom').textContent=s.fromLabel;
+  document.getElementById('dTo').textContent=s.toLabel;
+  document.getElementById('dGuarantee').textContent=s.guarantee;
+  document.getElementById('dRefs').innerHTML='근거 · analytics-platform@<code>'+REV.slice(0,7)+'</code> · '+s.refs;
+  document.getElementById('counter').textContent=(current+1)+' / '+steps.length;
+  document.getElementById('bar').style.width=((current+1)/steps.length*100)+'%';
+  renderList();
+}
+function showParticipant(i){
+  stop();
+  var p=participants[i];
+  var ph=document.getElementById('dPhase'); ph.textContent='PARTICIPANT'; ph.className='phase p-read';
+  document.getElementById('dTitle').textContent=p.label+' — '+p.sub;
+  document.getElementById('dDesc').textContent=p.desc;
+  document.getElementById('dCode').textContent='역할: '+p.sub+'\n위치: 시퀀스 다이어그램 '+(i+1)+'번째 열';
+  document.getElementById('dFrom').textContent='—'; document.getElementById('dTo').textContent='—'; document.getElementById('dGuarantee').textContent='—';
+  document.getElementById('dRefs').textContent='근거 · flow.mdx의 참여자 정의와 동일합니다.';
+  document.querySelectorAll('.participant').forEach(function(g,gi){g.classList.toggle('active',gi===i);});
+}
+function goPhase(ph){
+  filter=ph;
+  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.filter===ph?'true':'false');});
+  var first=steps.findIndex(function(s){return s.phase===ph;});
+  setStep(first<0?0:first,true);
+}
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    filter=t.dataset.filter;
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+    if(filter==='all'){ setStep(current,true); } else { goPhase(filter); }
+  });
+});
+function play(){
+  if(timer){stop();return;}
+  document.getElementById('playBtn').textContent='⏸ 일시정지';
+  timer=setInterval(function(){
+    if(current>=steps.length-1){stop();return;}
+    setStep(current+1,false);
+    document.getElementById('playBtn').textContent='⏸ 일시정지';
+  },2100);
+}
+function stop(){ if(timer){clearInterval(timer);timer=null;} document.getElementById('playBtn').textContent='▶ 재생'; }
+document.getElementById('playBtn').addEventListener('click',play);
+document.getElementById('prevBtn').addEventListener('click',function(){setStep(current-1,true);});
+document.getElementById('nextBtn').addEventListener('click',function(){setStep(current+1,true);});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight') setStep(current+1,true);
+  if(e.key==='ArrowLeft') setStep(current-1,true);
+});
+setStep(0,false);
+</script>
+</body>
+</html>
