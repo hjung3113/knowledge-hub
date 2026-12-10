@@ -4,7 +4,7 @@ description: 누가 어느 화면에서 무엇을 결정하는지, 분석 한 �
 status: draft
 feature_bundle: handbook
 source_repository: hjung3113/analytics-platform
-source_revision: 09f6a82ddbbe8fa910cf083625c3136ac929d1f4
+source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
 ---
 
 이 장에서는 플랫폼을 누가, 무엇을 결정하려고 쓰는지 살펴본다. 먼저 플랫폼이 왜 생겼는지 알아보고, 분석 한 건을 처음부터 끝까지 따라가며 실제 화면을 본다. 마지막으로 사용자, 담당자, 운영자가 각각 어느 화면에서 무슨 결정을 내리는지 정리한다.
@@ -86,7 +86,7 @@ HW Time의 LK 단계. ① 지금 단계 ② 이 단계의 Motion ③ PHOTO0120�
 
 LK 단계로 들어가면 주소 끝에 `&moduleType=LK`가 붙는다. 단계 값은 이 메뉴만 쓰는 주소 값이라 분석 조건과 따로 붙는다. 그래서 새로 고침이나 링크 공유로도 같은 단계가 열린다.
 
-메뉴가 쓴 것은 단계 선언뿐이다. 단계 표시와 되돌아가기, 단계가 바뀔 때 비울 값(`resetKeys`) 처리는 플랫폼이 한다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="menus/mars/hw-time/src/shared/historySummary.ts" lines="L12-L22" />
+메뉴가 쓴 것은 단계 선언뿐이다. 단계 표시와 되돌아가기, 단계가 바뀔 때 비울 값(`resetKeys`) 처리는 플랫폼이 한다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="menus/mars/hw-time/src/shared/historySummary.ts" lines="L12-L22" />
 
 ```ts title="menus/mars/hw-time/src/shared/historySummary.ts (줄임)"
 export const HW_TIME_DRILL = { levels: [
@@ -184,8 +184,8 @@ VOC는 MARS의 담당자에게 간다. 담당자는 업무 흐름의 대시보�
 
 <Callout title="더 읽을거리">
 
-- 분석 한 건을 일곱 단계로 따라간 표: 플랫폼 요구사항 2절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/product/platform-requirements.md" lines="L69-L84" status="unknown" />
-- 세 업무 시스템이 지금 어떻게 만들어져 있는지: 기존 업무 시스템 배경 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/product/existing-systems.md" />
-- 사용자와 운영자가 플랫폼에서 얻는 것: 사용자·운영자 가치 조사 3절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/research/2026-10-19-platform-value-users-operators.md" lines="L29-L58" />
+- 분석 한 건을 일곱 단계로 따라간 표: 플랫폼 요구사항 2절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/product/platform-requirements.md" lines="L69-L84" status="unknown" />
+- 세 업무 시스템이 지금 어떻게 만들어져 있는지: 기존 업무 시스템 배경 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/product/existing-systems.md" />
+- 사용자와 운영자가 플랫폼에서 얻는 것: 사용자·운영자 가치 조사 3절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/research/archive/2026-10-19-platform-value-users-operators.md" lines="L31-L60" />
 
 </Callout>

@@ -4,7 +4,7 @@ description: 조회 선언에서 서버 연결, 서버의 판정, 응답까지 �
 status: draft
 feature_bundle: handbook
 source_repository: hjung3113/analytics-platform
-source_revision: 09f6a82ddbbe8fa910cf083625c3136ac929d1f4
+source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
 ---
 
 이 장에서는 화면이 데이터를 받는 길을 따라간다. 2장의 HW Time 첫 화면이 설비별 시간을 받아 오기까지 조회 한 건이 거치는 단계를 순서대로 보고, 각 단계에서 메뉴가 쓰는 것과 플랫폼이 하는 것을 나눈다.
@@ -59,7 +59,7 @@ sequenceDiagram
 <details>
 <summary>코드로 보기: HW Time의 조회 선언</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="menus/mars/hw-time/src/endpoints.ts" lines="L116-L135" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="menus/mars/hw-time/src/endpoints.ts" lines="L116-L135" />
 
 ```ts title="menus/mars/hw-time/src/endpoints.ts (줄임)"
 export const HW_TIME_CONTEXT = {
@@ -96,13 +96,13 @@ Kernel은 받은 결과도 보관한다. 같은 조건의 같은 조회는 다�
 <details>
 <summary>코드로 보기: HW Time의 부르는 줄</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="menus/mars/hw-time/src/shared/data.ts" lines="L11-L11" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="menus/mars/hw-time/src/shared/data.ts" lines="L11-L11" />
 
 ```ts title="menus/mars/hw-time/src/shared/data.ts"
 const query = useMenuQuery(hwTime.levelRows, params, enabled && !filter?.invalid, { keepPrevious: true });
 ```
 
-기다리기, 보관, 상태 규칙은 `useMenuQuery`의 설명 주석에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="packages/sdk/kernel/src/query/query.ts" lines="L452-L481" />
+기다리기, 보관, 상태 규칙은 `useMenuQuery`의 설명 주석에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="packages/sdk/kernel/src/query/query.ts" lines="L452-L481" />
 
 </details>
 
@@ -147,13 +147,13 @@ Kernel은 요청을 서버 연결에 넘긴다. 서버 연결은 앱이 하나�
 <details>
 <summary>코드로 보기: 두 서버 연결의 조회 함수</summary>
 
-시험용 서버는 판정 엔진 `serveEndpoint`를 바로 부른다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="packages/host/mock-server/src/adapter.ts" lines="L247-L247" status="unknown" />
+시험용 서버는 판정 엔진 `serveEndpoint`를 바로 부른다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="packages/host/mock-server/src/adapter.ts" lines="L247-L247" status="unknown" />
 
 ```ts title="packages/host/mock-server/src/adapter.ts"
 menuQuery: (req, signal) => serveEndpoint(endpoints, req, signal),
 ```
 
-실제 서버 연결은 HTTP 요청을 보낸다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="packages/host/http-adapter/src/adapter.ts" lines="L105-L105" />
+실제 서버 연결은 HTTP 요청을 보낸다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="packages/host/http-adapter/src/adapter.ts" lines="L106-L106" />
 
 ```ts title="packages/host/http-adapter/src/adapter.ts"
 menuQuery: (req, signal) => envelope({ method: 'POST', path: '/api/v1/menu-query', body: req }, signal),
@@ -170,12 +170,12 @@ menuQuery: (req, signal) => envelope({ method: 'POST', path: '/api/v1/menu-query
 3. 조회 범위: 사용자에게 허락된 범위 밖이면 거부한다.
 4. 한도: 기간이 선언의 한도보다 길면 거부한다.
 
-통과하면 메뉴의 서버 쪽 코드가 계산한다(그림 6-1의 6). 이 코드는 이미 확인된 설비 목록과, 선언이 쓰는 조건만 남긴 분석 조건을 받는다. 그래서 계산 코드도 권한이나 조회 범위를 다시 검사하지 않는다. 판정 순서는 실제 서버와 시험용 서버가 같고, 그 순서 자체가 규칙이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/integration/real-server-checklist.md" status="unknown" />
+통과하면 메뉴의 서버 쪽 코드가 계산한다(그림 6-1의 6). 이 코드는 이미 확인된 설비 목록과, 선언이 쓰는 조건만 남긴 분석 조건을 받는다. 그래서 계산 코드도 권한이나 조회 범위를 다시 검사하지 않는다. 판정 순서는 실제 서버와 시험용 서버가 같고, 그 순서 자체가 규칙이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/integration/real-server-checklist.md" status="unknown" />
 
 <details>
 <summary>코드로 보기: 메뉴의 서버 쪽 코드가 받는 것</summary>
 
-시험용 서버에서 메뉴가 쓰는 계산 함수의 입력이다. HW Time의 `hwTime.levelRows` 계산은 `src/mock/hwTime.ts`에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="packages/host/mock-server/src/query/endpoints.ts" lines="L7-L16" />
+시험용 서버에서 메뉴가 쓰는 계산 함수의 입력이다. HW Time의 `hwTime.levelRows` 계산은 `src/mock/hwTime.ts`에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="packages/host/mock-server/src/query/endpoints.ts" lines="L7-L16" />
 
 ```ts title="packages/host/mock-server/src/query/endpoints.ts (줄임)"
 export type MockEndpoint<P, T> = {
@@ -202,7 +202,7 @@ Kernel은 응답이 선언과 맞는지도 본다. 선언한 항목이 빠진 �
 <details>
 <summary>코드로 보기: 응답 봉투의 모양</summary>
 
-<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="packages/sdk/contracts/src/adapter/response.ts" lines="L43-L51" />
+<SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="packages/sdk/contracts/src/adapter/response.ts" lines="L43-L51" />
 
 ```ts title="packages/sdk/contracts/src/adapter/response.ts"
 export type ApiResponse<T> = {
@@ -222,7 +222,7 @@ export type ApiResponse<T> = {
 
 이 구조 전에는 화면이 시험용 서버 함수를 직접 부르면서 권한, 평가 항목, 계산 방법을 화면 쪽 값으로 넘겼다. 그러면 권한과 계산이 브라우저에 남기 때문에 실제 서버로 바꿀 수 없고, 메뉴가 늘 때마다 서버 연결에 메뉴용 함수가 늘어난다.
 
-지금은 메뉴가 조회를 데이터로 선언하고, 요청 모양은 하나이며, 서버는 자기 선언으로 판정한다. 그래서 새 메뉴를 붙여도 서버 연결은 그대로이고, 시험용 서버를 실제 서버로 바꿔도 메뉴 코드는 바뀌지 않는다. 이 결정은 ADR-0019에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/adr/0019-menu-query-endpoint-declaration.md" />
+지금은 메뉴가 조회를 데이터로 선언하고, 요청 모양은 하나이며, 서버는 자기 선언으로 판정한다. 그래서 새 메뉴를 붙여도 서버 연결은 그대로이고, 시험용 서버를 실제 서버로 바꿔도 메뉴 코드는 바뀌지 않는다. 이 결정은 ADR-0019에 있다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/adr/0019-menu-query-endpoint-declaration.md" status="unknown" />
 
 ## 정리
 
@@ -267,7 +267,7 @@ export type ApiResponse<T> = {
 
 <Callout title="더 읽을거리">
 
-- 서버의 판정 순서 전체: 실서버 연결 체크리스트 3절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/integration/real-server-checklist.md" status="unknown" />
-- 조회 선언을 데이터로 두기로 한 결정: ADR-0019 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/adr/0019-menu-query-endpoint-declaration.md" />
+- 서버의 판정 순서 전체: 실서버 연결 체크리스트 3절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/integration/real-server-checklist.md" status="unknown" />
+- 조회 선언을 데이터로 두기로 한 결정: ADR-0019 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/adr/0019-menu-query-endpoint-declaration.md" status="unknown" />
 
 </Callout>

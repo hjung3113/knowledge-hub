@@ -1,0 +1,165 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "docs-integration-http-adapter-contract-183-193"
+      ],
+      "note": "§5의 업로드 시간 제한 항목이 `data-file` 단독에서 `data-file`과 `log-archive` 두 경로로 확대됐고, #3933이 #3807과 함께 명시됐다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "docs-integration-http-adapter-contract-183-193"
+      ],
+      "note": "문서 표현이 ‘240초’에서 두 경로의 ‘공통 예산(최소 240초)’으로 바뀌었다. 상수의 실제 값이 바뀌었는지는 이 발췌로 확인할 수 없다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "docs-integration-http-adapter-contract-183-193"
+      ],
+      "note": "변경 후 문서는 서버가 같은 상수를 읽고 두 경로의 본문 수신을 225초로, 운영 엣지가 프록시 읽기·쓰기 사이 대기를 250초로 제한한다고 명시한다. 코드와 배포 설정은 확인되지 않았다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "docs-integration-http-adapter-contract-183-193"
+      ],
+      "note": "변경 전후 모두 별도 업로드 예산을 적용하지 않는 요청의 본문에는 `HTTP_REQUEST_TIMEOUT_MS`(30초)가 적용된다고 적혀 있다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "mock-1-4"
+      ],
+      "note": "변경 후 인덱스는 기존 `type UploadContent`를 유지하고 같은 모듈에서 `inspectStagedRoundLogs`를 새로 내보낸다. 함수의 동작은 이 발췌에 없다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "components-730-735"
+      ],
+      "note": "변경 전 발췌에는 응답 스키마 본문이 있고, 변경 후 발췌에는 절별 색인과 명시된 두 링크가 있다. 링크 대상의 본문은 제공되지 않았다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-doc-72-92"
+      ],
+      "note": "변경 후 지정 위치에는 `§ | 제목 | 파일` 색인 머리 행만 있다. 메뉴 선언 정보 표가 파일의 다른 위치에 남아 있는지 또는 별도 파일로 옮겨졌는지는 확인할 수 없다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "adr19-3-15"
+      ],
+      "note": "06 §5와 §19 링크가 각각 명시된 분할 파일을 가리키도록 바뀌었다. 제공된 `## 결정` 문구는 변경 전후 동일하다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "adr153-3-17"
+      ],
+      "note": "제공된 범위에서 ADR-0004 링크 두 곳에 `]` 뒤 불필요한 `)`가 추가되어 표준 Markdown 링크 문법이 깨졌다. 링크 표기를 제외한 문구는 동일하다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:97b462d6e23ec5ce95e616013e34f0d63553865a4d36c3f418978f8510ff0414",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`DATA_FILE_UPLOAD_TIMEOUT_MS`의 실제 값이 바뀌었는지 확인할 수 있는 두 리비전의 상수 정의와 두 업로드 경로의 클라이언트 호출 코드.",
+    "`data-file`과 `log-archive`에 본문 수신 225초가 적용되는지 확인할 서버 라우트 설정과 프록시 읽기·쓰기 대기 250초가 적용되는지 확인할 운영 엣지 설정.",
+    "`inspectStagedRoundLogs`의 시그니처, 동작, 사용처를 확인할 구현과 호출 코드 또는 테스트.",
+    "메뉴 선언 정보 표의 이동 위치와 내용 보존 여부를 확인할 대상 리비전의 커널 색인 전체와 `kernel/05-00-menu-extension-contract.md` 본문.",
+    "이전 응답 스키마 본문이 그대로 옮겨졌는지 비교할 대상 리비전의 `components/19-04-response-schema-shape.md` 본문.",
+    "ADR-0153의 ADR-0004 링크 변경 의도를 확인할 변경 기록 또는 작성자 설명."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "DetailDrawer 포커스 판정 헬퍼 추출 및 계약 문서 분할 변경 요약",
+  "status": "draft",
+  "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+  "sections": [
+    {
+      "heading": "DetailDrawer: 포커스 가능 여부 판정 헬퍼 추출",
+      "claims": [
+        {
+          "text": "DetailDrawer.tsx에 모듈 수준 함수 `canHoldFocus(element)`가 추가되었다. 이 함수는 요소가 DOM에 연결되어 있고, `document.body`가 아니며, `[hidden]`, `[inert]`, `[aria-hidden=\"true\"]`, `:disabled` 조상 안에 있지 않을 때만 true를 반환하는 타입 가드다.",
+          "source_refs": [
+            "git-detaildrawer-l32-l62",
+            "detail-drawer-props"
+          ]
+        },
+        {
+          "text": "포커스 수명주기 `useLayoutEffect` 안에 있던 인라인 클로저 `available`이 제거되었다. `restoreFocus`의 opener·`returnFocusRef` 후보 검사, 닫기 버튼(`destination.close`) 검사, `openerFallback` 검사, `detailFocusFallback`에 전달하는 판정 함수가 모두 `canHoldFocus`로 바뀌었다.",
+          "source_refs": [
+            "git-detaildrawer-l140-l150",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "새 헬퍼의 조건식은 기존 `available` 클로저와 같다. 포커스 복원 순서는 바뀌지 않았다. 순서는 `returnFocus` 콜백, opener, `returnFocusRef`, 닫기 버튼, 폴백이다. 두 발췌 기준으로 이 변경은 동작 변경이 아닌 리팩터링이다.",
+          "source_refs": [
+            "git-detaildrawer-l140-l150",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "`DetailDrawerProps` 타입 정의(focusOnOpen, closeOnSuperseded, returnFocusRef, returnFocus, reveal, isInList, listFocusRef, onListLeave, identity, copyPage 및 missing 분기 유니온 등)는 base와 head 발췌에서 동일하다. 공개 prop 계약 변경은 발췌에서 확인되지 않는다.",
+          "source_refs": [
+            "detail-drawer-props",
+            "git-detaildrawer-l32-l62"
+          ]
+        },
+        {
+          "text": "`useLayoutEffect`의 의존성 배열과 cleanup 로직은 base와 head에서 동일하다. cleanup 로직에는 `platform:detail-offer-focus-return` 이벤트 발행, 오버레이·확장 상태에서의 지연 복원, microtask 재검사가 포함된다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "계약 문서 구조 변경",
+      "claims": [
+        {
+          "text": "base의 docs/contract/platform-ui-contract.md L191에는 「Modal Dialog는 focus trap; 비모달 DetailDrawer는 §13 포커스 진입·복귀와 목록 이동 허용」 규칙이 있었다. head의 해당 ref 위치(L48-L69)에는 절별 파일로 연결되는 색인 표가 있다. 표에는 §23–§30 항목과 「절마다 파일 하나다. 절이 20 KB를 넘으면 주제 제목에서 나눈다.」 안내가 포함된다.",
+          "source_refs": [
+            "detail-drawer-nonmodal-focus-contract"
+          ]
+        },
+        {
+          "text": "base의 docs/contract/components.md L106에는 PermissionBlockedPanel 카드 설명이 있었다. 설명 내용은 description 생략 시 기본 설명, pending의 role=\"status\" 본문 알림, 페이지 게이트의 headingLevel={2}·announceBody 사용, summary·decisionId·evaluatedRelative props 사용 등이다. head의 해당 ref 위치(L10)는 절 색인 표 머리글 행이다.",
+          "source_refs": [
+            "git-components-contract-l106"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "비모달 DetailDrawer 포커스 규칙(§13 포커스 진입·복귀, 목록 이동 허용)이 head에서 어느 분할 파일로 옮겨졌는지, 또는 삭제되었는지 발췌로 확인할 수 없다.",
+    "PermissionBlockedPanel 설명 문단(description 기본값, pending 알림, headingLevel/announceBody, summary·decisionId·evaluatedRelative)이 head에서 다른 파일에 유지되는지 확인할 수 없다.",
+    "head 색인에서 §23은 components/, §25는 layout/ 경로를 가리키고 나머지는 platform-ui-contract/ 경로를 가리킨다. 표가 두 개로 중복된다. 이것이 의도된 구조인지, 링크 대상 파일이 실제로 존재하는지 알 수 없다.",
+    "detailFocusFallback이 전달받은 판정 함수를 어떻게 사용하는지는 발췌에 없다.",
+    "이 리팩터링이 기존 DetailDrawer 테스트를 통과하는지, 런타임 동작이 동일한지는 소스만으로 검증되지 않았다."
+  ],
+  "review_required": true
+}
