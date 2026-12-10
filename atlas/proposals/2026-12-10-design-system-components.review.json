@@ -6,13 +6,14 @@
       "verdict": "verified",
       "source_refs": [
         "prop-detaildrawer-reveal",
-        "detail-drawer-props"
+        "detail-drawer-props",
+        "git-detaildrawer-l32-l62"
       ],
-      "note": "변경 후 타입 선언에서 선택 prop `reveal?: unknown`의 추가와 인용한 JSDoc을 확인했다. 슬롯의 실제 동작까지 검증한 것은 아니다.",
+      "note": "선택 prop 추가와 동작에 대한 JSDoc 설명이 일치합니다. 슬롯의 실제 동작까지 확인한 것은 아닙니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -26,11 +27,11 @@
         "prop-detaildrawer-returnfocusref",
         "detail-drawer-props"
       ],
-      "note": "기존 타입은 그대로이며, opener를 사용할 수 없을 때 닫는 시점에 ref를 다시 확인한다는 JSDoc이 추가됐다.",
+      "note": "닫힐 때 ref를 다시 확인한다는 JSDoc이 추가됐고 타입은 그대로입니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -39,21 +40,39 @@
     {
       "section_index": 0,
       "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "detail-drawer-props",
+        "git-detaildrawer-l140-l150"
+      ],
+      "note": "기존 인라인의 속성 설정, 스크롤 없는 포커스, 속성 제거 순서가 새 헬퍼에 그대로 들어 있습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
       "verdict": "needs_revision",
       "source_refs": [
         "prop-detaildrawer-closeonsuperseded",
         "prop-detaildrawer-focusonopen",
         "prop-detaildrawer-identity",
-        "prop-detaildrawer-tabs",
-        "prop-detaildrawer-missing",
-        "prop-detaildrawer-onclose"
+        "prop-detaildrawer-isinlist",
+        "prop-detaildrawer-onclose",
+        "prop-detaildrawer-tabs"
       ],
-      "note": "인용된 여섯 prop의 줄 번호 변경과 타입·필수 여부 유지는 확인된다. 인용 범위만으로는 기존 prop 전체나 줄 번호 이동의 원인을 단정할 수 없다.",
-      "suggested_correction": "인용된 여섯 기존 prop의 선언 줄 번호가 바뀌었으며, 타입과 분기별 필수 여부는 그대로다.",
+      "note": "인용된 여섯 prop의 메타데이터는 줄 번호만 바뀌었지만, 이 인용만으로 나머지 prop 전체를 확인할 수는 없습니다.",
+      "suggested_correction": "인용한 `closeOnSuperseded`, `focusOnOpen`, `identity`, `isInList`, `onClose`, `tabs`의 메타데이터는 선언 줄 번호만 이동했습니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -64,14 +83,14 @@
       "claim_index": 0,
       "verdict": "verified",
       "source_refs": [
-        "detail-drawer-slot-handoff",
-        "git-detaildrawer-l61-l77"
+        "git-detaildrawer-l61-l77",
+        "detail-drawer-slot-handoff"
       ],
-      "note": "이전에는 `paneId`가 없고 `closeOnSuperseded`가 참이 아니면 `undefined`를 넘겼다. 변경 후에는 네 필드가 든 옵션 객체를 항상 넘긴다.",
+      "note": "조건부로 넘기던 옵션을 네 필드가 있는 객체로 항상 전달하도록 바꿨습니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -82,14 +101,14 @@
       "claim_index": 1,
       "verdict": "verified",
       "source_refs": [
-        "detail-drawer-slot-handoff",
-        "git-detaildrawer-l62-l98"
+        "git-detaildrawer-l61-l77",
+        "detail-drawer-slot-handoff"
       ],
-      "note": "두 버전의 `onSuperseded` 분기에서 닫기 조건 변경을 확인했다. 변경 후 조건이 거짓이면 `handedOff.current`를 `true`로 설정한다.",
+      "note": "이전·이후 조건식이 인용과 일치합니다. 새 콜백은 pane이 없고 닫기 옵션이 꺼져 있으면 `onClose` 대신 handoff 플래그를 설정합니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -98,16 +117,34 @@
     {
       "section_index": 1,
       "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "detail-drawer-slot-handoff",
+        "detail-drawer-focus-lifecycle"
+      ],
+      "note": "opener 기록을 콘텐츠의 layout effect에서 Drawer 자체의 layout effect로 옮겼습니다. 새 주석은 포털 자식의 초기 포커스보다 먼저 기록하려는 목적을 명시합니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 3,
       "verdict": "verified",
       "source_refs": [
         "git-detaildrawer-l62-l98",
         "detail-drawer-content-defaults"
       ],
-      "note": "포털 경계에서 `DetailPartsContext`를 `null`로 재설정하며, `DetailContent`에 `host`를 전달한다.",
+      "note": "포털의 null 컨텍스트 제공자가 바깥 loading-part 컨텍스트를 가리고, `host`가 콘텐츠에 전달됩니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -116,17 +153,16 @@
     {
       "section_index": 2,
       "claim_index": 0,
-      "verdict": "needs_revision",
+      "verdict": "verified",
       "source_refs": [
-        "detail-drawer-props",
-        "detail-drawer-focus-lifecycle"
+        "detail-drawer-focus-lifecycle",
+        "git-detaildrawer-l140-l150"
       ],
-      "note": "헬퍼 추출과 속성 설정·제거는 확인된다. 툴팁 억제는 주석에 명시된 목적이며, 인용 소스에는 속성을 읽는 툴팁 구현이 없다.",
-      "suggested_correction": "자동 포커스 처리를 `focusInitialClose`로 분리했다. 자동 포커스로 툴팁이 열리는 것을 막기 위해, 닫기 버튼에 포커스를 주는 동안 `data-detail-initial-focus` 속성을 임시로 설정한다.",
+      "note": "handover가 미확인이고 닫기 버튼이 있으며 일시 정지되지 않았을 때 이벤트를 보냅니다. 이벤트가 취소되면 `received`로 기록하고 자체 초기 포커스 획득을 건너뜁니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -137,14 +173,13 @@
       "claim_index": 1,
       "verdict": "verified",
       "source_refs": [
-        "detail-drawer-focus-lifecycle",
-        "git-detaildrawer-l140-l150"
+        "detail-drawer-focus-lifecycle"
       ],
-      "note": "명시된 복귀 시도 순서와 `:disabled` 검사 추가를 확인했다. `pageFallbackTarget`은 ref가 있을 때만 계산한다.",
+      "note": "패널 내부에 이미 포커스가 있으면 닫기 버튼으로 옮기지 않습니다. 주석에 FormSurface의 첫 필드가 예로 나옵니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -153,17 +188,16 @@
     {
       "section_index": 2,
       "claim_index": 2,
-      "verdict": "needs_revision",
+      "verdict": "verified",
       "source_refs": [
-        "git-detaildrawer-l140-l150",
+        "detail-drawer-focus-restoration",
         "detail-drawer-focus-lifecycle"
       ],
-      "note": "이벤트 전송은 무조건적인 마운트 동작이 아니다. handover가 미확인 상태이고 닫기 버튼이 있으며 일시 중지되지 않았을 때만 전송한다.",
-      "suggested_correction": "레이아웃 effect에서 handover가 아직 미확인이고, 닫기 버튼이 있으며, drawer가 일시 중지되지 않았을 때만 host에 취소 가능한 이벤트를 보낸다. 이벤트가 취소되면 handover를 수신한 것으로 기록하고 자체 초기 포커스를 생략한다.",
+      "note": "반환 권한이 있는 cleanup에서 명시적 반환 대상이 있고 `removed.current`가 참이면, `destination`을 담은 이벤트를 host에 보냅니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -174,15 +208,15 @@
       "claim_index": 3,
       "verdict": "needs_revision",
       "source_refs": [
-        "detail-drawer-focus-restoration",
-        "detail-drawer-focus-lifecycle"
+        "detail-drawer-focus-lifecycle",
+        "git-detaildrawer-l140-l150"
       ],
-      "note": "이벤트 전송 전에 `ownsFocusReturn()` 가드가 적용된다. 명시적 대상과 `removed.current`만으로는 충분하지 않다.",
-      "suggested_correction": "cleanup에서 슬롯을 빼앗기지 않았고 일시 중지되지 않아 포커스 복귀를 담당하는 경우, 명시적 복귀 ref 또는 콜백이 있고 `removed.current`가 참이면 host에 `platform:detail-offer-focus-return`을 보낸다.",
+      "note": "복원 순서와 비활성 요소 제외는 확인됩니다. 다만 슬롯이 `destination.close`를 실제로 채우는 코드는 없고, 페이지 폴백을 쓰려면 그 대상도 사용 가능해야 합니다.",
+      "suggested_correction": "제공된 `returnFocus()`가 참을 반환하면 종료합니다. 아니면 초기 반환 대상(설정 시점의 ref 값 또는 기록된 opener), 닫을 때의 ref 값, 설정되어 있다면 `destination.close` 순으로 시도합니다. 마지막으로 사용 가능한 페이지 폴백이 있으면 이를 사용하고, 없으면 `detailFocusFallback`을 사용합니다. `:disabled` 요소 안의 대상은 제외합니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -195,11 +229,11 @@
       "source_refs": [
         "detail-drawer-focus-lifecycle"
       ],
-      "note": "두 지연 복귀 경로가 하나의 타이머 참조를 사용하고, effect 재실행 시 대기 타이머를 취소한다. 의존성에 `host`가 추가됐다.",
+      "note": "해당 복원 지연 타이머를 ref에 저장하고 effect 재실행 시 해제합니다. 의존성에 `host`가 추가됐습니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -212,11 +246,11 @@
       "source_refs": [
         "git-detaildrawer-l215"
       ],
-      "note": "dialog에 `aria-description`이 추가됐으며, 표시 ID와 원래 ID가 다를 때 원래 ID를 전달하는 분기를 확인했다.",
+      "note": "표시 ID와 원본 ID가 다를 때만 `fullId`에 원본을 넣어 `aria-description`에 전달합니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -230,11 +264,11 @@
         "git-detaildrawer-l233-l247",
         "git-detaildrawer-l215"
       ],
-      "note": "탭 분기가 미리 계산한 두 값과 `itemAt`을 사용하며, 단일·복수 탭의 regions 렌더링 모두 `DrawerRegions`로 바뀌었다.",
+      "note": "`invalidTab`·`onlyTab` 사전 계산, 첫 탭의 `itemAt` 접근, `DrawerRegions`로의 교체가 모두 확인됩니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -248,11 +282,11 @@
         "prop-permissionblockedpanel-requiredrole",
         "git-permissionblockedpanel-l14-l102"
       ],
-      "note": "변경 후 인터페이스가 선택 문자열 prop `requiredRole`을 직접 선언한다.",
+      "note": "선택 문자열 prop과 한국어·영어 `missingRole` 문구가 추가됐습니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -264,13 +298,13 @@
       "verdict": "verified",
       "source_refs": [
         "git-permissionblockedpanel-l142-l194",
-        "git-permissionblockedpanel-l14-l102"
+        "git-permissionblockedpanel-test-l218-l291"
       ],
-      "note": "카드에서 `requiredRole`이 제공되면 기존 권한 표시 대신 역할 라벨과 값을 렌더링한다. 한·영 라벨이 모두 추가됐으며, 이 코드는 권한 판정이나 부여를 입증하지 않는다.",
+      "note": "카드에서는 역할 값이 `missing` 표시보다 우선합니다. 역할 값이 없고 `missing`이 있으면 기존 권한 표시를 유지합니다. 이는 표시 동작이며 권한 판정 근거는 아닙니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -283,11 +317,32 @@
       "source_refs": [
         "git-permissionblockedpanel-test-l218-l291"
       ],
-      "note": "두 언어의 `blocked_not_requestable` 카드에서 역할 라벨·값의 노출과 기존 권한 라벨의 부재를 검사하는 테스트가 추가됐다. 실행 결과는 없다.",
+      "note": "두 언어에서 역할 라벨과 값을 표시하고 기존 권한 라벨은 표시하지 않는다는 테스트가 추가됐습니다. 실행 결과는 제시되지 않았습니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "prop-permissionblockedpanel-classname",
+        "prop-permissionblockedpanel-exitaction",
+        "prop-permissionblockedpanel-lang",
+        "prop-permissionblockedpanel-requestaction",
+        "prop-permissionblockedpanel-requeststatus"
+      ],
+      "note": "열거된 다섯 prop의 메타데이터에서 선언 위치 외의 변경은 없습니다.",
+      "doc_id": "design-system/components",
+      "bundle_id": "components-pages-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -300,11 +355,11 @@
       "source_refs": [
         "git-findingsscreen-l621-l655"
       ],
-      "note": "`finding.created_at`을 포맷 함수에 넘기던 코드가 `FeatureTimestamp`의 `at`으로 전달하는 코드로 바뀌었고, `notation`은 `list`다.",
+      "note": "ObjectRow 메타의 생성일 렌더링이 `formatShortDate` 호출에서 `FeatureTimestamp`의 `list` 표기로 바뀌었습니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -320,11 +375,11 @@
         "git-objectrow-stories-l33-l41",
         "git-callout-stories-l9-l22"
       ],
-      "note": "Missing의 `id`, ObjectRow의 기본 인자와 List 초기 선택값, Callout의 본문 예시에서 하이픈이 제거됐다. Storybook 등록 ID 변경을 뜻하지는 않는다.",
+      "note": "네 예시에서 데이터 ID, 초기 선택값 또는 본문에 들어간 ID 문자열의 하이픈이 제거됐습니다. Storybook 스토리 ID가 바뀐 것은 아닙니다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "17d7f3be337b593dc74d0f62c8a46b3a226c0d61",
-      "proposal_hash": "sha256:12f2dd484e824816dbc87fb5955d84bff4f6b6ebc6ebca8c8389b0871783a81c",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:a510c434025b07cad49487c82652bd73fbda5305773c90d0529989961aee39e3",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -332,13 +387,12 @@
     }
   ],
   "missing_evidence": [
-    "`useDetailPanelSlot`의 변경 후 구현과 테스트: `reveal` 변경 감지, 이미 앞에 있는 경우의 무동작, pane 밖 drawer의 슬롯 인계 및 재등장 동작.",
-    "슬롯에서 `platform:detail-claim-focus-return`과 `platform:detail-offer-focus-return`을 수신하는 코드와 인계 시 실제 포커스 대상을 확인하는 통합 테스트.",
-    "`data-detail-initial-focus`를 읽는 툴팁 코드 또는 초기 포커스에서 툴팁이 열리지 않는지 확인하는 테스트.",
-    "`shortId`, `pageFallbackTarget`, `detailFocusFallback`, `DrawerRegions`의 구현과, 이전 `DeclaredRegions`와의 동작 차이를 보여 주는 비교 근거.",
-    "`FeatureTimestamp`의 `notation=\"list\"` 구현 또는 실제 출력 형식을 확인할 수 있는 테스트.",
-    "기존 prop 전체의 타입·필수 여부가 유지됐다는 표현을 뒷받침할 전체 선언 비교 또는 타입 검사 결과.",
-    "대상 리비전에서 생성한 Storybook `index.json` 본문과 실제 배포본에 대응하는 빌드 리비전. 변경되지 않은 locator만으로는 등록 Story ID를 확인할 수 없다.",
-    "대상 리비전의 관련 테스트 실행 결과와 배포 기록. `requiredRole`을 실제 접근 요건으로 문서화하려면 호출부가 값을 결정하는 근거와 서버의 권한 정책도 필요하다."
+    "DetailDrawer의 나머지 prop까지 변경이 없다고 주장하려면 해당 prop별 이전·이후 메타데이터를 인용해야 합니다.",
+    "`reveal` 값 변경 처리, pane 없는 drawer의 슬롯 양도·재개, 포털 host 최초 연결 시점을 확인할 `useDetailPanelSlot` 및 슬롯 구현과 테스트가 필요합니다.",
+    "포커스 반환 이벤트의 수신·취소 조건, `destination.close`를 설정하는 코드, `removed.current`가 참이 되는 시점을 보여 주는 소스가 필요합니다.",
+    "`DrawerRegions`와 `DeclaredRegions`의 동작 차이, `shortId`·`itemAt`·`pageFallbackTarget`의 세부 동작을 설명하려면 각 구현 또는 테스트가 필요합니다.",
+    "`FeatureTimestamp`의 `list` 표기와 기존 `formatShortDate`의 실제 출력을 비교할 구현 또는 렌더링 결과가 필요합니다.",
+    "ObjectRow List의 초기 선택값 `EQ0207`이 실제 항목과 일치하는지 확인할 `EQUIPMENT` 픽스처 원문이 필요합니다. 배포 Storybook 링크나 스토리 ID를 확인하려면 해당 리비전의 `index.json` 본문이 필요합니다.",
+    "대상 리비전에서 포커스·권한 카드·스토리 예시가 의도대로 동작했는지 확인할 테스트 또는 빌드 실행 결과가 필요합니다."
   ]
 }
