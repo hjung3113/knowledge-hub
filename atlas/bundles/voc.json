@@ -4468,6 +4468,114 @@
       "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
       "start_line": 33,
       "end_line": 59
+    },
+    {
+      "ref": "capabilities-user-role-exclusions",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "packages/feature/shared/src/enums/capabilities.ts#L291-L329",
+      "content_hash": "sha256:831409272185a90ec1cb3f70c3ba10317b81c554e7cd553febcdae478bd10be5",
+      "path": "packages/feature/shared/src/enums/capabilities.ts",
+      "start_line": 291,
+      "end_line": 329
+    },
+    {
+      "ref": "supported-scope-policy-recipient-role",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L86-L100",
+      "content_hash": "sha256:c81f28d66bfac7ef1b440b43e7fdb077bb2c0f5bfa655f29602f95bec287ef66",
+      "path": "apps/platform-api/src/modules/permissions/supported-scope-policy.ts",
+      "start_line": 86,
+      "end_line": 100
+    },
+    {
+      "ref": "app-rail-voc-toggle-102-107",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "packages/sdk/shell/src/frame/AppRail.tsx#L102-L107",
+      "content_hash": "sha256:a78747fba912a23d3dd6fc18c47d290b046b3c6881267d18b583dd952603c6ed",
+      "path": "packages/sdk/shell/src/frame/AppRail.tsx",
+      "start_line": 102,
+      "end_line": 107
+    },
+    {
+      "ref": "voc-compose-title-description-94-137",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/voc/components/compose/VocComposeScreen.tsx#L94-L137",
+      "content_hash": "sha256:75dae8c798714e6305118b071032dd36edc4afa7d8329e387e751b08a0c989fa",
+      "path": "packages/feature/screens/src/features/voc/components/compose/VocComposeScreen.tsx",
+      "start_line": 94,
+      "end_line": 137
+    },
+    {
+      "ref": "voc-compose-managed-system-179-208",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "packages/feature/screens/src/features/voc/components/compose/VocComposeScreen.tsx#L179-L208",
+      "content_hash": "sha256:53645871a88ced0c96e8a9ecef54b6dceb544a7532e71f6bb2d5c0f45c20bf1d",
+      "path": "packages/feature/screens/src/features/voc/components/compose/VocComposeScreen.tsx",
+      "start_line": 179,
+      "end_line": 208
+    },
+    {
+      "ref": "public-update-request-shapes-14-39",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "packages/feature/shared/src/vocs/public-update-request.ts#L14-L39",
+      "content_hash": "sha256:f26d335b5eee97a5e57f7c89bf1ee10cc8d05cbf893e0c41ee2e8419dccc2f7c",
+      "path": "packages/feature/shared/src/vocs/public-update-request.ts",
+      "start_line": 14,
+      "end_line": 39
+    },
+    {
+      "ref": "voc-public-update-parse-45-51",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/voc/routes/conversation.ts#L45-L51",
+      "content_hash": "sha256:ef8ea18a5e671214c4f7fe1e27d6c95f5234f6094e345d2ca72addc66d7bb6bf",
+      "path": "apps/platform-api/src/modules/voc/routes/conversation.ts",
+      "start_line": 45,
+      "end_line": 51
+    },
+    {
+      "ref": "finding-from-voc-access-50-85",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/findings/creation.ts#L50-L85",
+      "content_hash": "sha256:55e87521caa8f873607f71103bbbef65eef9bdcf2040b8b8ba84b49b9806b509",
+      "path": "apps/platform-api/src/modules/findings/creation.ts",
+      "start_line": 50,
+      "end_line": 85
+    },
+    {
+      "ref": "finding-manage-policy-59-72",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/findings/service-shared.ts#L59-L72",
+      "content_hash": "sha256:0782d91cf88457b361ce2dd71edcd82e25d974bc33d317138bf1fccd784bcde3",
+      "path": "apps/platform-api/src/modules/findings/service-shared.ts",
+      "start_line": 59,
+      "end_line": 72
     }
   ]
 }
