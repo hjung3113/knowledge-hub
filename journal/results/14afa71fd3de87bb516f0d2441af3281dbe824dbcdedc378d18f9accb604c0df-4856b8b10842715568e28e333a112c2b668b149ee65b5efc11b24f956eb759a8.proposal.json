@@ -1,0 +1,202 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "DetailDrawer 포커스·슬롯 동작, PermissionBlockedPanel requiredRole 추가 변경 요약",
+  "status": "draft",
+  "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+  "sections": [
+    {
+      "heading": "DetailDrawer: props 계약 변경",
+      "claims": [
+        {
+          "text": "선택 prop `reveal?: unknown`이 추가되었습니다. JSDoc에 따르면 다른 drawer가 슬롯을 점유하고 있을 때 값이 바뀌면 이 detail이 다시 앞으로 나옵니다. 사용자가 같은 detail을 다시 연 경우에 해당합니다. 이미 앞에 있을 때는 아무 동작도 하지 않습니다(#3662).",
+          "source_refs": [
+            "prop-detaildrawer-reveal",
+            "detail-drawer-props",
+            "git-detaildrawer-l32-l62"
+          ]
+        },
+        {
+          "text": "`returnFocusRef`에 JSDoc이 추가되었습니다. 이 ref는 포커스 반환 대상입니다. opener를 사용할 수 없게 되면 drawer가 닫힐 때 ref를 다시 확인합니다. 타입은 `RefObject<HTMLElement | null>`로 바뀌지 않았습니다.",
+          "source_refs": [
+            "prop-detaildrawer-returnfocusref",
+            "detail-drawer-props"
+          ]
+        },
+        {
+          "text": "모듈 수준 헬퍼 `focusInitialClose`가 추가되었습니다. 이 헬퍼는 닫기 버튼에 `data-detail-initial-focus` 속성을 잠시 붙인 상태에서 포커스합니다. 기존에 인라인으로 작성되어 있던 동일한 로직을 함수로 분리한 것입니다.",
+          "source_refs": [
+            "detail-drawer-props",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "나머지 DetailDrawer prop 메타데이터는 이름·타입·optional 여부가 그대로입니다. 선언 줄 번호만 이동했습니다.",
+          "source_refs": [
+            "prop-detaildrawer-closeonsuperseded",
+            "prop-detaildrawer-focusonopen",
+            "prop-detaildrawer-identity",
+            "prop-detaildrawer-isinlist",
+            "prop-detaildrawer-onclose",
+            "prop-detaildrawer-tabs"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 슬롯 등록과 superseded 처리",
+      "claims": [
+        {
+          "text": "이전에는 `paneId`가 없고 `closeOnSuperseded`도 없으면 `useDetailPanelSlot`에 `undefined`를 넘겼습니다. 이제는 항상 옵션 객체(`reveal`, `localExpansion`, `scope`, `onSuperseded`)를 넘깁니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "detail-drawer-slot-handoff"
+          ]
+        },
+        {
+          "text": "superseded 시 자동 닫힘 조건이 바뀌었습니다. 이전 조건은 `closeOnSuperseded || !sameScope`였습니다. 새 조건은 `closeOnSuperseded || (paneId != null && !sameScope)`입니다. 따라서 pane이 없는 drawer는 `closeOnSuperseded`가 없으면 닫히지 않고 handoff 상태로 표시됩니다.",
+          "source_refs": [
+            "git-detaildrawer-l61-l77",
+            "detail-drawer-slot-handoff"
+          ]
+        },
+        {
+          "text": "opener 기록 위치가 바뀌었습니다. 이제 포털이 마운트되기 전에 DetailDrawer 자체의 `useLayoutEffect`에서 `document.activeElement`를 opener로 기록합니다. 그래서 자식이 초기 포커스를 가져가기 전 요소가 기억됩니다. 이전에는 DetailContent의 layout effect에서 기록했습니다.",
+          "source_refs": [
+            "detail-drawer-slot-handoff",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "포털 내용이 `DetailPartsContext.Provider value={null}`로 감싸지게 되었습니다. 그 결과 바깥 detail의 loading-part 레지스트리가 포털 경계에서 차단됩니다. 또한 `host` 요소가 DetailContent에 prop으로 전달됩니다.",
+          "source_refs": [
+            "git-detaildrawer-l62-l98",
+            "detail-drawer-content-defaults"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 포커스 획득·반환",
+      "claims": [
+        {
+          "text": "슬롯 host에 cancelable 이벤트 `platform:detail-claim-focus-return`(detail: 닫기 버튼)을 dispatch합니다. 이 이벤트가 취소되면 handover를 받은 것으로 간주하고 초기 포커스를 claim하지 않습니다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "초기 포커스 조건이 추가되었습니다. 패널 안에 이미 포커스가 있으면 닫기 버튼으로 포커스를 옮기지 않습니다. 예를 들어 FormSurface가 첫 필드를 포커스한 경우가 해당됩니다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "cleanup 단계가 바뀌었습니다. 명시적 반환 대상이 있고 `removed.current`이면 host에 `platform:detail-offer-focus-return` 이벤트를 보냅니다. 이 이벤트의 detail은 `destination` 객체입니다.",
+          "source_refs": [
+            "detail-drawer-focus-restoration",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "포커스 복원 순서가 바뀌었습니다. 먼저 `returnFocus()`를 호출합니다. 그다음 opener, `returnFocusRef.current`, handover로 받은 닫기 버튼을 차례로 시도합니다. 마지막으로 `pageFallbackTarget`(returnFocusRef 사용 시) 또는 `detailFocusFallback`으로 폴백합니다. 사용 가능 여부 판정에는 `:disabled` 요소 제외 조건이 추가되었습니다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "지연 복원 방식이 바뀌었습니다. 오버레이·확장 상태이거나 명시적 반환일 때의 지연 복원 타이머를 `pendingRestoreTimer`에 저장합니다. effect가 다시 실행되면 이 타이머를 해제합니다. effect 의존성에 `host`가 추가되었습니다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DetailDrawer: 렌더링",
+      "claims": [
+        {
+          "text": "dialog 요소에 `aria-description={fullId}`가 추가되었습니다. `shortId(recordId)`로 만든 표시 ID가 원래 ID와 다를 때만 전체 ID가 설정됩니다.",
+          "source_refs": [
+            "git-detaildrawer-l215"
+          ]
+        },
+        {
+          "text": "탭 렌더링에서 바뀐 점은 다음과 같습니다. 잘못된 탭 판정을 `invalidTab`, 단일 탭 판정을 `onlyTab`으로 미리 계산합니다. 첫 탭 접근에는 `itemAt`을 사용합니다. regions 렌더러는 `DeclaredRegions`에서 `DrawerRegions`로 교체되었습니다.",
+          "source_refs": [
+            "git-detaildrawer-l233-l247",
+            "git-detaildrawer-l215"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PermissionBlockedPanel: requiredRole 추가",
+      "claims": [
+        {
+          "text": "선택 prop `requiredRole?: string`이 추가되었습니다. 메시지 키 `missingRole`도 추가되었습니다(ko: '필요한 역할', en: 'Required role').",
+          "source_refs": [
+            "prop-permissionblockedpanel-requiredrole",
+            "git-permissionblockedpanel-l14-l102"
+          ]
+        },
+        {
+          "text": "card 레이아웃에서 `requiredRole`이 주어지면 missing 블록 대신 '필요한 역할' 라벨과 역할 문자열을 표시합니다. 주어지지 않으면 기존처럼 `missing` 기반의 '필요한 권한' 표시를 유지합니다.",
+          "source_refs": [
+            "git-permissionblockedpanel-l142-l194",
+            "git-permissionblockedpanel-test-l218-l291"
+          ]
+        },
+        {
+          "text": "ko/en card에서 역할 라벨과 값이 표시되고 '필요한 권한'/'Required access'는 표시되지 않음을 확인하는 테스트 케이스가 추가되었습니다.",
+          "source_refs": [
+            "git-permissionblockedpanel-test-l218-l291"
+          ]
+        },
+        {
+          "text": "기존 prop(className, exitAction, lang, requestAction, requestStatus)은 계약이 그대로입니다. 선언 줄 번호만 이동했습니다.",
+          "source_refs": [
+            "prop-permissionblockedpanel-classname",
+            "prop-permissionblockedpanel-exitaction",
+            "prop-permissionblockedpanel-lang",
+            "prop-permissionblockedpanel-requestaction",
+            "prop-permissionblockedpanel-requeststatus"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "사용처·Storybook",
+      "claims": [
+        {
+          "text": "FindingsScreen의 ObjectRow meta에서 생성일 표시 방식이 바뀌었습니다. `formatShortDate(finding.created_at)` 대신 `<FeatureTimestamp at={finding.created_at} notation=\"list\" />`를 사용합니다.",
+          "source_refs": [
+            "git-findingsscreen-l621-l655"
+          ]
+        },
+        {
+          "text": "Storybook 예시 ID가 하이픈 없는 형식으로 바뀌었습니다(EQ-0999→EQ0999, EQ-0207→EQ0207). 대상 스토리는 DetailDrawer Missing, ObjectRow Selected/List, Callout Default입니다.",
+          "source_refs": [
+            "git-detaildrawer-stories-l47-l48",
+            "git-objectrow-stories-l14-l31",
+            "git-objectrow-stories-l33-l41",
+            "git-callout-stories-l9-l22"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`useDetailPanelSlot`이 `reveal` 값 변경을 실제로 어떻게 처리하는지는 제공된 소스에 없습니다.",
+    "pane이 없는 drawer에 항상 슬롯 옵션을 넘기도록 바뀐 변경이 기존 소비자 동작에 미치는 영향(handoff 후 재개 여부 등)은 확인되지 않았습니다.",
+    "`platform:detail-claim-focus-return`/`platform:detail-offer-focus-return` 이벤트를 수신·취소하는 슬롯 측 구현과 `removed.current`의 설정 시점은 제공되지 않았습니다.",
+    "`DrawerRegions`와 기존 `DeclaredRegions`의 동작 차이는 알 수 없습니다.",
+    "`shortId`, `itemAt`, `pageFallbackTarget`의 구현 내용은 알 수 없습니다.",
+    "`FeatureTimestamp`(notation=\"list\")의 실제 출력 형식이 기존 `formatShortDate`와 같은지는 알 수 없습니다.",
+    "Storybook ID 형식 변경(EQ-0207→EQ0207)이 다른 예시나 `shortId` 동작과 관련되는지는 확인되지 않았습니다.",
+    "이 변경들이 런타임에서 실행·검증되었는지는 소스만으로 판단할 수 없습니다."
+  ],
+  "review_required": true
+}
