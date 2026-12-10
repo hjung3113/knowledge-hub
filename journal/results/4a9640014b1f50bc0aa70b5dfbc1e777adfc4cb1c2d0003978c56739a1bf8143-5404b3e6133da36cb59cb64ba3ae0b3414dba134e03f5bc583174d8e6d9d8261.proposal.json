@@ -1,0 +1,92 @@
+{
+  "doc_id": "platform-foundation/permissions",
+  "bundle_id": "permissions",
+  "title": "권한 문서 변경 요약: 커널 계약 분할과 PRM-01 불변식 삭제",
+  "status": "draft",
+  "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+  "sections": [
+    {
+      "heading": "커널 계약 문서(kernel.md) 구조 변경",
+      "claims": [
+        {
+          "text": "기존 docs/contract/kernel.md 본문에 있던 §6.2 'Scope와 권한' 절이 kernel.md에서 빠졌습니다. 그 자리에는 §·제목·파일 열로 된 목차 표가 들어갔습니다.",
+          "source_refs": [
+            "kernel-scope-contract",
+            "kernel-297-305",
+            "kernel-297-309",
+            "kernel-297-311",
+            "kernel-305-311"
+          ]
+        },
+        {
+          "text": "새 목차 표는 §6.2를 kernel/06-03-scope-and-permission.md로, §17 'Permission-aware UX Contract'를 kernel/17-permission-aware-ux.md로, §21.4 '서버 몫'을 kernel/21-04-server-responsibility.md로 연결합니다.",
+          "source_refs": [
+            "kernel-ux-contract",
+            "kernel-632-648"
+          ]
+        },
+        {
+          "text": "기존 kernel.md의 §17 본문(권한 없음과 데이터 없음 구분 규칙, 보호된 커서 목록 규칙)도 kernel.md에서 빠지고 목차 행으로 바뀌었습니다.",
+          "source_refs": [
+            "kernel-ux-contract",
+            "kernel-632-648"
+          ]
+        },
+        {
+          "text": "기존 kernel.md에 있던 '열린 메뉴 어휘'(ADR-0072)와 '메뉴 권한 합성'(additionalPermissions AND 판정, #1099a) 단락도 kernel.md에서 빠졌습니다. 이 단락의 head 위치에는 목차 표 머리행만 있습니다.",
+          "source_refs": [
+            "kernel-menu-contract"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "ADR 링크 갱신",
+      "claims": [
+        {
+          "text": "ADR-0005의 §6.2 링크가 kernel.md 앵커에서 kernel/06-03-scope-and-permission.md 앵커로 바뀌었습니다. Scope 결정 내용(room_name 기준, Line은 독립 축)의 문구는 그대로입니다.",
+          "source_refs": [
+            "adr-0005"
+          ]
+        },
+        {
+          "text": "ADR-0005의 ADR-0004 링크 표기가 '[ADR-0004](0004-...md)'에서 '[ADR-0004])(0004-...md))'로 바뀌었습니다. 이 때문에 Markdown 링크 문법이 깨진 것으로 보입니다.",
+          "source_refs": [
+            "adr-0005"
+          ]
+        },
+        {
+          "text": "ADR-0176의 커널 계약 §21.4 링크가 kernel.md 앵커에서 kernel/21-04-server-responsibility.md 앵커로 바뀌었습니다. 공식 승인자 정책 문구는 바뀌지 않았습니다.",
+          "source_refs": [
+            "space-approval-adr"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "permissions 모듈 AGENTS.md 불변식 변경",
+      "claims": [
+        {
+          "text": "permissions/AGENTS.md에서 PRM-01 불변식이 삭제되었습니다. PRM-01은 명시적 deny 행이 역할로 충족될 capability를 requestable: null인 explicit_deny로 바꾸고, Admin 모듈 bypass보다도 우선한다는 규칙이었습니다. 함께 적혀 있던 check-service.test.ts와 admin-module-bypass.test.ts 근거 문구도 사라졌습니다.",
+          "source_refs": [
+            "permissions-agents"
+          ]
+        },
+        {
+          "text": "PRM-02와 나머지 불변식(표시 힌트와 강제 경로의 일치, CapabilityRegistry 사용, Role Level 확장 규칙)은 그대로 남아 있습니다.",
+          "source_refs": [
+            "permissions-agents"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "분할된 파일(kernel/06-03-scope-and-permission.md, kernel/17-permission-aware-ux.md, kernel/21-04-server-responsibility.md)에 기존 본문이 바뀌지 않고 옮겨졌는지는 제공된 발췌로 확인할 수 없습니다.",
+    "메뉴 권한 합성·열린 메뉴 어휘 단락이 어느 파일로 옮겨졌는지, 또는 삭제되었는지 알 수 없습니다.",
+    "ADR-0005와 ADR-0176이 새로 가리키는 앵커가 분할 파일 안에 실제로 있는지 확인할 수 없습니다.",
+    "PRM-01 삭제가 문서 정리일 뿐인지, 아니면 check-service의 explicit deny 우선 동작이나 관련 테스트가 바뀐 것인지 소스만으로는 판단할 수 없습니다.",
+    "ADR-0005의 ADR-0004 링크 표기 변경이 의도한 것인지 알 수 없습니다."
+  ],
+  "review_required": true
+}

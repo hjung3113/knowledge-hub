@@ -1,0 +1,170 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-scope-contract",
+        "kernel-297-305",
+        "kernel-297-309",
+        "kernel-297-311",
+        "kernel-305-311"
+      ],
+      "note": "이전 발췌에는 §6.2 본문이 있고, 변경 후 대응 발췌에는 `§ | 제목 | 파일` 표 머리행만 있습니다. 분할 파일의 본문은 이 근거에 없습니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-ux-contract",
+        "kernel-632-648"
+      ],
+      "note": "변경 후 목차에 §6.2, §17, §21.4의 링크 경로가 주장과 일치합니다. 링크 대상 파일의 내용은 확인할 수 없습니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-ux-contract",
+        "kernel-632-648"
+      ],
+      "note": "이전 §17 발췌에는 권한 없음과 데이터 없음을 구분하는 규칙과 보호된 커서 목록 규칙이 모두 있습니다. 변경 후 발췌에는 §17 본문 대신 분할 파일을 가리키는 목차 행이 있습니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-menu-contract"
+      ],
+      "note": "이전 발췌에 열린 메뉴 어휘와 `additionalPermissions`의 AND 판정 단락이 있고, 변경 후 대응 발췌에는 표 머리행만 있습니다. 단락의 이동 여부나 구현 변경은 확인되지 않습니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "adr-0005"
+      ],
+      "note": "§6.2 링크는 같은 앵커를 유지한 채 분할 파일을 가리키도록 바뀌었습니다. `room_name` 기준과 Line이 독립 축이라는 결정 문구는 그대로입니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "adr-0005"
+      ],
+      "note": "변경 후에는 `[ADR-0004]`와 링크 대상 사이에 여분의 `)`가 있어 유효한 인라인 Markdown 링크가 아닙니다.",
+      "suggested_correction": "ADR-0005의 링크 표기를 `[ADR-0004](0004-site-is-db-partition-not-column.md)`로 복원하세요.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "space-approval-adr"
+      ],
+      "note": "§21.4 링크의 파일 경로만 바뀌었고, 발췌에 있는 공식 승인자 정책 문구와 앵커 문자열은 그대로입니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "permissions-agents"
+      ],
+      "note": "PRM-01 항목과 하위 문구가 삭제됐습니다. 삭제된 문구에는 `explicit_deny`, `requestable: null`, Admin 모듈 우회보다 명시적 거부가 우선한다는 규칙과 두 테스트 참조가 있었습니다. `admin-module-bypass.test.ts`는 PRM-02 설명에는 여전히 남아 있습니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "permissions-agents"
+      ],
+      "note": "제공된 전후 발췌에서 PRM-02, 표시 힌트와 강제 경로의 일치, `CapabilityRegistry` 사용, Role Level 확장 규칙은 동일합니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+      "proposal_hash": "sha256:884be065f760275fa575220e15e3521caf0112ffb6c4996398bb38b8b50bcaee",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "기존 계약 본문이 그대로 옮겨졌는지와 새 링크가 해석되는지 확인할 대상 리비전의 `06-03-scope-and-permission.md`, `17-permission-aware-ux.md`, `21-04-server-responsibility.md` 본문 및 제목·앵커.",
+    "열린 메뉴 어휘와 메뉴 권한 합성 단락의 이동 또는 삭제 여부를 확인할 대상 리비전의 `05-00-menu-extension-contract.md` 본문과 계약 문서 전체에서 두 단락을 검색한 결과.",
+    "PRM-01 문서 삭제와 실제 권한 동작 변경을 구분할 두 리비전의 `check-service.ts`, `check-service.test.ts`, `admin-module-bypass.test.ts` 관련 코드 및 테스트 차이.",
+    "ADR-0005의 ADR-0004 링크 표기 변경이 의도된 것인지 확인할 변경 설명 또는 작성자 확인."
+  ]
+}
