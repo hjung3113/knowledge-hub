@@ -2,12 +2,12 @@
   "snapshot": {
     "kind": "api_routes",
     "repository": "hjung3113/analytics-platform",
-    "revision": "8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184",
+    "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
     "locator": "apps/platform-api/src/modules",
     "extraction": "Fastify route registrations (app.route and method shorthand) across apps/platform-api/src/modules/**",
     "entry_count": 233,
-    "parsed_registrations": 215,
-    "unparsed_registrations": 0
+    "parsed_registrations": 214,
+    "unparsed_registrations": 1
   },
   "routes": [
     {
@@ -102,9 +102,9 @@
       "method": "GET",
       "path": "/api/v1/log-knowledge/imports/:jobId/report.csv",
       "file": "apps/platform-api/src/modules/log-knowledge/import-routes.ts",
-      "start_line": 229,
-      "end_line": 259,
-      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L229-L259"
+      "start_line": 232,
+      "end_line": 262,
+      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L232-L262"
     },
     {
       "method": "GET",
@@ -1022,17 +1022,17 @@
       "method": "POST",
       "path": "/api/v1/log-knowledge/imports",
       "file": "apps/platform-api/src/modules/log-knowledge/import-routes.ts",
-      "start_line": 85,
-      "end_line": 187,
-      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L85-L187"
+      "start_line": 86,
+      "end_line": 189,
+      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L86-L189"
     },
     {
       "method": "POST",
       "path": "/api/v1/log-knowledge/imports/:jobId/apply",
       "file": "apps/platform-api/src/modules/log-knowledge/import-routes.ts",
-      "start_line": 189,
-      "end_line": 226,
-      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L189-L226"
+      "start_line": 191,
+      "end_line": 229,
+      "locator": "apps/platform-api/src/modules/log-knowledge/import-routes.ts#L191-L229"
     },
     {
       "method": "POST",
@@ -1108,27 +1108,27 @@
     },
     {
       "method": "POST",
-      "path": "/api/v1/platform/files",
-      "file": "apps/platform-api/src/modules/platform-port/files-routes.ts",
-      "start_line": 150,
-      "end_line": 249,
-      "locator": "apps/platform-api/src/modules/platform-port/files-routes.ts#L150-L249"
+      "path": "/api/v1/platform/notices/delete",
+      "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
+      "start_line": 63,
+      "end_line": 75,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L63-L75"
     },
     {
       "method": "POST",
-      "path": "/api/v1/platform/notices/delete",
+      "path": "/api/v1/platform/notices/restore",
       "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
-      "start_line": 62,
-      "end_line": 74,
-      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L62-L74"
+      "start_line": 63,
+      "end_line": 75,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L63-L75"
     },
     {
       "method": "POST",
       "path": "/api/v1/platform/notices/save",
       "file": "apps/platform-api/src/modules/platform-notices/routes.ts",
-      "start_line": 62,
-      "end_line": 74,
-      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L62-L74"
+      "start_line": 63,
+      "end_line": 75,
+      "locator": "apps/platform-api/src/modules/platform-notices/routes.ts#L63-L75"
     },
     {
       "method": "POST",
@@ -1875,5 +1875,13 @@
       "locator": "apps/platform-api/src/modules/permissions/routes.ts#L121-L134"
     }
   ],
-  "unparsed": []
+  "unparsed": [
+    {
+      "file": "apps/platform-api/src/modules/platform-port/files-routes.ts",
+      "start_line": 217,
+      "end_line": 261,
+      "locator": "apps/platform-api/src/modules/platform-port/files-routes.ts#L217-L261",
+      "reason": "could not statically resolve method or url"
+    }
+  ]
 }

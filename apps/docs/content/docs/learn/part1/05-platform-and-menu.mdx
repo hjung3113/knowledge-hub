@@ -4,7 +4,7 @@ description: 메뉴가 플랫폼 위에 올라가는 구조와, 메뉴가 권한
 status: draft
 feature_bundle: handbook
 source_repository: hjung3113/analytics-platform
-source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
+source_revision: 09f6a82ddbbe8fa910cf083625c3136ac929d1f4
 ---
 
 이 장에서는 메뉴가 플랫폼 위에 어떻게 올라가는지 본다. 먼저 코드가 어떤 묶음으로 나뉘는지 그림으로 보고, 플랫폼이 맡는 다섯 영역을 살펴본다. 마지막으로 메뉴가 권한, 주소, 분석 조건을 직접 다루지 않아도 되는 이유를 설명한다.
@@ -97,12 +97,12 @@ source_revision: 8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184
 
 ⑤ 서버 연결은 앱이 하나를 골라 끼운다. 메뉴 코드는 어느 쪽이 끼워져도 같다(6장).
 
-가져다 쓰는 방향은 한쪽뿐이다. SDK는 메뉴를 모르고, 메뉴는 다른 메뉴를 모른다. 방향을 거스르는 가져다 쓰기는 경계 검사(lint)가 막는다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/integration/platform-packages.md" />
+가져다 쓰는 방향은 한쪽뿐이다. SDK는 메뉴를 모르고, 메뉴는 다른 메뉴를 모른다. 방향을 거스르는 가져다 쓰기는 경계 검사(lint)가 막는다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/integration/platform-packages.md" status="unknown" />
 
 <details>
 <summary>코드로 보기: HW Time이 가져다 쓰는 것</summary>
 
-메뉴 정의 파일의 첫 부분이다. 플랫폼 패키지는 `@ap/contracts`와 `@ap/kernel`만 보인다. 나머지는 같은 메뉴 폴더 안의 파일이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/index.ts" lines="L1-L26" />
+메뉴 정의 파일의 첫 부분이다. 플랫폼 패키지는 `@ap/contracts`와 `@ap/kernel`만 보인다. 나머지는 같은 메뉴 폴더 안의 파일이다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="menus/mars/hw-time/src/index.ts" lines="L1-L26" />
 
 ```ts title="menus/mars/hw-time/src/index.ts (줄임)"
 import { lazy } from 'react';
@@ -131,7 +131,7 @@ const PERMISSION = menuPermission('analytics:view');
 | 화면 배치 | 화면 유형 다섯 가지: 개요, 분석, 관리, 목록, 업무 절차 | `@ap/components` |
 | 메뉴 사이 이동 | 다른 메뉴로 가는 링크. 옮겨 갈 대상의 ID와 분석 조건을 따로 넘긴다 | `@ap/kernel` |
 
-플랫폼 저장소의 안내 문서가 이 다섯 영역과 각 규칙 문서를 적어 둔다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="AGENTS.md" lines="L15-L21" />
+플랫폼 저장소의 안내 문서가 이 다섯 영역과 각 규칙 문서를 적어 둔다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="AGENTS.md" lines="L9-L15" />
 
 MARS, CLAS, BRAVO 같은 업무 시스템은 플랫폼 입장에서는 메뉴를 묶는 이름일 뿐이다. 어느 업무 시스템의 메뉴든 같은 다섯 영역을 같은 방법으로 쓴다. 각 시스템이 누구를 위해 무엇을 하는지는 [2장](/docs/learn/part1/02-users/)에서 보았다.
 
@@ -156,7 +156,7 @@ MARS, CLAS, BRAVO 같은 업무 시스템은 플랫폼 입장에서는 메뉴를
 <details>
 <summary>코드로 보기: 세 가지를 적은 줄</summary>
 
-메뉴 정의에서 권한, 주소, 분석 조건에 해당하는 줄만 남겼다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/index.ts" lines="L27-L44" />
+메뉴 정의에서 권한, 주소, 분석 조건에 해당하는 줄만 남겼다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="menus/mars/hw-time/src/index.ts" lines="L27-L44" status="unknown" />
 
 ```ts title="menus/mars/hw-time/src/index.ts (줄임)"
 {
@@ -168,7 +168,7 @@ MARS, CLAS, BRAVO 같은 업무 시스템은 플랫폼 입장에서는 메뉴를
 }
 ```
 
-쓸 조건 `HW_TIME_CONTEXT`는 조회 선언 파일에 있다. 6장에서 같은 상수를 다시 본다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="menus/mars/hw-time/src/endpoints.ts" lines="L116-L135" />
+쓸 조건 `HW_TIME_CONTEXT`는 조회 선언 파일에 있다. 6장에서 같은 상수를 다시 본다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="menus/mars/hw-time/src/endpoints.ts" lines="L116-L135" />
 
 ```ts title="menus/mars/hw-time/src/endpoints.ts"
 export const HW_TIME_CONTEXT = {
@@ -182,7 +182,7 @@ export const HW_TIME_CONTEXT = {
 
 메뉴마다 권한 확인을 직접 만든다고 해 보자. 메뉴 수십 개 가운데 하나만 검사를 빠뜨려도 볼 수 없는 데이터가 화면에 나온다. 주소 규칙이 메뉴마다 다르면 다른 메뉴에서 보낸 링크가 열리지 않고, 분석 조건을 메뉴마다 따로 받으면 사용자는 메뉴를 옮길 때마다 기간과 설비를 다시 고른다.
 
-그래서 이 세 가지는 플랫폼이 한 곳에서 맡고, 메뉴는 정의만 적는다. 메뉴는 데이터로 된 정의를 넘기고 플랫폼이 그 정의대로 동작하게 한 결정은 ADR-0043에 있다. ADR(Architecture Decision Record)은 설계 결정과 그 이유를 적은 문서다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/adr/0043-platform-sdk-is-the-app-contract-and-unified-framework.md" />
+그래서 이 세 가지는 플랫폼이 한 곳에서 맡고, 메뉴는 정의만 적는다. 메뉴는 데이터로 된 정의를 넘기고 플랫폼이 그 정의대로 동작하게 한 결정은 ADR-0043에 있다. ADR(Architecture Decision Record)은 설계 결정과 그 이유를 적은 문서다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/adr/0043-platform-sdk-is-the-app-contract-and-unified-framework.md" />
 
 ## 정리
 
@@ -224,7 +224,7 @@ export const HW_TIME_CONTEXT = {
 
 <Callout title="더 읽을거리">
 
-- 패키지 경계와 가져다 쓰기 규칙: 플랫폼 패키지 문서 3절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/integration/platform-packages.md" />
-- 플랫폼이 소유하는 기능의 전체 목록: Kernel 계약 4절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="8753ba8ee5ecfccb7748a96f0dc9a9e6ba535184" path="docs/contract/kernel.md" />
+- 패키지 경계와 가져다 쓰기 규칙: 플랫폼 패키지 문서 3절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/integration/platform-packages.md" status="unknown" />
+- 플랫폼이 소유하는 기능의 전체 목록: Kernel 계약 4절 <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="09f6a82ddbbe8fa910cf083625c3136ac929d1f4" path="docs/contract/kernel.md" status="unknown" />
 
 </Callout>

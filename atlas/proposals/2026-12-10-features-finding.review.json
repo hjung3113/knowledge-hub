@@ -1,0 +1,168 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "변경 후 `useLayoutEffect`는 `opener.current`가 정확히 `undefined`일 때만 `document.activeElement`를 기록합니다. 주석은 포털 마운트와 자식의 초기 포커스 획득 전에 기록하려는 의도를 설명합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "이전에는 `paneId != null` 또는 `closeOnSuperseded` 조건을 만족할 때만 옵션 객체를 전달했습니다. 변경 후에는 `reveal: props.reveal`이 포함된 객체를 항상 전달합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "`onSuperseded` 콜백의 닫힘 조건에 `paneId != null` 검사가 추가됐습니다. 콜백이 호출될 때 `paneId`가 없고 `closeOnSuperseded`가 꺼져 있으면 닫기 함수를 호출하지 않고 `handedOff.current`를 `true`로 설정합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "sdk-detail-drawer-64-88"
+      ],
+      "note": "포털 내용에 `value={null}`인 `DetailPartsContext.Provider`가 추가됐고, `DetailContent`에 `host`가 전달됩니다. 바깥 로딩 파트 레지스트리의 전파를 막는다는 설명은 주석에 명시돼 있습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "web-full-detail",
+        "web-owner-field"
+      ],
+      "note": "`FullFindingDetail`이 컨트롤러 반환값에서 `actorsError`를 꺼내 `FindingOwnerField`의 prop으로 전달하는 코드가 확인됩니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "web-owner-field"
+      ],
+      "note": "생성자 이름 조회값이 `null` 또는 `undefined`이면 기존의 `GLOSSARY.unknownUser` 직접 사용 대신 `readErrorMessage(actorsError, GLOSSARY.unknownUser)`를 호출합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "overview-owner-current-team"
+      ],
+      "note": "`owner_actor_id`가 있는 분기에서 담당자 이름 조회값이 `null` 또는 `undefined`이면 `readErrorMessage(actorsError, GLOSSARY.unknownUser)`를 호출합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "overview-owner-picker-options",
+        "overview-owner-current-team"
+      ],
+      "note": "`actorsById`에 없는 현재 담당자 항목의 본문이 `GLOSSARY.unknownUser`에서 앞서 계산한 `label`로 변경됐습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "web-list-shell"
+      ],
+      "note": "`!isReadDenied` 분기에 있는 목록 툴바의 `title`이 `'Findings'`에서 `GLOSSARY.finding`으로 변경됐습니다. 실제 표시 문자열은 발췌에 없습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "proposal_hash": "sha256:f5a6fca49aa9da91a01892b773acf6aaabba55070d0f66bde897ed0c4d6e6bf2",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`readErrorMessage` 구현 또는 테스트: 오류가 없을 때 반환하는 값과 오류 유형별 표시 메시지.",
+    "`GLOSSARY.finding`의 정의 또는 실제 목록 화면의 렌더링 결과.",
+    "`useFindingDetailController`에서 `actorsError`를 생성해 반환하는 코드와 `FindingOwnerField`의 해당 prop 타입 선언.",
+    "`DetailDrawerProps`의 `reveal` 선언과 `useDetailPanelSlot` 구현: `reveal` 처리 및 `paneId` 없이 옵션 객체를 전달할 때의 슬롯 동작.",
+    "변경 전 `opener`에 값을 쓰는 코드와 변경 후 `DetailContent`에서 `host`를 사용하는 코드.",
+    "`DetailPartsContext` 정의와 컨텍스트 값이 `null`일 때 로딩 파트 소비자가 동작하는 코드.",
+    "해당 리비전의 드로어 포커스·슬롯 인계, 담당자 오류 표시, 목록 제목에 대한 테스트 실행 결과 및 배포 기록."
+  ]
+}
