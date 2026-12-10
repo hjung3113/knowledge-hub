@@ -4468,6 +4468,30 @@
       "path": "apps/platform-api/src/modules/voc/commands/update-triage.ts",
       "start_line": 33,
       "end_line": 59
+    },
+    {
+      "ref": "capabilities-user-role-exclusions",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "packages/feature/shared/src/enums/capabilities.ts#L291-L329",
+      "content_hash": "sha256:831409272185a90ec1cb3f70c3ba10317b81c554e7cd553febcdae478bd10be5",
+      "path": "packages/feature/shared/src/enums/capabilities.ts",
+      "start_line": 291,
+      "end_line": 329
+    },
+    {
+      "ref": "supported-scope-policy-recipient-role",
+      "kind": "git",
+      "repository": "hjung3113/analytics-platform",
+      "revision": "09f6a82ddbbe8fa910cf083625c3136ac929d1f4",
+      "classification": "public",
+      "locator": "apps/platform-api/src/modules/permissions/supported-scope-policy.ts#L86-L100",
+      "content_hash": "sha256:c81f28d66bfac7ef1b440b43e7fdb077bb2c0f5bfa655f29602f95bec287ef66",
+      "path": "apps/platform-api/src/modules/permissions/supported-scope-policy.ts",
+      "start_line": 86,
+      "end_line": 100
     }
   ]
 }
