@@ -1,0 +1,172 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-menu-contract",
+        "kernel-scope-contract",
+        "kernel-ux-contract"
+      ],
+      "note": "이전 발췌에는 메뉴 권한 어휘·합성, §6.2, §17 본문이 있고, 새 판의 인용 범위에는 목차 표의 머리글 또는 행이 있다. 분할된 파일의 본문까지 확인된 것은 아니다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-ux-contract",
+        "kernel-632-648"
+      ],
+      "note": "새 목차의 §6.2, §17, §21.4 행에 주장에 적힌 세 개별 파일 경로가 그대로 나온다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "kernel-297-305",
+        "kernel-297-309",
+        "kernel-297-311",
+        "kernel-305-311"
+      ],
+      "note": "이전 발췌들을 합치면 열거한 §6.2 하위 항목이 확인되며, 각 새 판 발췌는 목차 표 머리줄만 제공한다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "adr-0005"
+      ],
+      "note": "§6.2 링크의 파일 경로가 `../contract/kernel/06-03-scope-and-permission.md`로 바뀌었고 앵커는 그대로다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "adr-0005"
+      ],
+      "note": "새 판에 인용된 문자열이 그대로 있다. 링크 레이블의 닫는 대괄호 바로 뒤에 불필요한 `)`가 있어 일반 Markdown 인라인 링크 문법에 맞지 않는다.",
+      "suggested_correction": "ADR-0005의 해당 링크를 `[ADR-0004](0004-site-is-db-partition-not-column.md)`로 복구하고 바깥 문장 괄호는 유지한다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "space-approval-adr"
+      ],
+      "note": "ADR-0176의 §21.4 링크가 분할 파일인 `kernel/21-04-server-responsibility.md`를 가리킨다. 인용된 승인 정책 문구 자체는 바뀌지 않았다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "permissions-agents"
+      ],
+      "note": "이전 PRM-01에는 `explicit_deny`, `requestable: null`, Admin 모듈 우회보다 거부가 우선한다는 설명이 있다. 새 발췌에서는 PRM-01이 빠졌고 PRM-02 등 나머지 인용 문구는 동일하다. 문서 삭제만으로 런타임 동작 변경을 뜻하지는 않는다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "item-endpoints-112-117"
+      ],
+      "note": "새 반환 객체에 `replayJudges`가 추가됐으며, `improvement.item` 함수는 해당 호출 결과를 `!!`로 불리언화해 `replayVisibility`에 넘긴다. 이 코드만으로 최종 재생 접근 정책은 확인할 수 없다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "server-1054-1092"
+      ],
+      "note": "개별 등록 목록이 `builtInMenuContributions(...)`의 반환값을 펼치는 형태로 바뀌었다. 배포 기여 추가, 레지스트리 옵션 전달, 미선언 권한 경고 코드는 유지되지만 내장 기여 목록의 동등성은 확인되지 않는다.",
+      "doc_id": "platform-foundation/permissions",
+      "bundle_id": "permissions",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:0f3bd208059ceb0a5d5524821259f295e12f80e0c7ca5a52004beda61a43276d",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "대상 리비전의 `06-03-scope-and-permission.md`, `17-permission-aware-ux.md`, `21-04-server-responsibility.md` 본문과 이전 본문과의 비교 자료.",
+    "열린 메뉴 권한 어휘와 `additionalPermissions` AND 규칙이 옮겨진 대상 리비전의 파일 경로와 본문.",
+    "대상 리비전의 명시적 거부 우선순위 및 Admin 우회 판정 코드와 테스트 결과, PRM-01이 다른 문서로 이동했는지 확인할 수 있는 변경 내역.",
+    "`builtInMenuContributions`의 대상 리비전 구현 본문: 기여 목록과 등록 순서, `db` 및 `checkService` 전달 방식.",
+    "`replayJudges`의 등록·호출 경로, `replayVisibility`의 반환 계약, `getItemReference`의 조회 조건과 재생 접근 판정 테스트.",
+    "대상 리비전의 배포 이력과 관련 통합 테스트 실행 결과."
+  ]
+}

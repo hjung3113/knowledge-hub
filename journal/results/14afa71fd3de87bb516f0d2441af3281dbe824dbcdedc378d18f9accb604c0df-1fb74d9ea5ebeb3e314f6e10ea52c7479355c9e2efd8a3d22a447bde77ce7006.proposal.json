@@ -1,0 +1,66 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "DetailDrawer 포커스 판정 함수 분리 및 계약 문서 구조 변경 요약",
+  "status": "draft",
+  "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+  "sections": [
+    {
+      "heading": "DetailDrawer: 포커스 가능 여부 판정 함수 분리",
+      "claims": [
+        {
+          "text": "DetailDrawer.tsx에 모듈 수준 함수 `canHoldFocus(element)`가 추가되었다. 이 함수는 요소가 DOM에 연결되어 있고, `document.body`가 아니며, `[hidden]`, `[inert]`, `[aria-hidden=\"true\"]`, `:disabled` 조상 안에 있지 않을 때 true를 반환하는 타입 가드다.",
+          "source_refs": [
+            "git-detaildrawer-l32-l62",
+            "detail-drawer-props"
+          ]
+        },
+        {
+          "text": "포커스 복귀 `useLayoutEffect` 안에서 정의되던 인라인 판정 함수 `available`이 제거되었다. `restoreFocus`의 opener·returnFocusRef 대상 검사, 닫기 버튼 검사, `openerFallback` 검사, `detailFocusFallback` 인자가 모두 `canHoldFocus`를 쓰도록 바뀌었다.",
+          "source_refs": [
+            "git-detaildrawer-l140-l150",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "기존 `available`과 새 `canHoldFocus`의 판정 조건은 소스상 동일하다. 포커스 복귀 순서(returnFocus 콜백, opener, returnFocusRef, 닫기 버튼, fallback), 지연 복원 로직, effect 의존성 배열은 이번 변경에서 바뀌지 않았다.",
+          "source_refs": [
+            "detail-drawer-focus-lifecycle",
+            "git-detaildrawer-l140-l150"
+          ]
+        },
+        {
+          "text": "`DetailDrawerProps` 타입 정의와 `focusInitialClose` 함수는 base와 head에서 동일하다. 공개 props 계약은 변경되지 않았다.",
+          "source_refs": [
+            "detail-drawer-props",
+            "git-detaildrawer-l32-l62"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "계약 문서 구조 변경",
+      "claims": [
+        {
+          "text": "platform-ui-contract.md의 base 위치(L191)에는 'Modal Dialog는 focus trap, 비모달 DetailDrawer는 §13 포커스 진입·복귀와 목록 이동 허용' 문장이 있었다. head의 대응 위치(L48-L69)에는 절별 파일 링크 표와 '절마다 파일 하나다. 절이 20 KB를 넘으면 주제 제목에서 나눈다'는 안내가 있다.",
+          "source_refs": [
+            "detail-drawer-nonmodal-focus-contract"
+          ]
+        },
+        {
+          "text": "components.md의 base 위치(L106)에는 PermissionBlockedPanel 설명 문단이 있었다. 이 문단은 description 생략 시 기본 설명, pending 시 role=\"status\", 페이지 게이트에서 headingLevel={2}와 announceBody 사용, 카드가 조회·권한 판정·신청을 실행하지 않는다는 내용을 담았다. head의 대응 위치(L10)는 '| § | 제목 | 파일 |' 표 헤더다.",
+          "source_refs": [
+            "git-components-contract-l106"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "비모달 DetailDrawer 포커스 계약 문장이 head에서 분할된 절 파일로 이동했는지, 수정 또는 삭제되었는지는 제공된 발췌로 확인할 수 없다.",
+    "PermissionBlockedPanel 설명 문단이 head에서 어느 파일로 이동했는지, 내용이 유지되었는지는 제공된 발췌로 확인할 수 없다.",
+    "canHoldFocus가 export되는지, DetailDrawer.tsx 밖에서 사용되는지는 확인되지 않았다.",
+    "이번 리팩터링에 대해 테스트가 갱신되었거나 실행되었는지는 소스만으로 알 수 없다."
+  ],
+  "review_required": true
+}
