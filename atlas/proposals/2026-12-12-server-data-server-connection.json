@@ -1,0 +1,116 @@
+{
+  "doc_id": "server-data/server-connection",
+  "bundle_id": "server-path",
+  "title": "서버 연결 변경 요약 (09f6a82 → 35ba65b)",
+  "status": "draft",
+  "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+  "sections": [
+    {
+      "heading": "메뉴 dispatch registry 조립",
+      "claims": [
+        {
+          "text": "createMenuDispatchRegistry에 기여를 하나씩 넘기던 방식(homeNoticesContribution·logKnowledgeContribution·improvementItemsContribution·logLifecycleContribution)이 `...builtInMenuContributions({...})` 펼침 호출 하나로 바뀌었다.",
+          "source_refs": [
+            "server-1054-1065"
+          ]
+        },
+        {
+          "text": "builtInMenuContributions에는 logExplorer, knowledgeLookup, ruleCoverage, attachmentPreview, notify, 선택적 scopeResolver, entityLinks, importRunnerPool, log, 선택적 applyBudgetMs·applyHooks가 전달된다. 이전에는 각 기여에 `db: dbHandle.db`와 `checkService`를 직접 넘겼지만, 새 발췌에는 이 두 값이 직접 나타나지 않는다.",
+          "source_refs": [
+            "server-1054-1065"
+          ]
+        },
+        {
+          "text": "새로 전달되는 의존성은 선택적 handoffSourceTotalMs(opts.logExplorer에서 읽음), 요청마다 attachmentsService.readUnlinkedUpload를 부르는 uploads.readUnlinkedUpload, datasetSourceRead(opts.logDatasets?.sourceRead → opts.logExplorer?.sourceReadPort 순 대체), datasetSourceOwnerAccess(opts.logDatasets?.sourceOwnerAccess → logExplorerDeps.sourceOwnerAccess 순 대체)다.",
+          "source_refs": [
+            "server-1054-1065"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "개선 항목 기여의 replayJudges",
+      "claims": [
+        {
+          "text": "improvementItemsContribution이 반환하는 MenuDispatchContribution에 `replayJudges`가 추가됐다. 키 'improvement.item'의 판정 함수는 getItemReference(tx, actor.workspace_id, id) 결과가 있는지를 replayVisibility에 넘긴다. endpoints·actions·permissions는 그대로다.",
+          "source_refs": [
+            "registered-112-118"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "mock-server 공개 export",
+      "claims": [
+        {
+          "text": "packages/host/mock-server의 index가 inspectStagedRoundLogs·previewClaimedLogEntry(services)와 defineMockAsyncEndpoint(query/endpoints)를 새로 export한다. 기존 export는 유지된다.",
+          "source_refs": [
+            "mock-1-4"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "HTTP 어댑터 계약: 올리기 시간 제한",
+      "claims": [
+        {
+          "text": "업로드 시간 제한 항목의 적용 범위가 `data-file`에서 `data-file`과 `log-archive` 두 경로로 넓어졌다(#3807·#3933).",
+          "source_refs": [
+            "docs-integration-http-adapter-contract-183-193"
+          ]
+        },
+        {
+          "text": "클라이언트 공통 예산 DATA_FILE_UPLOAD_TIMEOUT_MS의 표기가 '240초'에서 '최소 240초'로 바뀌었다. 서버는 두 경로의 본문 수신을 225초로 제한한다. 운영 엣지는 두 경로에서 프록시 읽기·쓰기 사이 대기를 250초로 제한한다고 적혀 있다. 다른 요청 본문은 계속 HTTP_REQUEST_TIMEOUT_MS(30초)를 따른다.",
+          "source_refs": [
+            "docs-integration-http-adapter-contract-183-193"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "계약 문서 분할과 링크",
+      "claims": [
+        {
+          "text": "docs/contract/kernel.md의 해당 위치에 있던 메뉴 선언 정보 표와 권한 규칙 본문이, 새 리비전에서는 '§ | 제목 | 파일' 색인 표 머리로 바뀌었다.",
+          "source_refs": [
+            "kernel-doc-72-92"
+          ]
+        },
+        {
+          "text": "docs/contract/components.md는 절별 파일 색인 표로 바뀌었다. 예를 들어 §19 (4) 응답 스키마 형태는 components/19-04-response-schema-shape.md를, §19 (1) 규칙은 components/19-01-rules.md를 가리킨다.",
+          "source_refs": [
+            "components-730-735"
+          ]
+        },
+        {
+          "text": "ADR-0019의 링크가 분할된 파일을 가리키도록 바뀌었다. 06 §5 링크는 ../contract/kernel/05-00-menu-extension-contract.md로, 06 §19 링크는 ../contract/components/19-01-rules.md로 바뀌었다. 결정 본문은 바뀌지 않았다.",
+          "source_refs": [
+            "adr19-3-15"
+          ]
+        },
+        {
+          "text": "ADR-0153 상단의 ADR-0004 링크 두 곳이 `[ADR-0004])(0004-site-is-db-partition-not-column.md)` 형태로 바뀌었다. 이 형태는 깨진 Markdown 링크로 보인다. 본문 규칙은 바뀌지 않았다.",
+          "source_refs": [
+            "adr153-3-17"
+          ]
+        },
+        {
+          "text": "platform-ui-contract.md 상태 설명에서 결정 날짜(2026-10-04, 2026-09-21, 2026-09-27)와 #2727, FeedbackOps 커밋 참조가 빠졌다. 각 절의 Decided/Candidate 상태 자체는 그대로다.",
+          "source_refs": [
+            "contract-9-16"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "builtInMenuContributions가 어떤 메뉴 기여를 포함하는지, 이전 네 기여(homeNotices·logKnowledge·improvementItems·logLifecycle)가 모두 포함되는지는 발췌로 확인할 수 없다.",
+    "db와 checkService가 builtInMenuContributions에 어떻게 전달되는지(예: logExplorerDeps 경유)는 알 수 없다.",
+    "replayJudges가 언제 호출되는지, replayVisibility 결과가 멱등 재생 응답에 어떤 영향을 주는지는 알 수 없다.",
+    "inspectStagedRoundLogs·previewClaimedLogEntry·defineMockAsyncEndpoint의 시그니처와 동작은 발췌에 없다.",
+    "kernel.md에서 빠진 메뉴 선언 표·권한 규칙이 어느 파일로 옮겨졌는지, 내용이 바뀌었는지는 확인되지 않는다.",
+    "log-archive 경로의 225초 서버 제한과 250초 엣지 설정이 실제 코드·운영 설정에 반영되었는지는 문서만으로 알 수 없다.",
+    "ADR-0153의 링크 형태 변경이 의도된 것인지, 렌더링에서 실제로 깨지는지는 확인되지 않았다."
+  ],
+  "review_required": true
+}

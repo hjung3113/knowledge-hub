@@ -1,0 +1,218 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "server-1054-1065"
+      ],
+      "note": "발췌에서 네 기여의 개별 호출이 펼침 호출로 바뀐 것은 확인된다. 다만 레지스트리 배열 전체와 새 함수가 반환하는 기여 목록은 보이지 않는다.",
+      "suggested_correction": "레지스트리 배열의 발췌 구간에서 개별 기여 호출 대신 `...builtInMenuContributions({...})`를 사용한다. 이전 네 기여가 모두 이 함수에 포함되는지는 확인되지 않았다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "server-1054-1065"
+      ],
+      "note": "열거한 인자와 선택적 전달 조건이 보인다. 이전 개별 호출과 달리 새 호출의 인자 객체에는 `db`와 `checkService`가 직접 나타나지 않는다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "server-1054-1065"
+      ],
+      "note": "새 발췌에서 `handoffSourceTotalMs`의 조건부 전달, 요청 시 첨부 서비스에 위임하는 콜백, 두 데이터셋 의존성의 `??` 대체 순서를 확인할 수 있다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "registered-112-118"
+      ],
+      "note": "`replayJudges`가 추가됐고, `improvement.item` 판정 함수는 조회 결과를 `!!`로 불리언화해 `replayVisibility`에 넘긴다. 기존 반환 필드의 표현은 그대로이며, 이 발췌는 최종 권한 판정까지 보여 주지는 않는다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 2,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "mock-1-4"
+      ],
+      "note": "공개 진입점 발췌에서 세 이름이 추가됐고, 발췌에 있던 기존 내보내기는 모두 유지됐다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "docs-integration-http-adapter-contract-183-193"
+      ],
+      "note": "계약 문서가 업로드 시간 제한 대상을 `data-file`에서 `log-archive`까지 넓혀 적고 #3933을 추가했다. 실제 적용 여부는 이 문서만으로 확인되지 않는다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 3,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "docs-integration-http-adapter-contract-183-193"
+      ],
+      "note": "문서에서 클라이언트 예산을 ‘최소 240초’로 바꿨고, 두 경로의 본문 수신 225초와 엣지 읽기·쓰기 사이 대기 250초, 그 밖의 요청 본문 30초를 명시한다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 0,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "kernel-doc-72-92"
+      ],
+      "note": "이전 81–101행에는 메뉴 선언 표와 권한 규칙이 있지만, 새 발췌는 10행의 색인 머리 한 줄뿐이다. 두 발췌만으로 같은 위치에서 본문이 색인 머리로 대체됐다고 볼 수 없다.",
+      "suggested_correction": "이전 `kernel.md` 발췌에는 메뉴 선언 표와 권한 규칙이 있고, 새 발췌에는 절별 색인 표의 머리가 보인다. 기존 본문의 이동 위치와 내용 유지 여부는 확인되지 않았다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "components-730-735"
+      ],
+      "note": "새 발췌에 절별 파일 색인이 있으며, §19 (4)와 §19 (1)의 링크 대상이 주장과 일치한다. 링크 대상의 본문은 제공되지 않았다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "adr19-3-15"
+      ],
+      "note": "§5와 §19 링크가 각각 명시된 분할 파일로 바뀌었으며, 발췌된 결정 문구는 전후 동일하다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 3,
+      "verdict": "verified",
+      "source_refs": [
+        "adr153-3-17"
+      ],
+      "note": "두 ADR-0004 링크에서 여분의 `]`가 아닌 `)`가 링크 텍스트 뒤에 삽입돼 표준 인라인 링크 문법이 깨졌다. 발췌된 전제 규칙 문구는 그대로다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 4,
+      "claim_index": 4,
+      "verdict": "verified",
+      "source_refs": [
+        "contract-9-16"
+      ],
+      "note": "열거한 세 날짜, #2727, FeedbackOps 커밋 참조가 빠졌다. 발췌에 명시된 Decided/Candidate 분류는 그대로다.",
+      "doc_id": "server-data/server-connection",
+      "bundle_id": "server-path",
+      "source_revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+      "proposal_hash": "sha256:542c17c29e61fd2c386595585f50cf16d26b355c88d225db03387f61e83bedb5",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "`builtInMenuContributions`의 정의와 전체 레지스트리 조립 코드: 이전 네 기여의 포함 여부와 `db`·`checkService`의 전달 경로를 확인할 근거.",
+    "`replayJudges` 등록·호출부와 `replayVisibility` 구현 및 멱등 재생 테스트: 어떤 조건에서 판정이 호출되고 결과가 재생 응답과 권한 처리에 어떻게 반영되는지 확인할 근거.",
+    "새로 공개된 세 함수의 정의와 테스트: 공개 시그니처와 실제 동작을 확인할 근거.",
+    "새 리비전의 커널 계약 §5 본문과 컴포넌트 계약 §19 분할 파일 본문: 기존 규칙이 어디로 옮겨졌고 내용이 유지됐는지 확인할 근거.",
+    "두 업로드 경로의 클라이언트 예산 적용 코드, 서버 본문 수신 제한 코드, 운영 엣지 설정: 문서의 시간 제한과 실제 적용값을 대조할 근거.",
+    "ADR-0153의 Markdown 렌더링 결과 또는 링크 검사 결과: 사용되는 렌더러에서 두 ADR-0004 링크가 실제로 어떻게 표시되는지 확인할 근거."
+  ]
+}

@@ -1,0 +1,175 @@
+---
+title: "2026-12-12 근거 변경 · design-system-components"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 35ba65bc33664cc5a0afa62c52a078baca09e3de
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 09f6a82 → 35ba65b (커밋 25개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 검토 필요
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 6 / 이동 10 / 그대로 49
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 94
+- **data&#45;apis** · 검토 필요
+  - API · 변경 1 / 이동 0 / 그대로 0
+  - 백엔드 · 변경 1 / 이동 0 / 그대로 0
+- **server&#45;data&#47;database** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 5 / 이동 37 / 그대로 88
+  - 백엔드 · 변경 1 / 이동 0 / 그대로 14
+- **features&#47;finding** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 9 / 그대로 15
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 0 / 이동 1 / 그대로 65
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 29
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **learn** · 검토 필요
+  - 기타 · 변경 11 / 이동 3 / 그대로 13
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 79 / 이동 20 / 그대로 99
+  - 백엔드 · 변경 2 / 이동 1 / 그대로 11
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 1 / 이동 6 / 그대로 9
+- **features&#47;permission&#45;requests** · 영향 없음
+  - 기타 · 변경 0 / 이동 5 / 그대로 19
+  - 데이터베이스 · 변경 0 / 이동 2 / 그대로 38
+  - 백엔드 · 변경 0 / 이동 10 / 그대로 268
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 73
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 10 / 이동 0 / 그대로 46
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 3 / 이동 7 / 그대로 123
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 32
+- **server&#45;data&#47;server&#45;connection** · 검토 필요
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 7 / 이동 4 / 그대로 61
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 2 / 이동 10 / 그대로 46
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
+- **features&#47;survey** · 검토 필요
+  - 기타 · 변경 1 / 이동 2 / 그대로 27
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 8 / 그대로 129
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 영향 없음
+  - 기타 · 변경 0 / 이동 4 / 그대로 17
+  - 데이터베이스 · 변경 0 / 이동 3 / 그대로 41
+  - 백엔드 · 변경 0 / 이동 10 / 그대로 195
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
+- **features&#47;voc** · 검토 필요
+  - 기타 · 변경 0 / 이동 4 / 그대로 22
+  - 데이터베이스 · 변경 0 / 이동 15 / 그대로 44
+  - 백엔드 · 변경 6 / 이동 5 / 그대로 222
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 60
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;components&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L81
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;flow&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L61 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L64
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L81
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L77 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L82
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L55&#45;L72 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L57&#45;L76
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L77 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L82
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L61&#45;L75 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L64&#45;L80
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;detail&#45;drawer&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;platform&#45;ui&#45;contract&#46;md&#35;L191 &#8594; docs&#47;contract&#47;platform&#45;ui&#45;contract&#46;md&#35;L48&#45;L69
+  - packages&#47;sdk&#47;components&#47;src&#47;drawer&#47;DetailDrawer&#46;tsx&#35;L167&#45;L239 &#8594; packages&#47;sdk&#47;components&#47;src&#47;drawer&#47;DetailDrawer&#46;tsx&#35;L174&#45;L244
+  - packages&#47;sdk&#47;components&#47;src&#47;drawer&#47;DetailDrawer&#46;tsx&#35;L24&#45;L65 &#8594; packages&#47;sdk&#47;components&#47;src&#47;drawer&#47;DetailDrawer&#46;tsx&#35;L24&#45;L70
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;design&#45;system&#47;components&#47;permission&#45;blocked&#45;panel&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;components&#46;md&#35;L106 &#8594; docs&#47;contract&#47;components&#46;md&#35;L10
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;blocked&#45;screen&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;kernel&#46;md&#35;L321&#45;L327 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;index&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L112&#45;L117 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L114&#45;L122
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;menu&#45;declaration&#46;mdx · cited evidence changed
+  - docs&#47;contract&#47;kernel&#46;md&#35;L97&#45;L100 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;model&#46;mdx · cited evidence changed
+  - docs&#47;adr&#47;0176&#45;user&#45;analysis&#45;menu&#45;one&#45;definition&#45;two&#45;homes&#46;md&#35;L44&#45;L47
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;voc&#95;cluster&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L77 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L82
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L55&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L57&#45;L81
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;steps&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L112&#45;L118 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L114&#45;L123
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1113&#45;L1126 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1112&#45;L1130
+  - docs&#47;adr&#47;0019&#45;menu&#45;query&#45;endpoint&#45;declaration&#46;md&#35;L3&#45;L15
+  - docs&#47;adr&#47;0153&#45;upstream&#45;target&#45;routing&#45;and&#45;declared&#45;connectors&#46;md&#35;L3&#45;L17
+  - docs&#47;contract&#47;components&#46;md&#35;L1132&#45;L1137 &#8594; docs&#47;contract&#47;components&#46;md&#35;L12&#45;L78
+  - docs&#47;contract&#47;kernel&#46;md&#35;L81&#45;L101 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10
+  - docs&#47;contract&#47;platform&#45;ui&#45;contract&#46;md&#35;L9&#45;L16
+  - docs&#47;integration&#47;http&#45;adapter&#45;contract&#46;md&#35;L191&#45;L202
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;assert&#95;voc&#95;triage · evidence changed in 09f6a82&#46;&#46;35ba65b
+  - trace&#45;idempotent&#45;command&#45;50&#45;77&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L77 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L82
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command · evidence changed in 09f6a82&#46;&#46;35ba65b
+  - voc&#45;trace&#45;flow&#45;erd&#45;236&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L81
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;lock&#95;recovery · evidence changed in 09f6a82&#46;&#46;35ba65b
+  - voc&#45;trace&#45;flow&#45;erd&#45;289&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L61 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L64
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;idempotency&#95;store · evidence changed in 09f6a82&#46;&#46;35ba65b
+  - trace&#45;idempotent&#45;command&#45;61&#45;75&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L61&#45;L75 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L64&#45;L80
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;update&#95;voc · evidence changed in 09f6a82&#46;&#46;35ba65b
+  - trace&#45;idempotent&#45;command&#45;61&#45;75&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L61&#45;L75 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L64&#45;L80
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- git&#45;detaildrawer&#45;l32&#45;l62 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;drawer&#47;DetailDrawer&#46;tsx&#35;L24&#45;L71&#46; 관련 커밋&#58; b0207b4 fix&#40;&#35;3991&#41;&#58; 상세 서랍에서 Tab으로 포커스가 옮겨 가는 중에는 복구하지 않음 &#40;&#35;3998&#41; &#40;PR &#35;3998&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L24-L71" /> <EvidenceStatus status="inferred" />
+- git&#45;detaildrawer&#45;l140&#45;l150 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;drawer&#47;DetailDrawer&#46;tsx&#35;L175&#45;L201&#46; 관련 커밋&#58; b0207b4 fix&#40;&#35;3991&#41;&#58; 상세 서랍에서 Tab으로 포커스가 옮겨 가는 중에는 복구하지 않음 &#40;&#35;3998&#41; &#40;PR &#35;3998&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L175-L201" /> <EvidenceStatus status="inferred" />
+- detail&#45;drawer&#45;props 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;drawer&#47;DetailDrawer&#46;tsx&#35;L24&#45;L70&#46; 관련 커밋&#58; b0207b4 fix&#40;&#35;3991&#41;&#58; 상세 서랍에서 Tab으로 포커스가 옮겨 가는 중에는 복구하지 않음 &#40;&#35;3998&#41; &#40;PR &#35;3998&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L24-L70" /> <EvidenceStatus status="inferred" />
+- detail&#45;drawer&#45;focus&#45;lifecycle 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;sdk&#47;components&#47;src&#47;drawer&#47;DetailDrawer&#46;tsx&#35;L174&#45;L244&#46; 관련 커밋&#58; b0207b4 fix&#40;&#35;3991&#41;&#58; 상세 서랍에서 Tab으로 포커스가 옮겨 가는 중에는 복구하지 않음 &#40;&#35;3998&#41; &#40;PR &#35;3998&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L174-L244" /> <EvidenceStatus status="inferred" />
+- detail&#45;drawer&#45;nonmodal&#45;focus&#45;contract 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;platform&#45;ui&#45;contract&#46;md&#35;L48&#45;L69&#46; 관련 커밋&#58; 46a8a0f docs&#40;&#35;4014&#41;&#58; 계약 문서 결정 이력 걷기&#44; 줄 길이&#183;날짜 검사&#44; Storybook 인용은 문단 단위 &#40;&#35;4007 B2&#41; &#40;&#35;4016&#41; &#40;PR &#35;4016&#41; &#47; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="docs/contract/platform-ui-contract.md" lines="L48-L69" /> <EvidenceStatus status="inferred" />
+- git&#45;components&#45;contract&#45;l106 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;components&#46;md&#35;L10&#46; 관련 커밋&#58; 46a8a0f docs&#40;&#35;4014&#41;&#58; 계약 문서 결정 이력 걷기&#44; 줄 길이&#183;날짜 검사&#44; Storybook 인용은 문단 단위 &#40;&#35;4007 B2&#41; &#40;&#35;4016&#41; &#40;PR &#35;4016&#41; &#47; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; 3f5d21b feat&#40;&#35;3933&#41;&#58; 파일 첨부 끌어 놓기 영역 옵션 &#8212; 여러 파일&#183;폴더&#44; 동시 두 개 대기열&#44; 파일별 오류 &#40;노드 c&#41; &#40;&#35;4008&#41; &#40;PR &#35;4008&#41; &#47; 6f1d197 fix&#40;&#35;3999&#41;&#58; 위로 접은 칩을 드릴 경로 줄 끝으로&#44; HW Time 보기 옵션을 작업 영역 줄로 &#40;&#35;4001&#41; &#40;PR &#35;4001&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="docs/contract/components.md" lines="L10" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 35ba65b에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### DetailDrawer&#58; 포커스 가용성 판정 함수 분리
+- head에서 모듈 수준 함수 &#96;canHoldFocus&#40;element&#41;&#96;가 추가되었다&#46; 이 함수는 &#96;export&#96; 없이 선언되어 있다&#46; 요소가 DOM에 연결되어 있고&#44; &#96;document&#46;body&#96;가 아니며&#44; &#96;&#91;hidden&#93;&#96;&#44; &#96;&#91;inert&#93;&#96;&#44; &#96;&#91;aria&#45;hidden&#61;&#34;true&#34;&#93;&#96;&#44; &#96;&#58;disabled&#96; 조상 안에 있지 않을 때 true를 반환하는 타입 가드다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L24-L70" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L24-L71" /> <EvidenceStatus status="unknown" />
+  - 검토 의견: head 발췌는 모듈 수준의 비공개 타입 가드 추가를 보여 준다&#46; 다만 &#96;closest&#40;&#41;&#96;는 조상뿐 아니라 요소 자체도 검사한다&#46;
+  - 수정 제안: head에 추가된 비공개 타입 가드 &#96;canHoldFocus&#96;는 요소가 DOM에 연결되어 있고 &#96;document&#46;body&#96;가 아니며&#44; 요소 자체와 그 조상 중 &#96;&#91;hidden&#93;&#96;&#44; &#96;&#91;inert&#93;&#96;&#44; &#96;&#91;aria&#45;hidden&#61;&#34;true&#34;&#93;&#96;&#44; &#96;&#58;disabled&#96;에 해당하는 것이 없을 때 &#96;true&#96;를 반환한다&#46;
+- base에서는 포커스 복원 &#96;useLayoutEffect&#96; 내부에 인라인 함수 &#96;available&#96;이 같은 조건으로 정의되어 있었다&#46; head에서는 이 인라인 정의가 제거되고 &#96;canHoldFocus&#96;로 대체되었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L174-L244" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L175-L201" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: base의 effect 내부에 있던 &#96;available&#96; 정의가 head에서 제거됐고&#44; 같은 조건을 검사하는 &#96;canHoldFocus&#96;가 그 자리를 대신한다&#46;
+- &#96;restoreFocus&#96;는 이제 &#96;canHoldFocus&#96;로 다음 대상의 가용성을 판정한다&#58; opener&#44; &#96;returnFocusRef&#46;current&#96;&#44; &#96;destination&#46;close&#96;&#44; &#96;openerFallback&#96;&#46; &#96;detailFocusFallback&#96;에 넘기는 판정 함수도 &#96;canHoldFocus&#96;로 바뀌었다&#46; 판정 조건식 자체는 excerpt상 base와 동일하다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L174-L244" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L175-L201" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: head는 네 후보의 가용성 검사와 &#96;detailFocusFallback&#96;에 전달하는 콜백을 &#96;canHoldFocus&#96;로 바꿨다&#46; 제시된 base와 head의 판정 조건식은 같다&#46;
+- 포커스 복원 effect의 나머지 로직은 excerpt상 base와 동일하다&#46; 여기에는 cleanup의 지연 복원&#40;setTimeout&#47;queueMicrotask&#41;&#44; &#96;platform&#58;detail&#45;claim&#45;focus&#45;return&#96;&#47;&#96;platform&#58;detail&#45;offer&#45;focus&#45;return&#96; 이벤트 디스패치&#44; 의존성 배열이 포함된다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L174-L244" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 발췌 범위에서 지연 복원&#44; 두 포커스 반환 이벤트의 디스패치&#44; 의존성 배열은 동일하다&#46;
+- &#96;DetailDrawerProps&#96; 타입 정의는 excerpt상 base와 head가 동일하며&#44; prop 계약 변경은 확인되지 않는다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L24-L70" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="packages/sdk/components/src/drawer/DetailDrawer.tsx" lines="L24-L71" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 제공된 base와 head의 &#96;DetailDrawerProps&#96; 선언과 주석은 동일하다&#46;
+
+### 계약 문서 구조 변경
+- &#96;docs&#47;contract&#47;platform&#45;ui&#45;contract&#46;md&#96;의 head excerpt는 절별 파일 링크 표&#40;&#167;23&#8211;&#167;30 등&#41;를 담고 있다&#46; 또한 &#39;절마다 파일 하나다&#46; 절이 20 KB를 넘으면 주제 제목에서 나눈다&#46;&#39;라는 분할 규칙을 담고 있다&#46; base에서 인용되던 L191의 &#39;Modal Dialog는 focus trap&#59; 비모달 DetailDrawer는 &#167;13 포커스 진입&#183;복귀와 목록 이동 허용&#39; 문장은 head excerpt에 포함되어 있지 않다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="docs/contract/platform-ui-contract.md" lines="L48-L69" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: head 발췌에는 &#167;23&#8211;&#167;30 링크와 20 KB 분할 규칙이 있다&#46; base의 포커스 계약 문장은 이 발췌에 없지만&#44; 이동 또는 삭제 여부는 알 수 없다&#46;
+- &#96;docs&#47;contract&#47;components&#46;md&#96;의 head excerpt는 &#39;&#124; &#167; &#124; 제목 &#124; 파일 &#124;&#39; 표 머리글이다&#46; base L106에 있던 PermissionBlockedPanel 카드 설명 문단&#40;&#96;description&#96; 생략 시 동작&#44; &#96;pending&#96;의 &#96;role&#61;&#34;status&#34;&#96;&#44; &#96;headingLevel&#61;&#123;2&#125;&#96;&#47;&#96;announceBody&#96; 사용 등&#41;은 head excerpt에 포함되어 있지 않다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="docs/contract/components.md" lines="L10" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: head 발췌는 표 머리글 한 줄뿐이며 base의 카드 설명 문단을 포함하지 않는다&#46; 문단의 이동 또는 삭제 여부는 알 수 없다&#46;
+
+### 미확인
+- &#96;canHoldFocus&#96; 분리가 런타임 포커스 복원 동작에 실제로 영향이 없는지는 소스 excerpt만으로 검증되지 않았다&#40;테스트 실행 결과 없음&#41;&#46;
+- 비모달 DetailDrawer 포커스 계약 문장&#40;base platform&#45;ui&#45;contract&#46;md L191&#41;이 head에서 분할된 절 파일로 이동했는지&#44; 수정 또는 삭제되었는지는 제공된 excerpt로 확인할 수 없다&#46;
+- PermissionBlockedPanel 설명 문단&#40;base components&#46;md L106&#41;이 head에서 다른 파일로 이동했는지&#44; 수정 또는 삭제되었는지는 제공된 excerpt로 확인할 수 없다&#46;
+- &#96;canHoldFocus&#96;가 DetailDrawer&#46;tsx의 다른 위치&#40;이 excerpt 밖&#41;에서도 사용되는지는 알 수 없다&#46;
+- 포커스 복원 동작에 회귀가 없는지 확인할 base&#183;head 테스트 실행 결과&#46;
+- 비모달 DetailDrawer 포커스 계약 문장의 이동&#183;수정&#183;삭제 여부를 확인할 head의 &#167;13&#183;&#167;26 본문과 문서 변경 내역&#46;
+- PermissionBlockedPanel 카드 설명 문단의 이동&#183;수정&#183;삭제 여부를 확인할 head의 해당 컴포넌트 계약 본문과 문서 변경 내역&#46;
+- 발췌 밖에서 &#96;canHoldFocus&#96;가 사용되는지 확인할 head의 전체 &#96;DetailDrawer&#46;tsx&#96; 또는 해당 파일의 심볼 검색 결과&#46;
+
+</details>
