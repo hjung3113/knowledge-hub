@@ -5,13 +5,13 @@ full: true
 status: verified
 feature_bundle: database
 source_repository: hjung3113/analytics-platform
-source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
+source_revision: 9f2c94fca1039328ae00426f1c94c3c1c6d5e241
 verified_at: 2026-11-25
 ---
 
-역할 설명은 고정 커밋 ` f3defd7 `의 구현을 기준으로 합니다.
+역할 설명은 고정 커밋 ` 9f2c94f `의 구현을 기준으로 합니다.
 
-개선 아이템의 문제·조치와 대상, 변경 이력을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="apps/platform-api/src/db/schema/improvement.ts" />
+개선 아이템의 문제·조치와 대상, 변경 이력을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/db/schema/improvement.ts" />
 
 [테이블 목록으로 이동](#table-index)
 
@@ -42,13 +42,13 @@ erDiagram
 
 이 스키마 안에서 외래 키로 연결되지 않는 테이블은 아이템 번호 카운터(` item_counter `)입니다.
 
-사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 233개 중 193개에서 테이블 연산을 확인했고 40개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 31개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 185개, 예외 처리 분기 55개, 재귀 호출 1개, 분기 미해결 169개, 호출 미해결 193개, 할당·부수 효과 미해결 145개, 지원 밖 구문 6개). 이 수치는 전체 API 카탈로그 기준입니다.
+사용처에는 등록 경로가 확인된 Fastify 핸들러에서 직접 호출, 서비스·팩터리 메서드 호출, 등록의 메서드·경로로 고른 콜백 호출, 트랜잭션·고정 배열에서 실행되는 콜백을 따라 확인한 Drizzle 연산과 실행 SQL을 표시합니다. 대기·반환·명시적으로 실행된 쿼리만 집계합니다. 메뉴 포트(` POST /api/v1/menu-query `, ` POST /api/v1/menu-action `)는 추적 범위에서 제외합니다. 전체 API 234개 중 194개에서 테이블 연산을 확인했고 40개는 사용처에서 생략했습니다(메뉴 포트 2개, 확인된 테이블 연산 없음 1개, 호출·분기 미해결 31개, 핸들러 등록 미해결 6개). 연산을 확인한 API에서도 일부 경로는 생략했습니다(중복 집계: 동적 반복 186개, 예외 처리 분기 56개, 재귀 호출 1개, 분기 미해결 170개, 호출 미해결 194개, 할당·부수 효과 미해결 145개, 지원 밖 구문 6개). 이 수치는 전체 API 카탈로그 기준입니다.
 
 ## 개선 아이템 [#item]
 
-` item ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L46-L156)
+` item ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L46-L156)
 
-분석으로 추론한 문제(`problem`)와 조치, 조치일, 상태, 담당자, 과제 연결, 효과 판단을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="apps/platform-api/src/db/schema/improvement.ts" />
+분석으로 추론한 문제(`problem`)와 조치, 조치일, 상태, 담당자, 과제 연결, 효과 판단을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/db/schema/improvement.ts" />
 
 ### 열
 
@@ -78,13 +78,13 @@ erDiagram
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L49-L49) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L49-L49) ` .primaryKey() `
 
-- 고유 제약 ` improvement_item_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L79-L79) ` unique('improvement_item_workspace_id_id_uq').on(t.workspaceId, t.id) `
+- 고유 제약 ` improvement_item_workspace_id_id_uq ` · ` workspace_id `, ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L79-L79) ` unique('improvement_item_workspace_id_id_uq').on(t.workspaceId, t.id) `
 
-- 체크 제약 ` improvement_item_item_no_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L85-L85) `` check('improvement_item_item_no_check', sql`${t.itemNo} >= 1`) ``
+- 체크 제약 ` improvement_item_item_no_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L85-L85) `` check('improvement_item_item_no_check', sql`${t.itemNo} >= 1`) ``
 
-- 체크 제약 ` improvement_item_problem_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L86-L89)
+- 체크 제약 ` improvement_item_problem_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L86-L89)
 
 ```ts
 check(
@@ -94,7 +94,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_action_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L90-L93)
+- 체크 제약 ` improvement_item_action_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L90-L93)
 
 ```ts
 check(
@@ -104,9 +104,9 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L94-L94) `` check('improvement_item_status_check', sql`${t.status} in ${sql.raw(STATUSES)}`) ``
+- 체크 제약 ` improvement_item_status_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L94-L94) `` check('improvement_item_status_check', sql`${t.status} in ${sql.raw(STATUSES)}`) ``
 
-- 체크 제약 ` improvement_item_quest_pair_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L95-L98)
+- 체크 제약 ` improvement_item_quest_pair_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L95-L98)
 
 ```ts
 check(
@@ -116,7 +116,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_quest_text_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L99-L102)
+- 체크 제약 ` improvement_item_quest_text_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L99-L102)
 
 ```ts
 check(
@@ -126,7 +126,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_origin_pair_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L103-L106)
+- 체크 제약 ` improvement_item_origin_pair_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L103-L106)
 
 ```ts
 check(
@@ -136,7 +136,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_origin_menu_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L107-L110)
+- 체크 제약 ` improvement_item_origin_menu_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L107-L110)
 
 ```ts
 check(
@@ -146,7 +146,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_origin_context_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L111-L114)
+- 체크 제약 ` improvement_item_origin_context_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L111-L114)
 
 ```ts
 check(
@@ -156,7 +156,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_effect_result_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L115-L118)
+- 체크 제약 ` improvement_item_effect_result_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L115-L118)
 
 ```ts
 check(
@@ -166,7 +166,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_effect_note_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L119-L122)
+- 체크 제약 ` improvement_item_effect_note_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L119-L122)
 
 ```ts
 check(
@@ -176,7 +176,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_drop_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L129-L132)
+- 체크 제약 ` improvement_item_drop_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L129-L132)
 
 ```ts
 check(
@@ -186,9 +186,9 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L133-L133) `` check('improvement_item_row_version_check', sql`${t.rowVersion} >= 1`) ``
+- 체크 제약 ` improvement_item_row_version_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L133-L133) `` check('improvement_item_row_version_check', sql`${t.rowVersion} >= 1`) ``
 
-- 체크 제약 ` improvement_item_action_required_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L135-L138)
+- 체크 제약 ` improvement_item_action_required_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L135-L138)
 
 ```ts
 check(
@@ -198,7 +198,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_action_date_required_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L139-L142)
+- 체크 제약 ` improvement_item_action_date_required_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L139-L142)
 
 ```ts
 check(
@@ -208,7 +208,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_verified_effect_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L143-L146)
+- 체크 제약 ` improvement_item_verified_effect_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L143-L146)
 
 ```ts
 check(
@@ -218,7 +218,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_dropped_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L147-L150)
+- 체크 제약 ` improvement_item_dropped_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L147-L150)
 
 ```ts
 check(
@@ -228,7 +228,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_effect_detail_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L151-L154)
+- 체크 제약 ` improvement_item_effect_detail_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L151-L154)
 
 ```ts
 check(
@@ -238,51 +238,51 @@ check(
 ```
 
 
-- 고유 인덱스 ` improvement_item_workspace_item_no_uq ` · ` workspace_id `, ` item_no ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L94-L94) ` CREATE UNIQUE INDEX "improvement_item_workspace_item_no_uq" ON "improvement"."item" USING btree ("workspace_id","item_no"); `
+- 고유 인덱스 ` improvement_item_workspace_item_no_uq ` · ` workspace_id `, ` item_no ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L94-L94) ` CREATE UNIQUE INDEX "improvement_item_workspace_item_no_uq" ON "improvement"."item" USING btree ("workspace_id","item_no"); `
 
-- 인덱스 ` improvement_item_status_idx ` · ` workspace_id `, ` status ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L95-L95) ` CREATE INDEX "improvement_item_status_idx" ON "improvement"."item" USING btree ("workspace_id","status"); `
+- 인덱스 ` improvement_item_status_idx ` · ` workspace_id `, ` status ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L95-L95) ` CREATE INDEX "improvement_item_status_idx" ON "improvement"."item" USING btree ("workspace_id","status"); `
 
-- 인덱스 ` improvement_item_assignee_idx ` · ` workspace_id `, ` assignee_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L96-L96) ` CREATE INDEX "improvement_item_assignee_idx" ON "improvement"."item" USING btree ("workspace_id","assignee_id"); `
+- 인덱스 ` improvement_item_assignee_idx ` · ` workspace_id `, ` assignee_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L96-L96) ` CREATE INDEX "improvement_item_assignee_idx" ON "improvement"."item" USING btree ("workspace_id","assignee_id"); `
 
-- 인덱스 ` improvement_item_quest_idx ` · ` workspace_id `, ` quest_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L97-L97) ` CREATE INDEX "improvement_item_quest_idx" ON "improvement"."item" USING btree ("workspace_id","quest_id"); `
+- 인덱스 ` improvement_item_quest_idx ` · ` workspace_id `, ` quest_id ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L97-L97) ` CREATE INDEX "improvement_item_quest_idx" ON "improvement"."item" USING btree ("workspace_id","quest_id"); `
 
-- 인덱스 ` improvement_item_created_idx ` · ` workspace_id `, ` created_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L98-L98) ` CREATE INDEX "improvement_item_created_idx" ON "improvement"."item" USING btree ("workspace_id","created_at"); `
+- 인덱스 ` improvement_item_created_idx ` · ` workspace_id `, ` created_at ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L98-L98) ` CREATE INDEX "improvement_item_created_idx" ON "improvement"."item" USING btree ("workspace_id","created_at"); `
 
-- 체크 제약 ` improvement_item_effect_compare_link_check ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0099_improvement_compare_link_controls.sql#L2-L2) ` ALTER TABLE "improvement"."item" ADD CONSTRAINT "improvement_item_effect_compare_link_check" CHECK ("improvement"."item"."effect_compare_link" is null or (char_length("improvement"."item"."effect_compare_link") <= 2000 and "improvement"."item"."effect_compare_link" ~ '^/[^/\\]' and "improvement"."item"."effect_compare_link" !~ '[\u0001-\u001f\u007f]')); `
+- 체크 제약 ` improvement_item_effect_compare_link_check ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0099_improvement_compare_link_controls.sql#L2-L2) ` ALTER TABLE "improvement"."item" ADD CONSTRAINT "improvement_item_effect_compare_link_check" CHECK ("improvement"."item"."effect_compare_link" is null or (char_length("improvement"."item"."effect_compare_link") <= 2000 and "improvement"."item"."effect_compare_link" ~ '^/[^/\\]' and "improvement"."item"."effect_compare_link" !~ '[\u0001-\u001f\u007f]')); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L87-L87)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` assignee_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L88-L88)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L89-L89)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L90-L90)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L87-L87)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` assignee_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L88-L88)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` created_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L89-L89)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` updated_by ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L90-L90)
 
 ### 참조하는 쪽 테이블
 
-- [` improvement.item_event `](#item_event) (` workspace_id `, ` item_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L84-L84)
-- [` improvement.item_target `](#item_target) (` workspace_id `, ` item_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L86-L86)
+- [` improvement.item_event `](#item_event) (` workspace_id `, ` item_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L84-L84)
+- [` improvement.item_target `](#item_target) (` workspace_id `, ` item_id `) → ` workspace_id `, ` id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L86-L86)
 
 ### 추출 못 함 [#item-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L61-L61) ` CONSTRAINT "improvement_item_problem_check" CHECK (char_length("improvement"."item"."problem") between 1 and 500 and btrim("improvement"."item"."problem") <> '') `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L61-L61) ` CONSTRAINT "improvement_item_problem_check" CHECK (char_length("improvement"."item"."problem") between 1 and 500 and btrim("improvement"."item"."problem") <> '') `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L62-L62) ` CONSTRAINT "improvement_item_action_check" CHECK (coalesce(char_length("improvement"."item"."action"), 0) <= 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L62-L62) ` CONSTRAINT "improvement_item_action_check" CHECK (coalesce(char_length("improvement"."item"."action"), 0) <= 2000) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L63-L63) ` CONSTRAINT "improvement_item_status_check" CHECK ("improvement"."item"."status" in ('open','in_progress','done','verified','dropped')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L63-L63) ` CONSTRAINT "improvement_item_status_check" CHECK ("improvement"."item"."status" in ('open','in_progress','done','verified','dropped')) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L65-L65) ` CONSTRAINT "improvement_item_quest_text_check" CHECK (coalesce(char_length("improvement"."item"."quest_id"), 0) <= 200 and coalesce(char_length("improvement"."item"."quest_title_snapshot"), 0) <= 200 and btrim(coalesce("improvement"."item"."quest_id", 'x')) <> '') `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L65-L65) ` CONSTRAINT "improvement_item_quest_text_check" CHECK (coalesce(char_length("improvement"."item"."quest_id"), 0) <= 200 and coalesce(char_length("improvement"."item"."quest_title_snapshot"), 0) <= 200 and btrim(coalesce("improvement"."item"."quest_id", 'x')) <> '') `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L67-L67) ` CONSTRAINT "improvement_item_origin_menu_check" CHECK (coalesce(char_length("improvement"."item"."origin_menu_id"), 0) <= 200 and btrim(coalesce("improvement"."item"."origin_menu_id", 'x')) <> '') `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L67-L67) ` CONSTRAINT "improvement_item_origin_menu_check" CHECK (coalesce(char_length("improvement"."item"."origin_menu_id"), 0) <= 200 and btrim(coalesce("improvement"."item"."origin_menu_id", 'x')) <> '') `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L69-L69) ` CONSTRAINT "improvement_item_effect_result_check" CHECK ("improvement"."item"."effect_result" is null or "improvement"."item"."effect_result" in ('effective','ineffective','inconclusive')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L69-L69) ` CONSTRAINT "improvement_item_effect_result_check" CHECK ("improvement"."item"."effect_result" is null or "improvement"."item"."effect_result" in ('effective','ineffective','inconclusive')) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L70-L70) ` CONSTRAINT "improvement_item_effect_note_check" CHECK (coalesce(char_length("improvement"."item"."effect_note"), 0) <= 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L70-L70) ` CONSTRAINT "improvement_item_effect_note_check" CHECK (coalesce(char_length("improvement"."item"."effect_note"), 0) <= 2000) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L72-L72) ` CONSTRAINT "improvement_item_drop_reason_check" CHECK (coalesce(char_length("improvement"."item"."drop_reason"), 0) <= 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L72-L72) ` CONSTRAINT "improvement_item_drop_reason_check" CHECK (coalesce(char_length("improvement"."item"."drop_reason"), 0) <= 2000) `
 
-- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0094_improvement_items_write.sql#L36-L36) ` CREATE TRIGGER improvement_item_guard BEFORE UPDATE ON improvement.item FOR EACH ROW EXECUTE FUNCTION improvement.item_guard(); `
+- 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0094_improvement_items_write.sql#L36-L36) ` CREATE TRIGGER improvement_item_guard BEFORE UPDATE ON improvement.item FOR EACH ROW EXECUTE FUNCTION improvement.item_guard(); `
 
-- 제약 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0094_improvement_items_write.sql#L67-L67) ` CREATE CONSTRAINT TRIGGER improvement_item_origin_or_target AFTER INSERT OR UPDATE OF origin_menu_id ON improvement.item DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION improvement.item_origin_or_target(); `
+- 제약 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0094_improvement_items_write.sql#L67-L67) ` CREATE CONSTRAINT TRIGGER improvement_item_origin_or_target AFTER INSERT OR UPDATE OF origin_menu_id ON improvement.item DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION improvement.item_origin_or_target(); `
 
 ### 사용처 [#item-api]
 
@@ -290,15 +290,15 @@ check(
 
 ### 관련 마이그레이션 [#item-migrations]
 
-- [` 0093_improvement_items.sql `](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql)
-- [` 0094_improvement_items_write.sql `](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0094_improvement_items_write.sql)
-- [` 0099_improvement_compare_link_controls.sql `](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0099_improvement_compare_link_controls.sql)
+- [` 0093_improvement_items.sql `](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql)
+- [` 0094_improvement_items_write.sql `](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0094_improvement_items_write.sql)
+- [` 0099_improvement_compare_link_controls.sql `](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0099_improvement_compare_link_controls.sql)
 
 ## 아이템 번호 카운터 [#item_counter]
 
-` item_counter ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L39-L44)
+` item_counter ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L39-L44)
 
-작업공간별로 개선 아이템 번호(`item_no`)를 발급할 때 쓰는 마지막 번호를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="apps/platform-api/src/db/schema/improvement.ts" />
+작업공간별로 개선 아이템 번호(`item_no`)를 발급할 때 쓰는 마지막 번호를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/db/schema/improvement.ts" />
 
 ### 열
 
@@ -309,11 +309,11 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` workspace_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L41-L41) ` .primaryKey() `
+- 기본 키  · ` workspace_id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L41-L41) ` .primaryKey() `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L81-L81)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L81-L81)
 
 ### 참조하는 쪽 테이블
 
@@ -325,13 +325,13 @@ check(
 
 ### 관련 마이그레이션 [#item_counter-migrations]
 
-- [` 0093_improvement_items.sql `](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql)
+- [` 0093_improvement_items.sql `](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql)
 
 ## 아이템 변경 이력 [#item_event]
 
-` item_event ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L199-L232)
+` item_event ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L199-L232)
 
-개선 아이템의 변경 이력을 이벤트 종류와 변경 전후 내용(`changes`)과 함께 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="apps/platform-api/src/db/schema/improvement.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="apps/platform-api/src/modules/improvement-items/repositories/item-write.ts" lines="L155-L172" />
+개선 아이템의 변경 이력을 이벤트 종류와 변경 전후 내용(`changes`)과 함께 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/db/schema/improvement.ts" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/modules/improvement-items/repositories/item-write.ts" lines="L155-L172" />
 
 ### 열
 
@@ -349,15 +349,15 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L202-L202) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L202-L202) ` .primaryKey() `
 
-- 고유 제약 ` improvement_item_event_seq_uq ` · ` seq ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L223-L223) ` unique('improvement_item_event_seq_uq').on(t.seq) `
+- 고유 제약 ` improvement_item_event_seq_uq ` · ` seq ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L223-L223) ` unique('improvement_item_event_seq_uq').on(t.seq) `
 
-- 체크 제약 ` improvement_item_event_type_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L225-L225) `` check('improvement_item_event_type_check', sql`${t.eventType} in ${sql.raw(EVENT_TYPES)}`) ``
+- 체크 제약 ` improvement_item_event_type_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L225-L225) `` check('improvement_item_event_type_check', sql`${t.eventType} in ${sql.raw(EVENT_TYPES)}`) ``
 
-- 체크 제약 ` improvement_item_event_changes_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L226-L226) `` check('improvement_item_event_changes_check', sql`jsonb_typeof(${t.changes}) = 'object'`) ``
+- 체크 제약 ` improvement_item_event_changes_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L226-L226) `` check('improvement_item_event_changes_check', sql`jsonb_typeof(${t.changes}) = 'object'`) ``
 
-- 체크 제약 ` improvement_item_event_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L227-L230)
+- 체크 제약 ` improvement_item_event_reason_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L227-L230)
 
 ```ts
 check(
@@ -367,13 +367,13 @@ check(
 ```
 
 
-- 인덱스 ` improvement_item_event_item_idx ` · ` workspace_id `, ` item_id `, ` seq ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L91-L91) ` CREATE INDEX "improvement_item_event_item_idx" ON "improvement"."item_event" USING btree ("workspace_id","item_id","seq"); `
+- 인덱스 ` improvement_item_event_item_idx ` · ` workspace_id `, ` item_id `, ` seq ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L91-L91) ` CREATE INDEX "improvement_item_event_item_idx" ON "improvement"."item_event" USING btree ("workspace_id","item_id","seq"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L82-L82)
-- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L83-L83)
-- [` improvement.item `](#item) (` workspace_id `, ` id `) ← ` workspace_id `, ` item_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L84-L84)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L82-L82)
+- [` core.actors `](/docs/server-data/database/core/#actors) (` id `) ← ` actor_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L83-L83)
+- [` improvement.item `](#item) (` workspace_id `, ` id `) ← ` workspace_id `, ` item_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L84-L84)
 
 ### 참조하는 쪽 테이블
 
@@ -381,11 +381,11 @@ check(
 
 ### 추출 못 함 [#item_event-unresolved]
 
-- 열의 SQL 정의 중 현재 열 정보와 대조하지 못한 내용이 있습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L10-L10) ` "seq" bigint GENERATED ALWAYS AS IDENTITY (sequence name "improvement"."item_event_seq_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START WITH 1 CACHE 1) `
+- 열의 SQL 정의 중 현재 열 정보와 대조하지 못한 내용이 있습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L10-L10) ` "seq" bigint GENERATED ALWAYS AS IDENTITY (sequence name "improvement"."item_event_seq_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START WITH 1 CACHE 1) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L19-L19) ` CONSTRAINT "improvement_item_event_type_check" CHECK ("improvement"."item_event"."event_type" in ('created','updated','status_changed','assigned','quest_linked','reopened')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L19-L19) ` CONSTRAINT "improvement_item_event_type_check" CHECK ("improvement"."item_event"."event_type" in ('created','updated','status_changed','assigned','quest_linked','reopened')) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L21-L21) ` CONSTRAINT "improvement_item_event_reason_check" CHECK (coalesce(char_length("improvement"."item_event"."reason"), 0) <= 2000) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L21-L21) ` CONSTRAINT "improvement_item_event_reason_check" CHECK (coalesce(char_length("improvement"."item_event"."reason"), 0) <= 2000) `
 
 ### 사용처 [#item_event-api]
 
@@ -393,14 +393,14 @@ check(
 
 ### 관련 마이그레이션 [#item_event-migrations]
 
-- [` 0093_improvement_items.sql `](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql)
-- [` 0094_improvement_items_write.sql `](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0094_improvement_items_write.sql)
+- [` 0093_improvement_items.sql `](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql)
+- [` 0094_improvement_items_write.sql `](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0094_improvement_items_write.sql)
 
 ## 아이템 대상 [#item_target]
 
-` item_target ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L158-L196)
+` item_target ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L158-L196)
 
-개선 아이템이 다루는 대상의 종류(`equipment`, `process`), 외부 키와 표시 이름을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="apps/platform-api/src/db/schema/improvement.ts" />
+개선 아이템이 다루는 대상의 종류(`equipment`, `process`), 외부 키와 표시 이름을 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/db/schema/improvement.ts" />
 
 ### 열
 
@@ -416,11 +416,11 @@ check(
 
 ### 제약과 인덱스
 
-- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L161-L161) ` .primaryKey() `
+- 기본 키  · ` id ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L161-L161) ` .primaryKey() `
 
-- 체크 제약 ` improvement_item_target_kind_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L186-L186) `` check('improvement_item_target_kind_check', sql`${t.kind} in ${sql.raw(TARGET_KINDS)}`) ``
+- 체크 제약 ` improvement_item_target_kind_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L186-L186) `` check('improvement_item_target_kind_check', sql`${t.kind} in ${sql.raw(TARGET_KINDS)}`) ``
 
-- 체크 제약 ` improvement_item_target_key_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L187-L190)
+- 체크 제약 ` improvement_item_target_key_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L187-L190)
 
 ```ts
 check(
@@ -430,7 +430,7 @@ check(
 ```
 
 
-- 체크 제약 ` improvement_item_target_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/src/db/schema/improvement.ts#L191-L194)
+- 체크 제약 ` improvement_item_target_name_check ` [선언](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/src/db/schema/improvement.ts#L191-L194)
 
 ```ts
 check(
@@ -440,14 +440,14 @@ check(
 ```
 
 
-- 고유 인덱스 ` improvement_item_target_item_kind_key_uq ` · ` workspace_id `, ` item_id `, ` kind `, ` external_key ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L92-L92) ` CREATE UNIQUE INDEX "improvement_item_target_item_kind_key_uq" ON "improvement"."item_target" USING btree ("workspace_id","item_id","kind","external_key"); `
+- 고유 인덱스 ` improvement_item_target_item_kind_key_uq ` · ` workspace_id `, ` item_id `, ` kind `, ` external_key ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L92-L92) ` CREATE UNIQUE INDEX "improvement_item_target_item_kind_key_uq" ON "improvement"."item_target" USING btree ("workspace_id","item_id","kind","external_key"); `
 
-- 인덱스 ` improvement_item_target_key_idx ` · ` workspace_id `, ` kind `, ` external_key ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L93-L93) ` CREATE INDEX "improvement_item_target_key_idx" ON "improvement"."item_target" USING btree ("workspace_id","kind","external_key"); `
+- 인덱스 ` improvement_item_target_key_idx ` · ` workspace_id `, ` kind `, ` external_key ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L93-L93) ` CREATE INDEX "improvement_item_target_key_idx" ON "improvement"."item_target" USING btree ("workspace_id","kind","external_key"); `
 
 ### 참조하는 테이블
 
-- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L85-L85)
-- [` improvement.item `](#item) (` workspace_id `, ` id `) ← ` workspace_id `, ` item_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L86-L86)
+- [` core.workspaces `](/docs/server-data/database/core/#workspaces) (` id `) ← ` workspace_id ` · 삭제 동작 ` no action ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L85-L85)
+- [` improvement.item `](#item) (` workspace_id `, ` id `) ← ` workspace_id `, ` item_id ` · 삭제 동작 ` restrict ` [마이그레이션](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L86-L86)
 
 ### 참조하는 쪽 테이블
 
@@ -455,13 +455,13 @@ check(
 
 ### 추출 못 함 [#item_target-unresolved]
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L32-L32) ` CONSTRAINT "improvement_item_target_kind_check" CHECK ("improvement"."item_target"."kind" in ('equipment','process')) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L32-L32) ` CONSTRAINT "improvement_item_target_kind_check" CHECK ("improvement"."item_target"."kind" in ('equipment','process')) `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L33-L33) ` CONSTRAINT "improvement_item_target_key_check" CHECK (char_length("improvement"."item_target"."external_key") between 1 and 200 and btrim("improvement"."item_target"."external_key") <> '') `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L33-L33) ` CONSTRAINT "improvement_item_target_key_check" CHECK (char_length("improvement"."item_target"."external_key") between 1 and 200 and btrim("improvement"."item_target"."external_key") <> '') `
 
-- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql#L34-L34) ` CONSTRAINT "improvement_item_target_name_check" CHECK (char_length("improvement"."item_target"."display_name_snapshot") <= 200) `
+- 이 SQL 절의 변경 내용을 현재 테이블 구조에서 확인할 수 없습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql#L34-L34) ` CONSTRAINT "improvement_item_target_name_check" CHECK (char_length("improvement"."item_target"."display_name_snapshot") <= 200) `
 
-- 제약 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0094_improvement_items_write.sql#L69-L69) ` CREATE CONSTRAINT TRIGGER improvement_item_origin_or_target AFTER DELETE ON improvement.item_target DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION improvement.item_origin_or_target(); `
+- 제약 트리거의 실행 조건과 호출 함수는 테이블 정의에 표시되지 않습니다. [근거](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0094_improvement_items_write.sql#L69-L69) ` CREATE CONSTRAINT TRIGGER improvement_item_origin_or_target AFTER DELETE ON improvement.item_target DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION improvement.item_origin_or_target(); `
 
 ### 사용처 [#item_target-api]
 
@@ -469,5 +469,5 @@ check(
 
 ### 관련 마이그레이션 [#item_target-migrations]
 
-- [` 0093_improvement_items.sql `](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0093_improvement_items.sql)
-- [` 0094_improvement_items_write.sql `](https://github.com/hjung3113/analytics-platform/blob/f3defd76d7bcc4777532e5b1e6f718ad20ea0fec/apps/platform-api/migrations/0094_improvement_items_write.sql)
+- [` 0093_improvement_items.sql `](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0093_improvement_items.sql)
+- [` 0094_improvement_items_write.sql `](https://github.com/hjung3113/analytics-platform/blob/9f2c94fca1039328ae00426f1c94c3c1c6d5e241/apps/platform-api/migrations/0094_improvement_items_write.sql)

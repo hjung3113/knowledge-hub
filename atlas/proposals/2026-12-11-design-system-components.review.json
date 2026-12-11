@@ -8,12 +8,12 @@
         "git-detaildrawer-l32-l62",
         "detail-drawer-props"
       ],
-      "note": "모듈 수준 타입 가드가 추가됐다. `closest()`는 조상뿐 아니라 요소 자체도 검사한다.",
-      "suggested_correction": "`canHoldFocus`는 요소가 DOM에 연결되어 있고 `document.body`가 아니며, 요소 자체와 그 조상 중 `[hidden]`, `[inert]`, `[aria-hidden=\"true\"]`, `:disabled`에 일치하는 것이 없을 때만 `true`를 반환한다.",
+      "note": "모듈 수준 타입 가드가 추가된 것은 확인된다. 다만 `closest()`는 조상뿐 아니라 요소 자체도 검사한다.",
+      "suggested_correction": "`canHoldFocus`는 요소가 DOM에 연결되어 있고 `document.body`가 아니며, 요소 자체와 조상 모두 `[hidden]`, `[inert]`, `[aria-hidden=\"true\"]`, `:disabled`에 해당하지 않을 때 `true`를 반환하는 타입 가드다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
-      "proposal_hash": "sha256:871043045a664c22af5e863540943d6cde9d3e3cbe1291618e6dd483e1f23c14",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:cd29168b6ac47d2d6856e00db1d6e202be5147c85df56abef30418468a3e66ce",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -27,11 +27,11 @@
         "git-detaildrawer-l140-l150",
         "detail-drawer-focus-lifecycle"
       ],
-      "note": "인라인 `available` 선언이 제거됐고, 열기 요소와 ref 후보, 닫기 버튼, `openerFallback` 검사 및 `detailFocusFallback`에 전달하는 판정 함수가 모두 `canHoldFocus`로 바뀌었다.",
+      "note": "base/head 비교에서 인라인 `available`이 제거됐고, 열기 트리거·현재 `returnFocusRef` 대상·닫기 버튼·`openerFallback` 검사와 `detailFocusFallback`에 넘기는 판정 함수가 모두 `canHoldFocus`로 바뀌었다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
-      "proposal_hash": "sha256:871043045a664c22af5e863540943d6cde9d3e3cbe1291618e6dd483e1f23c14",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:cd29168b6ac47d2d6856e00db1d6e202be5147c85df56abef30418468a3e66ce",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -40,17 +40,16 @@
     {
       "section_index": 0,
       "claim_index": 2,
-      "verdict": "unknown",
+      "verdict": "verified",
       "source_refs": [
-        "git-detaildrawer-l140-l150",
-        "detail-drawer-focus-lifecycle"
+        "detail-drawer-focus-lifecycle",
+        "git-detaildrawer-l140-l150"
       ],
-      "note": "복원 시도 순서는 동일하다. 다만 두 인용에 새 헬퍼 정의가 없어 기존 조건식과의 동등성은 이 인용만으로 확인할 수 없다.",
-      "suggested_correction": "현재 인용으로는 복원 시도 순서가 유지됐다고만 서술한다. 조건식의 동등성을 설명하려면 `canHoldFocus` 정의가 포함된 발췌를 인용한다.",
+      "note": "판정 함수의 교체 외에 복귀 시도 순서, 타이머와 마이크로태스크를 통한 지연 복원 로직, effect 의존성 배열은 발췌에서 동일하다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
-      "proposal_hash": "sha256:871043045a664c22af5e863540943d6cde9d3e3cbe1291618e6dd483e1f23c14",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:cd29168b6ac47d2d6856e00db1d6e202be5147c85df56abef30418468a3e66ce",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -64,28 +63,11 @@
         "detail-drawer-props",
         "git-detaildrawer-l32-l62"
       ],
-      "note": "base와 head의 `DetailDrawerProps` 선언 및 `missing` 분기 유니온이 동일하다.",
+      "note": "`DetailDrawerProps`의 필드·타입·주석과 `focusInitialClose` 함수가 base/head에서 동일하다. 제공된 props 선언에는 변경이 없다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
-      "proposal_hash": "sha256:871043045a664c22af5e863540943d6cde9d3e3cbe1291618e6dd483e1f23c14",
-      "reviewer": {
-        "kind": "model",
-        "id": "gpt-6.2-sol"
-      }
-    },
-    {
-      "section_index": 0,
-      "claim_index": 4,
-      "verdict": "verified",
-      "source_refs": [
-        "detail-drawer-focus-lifecycle"
-      ],
-      "note": "의존성 배열과 cleanup 본문이 동일하다. 이벤트 발행, 오버레이·확장 시 지연 복원, 마이크로태스크 재검사가 유지된다.",
-      "doc_id": "design-system/components",
-      "bundle_id": "components-pages-p1",
-      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
-      "proposal_hash": "sha256:871043045a664c22af5e863540943d6cde9d3e3cbe1291618e6dd483e1f23c14",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:cd29168b6ac47d2d6856e00db1d6e202be5147c85df56abef30418468a3e66ce",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -94,15 +76,16 @@
     {
       "section_index": 1,
       "claim_index": 0,
-      "verdict": "verified",
+      "verdict": "needs_revision",
       "source_refs": [
         "detail-drawer-nonmodal-focus-contract"
       ],
-      "note": "base 발췌에 비모달 포커스 규칙이 있고, head 발췌에는 §23–§30 링크와 절 분할 안내가 있다. 규칙의 이전 위치는 확인되지 않는다.",
+      "note": "base의 포커스 계약 문장과 head의 절별 링크 표 및 분할 안내는 확인된다. 두 발췌가 문서 구조상 대응하는 위치인지는 확인되지 않는다.",
+      "suggested_correction": "base L191에는 비모달 DetailDrawer의 포커스 진입·복귀와 목록 이동에 관한 문장이 있다. 별도로 제공된 head L48–L69 발췌에는 절별 링크 표와 파일 분할 안내가 있다. 기존 문장의 이동·수정·삭제 여부는 확인되지 않았다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
-      "proposal_hash": "sha256:871043045a664c22af5e863540943d6cde9d3e3cbe1291618e6dd483e1f23c14",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:cd29168b6ac47d2d6856e00db1d6e202be5147c85df56abef30418468a3e66ce",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -111,15 +94,16 @@
     {
       "section_index": 1,
       "claim_index": 1,
-      "verdict": "verified",
+      "verdict": "needs_revision",
       "source_refs": [
         "git-components-contract-l106"
       ],
-      "note": "base 문단에 기본 설명, `pending` 알림, 페이지 게이트 설정 및 감사 메타데이터 props 안내가 있다. head 발췌는 색인 표 머리글이며, 해당 문단의 유지 여부는 보여 주지 않는다.",
+      "note": "base에서 요약된 PermissionBlockedPanel 동작과 책임 범위를 확인할 수 있다. head L10의 표 헤더가 그 문단의 대응 위치라는 근거는 없다.",
+      "suggested_correction": "base L106은 기본 설명, `pending`의 `role=\"status\"`, 페이지 게이트의 `headingLevel={2}`와 `announceBody`, 카드가 조회·권한 판정·신청을 실행하지 않는다는 점을 설명한다. 별도로 제공된 head L10 발췌는 표 헤더이며, 기존 설명의 유지 여부나 위치는 확인되지 않았다.",
       "doc_id": "design-system/components",
       "bundle_id": "components-pages-p1",
-      "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
-      "proposal_hash": "sha256:871043045a664c22af5e863540943d6cde9d3e3cbe1291618e6dd483e1f23c14",
+      "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
+      "proposal_hash": "sha256:cd29168b6ac47d2d6856e00db1d6e202be5147c85df56abef30418468a3e66ce",
       "reviewer": {
         "kind": "model",
         "id": "gpt-6.2-sol"
@@ -127,10 +111,9 @@
     }
   ],
   "missing_evidence": [
-    "조건식 동등성 주장에 직접 연결되는 head의 `canHoldFocus` 정의 인용.",
-    "head에서 비모달 DetailDrawer의 포커스 진입·복귀 및 목록 이동 규칙을 담은 분할 문서 본문 또는 규칙 삭제를 보여 주는 전체 diff.",
-    "head에서 PermissionBlockedPanel의 기본 설명, `pending` 알림, 페이지 게이트 설정 및 감사 메타데이터를 설명하는 문서 본문 또는 해당 문단 삭제를 보여 주는 전체 diff.",
-    "head 색인에 나온 링크의 대상 파일과 앵커 존재 여부를 확인한 결과, 그리고 일부 절이 두 표에 반복된 이유를 설명하는 변경 기록.",
-    "`detailFocusFallback`이 전달받은 판정 함수를 적용하는 구현과, 해당 리비전의 DetailDrawer 포커스 복원 회귀 테스트 실행 결과."
+    "head 리비전에서 §13 및 §26에 해당하는 분할 문서 본문과 기존 비모달 DetailDrawer 포커스 계약 문장의 이동·수정·삭제를 추적할 수 있는 문서 diff.",
+    "head 리비전의 PermissionBlockedPanel 계약 본문과 base `components.md` L106 문단의 이동 또는 삭제를 추적할 수 있는 문서 diff.",
+    "`canHoldFocus`의 별도 export 및 파일 외 사용 여부를 확인할 수 있는 head의 `DetailDrawer.tsx` 전체와 저장소 심볼 검색 결과.",
+    "포커스 복귀 관련 테스트의 변경 diff와 대상 리비전에서의 테스트 실행 결과."
   ]
 }

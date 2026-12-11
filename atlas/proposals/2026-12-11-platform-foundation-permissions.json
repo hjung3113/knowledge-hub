@@ -1,41 +1,35 @@
 {
   "doc_id": "platform-foundation/permissions",
   "bundle_id": "permissions",
-  "title": "권한 문서 변경 요약: 커널 계약 분할과 PRM-01 불변식 삭제",
+  "title": "권한 문서·메뉴 디스패치 변경 요약 (09f6a82 → 9f2c94f)",
   "status": "draft",
-  "source_revision": "f3defd76d7bcc4777532e5b1e6f718ad20ea0fec",
+  "source_revision": "9f2c94fca1039328ae00426f1c94c3c1c6d5e241",
   "sections": [
     {
-      "heading": "커널 계약 문서(kernel.md) 구조 변경",
+      "heading": "커널 계약 문서 분할",
       "claims": [
         {
-          "text": "기존 docs/contract/kernel.md 본문에 있던 §6.2 'Scope와 권한' 절이 kernel.md에서 빠졌습니다. 그 자리에는 §·제목·파일 열로 된 목차 표가 들어갔습니다.",
+          "text": "이전 docs/contract/kernel.md에는 메뉴 권한 어휘·합성, §6.2 Scope와 권한, §17 Permission-aware UX 본문이 직접 들어 있었다. 새 판의 인용 범위는 '§ | 제목 | 파일' 형식의 목차 표다.",
           "source_refs": [
+            "kernel-menu-contract",
             "kernel-scope-contract",
+            "kernel-ux-contract"
+          ]
+        },
+        {
+          "text": "새 목차 표는 §6.2를 kernel/06-03-scope-and-permission.md, §17을 kernel/17-permission-aware-ux.md, §21.4를 kernel/21-04-server-responsibility.md 같은 개별 파일로 연결한다.",
+          "source_refs": [
+            "kernel-ux-contract",
+            "kernel-632-648"
+          ]
+        },
+        {
+          "text": "§6.2의 하위 항목(scopeCatalog 기반 부여 원천, grantablePermissions, room 기준 Scope, Scope 확인 상태 등)을 담던 kernel.md 범위도 새 판에서는 목차 표 머리줄로 바뀌었다.",
+          "source_refs": [
             "kernel-297-305",
             "kernel-297-309",
             "kernel-297-311",
             "kernel-305-311"
-          ]
-        },
-        {
-          "text": "새 목차 표는 §6.2를 kernel/06-03-scope-and-permission.md로, §17 'Permission-aware UX Contract'를 kernel/17-permission-aware-ux.md로, §21.4 '서버 몫'을 kernel/21-04-server-responsibility.md로 연결합니다.",
-          "source_refs": [
-            "kernel-ux-contract",
-            "kernel-632-648"
-          ]
-        },
-        {
-          "text": "기존 kernel.md의 §17 본문(권한 없음과 데이터 없음 구분 규칙, 보호된 커서 목록 규칙)도 kernel.md에서 빠지고 목차 행으로 바뀌었습니다.",
-          "source_refs": [
-            "kernel-ux-contract",
-            "kernel-632-648"
-          ]
-        },
-        {
-          "text": "기존 kernel.md에 있던 '열린 메뉴 어휘'(ADR-0072)와 '메뉴 권한 합성'(additionalPermissions AND 판정, #1099a) 단락도 kernel.md에서 빠졌습니다. 이 단락의 head 위치에는 목차 표 머리행만 있습니다.",
-          "source_refs": [
-            "kernel-menu-contract"
           ]
         }
       ]
@@ -44,19 +38,19 @@
       "heading": "ADR 링크 갱신",
       "claims": [
         {
-          "text": "ADR-0005의 §6.2 링크가 kernel.md 앵커에서 kernel/06-03-scope-and-permission.md 앵커로 바뀌었습니다. Scope 결정 내용(room_name 기준, Line은 독립 축)의 문구는 그대로입니다.",
+          "text": "ADR-0005의 §6.2 링크가 ../contract/kernel.md#62-...에서 ../contract/kernel/06-03-scope-and-permission.md#62-...로 바뀌었다.",
           "source_refs": [
             "adr-0005"
           ]
         },
         {
-          "text": "ADR-0005의 ADR-0004 링크 표기가 '[ADR-0004](0004-...md)'에서 '[ADR-0004])(0004-...md))'로 바뀌었습니다. 이 때문에 Markdown 링크 문법이 깨진 것으로 보입니다.",
+          "text": "새 ADR-0005 본문의 ADR-0004 링크는 '[ADR-0004])(0004-site-is-db-partition-not-column.md))' 형태다. 대괄호와 괄호 짝이 맞지 않아 Markdown 링크가 깨진 것으로 보인다.",
           "source_refs": [
             "adr-0005"
           ]
         },
         {
-          "text": "ADR-0176의 커널 계약 §21.4 링크가 kernel.md 앵커에서 kernel/21-04-server-responsibility.md 앵커로 바뀌었습니다. 공식 승인자 정책 문구는 바뀌지 않았습니다.",
+          "text": "ADR-0176의 커널 계약 §21.4 링크가 kernel/21-04-server-responsibility.md로 바뀌었다.",
           "source_refs": [
             "space-approval-adr"
           ]
@@ -64,29 +58,41 @@
       ]
     },
     {
-      "heading": "permissions 모듈 AGENTS.md 불변식 변경",
+      "heading": "권한 모듈 AGENTS.md 불변식",
       "claims": [
         {
-          "text": "permissions/AGENTS.md에서 PRM-01 불변식이 삭제되었습니다. PRM-01은 명시적 deny 행이 역할로 충족될 capability를 requestable: null인 explicit_deny로 바꾸고, Admin 모듈 bypass보다도 우선한다는 규칙이었습니다. 함께 적혀 있던 check-service.test.ts와 admin-module-bypass.test.ts 근거 문구도 사라졌습니다.",
+          "text": "permissions/AGENTS.md에서 PRM-01 항목이 빠졌다. PRM-01은 명시적 deny 행이 역할로 충족될 능력을 requestable: null인 explicit_deny로 바꾸고, Admin 모듈 우회도 덮는다는 불변식이었다. 나머지 불변식(PRM-02 등)은 그대로다.",
           "source_refs": [
             "permissions-agents"
           ]
+        }
+      ]
+    },
+    {
+      "heading": "메뉴 디스패치 등록 변경",
+      "claims": [
+        {
+          "text": "improvementItemsContribution이 replayJudges를 새로 반환한다. 'improvement.item' 판정은 getItemReference(tx, actor.workspace_id, id)의 존재 여부를 replayVisibility에 넘긴다.",
+          "source_refs": [
+            "item-endpoints-112-117"
+          ]
         },
         {
-          "text": "PRM-02와 나머지 불변식(표시 힌트와 강제 경로의 일치, CapabilityRegistry 사용, Role Level 확장 규칙)은 그대로 남아 있습니다.",
+          "text": "server.ts의 createMenuDispatchRegistry 호출이 바뀌었다. 이전에는 home notices, log knowledge, improvement items 등 기여를 하나씩 나열했다. 새 판은 의존성 객체를 builtInMenuContributions(...)에 넘겨 펼친다. opts.menuDispatch, scopeResolver, timeDomainAssertions 전달과 미선언 메뉴 권한 경고 흐름은 그대로다.",
           "source_refs": [
-            "permissions-agents"
+            "server-1054-1092"
           ]
         }
       ]
     }
   ],
   "unknowns": [
-    "분할된 파일(kernel/06-03-scope-and-permission.md, kernel/17-permission-aware-ux.md, kernel/21-04-server-responsibility.md)에 기존 본문이 바뀌지 않고 옮겨졌는지는 제공된 발췌로 확인할 수 없습니다.",
-    "메뉴 권한 합성·열린 메뉴 어휘 단락이 어느 파일로 옮겨졌는지, 또는 삭제되었는지 알 수 없습니다.",
-    "ADR-0005와 ADR-0176이 새로 가리키는 앵커가 분할 파일 안에 실제로 있는지 확인할 수 없습니다.",
-    "PRM-01 삭제가 문서 정리일 뿐인지, 아니면 check-service의 explicit deny 우선 동작이나 관련 테스트가 바뀐 것인지 소스만으로는 판단할 수 없습니다.",
-    "ADR-0005의 ADR-0004 링크 표기 변경이 의도한 것인지 알 수 없습니다."
+    "분할된 kernel/*.md 파일들의 실제 내용이 이전 kernel.md 본문과 같은지는 이 발췌로 확인할 수 없다.",
+    "메뉴 권한 합성(additionalPermissions AND 규칙)과 열린 메뉴 어휘 절이 새 판에서 어느 파일에 있는지 알 수 없다.",
+    "PRM-01 불변식이 다른 문서로 옮겨졌는지, check-service의 explicit deny 동작이 바뀌었는지는 알 수 없다. 코드 발췌는 바뀌지 않은 소스로만 제공되었다.",
+    "builtInMenuContributions의 내부 구성(기여 목록과 순서, db·checkService 전달 방식)은 발췌에 없어 이전 개별 등록과 동등한지 알 수 없다.",
+    "replayJudges가 어디서 어떻게 호출되는지, replayVisibility의 반환 의미가 무엇인지는 발췌에 없다.",
+    "이 변경들이 배포되었는지, 런타임 테스트로 검증되었는지는 소스만으로 판단할 수 없다."
   ],
   "review_required": true
 }

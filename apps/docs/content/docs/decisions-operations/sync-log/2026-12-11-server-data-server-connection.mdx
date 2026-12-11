@@ -2,12 +2,12 @@
 title: "2026-12-11 근거 변경 · server-data-server-connection"
 status: draft
 source_repository: hjung3113/analytics-platform
-source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
+source_revision: 9f2c94fca1039328ae00426f1c94c3c1c6d5e241
 ---
 
 ## 동기화 요약
 
-- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 09f6a82 → f3defd7 (커밋 14개)
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 09f6a82 → 9f2c94f (커밋 21개)
 - **배치 결정** 발행 검토
 
 - **design&#45;system&#47;components** · 검토 필요
@@ -19,7 +19,7 @@ source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
   - 백엔드 · 변경 1 / 이동 0 / 그대로 0
 - **server&#45;data&#47;database** · 검토 필요
   - 기타 · 변경 0 / 이동 0 / 그대로 8
-  - 데이터베이스 · 변경 4 / 이동 38 / 그대로 88
+  - 데이터베이스 · 변경 5 / 이동 37 / 그대로 88
   - 백엔드 · 변경 1 / 이동 0 / 그대로 14
 - **features&#47;finding** · 영향 없음
   - API · 변경 0 / 이동 0 / 그대로 3
@@ -32,12 +32,12 @@ source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
 - **getting&#45;started&#47;glossary** · 검토 필요
   - 기타 · 변경 1 / 이동 0 / 그대로 0
 - **learn** · 검토 필요
-  - 기타 · 변경 10 / 이동 2 / 그대로 15
+  - 기타 · 변경 11 / 이동 2 / 그대로 14
 - **guides&#47;menu&#45;composition** · 검토 필요
-  - 기타 · 변경 75 / 이동 20 / 그대로 103
-  - 백엔드 · 변경 0 / 이동 2 / 그대로 12
+  - 기타 · 변경 79 / 이동 20 / 그대로 99
+  - 백엔드 · 변경 2 / 이동 1 / 그대로 11
   - 테스트 · 변경 0 / 이동 0 / 그대로 3
-  - 프런트엔드 · 변경 1 / 이동 2 / 그대로 13
+  - 프런트엔드 · 변경 1 / 이동 6 / 그대로 9
 - **features&#47;permission&#45;requests** · 영향 없음
   - 기타 · 변경 0 / 이동 0 / 그대로 24
   - 데이터베이스 · 변경 0 / 이동 2 / 그대로 38
@@ -47,13 +47,13 @@ source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
 - **platform&#45;foundation&#47;permissions** · 검토 필요
   - 기타 · 변경 10 / 이동 0 / 그대로 46
   - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
-  - 백엔드 · 변경 1 / 이동 3 / 그대로 129
+  - 백엔드 · 변경 3 / 이동 7 / 그대로 123
   - 프런트엔드 · 변경 0 / 이동 0 / 그대로 32
 - **server&#45;data&#47;server&#45;connection** · 검토 필요
   - API · 변경 0 / 이동 0 / 그대로 1
-  - 기타 · 변경 6 / 이동 4 / 그대로 62
+  - 기타 · 변경 7 / 이동 4 / 그대로 61
   - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
-  - 백엔드 · 변경 0 / 이동 2 / 그대로 56
+  - 백엔드 · 변경 2 / 이동 10 / 그대로 46
   - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
 - **features&#47;survey** · 검토 필요
   - 기타 · 변경 1 / 이동 0 / 그대로 29
@@ -93,6 +93,8 @@ source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
   - docs&#47;contract&#47;components&#46;md&#35;L106 &#8594; docs&#47;contract&#47;components&#46;md&#35;L10
 - apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;blocked&#45;screen&#46;mdx · cited evidence changed
   - docs&#47;contract&#47;kernel&#46;md&#35;L321&#45;L327 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;index&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L112&#45;L117 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L114&#45;L122
 - apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;menu&#45;declaration&#46;mdx · cited evidence changed
   - docs&#47;contract&#47;kernel&#46;md&#35;L97&#45;L100 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10
 - apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;model&#46;mdx · cited evidence changed
@@ -101,20 +103,23 @@ source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
   - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L77 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L82
   - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L55&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L57&#45;L81
 - apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;steps&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L112&#45;L118 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L114&#45;L123
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1113&#45;L1126 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1112&#45;L1130
   - docs&#47;adr&#47;0019&#45;menu&#45;query&#45;endpoint&#45;declaration&#46;md&#35;L3&#45;L15
   - docs&#47;adr&#47;0153&#45;upstream&#45;target&#45;routing&#45;and&#45;declared&#45;connectors&#46;md&#35;L3&#45;L17
   - docs&#47;contract&#47;components&#46;md&#35;L1132&#45;L1137 &#8594; docs&#47;contract&#47;components&#46;md&#35;L12&#45;L78
   - docs&#47;contract&#47;kernel&#46;md&#35;L81&#45;L101 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10
+  - docs&#47;contract&#47;platform&#45;ui&#45;contract&#46;md&#35;L9&#45;L16
   - docs&#47;integration&#47;http&#45;adapter&#45;contract&#46;md&#35;L191&#45;L202
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;assert&#95;voc&#95;triage · evidence changed in 09f6a82&#46;&#46;f3defd7
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;assert&#95;voc&#95;triage · evidence changed in 09f6a82&#46;&#46;9f2c94f
   - trace&#45;idempotent&#45;command&#45;50&#45;77&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L77 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L82
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command · evidence changed in 09f6a82&#46;&#46;f3defd7
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command · evidence changed in 09f6a82&#46;&#46;9f2c94f
   - voc&#45;trace&#45;flow&#45;erd&#45;236&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L81
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;lock&#95;recovery · evidence changed in 09f6a82&#46;&#46;f3defd7
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;lock&#95;recovery · evidence changed in 09f6a82&#46;&#46;9f2c94f
   - voc&#45;trace&#45;flow&#45;erd&#45;289&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L61 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L64
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;idempotency&#95;store · evidence changed in 09f6a82&#46;&#46;f3defd7
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;idempotency&#95;store · evidence changed in 09f6a82&#46;&#46;9f2c94f
   - trace&#45;idempotent&#45;command&#45;61&#45;75&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L61&#45;L75 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L64&#45;L80
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;update&#95;voc · evidence changed in 09f6a82&#46;&#46;f3defd7
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;update&#95;voc · evidence changed in 09f6a82&#46;&#46;9f2c94f
   - trace&#45;idempotent&#45;command&#45;61&#45;75&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L61&#45;L75 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L64&#45;L80
 
 **담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
@@ -123,57 +128,70 @@ source_revision: f3defd76d7bcc4777532e5b1e6f718ad20ea0fec
 <summary>근거 상세와 검토 의견</summary>
 
 ## 변경된 근거와 관련 커밋
-- adr19&#45;3&#45;15 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;adr&#47;0019&#45;menu&#45;query&#45;endpoint&#45;declaration&#46;md&#35;L3&#45;L15&#46; 관련 커밋&#58; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/adr/0019-menu-query-endpoint-declaration.md" lines="L3-L15" /> <EvidenceStatus status="inferred" />
-- kernel&#45;doc&#45;72&#45;92 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10&#46; 관련 커밋&#58; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/contract/kernel.md" lines="L10-L10" /> <EvidenceStatus status="inferred" />
-- adr153&#45;3&#45;17 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;adr&#47;0153&#45;upstream&#45;target&#45;routing&#45;and&#45;declared&#45;connectors&#46;md&#35;L3&#45;L17&#46; 관련 커밋&#58; 5bec384 docs&#40;&#35;4007&#41;&#58; &#46;planning 색인 정리 &#8212; 끝난 조사 기록을 research로&#44; backlog 미루기 행은 남김 &#40;C&#41; &#40;&#35;4009&#41; &#40;PR &#35;4009&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/adr/0153-upstream-target-routing-and-declared-connectors.md" lines="L3-L17" /> <EvidenceStatus status="inferred" />
-- components&#45;730&#45;735 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;components&#46;md&#35;L12&#45;L78&#46; 관련 커밋&#58; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; 3f5d21b feat&#40;&#35;3933&#41;&#58; 파일 첨부 끌어 놓기 영역 옵션 &#8212; 여러 파일&#183;폴더&#44; 동시 두 개 대기열&#44; 파일별 오류 &#40;노드 c&#41; &#40;&#35;4008&#41; &#40;PR &#35;4008&#41; &#47; 6f1d197 fix&#40;&#35;3999&#41;&#58; 위로 접은 칩을 드릴 경로 줄 끝으로&#44; HW Time 보기 옵션을 작업 영역 줄로 &#40;&#35;4001&#41; &#40;PR &#35;4001&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/contract/components.md" lines="L12-L78" /> <EvidenceStatus status="inferred" />
-- mock&#45;1&#45;4 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;host&#47;mock&#45;server&#47;src&#47;index&#46;ts&#35;L1&#45;L4&#46; 관련 커밋&#58; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="packages/host/mock-server/src/index.ts" lines="L1-L4" /> <EvidenceStatus status="inferred" />
-- docs&#45;integration&#45;http&#45;adapter&#45;contract&#45;183&#45;193 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;integration&#47;http&#45;adapter&#45;contract&#46;md&#35;L191&#45;L202&#46; 관련 커밋&#58; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; 3f5d21b feat&#40;&#35;3933&#41;&#58; 파일 첨부 끌어 놓기 영역 옵션 &#8212; 여러 파일&#183;폴더&#44; 동시 두 개 대기열&#44; 파일별 오류 &#40;노드 c&#41; &#40;&#35;4008&#41; &#40;PR &#35;4008&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/integration/http-adapter-contract.md" lines="L191-L202" /> <EvidenceStatus status="inferred" />
+- server&#45;1054&#45;1065 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1112&#45;L1130&#46; 관련 커밋&#58; e232f1c feat&#40;&#35;4020&#41;&#58; 첨부 읽기 슬롯 안 DB 작업을 읽기 시한에 묶는 트랜잭션 실행기 &#40;&#35;4021&#41; &#40;PR &#35;4021&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; ff67c88 fix&#40;&#35;4015&#41;&#58; 같은 키 재실행의 대상 가시성을 디스패처가 판정 &#8212; 선언은 대상과 영수증 경로를 밝힘 &#40;&#35;4018&#41; &#40;PR &#35;4018&#41; &#47; bb12ada feat&#40;&#35;3933&#41;&#58; 받은 로그 항목 미리보기&#183;줄 참조 &#8212; 슬롯 안 판정&#183;감사 뒤 스트리밍 행 창 &#40;노드 j&#41; &#40;&#35;4017&#41; &#40;PR &#35;4017&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/server.ts" lines="L1112-L1130" /> <EvidenceStatus status="inferred" />
+- adr19&#45;3&#45;15 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;adr&#47;0019&#45;menu&#45;query&#45;endpoint&#45;declaration&#46;md&#35;L3&#45;L15&#46; 관련 커밋&#58; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/adr/0019-menu-query-endpoint-declaration.md" lines="L3-L15" /> <EvidenceStatus status="inferred" />
+- kernel&#45;doc&#45;72&#45;92 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10&#46; 관련 커밋&#58; 46a8a0f docs&#40;&#35;4014&#41;&#58; 계약 문서 결정 이력 걷기&#44; 줄 길이&#183;날짜 검사&#44; Storybook 인용은 문단 단위 &#40;&#35;4007 B2&#41; &#40;&#35;4016&#41; &#40;PR &#35;4016&#41; &#47; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/contract/kernel.md" lines="L10-L10" /> <EvidenceStatus status="inferred" />
+- registered&#45;112&#45;118 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L114&#45;L123&#46; 관련 커밋&#58; ff67c88 fix&#40;&#35;4015&#41;&#58; 같은 키 재실행의 대상 가시성을 디스패처가 판정 &#8212; 선언은 대상과 영수증 경로를 밝힘 &#40;&#35;4018&#41; &#40;PR &#35;4018&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/modules/improvement-items/item-endpoints.ts" lines="L114-L123" /> <EvidenceStatus status="inferred" />
+- adr153&#45;3&#45;17 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;adr&#47;0153&#45;upstream&#45;target&#45;routing&#45;and&#45;declared&#45;connectors&#46;md&#35;L3&#45;L17&#46; 관련 커밋&#58; 5bec384 docs&#40;&#35;4007&#41;&#58; &#46;planning 색인 정리 &#8212; 끝난 조사 기록을 research로&#44; backlog 미루기 행은 남김 &#40;C&#41; &#40;&#35;4009&#41; &#40;PR &#35;4009&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/adr/0153-upstream-target-routing-and-declared-connectors.md" lines="L3-L17" /> <EvidenceStatus status="inferred" />
+- contract&#45;9&#45;16 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;platform&#45;ui&#45;contract&#46;md&#35;L9&#45;L16&#46; 관련 커밋&#58; 46a8a0f docs&#40;&#35;4014&#41;&#58; 계약 문서 결정 이력 걷기&#44; 줄 길이&#183;날짜 검사&#44; Storybook 인용은 문단 단위 &#40;&#35;4007 B2&#41; &#40;&#35;4016&#41; &#40;PR &#35;4016&#41; &#47; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/contract/platform-ui-contract.md" lines="L9-L16" /> <EvidenceStatus status="inferred" />
+- components&#45;730&#45;735 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;contract&#47;components&#46;md&#35;L12&#45;L78&#46; 관련 커밋&#58; 46a8a0f docs&#40;&#35;4014&#41;&#58; 계약 문서 결정 이력 걷기&#44; 줄 길이&#183;날짜 검사&#44; Storybook 인용은 문단 단위 &#40;&#35;4007 B2&#41; &#40;&#35;4016&#41; &#40;PR &#35;4016&#41; &#47; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; 3f5d21b feat&#40;&#35;3933&#41;&#58; 파일 첨부 끌어 놓기 영역 옵션 &#8212; 여러 파일&#183;폴더&#44; 동시 두 개 대기열&#44; 파일별 오류 &#40;노드 c&#41; &#40;&#35;4008&#41; &#40;PR &#35;4008&#41; &#47; 6f1d197 fix&#40;&#35;3999&#41;&#58; 위로 접은 칩을 드릴 경로 줄 끝으로&#44; HW Time 보기 옵션을 작업 영역 줄로 &#40;&#35;4001&#41; &#40;PR &#35;4001&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/contract/components.md" lines="L12-L78" /> <EvidenceStatus status="inferred" />
+- mock&#45;1&#45;4 근거가 변경되었습니다&#46; 새 위치&#58; packages&#47;host&#47;mock&#45;server&#47;src&#47;index&#46;ts&#35;L1&#45;L4&#46; 관련 커밋&#58; bb12ada feat&#40;&#35;3933&#41;&#58; 받은 로그 항목 미리보기&#183;줄 참조 &#8212; 슬롯 안 판정&#183;감사 뒤 스트리밍 행 창 &#40;노드 j&#41; &#40;&#35;4017&#41; &#40;PR &#35;4017&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="packages/host/mock-server/src/index.ts" lines="L1-L4" /> <EvidenceStatus status="inferred" />
+- docs&#45;integration&#45;http&#45;adapter&#45;contract&#45;183&#45;193 근거가 변경되었습니다&#46; 새 위치&#58; docs&#47;integration&#47;http&#45;adapter&#45;contract&#46;md&#35;L191&#45;L202&#46; 관련 커밋&#58; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; 3f5d21b feat&#40;&#35;3933&#41;&#58; 파일 첨부 끌어 놓기 영역 옵션 &#8212; 여러 파일&#183;폴더&#44; 동시 두 개 대기열&#44; 파일별 오류 &#40;노드 c&#41; &#40;&#35;4008&#41; &#40;PR &#35;4008&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/integration/http-adapter-contract.md" lines="L191-L202" /> <EvidenceStatus status="inferred" />
 
 ## 미확인
 - 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
-- Storybook 배포 관측 5f443ae &#183; 배치 f3defd7에서 재검증하지 않음
+- Storybook 배포 관측 5f443ae &#183; 배치 9f2c94f에서 재검증하지 않음
 
 ## 모델 초안
 - 작성 모델: claude&#45;opus&#45;5&#45;5
 - 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
 
-### 업로드 시간 제한 계약
-- http&#45;adapter&#45;contract &#167;5의 업로드 시간 제한 항목이 &#96;data&#45;file&#96; 단일 경로에서 &#96;data&#45;file&#96;과 &#96;log&#45;archive&#96; 두 경로로 넓어졌다&#40;&#35;3807&#183;&#35;3933&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/integration/http-adapter-contract.md" lines="L191-L202" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: &#167;5의 업로드 시간 제한 항목이 &#96;data&#45;file&#96; 단독에서 &#96;data&#45;file&#96;과 &#96;log&#45;archive&#96; 두 경로로 확대됐고&#44; &#35;3933이 &#35;3807과 함께 명시됐다&#46;
-- 클라이언트 예산 &#96;DATA&#95;FILE&#95;UPLOAD&#95;TIMEOUT&#95;MS&#96;는 이전에는 240초로 적혔고&#44; 변경 후에는 &#39;최소 240초&#39;인 공통 예산으로 적힌다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/integration/http-adapter-contract.md" lines="L191-L202" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 문서 표현이 &#8216;240초&#8217;에서 두 경로의 &#8216;공통 예산&#40;최소 240초&#41;&#8217;으로 바뀌었다&#46; 상수의 실제 값이 바뀌었는지는 이 발췌로 확인할 수 없다&#46;
-- 서버는 &#96;&#64;&#8288;ap&#47;contract&#45;schemas&#47;data&#45;file&#45;policy&#96;로 같은 상수를 읽고 두 경로의 본문 수신을 225초로 제한한다고 적혀 있다&#46; 운영 엣지는 두 경로의 프록시 읽기&#183;쓰기 사이 대기를 250초로 제한한다고 적혀 있다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/integration/http-adapter-contract.md" lines="L191-L202" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 변경 후 문서는 서버가 같은 상수를 읽고 두 경로의 본문 수신을 225초로&#44; 운영 엣지가 프록시 읽기&#183;쓰기 사이 대기를 250초로 제한한다고 명시한다&#46; 코드와 배포 설정은 확인되지 않았다&#46;
-- 다른 요청의 본문은 이전과 같이 &#96;HTTP&#95;REQUEST&#95;TIMEOUT&#95;MS&#96;&#40;30초&#41;를 따른다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/integration/http-adapter-contract.md" lines="L191-L202" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 변경 전후 모두 별도 업로드 예산을 적용하지 않는 요청의 본문에는 &#96;HTTP&#95;REQUEST&#95;TIMEOUT&#95;MS&#96;&#40;30초&#41;가 적용된다고 적혀 있다&#46;
+### 메뉴 디스패치 레지스트리 조립
+- server&#46;ts의 createMenuDispatchRegistry 호출이 homeNotices&#183;logKnowledge&#183;improvementItems&#183;logLifecycle 기여를 직접 나열하던 방식에서 builtInMenuContributions&#40;&#46;&#46;&#46;&#41; 결과를 펼쳐 넣는 방식으로 바뀌었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/server.ts" lines="L1112-L1130" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 전에는 네 기여를 직접 호출했고&#44; 변경 후에는 레지스트리 배열에 builtInMenuContributions&#40;&#46;&#46;&#46;&#41;의 반환값을 펼쳐 넣는다&#46;
+- builtInMenuContributions에는 logExplorer&#44; knowledgeLookup&#44; ruleCoverage&#44; attachmentPreview&#44; notify&#44; 선택적 scopeResolver&#44; entityLinks&#44; importRunnerPool&#44; log&#44; 선택적 applyBudgetMs&#183;applyHooks&#183;handoffSourceTotalMs가 전달된다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/server.ts" lines="L1112-L1130" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 열거한 인자가 모두 호출부에 있으며&#44; scopeResolver&#183;applyBudgetMs&#183;applyHooks&#183;handoffSourceTotalMs는 조건부로 전달된다&#46;
+- 새로 uploads&#46;readUnlinkedUpload&#40;요청마다 attachmentsService&#46;readUnlinkedUpload 호출&#41;&#44; datasetSourceRead&#40;opts&#46;logDatasets&#63;&#46;sourceRead 또는 opts&#46;logExplorer&#63;&#46;sourceReadPort&#41;&#44; datasetSourceOwnerAccess&#40;opts&#46;logDatasets&#63;&#46;sourceOwnerAccess 또는 logExplorerDeps&#46;sourceOwnerAccess&#41;가 전달된다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/server.ts" lines="L1112-L1130" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 요청 시 첨부 서비스를 호출하는 콜백을 전달한다&#46; 두 데이터셋 인자는 각각 logDatasets 쪽 값이 null 또는 undefined일 때 대체값을 쓴다&#46;
 
-### mock 서버 공개 export
-- &#96;packages&#47;host&#47;mock&#45;server&#96;의 index가 &#96;&#46;&#47;services&#47;services&#96;에서 &#96;UploadContent&#96; 타입과 함께 &#96;inspectStagedRoundLogs&#96;를 새로 export한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="packages/host/mock-server/src/index.ts" lines="L1-L4" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 변경 후 인덱스는 기존 &#96;type UploadContent&#96;를 유지하고 같은 모듈에서 &#96;inspectStagedRoundLogs&#96;를 새로 내보낸다&#46; 함수의 동작은 이 발췌에 없다&#46;
+### 개선 항목 기여의 replay 판정
+- improvementItemsContribution이 replayJudges를 추가로 반환한다&#46; &#39;improvement&#46;item&#39; 키의 판정은 getItemReference&#40;tx&#44; actor&#46;workspace&#95;id&#44; id&#41; 결과 존재 여부를 replayVisibility에 넘긴다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="apps/platform-api/src/modules/improvement-items/item-endpoints.ts" lines="L114-L123" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 추가된 replayJudges의 &#39;improvement&#46;item&#39; 판정 함수는 getItemReference&#40;tx&#44; actor&#46;workspace&#95;id&#44; id&#41;의 결과를 불리언으로 바꿔 replayVisibility에 넘긴다&#46;
 
-### 계약 문서 분할과 링크
-- &#96;docs&#47;contract&#47;components&#46;md&#96;의 해당 위치에는 이제 응답 스키마 본문 대신 절별 파일 색인 표가 있다&#46; &#167;19 &#40;1&#41; 규칙은 &#96;components&#47;19&#45;01&#45;rules&#46;md&#96;를&#44; &#167;19 &#40;4&#41; 응답 스키마 형태는 &#96;components&#47;19&#45;04&#45;response&#45;schema&#45;shape&#46;md&#96;를 가리킨다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/contract/components.md" lines="L12-L78" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 변경 전 발췌에는 응답 스키마 본문이 있고&#44; 변경 후 발췌에는 절별 색인과 명시된 두 링크가 있다&#46; 링크 대상의 본문은 제공되지 않았다&#46;
-- &#96;docs&#47;contract&#47;kernel&#46;md&#96;의 head 위치는 &#39;&#167; &#124; 제목 &#124; 파일&#39; 색인 표 머리 행이다&#46; 메뉴 선언 정보 표&#40;조회 엔드포인트&#183;쓰기 동작 등&#41;는 이 위치에 더 이상 없다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/contract/kernel.md" lines="L10-L10" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 변경 후 지정 위치에는 &#96;&#167; &#124; 제목 &#124; 파일&#96; 색인 머리 행만 있다&#46; 메뉴 선언 정보 표가 파일의 다른 위치에 남아 있는지 또는 별도 파일로 옮겨졌는지는 확인할 수 없다&#46;
-- ADR&#45;0019의 06 &#167;5 링크는 &#96;&#46;&#46;&#47;contract&#47;kernel&#47;05&#45;00&#45;menu&#45;extension&#45;contract&#46;md&#96;로 바뀌었다&#46; 06 &#167;19 링크는 &#96;&#46;&#46;&#47;contract&#47;components&#47;19&#45;01&#45;rules&#46;md&#96;로 바뀌었다&#46; 결정 내용은 바뀌지 않았다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/adr/0019-menu-query-endpoint-declaration.md" lines="L3-L15" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 06 &#167;5와 &#167;19 링크가 각각 명시된 분할 파일을 가리키도록 바뀌었다&#46; 제공된 &#96;&#35;&#35; 결정&#96; 문구는 변경 전후 동일하다&#46;
-- ADR&#45;0153 헤더의 ADR&#45;0004 링크 두 곳이 &#96;&#91;ADR&#45;0004&#93;&#41;&#40;0004&#45;site&#45;is&#45;db&#45;partition&#45;not&#45;column&#46;md&#41;&#96; 형태로 바뀌었다&#46; 이 형태는 Markdown 링크 문법이 깨진 것으로 보인다&#46; 결정 내용 문장은 바뀌지 않았다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="f3defd76d7bcc4777532e5b1e6f718ad20ea0fec" path="docs/adr/0153-upstream-target-routing-and-declared-connectors.md" lines="L3-L17" /> <EvidenceStatus status="inferred" />
-  - 검토 의견: 제공된 범위에서 ADR&#45;0004 링크 두 곳에 &#96;&#93;&#96; 뒤 불필요한 &#96;&#41;&#96;가 추가되어 표준 Markdown 링크 문법이 깨졌다&#46; 링크 표기를 제외한 문구는 동일하다&#46;
+### Mock 서버 공개 export
+- &#64;&#8288;ap mock&#45;server index가 inspectStagedRoundLogs&#44; previewClaimedLogEntry&#44; defineMockAsyncEndpoint를 새로 export한다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="packages/host/mock-server/src/index.ts" lines="L1-L4" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: mock&#45;server의 index&#46;ts에서 세 이름을 새로 재내보낸다&#46; 각 함수의 시그니처와 동작은 이 발췌에 없다&#46;
+
+### 업로드 시간 제한 문서
+- http&#45;adapter&#45;contract &#167;5의 업로드 시간 제한 항목이 data&#45;file뿐 아니라 log&#45;archive 경로도 다루도록 바뀌었다&#40;&#35;3807&#183;&#35;3933&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/integration/http-adapter-contract.md" lines="L191-L202" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: &#167;5의 업로드 항목에 log&#45;archive와 &#35;3933이 추가됐다&#46;
+- DATA&#95;FILE&#95;UPLOAD&#95;TIMEOUT&#95;MS 설명이 &#39;240초&#39;에서 &#39;최소 240초&#39;로 바뀌었고&#44; 서버는 두 경로의 본문 수신을 225초로&#44; 운영 엣지는 두 경로의 프록시 읽기&#183;쓰기 사이 대기를 250초로 제한한다고 적는다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/integration/http-adapter-contract.md" lines="L191-L202" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 문서는 공통 클라이언트 예산을 최소 240초로 설명하고&#44; 두 경로의 서버 본문 수신은 225초&#44; 운영 엣지의 프록시 읽기&#183;쓰기 사이 대기는 250초로 명시한다&#46;
+
+### 계약 문서 구조 변경
+- docs&#47;contract&#47;kernel&#46;md의 해당 위치가 메뉴 선언 정보 표 본문 대신 &#39;&#167; &#124; 제목 &#124; 파일&#39; 목차 표 머리로 바뀌었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/contract/kernel.md" lines="L10-L10" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 전 발췌에는 메뉴 선언 정보 표가 있고&#44; 변경 후 발췌에는 &#8216;&#167; &#124; 제목 &#124; 파일&#8217; 목차 표 머리가 있다&#46; 이전 본문의 새 위치와 내용은 확인되지 않는다&#46;
+- docs&#47;contract&#47;components&#46;md가 절별 파일 목차 표로 바뀌었고&#44; &#167;19 &#40;4&#41; 응답 스키마 형태는 components&#47;19&#45;04&#45;response&#45;schema&#45;shape&#46;md를 가리킨다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/contract/components.md" lines="L12-L78" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 후 발췌는 절별 파일 목차이며&#44; &#167;19 &#40;4&#41; 행은 components&#47;19&#45;04&#45;response&#45;schema&#45;shape&#46;md를 가리킨다&#46;
+- ADR&#45;0019의 06 &#167;5&#183;&#167;19 링크가 각각 kernel&#47;05&#45;00&#45;menu&#45;extension&#45;contract&#46;md와 components&#47;19&#45;01&#45;rules&#46;md로 바뀌었다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/adr/0019-menu-query-endpoint-declaration.md" lines="L3-L15" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: ADR&#45;0019의 두 링크가 각각 kernel&#47;05&#45;00&#45;menu&#45;extension&#45;contract&#46;md와 components&#47;19&#45;01&#45;rules&#46;md를 가리키도록 바뀌었다&#46;
+- platform&#45;ui&#45;contract 상태 설명에서 날짜&#183;이슈 번호&#183;FeedbackOps 커밋 표기가 빠졌고 결정 내용&#40;치수&#183;테이블 밀도 등&#41;은 그대로다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/contract/platform-ui-contract.md" lines="L9-L16" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 해당 문단에서 날짜&#183;&#35;2727&#183;FeedbackOps 커밋 표기가 빠졌지만 셸 치수&#44; 32px 테이블 밀도&#44; 데스크톱 웹 전용 MVP 범위는 유지됐다&#46;
+- ADR&#45;0153 본문의 ADR&#45;0004 링크 두 곳이 &#39;&#91;ADR&#45;0004&#93;&#41;&#40;&#8230;&#41;&#39; 형태로 바뀌어 Markdown 링크 문법이 깨졌을 수 있다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="9f2c94fca1039328ae00426f1c94c3c1c6d5e241" path="docs/adr/0153-upstream-target-routing-and-declared-connectors.md" lines="L3-L17" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 본문과 Supersedes 행 모두 링크 레이블 뒤에 불필요한 닫는 괄호가 추가되어 표준 Markdown 링크 문법과 맞지 않는다&#46;
 
 ### 미확인
-- &#96;inspectStagedRoundLogs&#96;의 동작&#44; 시그니처와 사용처는 excerpt에 없다&#46;
-- &#96;log&#45;archive&#96; 경로에 225초 본문 제한과 250초 엣지 제한이 실제 서버 코드와 운영 설정에 반영되었는지는 문서만으로 확인할 수 없다&#46;
-- &#39;최소 240초&#39; 표현이 상수 값 자체의 변경을 뜻하는지&#44; 하한만 명시한 것인지는 불분명하다&#46;
-- kernel&#46;md에서 빠진 메뉴 선언 정보 표&#40;조회 엔드포인트&#183;쓰기 동작 등&#41;가 어느 파일로 옮겨졌는지&#44; 내용이 그대로인지는 head excerpt에서 확인할 수 없다&#46;
-- components&#46;md에서 빠진 응답 스키마 본문이 &#96;19&#45;04&#45;response&#45;schema&#45;shape&#46;md&#96;에 같은 내용으로 옮겨졌는지는 확인할 수 없다&#46;
-- ADR&#45;0153의 ADR&#45;0004 링크 형태 변경이 의도된 것인지 오타인지 확인이 필요하다&#46;
-- &#96;DATA&#95;FILE&#95;UPLOAD&#95;TIMEOUT&#95;MS&#96;의 실제 값이 바뀌었는지 확인할 수 있는 두 리비전의 상수 정의와 두 업로드 경로의 클라이언트 호출 코드&#46;
-- &#96;data&#45;file&#96;과 &#96;log&#45;archive&#96;에 본문 수신 225초가 적용되는지 확인할 서버 라우트 설정과 프록시 읽기&#183;쓰기 대기 250초가 적용되는지 확인할 운영 엣지 설정&#46;
-- &#96;inspectStagedRoundLogs&#96;의 시그니처&#44; 동작&#44; 사용처를 확인할 구현과 호출 코드 또는 테스트&#46;
-- 메뉴 선언 정보 표의 이동 위치와 내용 보존 여부를 확인할 대상 리비전의 커널 색인 전체와 &#96;kernel&#47;05&#45;00&#45;menu&#45;extension&#45;contract&#46;md&#96; 본문&#46;
-- 이전 응답 스키마 본문이 그대로 옮겨졌는지 비교할 대상 리비전의 &#96;components&#47;19&#45;04&#45;response&#45;schema&#45;shape&#46;md&#96; 본문&#46;
-- ADR&#45;0153의 ADR&#45;0004 링크 변경 의도를 확인할 변경 기록 또는 작성자 설명&#46;
+- builtInMenuContributions가 어떤 메뉴 기여를 포함하는지&#44; 이전처럼 db&#183;checkService를 각 기여에 넘기는지는 발췌로 확인할 수 없다&#46;
+- replayVisibility와 replayJudges가 서버 replay 처리에서 어떻게 쓰이는지 알 수 없다&#46;
+- inspectStagedRoundLogs&#183;previewClaimedLogEntry&#183;defineMockAsyncEndpoint의 시그니처와 동작은 발췌에 없다&#46;
+- kernel&#46;md&#183;components&#46;md에서 옮겨진 기존 본문이 새 파일에 그대로 보존됐는지 확인할 수 없다&#46;
+- log&#45;archive 업로드 경로의 실제 route와 DATA&#95;FILE&#95;UPLOAD&#95;TIMEOUT&#95;MS의 실제 값은 발췌에 없다&#46;
+- ADR&#45;0153의 &#39;&#91;ADR&#45;0004&#93;&#41;&#40;&#39; 표기가 의도된 변경인지 오타인지 알 수 없다&#46;
+- builtInMenuContributions의 정의와 각 기여의 호출부&#58; 포함 메뉴 목록과 db&#183;checkService 전달 여부를 확인할 코드&#46;
+- 레지스트리에서 replayJudges를 등록하고 호출하는 코드와 replayVisibility의 정의&#58; 재실행 시 가시성 판정이 적용되는 방식을 확인할 자료&#46;
+- inspectStagedRoundLogs&#183;previewClaimedLogEntry&#183;defineMockAsyncEndpoint의 정의와 테스트&#58; 공개 시그니처와 동작을 확인할 자료&#46;
+- 분리된 Kernel 메뉴 확장 계약과 Components 응답 스키마 파일의 변경 후 본문&#58; 기존 내용의 보존 여부와 ADR&#45;0019 링크의 앵커를 확인할 자료&#46;
+- 두 업로드 경로의 실제 라우트와 본문 수신 설정&#44; DATA&#95;FILE&#95;UPLOAD&#95;TIMEOUT&#95;MS의 상수 정의&#44; 운영 엣지의 프록시 설정&#46;
+- ADR&#45;0153 링크 변경의 의도를 확인할 커밋 설명이나 작성자 기록&#46;
 
 </details>
