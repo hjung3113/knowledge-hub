@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>설문 흐름 다이어그램 — 시범 적용</title>
+<!--
+  Pilot diagram for hjung3113/knowledge-hub, 설문 flow.
+  Source of truth: apps/docs/content/docs/features/survey/flow.mdx
+  (status: reviewed)
+  source_repository: hjung3113/analytics-platform
+  source_revision: 09f6a82ddbbe8fa910cf083625c3136ac929d1f4
+  The flow-data block below is generated from that flow.mdx: every Mermaid message keeps
+  its sender, receiver, label and direction, and every rect/alt/opt frame and note keeps
+  its nesting. Step text and evidence come from the page's per-step <details>.
+  Layout, styles and behaviour follow the Finding pilot (finding-flow.html, #160).
+  Design tokens: analytics-platform Pack 17, packages/sdk/ui/src/styles/tokens.css
+   entity mark --entity-icon-survey #8b5cf6 / fg #ffffff,
+   same palette as the Finding pilot otherwise.
+  Platform is light-first; the dark scheme here is a best-effort fallback.
+  Standalone offline file: no external fonts, scripts, or images.
+-->
+<style>
+  :root{
+    --surface-canvas:#eceff3; --surface-card:#ffffff; --surface-sunken:#f8fafc;
+    --surface-row-hover:#f6f8fa; --surface-row-selected:#d8e7fb;
+    --text-primary:#101828; --text-secondary:#374151; --text-muted:#5b6678; --text-disabled:#98a2b3;
+    --accent-primary:#1428a0; --accent-primary-hover:#102080; --accent-primary-soft:#e4e8f6;
+    --accent-success:#18a86b; --text-success-label:#10734a;
+    --accent-info:#00a9e0; --text-info-label:#006f94;
+    --accent-warn:#a56300; --text-warning-label:#8e5500;
+    --accent-danger:#d92d3a; --text-danger-label:#b2202b;
+    --entity-finding:#e4f222; --entity-finding-fg:#08090a;
+    --chart-blue:#2e6bd9; --chart-teal:#0b7f75; --chart-amber:#c8690a; --chart-purple:#a23e8c; --chart-green:#57822b;
+    --border-card:#dce1e7; --border-subtle:#e5eaf0; --border-strong:#dce1e7; --border-selected:#1428a0;
+    --radius-sm:2px; --radius-md:6px; --radius-lg:8px; --radius-xl:12px; --radius-card:10px; --radius-pill:9999px;
+    --shadow-sm:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04);
+    --shadow-md:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08);
+    --shadow-focus:0 0 0 2px #ffffff,0 0 0 4px #1428a0;
+    --motion-fast:150ms; --motion-base:200ms; --motion-slow:300ms;
+    --motion-ease:cubic-bezier(.4,0,.2,1);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --surface-canvas:#111827; --surface-card:#1a2230; --surface-sunken:#16202e;
+      --surface-row-hover:#1e2939; --surface-row-selected:#1e2f5a;
+      --text-primary:#e6edf3; --text-secondary:#c3ccd8; --text-muted:#8b9bab; --text-disabled:#667085;
+      --accent-primary:#7aa7ff; --accent-primary-hover:#9db9ff; --accent-primary-soft:#1e2f5a;
+      --accent-success:#2dd4a7; --text-success-label:#5ee0b0;
+      --accent-info:#38bdf8; --text-info-label:#7dd3fc;
+      --accent-warn:#fdb022; --text-warning-label:#fbbf24;
+      --accent-danger:#f97066; --text-danger-label:#fda29b;
+      --border-card:#263140; --border-subtle:#263140; --border-strong:#334155; --border-selected:#7aa7ff;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.35); --shadow-md:0 12px 32px rgba(0,0,0,.35);
+      --shadow-focus:0 0 0 2px #111827,0 0 0 4px #7aa7ff; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface-canvas);color:var(--text-primary);
+    font-family:'Inter Variable','Inter','Pretendard Variable','Pretendard',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:13px;line-height:1.4;letter-spacing:-.13px}
+  a{color:var(--accent-primary)}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 32px}
+  .top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;padding:12px 0 16px;border-bottom:1px solid var(--border-card)}
+  .label{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-primary);font-weight:600}
+  h1{font-size:24px;line-height:1.2;margin:8px 0;letter-spacing:-.22px;font-weight:700}
+  h1 .finding-mark{display:inline-block;background:var(--entity-finding);color:var(--entity-finding-fg);border-radius:var(--radius-md);padding:0 8px}
+  .lead{color:var(--text-secondary);max-width:640px;margin:0;font-size:13px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:600;border:1px solid var(--border-card);background:var(--surface-card);border-radius:var(--radius-pill);padding:7px 10px}
+  .chip b{color:var(--accent-primary)}
+  .controls{position:sticky;top:0;z-index:20;background:var(--surface-canvas);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--surface-card);border:1px solid var(--border-card);padding:4px;border-radius:var(--radius-pill)}
+  .tab{border:0;background:transparent;padding:8px 12px;border-radius:var(--radius-pill);font-weight:600;font-size:13px;cursor:pointer;color:var(--text-muted);font-family:inherit}
+  .tab[aria-selected="true"]{background:var(--accent-primary);color:#fff}
+  .tab:focus-visible,.btn:focus-visible,.step-item:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+  .playbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{border:1px solid var(--border-card);background:var(--surface-card);color:var(--text-primary);border-radius:var(--radius-md);padding:8px 12px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;transition:background var(--motion-fast) var(--motion-ease)}
+  .btn.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+  .btn.primary:hover{background:var(--accent-primary-hover)}
+  .counter{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:12px;color:var(--text-muted);min-width:64px;text-align:center}
+  .progress{height:4px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-pill);overflow:hidden;margin:2px 0 16px}
+  .progress i{display:block;height:100%;background:var(--accent-primary);width:9%;transition:width var(--motion-base) var(--motion-ease)}
+  .grid{display:grid;grid-template-columns:1.85fr .95fr;gap:16px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  @media(max-width:720px){.grid .detail{grid-row:1;max-width:none}}
+  @media(min-width:901px){.grid .detail{position:sticky;top:76px}}
+  .card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:var(--radius-card);box-shadow:var(--shadow-sm);overflow:hidden}
+  .grid>.card{min-width:0}
+  .card-head{padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  .card-head h2{font-size:15px;margin:0}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--text-muted)}
+  .legend span{display:inline-flex;gap:6px;align-items:center}
+  .l-solid,.l-dash,.l-tx{width:22px;height:0;border-top:2px solid var(--text-primary);display:inline-block}
+  .l-dash{border-top-style:dashed;border-color:var(--text-muted)}
+  .l-tx{height:10px;border:1.5px solid var(--accent-warn);border-radius:3px;background:var(--accent-warn)}
+  .diagram-scroll{overflow-x:auto;background:var(--surface-sunken)}
+  svg text{font-family:'Inter Variable','Inter','Pretendard Variable','Pretendard',sans-serif}
+  .participant{cursor:pointer}
+  .participant rect{fill:var(--surface-card);stroke:var(--border-card);stroke-width:1.2}
+  .participant.active rect{stroke:var(--border-selected);stroke-width:2}
+  .lifeline{stroke:var(--border-card);stroke-width:1.2;stroke-dasharray:5 6}
+  .step{cursor:pointer;opacity:.92}
+  .step .line{fill:none;stroke:var(--text-muted);stroke-width:1.6}
+  .step .line.resp{stroke-dasharray:6 4}
+  .step .message-label{fill:var(--text-primary);font-size:13px;font-weight:600}
+  .step .number{fill:var(--text-muted);font-weight:700}
+  .step.dim{opacity:.22}
+  .step.active{opacity:1}
+  .step.active .line{stroke:var(--accent-primary);stroke-width:2.6}
+  .step.active .message-label,.step.active .number{fill:var(--accent-primary)}
+  .tx-box{fill:rgba(165,99,0,.08);stroke:var(--accent-warn);stroke-dasharray:6 4;stroke-width:1.2}
+  .fragment-box{fill:none;stroke:var(--text-muted);stroke-width:1.2}
+  .operand-divider{stroke:var(--text-muted);stroke-dasharray:5 4}
+  .operand-heading{fill:var(--text-secondary);font-size:13px;font-weight:700}
+  .tx-heading{fill:var(--text-warning-label)}
+  .detail{padding:16px;max-width:440px}
+  .detail .phase{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  .p-read{color:var(--text-info-label)} .p-write{color:var(--accent-primary)} .p-replay{color:var(--chart-purple)}
+  .detail h3{font-size:17px;line-height:1.2;margin:8px 0;letter-spacing:-.22px}
+  .detail p{color:var(--text-secondary);font-size:13px;margin:0 0 12px}
+  .code{background:#101828;color:#dbeafe;border-radius:var(--radius-md);padding:12px;font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:13px;margin:12px 0}
+  .kv dt{color:var(--text-muted)} .kv dd{margin:0;font-weight:600}
+  .refs{border-top:1px dashed var(--border-card);padding-top:12px;font-size:12px;color:var(--text-muted);overflow-wrap:anywhere}
+  .refs code{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:11px}
+  .steps{margin-top:16px}
+  .steps h2{font-size:15px;margin:0 0 8px}
+  .step-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:700px){.step-list{grid-template-columns:1fr}}
+  .step-item{text-align:left;width:100%;background:var(--surface-card);border:1px solid var(--border-card);border-radius:var(--radius-md);padding:12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-family:inherit}
+  .step-item.active{border-color:var(--border-selected);box-shadow:var(--shadow-focus)}
+  .step-item .n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--surface-sunken);display:grid;place-items:center;font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700}
+  .step-item.active .n{background:var(--accent-primary);color:#fff}
+  .step-item b{font-size:13px;display:block;line-height:1.4}
+  .step-item span{font-size:12px;color:var(--text-muted);display:block;margin-top:2px;line-height:1.4}
+  .bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+  @media(max-width:900px){.bottom{grid-template-columns:1fr}}
+  .panel{padding:16px}
+  .panel h2{font-size:15px;margin:0 0 12px}
+  .guarantee{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border-subtle)}
+  .guarantee:first-of-type{border-top:0;padding-top:2px}
+  .guarantee .ic{flex:0 0 32px;width:32px;height:32px;border-radius:var(--radius-md);display:grid;place-items:center;font-size:15px}
+  .guarantee b{font-size:13px} .guarantee p{margin:2px 0 0;color:var(--text-secondary);font-size:13px}
+  ul.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  ul.check li{display:flex;gap:8px;font-size:13px;line-height:1.4}
+  ul.check li::before{content:"✓";flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--accent-primary-soft);color:var(--accent-primary);display:grid;place-items:center;font-weight:700;font-size:11px;margin-top:1px}
+  .foot{margin-top:16px;color:var(--text-muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .srcnote{font-size:12px;color:var(--text-muted);margin-top:8px}
+  .srcnote code{font-family:'JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;font-size:11px}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+  h1 .entity-mark{display:inline-block;background:#8b5cf6;color:#ffffff;border-radius:var(--radius-md);padding:0 8px}
+  .p-1{color:var(--text-info-label)} .p-2{color:var(--accent-primary)} .p-3{color:var(--chart-purple)}
+  .note-box{fill:var(--surface-card);stroke:var(--border-card);stroke-width:1.2}
+  .step .note-label{fill:var(--text-secondary);font-size:12px;font-weight:600}
+  .step.active .note-box{stroke:var(--accent-primary);stroke-width:2}
+  .step.active .note-label{fill:var(--accent-primary)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="label">Knowledge Hub · Atlas — Pilot</div>
+      <h1><span class="entity-mark">설문</span> 관리 목록, 응답 폼과 제출 흐름</h1>
+      <p class="lead">설문 관리 목록과 응답 폼에서 제출 트랜잭션까지의 흐름을 설문 관리, 설문 응답, Fastify, Survey 서비스, PostgreSQL 사이의 메시지로 따라가는 시퀀스 다이어그램이에요. 단계를 누르거나 재생하면 각 메시지를 살펴볼 수 있습니다.</p>
+      <p class="srcnote">원본: 지식허브 <code>flow.mdx</code> (status: reviewed) · <code>hjung3113/analytics-platform@09f6a82ddbbe8fa910cf083625c3136ac929d1f4</code></p>
+    </div>
+    <div class="meta">
+      <span class="chip">원본 <b>MDX</b></span>
+      <span class="chip">형식 <b>Sequence</b></span>
+      <span class="chip">단계 <b>9</b></span>
+    </div>
+  </header>
+  <div class="controls" role="region" aria-label="다이어그램 제어">
+    <div class="tabs" role="tablist" aria-label="구간">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">전체 흐름</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="read">① 목록 조회</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="form">② 응답 폼</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="write">③ 제출</button>
+    </div>
+    <div class="playbar">
+      <button class="btn" id="prevBtn" aria-label="이전 단계">← 이전</button>
+      <button class="btn primary" id="playBtn">▶ 재생</button>
+      <button class="btn" id="nextBtn" aria-label="다음 단계">다음 →</button>
+      <span class="counter" id="counter">1 / 9</span>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div class="grid">
+    <section class="card" aria-label="시퀀스 다이어그램">
+      <div class="card-head">
+        <h2>Sequence — 설문 관리 → 설문 응답 → Fastify → Survey 서비스 → PostgreSQL</h2>
+        <div class="legend"><span><i class="l-solid"></i> 요청</span><span><i class="l-dash"></i> 응답</span><span><i class="l-tx"></i> 트랜잭션</span></div>
+      </div>
+      <div class="diagram-scroll">
+      <svg id="diagram" width="1000" role="img" aria-label="설문 시퀀스 다이어그램" style="display:block;min-width:720px;width:100%;height:auto">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#667083"/></marker></defs>
+        <g id="lifelines"></g><g id="sequence"></g><g id="participants"></g>
+      </svg>
+      </div>
+      <div style="padding:10px 16px 12px;border-top:1px solid var(--border-card);font-size:12px;color:var(--text-muted)">alt 프레임에서는 조건에 해당하는 구간 하나만 실행되고, opt 프레임은 조건이 맞을 때만 실행됩니다. 참여자, 화살표, 노트 또는 단계 목록을 누르면 상세 카드가 바뀝니다. 휴대폰에서는 다이어그램을 옆으로 밀어 볼 수 있습니다.</div>
+    </section>
+    <aside class="card detail" id="detail" aria-live="polite">
+      <div class="phase p-1" id="dPhase"></div>
+      <h3 id="dTitle"></h3>
+      <p id="dDesc"></p>
+      <div class="code" id="dCode"></div>
+      <dl class="kv"><dt>보내는 쪽</dt><dd id="dFrom"></dd><dt>받는 쪽</dt><dd id="dTo"></dd><dt>근거 상태</dt><dd id="dEvidence"></dd></dl>
+      <div class="refs" id="dRefs"></div>
+    </aside>
+  </div>
+  <section class="steps">
+    <h2>단계 목록 — 눌러서 이동</h2>
+    <div class="step-list" id="stepList"></div>
+  </section>
+  <div class="bottom" style="grid-template-columns:1fr">
+    <section class="card panel">
+      <h2>지식허브에 붙일 때 확인할 것</h2>
+      <ul class="check">
+        <li>이 페이지는 시범 적용본이에요. 원본은 지식허브의 MDX 문서이며, 다이어그램은 그 위에 얹는 시각화 한 겹입니다.</li>
+        <li>원본 문서 상태는 <code>reviewed</code>입니다.</li>
+        <li>화살표, 방향, alt·opt 구간과 노트는 원본 Mermaid를 그대로 옮겼고, 단계 설명과 근거는 원본의 단계별 근거에서 가져왔어요.</li>
+        <li>원본에서 번호가 없는 메시지는 바로 앞 번호의 단계에 묶었습니다.</li>
+        <li>이 파일은 독립 HTML입니다. <code>apps/docs/public/atlas/survey-flow.html</code>에 두고 <code>flow.mdx</code>에서 링크로 연결합니다.</li>
+        <li>디자인은 analytics-platform Pack 17 토큰을 따릅니다. 어두운 화면은 플랫폼 토큰이 없는 best-effort 대체입니다.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="foot"><span>설문 흐름 다이어그램 · 시범 적용</span><span>출처: flow.mdx · analytics-platform@09f6a82</span></div>
+</div>
+<script type="application/json" id="flow-data">{"source":"apps/docs/content/docs/features/survey/flow.mdx","repository":"hjung3113/analytics-platform","revision":"09f6a82ddbbe8fa910cf083625c3136ac929d1f4","phases":[{"key":"read","label":"목록 조회","cls":"p-1","index":1},{"key":"form","label":"응답 폼","cls":"p-2","index":2},{"key":"write","label":"제출","cls":"p-3","index":3}],"participants":[{"id":"List","label":"설문 관리","desc":"원본 흐름의 참여자 ‘설문 관리’입니다. 메시지 2개에 등장하고, 관여하는 단계는 1, 2, 3입니다."},{"id":"Form","label":"설문 응답","desc":"원본 흐름의 참여자 ‘설문 응답’입니다. 메시지 6개에 등장하고, 관여하는 단계는 3, 4, 5, 9입니다."},{"id":"API","label":"Fastify","desc":"원본 흐름의 참여자 ‘Fastify’입니다. 메시지 18개에 등장하고, 관여하는 단계는 1, 2, 3, 4, 5, 9입니다."},{"id":"Service","label":"Survey 서비스","desc":"원본 흐름의 참여자 ‘Survey 서비스’입니다. 메시지 23개에 등장하고, 관여하는 단계는 1, 2, 3, 4, 5, 6, 7, 8, 9입니다."},{"id":"DB","label":"PostgreSQL","desc":"원본 흐름의 참여자 ‘PostgreSQL’입니다. 메시지 15개에 등장하고, 관여하는 단계는 2, 4, 6, 7, 8입니다."}],"steps":[{"n":1,"phase":"read","title":"설문 관리 목록을 읽기 범위와 필터에 맞춰 반환합니다.","short":"GET /surveys","desc":"useSurveys가 목록을 요청하면 세션과 워크스페이스를 확인하고 쿼리를 검증합니다. listSurvey는 survey.read 접근 범위를 먼저 결정합니다. Admin에 대해서도 명시적 거부를 제외하며, 허용된 시스템이 없으면 빈 배열을 반환합니다. follow_up=needed인 경우 권한 범위로 좁힌 종료 상태의 Outcome 설문에 대해 분류 함수를 호출합니다. (이 설명은 1–2단계를 함께 다룹니다.)","code":"GET /surveys\n세션·워크스페이스 확인, 쿼리 검증","fromLabel":"설문 관리","toLabel":"Fastify → Survey 서비스","evidence":"확인 못 함 (unknown)","refs":"useSurveys.ts L140-L168 · routes.ts L93-L109 · routes.ts L146-L159 · authoring.ts L1184-L1193 · authorization.ts L14-L25 · authorization.ts L47-L64 · repo-read.ts L314-L359 · 0053_outcome_follow_up_read.sql L46-L138"},{"n":2,"phase":"read","title":"설문 관리 목록을 읽기 범위와 필터에 맞춰 반환합니다.","short":"읽기 범위와 목록 조회","desc":"useSurveys가 목록을 요청하면 세션과 워크스페이스를 확인하고 쿼리를 검증합니다. listSurvey는 survey.read 접근 범위를 먼저 결정합니다. Admin에 대해서도 명시적 거부를 제외하며, 허용된 시스템이 없으면 빈 배열을 반환합니다. follow_up=needed인 경우 권한 범위로 좁힌 종료 상태의 Outcome 설문에 대해 분류 함수를 호출합니다. (이 설명은 1–2단계를 함께 다룹니다.)","code":"읽기 범위와 목록 조회\n권한·필터에 맞는 설문\n설문 DTO 배열\n200 목록","fromLabel":"Survey 서비스","toLabel":"PostgreSQL → Fastify → 설문 관리","evidence":"확인 못 함 (unknown)","refs":"useSurveys.ts L140-L168 · routes.ts L93-L109 · routes.ts L146-L159 · authoring.ts L1184-L1193 · authorization.ts L14-L25 · authorization.ts L47-L64 · repo-read.ts L314-L359 · 0053_outcome_follow_up_read.sql L46-L138"},{"n":3,"phase":"form","title":"같은 워크스페이스의 열린 설문에서 응답용 폼을 읽습니다.","short":"GET /surveys/:id/form","desc":"별도로 전달된 링크에서 응답 화면을 열면 useSurveyRespondentForm이 폼을 요청합니다. 세션과 워크스페이스를 확인한 뒤 해당 워크스페이스에 설문이 없으면 not_found.record를, 첫 조회에서 설문이 열려 있지 않으면 conflict.survey_not_open을 던집니다. 첫 조회에서 열린 상태를 확인한 뒤, 별도 조회에서 설문이 여전히 열려 있고 현재 Actor의 기존 응답이 없는지 확인합니다. 응답 자격 확인이 거짓이면 conflict.survey_response_already_submitted 예외를 던집니다. 자격을 충족하면 정렬된 문항과 응답용 설문 DTO를 반환합니다. 라우트가 서비스를 기다리는 동안 던져진 예외는 Fastify가 각각 404(설문 없음) 또는 409(열린 상태 아님, 자격 확인 실패)로 보냅니다. 폼에는 survey.read 권한이 필요하지 않습니다. (이 설명은 3–4단계를 함께 다룹니다.)","code":"※ 별도로 전달된 설문 링크로 응답 화면 진입\nGET /surveys/:id/form\n세션·워크스페이스 확인, ID 검증","fromLabel":"설문 응답","toLabel":"Fastify → Survey 서비스","evidence":"확인 못 함 (unknown)","refs":"07-survey-system.md L91-L102 · index.ts L43-L48 · useSurveys.ts L94-L105 · routes.ts L93-L109 · routes.ts L210-L214 · authoring.ts L1074-L1114 · repo-read.ts L208-L226 · repo-read.ts L376-L381 · 0056_survey_answerable_list.sql L33-L54 · surveys.md L316-L330 · respondent-form.integration.test.ts L310-L369"},{"n":4,"phase":"form","title":"같은 워크스페이스의 열린 설문에서 응답용 폼을 읽습니다.","short":"설문 조회","desc":"별도로 전달된 링크에서 응답 화면을 열면 useSurveyRespondentForm이 폼을 요청합니다. 세션과 워크스페이스를 확인한 뒤 해당 워크스페이스에 설문이 없으면 not_found.record를, 첫 조회에서 설문이 열려 있지 않으면 conflict.survey_not_open을 던집니다. 첫 조회에서 열린 상태를 확인한 뒤, 별도 조회에서 설문이 여전히 열려 있고 현재 Actor의 기존 응답이 없는지 확인합니다. 응답 자격 확인이 거짓이면 conflict.survey_response_already_submitted 예외를 던집니다. 자격을 충족하면 정렬된 문항과 응답용 설문 DTO를 반환합니다. 라우트가 서비스를 기다리는 동안 던져진 예외는 Fastify가 각각 404(설문 없음) 또는 409(열린 상태 아님, 자격 확인 실패)로 보냅니다. 폼에는 survey.read 권한이 필요하지 않습니다. (이 설명은 3–4단계를 함께 다룹니다.)","code":"설문 조회\n별도 조회로 열린 상태와 기존 응답 유무 확인\n해당 오류를 throw\n오류 핸들러에서 상태 매핑\n404 또는 409\n정렬된 문항 조회\n응답용 폼\n200 폼","fromLabel":"Survey 서비스","toLabel":"PostgreSQL → Fastify → 설문 응답","evidence":"확인 못 함 (unknown)","refs":"07-survey-system.md L91-L102 · index.ts L43-L48 · useSurveys.ts L94-L105 · routes.ts L93-L109 · routes.ts L210-L214 · authoring.ts L1074-L1114 · repo-read.ts L208-L226 · repo-read.ts L376-L381 · 0056_survey_answerable_list.sql L33-L54 · surveys.md L316-L330 · respondent-form.integration.test.ts L310-L369"},{"n":5,"phase":"write","title":"세션 Actor와 본문, 멱등 키를 제출 서비스에 전달합니다.","short":"POST /surveys/:id/responses","desc":"화면은 보이는 문항의 응답을 검사하고 같은 본문을 재시도할 때 사용할 키를 함께 보냅니다. Fastify는 세션·워크스페이스 가드를 적용한 뒤 설문 UUID, 본문, UUIDv4 Idempotency-Key를 검증합니다. 요청 해시에는 파싱한 본문과 설문 ID, 라우트 식별자가 포함됩니다. 제출자 ID는 세션에서 가져옵니다.","code":"POST /surveys/:id/responses\n세션·워크스페이스 확인, 본문·키 검증","fromLabel":"설문 응답","toLabel":"Fastify → Survey 서비스","evidence":"확인 못 함 (unknown)","refs":"SurveyParticipationScreens.tsx L353-L368 · SurveyParticipationScreens.tsx L478-L495 · useSurveys.ts L108-L128 · routes.ts L93-L119 · routes.ts L428-L445 · http-headers.ts L3-L36"},{"n":6,"phase":"write","title":"제출 트랜잭션에서 멱등 기록을 먼저 확인합니다.","short":"Actor·키 잠금 및 멱등 기록 조회","desc":"runIdempotent는 Actor와 키에 대한 트랜잭션 자문 잠금을 잡은 뒤 core.idempotency_keys를 읽습니다. 키와 해시가 같으면 저장된 상태와 본문을 반환합니다. 이 호출은 beforeReplay를 전달하지 않으므로 설문을 다시 잠그거나 상태를 다시 확인하지 않습니다. 같은 키의 해시가 다르면 conflict.idempotency_key_reuse를 던집니다. Fastify가 롤백 후 보내는 상태는 409입니다.","code":"Actor·키 잠금 및 멱등 기록 조회\n저장된 201 응답","fromLabel":"Survey 서비스","toLabel":"PostgreSQL","evidence":"확인 못 함 (unknown)","refs":"authoring.ts L1115-L1182 · idempotency-service.ts L87-L107 · idempotency-service.ts L144-L175 · submit-response.integration.test.ts L221-L309"},{"n":7,"phase":"write","title":"새 제출은 설문 상태와 답변을 검증합니다.","short":"같은 워크스페이스의 설문 행 잠금","desc":"세션 워크스페이스에서 설문 행을 잠급니다. 설문이 없으면 not_found.record를, open이 아니면 conflict.survey_not_open을 던집니다. 문항을 잠근 뒤 설문에 속하지 않는 문항, 같은 문항의 중복 답변, 비활성 분기 답변, 필수 답변 누락을 거부합니다. 선택지·평점·텍스트도 유형별로 검사하며, 답변 검증 실패 시 validation.failed를 던집니다. 롤백 후 Fastify는 설문 없음에 404, 열린 상태 아님에 409, 답변 검증 실패에 422를 보냅니다.","code":"※ throw conflict.idempotency_key_reuse\n같은 워크스페이스의 설문 행 잠금\n※ throw not_found.record\n※ throw conflict.survey_not_open\n문항 행 잠금","fromLabel":"Survey 서비스","toLabel":"PostgreSQL","evidence":"확인 못 함 (unknown)","refs":"authoring.ts L286-L289 · authoring.ts L290-L343 · authoring.ts L1129-L1136 · repo.ts L7-L25 · surveys.md L332-L341 · submit-response.integration.test.ts L367-L394 · submit-response.integration.test.ts L311-L326"},{"n":8,"phase":"write","title":"응답, 답변, 감사와 멱등 기록을 함께 저장합니다.","short":"응답 행 삽입 시도","desc":"insertResponse는 충돌 시 행을 추가하지 않습니다. (survey_id, respondent_actor_id) 고유성으로 한 Actor의 중복 응답을 막고 conflict.survey_response_already_submitted를 던집니다. 첫 제출은 설문의 보호 플래그를 응답에 복제하고 정규화한 답변과 survey_response_submitted 감사를 기록합니다. 감사 상세에는 설문 ID, 응답 ID와 보호 플래그가 들어가며, question_count에는 제출한 답변 수를 기록합니다. 성공 응답까지 같은 트랜잭션에 저장하며, 답변 쓰기 실패 시 응답·감사·멱등 기록이 남지 않는지를 통합 테스트가 검사합니다. 새 제출은 VOC나 엔티티 링크를 생성하지 않습니다. 중복 제출 예외로 트랜잭션이 롤백되면, 제출을 기다리던 라우트의 예외를 Fastify 루트 오류 핸들러가 받아 conflict. 코드에 409를 보냅니다.","code":"※ throw validation.failed\n응답 행 삽입 시도\n※ throw conflict.survey_response_already_submitted\n답변 저장\n저장 오류로 쓰기 거부\n감사·멱등 성공 기록 저장\n커밋\n롤백","fromLabel":"Survey 서비스","toLabel":"PostgreSQL","evidence":"확인 못 함 (unknown)","refs":"survey.ts L132-L157 · repo.ts L109-L149 · authoring.ts L1137-L1182 · audit-service.ts L39-L62 · idempotency-service.ts L128-L141 · idempotency-service.ts L172-L175 · submit-response.integration.test.ts L397-L469 · submit-response.integration.test.ts L472-L483 · routes.ts L436-L445 · server.ts L568-L573 · http-error-handler.ts L12-L44 · errors.ts L9-L35"},{"n":9,"phase":"write","title":"트랜잭션이 끝난 뒤 Fastify가 HTTP 응답을 보냅니다.","short":"201과 접수 정보","desc":"Fastify는 트랜잭션이 반환한 201과 id, survey_id, submitted_at, identity_protected를 보냅니다. 화면은 완료 안내를 표시하고 응답 가능 목록과 내 응답 기록의 캐시를 무효화합니다. 제출 트랜잭션에서 예외가 발생하면 롤백 후 서비스 호출이 실패합니다. Fastify 루트 오류 핸들러는 오류 코드에 따라 HTTP 상태와 오류 본문을 보냅니다.","code":"201과 접수 정보\n201 접수 정보\n※ 완료 표시 및 캐시 무효화\n롤백 후 대기 중인 라우트에 예외 전파\n오류 핸들러에서 상태 매핑\n404·409·422 또는 저장 오류 응답","fromLabel":"Survey 서비스","toLabel":"Fastify → 설문 응답","evidence":"확인 못 함 (unknown)","refs":"authoring.ts L1115-L1128 · authoring.ts L1159-L1182 · routes.ts L436-L445 · useSurveys.ts L108-L133 · SurveyParticipationScreens.tsx L370-L376 · server.ts L568-L573 · http-error-handler.ts L12-L44 · errors.ts L9-L35"}],"sequence":[{"from":"List","to":"API","label":"GET /surveys","response":false,"step":1},{"from":"API","to":"Service","label":"세션·워크스페이스 확인, 쿼리 검증","response":false,"step":1},{"from":"Service","to":"DB","label":"읽기 범위와 목록 조회","response":false,"step":2},{"from":"DB","to":"Service","label":"권한·필터에 맞는 설문","response":true,"step":2},{"from":"Service","to":"API","label":"설문 DTO 배열","response":true,"step":2},{"from":"API","to":"List","label":"200 목록","response":true,"step":2},{"note":true,"over":["List","Form"],"label":"별도로 전달된 설문 링크로 응답 화면 진입","step":3},{"from":"Form","to":"API","label":"GET /surveys/:id/form","response":false,"step":3},{"from":"API","to":"Service","label":"세션·워크스페이스 확인, ID 검증","response":false,"step":3},{"from":"Service","to":"DB","label":"설문 조회","response":false,"step":4},{"kind":"opt","operands":[["첫 조회에서 열린 설문 확인",[{"from":"Service","to":"DB","label":"별도 조회로 열린 상태와 기존 응답 유무 확인","response":false,"step":4}]]]},{"kind":"alt","operands":[["설문 없음, 열린 상태 아님 또는 응답 자격 없음",[{"from":"Service","to":"API","label":"해당 오류를 throw","response":true,"step":4},{"from":"API","to":"API","label":"오류 핸들러에서 상태 매핑","response":false,"step":4},{"from":"API","to":"Form","label":"404 또는 409","response":true,"step":4}]],["응답 가능",[{"from":"Service","to":"DB","label":"정렬된 문항 조회","response":false,"step":4},{"from":"Service","to":"API","label":"응답용 폼","response":true,"step":4},{"from":"API","to":"Form","label":"200 폼","response":true,"step":4},{"from":"Form","to":"API","label":"POST /surveys/:id/responses","response":false,"step":5},{"from":"API","to":"Service","label":"세션·워크스페이스 확인, 본문·키 검증","response":false,"step":5},{"kind":"transaction","operands":[["제출 트랜잭션",[{"from":"Service","to":"DB","label":"Actor·키 잠금 및 멱등 기록 조회","response":false,"step":6},{"kind":"alt","operands":[["같은 키와 해시",[{"from":"DB","to":"Service","label":"저장된 201 응답","response":true,"step":6}]],["키는 같고 해시는 다름",[{"note":true,"over":["Service"],"label":"throw conflict.idempotency_key_reuse","step":7}]],["새 키",[{"from":"Service","to":"DB","label":"같은 워크스페이스의 설문 행 잠금","response":false,"step":7},{"kind":"alt","operands":[["설문 없음",[{"note":true,"over":["Service"],"label":"throw not_found.record","step":7}]],["열린 상태 아님",[{"note":true,"over":["Service"],"label":"throw conflict.survey_not_open","step":7}]],["열린 설문",[{"from":"Service","to":"DB","label":"문항 행 잠금","response":false,"step":7},{"kind":"alt","operands":[["답변 검증 실패",[{"note":true,"over":["Service"],"label":"throw validation.failed","step":8}]],["유효한 답변",[{"from":"Service","to":"DB","label":"응답 행 삽입 시도","response":false,"step":8},{"kind":"alt","operands":[["이미 응답",[{"note":true,"over":["Service"],"label":"throw conflict.survey_response_already_submitted","step":8}]],["처음 응답",[{"from":"Service","to":"DB","label":"답변 저장","response":false,"step":8},{"kind":"alt","operands":[["답변 저장 실패",[{"from":"DB","to":"Service","label":"저장 오류로 쓰기 거부","response":true,"step":8}]],["답변 저장 성공",[{"from":"Service","to":"DB","label":"감사·멱등 성공 기록 저장","response":false,"step":8}]]]}]]]}]]]}]]]}]]]},{"kind":"alt","operands":[["새 제출 또는 재전송 결과 확보",[{"from":"Service","to":"DB","label":"커밋","response":false,"step":8}]],["예외 또는 쓰기 실패",[{"from":"Service","to":"DB","label":"롤백","response":false,"step":8}]]]}]]]},{"kind":"alt","operands":[["새 제출 또는 성공 응답 재전송",[{"from":"Service","to":"API","label":"201과 접수 정보","response":true,"step":9},{"from":"API","to":"Form","label":"201 접수 정보","response":true,"step":9},{"note":true,"over":["Form"],"label":"완료 표시 및 캐시 무효화","step":9}]],["제출 처리 실패",[{"from":"Service","to":"API","label":"롤백 후 대기 중인 라우트에 예외 전파","response":true,"step":9},{"from":"API","to":"API","label":"오류 핸들러에서 상태 매핑","response":false,"step":9},{"from":"API","to":"Form","label":"404·409·422 또는 저장 오류 응답","response":true,"step":9}]]]}]]]}]}</script>
+<script>
+var DATA=JSON.parse(document.getElementById('flow-data').textContent);
+var REV=DATA.revision, steps=DATA.steps;
+var current=0, filter='all', timer=null;
+var svgNS='http://www.w3.org/2000/svg';
+function el(tag,attrs){var e=document.createElementNS(svgNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+var diagram=document.getElementById('diagram');
+var W=Number(diagram.getAttribute('width'));
+var pG=document.getElementById('participants'), lG=document.getElementById('lifelines');
+var gap=W/DATA.participants.length;
+var boxW=Math.min(200,gap-20);
+var participants=DATA.participants.map(function(p,i){return {id:p.id,label:p.label,desc:p.desc,x:Math.round(gap*(i+.5))};});
+var byId={};
+participants.forEach(function(p,i){
+  byId[p.id]=p;
+  var g=el('g',{class:'participant','data-i':i});
+  var r=el('rect',{x:p.x-boxW/2,y:14,width:boxW,height:46,rx:10});
+  var label=el('text',{x:p.x,y:38,'text-anchor':'middle','dominant-baseline':'middle','font-size':14,'font-weight':700,fill:'var(--text-primary)'});
+  label.textContent=p.label;
+  g.appendChild(r);g.appendChild(label);
+  g.addEventListener('click',function(){showParticipant(i);});
+  pG.appendChild(g);
+});
+
+// Rough text width for layout: Hangul and other wide glyphs ~13px, others ~7.4px at 13px.
+function textWidth(s,size){var w=0;for(var i=0;i<s.length;i++){w+=s.charCodeAt(i)>0x2e80?1:.57;}return w*(size||13);}
+function clampCenter(cx,w){return Math.max(8+w/2,Math.min(W-8-w/2,cx));}
+
+var stepParticipants=steps.map(function(){return new Set();});
+var rowY=68;
+function stepIndex(n){return n-1;}
+function hit(group,x,width){group.appendChild(el('rect',{x:x,y:rowY,width:width,height:34,fill:'transparent'}));}
+function drawMessage(parent,m,right){
+  var from=byId[m.from], to=byId[m.to], y=rowY+24, self=from===to;
+  var label=m.step+'. '+m.label, w=textWidth(label);
+  var group=el('g',{class:'step','data-i':stepIndex(m.step)});
+  var lineAttrs={class:m.response?'line resp':'line','marker-end':'url(#arr)'};
+  var line, text;
+  if(self){
+    var onRight=from.x+45+w<=right-4, dir=onRight?1:-1;
+    line=el('path',Object.assign({},lineAttrs,{d:'M '+from.x+' '+(y-12)+' h '+(36*dir)+' v 12 L '+from.x+' '+y}));
+    text=el('text',{x:from.x+45*dir,y:y-2,'text-anchor':onRight?'start':'end',class:'message-label'});
+    hit(group,onRight?from.x-8:from.x-53-w,w+61);
+  }else{
+    line=el('line',Object.assign({},lineAttrs,{x1:from.x,y1:y,x2:to.x,y2:y}));
+    text=el('text',{x:clampCenter((from.x+to.x)/2,w),y:y-8,'text-anchor':'middle',class:'message-label'});
+    hit(group,Math.min(from.x,to.x)-8,Math.abs(from.x-to.x)+16);
+  }
+  var number=el('tspan',{class:'number'}); number.textContent=m.step+'. '; text.appendChild(number);
+  var caption=el('tspan',{}); caption.textContent=m.label; text.appendChild(caption);
+  group.appendChild(line); group.appendChild(text);
+  group.addEventListener('click',function(){setStep(stepIndex(m.step),true);});
+  parent.appendChild(group);
+  stepParticipants[stepIndex(m.step)].add(from).add(to);
+  rowY+=34;
+}
+function noteBox(n){
+  var xs=n.over.map(function(id){return byId[id].x;});
+  var w=Math.max(textWidth(n.label,12)+24, Math.max.apply(null,xs)-Math.min.apply(null,xs)+120);
+  return {w:w,cx:clampCenter((Math.min.apply(null,xs)+Math.max.apply(null,xs))/2,w)};
+}
+function drawNote(parent,n){
+  var ps=n.over.map(function(id){return byId[id];});
+  var b=noteBox(n), w=b.w, cx=b.cx;
+  var group=el('g',{class:'step','data-i':stepIndex(n.step)});
+  group.appendChild(el('rect',{x:cx-w/2,y:rowY+6,width:w,height:24,rx:4,class:'note-box'}));
+  var text=el('text',{x:cx,y:rowY+22,'text-anchor':'middle',class:'note-label'});
+  text.textContent=n.label;
+  group.appendChild(text);
+  group.addEventListener('click',function(){setStep(stepIndex(n.step),true);});
+  parent.appendChild(group);
+  ps.forEach(function(p){stepParticipants[stepIndex(n.step)].add(p);});
+  rowY+=34;
+}
+function span(items){
+  var lo=Infinity;
+  items.forEach(function(it){
+    if(it.operands){it.operands.forEach(function(o){lo=Math.min(lo,span(o[1]));});}
+    else if(it.note){it.over.forEach(function(id){lo=Math.min(lo,byId[id].x);});}
+    else{lo=Math.min(lo,byId[it.from].x,byId[it.to].x);}
+  });
+  return lo;
+}
+// Width a frame needs so that every nested heading stays inside its own box.
+function need(item,level){
+  var n=0;
+  item.operands.forEach(function(op,i){
+    var head=item.kind==='transaction'?op[0]:((i===0?item.kind:'else')+' ['+op[0]+']');
+    n=Math.max(n,2*INSET*level+textWidth(head)+24);
+    op[1].forEach(function(c){if(c.operands)n=Math.max(n,need(c,level+1));});
+  });
+  return n;
+}
+var INSET=8;
+// Leftmost x a frame needs so that self-message labels pushed to the left stay inside it.
+function selfLeft(items,right,level){
+  var lo=Infinity;
+  items.forEach(function(it){
+    if(it.operands){it.operands.forEach(function(op){lo=Math.min(lo,selfLeft(op[1],right-INSET,level+1));});return;}
+    if(it.note){var b=noteBox(it);lo=Math.min(lo,b.cx-b.w/2-INSET*level-4);return;}
+    if(it.from!==it.to) return;
+    var x=byId[it.from].x, w=textWidth(it.step+'. '+it.label);
+    if(x+45+w>right-4) lo=Math.min(lo,x-53-w-INSET*level-4);
+  });
+  return lo;
+}
+function drawSequence(parent,items,left,right){
+  items.forEach(function(item){
+    if(!item.operands){ if(item.note) drawNote(parent,item); else drawMessage(parent,item,right); return; }
+    var tx=item.kind==='transaction';
+    var x=tx?Math.max(left,Math.min(span([item])-55,right-need(item,0),selfLeft([item],right,0))):left;
+    var width=right-x, top=rowY;
+    var group=el('g',{'data-frame':item.kind});
+    var box=el('rect',{x:x,y:top,width:width,rx:tx?8:0,class:tx?'tx-box':'fragment-box'});
+    group.appendChild(box);
+    item.operands.forEach(function(op,i){
+      var operand=el('g',{class:'operand'});
+      if(i>0) operand.appendChild(el('line',{x1:x,x2:right,y1:rowY,y2:rowY,class:'operand-divider'}));
+      var heading=el('text',{x:x+INSET+2,y:rowY+18,class:tx?'operand-heading tx-heading':'operand-heading'});
+      heading.textContent=tx?op[0]:((i===0?item.kind:'else')+' ['+op[0]+']');
+      operand.appendChild(heading);
+      rowY+=24;
+      drawSequence(operand,op[1],x+INSET,right-INSET);
+      rowY+=6;
+      group.appendChild(operand);
+    });
+    box.setAttribute('height',rowY-top);
+    parent.appendChild(group);
+    rowY+=10;
+  });
+}
+drawSequence(document.getElementById('sequence'),DATA.sequence,18,W-18);
+diagram.setAttribute('viewBox','0 0 '+W+' '+rowY);
+diagram.setAttribute('height',rowY);
+participants.forEach(function(p){lG.appendChild(el('line',{x1:p.x,y1:60,x2:p.x,y2:rowY-4,class:'lifeline'}));});
+
+function revealDetail(){
+  if(!window.matchMedia('(max-width:720px)').matches) return;
+  var detailTop=document.getElementById('detail').getBoundingClientRect().top;
+  var controls=document.querySelector('.controls').getBoundingClientRect();
+  if(detailTop<controls.bottom||detailTop+64>window.innerHeight){window.scrollBy(0,detailTop-controls.height-8);}
+}
+function phaseOf(key){return DATA.phases.filter(function(p){return p.key===key;})[0];}
+function phaseMeta(key){var p=phaseOf(key);return ['PHASE 0'+p.index+' · '+p.label,p.cls];}
+function renderList(){
+  var list=document.getElementById('stepList'); list.innerHTML='';
+  steps.forEach(function(s,i){
+    if(filter!=='all'&&s.phase!==filter) return;
+    var b=document.createElement('button'); b.className='step-item'+(i===current?' active':'');
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span><b></b><span></span></span>';
+    b.querySelector('b').textContent=s.title; b.querySelectorAll('span')[2].textContent=s.short+' · '+s.fromLabel+' → '+s.toLabel;
+    b.addEventListener('click',function(){setStep(i,true);});
+    list.appendChild(b);
+  });
+}
+function setStep(i,stopPlay){
+  if(stopPlay) stop();
+  current=Math.max(0,Math.min(steps.length-1,i));
+  var s=steps[current];
+  document.querySelectorAll('.step').forEach(function(g){
+    var gi=Number(g.dataset.i);
+    g.classList.toggle('active',gi===current);
+    g.classList.toggle('dim',filter!=='all'&&steps[gi].phase!==filter);
+  });
+  document.querySelectorAll('.participant').forEach(function(g,gi){g.classList.toggle('active',stepParticipants[current].has(participants[gi]));});
+  var pm=phaseMeta(s.phase);
+  var ph=document.getElementById('dPhase'); ph.textContent=pm[0]; ph.className='phase '+pm[1];
+  document.getElementById('dTitle').textContent=s.title;
+  document.getElementById('dDesc').textContent=s.desc;
+  document.getElementById('dCode').textContent=s.code;
+  document.getElementById('dFrom').textContent=s.fromLabel;
+  document.getElementById('dTo').textContent=s.toLabel;
+  document.getElementById('dEvidence').textContent=s.evidence;
+  document.getElementById('dRefs').innerHTML='근거 · analytics-platform@<code>'+REV.slice(0,7)+'</code> · ';
+  document.getElementById('dRefs').appendChild(document.createTextNode(s.refs));
+  document.getElementById('counter').textContent=(current+1)+' / '+steps.length;
+  document.getElementById('bar').style.width=((current+1)/steps.length*100)+'%';
+  renderList();
+  if(stopPlay) revealDetail();
+}
+function showParticipant(i){
+  stop();
+  var p=participants[i];
+  var ph=document.getElementById('dPhase'); ph.textContent='PARTICIPANT'; ph.className='phase p-1';
+  document.getElementById('dTitle').textContent=p.label;
+  document.getElementById('dDesc').textContent=p.desc;
+  document.getElementById('dCode').textContent='위치: 시퀀스 다이어그램 '+(i+1)+'번째 열';
+  document.getElementById('dFrom').textContent='—'; document.getElementById('dTo').textContent='—'; document.getElementById('dEvidence').textContent='—';
+  document.getElementById('dRefs').textContent='근거 · flow.mdx의 참여자 정의와 동일합니다.';
+  document.querySelectorAll('.participant').forEach(function(g,gi){g.classList.toggle('active',gi===i);});
+  revealDetail();
+}
+function goPhase(ph){
+  filter=ph;
+  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.filter===ph?'true':'false');});
+  var first=steps.findIndex(function(s){return s.phase===ph;});
+  setStep(first<0?0:first,true);
+}
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    filter=t.dataset.filter;
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+    if(filter==='all'){setStep(current,true);}else{goPhase(filter);}
+  });
+});
+function play(){
+  if(timer){stop();return;}
+  revealDetail();
+  document.getElementById('playBtn').textContent='⏸ 일시정지';
+  timer=setInterval(function(){
+    if(current>=steps.length-1){stop();return;}
+    setStep(current+1,false);
+    document.getElementById('playBtn').textContent='⏸ 일시정지';
+  },2100);
+}
+function stop(){if(timer){clearInterval(timer);timer=null;} document.getElementById('playBtn').textContent='▶ 재생';}
+document.getElementById('playBtn').addEventListener('click',play);
+document.getElementById('prevBtn').addEventListener('click',function(){setStep(current-1,true);});
+document.getElementById('nextBtn').addEventListener('click',function(){setStep(current+1,true);});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight') setStep(current+1,true);
+  if(e.key==='ArrowLeft') setStep(current-1,true);
+});
+setStep(0,false);
+
+</script>
+</body>
+</html>
