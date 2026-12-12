@@ -1,0 +1,122 @@
+{
+  "doc_id": "platform-foundation/permissions",
+  "bundle_id": "permissions",
+  "title": "권한 관련 변경 요약 (09f6a82 → 646e8b0)",
+  "status": "draft",
+  "source_revision": "646e8b0f2a4b355ab7f0e37481ba77e7c32d0881",
+  "sections": [
+    {
+      "heading": "커널 계약 문서 분할",
+      "claims": [
+        {
+          "text": "docs/contract/kernel.md에 본문으로 있던 §6.2 Scope와 권한 내용이 변경 후 해당 위치에서 빠졌습니다. 대신 kernel.md는 절 번호·제목·파일을 잇는 목차 표를 둡니다. 표는 §6.2를 kernel/06-03-scope-and-permission.md로 연결합니다.",
+          "source_refs": [
+            "kernel-scope-contract",
+            "kernel-297-305",
+            "kernel-297-309",
+            "kernel-297-311",
+            "kernel-305-311",
+            "kernel-ux-contract"
+          ]
+        },
+        {
+          "text": "§17 Permission-aware UX Contract(권한 없음과 데이터 없음의 구분, 보호된 커서 목록 규칙 등)도 kernel.md 본문에서 빠졌습니다. 목차 표는 이 절을 kernel/17-permission-aware-ux.md로 연결합니다.",
+          "source_refs": [
+            "kernel-ux-contract",
+            "kernel-632-648"
+          ]
+        },
+        {
+          "text": "메뉴 권한 합성 규칙(permission과 additionalPermissions의 AND 결합, menuPermissions(menu), createRegistry의 RegistryError 거부 조건)과 열린 메뉴 어휘 단락도 kernel.md의 기존 위치에서 빠졌습니다. 변경 후 이 자리에는 목차 표 머리줄만 있습니다.",
+          "source_refs": [
+            "kernel-menu-contract"
+          ]
+        },
+        {
+          "text": "목차 표는 §21.4 서버 몫(정책 Decided, ADR-0099)을 kernel/21-04-server-responsibility.md로 연결합니다.",
+          "source_refs": [
+            "kernel-ux-contract"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "ADR 링크 갱신",
+      "claims": [
+        {
+          "text": "ADR-0005의 §6.2 링크가 ../contract/kernel.md에서 ../contract/kernel/06-03-scope-and-permission.md로 바뀌었습니다.",
+          "source_refs": [
+            "adr-0005"
+          ]
+        },
+        {
+          "text": "ADR-0005의 ADR-0004 링크 표기가 `[ADR-0004](0004-…)`에서 `[ADR-0004])(0004-…))` 형태로 바뀌었습니다. 이 표기는 Markdown 링크 문법이 깨진 형태로 보입니다.",
+          "source_refs": [
+            "adr-0005"
+          ]
+        },
+        {
+          "text": "ADR-0176의 커널 계약 §21.4 링크가 kernel/21-04-server-responsibility.md로 바뀌었습니다.",
+          "source_refs": [
+            "space-approval-adr"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "permissions 모듈 AGENTS.md",
+      "claims": [
+        {
+          "text": "AGENTS.md 불변식 목록에서 PRM-01 항목이 삭제되었습니다. 이 항목은 명시적 deny 행이 역할로 충족될 capability를 explicit_deny(requestable: null)로 바꾸고, Admin 모듈 우회보다도 우선한다는 내용이었습니다. PRM-02 등 나머지 항목은 유지됩니다.",
+          "source_refs": [
+            "permissions-agents"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "개선 항목 메뉴 디스패치 기여",
+      "claims": [
+        {
+          "text": "improvementItemsContribution이 replayJudges를 추가로 반환합니다. 'improvement.item' 판정은 getItemReference(tx, actor.workspace_id, id)의 결과 존재 여부를 replayVisibility에 넘깁니다.",
+          "source_refs": [
+            "item-endpoints-112-117"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "server.ts 메뉴 레지스트리 조립",
+      "claims": [
+        {
+          "text": "createMenuDispatchRegistry에 개별 기여 함수를 나열하던 방식이 바뀌었습니다. 이제 builtInMenuContributions({...})의 결과를 펼쳐 넣습니다. 대상이었던 기여 함수는 homeNotices, logKnowledge, improvementItems, logLifecycle, logExplorer, logRules, investigation, eqv, logDatasets입니다.",
+          "source_refs": [
+            "server-1054-1092"
+          ]
+        },
+        {
+          "text": "builtInMenuContributions에는 다음 값이 전달됩니다: logExplorer, knowledgeLookup, ruleCoverage, attachmentPreview, notify, scopeResolver, entityLinks, importRunnerPool, log, applyBudgetMs/applyHooks, handoffSourceTotalMs, uploads, datasetSourceRead, datasetSourceOwnerAccess.",
+          "source_refs": [
+            "server-1054-1092"
+          ]
+        },
+        {
+          "text": "다음 부분은 변경되지 않았습니다: opts.menuDispatch 확장, scopeResolver·timeDomainAssertions 옵션, 이후 undeclaredMenuPermissions 경고 로직.",
+          "source_refs": [
+            "server-1054-1092"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "분할된 kernel/*.md 파일의 실제 내용은 제공되지 않았습니다. 따라서 §6.2·§17·메뉴 권한 합성 규칙이 원문 그대로 옮겨졌는지 확인할 수 없습니다.",
+    "메뉴 권한 합성(additionalPermissions AND) 단락이 어느 분할 파일로 옮겨졌는지, 또는 삭제되었는지 알 수 없습니다.",
+    "PRM-01 삭제가 문서 정리일 뿐인지, explicit deny 우선 동작 자체가 바뀌었는지는 check-service.ts 변경 내역이 없어 판단할 수 없습니다.",
+    "builtInMenuContributions의 정의가 제공되지 않았습니다. 따라서 다음을 확인할 수 없습니다: db·checkService를 어떻게 얻는지, 기존 기여 9종을 모두 같은 순서·의존성으로 포함하는지, investigation handoff의 roundIntake·draftIntake·sourceReadPort·sourceOwnerAccess 연결이 유지되는지.",
+    "replayJudges가 메뉴 디스패치의 어디에서 어떻게 호출되는지, 그리고 replayVisibility의 반환 형태는 제공된 소스로 확인할 수 없습니다.",
+    "ADR-0005의 깨진 ADR-0004 링크가 의도된 변경인지 알 수 없습니다.",
+    "이 변경들은 소스 기준 정리이며, 배포나 런타임 테스트로 검증되었는지는 알 수 없습니다."
+  ],
+  "review_required": true
+}
