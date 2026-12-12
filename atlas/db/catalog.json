@@ -1,6 +1,6 @@
 {
   "repository": "hjung3113/analytics-platform",
-  "revision": "35ba65bc33664cc5a0afa62c52a078baca09e3de",
+  "revision": "646e8b0f2a4b355ab7f0e37481ba77e7c32d0881",
   "schemas": [
     "core",
     "dashboard",
@@ -9325,8 +9325,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1185,
-              "end_line": 1185
+              "line": 1187,
+              "end_line": 1187
             },
             {
               "path": "apps/platform-api/src/modules/api-tokens/service.ts",
@@ -13707,8 +13707,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -19526,8 +19526,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -33996,8 +33996,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -51817,8 +51817,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -77878,7 +77878,8 @@
       ],
       "referenced_by": [],
       "migrations": [
-        "apps/platform-api/migrations/0113_gate_decision.sql"
+        "apps/platform-api/migrations/0113_gate_decision.sql",
+        "apps/platform-api/migrations/0179_project_open_round_stage_guard.sql"
       ],
       "unparsed": [
         {
@@ -84318,7 +84319,8 @@
         "apps/platform-api/migrations/0134_attempt_diagnostic.sql",
         "apps/platform-api/migrations/0171_vf_recommendation_erase.sql",
         "apps/platform-api/migrations/0175_round_log_files.sql",
-        "apps/platform-api/migrations/0177_round_log_file_deletion.sql"
+        "apps/platform-api/migrations/0177_round_log_file_deletion.sql",
+        "apps/platform-api/migrations/0179_project_open_round_stage_guard.sql"
       ],
       "unparsed": [
         {
@@ -131639,8 +131641,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1232,
-              "end_line": 1232
+              "line": 1234,
+              "end_line": 1234
             },
             {
               "path": "apps/platform-api/src/modules/attachments/service.ts",
@@ -144777,8 +144779,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -147399,8 +147401,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -147455,8 +147457,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -147511,8 +147513,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -147567,8 +147569,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -149146,8 +149148,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -149202,8 +149204,8 @@
             },
             {
               "path": "apps/platform-api/src/server.ts",
-              "line": 1292,
-              "end_line": 1300
+              "line": 1294,
+              "end_line": 1302
             },
             {
               "path": "apps/platform-api/src/modules/voc-clusters/service.ts",
@@ -149414,7 +149416,8 @@
     "apps/platform-api/migrations/0175_round_log_files.sql",
     "apps/platform-api/migrations/0176_worker_identity.sql",
     "apps/platform-api/migrations/0177_round_log_file_deletion.sql",
-    "apps/platform-api/migrations/0178_round_result_sent.sql"
+    "apps/platform-api/migrations/0178_round_result_sent.sql",
+    "apps/platform-api/migrations/0179_project_open_round_stage_guard.sql"
   ],
   "views": {
     "core.entity_links_app": {

@@ -2,12 +2,12 @@
 title: "2026-12-12 근거 변경 · server-data-database"
 status: draft
 source_repository: hjung3113/analytics-platform
-source_revision: 35ba65bc33664cc5a0afa62c52a078baca09e3de
+source_revision: 646e8b0f2a4b355ab7f0e37481ba77e7c32d0881
 ---
 
 ## 동기화 요약
 
-- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 09f6a82 → 35ba65b (커밋 25개)
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform 09f6a82 → 646e8b0 (커밋 31개)
 - **배치 결정** 발행 검토
 
 - **design&#45;system&#47;components** · 검토 필요
@@ -38,10 +38,10 @@ source_revision: 35ba65bc33664cc5a0afa62c52a078baca09e3de
   - 백엔드 · 변경 2 / 이동 1 / 그대로 11
   - 테스트 · 변경 0 / 이동 0 / 그대로 3
   - 프런트엔드 · 변경 1 / 이동 6 / 그대로 9
-- **features&#47;permission&#45;requests** · 영향 없음
+- **features&#47;permission&#45;requests** · 검토 필요
   - 기타 · 변경 0 / 이동 5 / 그대로 19
   - 데이터베이스 · 변경 0 / 이동 2 / 그대로 38
-  - 백엔드 · 변경 0 / 이동 10 / 그대로 268
+  - 백엔드 · 변경 2 / 이동 9 / 그대로 267
   - 테스트 · 변경 0 / 이동 0 / 그대로 1
   - 프런트엔드 · 변경 0 / 이동 0 / 그대로 73
 - **platform&#45;foundation&#47;permissions** · 검토 필요
@@ -58,12 +58,12 @@ source_revision: 35ba65bc33664cc5a0afa62c52a078baca09e3de
 - **features&#47;survey** · 검토 필요
   - 기타 · 변경 1 / 이동 2 / 그대로 27
   - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
-  - 백엔드 · 변경 0 / 이동 8 / 그대로 129
+  - 백엔드 · 변경 3 / 이동 5 / 그대로 129
   - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
-- **features&#47;task** · 영향 없음
+- **features&#47;task** · 검토 필요
   - 기타 · 변경 0 / 이동 4 / 그대로 17
   - 데이터베이스 · 변경 0 / 이동 3 / 그대로 41
-  - 백엔드 · 변경 0 / 이동 10 / 그대로 195
+  - 백엔드 · 변경 1 / 이동 9 / 그대로 195
   - 테스트 · 변경 0 / 이동 0 / 그대로 3
   - 프런트엔드 · 변경 0 / 이동 0 / 그대로 72
 - **features&#47;voc** · 검토 필요
@@ -75,6 +75,23 @@ source_revision: 35ba65bc33664cc5a0afa62c52a078baca09e3de
 
 ### 재검토할 페이지
 
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;components&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L484&#45;L538 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L480&#45;L534
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L560&#45;L566 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L556&#45;L564
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;erd&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L484&#45;L538 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L480&#45;L534
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L560&#45;L566 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L556&#45;L564
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L484&#45;L538 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L480&#45;L534
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L560&#45;L566 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L556&#45;L564
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;survey&#47;erd&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L487&#45;L543 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L483&#45;L539
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;survey&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L487&#45;L543 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L483&#45;L539
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;task&#47;erd&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L505&#45;L543 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L505&#45;L539
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;task&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L505&#45;L543 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L505&#45;L539
 - apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;components&#46;mdx · cited evidence changed
   - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L81
 - apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;flow&#46;mdx · cited evidence changed
@@ -104,22 +121,28 @@ source_revision: 35ba65bc33664cc5a0afa62c52a078baca09e3de
   - apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L55&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L57&#45;L81
 - apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;server&#45;connection&#47;steps&#46;mdx · cited evidence changed
   - apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L112&#45;L118 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;improvement&#45;items&#47;item&#45;endpoints&#46;ts&#35;L114&#45;L123
-  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1113&#45;L1126 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1112&#45;L1130
+  - apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1113&#45;L1126 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L1114&#45;L1132
   - docs&#47;adr&#47;0019&#45;menu&#45;query&#45;endpoint&#45;declaration&#46;md&#35;L3&#45;L15
   - docs&#47;adr&#47;0153&#45;upstream&#45;target&#45;routing&#45;and&#45;declared&#45;connectors&#46;md&#35;L3&#45;L17
   - docs&#47;contract&#47;components&#46;md&#35;L1132&#45;L1137 &#8594; docs&#47;contract&#47;components&#46;md&#35;L12&#45;L78
   - docs&#47;contract&#47;kernel&#46;md&#35;L81&#45;L101 &#8594; docs&#47;contract&#47;kernel&#46;md&#35;L10&#45;L10
   - docs&#47;contract&#47;platform&#45;ui&#45;contract&#46;md&#35;L9&#45;L16
   - docs&#47;integration&#47;http&#45;adapter&#45;contract&#46;md&#35;L191&#45;L202
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;assert&#95;voc&#95;triage · evidence changed in 09f6a82&#46;&#46;35ba65b
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;create&#95;operation · evidence changed in 09f6a82&#46;&#46;646e8b0
+  - trace&#45;server&#45;449&#45;503&#58; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L484&#45;L538 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L480&#45;L534
+  - trace&#45;server&#45;525&#45;531&#58; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L560&#45;L566 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L556&#45;L564
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;decision&#95;operation · evidence changed in 09f6a82&#46;&#46;646e8b0
+  - trace&#45;server&#45;449&#45;503&#58; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L484&#45;L538 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L480&#45;L534
+  - trace&#45;server&#45;525&#45;531&#58; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L560&#45;L566 &#8594; apps&#47;platform&#45;api&#47;src&#47;server&#46;ts&#35;L556&#45;L564
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;assert&#95;voc&#95;triage · evidence changed in 09f6a82&#46;&#46;646e8b0
   - trace&#45;idempotent&#45;command&#45;50&#45;77&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L77 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L82
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command · evidence changed in 09f6a82&#46;&#46;35ba65b
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command · evidence changed in 09f6a82&#46;&#46;646e8b0
   - voc&#45;trace&#45;flow&#45;erd&#45;236&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L76 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L81
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;lock&#95;recovery · evidence changed in 09f6a82&#46;&#46;35ba65b
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;lock&#95;recovery · evidence changed in 09f6a82&#46;&#46;646e8b0
   - voc&#45;trace&#45;flow&#45;erd&#45;289&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L50&#45;L61 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L52&#45;L64
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;idempotency&#95;store · evidence changed in 09f6a82&#46;&#46;35ba65b
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;idempotency&#95;store · evidence changed in 09f6a82&#46;&#46;646e8b0
   - trace&#45;idempotent&#45;command&#45;61&#45;75&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L61&#45;L75 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L64&#45;L80
-- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;update&#95;voc · evidence changed in 09f6a82&#46;&#46;35ba65b
+- atlas&#47;catalog&#47;voc&#46;json &#167; voc&#95;run&#95;idempotent&#95;command&#45;calls&#45;voc&#95;update&#95;voc · evidence changed in 09f6a82&#46;&#46;646e8b0
   - trace&#45;idempotent&#45;command&#45;61&#45;75&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L61&#45;L75 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;core&#47;idempotency&#47;idempotent&#45;command&#46;ts&#35;L64&#45;L80
 
 **담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
@@ -128,16 +151,16 @@ source_revision: 35ba65bc33664cc5a0afa62c52a078baca09e3de
 <summary>근거 상세와 검토 의견</summary>
 
 ## 변경된 근거와 관련 커밋
-- database&#45;inventory&#45;migrations 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1257&#46; 관련 커밋&#58; d9a0b44 feat&#40;&#35;3933&#41;&#58; 결과 보내기 서버&#183;SDK &#8212; result&#95;sent 사건 쓰기&#44; 작업 공간 resultSent&#44; toXlsx 공개 &#40;노드 g2a&#41; &#40;&#35;4025&#41; &#40;PR &#35;4025&#41; &#47; abebb86 feat&#40;&#35;3933&#41;&#58; 받은 로그 파일 목록&#183;삭제 &#8212; 감사된 보관본 삭제&#44; 재실행 대상 판정 &#40;노드 e1b&#41; &#40;&#35;4022&#41; &#40;PR &#35;4022&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="apps/platform-api/migrations/meta/_journal.json" lines="L6-L1257" /> <EvidenceStatus status="inferred" />
-- database&#45;01 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#46; 관련 커밋&#58; d9a0b44 feat&#40;&#35;3933&#41;&#58; 결과 보내기 서버&#183;SDK &#8212; result&#95;sent 사건 쓰기&#44; 작업 공간 resultSent&#44; toXlsx 공개 &#40;노드 g2a&#41; &#40;&#35;4025&#41; &#40;PR &#35;4025&#41; &#47; abebb86 feat&#40;&#35;3933&#41;&#58; 받은 로그 파일 목록&#183;삭제 &#8212; 감사된 보관본 삭제&#44; 재실행 대상 판정 &#40;노드 e1b&#41; &#40;&#35;4022&#41; &#40;PR &#35;4022&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="apps/platform-api/docs/04-database-and-migrations.md" /> <EvidenceStatus status="inferred" />
-- database&#45;10 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#46; 관련 커밋&#58; d9a0b44 feat&#40;&#35;3933&#41;&#58; 결과 보내기 서버&#183;SDK &#8212; result&#95;sent 사건 쓰기&#44; 작업 공간 resultSent&#44; toXlsx 공개 &#40;노드 g2a&#41; &#40;&#35;4025&#41; &#40;PR &#35;4025&#41; &#47; abebb86 feat&#40;&#35;3933&#41;&#58; 받은 로그 파일 목록&#183;삭제 &#8212; 감사된 보관본 삭제&#44; 재실행 대상 판정 &#40;노드 e1b&#41; &#40;&#35;4022&#41; &#40;PR &#35;4022&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="apps/platform-api/src/db/schema/log-lifecycle.ts" /> <EvidenceStatus status="inferred" />
-- database&#45;22 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;voc&#46;ts&#46; 관련 커밋&#58; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="apps/platform-api/src/db/schema/voc.ts" /> <EvidenceStatus status="inferred" />
-- database&#45;table&#45;log&#45;lifecycle&#45;execution&#45;attempt 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L349&#45;L404&#46; 관련 커밋&#58; d9a0b44 feat&#40;&#35;3933&#41;&#58; 결과 보내기 서버&#183;SDK &#8212; result&#95;sent 사건 쓰기&#44; 작업 공간 resultSent&#44; toXlsx 공개 &#40;노드 g2a&#41; &#40;&#35;4025&#41; &#40;PR &#35;4025&#41; &#47; abebb86 feat&#40;&#35;3933&#41;&#58; 받은 로그 파일 목록&#183;삭제 &#8212; 감사된 보관본 삭제&#44; 재실행 대상 판정 &#40;노드 e1b&#41; &#40;&#35;4022&#41; &#40;PR &#35;4022&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="apps/platform-api/src/db/schema/log-lifecycle.ts" lines="L349-L404" /> <EvidenceStatus status="inferred" />
-- database&#45;table&#45;voc&#45;voc&#45;attachments 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;voc&#46;ts&#35;L437&#45;L547&#46; 관련 커밋&#58; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="35ba65bc33664cc5a0afa62c52a078baca09e3de" path="apps/platform-api/src/db/schema/voc.ts" lines="L437-L547" /> <EvidenceStatus status="inferred" />
+- database&#45;inventory&#45;migrations 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;migrations&#47;meta&#47;&#95;journal&#46;json&#35;L6&#45;L1264&#46; 관련 커밋&#58; 646e8b0 fix&#40;&#35;4030&#41;&#58; 열린 차수가 있는 단계는 그 차수의 Gate만 넘긴다 &#8212; 서버&#183;DB 가드 &#40;&#35;4043&#41; &#40;PR &#35;4043&#41; &#47; d9a0b44 feat&#40;&#35;3933&#41;&#58; 결과 보내기 서버&#183;SDK &#8212; result&#95;sent 사건 쓰기&#44; 작업 공간 resultSent&#44; toXlsx 공개 &#40;노드 g2a&#41; &#40;&#35;4025&#41; &#40;PR &#35;4025&#41; &#47; abebb86 feat&#40;&#35;3933&#41;&#58; 받은 로그 파일 목록&#183;삭제 &#8212; 감사된 보관본 삭제&#44; 재실행 대상 판정 &#40;노드 e1b&#41; &#40;&#35;4022&#41; &#40;PR &#35;4022&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="apps/platform-api/migrations/meta/_journal.json" lines="L6-L1264" /> <EvidenceStatus status="inferred" />
+- database&#45;01 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;docs&#47;04&#45;database&#45;and&#45;migrations&#46;md&#46; 관련 커밋&#58; d9a0b44 feat&#40;&#35;3933&#41;&#58; 결과 보내기 서버&#183;SDK &#8212; result&#95;sent 사건 쓰기&#44; 작업 공간 resultSent&#44; toXlsx 공개 &#40;노드 g2a&#41; &#40;&#35;4025&#41; &#40;PR &#35;4025&#41; &#47; abebb86 feat&#40;&#35;3933&#41;&#58; 받은 로그 파일 목록&#183;삭제 &#8212; 감사된 보관본 삭제&#44; 재실행 대상 판정 &#40;노드 e1b&#41; &#40;&#35;4022&#41; &#40;PR &#35;4022&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; 63a1718 docs&#40;&#35;4007&#41;&#58; 계약 문서를 절 단위 20KB 이하 파일로 나누고 Storybook은 색인 순서로 읽음 &#40;B1&#41; &#40;&#35;4012&#41; &#40;PR &#35;4012&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="apps/platform-api/docs/04-database-and-migrations.md" /> <EvidenceStatus status="inferred" />
+- database&#45;10 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#46; 관련 커밋&#58; d9a0b44 feat&#40;&#35;3933&#41;&#58; 결과 보내기 서버&#183;SDK &#8212; result&#95;sent 사건 쓰기&#44; 작업 공간 resultSent&#44; toXlsx 공개 &#40;노드 g2a&#41; &#40;&#35;4025&#41; &#40;PR &#35;4025&#41; &#47; abebb86 feat&#40;&#35;3933&#41;&#58; 받은 로그 파일 목록&#183;삭제 &#8212; 감사된 보관본 삭제&#44; 재실행 대상 판정 &#40;노드 e1b&#41; &#40;&#35;4022&#41; &#40;PR &#35;4022&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="apps/platform-api/src/db/schema/log-lifecycle.ts" /> <EvidenceStatus status="inferred" />
+- database&#45;22 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;voc&#46;ts&#46; 관련 커밋&#58; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="apps/platform-api/src/db/schema/voc.ts" /> <EvidenceStatus status="inferred" />
+- database&#45;table&#45;log&#45;lifecycle&#45;execution&#45;attempt 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;log&#45;lifecycle&#46;ts&#35;L349&#45;L404&#46; 관련 커밋&#58; d9a0b44 feat&#40;&#35;3933&#41;&#58; 결과 보내기 서버&#183;SDK &#8212; result&#95;sent 사건 쓰기&#44; 작업 공간 resultSent&#44; toXlsx 공개 &#40;노드 g2a&#41; &#40;&#35;4025&#41; &#40;PR &#35;4025&#41; &#47; abebb86 feat&#40;&#35;3933&#41;&#58; 받은 로그 파일 목록&#183;삭제 &#8212; 감사된 보관본 삭제&#44; 재실행 대상 판정 &#40;노드 e1b&#41; &#40;&#35;4022&#41; &#40;PR &#35;4022&#41; &#47; 0e420e5 feat&#40;&#35;3933&#41;&#58; 작업자 식별&#183;lease 결합 차수 로그 읽기&#183;개발 건 작업 공간 읽기 &#40;노드 f&#41; &#40;&#35;4019&#41; &#40;PR &#35;4019&#41; &#47; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="apps/platform-api/src/db/schema/log-lifecycle.ts" lines="L349-L404" /> <EvidenceStatus status="inferred" />
+- database&#45;table&#45;voc&#45;voc&#45;attachments 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;db&#47;schema&#47;voc&#46;ts&#35;L437&#45;L547&#46; 관련 커밋&#58; 12c2208 feat&#40;&#35;3933&#41;&#58; 차수 로그 파일 &#8212; 올린 압축으로 차수 열기&#44; 단계 검사&#44; 감사된 내려받기 &#40;노드 e1a&#41; &#40;&#35;4011&#41; &#40;PR &#35;4011&#41; &#47; f619e52 feat&#40;&#35;3933&#41;&#58; 받은 로그 압축 업로드 &#8212; log&#45;archive 프로필과 제한된 압축 검사기 &#40;노드 d&#41; &#40;&#35;4003&#41; &#40;PR &#35;4003&#41; &#47; 7e53e99 feat&#40;&#35;3933&#41;&#58; 개발 건 자료 &#8212; 목록&#183;첨부&#183;삭제 서버와 mock &#40;노드 e2&#41; &#40;&#35;4002&#41; &#40;PR &#35;4002&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="apps/platform-api/src/db/schema/voc.ts" lines="L437-L547" /> <EvidenceStatus status="inferred" />
 
 ## 미확인
 - 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
-- Storybook 배포 관측 5f443ae &#183; 배치 35ba65b에서 재검증하지 않음
+- Storybook 배포 관측 5f443ae &#183; 배치 646e8b0에서 재검증하지 않음
 
 ## 모델 초안
 - 작성 안 함 (근거 입력 크기 제한 초과)
