@@ -2,10 +2,11 @@
 title: voc 스키마
 description: VOC 제보와 첨부, 댓글, 공개 소식을 저장하는 테이블
 full: true
-status: draft
+status: verified
 feature_bundle: database
 source_repository: hjung3113/analytics-platform
 source_revision: 646e8b0f2a4b355ab7f0e37481ba77e7c32d0881
+verified_at: 2026-12-12
 ---
 
 역할 설명은 고정 커밋 ` 646e8b0 `의 구현을 기준으로 합니다.
@@ -19,7 +20,7 @@ source_revision: 646e8b0f2a4b355ab7f0e37481ba77e7c32d0881
 - [후속 조치 없음 결정](#no_follow_up_decisions)
 - [공개 소식 검토 후보](#public_update_review_candidates)
 - [제보자 표시 상태 전환](#reporter_facing_status_transitions)
-- [VOC 첨부 파일](#voc_attachments)
+- [공용 첨부 파일](#voc_attachments)
 - [자동 묶음 모의 후보](#voc_cluster_autogen_shadow_candidates)
 - [묶음 제안 추가 건수](#voc_cluster_suggestion_admissions)
 - [대기 중인 묶음 제안 수](#voc_cluster_suggestion_counters)
@@ -69,7 +70,7 @@ erDiagram
     direction LR
     no_follow_up_decisions["후속 조치 없음 결정"]
     public_update_review_candidates["공개 소식 검토 후보"]
-    voc_attachments["VOC 첨부 파일"]
+    voc_attachments["공용 첨부 파일"]
     voc_cluster_autogen_shadow_candidates["자동 묶음 모의 후보"]
     voc_cluster_suggestions["VOC 묶음 제안"]
     voc_embeddings["VOC 임베딩"]
@@ -405,11 +406,11 @@ ALTER TABLE "voc"."reporter_facing_status_transitions"
 - [` 0010_slice3_voc_foundation.sql `](https://github.com/hjung3113/analytics-platform/blob/646e8b0f2a4b355ab7f0e37481ba77e7c32d0881/apps/platform-api/migrations/0010_slice3_voc_foundation.sql)
 - [` 0011_slice3_voc_integrity_followups.sql `](https://github.com/hjung3113/analytics-platform/blob/646e8b0f2a4b355ab7f0e37481ba77e7c32d0881/apps/platform-api/migrations/0011_slice3_voc_integrity_followups.sql)
 
-## VOC 첨부 파일 [#voc_attachments]
+## 공용 첨부 파일 [#voc_attachments]
 
 ` voc_attachments ` · [테이블 선언](https://github.com/hjung3113/analytics-platform/blob/646e8b0f2a4b355ab7f0e37481ba77e7c32d0881/apps/platform-api/src/db/schema/voc.ts#L437-L547)
 
-VOC 첨부 파일의 이름, 크기, 유형, 저장 키와 연결·보관 정보를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="apps/platform-api/src/db/schema/voc.ts" lines="L437-L547" />
+VOC, 검증 라운드·검증 이슈, 지식 항목, 로그 개발 프로젝트가 함께 쓰는 첨부 파일의 이름, 크기, 유형, 저장 키와 SHA-256, 업로드 프로필, 연결 대상(`parent_kind`, `parent_id`)과 보관·삭제 정보를 저장합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="apps/platform-api/src/db/schema/voc.ts" lines="L437-L547" />
 
 ### 열
 
