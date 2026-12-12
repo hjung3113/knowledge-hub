@@ -1,0 +1,67 @@
+{
+  "doc_id": "design-system/components",
+  "bundle_id": "components-pages-p1",
+  "title": "DetailDrawer 포커스 가능 여부 판정 함수 분리 및 계약 문서 구조 변경 요약",
+  "status": "draft",
+  "source_revision": "646e8b0f2a4b355ab7f0e37481ba77e7c32d0881",
+  "sections": [
+    {
+      "heading": "DetailDrawer: 포커스 가능 여부 판정 리팩터링",
+      "claims": [
+        {
+          "text": "이전에는 useLayoutEffect 안에서 매번 정의하던 지역 함수 `available`로 포커스 대상의 사용 가능 여부를 판정했다.",
+          "source_refs": [
+            "git-detaildrawer-l140-l150",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "새 리비전은 이 판정을 모듈 수준 함수 `canHoldFocus(element)`로 옮겼다. 조건은 이전과 같다. 요소가 DOM에 연결되어 있고, document.body가 아니며, `[hidden]`, `[inert]`, `[aria-hidden=\"true\"]`, `:disabled` 조상 안에 있지 않아야 한다.",
+          "source_refs": [
+            "git-detaildrawer-l32-l62",
+            "detail-drawer-props"
+          ]
+        },
+        {
+          "text": "restoreFocus는 이제 `canHoldFocus`를 사용한다. 순서는 이전과 같다: opener와 returnFocusRef 대상 → 닫기 버튼(destination.close) → openerFallback 또는 detailFocusFallback. detailFocusFallback에 넘기는 판정 함수도 `canHoldFocus`로 바뀌었다.",
+          "source_refs": [
+            "git-detaildrawer-l140-l150",
+            "detail-drawer-focus-lifecycle"
+          ]
+        },
+        {
+          "text": "인용된 발췌 범위에서 DetailDrawerProps 타입 정의는 바뀌지 않았다. 포커스 claim, 지연 복원(setTimeout 및 queueMicrotask), 의존성 배열 로직도 이전과 같다.",
+          "source_refs": [
+            "detail-drawer-props",
+            "detail-drawer-focus-lifecycle"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "계약 문서 인용 위치 변경",
+      "claims": [
+        {
+          "text": "platform-ui-contract.md의 이전 인용 줄은 다음 규칙이었다: Modal Dialog는 focus trap을 쓰고, 비모달 DetailDrawer는 §13 포커스 진입·복귀와 목록 이동을 허용한다. 새 리비전의 인용 위치(L48-L69)는 절 번호를 개별 파일에 연결하는 색인 표다. 이 표에는 §23–§30 등의 행과 '절마다 파일 하나, 20 KB 초과 시 분할' 안내가 들어 있다.",
+          "source_refs": [
+            "detail-drawer-nonmodal-focus-contract"
+          ]
+        },
+        {
+          "text": "components.md의 이전 인용 줄은 권한 차단 카드 동작을 설명했다. 내용은 description 생략 시 기본 설명 표시, pending의 role=\"status\" 사용, 페이지 게이트의 headingLevel={2}·announceBody 사용, 카드가 조회·판정·신청을 실행하지 않는다는 점이다. 새 리비전의 인용 위치(L10)는 절 색인 표의 머리글 행이다.",
+          "source_refs": [
+            "git-components-contract-l106"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "비모달 DetailDrawer 포커스 규칙(Modal focus trap 대비)이 새 리비전에서 별도 절 파일로 옮겨졌는지, 내용이 바뀌었는지, 삭제되었는지는 제공된 발췌로 확인할 수 없다.",
+    "PermissionBlockedPanel 카드 계약 설명(description 기본값, pending role=\"status\", headingLevel·announceBody 등)의 새 위치와 현재 내용은 제공된 발췌로 확인할 수 없다.",
+    "platform-ui-contract.md 색인에서 §23은 components/, §25는 layout/ 하위 경로를 가리키고 나머지는 platform-ui-contract/ 경로를 가리킨다. 이것이 의도된 구조인지, 링크가 유효한지는 확인할 수 없다.",
+    "canHoldFocus 분리가 런타임 동작을 바꾸지 않는다는 점은 코드 비교상 추정이다. 관련 테스트를 실행해 검증한 것은 아니다.",
+    "이 변경이 배포되었는지, 실제 환경에서 동작했는지는 소스만으로 알 수 없다."
+  ],
+  "review_required": true
+}
