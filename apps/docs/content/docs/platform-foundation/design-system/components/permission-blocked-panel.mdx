@@ -1,10 +1,11 @@
 ---
 title: PermissionBlockedPanel
 description: 권한 부족으로 내용을 볼 수 없을 때 패널 또는 중앙 카드 형태로 상태와 요청 경로를 표시하는 컴포넌트
-status: draft
+status: verified
 feature_bundle: components-pages
 source_repository: hjung3113/analytics-platform
 source_revision: 646e8b0f2a4b355ab7f0e37481ba77e7c32d0881
+verified_at: '2026-12-12'
 ---
 
 ## 용도와 Finding 화면에서의 사용
@@ -35,7 +36,7 @@ Finding 화면에서는 상세 패널과 목록 게이트 양쪽에서 사용됩
 
 ## 접근성과 동작 참고
 
-- **제목 계층과 장식 아이콘:** `headingLevel`(`2 | 3 | 4`, 기본 `4`)로 `category` 제목의 헤딩 수준을 맞추고 상태 아이콘은 `aria-hidden`으로 숨깁니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L108-L134" status="verified" /> 페이지 게이트로 쓸 때는 `headingLevel={2}`와 `announceBody` 사용이 계약으로 명시돼 있습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="docs/contract/components.md" lines="L10" status="unknown" />
+- **제목 계층과 장식 아이콘:** `headingLevel`(`2 | 3 | 4`, 기본 `4`)로 `category` 제목의 헤딩 수준을 맞추고 상태 아이콘은 `aria-hidden`으로 숨깁니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L108-L134" status="verified" /> 페이지 게이트로 쓸 때는 `headingLevel={2}`와 `announceBody` 사용이 계약으로 명시돼 있습니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="docs/contract/components/13-07-permissionblockedpanel.md" lines="L7-L7" />
 - **버튼을 제외한 본문 라이브 리전:** 카드 레이아웃에서 `announceBody`가 참이거나 `requestStatus === 'pending'`이면 본문 `<p>`에만 `role="status"`를 부여해 액션 버튼이 라이브 리전에 들어가지 않도록 분리합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L19-L20" status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L113" status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="packages/sdk/ui/src/permissions/__tests__/PermissionBlockedPanel.test.tsx" lines="L296-L314" status="verified" />
 - **레이아웃별 슬롯 격리:** `layout="panel"`에서는 `exitAction`, `missing`, `requiredRole`, `requestStatus`를 렌더링하지 않으며 `decisionId`가 있을 때만 하단 감사 문구를 표시합니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="packages/sdk/ui/src/permissions/PermissionBlockedPanel.tsx" lines="L145-L197" status="verified" /> <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="packages/sdk/ui/src/permissions/__tests__/PermissionBlockedPanel.test.tsx" lines="L218-L301" status="verified" />
 

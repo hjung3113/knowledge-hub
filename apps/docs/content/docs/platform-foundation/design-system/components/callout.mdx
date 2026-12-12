@@ -1,10 +1,11 @@
 ---
 title: Callout
 description: 상세 패널과 카드 안에서 톤, 제목, 아이콘, 동작 버튼을 담는 알림 상자
-status: draft
+status: verified
 feature_bundle: components-pages
 source_repository: hjung3113/analytics-platform
 source_revision: 646e8b0f2a4b355ab7f0e37481ba77e7c32d0881
+verified_at: '2026-12-12'
 ---
 
 ## 용도와 Finding 화면에서의 사용
@@ -26,7 +27,7 @@ Finding 화면에서는 담당자 지정 오류와 권한 요청 충돌 안내�
 
 <StoryList title="표시/Callout" />
 
-- **Default (`표시-callout--default`):** `tone="amber"`와 제목(`"측정값 일부 누락"`), 본문을 담은 기본 경고 알림 상자를 보여 줍니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L9-L22" status="unknown" /> <SourceRef kind="storybook" storyId="표시-callout--default" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" batchRev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" />
+- **Default (`표시-callout--default`):** `tone="amber"`와 제목(`"측정값 일부 누락"`), 본문을 담은 기본 경고 알림 상자를 보여 줍니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L9-L22" status="verified" /> <SourceRef kind="storybook" storyId="표시-callout--default" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" batchRev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" />
 - **Tones (`표시-callout--tones`):** `amber`, `red`, `blue`, `cyan`, `emerald` 다섯 가지 톤을 세로로 나열해 배경과 인셋 링 대비를 보여 줍니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L24-L28" status="verified" /> <SourceRef kind="storybook" storyId="표시-callout--tones" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" batchRev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" />
 - **WithAction (`표시-callout--with-action`):** `tone="red"` 알림 아래에 `action` 슬롯으로 보조 버튼(`알람 이력`)을 배치한 형태를 보여 줍니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L30-L32" status="verified" /> <SourceRef kind="storybook" storyId="표시-callout--with-action" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" batchRev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" />
 - **Compact (`표시-callout--compact`):** `tone="blue"`, `title={undefined}`, `size="compact"`로 카드 안의 얇은 한 줄 알림을 보여 줍니다. <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" path="tooling/storybook/src/display/Callout.stories.tsx" lines="L34-L35" status="verified" /> <SourceRef kind="storybook" storyId="표시-callout--compact" rev="5f443aeff4ab5bba800ba19374b51366f81b370d" status="verified" batchRev="646e8b0f2a4b355ab7f0e37481ba77e7c32d0881" />
