@@ -1,0 +1,73 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "auth-boundary"
+      ],
+      "note": "첫 매개변수 타입이 `CheckService`에서 `Pick<CheckService, 'checkCapability'>`로 바뀌어, 호환되는 시그니처의 `checkCapability` 메서드만 구현한 객체도 전달할 수 있습니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:40bf5f6f0c4b7b238d6e4b6499940d38332d4a93f70625b112fe782bc3662090",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "auth-boundary"
+      ],
+      "note": "비교한 범위에서 `checkFindingRead`의 매개변수 타입은 여전히 `CheckService`이며, 타입 변경은 `checkFindingManage`에만 나타납니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:40bf5f6f0c4b7b238d6e4b6499940d38332d4a93f70625b112fe782bc3662090",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "auth-boundary"
+      ],
+      "note": "변경 전후 모두 `admin`을 먼저 허용하고, 그 외에는 `requireElevatedRole`이 참일 때 `developer`가 아닌 역할을 `no_grant`로 거부합니다. 나머지는 두 범위 ID와 함께 `finding.manage` 검사를 위임합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:40bf5f6f0c4b7b238d6e4b6499940d38332d4a93f70625b112fe782bc3662090",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "auth-boundary"
+      ],
+      "note": "열거된 다섯 함수의 선언과 본문은 인용 범위에서 변경 전후 동일합니다.",
+      "doc_id": "features/finding",
+      "bundle_id": "finding-p1",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:40bf5f6f0c4b7b238d6e4b6499940d38332d4a93f70625b112fe782bc3662090",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": []
+}

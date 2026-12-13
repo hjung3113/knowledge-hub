@@ -1,0 +1,61 @@
+{
+  "doc_id": "guides/menu-composition",
+  "bundle_id": "menu-guide",
+  "title": "Log Dev 대기열 메뉴 구성 규칙 변경 요약",
+  "status": "draft",
+  "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+  "sections": [
+    {
+      "heading": "변경 사항",
+      "claims": [
+        {
+          "text": "이전 문서에서는 어셈블리가 대기열 아래에 검증 요청과 결함 큐만 묶고, 개인 VF 큐(`log-my-queue`)는 시작 보드의 리뷰 액션 목적지로 남아 있다고 기술했습니다.",
+          "source_refs": [
+            "guide-062",
+            "kh161-log-dev-agents-md-3-5"
+          ]
+        },
+        {
+          "text": "새 문서에서는 어셈블리가 대기열 아래에 권한 게이트가 적용된 VF 리뷰 큐(`log-my-queue`), 검증 요청, 결함 순으로 배치한다고 기술합니다.",
+          "source_refs": [
+            "guide-062",
+            "kh161-log-dev-agents-md-3-5"
+          ]
+        },
+        {
+          "text": "'개인 VF 큐가 보드 리뷰 액션의 목적지로 남는다'는 문장은 새 문서에서 삭제되었습니다.",
+          "source_refs": [
+            "guide-062",
+            "kh161-log-dev-agents-md-3-5"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "유지된 규칙",
+      "claims": [
+        {
+          "text": "Log Dev 공간은 계속 `log-start-board`로 열리며, 계획된 메뉴는 별도의 화면 요청이 필요합니다.",
+          "source_refs": [
+            "guide-062",
+            "kh161-log-dev-agents-md-3-5"
+          ]
+        },
+        {
+          "text": "menus/log-dev는 샘플이 아닌 제품으로서 이슈와 문서가 정한 범위까지 기능을 구현하며, 범용 조각은 여전히 루트 승격 규칙에 따라 SDK로 이동합니다.",
+          "source_refs": [
+            "guide-062",
+            "kh161-log-dev-agents-md-3-5"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`log-my-queue`의 권한 게이트에 사용되는 구체적인 권한 키나 동작은 변경된 발췌에 나타나지 않습니다.",
+    "실제 어셈블리 코드(예: apps/platform-web/src/menus.ts)가 이 순서로 변경되었는지는 제공된 변경 발췌만으로 확인할 수 없습니다.",
+    "시작 보드의 리뷰 액션이 여전히 `log-my-queue`로 이동하는지는 새 문서에 명시되어 있지 않습니다.",
+    "이 변경이 배포되었거나 런타임 테스트로 검증되었는지는 소스만으로 알 수 없습니다."
+  ],
+  "review_required": true
+}

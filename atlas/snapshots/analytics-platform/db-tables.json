@@ -2,7 +2,7 @@
   "snapshot": {
     "kind": "db_schema",
     "repository": "hjung3113/analytics-platform",
-    "revision": "d0ea7e5c1ff7cf07e7c91ded42a5d440f33c6d6a",
+    "revision": "171f35caaa832652635e5b6a814a2c6e73813432",
     "locator": "apps/platform-api/src/db/schema",
     "extraction": "regex over drizzle pgSchema(...).table('name', ...) declarations; views, enums and migration-only objects are not included",
     "entry_count": 182

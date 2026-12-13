@@ -1,81 +1,38 @@
 {
   "doc_id": "features/permission-requests",
   "bundle_id": "permission-requests-p1",
-  "title": "권한 요청: 범위 후보 기반 검증과 rate limit 세션 키 분리 변경 요약",
+  "title": "권한 요청: checkFindingManage 시그니처 변경 요약",
   "status": "draft",
-  "source_revision": "d0ea7e5c1ff7cf07e7c91ded42a5d440f33c6d6a",
+  "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
   "sections": [
     {
-      "heading": "서버 rate limit 키 생성",
+      "heading": "변경 내용",
       "claims": [
         {
-          "text": "쿠키 세션으로 actor 키를 정하는 로직이 별도 함수 `sessionActorKey(req)`로 분리되었다. `actorAwareKeyGenerator`는 Bearer 값이 없을 때 이 함수를 호출한다. Bearer 처리와 세션 키 형식(`<workspace_id>:<actor_id>`, 실패 시 `req.ip`)은 base와 같은 형태로 유지된다.",
+          "text": "checkFindingManage의 첫 번째 매개변수 checkService 타입이 CheckService 전체에서 Pick<CheckService, 'checkCapability'>로 좁혀졌습니다. 호출 측은 checkCapability 메서드만 가진 객체를 전달할 수 있습니다.",
           "source_refs": [
-            "trace-server-449-503"
+            "permreq-components-authorization-80-99"
           ]
         },
         {
-          "text": "base의 `resolveRateLimitActorKey` 래퍼가 제거되었다. 이제 `actorAwareKeyGenerator`가 Bearer 분기와 세션 분기를 직접 수행한다.",
+          "text": "함수 본문 동작은 변경되지 않았습니다. role_level이 'admin'이면 { allow: true, via: 'role' }을 반환하고, policy.requireElevatedRole이 참이면서 role_level이 'developer'가 아니면 findingRoleDenied를 반환하며, 그 외에는 'finding.manage' capability를 workspace_id와 managed_system_id 범위로 checkCapability에 위임합니다.",
           "source_refs": [
-            "trace-server-449-503"
+            "permreq-components-authorization-80-99"
           ]
         },
         {
-          "text": "`rateLimitConfig` 데코레이터에서 `buildRateLimitTiers`에 두 번째 인자가 추가되었다. 이 인자는 Authorization Bearer 값이 없으면 `sessionActorKey(req)`를, 있으면 `req.ip`를 반환하는 비동기 함수다.",
+          "text": "options 매개변수 타입(Parameters<CheckService['checkCapability']>[3])과 반환 타입 Promise<Decision>은 그대로입니다.",
           "source_refs": [
-            "trace-server-525-531"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "권한 요청 폼의 범위(site/site_room) 검증",
-      "claims": [
-        {
-          "text": "`NewRequestForm`이 `usePermissionScopeCandidates(isScope)`로 범위 후보를 조회한다. 범위 대상 검증은 `scopeTargetMissing`에서 `evaluateScopeTarget(scopeCandidates, {kind, site, room}, 'request')`로 바뀌었다.",
-          "source_refs": [
-            "permreq-components-permissionrequestsscreen-141-332",
-            "permreq-components-permissionrequestsscreen-273-301"
-          ]
-        },
-        {
-          "text": "site/room 검증 메시지의 출처가 바뀌었다. 기존에는 고정 문구 `PERMISSION_SCOPE_COPY.siteMissing`/`roomMissing`을 썼고, 이제 `scopeState.kind`가 `missing-site`/`missing-room`일 때 `scopeState.notice`를 사용한다.",
-          "source_refs": [
-            "permreq-components-permissionrequestsscreen-273-301"
-          ]
-        },
-        {
-          "text": "`scopeState.kind`가 `loading`, `error`, `no-sites`, `no-rooms` 중 하나이면 `scopeUnavailable`로 판정한다. 이 경우 사유(reason) 미입력 검증 메시지를 표시하지 않는다.",
-          "source_refs": [
-            "permreq-components-permissionrequestsscreen-273-301"
-          ]
-        },
-        {
-          "text": "제출 비활성 사유는 다음 우선순위로 정해진다. 건수 초과(overLimit)이면 `limitMessageId`를 참조한다. 그다음 `scopeUnavailable`이면 `describedBy: 'permission-request-scope-status'`를 쓴다. 둘 다 아니면 첫 번째 검증 메시지를 쓴다.",
-          "source_refs": [
-            "permreq-components-permissionrequestsscreen-141-332"
-          ]
-        }
-      ]
-    },
-    {
-      "heading": "웹 메뉴 구성",
-      "claims": [
-        {
-          "text": "`apps/platform-web/src/menus.ts`의 메뉴 목록에서 `logModels` 다음에 `logMyWork` 항목이 추가되었다.",
-          "source_refs": [
-            "permreq-components-menus-135-147"
+            "permreq-components-authorization-80-99"
           ]
         }
       ]
     }
   ],
   "unknowns": [
-    "`buildRateLimitTiers`의 두 번째 인자가 어떤 tier에서 어떻게 쓰이는지, 그리고 세션 요청의 rate limit 동작이 실제로 바뀌는지는 제공된 소스로 확인할 수 없다.",
-    "`usePermissionScopeCandidates`와 `evaluateScopeTarget`의 구현, 반환 상태 종류 전체, `notice` 문구 내용은 제공되지 않았다.",
-    "id가 `permission-request-scope-status`인 요소가 폼에 실제로 렌더링되는지는 변경 발췌에서 확인되지 않는다.",
-    "`logMyWork` 메뉴의 내용(라우트, 권한 요구사항)과 권한 요청 기능과의 관련성은 알 수 없다.",
-    "이 변경들이 배포되었거나 런타임 테스트로 검증되었는지는 소스만으로 판단할 수 없다."
+    "이 타입 축소가 기존 호출 지점이나 테스트(예: 목 객체 사용)에 어떤 영향을 주는지는 제공된 발췌만으로 확인할 수 없습니다.",
+    "이 변경이 권한 요청(permission-requests) 기능 문서의 다른 동작과 어떤 관련이 있는지는 변경된 소스에서 확인되지 않습니다.",
+    "주석에 언급된 CAPABILITY_META의 adminModuleBypass: 'always' 선언 및 issue #372 관련 검사 라우트와의 일관성 여부는 제공된 소스로 검증되지 않았습니다."
   ],
   "review_required": true
 }

@@ -2,7 +2,7 @@
   "snapshot": {
     "kind": "api_routes",
     "repository": "hjung3113/analytics-platform",
-    "revision": "d0ea7e5c1ff7cf07e7c91ded42a5d440f33c6d6a",
+    "revision": "171f35caaa832652635e5b6a814a2c6e73813432",
     "locator": "apps/platform-api/src/modules",
     "extraction": "Fastify route registrations (app.route and method shorthand) across apps/platform-api/src/modules/**",
     "entry_count": 234,
@@ -62,17 +62,17 @@
       "method": "GET",
       "path": "/actors",
       "file": "apps/platform-api/src/modules/auth/list-actors-routes.ts",
-      "start_line": 64,
-      "end_line": 99,
-      "locator": "apps/platform-api/src/modules/auth/list-actors-routes.ts#L64-L99"
+      "start_line": 72,
+      "end_line": 113,
+      "locator": "apps/platform-api/src/modules/auth/list-actors-routes.ts#L72-L113"
     },
     {
       "method": "GET",
       "path": "/actors/resolve",
       "file": "apps/platform-api/src/modules/auth/list-actors-routes.ts",
-      "start_line": 101,
-      "end_line": 138,
-      "locator": "apps/platform-api/src/modules/auth/list-actors-routes.ts#L101-L138"
+      "start_line": 115,
+      "end_line": 152,
+      "locator": "apps/platform-api/src/modules/auth/list-actors-routes.ts#L115-L152"
     },
     {
       "method": "GET",

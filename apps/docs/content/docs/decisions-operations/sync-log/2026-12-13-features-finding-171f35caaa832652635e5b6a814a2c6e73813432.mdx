@@ -1,0 +1,218 @@
+---
+title: "2026-12-13 근거 변경 · features-finding"
+status: draft
+source_repository: hjung3113/analytics-platform
+source_revision: 171f35caaa832652635e5b6a814a2c6e73813432
+---
+
+## 동기화 요약
+
+- **플랫폼 검사 범위** hjung3113&#47;analytics&#45;platform d0ea7e5 → 171f35c (커밋 8개)
+- **배치 결정** 발행 검토
+
+- **design&#45;system&#47;components** · 영향 없음
+  - Storybook · 변경 0 / 이동 0 / 그대로 43
+  - 기타 · 변경 0 / 이동 0 / 그대로 69
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 94
+- **data&#45;apis** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 1
+- **server&#45;data&#47;database** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 8
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 130
+  - 백엔드 · 변경 0 / 이동 0 / 그대로 15
+- **features&#47;finding** · 검토 필요
+  - API · 변경 0 / 이동 0 / 그대로 3
+  - Storybook · 변경 0 / 이동 0 / 그대로 2
+  - 기타 · 변경 0 / 이동 0 / 그대로 24
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 42
+  - 백엔드 · 변경 1 / 이동 2 / 그대로 63
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 1 / 그대로 28
+- **getting&#45;started&#47;glossary** · 검토 필요
+  - 기타 · 변경 1 / 이동 0 / 그대로 0
+- **learn** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 27
+- **guides&#47;menu&#45;composition** · 검토 필요
+  - 기타 · 변경 2 / 이동 0 / 그대로 274
+  - 백엔드 · 변경 0 / 이동 2 / 그대로 15
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 2 / 그대로 20
+- **features&#47;permission&#45;requests** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 24
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 40
+  - 백엔드 · 변경 1 / 이동 16 / 그대로 261
+  - 테스트 · 변경 0 / 이동 0 / 그대로 1
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 76
+- **platform&#45;foundation&#47;permissions** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 74
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 35
+  - 백엔드 · 변경 3 / 이동 21 / 그대로 111
+  - 프런트엔드 · 변경 0 / 이동 1 / 그대로 35
+- **server&#45;data&#47;server&#45;connection** · 영향 없음
+  - API · 변경 0 / 이동 0 / 그대로 1
+  - 기타 · 변경 0 / 이동 0 / 그대로 82
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 6
+  - 백엔드 · 변경 0 / 이동 3 / 그대로 57
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 9
+- **features&#47;survey** · 영향 없음
+  - 기타 · 변경 0 / 이동 0 / 그대로 30
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 45
+  - 백엔드 · 변경 0 / 이동 11 / 그대로 126
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 48
+- **features&#47;task** · 검토 필요
+  - 기타 · 변경 0 / 이동 4 / 그대로 17
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 44
+  - 백엔드 · 변경 2 / 이동 42 / 그대로 161
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 2 / 이동 3 / 그대로 67
+- **features&#47;voc** · 검토 필요
+  - 기타 · 변경 0 / 이동 0 / 그대로 26
+  - 데이터베이스 · 변경 0 / 이동 0 / 그대로 59
+  - 백엔드 · 변경 1 / 이동 10 / 그대로 222
+  - 테스트 · 변경 0 / 이동 0 / 그대로 3
+  - 프런트엔드 · 변경 0 / 이동 0 / 그대로 60
+
+### 재검토할 페이지
+
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;finding&#47;components&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;finding&#95;authorization
+  - LikeC4 platform&#47;finding&#95;authorization &#183; platform&#46;platform&#95;api&#46;finding&#95;auth &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;d0ea7e5c1ff7cf07e7c91ded42a5d440f33c6d6a&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L19&#45;L99 &#8594; LikeC4 platform&#47;finding&#95;authorization &#183; platform&#46;platform&#95;api&#46;finding&#95;auth &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;171f35caaa832652635e5b6a814a2c6e73813432&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L19&#45;L99
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L19&#45;L99
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;finding&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L19&#45;L99
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;components&#46;mdx · citation could not be resolved
+  - LikeC4 platform&#47;permreq&#95;frontend&#95;create &#183; platform&#46;platform&#95;web&#46;permreq&#46;permreq&#95;create&#95;form &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;09f6a82ddbbe8fa910cf083625c3136ac929d1f4&#47;packages&#47;feature&#47;screens&#47;src&#47;features&#47;home&#47;permission&#45;requests&#47;PermissionRequestsScreen&#46;tsx&#35;L128&#45;L409
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;permission&#45;requests&#47;components&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;permreq&#95;source&#95;metadata
+  - LikeC4 platform&#47;permreq&#95;source&#95;metadata &#183; platform&#46;platform&#95;api&#46;task&#95;check&#95;manage &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;d0ea7e5c1ff7cf07e7c91ded42a5d440f33c6d6a&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99 &#8594; LikeC4 platform&#47;permreq&#95;source&#95;metadata &#183; platform&#46;platform&#95;api&#46;task&#95;check&#95;manage &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;171f35caaa832652635e5b6a814a2c6e73813432&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;task&#47;components&#46;mdx · cited evidence changed
+  - LikeC4 platform&#47;task&#95;authorization
+  - LikeC4 platform&#47;task&#95;authorization &#183; platform&#46;platform&#95;api&#46;task&#95;check&#95;manage &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;d0ea7e5c1ff7cf07e7c91ded42a5d440f33c6d6a&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99 &#8594; LikeC4 platform&#47;task&#95;authorization &#183; platform&#46;platform&#95;api&#46;task&#95;check&#95;manage &#183; https&#8288;&#58;&#47;&#47;github&#46;com&#47;hjung3113&#47;analytics&#45;platform&#47;blob&#47;171f35caaa832652635e5b6a814a2c6e73813432&#47;apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;task&#47;flow&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;task&#47;trace&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+- apps&#47;docs&#47;content&#47;docs&#47;features&#47;voc&#47;overview&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L98
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;index&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · cited evidence changed
+  - GLOSSARY&#46;md&#35;L87
+- apps&#47;docs&#47;content&#47;docs&#47;getting&#45;started&#47;glossary&#47;log&#45;dev&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;guides&#47;log&#45;dev&#45;walkthrough&#46;mdx · cited evidence changed
+  - menus&#47;log&#45;dev&#47;AGENTS&#46;md&#35;L3&#45;L5
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;checks&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L62&#45;L99
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;index&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L62&#45;L98
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;menu&#45;declaration&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L62&#45;L98
+- apps&#47;docs&#47;content&#47;docs&#47;platform&#45;foundation&#47;permissions&#47;model&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L62&#45;L98
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;auth&#47;list&#45;actors&#45;routes&#46;ts&#35;L64&#45;L99 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;auth&#47;list&#45;actors&#45;routes&#46;ts&#35;L72&#45;L113
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;auth&#47;list&#45;actors&#45;routes&#46;ts&#35;L72&#45;L113
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;auth&#47;list&#45;actors&#45;routes&#46;ts&#35;L85&#45;L85 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;auth&#47;list&#45;actors&#45;routes&#46;ts&#35;L83&#45;L103
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;auth&#47;list&#45;actors&#45;routes&#46;ts&#35;L92&#45;L92
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;managed&#45;systems&#47;repo&#46;ts&#35;L62&#45;L72
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;managed&#45;systems&#47;repo&#46;ts&#35;L67&#45;L70
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L213&#45;L343 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L213&#45;L348
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;assignee&#45;candidates&#46;ts&#35;L10&#45;L39
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;assignee&#45;candidates&#46;ts&#35;L11&#45;L38
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;responsibility&#46;ts&#35;L29&#45;L151 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;responsibility&#46;ts&#35;L49&#45;L166
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;responsibility&#46;ts&#35;L44&#45;L70 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;responsibility&#46;ts&#35;L64&#45;L85
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1309 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1308
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L771 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L770
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L770 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L769
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L608&#45;L762 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L608&#45;L761
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;core&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;finding&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1309 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1308
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L771 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L770
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L770 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L769
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L608&#45;L762 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L608&#45;L761
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;permission&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;auth&#47;list&#45;actors&#45;routes&#46;ts&#35;L72&#45;L113
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L213&#45;L343 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L213&#45;L348
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L213&#45;L348
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L217&#45;L219
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L221&#45;L244
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L279&#45;L327 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L279&#45;L332
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L279&#45;L332
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L419&#45;L453
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L429&#45;L429
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L440&#45;L440
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L459&#45;L530
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L478&#45;L478
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;permissions&#47;check&#45;service&#46;ts&#35;L494&#45;L494
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;assignee&#45;candidates&#46;ts&#35;L10&#45;L39
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;assignee&#45;candidates&#46;ts&#35;L11&#45;L38
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;responsibility&#46;ts&#35;L14&#45;L21
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1309 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1308
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L771 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L770
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L770 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L769
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;permission&#46;mdx · published claim text changed
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;task&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1309 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1308
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L771 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L770
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L770 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L769
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L608&#45;L762 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L608&#45;L761
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;task&#95;request&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1309 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1308
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L771 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L594&#45;L770
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L770 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L601&#45;L769
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L608&#45;L762 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L608&#45;L761
+- apps&#47;docs&#47;content&#47;docs&#47;server&#45;data&#47;database&#47;voc&#46;mdx · cited evidence changed
+  - apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1309 &#8594; apps&#47;platform&#45;api&#47;src&#47;modules&#47;tasks&#47;service&#46;ts&#35;L375&#45;L1308
+- atlas&#47;catalog&#47;finding&#46;json &#167; finding&#95;auth · evidence changed in d0ea7e5&#46;&#46;171f35c
+  - auth&#45;boundary&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L19&#45;L99
+- atlas&#47;catalog&#47;finding&#46;json &#167; finding&#95;auth&#45;calls&#45;permission&#95;check · evidence changed in d0ea7e5&#46;&#46;171f35c
+  - auth&#45;boundary&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L19&#45;L99
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; permreq&#95;task&#95;check&#95;manage&#45;calls&#45;permission&#95;check · evidence changed in d0ea7e5&#46;&#46;171f35c
+  - permreq&#45;components&#45;authorization&#45;80&#45;99&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+- atlas&#47;catalog&#47;permission&#45;requests&#46;json &#167; task&#95;check&#95;manage · evidence changed in d0ea7e5&#46;&#46;171f35c
+  - permreq&#45;components&#45;authorization&#45;80&#45;99&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+- atlas&#47;catalog&#47;task&#46;json &#167; task&#95;check&#95;manage · evidence changed in d0ea7e5&#46;&#46;171f35c
+  - finding&#45;auth&#45;80&#45;99&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+- atlas&#47;catalog&#47;task&#46;json &#167; task&#95;check&#95;manage&#45;calls&#45;permission&#95;check · evidence changed in d0ea7e5&#46;&#46;171f35c
+  - finding&#45;auth&#45;80&#45;99&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L80&#45;L99
+
+**담당자가 할 일** 검토 필요 문서의 설명을 새 근거와 대조하고 필요한 수정 사항을 반영한 뒤 PR을 검토하세요.
+
+<details>
+<summary>근거 상세와 검토 의견</summary>
+
+## 변경된 근거와 관련 커밋
+- auth&#45;boundary 근거가 변경되었습니다&#46; 새 위치&#58; apps&#47;platform&#45;api&#47;src&#47;modules&#47;findings&#47;authorization&#46;ts&#35;L19&#45;L99&#46; 관련 커밋&#58; 95e18f1 fix&#40;&#35;4035&#41;&#58; Task 담당자 후보에 대상 시스템에서 지정할 수 있는 사람만 보임 &#40;&#35;4096&#41; &#40;PR &#35;4096&#41;&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="171f35caaa832652635e5b6a814a2c6e73813432" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L19-L99" /> <EvidenceStatus status="inferred" />
+
+## 미확인
+- 큐레이션 문서의 설명이 새 근거와 일치하는지 검토가 필요합니다&#46;
+- Storybook 배포 관측 5f443ae &#183; 배치 171f35c에서 재검증하지 않음
+
+## 모델 초안
+- 작성 모델: claude&#45;opus&#45;5&#45;5
+- 근거 검토 모델: gpt&#45;6&#46;2&#45;sol
+
+### 변경 사항
+- &#96;checkFindingManage&#96;의 첫 번째 파라미터 &#96;checkService&#96; 타입이 &#96;CheckService&#96;에서 &#96;Pick&#60;CheckService&#44; &#39;checkCapability&#39;&#62;&#96;로 좁아졌습니다&#46; 이제 호출자는 &#96;checkCapability&#96; 메서드만 가진 객체를 전달할 수 있습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="171f35caaa832652635e5b6a814a2c6e73813432" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L19-L99" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 첫 매개변수 타입이 &#96;CheckService&#96;에서 &#96;Pick&#60;CheckService&#44; &#39;checkCapability&#39;&#62;&#96;로 바뀌어&#44; 호환되는 시그니처의 &#96;checkCapability&#96; 메서드만 구현한 객체도 전달할 수 있습니다&#46;
+- &#96;checkFindingRead&#96;의 &#96;checkService&#96; 파라미터는 여전히 전체 &#96;CheckService&#96; 타입을 받습니다&#46; 이번 변경은 &#96;checkFindingManage&#96;에만 적용되었습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="171f35caaa832652635e5b6a814a2c6e73813432" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L19-L99" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 비교한 범위에서 &#96;checkFindingRead&#96;의 매개변수 타입은 여전히 &#96;CheckService&#96;이며&#44; 타입 변경은 &#96;checkFindingManage&#96;에만 나타납니다&#46;
+
+### 유지된 동작
+- &#96;checkFindingManage&#96;의 판단 로직은 변경 전후 동일합니다&#46; &#96;role&#95;level&#96;이 &#96;admin&#96;이면 &#96;&#123; allow&#58; true&#44; via&#58; &#39;role&#39; &#125;&#96;을 반환합니다&#46; &#96;requireElevatedRole&#96;이 true이고 &#96;developer&#96;가 아니면 &#96;reason&#58; &#39;no&#95;grant&#39;&#96; 거부 결정을 반환합니다&#46; 그 외에는 &#96;finding&#46;manage&#96; capability를 &#96;workspace&#95;id&#96;와 &#96;managed&#95;system&#95;id&#96;로 &#96;checkCapability&#96;에 위임합니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="171f35caaa832652635e5b6a814a2c6e73813432" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L19-L99" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 변경 전후 모두 &#96;admin&#96;을 먼저 허용하고&#44; 그 외에는 &#96;requireElevatedRole&#96;이 참일 때 &#96;developer&#96;가 아닌 역할을 &#96;no&#95;grant&#96;로 거부합니다&#46; 나머지는 두 범위 ID와 함께 &#96;finding&#46;manage&#96; 검사를 위임합니다&#46;
+- &#96;findingRoleRequired&#96;&#44; &#96;hasElevatedFindingRole&#96;&#44; &#96;actorFindingReadScope&#96;&#44; &#96;isFindingInReadScope&#96;&#44; &#96;checkFindingRead&#96;는 인용된 범위 안에서 변경되지 않았습니다&#46; <SourceRef kind="git" repo="hjung3113/analytics-platform" rev="171f35caaa832652635e5b6a814a2c6e73813432" path="apps/platform-api/src/modules/findings/authorization.ts" lines="L19-L99" /> <EvidenceStatus status="inferred" />
+  - 검토 의견: 열거된 다섯 함수의 선언과 본문은 인용 범위에서 변경 전후 동일합니다&#46;
+
+### 미확인
+- 타입 축소의 의도&#40;예&#58; 테스트 대역 주입&#44; 의존성 최소화&#41;는 소스에 명시되어 있지 않습니다&#46;
+- &#96;checkFindingManage&#96; 호출부가 이번 변경에 맞춰 수정되었는지&#44; 부분 구현 객체를 실제로 전달하는지는 제공된 변경 소스로 확인할 수 없습니다&#46;
+- &#96;checkFindingRead&#96;에도 같은 타입 축소를 적용할 계획이 있는지 알 수 없습니다&#46;
+- 런타임 동작에 영향이 없다는 판단은 발췌 코드의 정적 비교에만 근거합니다&#46; 테스트 실행이나 배포 여부는 확인되지 않았습니다&#46;
+
+</details>
