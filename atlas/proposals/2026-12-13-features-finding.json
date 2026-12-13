@@ -1,0 +1,51 @@
+{
+  "doc_id": "features/finding",
+  "bundle_id": "finding-p1",
+  "title": "Finding 기능 변경 요약 (09f6a82 → d0ea7e5)",
+  "status": "draft",
+  "source_revision": "d0ea7e5c1ff7cf07e7c91ded42a5d440f33c6d6a",
+  "sections": [
+    {
+      "heading": "웹 메뉴 등록",
+      "claims": [
+        {
+          "text": "apps/platform-web/src/menus.ts의 메뉴 목록에서 `...logModels` 바로 다음에 `...logMyWork` 항목이 새로 추가되었습니다. `...findings`를 포함한 나머지 항목의 상대 순서는 변경되지 않았습니다.",
+          "source_refs": [
+            "web-register"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "설문 결과의 Finding 생성 액션",
+      "claims": [
+        {
+          "text": "SurveyResultsSummary의 `create_finding` 액션에서 사용할 수 있는 그룹이 없을 때(`groups.length === 0`) 버튼을 비활성화하고 `secondary` variant로 표시하는 동작은 이전과 같습니다.",
+          "source_refs": [
+            "overview-survey-results-entry"
+          ]
+        },
+        {
+          "text": "사용할 수 없는 상태의 안내 문구가 조건부로 바뀌었습니다. `excerptsSuppressed`가 참이면 `SURVEY_RESULTS_COPY.findingExcerptsSuppressed`를 표시하고, 거짓이면 기존 문구 '접근 가능한 응답에 승인된 발췌가 없습니다.'를 표시합니다. 이전에는 항상 기존 문구만 표시했습니다.",
+          "source_refs": [
+            "overview-survey-results-entry"
+          ]
+        },
+        {
+          "text": "초안 패널(CreateFindingDraftPanel)을 열고, 생성이 완료되면 `Finding 생성 완료: {display_id}` 성공 알림을 띄운 뒤 패널을 닫는 흐름은 변경되지 않았습니다.",
+          "source_refs": [
+            "overview-survey-results-entry"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "`logMyWork` 메뉴의 정의, 라우트, 노출 조건은 제공된 발췌에서 확인할 수 없습니다.",
+    "`excerptsSuppressed` 값을 어디에서 어떤 조건으로 계산하는지는 발췌에서 확인할 수 없습니다.",
+    "`SURVEY_RESULTS_COPY.findingExcerptsSuppressed`의 실제 문구 내용은 발췌에서 확인할 수 없습니다.",
+    "이번 변경이 Finding API, 권한 및 상태 계약에 영향을 주는지는 변경된 발췌만으로 판단할 수 없습니다.",
+    "변경 사항을 다루는 테스트나 Storybook 스토리가 업데이트되었는지는 확인할 수 없습니다."
+  ],
+  "review_required": true
+}
