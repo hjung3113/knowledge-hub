@@ -1,0 +1,60 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "permreq-components-authorization-80-99"
+      ],
+      "note": "첫 매개변수 타입이 `CheckService`에서 `Pick<CheckService, 'checkCapability'>`로 바뀌어, 호환되는 `checkCapability` 메서드만 구현한 객체도 전달할 수 있습니다.",
+      "doc_id": "features/permission-requests",
+      "bundle_id": "permission-requests-p1",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:1335b8b12a1f5144d5a81bb21dbd2368882b0cbb788cd8c6746b036db9a4389a",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "permreq-components-authorization-80-99"
+      ],
+      "note": "변경 전후 함수 본문이 동일합니다. 관리자 허용이 먼저 적용되고, 이어서 상위 역할 요건을 검사하며, 그 밖의 경우 워크스페이스와 관리 시스템 범위로 `finding.manage` 검사를 위임합니다.",
+      "doc_id": "features/permission-requests",
+      "bundle_id": "permission-requests-p1",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:1335b8b12a1f5144d5a81bb21dbd2368882b0cbb788cd8c6746b036db9a4389a",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "permreq-components-authorization-80-99"
+      ],
+      "note": "변경 전후 모두 `options`는 선택 매개변수이며, 해당 타입과 반환 타입 `Promise<Decision>`이 동일합니다.",
+      "doc_id": "features/permission-requests",
+      "bundle_id": "permission-requests-p1",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:1335b8b12a1f5144d5a81bb21dbd2368882b0cbb788cd8c6746b036db9a4389a",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "기존 `checkFindingManage` 호출부와 목 객체를 사용하는 테스트의 소스 및 대상 리비전의 타입 검사 결과.",
+    "`checkFindingManage`가 권한 요청 기능의 어느 흐름에 관여하는지 보여 주는 호출 코드 또는 제품 문서 본문.",
+    "`finding.manage`의 실제 `CAPABILITY_META` 선언과 이슈 #372에서 언급된 검사 라우트가 동일한 관리자 우회 규칙을 적용하는지 확인할 구현 또는 테스트."
+  ]
+}

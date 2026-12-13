@@ -1,0 +1,38 @@
+{
+  "doc_id": "features/permission-requests",
+  "bundle_id": "permission-requests-p1",
+  "title": "권한 요청: checkFindingManage 시그니처 변경 요약",
+  "status": "draft",
+  "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+  "sections": [
+    {
+      "heading": "변경 내용",
+      "claims": [
+        {
+          "text": "checkFindingManage의 첫 번째 매개변수 checkService 타입이 CheckService 전체에서 Pick<CheckService, 'checkCapability'>로 좁혀졌습니다. 호출 측은 checkCapability 메서드만 가진 객체를 전달할 수 있습니다.",
+          "source_refs": [
+            "permreq-components-authorization-80-99"
+          ]
+        },
+        {
+          "text": "함수 본문 동작은 변경되지 않았습니다. role_level이 'admin'이면 { allow: true, via: 'role' }을 반환하고, policy.requireElevatedRole이 참이면서 role_level이 'developer'가 아니면 findingRoleDenied를 반환하며, 그 외에는 'finding.manage' capability를 workspace_id와 managed_system_id 범위로 checkCapability에 위임합니다.",
+          "source_refs": [
+            "permreq-components-authorization-80-99"
+          ]
+        },
+        {
+          "text": "options 매개변수 타입(Parameters<CheckService['checkCapability']>[3])과 반환 타입 Promise<Decision>은 그대로입니다.",
+          "source_refs": [
+            "permreq-components-authorization-80-99"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "이 타입 축소가 기존 호출 지점이나 테스트(예: 목 객체 사용)에 어떤 영향을 주는지는 제공된 발췌만으로 확인할 수 없습니다.",
+    "이 변경이 권한 요청(permission-requests) 기능 문서의 다른 동작과 어떤 관련이 있는지는 변경된 소스에서 확인되지 않습니다.",
+    "주석에 언급된 CAPABILITY_META의 adminModuleBypass: 'always' 선언 및 issue #372 관련 검사 라우트와의 일관성 여부는 제공된 소스로 검증되지 않았습니다."
+  ],
+  "review_required": true
+}

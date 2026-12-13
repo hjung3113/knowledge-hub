@@ -1,0 +1,101 @@
+{
+  "verdicts": [
+    {
+      "section_index": 0,
+      "claim_index": 0,
+      "verdict": "needs_revision",
+      "source_refs": [
+        "guide-062",
+        "kh161-log-dev-agents-md-3-5"
+      ],
+      "note": "이전 문서는 검증 요청과 결함 큐를 대기열 아래에 묶는다고 설명하지만, 두 항목만 포함된다고 명시하지는 않습니다. 개인 VF 큐가 시작 보드 리뷰 액션의 목적지라는 설명은 확인됩니다.",
+      "suggested_correction": "이전 문서는 어셈블리가 검증 요청과 결함 큐를 대기열 아래에 묶고, 개인 VF 큐(`log-my-queue`)는 시작 보드의 리뷰 액션 목적지로 남는다고 설명했습니다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:e774900582c0838ec2e28a8c714b7a1d09bce14f10bc7f215c881f0de1668c8a",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-062",
+        "kh161-log-dev-agents-md-3-5"
+      ],
+      "note": "새 문서는 대기열 아래에 권한으로 제한되는 VF 리뷰 큐(`log-my-queue`), 검증 요청, 결함을 이 순서로 배치한다고 명시합니다. 실제 구현은 이 발췌로 확인되지 않습니다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:e774900582c0838ec2e28a8c714b7a1d09bce14f10bc7f215c881f0de1668c8a",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 0,
+      "claim_index": 2,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-062",
+        "kh161-log-dev-agents-md-3-5"
+      ],
+      "note": "보드 리뷰 액션의 목적지를 설명하던 문장은 새 발췌에서 삭제됐습니다. 문장 삭제만으로 실제 이동 동작이 바뀌었다고 볼 수는 없습니다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:e774900582c0838ec2e28a8c714b7a1d09bce14f10bc7f215c881f0de1668c8a",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 0,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-062",
+        "kh161-log-dev-agents-md-3-5"
+      ],
+      "note": "`log-start-board`를 시작 화면으로 지정하고 계획된 메뉴에 별도 화면 요청을 요구하는 문구는 변경 전후에 동일합니다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:e774900582c0838ec2e28a8c714b7a1d09bce14f10bc7f215c881f0de1668c8a",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    },
+    {
+      "section_index": 1,
+      "claim_index": 1,
+      "verdict": "verified",
+      "source_refs": [
+        "guide-062",
+        "kh161-log-dev-agents-md-3-5"
+      ],
+      "note": "이슈와 문서가 정한 제품 범위에 맞춰 기능을 구현하고 범용 구성 요소를 루트 승격 규칙에 따라 SDK로 옮긴다는 규칙은 변경되지 않았습니다.",
+      "doc_id": "guides/menu-composition",
+      "bundle_id": "menu-guide",
+      "source_revision": "171f35caaa832652635e5b6a814a2c6e73813432",
+      "proposal_hash": "sha256:e774900582c0838ec2e28a8c714b7a1d09bce14f10bc7f215c881f0de1668c8a",
+      "reviewer": {
+        "kind": "model",
+        "id": "gpt-6.2-sol"
+      }
+    }
+  ],
+  "missing_evidence": [
+    "대상 리비전에서 대기열 하위 메뉴의 항목과 순서를 정의하는 실제 어셈블리 코드.",
+    "`log-my-queue`에 적용되는 권한 키와 권한 유무에 따른 메뉴 노출 및 직접 접근 동작을 확인할 수 있는 구현 또는 테스트.",
+    "시작 보드 리뷰 액션의 현재 이동 목적지를 보여 주는 링크 또는 라우팅 코드.",
+    "대상 리비전의 배포 여부를 확인할 배포 기록과 메뉴 순서 및 권한 동작을 확인한 런타임 테스트 결과."
+  ]
+}
