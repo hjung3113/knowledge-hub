@@ -1,0 +1,326 @@
+{
+  "classification": "synthetic-only",
+  "description": "Independent toy example. Time is seconds relative to an arbitrary origin. Not an actual tool schedule, measured result, standard-log schema or OCEL serialization.",
+  "objects": [
+    {
+      "id": "E",
+      "type": "equipment"
+    },
+    {
+      "id": "LP-A",
+      "type": "port"
+    },
+    {
+      "id": "LP-B",
+      "type": "port"
+    },
+    {
+      "id": "CA",
+      "type": "carrier_occurrence"
+    },
+    {
+      "id": "CB",
+      "type": "carrier_occurrence"
+    },
+    {
+      "id": "JA",
+      "type": "job"
+    },
+    {
+      "id": "JB",
+      "type": "job"
+    },
+    {
+      "id": "LA",
+      "type": "lot"
+    },
+    {
+      "id": "LB",
+      "type": "lot"
+    },
+    {
+      "id": "WA",
+      "type": "wafer_journey"
+    },
+    {
+      "id": "WB",
+      "type": "wafer_journey"
+    },
+    {
+      "id": "R",
+      "type": "robot",
+      "capacity": 1
+    },
+    {
+      "id": "P1",
+      "type": "process_module",
+      "capacity": 1
+    },
+    {
+      "id": "P2",
+      "type": "process_module",
+      "capacity": 1
+    },
+    {
+      "id": "OUT",
+      "type": "buffer",
+      "capacity": 1
+    }
+  ],
+  "relationships": [
+    [
+      "CA",
+      "at",
+      "LP-A"
+    ],
+    [
+      "CB",
+      "at",
+      "LP-B"
+    ],
+    [
+      "JA",
+      "carrier",
+      "CA"
+    ],
+    [
+      "JB",
+      "carrier",
+      "CB"
+    ],
+    [
+      "JA",
+      "lot",
+      "LA"
+    ],
+    [
+      "JB",
+      "lot",
+      "LB"
+    ],
+    [
+      "WA",
+      "job",
+      "JA"
+    ],
+    [
+      "WB",
+      "job",
+      "JB"
+    ]
+  ],
+  "activities": [
+    {
+      "id": "A1",
+      "kind": "process",
+      "start": 0,
+      "end": 4,
+      "resources": [
+        "P1"
+      ],
+      "objects": [
+        "WA",
+        "LA"
+      ]
+    },
+    {
+      "id": "A2",
+      "kind": "release_preparation",
+      "start": 4,
+      "end": 5,
+      "resources": [
+        "P1"
+      ],
+      "objects": [
+        "WA",
+        "LA"
+      ]
+    },
+    {
+      "id": "B1",
+      "kind": "transfer",
+      "start": 6,
+      "end": 11,
+      "resources": [
+        "R"
+      ],
+      "objects": [
+        "WB",
+        "LB"
+      ],
+      "source": "LP-B",
+      "destination": "P2"
+    },
+    {
+      "id": "B2",
+      "kind": "process",
+      "start": 11,
+      "end": 16,
+      "resources": [
+        "P2"
+      ],
+      "objects": [
+        "WB",
+        "LB"
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "buffer_recovery",
+      "start": 4,
+      "end": 9,
+      "resources": [
+        "OUT"
+      ],
+      "objects": [],
+      "material": "none"
+    },
+    {
+      "id": "A3",
+      "kind": "transfer",
+      "start": 12,
+      "end": 14,
+      "resources": [
+        "R"
+      ],
+      "objects": [
+        "WA",
+        "LA"
+      ],
+      "source": "P1",
+      "destination": "OUT"
+    }
+  ],
+  "occupancy": [
+    {
+      "resource": "P1",
+      "object": "WA",
+      "start": 0,
+      "end": 14
+    },
+    {
+      "resource": "P2",
+      "object": "WB",
+      "start": 11,
+      "end": 16
+    },
+    {
+      "resource": "OUT",
+      "object": "WA",
+      "start": 14,
+      "end": 16,
+      "end_censored": true
+    }
+  ],
+  "prerequisites": [
+    {
+      "target": "A3",
+      "kind": "source_ready",
+      "from": "A2",
+      "available_at": 5
+    },
+    {
+      "target": "A3",
+      "kind": "destination_ready",
+      "from": "C1",
+      "available_at": 9
+    },
+    {
+      "target": "A3",
+      "kind": "robot_release",
+      "from": "B1",
+      "available_at": 11,
+      "note": "B1 is active 6–11; before that the robot is available. Edge is for observed final release, not a global FIFO constraint."
+    }
+  ],
+  "expected": {
+    "window": [
+      4,
+      12
+    ],
+    "segments": [
+      {
+        "start": 4,
+        "end": 5,
+        "blockers": [
+          "source_preparation",
+          "destination_recovery"
+        ]
+      },
+      {
+        "start": 5,
+        "end": 6,
+        "blockers": [
+          "destination_recovery"
+        ]
+      },
+      {
+        "start": 6,
+        "end": 9,
+        "blockers": [
+          "destination_recovery",
+          "robot_busy_other_lot"
+        ]
+      },
+      {
+        "start": 9,
+        "end": 11,
+        "blockers": [
+          "robot_busy_other_lot"
+        ]
+      },
+      {
+        "start": 11,
+        "end": 12,
+        "blockers": [
+          "unknown"
+        ]
+      }
+    ],
+    "total_wait": 8,
+    "robot_busy_overlap": 5,
+    "robot_only": 2,
+    "destination_recovery_overlap": 5,
+    "unknown": 1,
+    "earliest_observed_constraints": 11,
+    "scenario": {
+      "change": "shorten B1 by 3 with fixed start and other readiness, preserve 1 second residual",
+      "new_B1_end": 8,
+      "new_feasible_A3_start": 9,
+      "new_A3_start_if_residual_fixed": 10,
+      "new_A3_end": 12,
+      "illustrative_A3_completion_gain": 2,
+      "tool_wph_gain": null,
+      "limitations": "Local hypothetical, not causal attribution or whole-tool replay. B2 would shift in a full replay; no output horizon validated."
+    }
+  },
+  "config_example": {
+    "parameter": {
+      "name": "Illustrative.Transfer.MotionDelay",
+      "module": "R",
+      "unit": "s",
+      "semantic_mapping": "candidate",
+      "mapped_activity": "transfer",
+      "evidence": "name only"
+    },
+    "observations": [
+      {
+        "cohort": "before",
+        "collected_at": -20,
+        "effective_time": null,
+        "value": 2,
+        "transfer_duration": 5,
+        "lot_mix": "A+B"
+      },
+      {
+        "cohort": "after",
+        "collected_at": 20,
+        "effective_time": null,
+        "value": 1,
+        "transfer_duration": 3,
+        "lot_mix": "A only"
+      }
+    ],
+    "expected": "association only; configuration effective time unknown and lot mix changed. Do not claim causal effect or use as a scenario parameter without evidence."
+  }
+}
