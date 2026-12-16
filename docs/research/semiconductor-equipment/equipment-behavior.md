@@ -29,3 +29,6 @@ Canonical action mapping candidate: raw label and source preserved; component, a
 - [SEMI E10/E79](https://www.semi.org/en/products-services/standards/step/equipment-performance-metrics): upper-level productivity/reliability metrics; no claim of detailed event standard compliance.
 
 Open validation: actual observed event coverage by count, duration, equipment family and critical episodes; confirm aliases/units/state changes and non-product runs with qualified engineers. Native logs may encode the same physical action inside a recipe step or as a separate support event; avoid double counting. Do not shorten or bypass quality/safety prerequisites.
+
+## Related design
+[Process-family motion and flow examples](process-family-flows.md) extend the cross-family candidate vocabulary into illustrative routes and analysis questions. [Source catalog](source-dataset-catalog.md) and [analysis catalog](analysis-dataset-catalog.md) define generic logical representations of physical occurrences, resource relationships, support activity and observed flow; they are not actual equipment definitions.

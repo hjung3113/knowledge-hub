@@ -20,3 +20,21 @@ Candidates not selected dependencies: PM4Py/Rust4PM, OCPA for discovered structu
 Sequence-only process mining conflates shared resources and loses overlap; OCPM preserves qualified multi-object relations but does not infer physical readiness, capacity or causality by itself. Use learned graph/sequence embeddings only if baseline retrieval improves. Treat prior case evidence as hypotheses for current observation, not proof.
 
 Validation separates observed waiting, necessary prerequisite delay, candidate avoidable excess, propagated delay, and throughput effect for a defined horizon. Replays with uncertain readiness must expose assumptions and bounds. Observational configuration correlations do not identify causal effects. Avoid recommending process, safety or quality changes based on an unverified proxy.
+
+## Previously tracked method / open-source inventory (research candidates)
+
+This is an index of the prior research discussions in [#4336](https://github.com/hjung3113/analytics-platform/issues/4336), [#4338](https://github.com/hjung3113/analytics-platform/issues/4338) and [#4339](https://github.com/hjung3113/analytics-platform/issues/4339), not a fresh benchmark or dependency selection. Those issues preserve detailed reference links, proposed evaluation gates, and unresolved decisions. Do not regard candidate list as verified compatibility.
+
+| Research workstream | Methods/tools already discussed | Data requirement / output |
+|---|---|---|
+| Interval / timeline and loss | SQL/Polars/DuckDB, Perfetto/SPAN_JOIN, Kronos/WTA, PIX, OPerA | source bounds, state/ready/resource links; exclusive slices + blocker sets and residual; A02/A09 |
+| Dynamic resource bottleneck | Active Period Method, resource state, time-expanded DAG/CRISP, NetworkX, timed event graphs | capacity/eligibility and dependency evidence; ranking candidate constraints, not proof of whole-tool effect; A05/A09/A11 |
+| Cycle pattern and object flow | OCEL 2.0, PM4Py, Rust4PM, OCPA, ocpm-engine, PrefixSpan, STUMPY | qualified multi-object events, occurrence bridge, structural variants vs numerical motif; A07/A12/A13 |
+| Comparison / similarity | normalized signatures, n-grams/edit distance, RapidFuzz, scikit-learn, graph diff, tslearn | comparable cohorts, separate timing and structural differences; A06/A10/A13 |
+| Knowledge capture and retrieval | reviewed case records, BM25, sentence-transformers, pgvector exact/ANN, hybrid+reranking | approved context/exclusion conditions, evidence, hard negatives; no candidate-as-fact |
+| Learned graph features (defer until benefit) | Graph2Vec, Karate Club, PyTorch Geometric | graph roles/direction/time semantics; holdout and exact retrieval baseline |
+| Scenario / scheduling | SimPy, Simod, Prosimos, OR-Tools, timed event graphs | validated baseline replay, actual resource constraints, scenario uncertainty; A11; offline only |
+| Configuration evidence | typed history, candidate semantic links, matched cohort, cochange/pretrend/negative control, prior case retrieval | effective-time certainty, parameter mapping review, association separate from causal effect; A08 |
+| Assistant / opportunity | registered calculation tools + retrieval + evidence-linked LLM summary | numeric evidence consistency, permission, abstention, human confirmation; A11 and approved cases |
+
+Data prerequisites and output columns: [source catalog](source-dataset-catalog.md), [analysis catalog](analysis-dataset-catalog.md), [validation](dataset-validation.md). Physical process-family examples: [process-family flows](process-family-flows.md). Knowledge workstream details: [knowledge and analysis workflow](knowledge-and-analysis-workflow.md). Existing public research discussion includes manufacturing lessons learned and case-based reasoning, knowledge validation, similarity and RAG; consult #4338 for cited sources and K0–K7 experiments. Licenses/current versions/offline support and implementation fit must be verified before adopting; no new framework selected.
